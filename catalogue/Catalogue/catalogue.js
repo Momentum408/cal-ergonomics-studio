@@ -1,0 +1,601 @@
+'use strict';
+const assetRoot = new URL('.', document.currentScript.src);
+const $ = selector => document.querySelector(selector);
+const journey = $('.journey');
+const stage = $('.stage');
+const lineup = $('.lineup');
+const phoneGallery = matchMedia('(max-width: 760px), (max-width: 950px) and (max-height: 520px)');
+const storyMore = $('.story-more');
+storyMore.addEventListener('click', () => {
+  storyMore.setAttribute('aria-expanded', String(storyMore.getAttribute('aria-expanded') !== 'true'));
+});
+const dialog = $('#inspector');
+const tourDialog = $('#catalogue-tour');
+const filmDialog = $('#chair-film');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const colors = ['#d1e2d9','#ecddbb','#cbdcd0','#e2d5cc','#cbd4d6'];
+const familyPicker = $('#product-family');
+const requestedFamily = new URLSearchParams(location.search).get('category');
+const family = Object.hasOwn(furnitureCollections, requestedFamily) ? furnitureCollections[requestedFamily] : null;
+const products = family ? family.products : chairCatalogue;
+const itemDialog = $('#furniture-detail');
+const cataloguePath = location.pathname;
+familyPicker.value = family ? requestedFamily : 'chairs';
+familyPicker.addEventListener('change', () => {
+  const url = new URL(location.href);
+  url.hash = '';
+  url.searchParams.delete('category');
+  if (familyPicker.value !== 'chairs') url.searchParams.set('category', familyPicker.value);
+  location.assign(url);
+});
+if (family) {
+  document.documentElement.classList.add('product-family');
+  document.title = family.label+' catalogue · Cal Ergonomics';
+  $('.catalogue-heading').textContent = family.label+' catalogue';
+  journey.setAttribute('aria-label', family.maker+' '+family.label.toLowerCase()+' catalogue');
+  $('#collection-nav').setAttribute('aria-label', 'Choose a product');
+  $('.skip').textContent = 'Choose a product';
+  $('.scene').setAttribute('aria-label', family.label+' collection');
+  $('#previous').setAttribute('aria-label', 'Previous product');
+  $('#next').setAttribute('aria-label', 'Next product');
+  $('#open-photos').textContent = 'View product details';
+  for (const id of ['categories', 'rotate-chair', 'open-detail', 'source']) $('#'+id).hidden = true;
+  $('#nav-model').href = cataloguePath+'#truly/tour';
+  $('.collection-brand').textContent = family.maker;
+  $('footer span').textContent = 'Product photography by '+family.maker;
+}
+let collection = products.slice();
+let active = -1;
+let filter = 'All';
+let scrollFrame = 0;
+let staticPosition = 0;
+let navTarget = null;
+let inspected = null;
+let partIndex = 0;
+let photoIndex = 0;
+let opener = null;
+let tourOpener = null;
+let touringChair = null;
+let tourParentURL = null;
+let tourClosing = false;
+const configurations=new Map();
+const stills=new Map();
+const dollar=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+let viewer=null,paused=false,live=true;
+function configuration(chair){
+  if(configurations.has(chair.slug))return configurations.get(chair.slug);
+  let saved;
+  try{saved=JSON.parse(sessionStorage.getItem('cal-chair-v1-'+chair.slug));}catch{}
+  const indices=chair.parts.map((group,i)=>{
+    const idx=group.options.findIndex(o=>o.code===saved?.codes?.[i]);return idx>=0?idx:chair.defaults[i];
+  });
+  const quantity=Number.isInteger(saved?.quantity)&&saved.quantity>=1&&saved.quantity<=9999?saved.quantity:1;
+  const cfg={indices,quantity};configurations.set(chair.slug,cfg);return cfg;
+}
+function selection(chair){
+  return configuration(chair).indices.map((index,i)=>({...chair.parts[i].options[index],index}));
+}
+function persist(chair){
+  const cfg=configuration(chair);
+  try{sessionStorage.setItem('cal-chair-v1-'+chair.slug,JSON.stringify({codes:selection(chair).map(o=>o.code),quantity:cfg.quantity}));}catch{}
+}
+function mountModel(host,chair){
+  viewer??=ChairOrbit.createViewer(assetRoot);
+  return viewer.mount(host,chair,selection(chair));
+}
+function setPaused(value){
+  paused=value;
+  document.documentElement.classList.toggle('gallery-paused',paused);
+  $('#gallery-orbit').hidden=!paused;lineup.hidden=paused;
+  $('#rotate-chair').textContent=paused?'Resume scrolling':'Rotate in 3D';
+  $('#rotate-chair').setAttribute('aria-pressed',String(paused));
+  if(paused)mountModel($('#gallery-orbit'),collection[active]);else if(!dialog.open)viewer?.detach();
+}
+function keepPose(chair){
+  if(!viewer?.panel.dataset.rendered?.startsWith(chair.slug+' '))return;
+  const image=viewer.snapshot();if(!image)return;
+  const img=lineup.querySelector('[data-model="'+chair.slug+'"] img');
+  if(img)img.src=image;stills.set(chair.slug,image);
+}
+const designFilm=$('#design-film'),motionControl=$('#design-motion');
+const portraitChair = matchMedia('(max-width: 900px) and (orientation: portrait)');
+const wideChairPoster = designFilm.poster;
+function selectChairPoster() {
+  designFilm.poster = portraitChair.matches ? designFilm.dataset.phonePoster : wideChairPoster;
+}
+selectChairPoster();
+portraitChair.addEventListener('change', () => { selectChairPoster(); syncDesignFilm(); });
+let designInView=false, designMotion=!reduce.matches;
+function paintMotionControl(){
+  motionControl.textContent=designFilm.paused?'Play background film':'Pause background film';
+}
+function syncDesignFilm(){
+  const onCanvas=dialog.open&&inspected?.slug==='truly'&&live&&!tourDialog.open&&!filmDialog.open;
+  designFilm.hidden=!onCanvas;motionControl.hidden=!onCanvas;
+  if(onCanvas&&designInView&&!document.hidden&&designMotion){
+    const src = portraitChair.matches ? designFilm.dataset.phoneSrc : designFilm.dataset.src;
+    if(designFilm.getAttribute('src') !== src) designFilm.src=src;
+    if(designFilm.paused)designFilm.play().catch(paintMotionControl);
+  }else designFilm.pause();
+  paintMotionControl();
+}
+motionControl.onclick=()=>{designMotion=designFilm.paused;syncDesignFilm();};
+for(const event of ['play','pause'])designFilm.addEventListener(event,paintMotionControl);
+new IntersectionObserver(entries=>{designInView=entries[0].isIntersecting;syncDesignFilm();}).observe($('.object-view'));
+document.addEventListener('visibilitychange',syncDesignFilm);
+reduce.addEventListener('change',()=>{designMotion=!reduce.matches;syncDesignFilm();});
+function showMode(model){
+  live=model;
+  $('#detail-orbit').hidden=!model;$('.photo-floor').hidden=model;$('#views').hidden=model;
+  $('#live-mode').setAttribute('aria-pressed',String(model));$('#photos-mode').setAttribute('aria-pressed',String(!model));
+  $('#cad-note').textContent=model?(inspected.slug==='truly'?'Truly Blender model with TY64a8 list pricing. Alternate fittings and finishes are illustrative.':'OM CAD with illustrative finishes and fittings.'):'OM reference photography shows the pictured factory configuration.';
+  syncDesignFilm();
+  if(model)mountModel($('#detail-orbit'),inspected);
+}
+function renderQuote(){
+  const selected=selection(inspected),qty=configuration(inspected).quantity;
+  const unit=selected.reduce((sum,o)=>sum+o.upcharge,inspected.basePrice);
+  const lines=$('#quote-lines');lines.replaceChildren();
+  function row(what,amount){const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=what;dd.textContent=amount;div.append(dt,dd);lines.append(div);}
+  row(inspected.model+' base',dollar.format(inspected.basePrice));
+  selected.forEach((o,i)=>row(inspected.parts[i].label+' · '+o.label,o.upcharge?'+'+dollar.format(o.upcharge):'Included'));
+  $('#quote-total').textContent=dollar.format(unit*qty);$('#unit-price').textContent=dollar.format(unit)+' per chair × '+qty;
+  $('#quote-basis').textContent=inspected.priceBasis;$('#price-sheet').href=inspected.priceSheet;
+}
+function priceLabel(option){return option.upcharge?' +'+dollar.format(option.upcharge):' · Included';}
+function matchGuestFeet(chair,group,index){
+  if(chair.slug!=='om5active')return;
+  const cfg=configuration(chair),finish=cfg.indices[2],foot=cfg.indices[3];
+  const pairs=[[0,1],[4,5],[6,7]],pair=pairs.find(p=>p.includes(foot));
+  if(!pair)return;
+  if(group===2)cfg.indices[3]=pair[finish===0?0:1];
+  if(group===3&&pair.indexOf(index)!==Number(finish!==0))cfg.indices[2]=pair.indexOf(index)===0?0:1;
+}
+$('#quantity').oninput=e=>{
+  const n=e.target.valueAsNumber;
+  if(Number.isInteger(n)&&n>=1&&n<=9999){configuration(inspected).quantity=n;persist(inspected);renderQuote();}
+};
+$('#quantity').onblur=e=>{e.target.value=configuration(inspected).quantity;};
+$('#live-mode').onclick=()=>showMode(true);
+$('#photos-mode').onclick=()=>showMode(false);
+$('#rotate-chair').onclick=()=>{
+  if(paused)keepPose(collection[active]);else go(active);
+  setPaused(!paused);
+  if(paused)viewer.panel.querySelector('canvas').focus({preventScroll:true});
+};
+
+function button(label, click, container) {
+  const el=document.createElement('button');
+  el.type='button';
+  el.textContent=label;
+  el.addEventListener('click',click);
+  container.append(el);
+  return el;
+}
+function photo(path) {return new URL(path,assetRoot).href;}
+function yFor(position) {
+  const start=scrollY+journey.getBoundingClientRect().top;
+  const travel=journey.offsetHeight-stage.offsetHeight;
+  return start + travel * position / Math.max(1,collection.length-1);
+}
+function showAt(position) {
+  const index=Math.max(0,Math.min(collection.length-1,Math.round(position)));
+  const width=lineup.clientWidth;
+  for (const [i,item] of Array.from(lineup.children).entries()) {
+    const offset=i-position;
+    const away=Math.abs(offset);
+    const scale=1-Math.min(away,1)*.47;
+    const spacing = phoneGallery.matches ? 1 : (width < 540 ? .50 : .49);
+    const x=offset*width*spacing;
+    const sink=Math.min(away,1)*lineup.clientHeight*.09;
+    item.style.transform='translate(-50%, -50%) translate('+x+'px,'+sink+'px) rotateY('+(-Math.max(-1,Math.min(1,offset))*10)+'deg) scale('+scale+')';
+    item.style.zIndex=String(10-Math.round(away*3));
+    item.style.visibility=away >= (phoneGallery.matches ? 1 : 1.54)?'hidden':'visible';
+    item.tabIndex=i===index?0:-1;
+  }
+  if (active===index) return;
+  active=index;
+  storyMore.setAttribute('aria-expanded', 'false');
+  const chair=collection[index];
+  $('.maker-backdrop').textContent=chair.manufacturer;
+  if (!family) $('#nav-model').href='#'+chair.slug+'/tour';
+  $('#series').textContent=chair.name;
+  $('#model').textContent=chair.model;
+  $('#application').textContent=family ? family.label : chair.category+' seating';
+  $('#summary').textContent=chair.description;
+  $('#source').href=chair.source;
+  $('#open-tour').hidden=!chair.tour;
+  $('#count').textContent=(index+1)+' / '+collection.length;
+  $('.line i').style.transform='scaleX('+((index+1)/collection.length)+')';
+  $('.exhibit').style.setProperty('--tint',colors[products.indexOf(chair) % colors.length]);
+  Array.from($('#collection-nav').children).forEach((item,i)=>item.setAttribute('aria-current',String(i===index)));
+  if (family) {
+    const rail = $('#collection-nav'), tab = rail.children[index];
+    if (tab) {
+      const item = tab.getBoundingClientRect(), bounds = rail.getBoundingClientRect();
+      if (item.left < bounds.left) rail.scrollLeft += item.left - bounds.left;
+      else if (item.right > bounds.right) rail.scrollLeft += item.right - bounds.right;
+    }
+  }
+  $('#previous').disabled=index===0;
+  $('#next').disabled=index===collection.length-1;
+}
+function scrollPosition() {
+  if (reduce.matches || collection.length===1) return staticPosition;
+  const bounds=journey.getBoundingClientRect();
+  return Math.max(0,Math.min(1,-bounds.top/Math.max(1,bounds.height-stage.clientHeight)))*(collection.length-1);
+}
+function paint() {
+  scrollFrame=0;
+  if (!dialog.open && !tourDialog.open && !filmDialog.open && !itemDialog.open && !paused) {
+    const position=scrollPosition();
+    if(navTarget!==null && Math.abs(position-navTarget)<.008) navTarget=null;
+    showAt(position);
+  }
+}
+function schedule() {if (!scrollFrame) scrollFrame=requestAnimationFrame(paint);}
+function go(index, animate=false) {
+  if(paused){keepPose(collection[active]);setPaused(false);}
+  const n=Math.max(0,Math.min(index,collection.length-1));
+  staticPosition=n;
+  navTarget=null;
+  if(animate && !reduce.matches && collection.length>1 && Math.abs(scrollPosition()-n)>.01){
+    navTarget=n;
+    window.scrollTo({top:yFor(n),behavior:'smooth'});
+    return;
+  }
+  if (!reduce.matches) window.scrollTo({top:yFor(n),behavior:'instant'});
+  else if (!dialog.open && journey.getBoundingClientRect().bottom<stage.clientHeight) journey.scrollIntoView();
+  showAt(n);
+}
+function buildCollection(category, slug) {
+  if(paused){keepPose(collection[active]);setPaused(false);}
+  filter=category;
+  collection=products.filter(c=>category==='All'||category===c.category);
+  active=-1;
+  lineup.replaceChildren();
+  const nav=$('#collection-nav');nav.replaceChildren();
+  collection.forEach((c,i)=>{
+    const card=button('',e=>{if(suppressClick)return;
+      go(i);
+      openItem(c,e.currentTarget);},lineup);
+    card.className='runway-chair';card.dataset.model=c.slug;card.setAttribute('aria-label',(family ? 'View ' : 'Scroll OM photos of ')+c.name+' '+c.model);
+    const img=new Image();img.alt=c.alt || c.name+' '+c.model+' by '+c.manufacturer;img.src=stills.get(c.slug)||photo(c.cutout);img.draggable=false;card.append(img);
+    button(c.name,()=>go(i,true),nav);
+  });
+  for (const item of $('#categories').children) item.setAttribute('aria-pressed',String(item.textContent===category));
+  journey.style.setProperty('--travel',(100+80*(collection.length-1))+'svh');
+  document.documentElement.classList.toggle('static-mode',reduce.matches||collection.length===1);
+  go(Math.max(0,collection.findIndex(c=>c.slug===slug)));
+}
+function openTour(chair,trigger,fromNavigation=false){
+  if(!chair?.tour||tourDialog.open)return;
+  tourOpener=trigger;touringChair=chair;tourClosing=false;
+  if(!fromNavigation){
+    // Finish any catalogue scroll before recording the return location.
+    const parent=filmDialog.open?'photos':dialog.open?'inspect':'';
+    if(!paused&&!parent)go(collection.indexOf(chair));
+    const baseHash='#'+chair.slug+(parent?'/'+parent:'');
+    if(location.hash!==baseHash)history.replaceState(history.state,'',baseHash);
+    tourParentURL=filmDialog.open?null:location.href;
+    if(filmDialog.open){
+      history.replaceState({...history.state,photoOffset:filmScroll.scrollTop},'',baseHash);
+      filmDialog.close();
+    }
+    history.pushState({chairTour:true,tourParent:parent},'','#'+chair.slug+'/tour');
+  }
+  const name=chair.name+' '+chair.model;
+  $('#tour-title').textContent=name+' · Scroll tour';
+  $('#tour-download').href=new URL(chair.tour.model,assetRoot);
+  $('#tour-customize').href='#'+chair.slug+'/inspect';
+  const backLabel=dialog.open||history.state?.tourParent==='inspect'?'Back to configuration':history.state?.tourParent==='photos'?'Back to photos':'Back to catalogue';
+  $('.tour-back-label').textContent='← '+backLabel;
+  $('#close-tour').setAttribute('aria-label',backLabel);
+  const savedOffset=history.state?.tourOffset;
+  const frame=document.createElement('iframe');
+  const url=new URL(chair.tour.viewer,assetRoot);url.searchParams.set('embed','catalogue');
+  frame.title=name+' interactive chair tour';frame.src=url.href;
+  frame.addEventListener('load',()=>{
+    if(savedOffset&&frame.contentDocument?.scrollingElement)frame.contentDocument.scrollingElement.scrollTop=savedOffset;
+    if(tourDialog.open&&document.activeElement===$('#close-tour'))frame.focus({preventScroll:true});
+  },{once:true});
+  $('#tour-host').replaceChildren(frame);
+  tourDialog.showModal();syncDesignFilm();$('#close-tour').focus({preventScroll:true});
+}
+function dismissTour(restoreSelection=true){
+  tourDialog.close();syncDesignFilm();
+  $('#tour-host').replaceChildren();
+  if(restoreSelection&&!paused&&!dialog.open)go(collection.indexOf(touringChair));
+  tourOpener?.focus({preventScroll:true});
+  tourParentURL=null;tourOpener=null;touringChair=null;tourClosing=false;schedule();
+}
+function returnFromTour(){
+  if(!tourDialog.open||tourClosing)return;
+  if(history.state?.chairTour){
+    tourClosing=true;history.back();
+  }else{
+    history.replaceState(null,'','#'+collection[active].slug+(dialog.open?'/inspect':''));
+    dismissTour();
+  }
+}
+$('#open-tour').onclick=e=>openTour(collection[navTarget ?? active],e.currentTarget);
+$('#detail-tour').onclick=e=>openTour(inspected,e.currentTarget);
+$('#close-tour').onclick=returnFromTour;
+tourDialog.addEventListener('cancel',e=>{e.preventDefault();returnFromTour();});
+window.addEventListener('message',e=>{
+  const frame=$('#tour-host iframe');
+  if(frame&&e.source===frame.contentWindow&&e.data==='cal-chair-tour:close')returnFromTour();
+});
+const filmScroll=$('#film-scroll'), filmRange=$('#film-position');
+let filmTrigger=null, mediaChair=null, seekFrame=0, shownPhoto=-1;
+const photoFrame=$('#om-photo-frame');
+function buildPhotoSequence(chair){
+  photoFrame.dataset.model=chair.slug;
+  const images=chair.photoSequence.map((frame,i)=>{
+    const img=new Image();
+    img.src=photo(frame.src);img.alt=chair.name+' '+chair.model+' · '+frame.label;
+    const [left,top,width,height]=frame.placement;
+    Object.assign(img.style,{left:left+'%',top:top+'%',width:width+'%',height:height+'%'});
+    img.hidden=i!==0;
+    return img;
+  });
+  photoFrame.replaceChildren(...images);shownPhoto=-1;
+}
+function syncPhoto(progress){
+  const frames=mediaChair.photoSequence,index=Math.round(progress*(frames.length-1));
+  const frame=frames[index];
+  filmRange.value=index;
+  if(index===shownPhoto)return;
+  const img=photoFrame.children[index];
+  // Hold the last crisp frame while a newly requested source decodes.
+  if(!img.complete){
+    img.onload=img.onerror=queueSeek;
+    return;
+  }
+  $('#photo-error').hidden=Boolean(img.naturalWidth);
+  if(!img.naturalWidth)return;
+  for(const child of photoFrame.children)child.hidden=child!==img;
+  shownPhoto=index;
+  $('#film-caption').textContent=frame.label;
+  $('#film-time').textContent=(index+1)+' / '+frames.length;
+  filmRange.setAttribute('aria-valuetext',frame.label+', photo '+(index+1)+' of '+frames.length);
+}
+
+function filmProgress(){
+  return Math.max(0,Math.min(1,filmScroll.scrollTop/Math.max(1,filmScroll.scrollHeight-filmScroll.clientHeight)));
+}
+function queueSeek(){
+  if(seekFrame)return;
+  seekFrame=requestAnimationFrame(()=>{
+    seekFrame=0;
+    if(filmDialog.open)syncPhoto(filmProgress());
+  });
+}
+function showPhotos(chair,trigger){
+  mediaChair=chair;filmTrigger=trigger;
+  $('#film-title').textContent=chair.name+' '+chair.model;
+  $('#film-model').href='#'+chair.slug+'/tour';
+  $('#showroom-film').hidden=chair.slug!=='truly';
+  $('#photo-error').hidden=true;
+  filmScroll.setAttribute('aria-label','Scroll through '+chair.name+' product photographs');
+  filmRange.max=chair.photoSequence.length-1;
+  filmScroll.style.setProperty('--media-pages',1+(chair.photoSequence.length-1)*.72);
+  $('#film-caption').textContent=chair.photoSequence[0].label;
+  $('#film-time').textContent='1 / '+chair.photoSequence.length;
+  buildPhotoSequence(chair);
+  filmDialog.showModal();filmScroll.scrollTop=0;filmRange.value=0;
+  filmScroll.focus({preventScroll:true});queueSeek();
+}
+function launchPhotos(chair,trigger){
+  history.replaceState(history.state,'','#'+chair.slug);
+  history.pushState({catalogueFilm:true},'','#'+chair.slug+'/photos');
+  showPhotos(chair,trigger);
+}
+function closeFilm(){
+  if(history.state?.catalogueFilm)history.back();
+  else{
+    history.replaceState(null,'','#'+mediaChair.slug);
+    filmDialog.close();
+    (filmTrigger?.isConnected?filmTrigger:$('#open-photos')).focus({preventScroll:true});
+  }
+}
+let itemOpener = null;
+function showItem(product, trigger) {
+  itemOpener = trigger;
+  $('#furniture-maker').textContent = product.manufacturer+' · '+family.label;
+  $('#furniture-title').textContent = product.name;
+  $('#furniture-model').textContent = product.model;
+  $('#furniture-description').textContent = product.description;
+  $('#furniture-photo').src = photo(product.cutout);
+  $('#furniture-photo').alt = product.alt;
+  const rows = product.specs.map(([label, value]) => {
+    const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = label;
+    dd.textContent = value;
+    row.append(dt, dd);
+    return row;
+  });
+  $('#furniture-specs').replaceChildren(...rows);
+  if (!itemDialog.open) itemDialog.showModal();
+  itemDialog.scrollTop = 0;
+  $('#close-furniture').focus({preventScroll:true});
+}
+function openItem(product, trigger) {
+  if (!family) { launchPhotos(product, trigger); return; }
+  history.replaceState(history.state,'','#'+product.slug);
+  history.pushState({furnitureDetail:true},'','#'+product.slug+'/details');
+  showItem(product, trigger);
+}
+function closeItem() {
+  if (history.state?.furnitureDetail) { history.back(); return; }
+  const key = location.hash.slice(1).split('/')[0];
+  history.replaceState(null,'','#'+key);
+  itemDialog.close();
+}
+$('#close-furniture').addEventListener('click', closeItem);
+itemDialog.addEventListener('cancel', event => { event.preventDefault(); closeItem(); });
+itemDialog.addEventListener('close', () => {
+  (itemOpener?.isConnected ? itemOpener : $('#open-photos')).focus({preventScroll:true});
+  schedule();
+});
+$('#open-photos').onclick=e=>openItem(collection[active],e.currentTarget);
+$('#close-film').onclick=closeFilm;
+filmDialog.addEventListener('cancel',e=>{e.preventDefault();closeFilm();});
+filmScroll.addEventListener('scroll',queueSeek,{passive:true});
+window.addEventListener('resize',()=>{if(filmDialog.open)queueSeek();});
+filmRange.addEventListener('input',()=>{
+  filmScroll.scrollTop=(filmScroll.scrollHeight-filmScroll.clientHeight)*Number(filmRange.value)/Number(filmRange.max);
+  queueSeek();
+});
+function enterModelTour(e){
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  openTour(filmDialog.open ? mediaChair : collection[navTarget ?? active], e.currentTarget);
+}
+$('#film-model').onclick=enterModelTour;
+if (!family) $('#nav-model').onclick=enterModelTour;
+$('#tour-customize').onclick=e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  if(dialog.open||history.state?.tourParent==='inspect'){returnFromTour();return;}
+  const tourOffset=$('#tour-host iframe').contentDocument?.scrollingElement?.scrollTop||0;
+  history.replaceState({...history.state,tourOffset},'',location.href);
+  history.pushState({fromChairTour:true},'',e.currentTarget.href);
+  route();
+};
+function route(event) {
+  if (family) {
+    const [slug, mode] = location.hash.slice(1).split('/');
+    const product = products.find(item => item.slug === slug);
+    if (itemDialog.open && mode !== 'details') itemDialog.close();
+    buildCollection('All', product?.slug);
+    if (product && mode === 'details') showItem(product, $('#open-photos'));
+    return;
+  }
+  if(filmDialog.open){
+    filmDialog.close();
+    if(location.hash==='#'+mediaChair.slug){
+      (filmTrigger?.isConnected?filmTrigger:$('#open-photos')).focus({preventScroll:true});schedule();return;
+    }
+  }
+  if(tourDialog.open){
+    const returning=location.href===tourParentURL;
+    dismissTour(returning);
+    if(returning)return;
+  }
+  const [slug,mode]=location.hash.slice(1).toLowerCase().split('/');
+  const chair=chairCatalogue.find(c=>c.slug===slug);
+  if(chair?.slug==='truly'&&mode==='film'){
+    location.replace($('#showroom-film').href);
+    return;
+  }
+  if(mode==='tour'&&chair?.tour){
+    const inPlace=collection[active]?.slug===chair.slug;
+    if(dialog.open&&(!inPlace||history.state?.tourParent!=='inspect'))dialog.close();
+    if(!inPlace)buildCollection('All',chair.slug);
+    const previous=event?.oldURL?new URL(event.oldURL):null;
+    const parentMounted=dialog.open||previous?.hash==='#'+chair.slug;
+    tourParentURL=inPlace&&parentMounted?previous?.href:null;
+    openTour(chair,dialog.open?$('#detail-tour'):$('#open-tour'),true);
+    return;
+  }
+  if(dialog.open)dialog.close();
+  buildCollection('All',chair?.slug);
+  if(chair&&mode==='photos'){
+    showPhotos(chair,$('#open-photos'));
+    if(history.state?.photoOffset)filmScroll.scrollTop=history.state.photoOffset;
+    if(event?.oldURL?.endsWith('/tour'))$('#film-model').focus({preventScroll:true});
+  }
+  if(chair&&mode==='inspect')openInspector(chair,$('#nav-model'));
+}
+for(const category of (family ? [] : ['All','Task','Collaborative','Conference'])){
+  button(category,()=>{const slug=collection[active]?.slug;buildCollection(category,slug);},$('#categories'));
+}
+$('#previous').onclick=()=>go((navTarget??active)-1,true);
+$('#next').onclick=()=>go((navTarget??active)+1,true);
+for(const event of ['wheel','touchstart']) window.addEventListener(event,()=>{navTarget=null;},{passive:true});
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('hashchange',route);
+reduce.addEventListener('change',()=>buildCollection(filter,collection[active]?.slug));
+stage.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('.orbit-panel')) return;
+  if (e.key==='ArrowRight'||e.key==='ArrowLeft') {e.preventDefault();go((navTarget??active)+(e.key==='ArrowRight'?1:-1),true);}
+});
+let down=null,suppressClick=false;
+lineup.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};suppressClick=false;});
+lineup.addEventListener('pointercancel',()=>{down=null;});
+lineup.addEventListener('pointerup',e=>{
+  if(down){
+    const dx=e.clientX-down.x,dy=e.clientY-down.y;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.35){suppressClick=true;go(active+(dx<0?1:-1),true);}
+    down=null;
+  }
+});
+function renderPhoto(i) {
+  photoIndex=i;
+  $('#detail-image').src=photo(inspected.images[i]);
+  $('#detail-image').alt=inspected.name+' '+inspected.model+' · '+inspected.views[i];
+  Array.from($('#views').children).forEach((el,n)=>el.setAttribute('aria-pressed',String(n===i)));
+  $('#hotspots').hidden=i!==0;
+}
+function describeSelection(index){
+  const option=inspected.parts[partIndex].options[index];
+  $('#sample').src=photo(option.image);$('#sample').alt=option.label+' from OM Seating';$('#sample-name').textContent=option.label;
+  Array.from($('.choices').children).forEach((el,n)=>el.setAttribute('aria-pressed',String(n===index)));
+}
+function chooseOption(index){
+  const cfg=configuration(inspected);cfg.indices[partIndex]=index;
+  matchGuestFeet(inspected,partIndex,index);persist(inspected);
+  describeSelection(index);renderQuote();showMode(true);
+}
+function choosePart(i) {
+  partIndex=i;
+  const group=inspected.parts[i];
+  for(const container of [$('.part-tabs'),$('#hotspots')]){
+    Array.from(container.children).forEach((el,n)=>el.setAttribute('aria-pressed',String(n===i)));
+  }
+  $('#group-label').textContent=group.label;
+  $('#part-note').textContent=group.note;
+  const choices=$('.choices');choices.replaceChildren();
+  group.options.forEach((o,n)=>button(o.label+priceLabel(o),()=>chooseOption(n),choices));
+  describeSelection(configuration(inspected).indices[i]);
+}
+function openInspector(chair,trigger) {
+  inspected=chair;opener=trigger;
+  $('#quantity').value=configuration(chair).quantity;$('#quote-details').open=false;
+  $('#detail-title').textContent=chair.name+' '+chair.model;
+  $('#spec').href=chair.source;$('#film').hidden=chair.slug!=='truly';
+  $('#detail-tour').hidden=!chair.tour;
+  $('#blender-download').hidden=chair.slug!=='truly';
+  const tabs=$('.part-tabs'),spots=$('#hotspots'),views=$('#views');
+  tabs.replaceChildren();spots.replaceChildren();views.replaceChildren();
+  chair.parts.forEach((part,i)=>{
+    button(part.label,()=>choosePart(i),tabs);
+    const spot=button('+',()=>choosePart(i),spots);
+    spot.className='hotspot';spot.setAttribute('aria-label','Inspect '+part.label);spot.title=part.label;
+    spot.style.left=part.point[0]*100+'%';spot.style.top=part.point[1]*100+'%';
+  });
+  chair.views.forEach((label,i)=>button(label,()=>renderPhoto(i),views));
+  renderPhoto(0);choosePart(0);renderQuote();dialog.showModal();showMode(true);dialog.scrollTop=0;$('#close-detail').focus({preventScroll:true});
+}
+$('#open-detail').onclick=e=>openInspector(collection[active],e.currentTarget);
+$('#close-detail').onclick=()=>dialog.close();
+dialog.addEventListener('click',e=>{
+  if(e.target!==dialog) return;
+  const r=dialog.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close();
+});
+dialog.addEventListener('close',()=>{
+  syncDesignFilm();
+  if(dialog.open||filmDialog.open||tourDialog.open)return;
+  if(location.hash.endsWith('/inspect')&&(history.state?.fromChairTour||history.state?.fromChairFilm)){
+    history.back();return;
+  }
+  if(!paused&&collection[active]?.slug===inspected.slug)setPaused(true);
+  else if(paused)mountModel($('#gallery-orbit'),collection[active]);else viewer?.detach();
+  if(location.hash.endsWith('/inspect')&&!dialog.open) history.replaceState(null,'','#'+inspected.slug);
+  opener?.focus({preventScroll:true});schedule();
+});
+route();
+window.addEventListener('pageshow',schedule);

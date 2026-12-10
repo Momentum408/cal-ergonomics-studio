@@ -1,0 +1,210 @@
+(() => {
+  const chapter = document.getElementById('office-chapter');
+  const stage = chapter.querySelector('.sky-sticky');
+  const hero = chapter.querySelector('.hero');
+  const picker = chapter.querySelector('.picker');
+  new ResizeObserver(() => stage.style.setProperty('--picker-height', picker.offsetHeight + 'px')).observe(picker);
+  const phoneLandscape = matchMedia('(orientation: landscape) and (max-height: 520px) and (pointer: coarse)');
+  const canvas = document.getElementById('sky-canvas');
+  const ctx = canvas.getContext('2d', {alpha: false});
+  if (!ctx) return;
+  const video = document.getElementById('sky-film');
+  const cover = document.getElementById('hero-image');
+  const intro = hero.querySelector('.intro');
+  const shade = hero.querySelector('.shade');
+  const caption = hero.querySelector('.sky-caption');
+  const beat = document.getElementById('sky-beat');
+  const meter = hero.querySelector('.sky-meter i');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const { duration, fps, frames } = officeFilm;
+  const last = duration * fps - 1;
+  const stills = new Map();
+  let raf = 0, pendingFrame = null, decodedFrame = -1, paintedFrame = -1;
+  let videoFailed = false, lastDescription = '', lastSource = '';
+  const clamp = (x, low=0, high=1) => Math.max(low, Math.min(high, x));
+  const ease = x => x*x*(3-2*x);
+  function schedule() { if (!raf) raf = requestAnimationFrame(render); }
+
+  function place(image, frame, source) {
+    const time = frame / fps;
+    const shotTime = officeFilm.sourceTime(frame);
+    const entry = frames[officeFilm.indexAt(time)];
+    const w = image.videoWidth || image.naturalWidth, h = image.videoHeight || image.naturalHeight;
+    if (!w || !h) return;
+    const cw=canvas.width, ch=canvas.height;
+    // Keep the wide composition visible as the shot reveals the chair callouts and closing logo.
+    const coverScale = Math.max(cw/w, ch/h), fitScale = Math.min(cw/w, ch/h);
+    const titleOpening = motionEnabled() && shotTime < 4;
+    const titleFit = titleOpening ? 1 - ease(clamp((shotTime - 2.6) / 1.4)) : 0;
+    const detailFit = reduced.matches ? (shotTime >= 6 ? 1 : 0) : ease(clamp((shotTime - 5) / 1));
+    const blend = Math.max(titleFit, detailFit);
+    // A portrait edit has its own framing. Keep its title and end mark inside
+    // their safe area even on extra-tall phones or with the browser chrome open.
+    const portrait = w < h;
+    const scale = (portrait || officeFilm.portrait.matches || phoneLandscape.matches) ? fitScale : coverScale + (fitScale - coverScale) * blend;
+    ctx.fillStyle = titleOpening ? '#0a0b09' : '#19211b';
+    ctx.fillRect(0, 0, cw, ch);
+    const dw = w * scale, dh = h * scale, left = (cw - dw) / 2, top = (ch - dh) / 2;
+    // Fit the dedicated phone composition without stretching or cropping it.
+    // The canvas background stays solid in any unused screen area.
+    ctx.drawImage(image, left, top, dw, dh);
+    canvas.hidden=false;
+    canvas.dataset.shot=entry.key;canvas.dataset.sample=String(frame);canvas.dataset.time=time.toFixed(3);
+    canvas.dataset.source=source;
+    paintedFrame=frame;lastSource=source;
+    const description = !motionEnabled() && entry.key === 'entrance' ? officeFilm.stillEntranceAlt : entry.alt;
+    if (lastDescription!==description) {
+      canvas.setAttribute('aria-label',description);lastDescription=description;
+    }
+    const progress=frame/last;
+    const copyOpacity = motionEnabled() ? ease(clamp((shotTime - 4) / .5)) : 1;
+    const opacity = motionEnabled() ? 1 - ease(clamp((shotTime - 6) / (20 / 24))) : 1 - ease(clamp(progress / .09));
+    hero.style.setProperty('--office-copy-opacity', String(copyOpacity));
+    intro.style.opacity=opacity;shade.style.opacity=opacity*copyOpacity;
+    intro.inert=opacity<.04;intro.style.visibility=intro.inert?'hidden':'';
+    caption.hidden = opacity > .04 || titleOpening || entry.key === 'logo';
+    if (beat.textContent !== entry.title) beat.textContent = entry.title;
+    meter.style.transform='scaleX('+progress+')';
+  }
+  function paintStill(frame) {
+    const shot=frames[officeFilm.indexAt(frame/fps)].key;
+    if (shot==='entrance' && motionEnabled()) {
+      if (cover.complete && cover.naturalWidth) place(cover,frame,'poster');
+      return;
+    }
+    const key=shot==='entrance' ? 'entrance-still' : shot;
+    const url = new URL(key + '.webp', officeFilm.base).href;
+    let image=stills.get(url);
+    if (!image) {
+      image=new Image();image.decoding='async';image.onload=schedule;
+      image.src=url;stills.set(url,image);
+    }
+    if (image.complete && image.naturalWidth) place(image,frame,shot==='entrance' ? 'poster' : 'still');
+  }
+  let detachFilm;
+  let position = 0, previousTick = 0;
+  const actions = chapter.querySelector('.film-actions');
+  const motionEnabled = () => chapter.dataset.activeSpace === 'corporate' &&
+    !reduced.matches && !navigator.connection?.saveData && !videoFailed;
+  function setPosition(fraction) {
+    position = fraction;
+    const start = scrollY + chapter.getBoundingClientRect().top - (parseFloat(getComputedStyle(stage).top) || 0);
+    scrollTo({top: start + fraction * (chapter.offsetHeight - stage.offsetHeight), behavior:'instant'});
+    schedule();
+  }
+  const playback = officePlayback({
+    video, button:actions.querySelector('.film-toggle'), restartButton:actions.querySelector('.film-restart'),
+    enabled:motionEnabled, setPosition, schedule
+  });
+  let frameCallback = null;
+  function presentVideoFrame(now, metadata) {
+    frameCallback = null;
+    if (!playback.playing || !motionEnabled()) return;
+    if (video.readyState >= 2 && !video.seeking) {
+      const frame = Math.min(last, Math.round(metadata.mediaTime * fps));
+      place(video, frame, 'film');
+      decodedFrame = frame;
+    }
+    frameCallback = video.requestVideoFrameCallback(presentVideoFrame);
+  }
+  function render() {
+    raf=0;
+    const now = performance.now(), elapsed = previousTick ? now - previousTick : 16;
+    previousTick = now;
+    actions.hidden = !motionEnabled();
+    if (chapter.dataset.activeSpace!=='corporate') {
+      canvas.hidden=true;caption.hidden=true;intro.inert=false;intro.style.opacity='';
+      intro.style.visibility='';shade.style.opacity='';paintedFrame=-1;meter.style.transform='scaleX(0)';
+      return;
+    }
+    const top=parseFloat(getComputedStyle(stage).top)||0;
+    const distance=Math.max(1,chapter.offsetHeight-stage.offsetHeight);
+    const scrolled=top-chapter.getBoundingClientRect().top;
+    // Sticky offsets can fall between CSS pixels on mobile.
+    const progress=scrolled <= 1.5 ? 0 : scrolled >= distance-1.5 ? 1 : clamp(scrolled/distance);
+
+    const ratio=Math.min(devicePixelRatio||1,3840/hero.clientWidth,3840/hero.clientHeight);
+    const w=Math.round(hero.clientWidth*ratio),h=Math.round(hero.clientHeight*ratio);
+    if (!w||!h) return;
+    if (canvas.width!==w || canvas.height!==h) {
+      canvas.width=w;canvas.height=h;paintedFrame=-1;
+    }
+    if (!reduced.matches && !navigator.connection?.saveData && !videoFailed && !detachFilm) {
+      detachFilm = officeFilm.attach(video, () => { playback.stop(false); videoFailed=true; paintedFrame=-1; schedule(); }, {widescreen: true});
+    }
+    if (playback.playing) {
+      position = playback.fraction();
+      // Composite the decoded picture and its overlays on the same presentation tick.
+      if (video.requestVideoFrameCallback) {
+        if (frameCallback === null) frameCallback = video.requestVideoFrameCallback(presentVideoFrame);
+        return;
+      }
+      const frame = Math.min(last, Math.floor(video.currentTime * fps));
+      if (video.readyState >= 2 && !video.seeking && (frame !== paintedFrame || lastSource !== 'film')) {
+        place(video, frame, 'film');
+        decodedFrame = frame;
+      }
+      schedule();
+      return;
+    }
+    if (frameCallback !== null) {
+      video.cancelVideoFrameCallback(frameCallback);
+      frameCallback = null;
+    }
+    position = motionEnabled() && stage.getBoundingClientRect().bottom > 0
+      ? easeOfficeProgress(position, progress, elapsed) : progress;
+    if (position !== progress) schedule();
+    const frame = Math.min(last, Math.round(position * last));
+    if (reduced.matches || navigator.connection?.saveData || videoFailed) {
+      if (frame!==paintedFrame || lastSource==='film') paintStill(frame);
+      return;
+    }
+    // A seek already in flight can finish after the visitor reverses direction.
+    const between = decodedFrame >= Math.min(frame, paintedFrame) && decodedFrame <= Math.max(frame, paintedFrame);
+    if (decodedFrame >= 0 && video.readyState >= 2 && !video.seeking &&
+        (lastSource !== 'film' || (decodedFrame !== paintedFrame && between))) {
+      place(video,decodedFrame,'film');
+    }
+    if (video.readyState>=2 && !video.seeking && pendingFrame===null && decodedFrame!==frame) {
+      pendingFrame=frame;
+      video.currentTime=(frame+.4)/fps;
+    }
+    if (decodedFrame<0 && frame!==paintedFrame) paintStill(frame);
+  }
+  video.addEventListener('seeked',()=>{
+    if (pendingFrame!==null) decodedFrame=pendingFrame;
+    pendingFrame=null;schedule();
+  });
+  for(const event of ['loadedmetadata','loadeddata','canplay']) video.addEventListener(event,schedule);
+  video.addEventListener('emptied',()=>{pendingFrame=null;decodedFrame=-1;paintedFrame=-1;schedule();});
+  cover.addEventListener('load',()=>{if(lastSource==='poster')paintedFrame=-1;schedule();});
+  function jumpTo(seconds) {
+    playback.stop(false);
+    setPosition(seconds / duration);
+  }
+  document.getElementById('explore').addEventListener('click',event=>{
+    if (chapter.dataset.activeSpace!=='corporate'||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
+    event.preventDefault();jumpTo(officeFilm.frames.find(frame => frame.key === 'details').time);
+  });
+  for (const link of document.querySelectorAll('a[href="#space-picker"]')) {
+    link.addEventListener('click',event=>{
+      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();jumpTo(0);document.getElementById('space-picker').focus({preventScroll:true});
+    });
+  }
+  chapter.dataset.scrollReady='';
+  chapter.addEventListener('spacechange',()=>{playback.stop(false); position=0; paintedFrame=-1; cancelAnimationFrame(raf); render();});
+  for (const link of chapter.querySelectorAll('a[href="#tech-office"]')) {
+    link.addEventListener('click', () => playback.stop(false));
+  }
+  reduced.addEventListener('change',()=>{
+    if (reduced.matches) playback.stop(false);
+    if (reduced.matches && detachFilm) { detachFilm(); detachFilm=null; }
+    paintedFrame=-1;schedule();
+  });
+  officeFilm.portrait.addEventListener('change', () => { paintedFrame=-1; schedule(); });
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('pageshow',schedule);
+  new ResizeObserver(schedule).observe(hero);
+  schedule();
+})();

@@ -1,0 +1,39 @@
+.showroom-header { border-bottom: 1px solid var(--line); }
+.showroom-header [aria-current="page"] { text-decoration: underline; text-underline-offset: .4em; }
+#showroom { max-width: 100rem; margin: auto; padding: 0 var(--pad) 2.5rem; }
+.showroom-title { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: clamp(1.8rem, 4vw, 4.2rem) 0 1.5rem; }
+.showroom-title h1 { font: 400 clamp(3rem, 7vw, 7rem)/.96 "Instrument Serif", Georgia, serif; letter-spacing: -.045em; margin: 0; }
+.showroom-title em { font-weight: 400; }
+.visit-link, .catalogue-link { font-size: 1rem; }
+.chair-study { margin: 0; }
+.screening { width: 100%; max-width: 60rem; margin-inline: auto; background: #795e49; }
+.screening video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+.chair-caption { display: grid; grid-template-columns: 1fr minmax(16rem, 24rem) auto; align-items: center; gap: 2rem; padding: 1.5rem 0 2rem; }
+.maker { margin: 0 0 .3rem; font-size: .9rem; }
+.chair-caption h2, .visit h2 { font: 400 clamp(2.4rem, 4.3vw, 4rem)/1 "Instrument Serif", Georgia, serif; letter-spacing: -.035em; margin: 0; }
+#chair-description { margin: 0; font-size: 1rem; line-height: 1.5; }
+.catalogue-link { justify-self: end; }
+.visit { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 2rem 0 .8rem; border-top: 1px solid var(--line); }
+.visit h2 { font-size: clamp(2rem, 3vw, 3.2rem); }
+.visit p, .visit address { font: inherit; line-height: 1.5; margin: 0; }
+.visit .project { text-decoration: none; }
+@media (min-width: 960px) {
+  .chair-study { display: grid; grid-template-columns: minmax(0, 3fr) minmax(14rem, 1fr); align-items: center; gap: clamp(2rem, 4vw, 5rem); padding-bottom: 2rem; }
+  .chair-caption { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; padding: 0; }
+}
+@media (max-width: 700px) {
+  .showroom-header { height: auto; flex-direction: column; align-items: start; gap: .65rem; padding-block: .85rem; }
+  .showroom-header nav { width: 100%; justify-content: space-between; gap: .6rem; font-size: .9rem; }
+  .showroom-title { padding-block: 1.6rem 1.1rem; }
+  .chair-caption { grid-template-columns: 1fr auto; gap: .8rem; align-items: end; }
+  #chair-description { grid-row: 2; grid-column: 1 / -1; }
+  .visit { display: grid; grid-template-columns: 1fr; justify-items: start; gap: .85rem; }
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  .showroom-title { padding-block: 1.05rem .9rem; gap: .6rem; }
+  .showroom-title h1 { font-size: clamp(2.55rem, 10vw, 4rem); }
+  .screening { width: calc(100% + 2 * var(--pad)); margin-inline: calc(-1 * var(--pad)); }
+  .screening video { width: 100%; height: auto; aspect-ratio: 4 / 5; }
+  .chair-caption { padding-top: 1rem; }
+}

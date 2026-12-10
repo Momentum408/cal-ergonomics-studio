@@ -1,0 +1,36 @@
+.spaces-header { border-bottom: 1px solid var(--line); }
+.spaces-header [aria-current="page"] { text-decoration: underline; text-underline-offset: .4em; }
+#spaces { max-width: 100rem; padding: 0 var(--pad) 3rem; margin: auto; }
+#spaces h1 { font: 400 clamp(3.4rem, 7vw, 7rem)/1 "Instrument Serif", Georgia, serif; letter-spacing: -.045em; margin: clamp(2rem, 4vw, 4rem) 0 1.5rem; }
+#spaces h1 em { font-weight: 400; }
+#spaces article { scroll-margin-top: 1rem; }
+.featured-sectors { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; }
+.featured-sectors img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; display: block; }
+#spaces h2 { font: 400 clamp(2rem, 3.5vw, 3.5rem)/1.05 "Instrument Serif", Georgia, serif; letter-spacing: -.03em; }
+.featured-sectors h2 { margin: .8rem 0 .3rem; }
+#spaces p { max-width: 54ch; margin: .5rem 0 .75rem; line-height: 1.5; }
+.sector-list { margin-top: 3rem; }
+.sector-list article { display: grid; grid-template-columns: 1.25fr 1.25fr .7fr; align-items: baseline; gap: 1.5rem; padding-block: 1.3rem; border-top: 1px solid var(--line); }
+.sector-list h2 { margin: 0; }
+.sector-list a { justify-self: end; }
+@media (max-width:700px) {
+  .spaces-header { height: auto; flex-direction: column; align-items: start; gap: .65rem; padding-block: .85rem; }
+  .spaces-header nav { width: 100%; justify-content: space-between; gap: .6rem; font-size: .9rem; }
+  .featured-sectors { grid-template-columns: 1fr; gap: 1.75rem; }
+  .sector-list article { display: block; }
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  #spaces h1 { margin: 1.2rem 0; }
+  .featured-sectors { grid-template-columns: 1fr; gap: 2rem; }
+  .featured-sectors img {
+    width: calc(100% + 2 * var(--pad));
+    margin-inline: calc(-1 * var(--pad));
+    aspect-ratio: auto;
+    height: min(64svh, 114vw);
+  }
+  #corporate img { object-position: 55% center; }
+  #healthcare img { object-position: 83% center; }
+  #labs img { object-position: 73% center; }
+  #education img { object-position: 49% center; }
+}

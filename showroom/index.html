@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="description" content="View the OM Seating Truly chair from the front, side and rear, and plan a visit to the Cal Ergonomics showroom in Cupertino.">
+  <title>Cupertino showroom · Cal Ergonomics</title>
+  <link rel="stylesheet" href="../homepage.css">
+  <link rel="stylesheet" href="showroom.css?v=mobile-gallery">
+</head>
+<body>
+  <a class="skip" href="#showroom">Skip to the showroom</a>
+  <header class="showroom-header">
+    <a class="brand" href="../index.html">Cal <strong>Ergonomics</strong></a>
+    <nav aria-label="Main navigation">
+      <a href="../spaces/index.html">Business spaces</a>
+      <a href="../catalogue/index.html">Product catalogue</a><a href="../catalogue/index.html#truly/tour">3D model</a>
+      <a href="index.html" aria-current="page">Showroom</a>
+    </nav>
+  </header>
+  <main id="showroom">
+    <div class="showroom-title">
+      <h1>Cupertino <em>showroom</em></h1>
+      <a class="visit-link" href="#visit">Plan a visit</a>
+    </div>
+    <section id="chair-film" class="chair-study" aria-labelledby="chair-title">
+      <div class="screening">
+        <video controls playsinline muted preload="metadata" width="1920" height="1080"
+               poster="truly-poster.webp" aria-label="Truly chair showroom film, 20 seconds, silent"
+               aria-describedby="chair-description">
+          <source media="(max-width: 900px) and (orientation: portrait)" src="truly-showroom-mobile.mp4?v=steady" type="video/mp4">
+          <source src="truly-showroom.mp4?v=steady" type="video/mp4">
+          <a href="truly-showroom.mp4?v=steady">Watch the chair film</a>
+        </video>
+      </div>
+      <div class="chair-caption">
+        <div><p class="maker">OM Seating · TY64a8</p><h2 id="chair-title">Truly.</h2></div>
+        <p id="chair-description">The camera circles the turquoise shell and polished frame, then returns to a front three-quarter view.</p>
+        <a class="catalogue-link" href="../catalogue/index.html#truly/inspect">Explore this chair</a>
+      </div>
+    </section>
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <h2 id="visit-title">Visit in person</h2>
+      <address>21730 Stevens Creek Blvd, Suite 103<br>Cupertino, CA 95014</address>
+      <p>Monday–Friday<br>9 am–5 pm</p>
+      <a class="project" href="https://cal-ergonomics.com/showroom/#showroom-form">Book a showroom visit</a>
+    </section>
+  </main>
+  <script>
+    const film = document.querySelector('.screening video');
+    const format = matchMedia(film.querySelector('source[media]').media);
+    function setPoster() {
+      film.poster = format.matches ? 'truly-poster-mobile.webp' : 'truly-poster.webp';
+    }
+    setPoster();
+    format.addEventListener('change', () => {
+      const time = film.currentTime;
+      const playing = !film.paused;
+      setPoster();
+      film.addEventListener('loadedmetadata', () => {
+        film.currentTime = Math.min(time, film.duration);
+        if (playing) film.play().catch(() => {});
+      }, { once: true });
+      film.load();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f7f1">
+  <title>Cal Ergonomics · Explore spaces</title>
+  <link rel="stylesheet" href="homepage.css?v=mobile-wide">
+  <link rel="stylesheet" href="corporate/chapter.css?v=office-fit">
+  <link rel="preload" as="image" media="(orientation: landscape), (min-width: 901px)" href="tech-office-film-v19/entrance.webp" imagesrcset="tech-office-film-v19/entrance-small.webp 1080w, tech-office-film-v19/entrance.webp 3840w" imagesizes="100vw">
+  <link rel="preload" as="image" media="(max-width: 900px) and (orientation: portrait)" href="tech-office-film-v19/entrance-small.webp">
+</head>
+<body>
+  <a class="skip" href="#space-picker">Choose a space</a>
+  <header>
+    <a class="brand" href="#top" aria-label="Cal Ergonomics home">Cal <strong>Ergonomics</strong></a>
+    <nav aria-label="Main navigation">
+      <a class="wide" href="spaces/index.html">Business spaces</a>
+      <a class="wide" href="catalogue/index.html">Product catalogue</a><a class="wide" href="catalogue/index.html#truly/tour">3D model</a>
+      <a class="wide" href="showroom/index.html">Showroom</a>
+      <button class="plain wide" data-directory="manufacturers">Manufacturers</button>
+      <button class="plain narrow" data-directory="all">Menu</button>
+      <a class="project" href="https://cal-ergonomics.com/start-a-project/">Start a project <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="top">
+    <div id="office-chapter" class="sky-journey" data-active-space="corporate"><div class="sky-sticky">
+    <div class="stage-heading office-title"><h2 class="scene-title" id="chapter-title"><span>Corporate &amp; Technology</span></h2></div>
+    <section class="hero" id="room-view" aria-labelledby="headline">
+      <picture class="hero-picture"><source id="phone-cover" media="(max-width: 900px) and (orientation: portrait)" srcset="tech-office-film-v19/entrance-small.webp"><img class="hero-image" id="hero-image" src="tech-office-film-v19/entrance.webp" srcset="tech-office-film-v19/entrance-small.webp 1080w, tech-office-film-v19/entrance.webp 3840w" sizes="100vw" alt="“Comfort, engineered for performance.” appears over the sunlit glass atrium, then dissolves into particles." fetchpriority="high"></picture>
+      <video id="sky-film" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <canvas id="sky-canvas" role="img" aria-label="“Comfort, engineered for performance.” appears over the sunlit glass atrium, then dissolves into particles." hidden></canvas>
+      <div class="shade"></div>
+      <div class="intro">
+        <h1 id="headline">What space are<br>you <em>furnishing?</em></h1>
+        <p>Commercial furniture for designers, dealers and facilities teams.</p>
+        <div class="actions"><a id="explore" href="#office-chapter">Scroll into the office <span aria-hidden="true">↗</span></a><a class="office-surface-link" href="#tech-office">Explore the furniture <span aria-hidden="true">↓</span></a><a id="esd" href="spaces/index.html#esd" hidden>Explore ESD <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="film-actions" hidden>
+        <button type="button" class="film-restart" aria-controls="sky-film" aria-label="Play from beginning" title="Play from beginning"></button>
+        <button type="button" class="film-toggle" aria-controls="sky-film" aria-label="Play film" title="Play film"></button>
+      </div>
+      <div class="sky-caption" hidden><div><p id="sky-beat"></p></div><a href="#tech-office" class="skip-film">View furniture ↓</a></div>
+      <div class="sky-meter" aria-hidden="true"><i></i></div>
+    </section>
+    <section class="picker" id="space-picker" tabindex="-1" aria-labelledby="choose-title">
+      <div class="picker-top"><h2 id="choose-title">Choose your space</h2><button class="plain text-link" data-directory="spaces">View all spaces <span aria-hidden="true">↗</span></button></div>
+      <div class="choices" role="group" aria-label="Featured spaces">
+        <button class="choice" data-space="corporate" aria-pressed="true" aria-controls="room-view"><img src="tech-office-film-v19/thumb.webp" alt="" width="96" height="64"><span>Corporate &amp; Technology</span></button>
+        <button class="choice" data-space="healthcare" aria-pressed="false" aria-controls="room-view"><img src="assets/healthcare-thumb.webp" alt="" width="96" height="64"><span>Healthcare</span></button>
+        <button class="choice" data-space="labs" aria-pressed="false" aria-controls="room-view"><img src="assets/labs-thumb.webp" alt="" width="96" height="64"><span>Laboratories &amp; Technical / ESD</span></button>
+        <button class="choice" data-space="education" aria-pressed="false" aria-controls="room-view"><img src="assets/education-thumb.webp" alt="" width="96" height="64"><span>Education</span></button>
+      </div>
+      <p id="selection-status" class="sr-only" aria-live="polite"></p>
+    </section>
+    </div></div>
+    <section id="tech-office" aria-labelledby="tech-office-title">
+      <h2 id="tech-office-title">View our interactive tech office.</h2>
+      <office-furniture-room>
+        <template shadowrootmode="open">
+          <link rel="stylesheet" href="office-surface/room.css?v=golden-hour">
+<div class="guide"><p id="room-hint">Swipe to reveal the furniture names. Tap a piece in the photo to open its catalogue.</p><button type="button" id="all-labels">Show all labels</button></div>
+<div class="room" id="swipe-room">
+  <img class="scene" src="office-surface/office.webp?v=golden-hour" width="1600" height="900" alt="Golden-hour sunlight enters the tech office from the left, lighting lounge seating and a table on the left, central cubicles, turquoise chairs and two booths on the right." loading="lazy" decoding="async" draggable="false">
+  <video class="occupied-room" width="1600" height="900" poster="office-surface/office-occupied.webp?v=golden-hour" data-src="office-surface/office-occupied.mp4?v=golden-hour" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <svg class="hit-map" viewBox="0 0 1100 619" preserveAspectRatio="none" role="group" aria-label="Furniture catalogue links" aria-describedby="room-hint"><defs>
+    <linearGradient id="glass-rim" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#f6fffb"/><stop offset=".28" stop-color="#9ef1df"/><stop offset=".5" stop-color="#fff9d8"/><stop offset=".74" stop-color="#54a99f"/><stop offset="1" stop-color="#e8fff9"/>
+    </linearGradient>
+    <radialGradient id="glass-pool" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="126">
+      <stop stop-color="#f3fff9" stop-opacity=".32"/><stop offset=".35" stop-color="#befff1" stop-opacity=".21"/><stop offset=".74" stop-color="#81ddd2" stop-opacity=".11"/><stop offset="1" stop-color="#8ad8c8" stop-opacity=".06"/>
+    </radialGradient>
+    <linearGradient id="glass-sweep" x1="0" y1="0" x2=".94" y2=".28" gradientTransform="translate(-1.35 0)">
+      <stop offset=".23" stop-color="#cbfff0" stop-opacity="0"/><stop offset=".44" stop-color="#a5ece7" stop-opacity=".10"/><stop offset=".52" stop-color="#fffff3" stop-opacity=".46"/><stop offset=".56" stop-color="#d8fff7" stop-opacity=".20"/><stop offset=".68" stop-color="#b7f1ed" stop-opacity="0"/>
+      <animateTransform id="sweep-motion" attributeName="gradientTransform" type="translate" from="-1.35 0" to="1.35 0" begin="indefinite" dur=".82s" fill="freeze"/>
+    </linearGradient>
+  </defs><a class="furniture" data-item="cubicle" href="catalogue/index.html?category=cubicles" aria-label="Browse Sunline Office cubicles in the Cal Ergonomics catalogue"><title>Cubicles · Sunline Office</title><path id="outline-cubicle-1" class="shape" d="M190 197L327 196 365 201 407 200 413 173 595 186 596 155 743 178 744 237 703 244 681 339 646 344 634 366 596 374 595 335 560 326 518 324 509 354 447 357 435 342 432 293 227 294 225 338 192 344Z"/></a><a class="furniture" data-item="pod" href="catalogue/index.html?category=booths" aria-label="Browse Sunline Office booths in the Cal Ergonomics catalogue"><title>Booths · Sunline Office</title><path id="outline-pod-1" class="shape" d="M790 121Q792 113 801 112L900 105Q911 105 917 119L917 356Q915 369 903 370L808 365 809 247 803 240 790 241Z"/><path id="outline-pod-2" class="shape" d="M919 117Q919 105 929 102L1048 92Q1058 91 1068 98L1090 112 1090 357 1062 377Q1059 381 1046 380L930 371Q920 370 920 358Z"/></a><a class="furniture" data-item="lounge" href="catalogue/index.html?category=lounge" aria-label="Browse Flexxform lounge seating in the Cal Ergonomics catalogue"><title>Lounge seating · Flexxform</title><path id="outline-lounge-1" class="shape" d="M18 314L167 304 187 365 239 365Q259 368 260 391L262 441 245 458 175 504 30 503 15 499Z"/><path id="outline-lounge-2" class="shape" d="M221 301L422 296 430 348Q444 351 446 359L446 382 356 381 292 394 290 410 269 430 263 428 261 383 239 367 224 364Z"/></a><a class="furniture" data-item="table" href="catalogue/index.html?category=tables" aria-label="Browse Simii Design tables in the Cal Ergonomics catalogue"><title>Tables · Simii Design</title><path id="outline-table-1" class="shape" d="M291 400Q302 383 398 384Q496 380 532 398Q543 412 468 421L519 416 518 482 507 484 509 419 413 425 411 514 401 516 400 426 318 418 317 486 308 486 309 416Q291 412 291 402Z"/></a><a class="furniture" data-item="chair" href="catalogue/index.html#truly" aria-label="Browse OM Seating chairs in the Cal Ergonomics catalogue"><title>Chairs · OM Seating</title><path id="outline-chair-1" class="shape" d="M709 246Q712 242 722 243L797 244Q810 243 809 255L795 352 809 352 812 357 805 363 804 421 792 431 772 441 745 448 737 458 736 492 771 507 827 529 838 537 841 547 833 556 824 555 817 542 750 519 740 516 740 550 745 558 744 572 738 578 729 576 722 566 723 558 729 545 726 519 685 519 677 528 670 527 668 524 643 537 642 548 634 553 625 550 623 541 631 528 672 510 717 491 719 461 710 450 668 442 652 436 635 425 631 411 633 397 647 382 645 356 634 354 631 348 636 343 665 343 671 349 665 354 662 380 678 377Z"/><path id="outline-chair-2" class="shape" d="M555 248Q555 245 563 245L588 246 587 285 581 306 571 315 566 318 564 345 581 353 583 358 577 359 560 352 555 359 549 360 551 353 526 363 521 363 521 358 551 346 552 321 542 318 535 314 538 307 546 304Z"/></a><path id="item-sheen" aria-hidden="true" pointer-events="none" fill="url(#glass-sweep)"/></svg>
+  <div class="diagram" aria-hidden="true">
+    <svg class="leaders" viewBox="0 0 1100 619" preserveAspectRatio="none" aria-hidden="true"><path d="M675 213 L742 310"/><circle cx="742" cy="310" r="4.5"/><path d="M353 501 L405 402"/><circle cx="405" cy="402" r="4.5"/><path d="M70 277 L133 367"/><circle cx="133" cy="367" r="4.5"/><path d="M337 90 L446 256"/><circle cx="446" cy="256" r="4.5"/><path d="M901 58 L997 211"/><circle cx="997" cy="211" r="4.5"/></svg>
+    <a class="label chair" data-outline="outline-chair-1" style="--x:58%; --y:30%" href="catalogue/index.html#truly" tabindex="-1" aria-label="Browse OM Seating chairs in the Cal Ergonomics catalogue"><strong>OM Seating</strong><span>Chairs</span></a><a class="label table" data-outline="outline-table-1" style="--x:28%; --y:79%" href="catalogue/index.html?category=tables" tabindex="-1" aria-label="Browse Simii Design tables in the Cal Ergonomics catalogue"><strong>Simii Design</strong><span>Tables</span></a><a class="label lounge" data-outline="outline-lounge-1" style="--x:2%; --y:41%" href="catalogue/index.html?category=lounge" tabindex="-1" aria-label="Browse Flexxform lounge seating in the Cal Ergonomics catalogue"><strong>Flexxform</strong><span>Lounge seating</span></a><a class="label cubicle" data-outline="outline-cubicle-1" style="--x:26%; --y:10%" href="catalogue/index.html?category=cubicles" tabindex="-1" aria-label="Browse Sunline Office cubicles in the Cal Ergonomics catalogue"><strong>Sunline Office</strong><span>Cubicles</span></a><a class="label pod" data-outline="outline-pod-2" style="--x:77%; --y:5%" href="catalogue/index.html?category=booths" tabindex="-1" aria-label="Browse Sunline Office booths in the Cal Ergonomics catalogue"><strong>Sunline Office</strong><span>Booths</span></a>
+  </div>
+  <svg class="waterline" viewBox="0 0 40 600" preserveAspectRatio="none" aria-hidden="true">
+  <defs><linearGradient id="water-light" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#7caaa1" stop-opacity="0"/><stop offset=".48" stop-color="#edf9fa" stop-opacity=".48"/><stop offset="1" stop-color="#c4e2dc" stop-opacity="0"/></linearGradient></defs>
+  <path d="M16 -4 C35 76 4 148 18 226 S34 364 17 441 S11 548 22 604 L31 604 C20 547 18 527 26 461 S41 335 27 234 S34 71 24 -4 Z" fill="url(#water-light)"/>
+  <path d="M21 -4 C36 73 7 150 22 228 S36 356 21 443 S15 545 26 604" fill="none" stroke="#fff" stroke-opacity=".67" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+</svg>
+<div class="photo-glass" aria-hidden="true"><span class="lens"></span><span class="ripple"></span></div>
+  <div class="handle" tabindex="0" role="slider" aria-label="Reveal the catalogue photo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent catalogue photo revealed" aria-orientation="horizontal"><svg width="30" height="20" viewBox="0 0 30 20" fill="none" aria-hidden="true"><path d="m9 5-5 5 5 5m12-10 5 5-5 5M15 3v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div>
+<nav class="categories" aria-label="Browse the room’s product catalogues"><a href="catalogue/index.html#truly" aria-label="Browse OM Seating chairs in the Cal Ergonomics catalogue">Chairs</a><a href="catalogue/index.html?category=tables" aria-label="Browse Simii Design tables in the Cal Ergonomics catalogue">Tables</a><a href="catalogue/index.html?category=lounge" aria-label="Browse Flexxform lounge seating in the Cal Ergonomics catalogue">Lounge seating</a><a href="catalogue/index.html?category=cubicles" aria-label="Browse Sunline Office cubicles in the Cal Ergonomics catalogue">Cubicles</a><a href="catalogue/index.html?category=booths" aria-label="Browse Sunline Office booths in the Cal Ergonomics catalogue">Booths</a></nav>
+        </template>
+      </office-furniture-room>
+    </section>
+    <noscript><p>Browse <a href="corporate/index.html">Corporate &amp; Technology</a> · 
+          <a href="spaces/index.html#healthcare">Healthcare</a> · 
+          <a href="spaces/index.html#labs">Laboratories</a> · 
+          <a href="spaces/index.html#education">Education</a> · 
+          <a href="spaces/index.html#esd">Electronics / ESD</a> · 
+          <a href="spaces/index.html#government">Government</a> · 
+          <a href="spaces/index.html#publicspaces">Public spaces &amp; hospitality</a> · <a href="https://cal-ergonomics.com">Cal Ergonomics</a>.</p></noscript>
+    <div id="chapter-products" data-inline></div>
+  </main>
+  <dialog id="directory" aria-labelledby="directory-title">
+    <div class="dialog-title"><h2 id="directory-title">Explore Cal Ergonomics</h2><button class="close" id="close" autofocus>Close</button></div>
+    <section data-list="destinations"><h3>Explore</h3><ul>
+      <li><a href="spaces/index.html">Business spaces</a></li>
+      <li><a href="catalogue/index.html">Product catalogue</a></li>
+      <li><a href="catalogue/index.html#truly/tour">3D model</a></li>
+      <li><a href="showroom/index.html">Showroom</a></li>
+    </ul></section>
+    <section data-list="spaces"><h3>Spaces</h3><ul><li><a href="corporate/index.html">Corporate &amp; Technology</a></li>
+          <li><a href="spaces/index.html#healthcare">Healthcare</a></li>
+          <li><a href="spaces/index.html#labs">Laboratories</a></li>
+          <li><a href="spaces/index.html#education">Education</a></li>
+          <li><a href="spaces/index.html#esd">Electronics / ESD</a></li>
+          <li><a href="spaces/index.html#government">Government</a></li>
+          <li><a href="spaces/index.html#publicspaces">Public spaces &amp; hospitality</a></li></ul></section>
+    <section data-list="manufacturers"><h3>Manufacturers</h3><ul><li><a href="catalogue/index.html">OM Seating</a></li>
+          <li><a href="https://cal-ergonomics.com/manufactures/mergeworks/">MergeWorks</a></li>
+          <li><a href="https://cal-ergonomics.com/manufactures/sunline/">Sunline</a></li>
+          <li><a href="https://cal-ergonomics.com/manufactures/erfi/">Erfi</a></li>
+          <li><a href="https://cal-ergonomics.com/manufactures/surfaceworks/">SurfaceWorks</a></li>
+          <li><a href="https://cal-ergonomics.com/manufactures/simii/">Simii</a></li>
+          <li><a href="https://cal-ergonomics.com/manufactures/flexxform/">FlexxForm</a></li>
+          <li><a href="https://cal-ergonomics.com/manufactures/lone-start-ergo/">Lone Star Ergo</a></li>
+          <li><a href="https://cal-ergonomics.com/manufactures/lightcorp/">LightCorp</a></li>
+          <li><a href="https://cal-ergonomics.com/manufactures/peoplesigns/">People Signs</a></li>
+          <li><a href="https://cal-ergonomics.com/manufactures/shadowspec/">ShadowSpec</a></li>
+          <li><a href="https://cal-ergonomics.com/manufactures/august-berres/">August Berres</a></li>
+          <li><a href="https://cal-ergonomics.com/manufactures/studio-wise/">Studio Wise</a></li>
+          <li><a href="https://cal-ergonomics.com/manufactures/contour-design/">Contour Design</a></li></ul></section>
+  </dialog>
+  <script src="tech-office-film-v19/film.js?v=mobile-wide" defer></script>
+  <script src="homepage.js?v=mobile-wide" defer></script>
+  <script src="corporate/chapter-view.js?v=film-icons" defer></script>
+  <script src="skyline-scroll.js?v=mobile-wide" defer></script>
+  <script type="module" src="office-surface/room.js?v=mobile-gallery"></script>
+</body>
+</html>

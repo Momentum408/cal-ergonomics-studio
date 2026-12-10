@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f3ed"><title>Seating catalogue · Cal Ergonomics</title>
+<link rel="stylesheet" href="Catalogue/catalogue.css?v=maker-layer">
+<script defer src="Catalogue/chairs.js"></script><script defer src="Catalogue/furniture-collections.js"></script><script defer src="Catalogue/chair-orbit.js"></script><script defer src="Catalogue/catalogue.js?v=maker-layer"></script>
+</head>
+<body>
+<a class="skip" href="#collection-nav">Choose a chair</a>
+<main>
+<section class="journey" aria-label="OM Seating catalogue">
+<div class="stage">
+<header><a class="brand" href="../index.html">Cal <strong>Ergonomics</strong></a><h1 class="catalogue-heading">Seating catalogue</h1><nav class="site-destinations" aria-label="Main navigation"><a href="../spaces/index.html">Business spaces</a><a href="index.html" aria-current="page">Product catalogue</a><a href="../showroom/index.html">Showroom</a><a id="nav-model" href="#truly/tour">3D model</a></nav></header>
+<div class="collection-bar"><label class="family-picker"><span>Catalogue</span><select id="product-family" aria-label="Product catalogue category"><option value="chairs">Chairs</option><option value="tables">Tables</option><option value="lounge">Lounge seating</option><option value="cubicles">Cubicles</option><option value="booths">Booths</option></select></label><span class="collection-brand">OM Seating</span><nav id="categories" aria-label="Filter seating by application"></nav></div>
+<div class="exhibit">
+<div class="scene" aria-label="Chair collection"><span class="maker-backdrop" aria-hidden="true"></span><div class="lineup"></div><div id="gallery-orbit" class="orbit-host" hidden></div></div>
+<div class="story"><p id="application" class="kicker"></p><button type="button" class="story-more" aria-expanded="false" aria-controls="summary source">About this item</button><div class="product-name"><h2 id="series"></h2><p id="model"></p></div><p class="summary" id="summary"></p><div class="story-actions"><button id="open-photos" class="secondary" aria-haspopup="dialog">Scroll OM photos</button><button id="open-tour" class="secondary" aria-haspopup="dialog" hidden>Scroll tour</button><button id="rotate-chair" class="secondary" aria-pressed="false">Rotate in 3D</button><button id="open-detail" class="primary">Customize chair <span aria-hidden="true">↗</span></button></div><a class="spec-source" id="source" target="_blank" rel="noopener">OM specifications ↗</a></div>
+</div>
+<div class="rail"><div class="progress-info"><span id="count"></span><span class="line"><i></i></span></div><nav id="collection-nav" aria-label="Choose a chair"></nav><div class="arrows"><button id="previous" aria-label="Previous chair">←</button><button id="next" aria-label="Next chair">→</button></div></div>
+</div></section>
+<footer><a href="../index.html#office-chapter">Corporate &amp; Technology</a><span>Product photography by OM Seating</span><a href="https://cal-ergonomics.com/start-a-project/">Start a project ↗</a></footer>
+</main>
+<dialog id="furniture-detail" aria-labelledby="furniture-title">
+  <div class="item-heading"><p class="kicker" id="furniture-maker"></p><button class="close" id="close-furniture">Back to catalogue</button></div>
+  <div class="item-sheet"><div class="item-photo"><img id="furniture-photo" alt=""></div><div class="item-copy">
+    <h2 id="furniture-title"></h2><p id="furniture-model"></p><p id="furniture-description"></p><dl id="furniture-specs"></dl>
+  </div></div>
+</dialog>
+<dialog id="inspector" aria-labelledby="detail-title">
+<div class="inspect-heading"><div><p class="kicker">OM Seating / Product details</p><h2 id="detail-title"></h2></div><button class="close" id="close-detail" aria-label="Close product inspector">Close ×</button></div>
+<div class="inspect-grid"><section class="object-view"><video id="design-film" hidden muted loop playsinline preload="none" aria-hidden="true" poster="../showroom/truly-poster.webp" data-src="../showroom/truly-showroom.mp4?v=steady" data-phone-src="../showroom/truly-showroom-mobile.mp4?v=steady" data-phone-poster="../showroom/truly-poster-mobile.webp"></video><div id="detail-orbit" class="orbit-host"></div><div class="photo-floor" hidden><div class="photo-plane"><img id="detail-image" alt=""><div id="hotspots"></div></div></div><div class="view-controls"><div class="view-modes"><button id="live-mode" aria-pressed="true">Your configuration</button><button id="photos-mode" aria-pressed="false">OM product photos</button><button id="detail-tour" aria-haspopup="dialog" hidden>Scroll tour</button></div><div id="views" aria-label="Model photographs" hidden></div><button type="button" id="design-motion" hidden>Pause background film</button><p id="cad-note"></p><a id="blender-download" href="Truly%20Chair%20Study/Truly.blend" download hidden>Download Blender model</a></div></section>
+<section class="components"><h3>Inspect components</h3><nav class="part-tabs" aria-label="Chair components"></nav><div class="component-output"><div class="sample"><img id="sample" alt=""></div><div><p class="kicker" id="group-label"></p><h4 id="sample-name"></h4><p id="part-note"></p></div></div><fieldset id="choices"><legend>Available options</legend><div class="choices"></div></fieldset><section class="quote" aria-labelledby="quote-heading"><h3 id="quote-heading">Your quote</h3><div class="quote-top"><label>Quantity <input id="quantity" type="number" inputmode="numeric" min="1" max="9999" step="1" value="1"></label><div><span>Estimated OM list total · USD</span><output id="quote-total" aria-live="polite"></output></div></div><p id="unit-price"></p><details id="quote-details"><summary>Itemized configuration</summary><dl id="quote-lines"></dl><p id="quote-basis"></p><p>OM 2026 list pricing. Dealer discounts, freight, installation and tax are excluded.</p><a id="price-sheet" target="_blank" rel="noopener">Series price sheet ↗</a> · <a href="https://www.omseating.com/wp-content/uploads/2026/07/2026-OM-Seating-Price-List.pdf" target="_blank" rel="noopener">OM option prices ↗</a></details></section><div class="detail-links"><a id="spec" target="_blank" rel="noopener">Full model options at OM ↗</a><a id="film" href="https://vimeo.com/899354174" target="_blank" rel="noopener" hidden>Adjustment film ↗</a></div></section></div>
+</dialog>
+<dialog id="chair-film" aria-labelledby="film-title">
+<header class="film-heading"><button class="close" id="close-film">← Catalogue</button><h2 id="film-title">Truly. TY64a8</h2><div class="media-links"><a id="showroom-film" class="secondary" href="../showroom/index.html#chair-film">Showroom film</a><a href="#truly/tour" id="film-model">3D model ↗</a></div></header>
+<div id="film-scroll" tabindex="0" aria-label="Scroll through product photographs">
+  <div class="film-track"><div class="film-screen">
+    <div id="om-photo-stage"><div id="om-photo-frame"></div></div>
+    <p id="photo-error" hidden>This photograph could not load.</p>
+  </div></div>
+</div>
+<p id="film-caption" class="film-caption"></p>
+<div class="film-transport"><label for="film-position">Scroll to explore</label><input type="range" id="film-position" min="0" max="1000" value="0" aria-label="Product photograph"><output id="film-time" for="film-position"></output></div>
+</dialog>
+<dialog id="catalogue-tour" aria-labelledby="tour-title">
+<div class="tour-heading"><button id="close-tour" class="close"><span class="tour-back-label">← Back to catalogue</span><span class="tour-back-short" aria-hidden="true">← Back</span></button><h2 id="tour-title"></h2><div class="tour-actions"><a id="tour-download" download>Download GLB</a><a id="tour-customize" href="#truly/inspect">Customize chair</a></div></div>
+<div id="tour-host"></div>
+</dialog>
+<noscript><p><a href="https://cal-ergonomics.com/manufactures/office-master/">Browse OM Seating at Cal Ergonomics</a></p></noscript>
+</body></html>

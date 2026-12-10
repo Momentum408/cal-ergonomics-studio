@@ -1,0 +1,81 @@
+const rooms = {
+  "corporate": {
+    "name": "Corporate & Technology",
+    "url": "#office-chapter",
+    "text": "Scroll into the office",
+    "alt": "“Comfort, engineered for performance.” appears over the sunlit glass atrium, then dissolves into particles."
+  },
+  "healthcare": {
+    "name": "Healthcare",
+    "url": "spaces/index.html#healthcare",
+    "text": "Explore healthcare spaces",
+    "alt": "Guest seating near the entrance of a healthcare reception area."
+  },
+  "labs": {
+    "name": "Laboratories & Technical / ESD",
+    "url": "spaces/index.html#labs",
+    "text": "Explore laboratories",
+    "alt": "A technical workbench seen from the entrance to a laboratory."
+  },
+  "education": {
+    "name": "Education",
+    "url": "spaces/index.html#education",
+    "text": "Explore learning spaces",
+    "alt": "Mobile tables and seating in a contemporary classroom."
+  }
+};
+const hero = document.querySelector('#hero-image');
+const exploreLink = document.querySelector('#explore');
+const roomButtons = [...document.querySelectorAll('.choice')];
+const directory = document.querySelector('#directory');
+function choose(slug) {
+  const room = rooms[slug];
+  if (!room) return;
+  for (const button of roomButtons) button.setAttribute('aria-pressed', String(button.dataset.space === slug));
+  hero.alt = room.alt;
+  const base=slug==='corporate'?'tech-office-film-v19/entrance':'assets/'+slug;
+  hero.srcset = base+'-small.webp '+(slug==='corporate'?'1080w':'800w')+', '+base+'.webp '+(slug==='corporate'?'3840w':'1920w');
+  document.querySelector('#phone-cover').srcset = base + (slug === 'corporate' ? '-small.webp' : '.webp');
+  hero.src = base+'.webp';
+  exploreLink.href = room.url;
+  const chapter=document.querySelector('#office-chapter');
+  if(chapter.dataset.activeSpace!==slug){
+    chapter.dataset.activeSpace=slug;
+    document.querySelector('#chapter-products').hidden=slug!=='corporate';
+    window.scrollTo({top:0,behavior:'instant'});
+    chapter.dispatchEvent(new Event('spacechange'));
+  }
+  exploreLink.firstChild.textContent = room.text+' ';
+  document.querySelector('#esd').hidden = slug !== 'labs';
+  document.querySelector('#selection-status').textContent = room.name+' selected.';
+}
+for (const [index,button] of roomButtons.entries()) {
+  button.addEventListener('click',()=>choose(button.dataset.space));
+  button.addEventListener('keydown',event=>{
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+    event.preventDefault();
+    let next = (index+(event.key === 'ArrowLeft' ? -1 : 1)+roomButtons.length)%roomButtons.length;
+    if (event.key === 'Home') next=0;
+    if (event.key === 'End') next=roomButtons.length-1;
+    roomButtons[next].focus();
+    choose(roomButtons[next].dataset.space);
+  });
+}
+for (const opener of document.querySelectorAll('[data-directory]')) {
+  opener.addEventListener('click',()=>{
+    const mode = opener.dataset.directory;
+    directory.querySelector('#directory-title').textContent =
+      mode === 'all' ? 'Explore Cal Ergonomics' : mode === 'spaces' ? 'All spaces' : 'Manufacturers';
+    for(const section of directory.querySelectorAll('[data-list]')){
+      section.hidden = mode !== 'all' && section.dataset.list !== mode;
+      section.querySelector('h3').hidden = mode !== 'all';
+    }
+    directory.showModal();
+  });
+}
+document.querySelector('#close').addEventListener('click',()=>directory.close());
+directory.addEventListener('click',event=>{
+  if(event.target !== directory) return;
+  const r=directory.getBoundingClientRect();
+  if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom) directory.close();
+});
