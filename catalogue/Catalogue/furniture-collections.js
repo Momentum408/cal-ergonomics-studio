@@ -25,7 +25,7 @@ const furnitureCollections = {
         "source": "https://simiidesign.com/products/equals-coffee-tables",
         "alt": "Equals Coffee Tables on a white background.",
         "manufacturer": "Simii Design",
-        "cutout": "media/collection-tables-equals-coffee.webp"
+        "cutout": "media/collection-tables-equals-coffee.webp?v=cutout"
       },
       {
         "slug": "equals-rectangle",
@@ -49,7 +49,7 @@ const furnitureCollections = {
         "source": "https://simiidesign.com/products/equals-round-tables-1",
         "alt": "Equals Rectangle Tables + Desks on a white background.",
         "manufacturer": "Simii Design",
-        "cutout": "media/collection-tables-equals-rectangle.webp"
+        "cutout": "media/collection-tables-equals-rectangle.webp?v=cutout"
       },
       {
         "slug": "equals-round",
@@ -73,7 +73,7 @@ const furnitureCollections = {
         "source": "https://simiidesign.com/products/equals-round-tables",
         "alt": "Equals Round Tables on a white background.",
         "manufacturer": "Simii Design",
-        "cutout": "media/collection-tables-equals-round.webp"
+        "cutout": "media/collection-tables-equals-round.webp?v=cutout"
       },
       {
         "slug": "equals-square",
@@ -97,7 +97,7 @@ const furnitureCollections = {
         "source": "https://simiidesign.com/products/equals-square-tables",
         "alt": "Equals Square Tables on a white background.",
         "manufacturer": "Simii Design",
-        "cutout": "media/collection-tables-equals-square.webp"
+        "cutout": "media/collection-tables-equals-square.webp?v=cutout"
       }
     ]
   },
@@ -127,7 +127,7 @@ const furnitureCollections = {
         "source": "https://www.flexxform.co/products/sol",
         "alt": "Sol lounge seating, model SOL248, on a white background.",
         "manufacturer": "Flexxform",
-        "cutout": "media/collection-lounge-lounge-sol.webp"
+        "cutout": "media/collection-lounge-lounge-sol.webp?v=cutout"
       },
       {
         "slug": "lounge-box-lounge",
@@ -151,7 +151,7 @@ const furnitureCollections = {
         "source": "https://www.flexxform.co/products/box-lounge",
         "alt": "Box Lounge lounge seating, model BOX1A, on a white background.",
         "manufacturer": "Flexxform",
-        "cutout": "media/collection-lounge-lounge-box-lounge.webp"
+        "cutout": "media/collection-lounge-lounge-box-lounge.webp?v=cutout"
       },
       {
         "slug": "lounge-bea",
@@ -175,7 +175,7 @@ const furnitureCollections = {
         "source": "https://www.flexxform.co/products/bea",
         "alt": "Bea lounge seating, model BEA, on a white background.",
         "manufacturer": "Flexxform",
-        "cutout": "media/collection-lounge-lounge-bea.webp"
+        "cutout": "media/collection-lounge-lounge-bea.webp?v=cutout"
       },
       {
         "slug": "lounge-via",
@@ -199,7 +199,7 @@ const furnitureCollections = {
         "source": "https://www.flexxform.co/products/via",
         "alt": "Via lounge seating, model VIAL, on a white background.",
         "manufacturer": "Flexxform",
-        "cutout": "media/collection-lounge-lounge-via.webp"
+        "cutout": "media/collection-lounge-lounge-via.webp?v=cutout"
       },
       {
         "slug": "lounge-ace-lounge",
@@ -223,7 +223,7 @@ const furnitureCollections = {
         "source": "https://www.flexxform.co/products/ace-lounge",
         "alt": "Ace Lounge lounge seating, model ACEA1, on a white background.",
         "manufacturer": "Flexxform",
-        "cutout": "media/collection-lounge-lounge-ace-lounge.webp"
+        "cutout": "media/collection-lounge-lounge-ace-lounge.webp?v=cutout"
       },
       {
         "slug": "lounge-gio",
@@ -247,7 +247,7 @@ const furnitureCollections = {
         "source": "https://www.flexxform.co/products/gio",
         "alt": "Gio lounge seating, model GIO1, on a white background.",
         "manufacturer": "Flexxform",
-        "cutout": "media/collection-lounge-lounge-gio.webp"
+        "cutout": "media/collection-lounge-lounge-gio.webp?v=cutout"
       },
       {
         "slug": "lounge-thk-thn-waterfall",
@@ -271,7 +271,7 @@ const furnitureCollections = {
         "source": "https://www.flexxform.co/products/thk-%2B-thn-waterfall",
         "alt": "Thk + Thn Waterfall lounge seating, model TTW1-TR, on a white background.",
         "manufacturer": "Flexxform",
-        "cutout": "media/collection-lounge-lounge-thk-thn-waterfall.webp"
+        "cutout": "media/collection-lounge-lounge-thk-thn-waterfall.webp?v=cutout"
       },
       {
         "slug": "lounge-ter",
@@ -295,7 +295,7 @@ const furnitureCollections = {
         "source": "https://www.flexxform.co/products/ter",
         "alt": "Ter lounge seating, model TER, on a white background.",
         "manufacturer": "Flexxform",
-        "cutout": "media/collection-lounge-lounge-ter.webp"
+        "cutout": "media/collection-lounge-lounge-ter.webp?v=cutout"
       },
       {
         "slug": "lounge-thk-thn-square",
@@ -319,7 +319,7 @@ const furnitureCollections = {
         "source": "https://www.flexxform.co/products/thk-%2B-thn-square",
         "alt": "Thk + Thn Square lounge seating, model TTS1-TR, on a white background.",
         "manufacturer": "Flexxform",
-        "cutout": "media/collection-lounge-lounge-thk-thn-square.webp"
+        "cutout": "media/collection-lounge-lounge-thk-thn-square.webp?v=cutout"
       }
     ]
   },
@@ -349,7 +349,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/5x5-65-high/",
         "alt": "Sunline Select 5-by-5-foot cubicle with 65-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-1200.webp"
+        "cutout": "media/collection-cubicles-sunline-select-1200.webp?v=cutout"
       },
       {
         "slug": "select-1210",
@@ -373,7 +373,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/6x6-65-high/",
         "alt": "Sunline Select 6-by-6-foot cubicle with 65-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-1210.webp"
+        "cutout": "media/collection-cubicles-sunline-select-1210.webp?v=cutout"
       },
       {
         "slug": "select-1220",
@@ -397,7 +397,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/6x8-65-high/",
         "alt": "Sunline Select 6-by-8-foot cubicle with 65-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-1220.webp"
+        "cutout": "media/collection-cubicles-sunline-select-1220.webp?v=cutout"
       },
       {
         "slug": "select-160",
@@ -421,7 +421,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/5x2-53-high/",
         "alt": "Sunline Select 5-by-2-foot cubicle with 53-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-160.webp"
+        "cutout": "media/collection-cubicles-sunline-select-160.webp?v=cutout"
       },
       {
         "slug": "select-2000",
@@ -445,7 +445,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/6x6-53-high/",
         "alt": "Sunline Select 6-by-6-foot cubicle with 53-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-2000.webp"
+        "cutout": "media/collection-cubicles-sunline-select-2000.webp?v=cutout"
       },
       {
         "slug": "select-2040",
@@ -469,7 +469,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/8x8-53-high/",
         "alt": "Sunline Select 8-by-8-foot cubicle with 53-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-2040.webp"
+        "cutout": "media/collection-cubicles-sunline-select-2040.webp?v=cutout"
       },
       {
         "slug": "select-140",
@@ -493,7 +493,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/4x2-53-high/",
         "alt": "Sunline Select 4-by-2-foot cubicle with 53-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-140.webp"
+        "cutout": "media/collection-cubicles-sunline-select-140.webp?v=cutout"
       },
       {
         "slug": "select-2060",
@@ -517,7 +517,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/6x8-53-high/",
         "alt": "Sunline Select 6-by-8-foot cubicle with 53-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-2060.webp"
+        "cutout": "media/collection-cubicles-sunline-select-2060.webp?v=cutout"
       },
       {
         "slug": "select-2050",
@@ -541,7 +541,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/8x6-53-high/",
         "alt": "Sunline Select 8-by-6-foot cubicle with 53-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-2050.webp"
+        "cutout": "media/collection-cubicles-sunline-select-2050.webp?v=cutout"
       },
       {
         "slug": "select-170",
@@ -565,7 +565,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/4x2-65-high/",
         "alt": "Sunline Select 4-by-2-foot cubicle with 65-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-170.webp"
+        "cutout": "media/collection-cubicles-sunline-select-170.webp?v=cutout"
       },
       {
         "slug": "select-1990",
@@ -589,7 +589,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/sunline-select-5x5-53-high/",
         "alt": "Sunline Select 5-by-5-foot cubicle with 53-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-1990.webp"
+        "cutout": "media/collection-cubicles-sunline-select-1990.webp?v=cutout"
       },
       {
         "slug": "select-1320",
@@ -613,7 +613,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/8x6-65-high/",
         "alt": "Sunline Select 8-by-6-foot cubicle with 65-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-1320.webp"
+        "cutout": "media/collection-cubicles-sunline-select-1320.webp?v=cutout"
       }
     ]
   },
@@ -643,7 +643,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/1-person-privacy-booth/",
         "alt": "Sunline Serenity S privacy booth, 1 person configuration.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-booths-sunline-serenity-6050.webp"
+        "cutout": "media/collection-booths-sunline-serenity-6050.webp?v=cutout"
       },
       {
         "slug": "serenity-6055",
@@ -667,7 +667,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/1-person-privacy-booth-m-2/",
         "alt": "Sunline Serenity M (1 person) privacy booth.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-booths-sunline-serenity-6055.webp"
+        "cutout": "media/collection-booths-sunline-serenity-6055.webp?v=cutout"
       },
       {
         "slug": "serenity-6060",
@@ -691,7 +691,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/1-2-person-privacy-booth-m/",
         "alt": "Sunline Serenity M (2 people) privacy booth.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-booths-sunline-serenity-6060.webp"
+        "cutout": "media/collection-booths-sunline-serenity-6060.webp?v=cutout"
       },
       {
         "slug": "serenity-6065",
@@ -715,7 +715,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/3-4-person-privacy-booth-m/",
         "alt": "Sunline Serenity M+ privacy booth, 3–4 people configuration.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-booths-sunline-serenity-6065.webp"
+        "cutout": "media/collection-booths-sunline-serenity-6065.webp?v=cutout"
       },
       {
         "slug": "serenity-6070",
@@ -739,7 +739,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/2-4-person-privacy-booth/",
         "alt": "Sunline Serenity L privacy booth, 4 people configuration.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-booths-sunline-serenity-6070.webp"
+        "cutout": "media/collection-booths-sunline-serenity-6070.webp?v=cutout"
       },
       {
         "slug": "serenity-6080",
@@ -763,7 +763,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/4-6-person-privacy-booth/",
         "alt": "Sunline Serenity XL privacy booth, 6 people configuration.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-booths-sunline-serenity-6080.webp"
+        "cutout": "media/collection-booths-sunline-serenity-6080.webp?v=cutout"
       },
       {
         "slug": "serenity-ada",
@@ -787,7 +787,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/2-6-person-ada-compliant-privacy-booth/",
         "alt": "Sunline Serenity ADA privacy booth, 2–6 people configuration.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-booths-sunline-serenity-ada.webp"
+        "cutout": "media/collection-booths-sunline-serenity-ada.webp?v=cutout"
       }
     ]
   }
