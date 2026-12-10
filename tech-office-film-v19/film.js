@@ -135,13 +135,7 @@ function officePlayback({ video, button, restartButton, enabled, setPosition, sc
     button.title = label;
   }
   let playing = false;
-  // The interactive office now sits above the film, so autoplay only when the film is already at the top of the view.
-  const atFilmStart = () => {
-    const chapter = document.getElementById('office-chapter'), stage = chapter?.querySelector('.sky-sticky');
-    if (!chapter || !stage) return window.scrollY < 2;
-    return Math.abs(chapter.getBoundingClientRect().top - (parseFloat(getComputedStyle(stage).top) || 0)) < 2;
-  };
-  let canAutostart = !location.hash && atFilmStart();
+  let canAutostart = !location.hash && window.scrollY < 2;
   let generation = 0;
   let startScroll = 0;
   const fraction = () => Math.min(1, video.currentTime / (video.duration || officeFilm.duration));
@@ -175,7 +169,7 @@ function officePlayback({ video, button, restartButton, enabled, setPosition, sc
     catch { if (generation === attempt) stop(false); }
   }
   function tryAutoplay() {
-    if (canAutostart && !document.hidden && atFilmStart() && enabled()) start();
+    if (canAutostart && !document.hidden && window.scrollY < 2 && enabled()) start();
   }
   restartButton.addEventListener('click', () => start(true));
   button.addEventListener('click', event => {

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8f7f1">
   <title>Cal Ergonomics · Explore spaces</title>
-  <link rel="stylesheet" href="homepage.css?v=space-menu">
+  <link rel="stylesheet" href="homepage.css?v=film-first">
   <link rel="stylesheet" href="corporate/chapter.css?v=office-fit">
   <link rel="preload" as="image" media="(orientation: landscape), (min-width: 901px)" href="tech-office-film-v19/entrance.webp" imagesrcset="tech-office-film-v19/entrance-small.webp 1080w, tech-office-film-v19/entrance.webp 3840w" imagesizes="100vw">
   <link rel="preload" as="image" media="(max-width: 900px) and (orientation: portrait)" href="tech-office-film-v19/entrance-small.webp">
@@ -24,6 +24,40 @@
     </nav>
   </header>
   <main id="top">
+    <div id="office-chapter" class="sky-journey" data-active-space="corporate"><div class="sky-sticky">
+    <div class="stage-heading office-title"><h2 class="scene-title" id="chapter-title"><span>Corporate &amp; Technology</span></h2>
+      <div class="space-menu">
+        <button type="button" class="space-toggle" id="space-picker" aria-expanded="false" aria-controls="space-options">Choose your space <span class="caret" aria-hidden="true"></span></button>
+        <div class="space-options" id="space-options" hidden>
+          <div class="choices" role="group" aria-label="Featured spaces">
+            <button class="choice" data-space="corporate" aria-pressed="true" aria-controls="room-view"><img src="tech-office-film-v19/thumb.webp" alt="" width="96" height="64"><span>Corporate &amp; Technology</span></button>
+            <button class="choice" data-space="healthcare" aria-pressed="false" aria-controls="room-view"><img src="assets/healthcare-thumb.webp" alt="" width="96" height="64"><span>Healthcare</span></button>
+            <button class="choice" data-space="labs" aria-pressed="false" aria-controls="room-view"><img src="assets/labs-thumb.webp" alt="" width="96" height="64"><span>Laboratories &amp; Technical / ESD</span></button>
+            <button class="choice" data-space="education" aria-pressed="false" aria-controls="room-view"><img src="assets/education-thumb.webp" alt="" width="96" height="64"><span>Education</span></button>
+          </div>
+          <button class="plain text-link" data-directory="spaces">View all spaces <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <p id="selection-status" class="sr-only" aria-live="polite"></p>
+    </div>
+    <section class="hero" id="room-view" aria-labelledby="headline">
+      <picture class="hero-picture"><source id="phone-cover" media="(max-width: 900px) and (orientation: portrait)" srcset="tech-office-film-v19/entrance-small.webp"><img class="hero-image" id="hero-image" src="tech-office-film-v19/entrance.webp" srcset="tech-office-film-v19/entrance-small.webp 1080w, tech-office-film-v19/entrance.webp 3840w" sizes="100vw" alt="“Comfort, engineered for performance.” appears over the sunlit glass atrium, then dissolves into particles." fetchpriority="high"></picture>
+      <video id="sky-film" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <canvas id="sky-canvas" role="img" aria-label="“Comfort, engineered for performance.” appears over the sunlit glass atrium, then dissolves into particles." hidden></canvas>
+      <div class="shade"></div>
+      <div class="intro">
+        <h1 id="headline">What space are<br>you <em>furnishing?</em></h1>
+        <p>Commercial furniture for designers, dealers and facilities teams.</p>
+        <div class="actions"><a id="explore" href="#office-chapter">Scroll into the office <span aria-hidden="true">↗</span></a><a class="office-surface-link" href="#tech-office">Explore the furniture <span aria-hidden="true">↓</span></a><a id="esd" href="spaces/index.html#esd" hidden>Explore ESD <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="film-actions" hidden>
+        <button type="button" class="film-restart" aria-controls="sky-film" aria-label="Play from beginning" title="Play from beginning"></button>
+        <button type="button" class="film-toggle" aria-controls="sky-film" aria-label="Play film" title="Play film"></button>
+      </div>
+      <div class="sky-caption" hidden><div><p id="sky-beat"></p></div><a href="#tech-office" class="skip-film">View furniture ↓</a></div>
+      <div class="sky-meter" aria-hidden="true"><i></i></div>
+    </section>
+    </div></div>
     <section id="tech-office" aria-labelledby="tech-office-title">
       <h2 id="tech-office-title">View our interactive tech office.</h2>
       <office-furniture-room>
@@ -61,40 +95,6 @@
         </template>
       </office-furniture-room>
     </section>
-    <div id="office-chapter" class="sky-journey" data-active-space="corporate"><div class="sky-sticky">
-    <div class="stage-heading office-title"><h2 class="scene-title" id="chapter-title"><span>Corporate &amp; Technology</span></h2>
-      <div class="space-menu">
-        <button type="button" class="space-toggle" id="space-picker" aria-expanded="false" aria-controls="space-options">Choose your space <span class="caret" aria-hidden="true"></span></button>
-        <div class="space-options" id="space-options" hidden>
-          <div class="choices" role="group" aria-label="Featured spaces">
-            <button class="choice" data-space="corporate" aria-pressed="true" aria-controls="room-view"><img src="tech-office-film-v19/thumb.webp" alt="" width="96" height="64"><span>Corporate &amp; Technology</span></button>
-            <button class="choice" data-space="healthcare" aria-pressed="false" aria-controls="room-view"><img src="assets/healthcare-thumb.webp" alt="" width="96" height="64"><span>Healthcare</span></button>
-            <button class="choice" data-space="labs" aria-pressed="false" aria-controls="room-view"><img src="assets/labs-thumb.webp" alt="" width="96" height="64"><span>Laboratories &amp; Technical / ESD</span></button>
-            <button class="choice" data-space="education" aria-pressed="false" aria-controls="room-view"><img src="assets/education-thumb.webp" alt="" width="96" height="64"><span>Education</span></button>
-          </div>
-          <button class="plain text-link" data-directory="spaces">View all spaces <span aria-hidden="true">↗</span></button>
-        </div>
-      </div>
-      <p id="selection-status" class="sr-only" aria-live="polite"></p>
-    </div>
-    <section class="hero" id="room-view" aria-labelledby="headline">
-      <picture class="hero-picture"><source id="phone-cover" media="(max-width: 900px) and (orientation: portrait)" srcset="tech-office-film-v19/entrance-small.webp"><img class="hero-image" id="hero-image" src="tech-office-film-v19/entrance.webp" srcset="tech-office-film-v19/entrance-small.webp 1080w, tech-office-film-v19/entrance.webp 3840w" sizes="100vw" alt="“Comfort, engineered for performance.” appears over the sunlit glass atrium, then dissolves into particles." fetchpriority="high"></picture>
-      <video id="sky-film" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-      <canvas id="sky-canvas" role="img" aria-label="“Comfort, engineered for performance.” appears over the sunlit glass atrium, then dissolves into particles." hidden></canvas>
-      <div class="shade"></div>
-      <div class="intro">
-        <h1 id="headline">What space are<br>you <em>furnishing?</em></h1>
-        <p>Commercial furniture for designers, dealers and facilities teams.</p>
-        <div class="actions"><a id="explore" href="#office-chapter">Scroll into the office <span aria-hidden="true">↗</span></a><a class="office-surface-link" href="#tech-office">Explore the furniture <span aria-hidden="true">↑</span></a><a id="esd" href="spaces/index.html#esd" hidden>Explore ESD <span aria-hidden="true">↗</span></a></div>
-      </div>
-      <div class="film-actions" hidden>
-        <button type="button" class="film-restart" aria-controls="sky-film" aria-label="Play from beginning" title="Play from beginning"></button>
-        <button type="button" class="film-toggle" aria-controls="sky-film" aria-label="Play film" title="Play film"></button>
-      </div>
-      <div class="sky-caption" hidden><div><p id="sky-beat"></p></div><a href="#tech-office" class="skip-film">View furniture ↑</a></div>
-      <div class="sky-meter" aria-hidden="true"><i></i></div>
-    </section>
-    </div></div>
     <noscript><p>Browse <a href="corporate/index.html">Corporate &amp; Technology</a> · 
           <a href="spaces/index.html#healthcare">Healthcare</a> · 
           <a href="spaces/index.html#labs">Laboratories</a> · 
@@ -134,7 +134,7 @@
           <li><a href="https://cal-ergonomics.com/manufactures/studio-wise/">Studio Wise</a></li>
           <li><a href="https://cal-ergonomics.com/manufactures/contour-design/">Contour Design</a></li></ul></section>
   </dialog>
-  <script src="tech-office-film-v19/film.js?v=space-menu" defer></script>
+  <script src="tech-office-film-v19/film.js?v=film-first" defer></script>
   <script src="homepage.js?v=space-menu" defer></script>
   <script src="corporate/chapter-view.js?v=film-icons" defer></script>
   <script src="skyline-scroll.js?v=space-menu" defer></script>
