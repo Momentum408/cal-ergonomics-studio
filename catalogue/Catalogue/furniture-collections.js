@@ -349,7 +349,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/5x5-65-high/",
         "alt": "Sunline Select 5-by-5-foot cubicle with 65-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-1200.webp?v=cutout"
+        "cutout": "media/collection-cubicles-sunline-select-1200.webp?v=crisp"
       },
       {
         "slug": "select-1210",
@@ -373,7 +373,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/6x6-65-high/",
         "alt": "Sunline Select 6-by-6-foot cubicle with 65-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-1210.webp?v=cutout"
+        "cutout": "media/collection-cubicles-sunline-select-1210.webp?v=crisp"
       },
       {
         "slug": "select-1220",
@@ -397,7 +397,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/6x8-65-high/",
         "alt": "Sunline Select 6-by-8-foot cubicle with 65-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-1220.webp?v=cutout"
+        "cutout": "media/collection-cubicles-sunline-select-1220.webp?v=crisp"
       },
       {
         "slug": "select-160",
@@ -421,7 +421,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/5x2-53-high/",
         "alt": "Sunline Select 5-by-2-foot cubicle with 53-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-160.webp?v=cutout"
+        "cutout": "media/collection-cubicles-sunline-select-160.webp?v=crisp"
       },
       {
         "slug": "select-2000",
@@ -445,7 +445,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/6x6-53-high/",
         "alt": "Sunline Select 6-by-6-foot cubicle with 53-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-2000.webp?v=cutout"
+        "cutout": "media/collection-cubicles-sunline-select-2000.webp?v=crisp"
       },
       {
         "slug": "select-2040",
@@ -469,7 +469,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/8x8-53-high/",
         "alt": "Sunline Select 8-by-8-foot cubicle with 53-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-2040.webp?v=cutout"
+        "cutout": "media/collection-cubicles-sunline-select-2040.webp?v=crisp"
       },
       {
         "slug": "select-140",
@@ -493,7 +493,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/4x2-53-high/",
         "alt": "Sunline Select 4-by-2-foot cubicle with 53-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-140.webp?v=cutout"
+        "cutout": "media/collection-cubicles-sunline-select-140.webp?v=crisp"
       },
       {
         "slug": "select-2060",
@@ -517,7 +517,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/6x8-53-high/",
         "alt": "Sunline Select 6-by-8-foot cubicle with 53-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-2060.webp?v=cutout"
+        "cutout": "media/collection-cubicles-sunline-select-2060.webp?v=crisp"
       },
       {
         "slug": "select-2050",
@@ -541,7 +541,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/8x6-53-high/",
         "alt": "Sunline Select 8-by-6-foot cubicle with 53-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-2050.webp?v=cutout"
+        "cutout": "media/collection-cubicles-sunline-select-2050.webp?v=crisp"
       },
       {
         "slug": "select-170",
@@ -565,7 +565,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/4x2-65-high/",
         "alt": "Sunline Select 4-by-2-foot cubicle with 65-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-170.webp?v=cutout"
+        "cutout": "media/collection-cubicles-sunline-select-170.webp?v=crisp"
       },
       {
         "slug": "select-1990",
@@ -589,7 +589,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/sunline-select-5x5-53-high/",
         "alt": "Sunline Select 5-by-5-foot cubicle with 53-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-1990.webp?v=cutout"
+        "cutout": "media/collection-cubicles-sunline-select-1990.webp?v=crisp"
       },
       {
         "slug": "select-1320",
@@ -613,7 +613,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/8x6-65-high/",
         "alt": "Sunline Select 8-by-6-foot cubicle with 65-inch panels.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-cubicles-sunline-select-1320.webp?v=cutout"
+        "cutout": "media/collection-cubicles-sunline-select-1320.webp?v=crisp"
       }
     ]
   },
@@ -643,7 +643,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/1-person-privacy-booth/",
         "alt": "Sunline Serenity S privacy booth, 1 person configuration.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-booths-sunline-serenity-6050.webp?v=cutout"
+        "cutout": "media/collection-booths-sunline-serenity-6050.webp?v=crisp"
       },
       {
         "slug": "serenity-6055",
@@ -667,7 +667,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/1-person-privacy-booth-m-2/",
         "alt": "Sunline Serenity M (1 person) privacy booth.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-booths-sunline-serenity-6055.webp?v=cutout"
+        "cutout": "media/collection-booths-sunline-serenity-6055.webp?v=crisp"
       },
       {
         "slug": "serenity-6060",
@@ -691,7 +691,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/1-2-person-privacy-booth-m/",
         "alt": "Sunline Serenity M (2 people) privacy booth.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-booths-sunline-serenity-6060.webp?v=cutout"
+        "cutout": "media/collection-booths-sunline-serenity-6060.webp?v=crisp"
       },
       {
         "slug": "serenity-6065",
@@ -715,7 +715,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/3-4-person-privacy-booth-m/",
         "alt": "Sunline Serenity M+ privacy booth, 3–4 people configuration.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-booths-sunline-serenity-6065.webp?v=cutout"
+        "cutout": "media/collection-booths-sunline-serenity-6065.webp?v=crisp"
       },
       {
         "slug": "serenity-6070",
@@ -739,7 +739,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/2-4-person-privacy-booth/",
         "alt": "Sunline Serenity L privacy booth, 4 people configuration.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-booths-sunline-serenity-6070.webp?v=cutout"
+        "cutout": "media/collection-booths-sunline-serenity-6070.webp?v=crisp"
       },
       {
         "slug": "serenity-6080",
@@ -763,7 +763,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/4-6-person-privacy-booth/",
         "alt": "Sunline Serenity XL privacy booth, 6 people configuration.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-booths-sunline-serenity-6080.webp?v=cutout"
+        "cutout": "media/collection-booths-sunline-serenity-6080.webp?v=crisp"
       },
       {
         "slug": "serenity-ada",
@@ -787,7 +787,7 @@ const furnitureCollections = {
         "source": "https://sunlineoffice.com/product/2-6-person-ada-compliant-privacy-booth/",
         "alt": "Sunline Serenity ADA privacy booth, 2–6 people configuration.",
         "manufacturer": "Sunline Office",
-        "cutout": "media/collection-booths-sunline-serenity-ada.webp?v=cutout"
+        "cutout": "media/collection-booths-sunline-serenity-ada.webp?v=crisp"
       }
     ]
   }
