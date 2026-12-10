@@ -2,8 +2,6 @@
   const chapter = document.getElementById('office-chapter');
   const stage = chapter.querySelector('.sky-sticky');
   const hero = chapter.querySelector('.hero');
-  const picker = chapter.querySelector('.picker');
-  new ResizeObserver(() => stage.style.setProperty('--picker-height', picker.offsetHeight + 'px')).observe(picker);
   const phoneLandscape = matchMedia('(orientation: landscape) and (max-height: 520px) and (pointer: coarse)');
   const canvas = document.getElementById('sky-canvas');
   const ctx = canvas.getContext('2d', {alpha: false});
@@ -189,7 +187,7 @@
   for (const link of document.querySelectorAll('a[href="#space-picker"]')) {
     link.addEventListener('click',event=>{
       if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-      event.preventDefault();jumpTo(0);document.getElementById('space-picker').focus({preventScroll:true});
+      event.preventDefault();jumpTo(0);document.getElementById('space-picker').focus({preventScroll:true});document.getElementById('space-picker').click();
     });
   }
   chapter.dataset.scrollReady='';

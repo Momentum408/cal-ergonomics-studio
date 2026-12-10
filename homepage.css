@@ -54,7 +54,7 @@ body:has(.sky-journey)>header{position:sticky;top:0;height:var(--mast);z-index:4
 }
 #tech-office h2 {margin:0 auto .3rem; max-width:var(--office-width); color:var(--ink); font:400 clamp(2.1rem,4.4vw,3.6rem)/1.05 "Instrument Serif",Georgia,serif; letter-spacing:-.025em}
 #tech-office office-furniture-room {display:block; max-width:var(--office-width); margin:auto}
-#office-chapter:not([data-active-space="corporate"]) ~ #tech-office,
+main:has(#office-chapter:not([data-active-space="corporate"])) #tech-office,
 #office-chapter:not([data-active-space="corporate"]) .office-surface-link {display:none}
 
 .sky-journey[data-active-space="corporate"] .intro > :is(h1,p) {opacity:var(--office-copy-opacity,1)}
@@ -81,16 +81,12 @@ body:has(.sky-journey)>header{position:sticky;top:0;height:var(--mast);z-index:4
   .film-actions button { font-size: .79rem; padding-inline: .75rem; }
 }
 
-.sky-journey:not([data-active-space="corporate"]) .office-title { display: none; }
-.sky-journey[data-active-space="corporate"] .office-title { display: flex; }
-.sky-journey[data-active-space="corporate"] .sky-sticky {
-  grid-template-rows: auto minmax(0, 1fr) auto;
-}
+.sky-journey .sky-sticky { grid-template-rows: auto minmax(0, 1fr); }
 @media (max-width: 900px) and (orientation: portrait) {
   .sky-journey[data-active-space="corporate"] .sky-sticky {
     height: auto;
     min-height: 0;
-    grid-template-rows: auto auto auto;
+    grid-template-rows: auto auto;
   }
   .sky-journey[data-active-space="corporate"] .hero {
     width: 100%;
@@ -123,4 +119,33 @@ body:has(.sky-journey)>header{position:sticky;top:0;height:var(--mast);z-index:4
 }
 :is(.film-toggle, .transport .watch)[aria-label="Pause film"]::before {
   clip-path: polygon(7% 0, 38% 0, 38% 100%, 7% 100%, 7% 0, 62% 0, 93% 0, 93% 100%, 62% 100%, 62% 0);
+}
+
+/* "Choose your space" lives in a dropdown beside the space heading. */
+.stage-heading.office-title { position: relative; z-index: 3; justify-content: flex-start; flex-wrap: wrap; gap: clamp(.8rem, 2.5vw, 2rem); }
+.space-menu { position: relative; }
+.space-toggle {
+  display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: .55rem 1rem;
+  border: 1px solid var(--ink); border-radius: 2rem; background: transparent; font-size: .9rem; font-weight: 600; white-space: nowrap;
+}
+.space-toggle:hover, .space-toggle[aria-expanded="true"] { background: #e7ebe2; }
+.space-toggle .caret { width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-.15rem) rotate(45deg); }
+.space-toggle[aria-expanded="true"] .caret { transform: translateY(.1rem) rotate(-135deg); }
+.space-options {
+  position: absolute; top: calc(100% + .5rem); left: 0; width: min(22rem, calc(100vw - 2 * var(--pad)));
+  display: grid; gap: .6rem; padding: .7rem; background: var(--paper); border: 1px solid var(--line); border-radius: .35rem;
+  box-shadow: 0 14px 34px #0f1d1630;
+}
+.space-options .choices { grid-template-columns: 1fr; gap: .4rem; }
+.space-options .choice { width: 100%; font-size: .95rem; }
+.space-options .choice img { width: 3.6rem; height: 2.6rem; }
+.space-options .text-link { justify-self: start; padding-inline: .2rem; }
+.sky-journey:not([data-active-space="corporate"]) .stage-heading #chapter-title { width: auto; }
+.sky-journey:not([data-active-space="corporate"]) .stage-heading #chapter-title::before { display: none; }
+.sky-journey:not([data-active-space="corporate"]) .stage-heading #chapter-title > span {
+  position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
+}
+@media (max-width: 620px) {
+  .stage-heading.office-title { gap: .6rem; }
+  .space-toggle { font-size: .82rem; padding: .45rem .8rem; }
 }
