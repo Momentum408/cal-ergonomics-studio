@@ -184,6 +184,8 @@ function officePlayback({ video, button, restartButton, enabled, setPosition, sc
     event.preventDefault();
     if (playing) stop(); else start();
   });
+  // iOS Safari ignores preload, so loadeddata may never come before the first play().
+  video.addEventListener('loadedmetadata', tryAutoplay);
   video.addEventListener('loadeddata', tryAutoplay);
   video.addEventListener('canplay', tryAutoplay);
   video.addEventListener('ended', () => stop());

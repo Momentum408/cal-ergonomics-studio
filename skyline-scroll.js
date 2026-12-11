@@ -224,6 +224,18 @@
     paintedFrame=-1;schedule();
   });
   officeFilm.portrait.addEventListener('change', () => { last=lastFrame(); paintedFrame=-1; schedule(); });
+  // Phones (iOS Safari, Low Power Mode) may refuse to buffer or autoplay the film,
+  // which leaves scroll scrubbing on stills. A first touch is a user gesture, so use
+  // it to load the film's frames, then hand control back to scrolling.
+  let primed = false;
+  function primeFilm() {
+    if (primed || !detachFilm || !motionEnabled() || video.readyState >= 2) return;
+    primed = true;
+    video.muted = true; video.playsInline = true;
+    const attempt = video.play();
+    if (attempt) attempt.then(() => { if (!playback.playing) video.pause(); schedule(); }, () => { primed = false; });
+  }
+  for (const type of ['touchstart', 'pointerdown']) window.addEventListener(type, primeFilm, {passive:true, capture:true});
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('pageshow',schedule);
   new ResizeObserver(schedule).observe(hero);
