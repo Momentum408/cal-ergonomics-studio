@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8f7f1">
   <title>Cal Ergonomics · Explore spaces</title>
-  <link rel="stylesheet" href="homepage.css?v=film-first">
+  <link rel="stylesheet" href="homepage.css?v=mobile-film">
   <link rel="stylesheet" href="corporate/chapter.css?v=office-fit">
   <link rel="preload" as="image" media="(orientation: landscape), (min-width: 901px)" href="tech-office-film-v19/entrance.webp" imagesrcset="tech-office-film-v19/entrance-small.webp 1080w, tech-office-film-v19/entrance.webp 3840w" imagesizes="100vw">
-  <link rel="preload" as="image" media="(max-width: 900px) and (orientation: portrait)" href="tech-office-film-v19/entrance-small.webp">
+  <link rel="preload" as="image" media="(max-width: 900px) and (orientation: portrait)" href="tech-office-film-v19/mobile-entrance.webp">
 </head>
 <body>
   <a class="skip" href="#space-picker">Choose a space</a>
@@ -41,7 +41,7 @@
       <p id="selection-status" class="sr-only" aria-live="polite"></p>
     </div>
     <section class="hero" id="room-view" aria-labelledby="headline">
-      <picture class="hero-picture"><source id="phone-cover" media="(max-width: 900px) and (orientation: portrait)" srcset="tech-office-film-v19/entrance-small.webp"><img class="hero-image" id="hero-image" src="tech-office-film-v19/entrance.webp" srcset="tech-office-film-v19/entrance-small.webp 1080w, tech-office-film-v19/entrance.webp 3840w" sizes="100vw" alt="“Comfort, engineered for performance.” appears over the sunlit glass atrium, then dissolves into particles." fetchpriority="high"></picture>
+      <picture class="hero-picture"><source id="phone-cover" media="(max-width: 900px) and (orientation: portrait)" srcset="tech-office-film-v19/mobile-entrance.webp"><img class="hero-image" id="hero-image" src="tech-office-film-v19/entrance.webp" srcset="tech-office-film-v19/entrance-small.webp 1080w, tech-office-film-v19/entrance.webp 3840w" sizes="100vw" alt="“Comfort, engineered for performance.” appears over the sunlit glass atrium, then dissolves into particles." fetchpriority="high"></picture>
       <video id="sky-film" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <canvas id="sky-canvas" role="img" aria-label="“Comfort, engineered for performance.” appears over the sunlit glass atrium, then dissolves into particles." hidden></canvas>
       <div class="shade"></div>
@@ -134,10 +134,10 @@
           <li><a href="https://cal-ergonomics.com/manufactures/studio-wise/">Studio Wise</a></li>
           <li><a href="https://cal-ergonomics.com/manufactures/contour-design/">Contour Design</a></li></ul></section>
   </dialog>
-  <script src="tech-office-film-v19/film.js?v=film-first" defer></script>
+  <script src="tech-office-film-v19/film.js?v=mobile-film" defer></script>
   <script src="homepage.js?v=space-menu" defer></script>
   <script src="corporate/chapter-view.js?v=film-icons" defer></script>
-  <script src="skyline-scroll.js?v=space-menu" defer></script>
+  <script src="skyline-scroll.js?v=mobile-film" defer></script>
   <script type="module" src="office-surface/room.js?v=mobile-gallery"></script>
 </body>
 </html>

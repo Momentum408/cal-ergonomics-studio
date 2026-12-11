@@ -35,7 +35,7 @@ const officeFilm = {
   get mp4() {
     return new URL(this.portrait.matches ? 'office-phone.mp4' : 'office-4k.mp4', this.base).href;
   },
-  attach(video, onFailure, {widescreen = false} = {}) {
+  attach(video, onFailure, {widescreen = false, phone = null} = {}) {
     const wideMP4 = new URL('office-4k.mp4', this.base).href;
     let generation = 0, timeout, resumeAt = null, resumePlaying = false;
     let fallback = false;
@@ -50,10 +50,17 @@ const officeFilm = {
       clearTimeout(timeout);
       const current = ++generation;
       if (change && video.readyState >= 1) {
-        resumeAt = video.currentTime;
+        // Keep the same story position when the phone and wide cuts differ in length.
+        resumeAt = video.duration ? video.currentTime / video.duration : 0;
         resumePlaying = !video.paused;
       }
       fallback = false;
+      if (officeFilm.portrait.matches && phone) {
+        // A dedicated phone cut has its own timeline, so a failure goes to stills.
+        fallback = true;
+        video.src = phone;
+        return;
+      }
       if (officeFilm.portrait.matches) {
         video.src = widescreen ? wideMP4 : officeFilm.mp4;
         return;
@@ -75,7 +82,7 @@ const officeFilm = {
     function restore() {
       video.dataset.orientation = video.videoWidth < video.videoHeight ? 'portrait' : 'landscape';
       if (resumeAt === null) return;
-      video.currentTime = Math.min(resumeAt, video.duration);
+      video.currentTime = Math.min(resumeAt * video.duration, video.duration);
       resumeAt = null;
       if (resumePlaying) video.play().catch(() => {});
     }
