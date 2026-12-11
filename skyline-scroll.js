@@ -14,8 +14,29 @@
   const beat = document.getElementById('sky-beat');
   const meter = hero.querySelector('.sky-meter i');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const { duration, fps, frames } = officeFilm;
-  const last = duration * fps - 1;
+  // Phones in portrait get their own 9:16 cut of the film with a shorter timeline.
+  const phoneFilm = {
+    fps: 24,
+    duration: 433 / 24,
+    titleEnd: 5,
+    frames: [
+      { time: 0, start: 0, key: 'entrance', title: officeFilm.frames[0].title, alt: officeFilm.frames[0].alt },
+      { time: 6, start: 6, key: 'chair', title: 'Taking a seat', alt: officeFilm.frames[1].alt },
+      { time: 8.5, start: 6.5, key: 'details', title: 'Chair details', alt: officeFilm.frames[2].alt },
+      { time: 12.5, start: 265 / 24, key: 'desk', title: 'At the workstation', alt: officeFilm.frames[3].alt },
+      { time: 15, start: 338 / 24, key: 'delivery', title: 'Office delivery', alt: officeFilm.frames[4].alt },
+      { time: 16.2, start: 386 / 24, key: 'office', title: 'The tech office', alt: officeFilm.frames[5].alt },
+      { time: 432 / 24, start: 16.5, key: 'logo', title: 'Cal Ergonomics', alt: officeFilm.frames[6].alt }
+    ],
+    sourceTime(frame) { return frame / this.fps; },
+    indexAt: officeFilm.indexAt,
+    stillEntranceAlt: officeFilm.frames[0].alt
+  };
+  const phoneMP4 = new URL('office-mobile.mp4', officeFilm.base).href;
+  const film = () => officeFilm.portrait.matches ? phoneFilm : officeFilm;
+  const fps = officeFilm.fps;
+  const lastFrame = () => Math.round(film().duration * fps) - 1;
+  let last = lastFrame();
   const stills = new Map();
   let raf = 0, pendingFrame = null, decodedFrame = -1, paintedFrame = -1;
   let videoFailed = false, lastDescription = '', lastSource = '';
@@ -25,21 +46,23 @@
 
   function place(image, frame, source) {
     const time = frame / fps;
-    const shotTime = officeFilm.sourceTime(frame);
-    const entry = frames[officeFilm.indexAt(time)];
+    const f = film(), isPhone = f === phoneFilm, titleEnd = f.titleEnd ?? 4;
+    const shotTime = f.sourceTime(frame);
+    const entry = f.frames[f.indexAt(time)];
     const w = image.videoWidth || image.naturalWidth, h = image.videoHeight || image.naturalHeight;
     if (!w || !h) return;
     const cw=canvas.width, ch=canvas.height;
     // Keep the wide composition visible as the shot reveals the chair callouts and closing logo.
     const coverScale = Math.max(cw/w, ch/h), fitScale = Math.min(cw/w, ch/h);
-    const titleOpening = motionEnabled() && shotTime < 4;
+    const titleOpening = motionEnabled() && shotTime < titleEnd;
     const titleFit = titleOpening ? 1 - ease(clamp((shotTime - 2.6) / 1.4)) : 0;
     const detailFit = reduced.matches ? (shotTime >= 6 ? 1 : 0) : ease(clamp((shotTime - 5) / 1));
     const blend = Math.max(titleFit, detailFit);
     // A portrait edit has its own framing. Keep its title and end mark inside
     // their safe area even on extra-tall phones or with the browser chrome open.
     const portrait = w < h;
-    const scale = (portrait || officeFilm.portrait.matches || phoneLandscape.matches) ? fitScale : coverScale + (fitScale - coverScale) * blend;
+    // The phone cut fills the hero; it only crops a sliver so the title stays readable.
+    const scale = isPhone ? Math.min(coverScale, fitScale * 1.12) : (portrait || officeFilm.portrait.matches || phoneLandscape.matches) ? fitScale : coverScale + (fitScale - coverScale) * blend;
     ctx.fillStyle = titleOpening ? '#0a0b09' : '#19211b';
     ctx.fillRect(0, 0, cw, ch);
     const dw = w * scale, dh = h * scale, left = (cw - dw) / 2, top = (ch - dh) / 2;
@@ -50,12 +73,12 @@
     canvas.dataset.shot=entry.key;canvas.dataset.sample=String(frame);canvas.dataset.time=time.toFixed(3);
     canvas.dataset.source=source;
     paintedFrame=frame;lastSource=source;
-    const description = !motionEnabled() && entry.key === 'entrance' ? officeFilm.stillEntranceAlt : entry.alt;
+    const description = !motionEnabled() && entry.key === 'entrance' ? f.stillEntranceAlt : entry.alt;
     if (lastDescription!==description) {
       canvas.setAttribute('aria-label',description);lastDescription=description;
     }
     const progress=frame/last;
-    const copyOpacity = motionEnabled() ? ease(clamp((shotTime - 4) / .5)) : 1;
+    const copyOpacity = motionEnabled() ? ease(clamp((shotTime - titleEnd) / .5)) : 1;
     const opacity = motionEnabled() ? 1 - ease(clamp((shotTime - 6) / (20 / 24))) : 1 - ease(clamp(progress / .09));
     hero.style.setProperty('--office-copy-opacity', String(copyOpacity));
     intro.style.opacity=opacity;shade.style.opacity=opacity*copyOpacity;
@@ -65,12 +88,12 @@
     meter.style.transform='scaleX('+progress+')';
   }
   function paintStill(frame) {
-    const shot=frames[officeFilm.indexAt(frame/fps)].key;
+    const f=film(), shot=f.frames[f.indexAt(frame/fps)].key;
     if (shot==='entrance' && motionEnabled()) {
       if (cover.complete && cover.naturalWidth) place(cover,frame,'poster');
       return;
     }
-    const key=shot==='entrance' ? 'entrance-still' : shot;
+    const key=f===phoneFilm ? 'mobile-' + shot : shot==='entrance' ? 'entrance-still' : shot;
     const url = new URL(key + '.webp', officeFilm.base).href;
     let image=stills.get(url);
     if (!image) {
@@ -128,7 +151,7 @@
       canvas.width=w;canvas.height=h;paintedFrame=-1;
     }
     if (!reduced.matches && !navigator.connection?.saveData && !videoFailed && !detachFilm) {
-      detachFilm = officeFilm.attach(video, () => { playback.stop(false); videoFailed=true; paintedFrame=-1; schedule(); }, {widescreen: true});
+      detachFilm = officeFilm.attach(video, () => { playback.stop(false); videoFailed=true; paintedFrame=-1; schedule(); }, {widescreen: true, phone: phoneMP4});
     }
     if (playback.playing) {
       position = playback.fraction();
@@ -178,11 +201,11 @@
   cover.addEventListener('load',()=>{if(lastSource==='poster')paintedFrame=-1;schedule();});
   function jumpTo(seconds) {
     playback.stop(false);
-    setPosition(seconds / duration);
+    setPosition(seconds / film().duration);
   }
   document.getElementById('explore').addEventListener('click',event=>{
     if (chapter.dataset.activeSpace!=='corporate'||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
-    event.preventDefault();jumpTo(officeFilm.frames.find(frame => frame.key === 'details').time);
+    event.preventDefault();jumpTo(film().frames.find(frame => frame.key === 'details').time);
   });
   for (const link of document.querySelectorAll('a[href="#space-picker"]')) {
     link.addEventListener('click',event=>{
@@ -200,7 +223,7 @@
     if (reduced.matches && detachFilm) { detachFilm(); detachFilm=null; }
     paintedFrame=-1;schedule();
   });
-  officeFilm.portrait.addEventListener('change', () => { paintedFrame=-1; schedule(); });
+  officeFilm.portrait.addEventListener('change', () => { last=lastFrame(); paintedFrame=-1; schedule(); });
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('pageshow',schedule);
   new ResizeObserver(schedule).observe(hero);
