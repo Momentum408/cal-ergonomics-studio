@@ -61,8 +61,8 @@
     // A portrait edit has its own framing. Keep its title and end mark inside
     // their safe area even on extra-tall phones or with the browser chrome open.
     const portrait = w < h;
-    // The phone cut fills the hero; it only crops a sliver so the title stays readable.
-    const scale = isPhone ? Math.min(coverScale, fitScale * 1.12) : (portrait || officeFilm.portrait.matches || phoneLandscape.matches) ? fitScale : coverScale + (fitScale - coverScale) * blend;
+    // The phone cut always fills the hero edge to edge, with no bars.
+    const scale = isPhone ? coverScale : (portrait || officeFilm.portrait.matches || phoneLandscape.matches) ? fitScale : coverScale + (fitScale - coverScale) * blend;
     ctx.fillStyle = titleOpening ? '#0a0b09' : '#19211b';
     ctx.fillRect(0, 0, cw, ch);
     const dw = w * scale, dh = h * scale, left = (cw - dw) / 2, top = (ch - dh) / 2;
