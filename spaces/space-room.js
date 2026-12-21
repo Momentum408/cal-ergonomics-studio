@@ -160,7 +160,7 @@
   const showingAll = () => allButton.getAttribute('aria-pressed') === 'true';
   function setAll(on) {
     allButton.setAttribute('aria-pressed', String(on));
-    allButton.textContent = on ? 'Hide labels' : 'Show all labels';
+    allButton.textContent = on ? (compact.matches ? 'Hide numbers' : 'Hide labels') : (compact.matches ? 'Show all numbers' : 'Show all labels');
     room.toggleAttribute('data-all', on);
     updateLabels();
   }
