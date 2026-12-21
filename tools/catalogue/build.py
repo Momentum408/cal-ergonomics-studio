@@ -448,7 +448,7 @@ def foot(depth, scripts=''):
   </footer>
   <script src="{up}spaces/space-data.js?v=p2" defer></script>
   <script src="{up}products/catalog-data.js?v=1" defer></script>
-  <script src="{up}spaces/project-board.js?v=r20" defer></script>
+  <script src="{up}spaces/project-board.js?v=r21" defer></script>
   <script src="{up}products/site-nav.js?v=1" defer></script>
 {scripts}</body>
 </html>
@@ -575,6 +575,24 @@ def build(args):
         f['hero'] = hero
         f['spaceText'] = space_products.get(fid, {}).get('text', '')
         fams.append(f)
+
+    # OM stool codes add -TS to a sibling chair's code (OM5-MH-TS = OM5-MH as a stool). When several
+    # stools would read just "Stools", name each after the sibling chair it is built from.
+    for f in fams:
+        if f['makerSlug'] != 'om-seating':
+            continue
+        names = [om_name(m) for m in f['models'] if m.get('code')]
+        descs = Counter(n.split(' — ', 1)[1] for n in names if ' — ' in n)
+        by_code = {om_name(m).split(' — ')[0]: om_name(m) for m in f['models'] if m.get('code')}
+        for m in f['models']:
+            n = om_name(m) if m.get('code') else ''
+            if ' — ' not in n:
+                continue
+            code, d = n.split(' — ', 1)
+            if descs[d] > 1 and code.endswith('-TS'):
+                sib = by_code.get(code[:-3])
+                if sib and ' — ' in sib and not sib.split(' — ', 1)[1].lower().startswith('stool'):
+                    m['label'] = sib.split(' — ', 1)[1] + ' stool'
 
     # Cal's maker pages carry one blurb per product group; a blurb shared by several families describes
     # none of them exactly, so those families use their own manufacturer description instead.
@@ -712,6 +730,14 @@ def seo_pass(fams):
                  f'User-agent: *\n{"Disallow:" if not STAGING else "Allow: /"}\nSitemap: {SITE}sitemap.xml\n')
 
 
+def mi_src(m):
+    im = m.get('img')
+    if not im or not im.get('src', '').startswith('media/'):
+        return ''
+    base = im['src'].rsplit('/', 1)[1]
+    return base[:-5] + '-400.webp' if im.get('w', 0) > 440 and base.endswith('.webp') else base
+
+
 def write_data(fams, out_p):
     cat = []
     board = {}
@@ -721,6 +747,7 @@ def write_data(fams, out_p):
                     'spaces': f['spaces'], 'img': img, 'w': f['hero']['w'] if f['hero'] else 0, 'h': f['hero']['h'] if f['hero'] else 0,
                     'kind': f['hero']['kind'] if f['hero'] else '', 'models': len(f['models']),
                     'modelNames': [m.get('code') or m.get('name') for m in f['models']][:40],
+                    'mi': [[(om_name(m).split(' — ', 1) + [''])[1] if m.get('code') else '', mi_src(m)] for m in f['models']][:40],
                     'need': f['need'], 'choose': f['choose'], 'tradeoff': f['tradeoff'], 'summary': f.get('summary', ''),
                     'docs': sorted({x['type'] for x in f['downloads']}), 'certs': f.get('certs', []),
                     'cad': any(x['type'] in ('CAD', 'Revit') for x in f['downloads']),
@@ -1173,7 +1200,7 @@ def family_page(f, fams):
     <section class="related recent" aria-labelledby="recent-title" data-recent hidden><h2 id="recent-title">Recently viewed</h2><ul class="grid" data-recent-list></ul></section>
   </main>
   <aside aria-label="Quick actions" class="sticky-buy{' has-cfg' if om else ''}" data-sticky hidden>
-    <div><p>{esc(f["maker"])} · {esc(f["name"])}</p><strong data-sticky-model>{esc(("Selected: " + first_model_label(f)) if first_model_label(f) else f["name"])}</strong></div>
+    <div><p>{esc(f["maker"])} · {esc(f["name"])}</p><strong data-sticky-model>{esc(("Selected: " + first_model_label(f)) if first_model_label(f) else f["name"])}</strong>{'<button type="button" class="sticky-chg" data-sticky-change>Change<span class="vh"> model</span></button>' if first_model_label(f) else ''}</div>
     {'<a class="btn sticky-cfg" href="#builder" data-cfg-name>Configure</a>' if om else ''}<button class="btn{' ghost' if om else ''}" type="button" data-add="{esc(f["id"])}"><span class="lg">Save to project board</span><span class="sm">Save</span></button>
     <a class="btn ghost" href="mailto:support@omcal.com?subject={esc('Quote request: ' + f['maker'] + ' ' + f['name'])}" data-quote><span class="lg">Request a quote</span><span class="sm">Quote</span></a>
   </aside>
@@ -1197,7 +1224,7 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=26" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=27" defer></script>\n')
 
 
 DIM_LABEL = {'com': 'Customer’s own material (COM)', 'travel range (ht.)': 'Seat-height adjustment', 'travel range': 'Seat-height adjustment'}
@@ -1263,6 +1290,8 @@ def om_name(m):
     desc = re.sub(r'(?i)\b(mid|high|low)back\b', r'\1-back', desc)
     if grp and paren and len(grp) > len(desc) and desc.lower().replace('-', '').replace(' ', '') in grp.lower().replace(' ', ''):
         desc = re.sub(r'(?i)\b(mid|high|low)back\b', r'\1-back', grp)
+    if m.get('label'):
+        desc = m['label']
     desc = desc[:1].upper() + desc[1:].lower() if desc else ''
     return f'{base} — {desc}' if desc else base
 
@@ -1540,7 +1569,7 @@ def library_page(fams):
     <div class="compare-bar" data-compare hidden><p><strong data-compare-n>0</strong> selected to compare</p><button class="btn" type="button" data-compare-open>Compare</button><button class="textlink" type="button" data-compare-clear>Clear</button></div>
     <dialog class="compare-dialog" aria-labelledby="cmp-title"><div class="dialog-title"><h2 id="cmp-title">Compare</h2><button class="close" type="button" data-compare-close>Close</button></div><div data-compare-body></div></dialog>
   </main>
-''' + foot(1, '  <script src="library.js?v=6" defer></script>\n')
+''' + foot(1, '  <script src="library.js?v=7" defer></script>\n')
 
 
 MAKER_SHORT = {

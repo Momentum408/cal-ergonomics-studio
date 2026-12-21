@@ -91,13 +91,40 @@
       tag.href = `${f.id}/index.html?m=${encodeURIComponent(hitModel)}`;
       tag.innerHTML = `Exact model <b>${hitModel.replace(/[&<>]/g, '')}</b> <span aria-hidden="true">→</span><span class="vh"> in ${f.name.replace(/[&<>]/g, '')}</span>`;
     });
+    // an exact model code gets one full-width answer: that model's photo, its family and a direct link
+    const exactT = terms.map(t => t.replace(/[^a-z0-9]/g, '')).filter(t => t.length >= 3 && /\d/.test(t));
+    let ex = null;
+    for (const c of cards) {
+      if (c.hidden) continue;
+      const f = byId[c.dataset.id];
+      const i = f.modelNames.findIndex(m => exactT.includes(norm(m).replace(/[^a-z0-9]/g, '')));
+      if (i >= 0) { ex = {f, i, c}; break; }
+    }
+    let box = document.querySelector('[data-exact]');
+    if (!box) { box = document.createElement('section'); box.className = 'exact'; box.dataset.exact = ''; box.setAttribute('aria-label', 'Exact model match'); grid.before(box); }
+    box.hidden = !ex;
+    grid.classList.toggle('has-exact', !!ex && n === 1);
+    document.querySelector('.lib-tools')?.classList.toggle('lone', n <= 1);
+    if (ex) {
+      const {f, i} = ex, code = f.modelNames[i], [desc, im] = (f.mi && f.mi[i]) || ['', ''];
+      const e = s => String(s).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
+      const src = im ? `media/${f.id}/${im}` : f.img;
+      const href = `${f.id}/index.html?m=${encodeURIComponent(code)}`;
+      box.innerHTML = `<a class="exact-media" href="${e(href)}" tabindex="-1" aria-hidden="true"><img src="${e(src)}" alt="" loading="lazy"></a>
+        <div class="exact-text"><p class="exact-k">Exact model match</p><h2><a href="${e(href)}">${e(code)}</a></h2>
+        <p class="exact-d">${e(desc ? desc[0].toUpperCase() + desc.slice(1) : f.cat)}</p><p class="exact-f">${e(f.maker)} · ${e(f.name)}</p>
+        <p class="exact-act"><a class="btn" href="${e(href)}">View ${e(code)} <span aria-hidden="true">→</span></a>
+        <a class="textlink" href="${e(f.id)}/index.html">All ${f.models} ${e(f.name)} models</a></p></div>
+        <dl class="exact-facts"><div><dt>Best for</dt><dd>${e(f.need)}</dd></div>${f.docs.length ? `<div><dt>Files</dt><dd>${e(f.docs.slice(0, 4).join(', '))}</dd></div>` : ''}${f.certs.length ? `<div><dt>Certifications</dt><dd>${e(f.certs.join(', '))}</dd></div>` : ''}</dl>`;
+    }
     // best matches first while searching: name, then model code, then category; the curated order otherwise
     const score = c => { const f = byId[c.dataset.id], nm = norm(f.name + ' ' + f.maker), ct = norm(f.cat);
       return terms.reduce((s, t) => s + (nm.includes(t) ? 4 : 0) + (codes[f.id].some(x => x.startsWith(t.replace(/[^a-z0-9]/g, ''))) ? 3 : 0) + (ct.includes(t.replace(/s$/, '')) ? 2 : 0) + ((SYN[t] || []).some(x => x !== t && (nm.includes(x) || ct.includes(x))) ? 3 : 0), 0); };
     const order = terms.length ? [...cards].sort((a, b) => score(b) - score(a) || cards.indexOf(a) - cards.indexOf(b)) : cards;
     if (order.some((c, i) => grid.children[i] !== c)) order.forEach(c => grid.append(c));
-    count.textContent = n === data.families.length ? `${n} families` : `${n} of ${data.families.length} ${data.families.length === 1 ? 'family' : 'families'}`;
-    if (!n) count.textContent += '. Try fewer filters, or ask Cal: support@omcal.com';
+    if (ex && n === 1) count.textContent = '1 exact model match';
+    else count.textContent = n === data.families.length ? `${n} families` : `${n} of ${data.families.length} ${data.families.length === 1 ? 'family' : 'families'}`;
+    if (!n && !ex) count.textContent += '. Try fewer filters, or ask Cal: support@omcal.com';
     const p = new URLSearchParams();
     for (const [k, v] of fd) if (v && v !== 'on') p.set(k, v); else if (v === 'on') p.set(k, '1');
     const url = location.pathname + (p.size ? '?' + p : '');

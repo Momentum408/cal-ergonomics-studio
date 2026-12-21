@@ -528,6 +528,14 @@
     msg.textContent = q ? (hits ? `${hits} matching ${hits === 1 ? noun[0] : noun[1]}` : `No ${noun[1]} match`) : '';
   });
 })();
+// sticky bar "Change": back to the model selector, focused
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-sticky-change]')) return;
+  const sel = document.querySelector('[data-model-select]');
+  if (!sel) return;
+  sel.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+  sel.focus({preventScroll: true});
+});
 // sticky model label only once the hero selector has scrolled away
 (function () {
   const sel = document.querySelector('[data-model-select]'), sb = document.querySelector('.sticky-buy');

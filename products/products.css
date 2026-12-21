@@ -841,7 +841,6 @@ html{scroll-padding-top:5rem;scroll-padding-bottom:6rem}
 .opt-group.fin-none{display:none}
 .noimg span{text-transform:none!important;letter-spacing:0!important}
 .sc-name sup.tm,.card-name sup.tm,h1 sup.tm{font-size:.45em;vertical-align:super;line-height:0}
-@media (max-width:700px){.sticky-buy.sel-vis>div{display:none!important}}
 main.lib,main.sc-ix{padding-bottom:2.5rem!important}
 @media (max-width:700px){.lib .lib-head{gap:.75rem!important}}
 .count,h2 .count,h3 .count,summary .count{color:#44554b!important}
@@ -1001,3 +1000,30 @@ article > a + .sp-browse{margin-left:1.4rem}
 @media (max-width:860px){.fit.has-photo{grid-template-columns:1fr;gap:1rem}}
 .hl-note{color:var(--sage);font-size:.9rem;margin:.2rem 0 0}
 .sc-actions .btn{white-space:nowrap}
+/* exact model lookup (Astra ref2 P1.1) */
+.exact{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:2rem;align-items:center;border:1px solid var(--line);border-radius:.8rem;background:#fff;padding:1.4rem 1.8rem;margin:0 0 1.6rem}
+.exact[hidden]{display:none}
+.exact-media{display:block;aspect-ratio:1/1;background:var(--card);border-radius:.5rem}
+.exact-media img{width:100%;height:100%;object-fit:contain;padding:6%}
+.exact-k{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin:0 0 .3rem}
+.exact h2{font:400 clamp(2.2rem,4vw,3.2rem)/1 "Instrument Serif",Georgia,serif;margin:0 0 .4rem}
+.exact h2 a{color:inherit;text-decoration:none}
+.exact-d{font-size:1.1rem;margin:0 0 .2rem}
+.exact-f{color:var(--sage);margin:0 0 1rem}
+.exact-act{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem;margin:0}
+.lib-grid.has-exact{display:none}
+.lib-tools.lone .sort{display:none}
+@media (max-width:700px){.exact{grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;padding:1rem}.exact h2{font-size:2rem}.exact-act .btn{width:100%;justify-content:center}}
+.exact{grid-template-columns:minmax(0,15rem) minmax(0,1fr) minmax(0,1fr)}
+.exact-facts{margin:0;display:grid;gap:.8rem;border-left:1px solid var(--line);padding-left:1.6rem}
+.exact-facts dt{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sage)}
+.exact-facts dd{margin:.15rem 0 0;line-height:1.45}
+.lib-tools.lone .cmp-toggle{display:none}
+@media (max-width:1000px){.exact{grid-template-columns:minmax(0,13rem) minmax(0,1fr)}.exact-facts{grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:.9rem}}
+@media (max-width:700px){.exact{grid-template-columns:7.5rem minmax(0,1fr)}}
+.lib-bar{min-height:3rem;align-items:center}
+/* sticky bar always names the selected model; Change jumps to the selector */
+.sticky-buy>div{display:flex!important;align-items:baseline;gap:.2rem .7rem;flex-wrap:wrap}
+.sticky-buy>div p{flex-basis:100%}
+.sticky-chg{font:500 .85rem/1 inherit;font-family:inherit;background:none;border:0;padding:.35rem 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
+@media (max-width:700px){.sticky-buy>div{flex-wrap:nowrap}.sticky-buy strong[data-sticky-model]{min-width:0;flex:0 1 auto}.sticky-chg{flex:none;min-height:32px}}

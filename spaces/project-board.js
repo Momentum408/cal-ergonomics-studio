@@ -134,11 +134,12 @@
     <p class="board-empty">Nothing here yet. Tap a piece of furniture in any space and choose <b>Add to project board</b>.</p>
     <div class="board-actions">
       <button type="button" data-act="email" class="board-primary" aria-describedby="board-mail-note">Request a quote</button>
+      <details class="board-more"><summary>Share &amp; export</summary><div class="board-menu">
       <button type="button" data-act="share">Copy share link</button>
       <button type="button" data-act="copy">Copy as text</button>
       <button type="button" data-act="csv">Download CSV</button>
-      <button type="button" data-act="print">Print / save PDF</button>
-      <button type="button" data-act="clear" class="board-clear">Clear</button>
+      <button type="button" data-act="print">Print / save PDF</button></div></details>
+      <button type="button" data-act="clear" class="board-clear">Clear board</button>
     </div>
     <p class="board-mail-note" id="board-mail-note">Opens your email app with this project and a link to the full board.</p>
     <p class="board-foot">Saved in this browser. Your Cal Ergonomics rep reviews quantities, finishes and lead times with you. Email app didn't open? Use <b>Copy as text</b> or <b>Download CSV</b> and send it to <a href="mailto:support@omcal.com">support@omcal.com</a>, or call <a href="tel:+14082530985">(408) 253-0985</a>.</p>`;
@@ -182,7 +183,7 @@
       (t.priced.length ? '<p class="board-fine">Public list estimate from manufacturer list prices, not a dealer quote.</p>' : '') : '';
     const bySpace = new Map();
     for (const item of items) {
-      const name = spaces[item.space] ? spaces[item.space].name : 'No room yet';
+      const name = spaces[item.space] ? spaces[item.space].name : 'Unassigned items';
       if (!bySpace.has(name)) bySpace.set(name, []);
       bySpace.get(name).push(item);
     }
@@ -198,7 +199,7 @@
         const thumb = c && typeof c.thumb === 'string' && c.thumb.startsWith('data:image/') ? c.thumb
           : c && typeof c.img === 'string' && /\/products\/media\/[\w\/.-]+\.webp$/.test(c.img) && new URL(c.img, base).origin === location.origin ? new URL(c.img, base).href : '';
         row.innerHTML = `<figure class="board-thumb"><img src="${thumb || new URL(product.img, base).href}" alt="${thumb ? esc('This configuration: ' + headOf(c)) : ''}" loading="lazy" ${product.cutout || thumb ? 'data-cutout' : ''}>${c && !thumb ? '<figcaption>Family photo</figcaption>' : ''}</figure>
-          <div class="board-info"><div class="board-title"><div><p>${product.maker} · ${esc(item.zone || product.kind)}</p><h4>${c ? esc(c.title) : product.name}</h4></div><button type="button" class="board-remove" aria-label="Remove ${esc(c ? c.title + ', ' + headOf(c) : product.name)}">✕</button></div>
+          <div class="board-info"><div class="board-title"><div><p>${product.maker} · ${esc(item.zone || product.kind)}</p><h4>${product.name}</h4></div><button type="button" class="board-remove" aria-label="Remove ${esc(c ? c.title + ', ' + headOf(c) : product.name)}">✕</button></div>
           ${c ? `<p class="board-head-line">${esc(headOf(c))}</p>
           ${priced(c) ? `<p class="board-price"><span>${unitsWord(item.qty, product.kind)} · ${money(c.unit)} each</span><b>${money(c.unit * item.qty)}</b></p>` : `<p class="board-price board-unpriced"><span>${unitsWord(item.qty, product.kind)}</span><b>Price on request</b></p>`}
           <details class="board-cfg"><summary>Configuration reference <code>${esc(c.spec)}</code></summary>${c.opts && c.opts.length ? `<ul>${c.opts.map(([k, v]) => `<li><span>${esc(k)}</span> ${esc(v)}</li>`).join('')}</ul>` : `<p><a href="${esc(c.link)}">Open this configuration</a> to see every option.</p>`}<p>${esc(c.pv)} · configured ${esc(c.at)} · <a href="${esc(c.link)}">Open configuration</a></p></details>` : `<p class="board-price board-unpriced"><span>${unitsWord(item.qty, product.kind)} · not configured</span><b>Price on request</b></p>`}
@@ -238,7 +239,7 @@
   function printHTML(title) {
     const t = totals(), today = new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
     const groups = new Map();
-    for (const r of rows()) { const k = r.space || 'No room yet'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
+    for (const r of rows()) { const k = r.space || 'Unassigned items'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
     const hy = t => esc(t).replace(/-/g, '-<wbr>');
     // short board ID from the board's contents, printed on every page with the page number
     let h = 2166136261; for (const ch of JSON.stringify(rows().map(r => [r.name, r.ref, r.qty, r.space]))) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
@@ -304,6 +305,7 @@ ${body}
   if (location.hash === '#project-board') setTimeout(() => dialog.showModal(), 0);
   // another tab changed the board: reload it here so counts and lines agree everywhere
   addEventListener('storage', e => { if (e.key === KEY) { items = load(); render(); listeners.forEach(fn => fn(items)); } });
+  dialog.addEventListener('click', e => { if (e.target.closest('.board-menu [data-act]')) dialog.querySelector('.board-more').open = false; });
   window.calBoard = {add, addConfigured, has, printHTML, emailDraft, asText, asCSV, open: () => dialog.showModal(), onChange: fn => listeners.add(fn), get items() { return items; }};
   render();
   importShared();
