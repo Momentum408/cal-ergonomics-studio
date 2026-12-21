@@ -632,6 +632,7 @@ div.finishes>span small{font-weight:400;color:#4c5d52}
 .fin-chips li span{text-transform:none;letter-spacing:0;font-size:.78rem;color:var(--ink)}
 .opt-images h4{margin:1.1rem 0 .3rem;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sage)}
 .opt-lib{font:400 1.6rem/1.1 'Instrument Serif',Georgia,serif;margin-top:1.6rem}
+.swatches .sw-x{display:none}
 
 /* spaces/space-room.css: project board only */
 /* Project board */

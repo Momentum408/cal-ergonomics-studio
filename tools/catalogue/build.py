@@ -989,7 +989,7 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=10" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=11" defer></script>\n')
 
 
 def om_models(f):
@@ -1041,10 +1041,11 @@ def option_images(f):
         groups += [dict(g, sub=True) for g in mk['groups']]
     for g in groups:
         lis = ''
-        for it in g['items']:
+        for k, it in enumerate(g['items']):
+            hide = ' class="sw-x"' if k >= 16 else ''
             if it.get('img'):
                 ph = f' data-photo="{it["photo"]}"' if it.get('photo') else ''
-                lis += (f'<li><button type="button" class="swatch" data-swatch="{esc(it["label"])}"{ph} aria-label="{esc(it["label"])}, view larger">'
+                lis += (f'<li{hide}><button type="button" class="swatch" data-swatch="{esc(it["label"])}"{ph} aria-label="{esc(it["label"])}, view larger">'
                         f'<img src="{it["img"]}" alt="" width="120" height="120" loading="lazy" decoding="async"><span>{esc(it["label"])}</span></button></li>')
             else:
                 lis += f'<li class="swatch-text"><span>{esc(it["label"])}</span></li>'
@@ -1052,7 +1053,8 @@ def option_images(f):
         if g.get('sub') and g is groups[len(groups) - len(mk['groups'])]:
             out += f'<h3 class="opt-lib">{esc(mk["title"])}</h3><p class="muted">{esc(mk["note"])}</p>'
         hx = 'h4' if g.get('sub') else 'h3'
-        out += f'<{hx}>{esc(g["group"])} <span class="count">{len(g["items"])}</span></{hx}>{note}<ul class="swatches">{lis}</ul>'
+        more = f'<button type="button" class="opt-more" data-sw-more>Show all {len(g["items"])}</button>' if len(g['items']) > 16 else ''
+        out += f'<{hx}>{esc(g["group"])} <span class="count">{len(g["items"])}</span></{hx}>{note}<ul class="swatches">{lis}</ul>{more}'
     if out:
         out = f'<div class="opt-images">{out}<p class="fine">Images from {esc(host(f["source"]))}. Screens shift color: ask Cal for physical samples before you specify.</p></div>'
     return out

@@ -126,6 +126,13 @@
     if (sm) sm.textContent = code;
   });
 
+  document.addEventListener('click', e => {
+    const m = e.target.closest('[data-sw-more]');
+    if (!m) return;
+    m.previousElementSibling.querySelectorAll('.sw-x').forEach(li => li.classList.remove('sw-x'));
+    m.remove();
+  });
+
   // full-screen viewer: arrows, swipe, click or Zoom to magnify and drag
   const lb = document.querySelector('[data-lightbox-dialog]');
   if (lb && thumbs.length) {
