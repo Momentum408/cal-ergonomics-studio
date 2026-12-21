@@ -128,19 +128,35 @@ between beats. A real film makes it feel like Corporate.
 
 Full recipe, prompts, keyframes and costs: `docs/space-films/README.md`.
 
-1. Make a master still (the slider photo) with more catalogue products, then
-   two more keyframes of the same room from new camera positions (Kling
-   Nano Banana Pro, image-to-image with the product sheet as input 2).
-2. Render three 8 s Kling 4.5 clips keyframe to keyframe: 1→2, 2→3, 3→1,
-   so the 24 s film loops cleanly.
-3. Join, crop to 1920×1072 and encode with `-g 12` for scrubbing, plus a
-   9:16 phone cut centred on `film.focusX`. Save as
-   `assets/<slug>-film.mp4` and `assets/<slug>-film-phone.mp4`, set
-   `film.video`, `film.phoneVideo` and `film.focusX`.
-4. With a film set, scroll scrubs it full frame like Corporate's, and the
-   four `beats` (no `cam`) only drive the captions, spread evenly over the
-   scroll. Spaces without a film keep the camera-over-still fallback
-   (`beats[].cam`).
+Rules (Artur, 2026-12-20). These apply to all four spaces, Corporate included:
+
+- **Natural fly-throughs.** It must look like one real camera move through a
+  real, rigid building. Furniture, walls, doors and ceilings never slide,
+  morph, appear or disappear. Keyframe-to-keyframe morphs (Kling 4.0
+  multi-keyframe, Kling 4.5 first/tail between unrelated views) caused this,
+  so do not use them.
+- **Use the whole frame.** No random partition walls cutting the scene.
+- **Real ceilings.** Finished ceilings with real lighting. Where it fits, add
+  MergeWorks acoustics (ceiling baffles, clouds, wall panels, desk dividers).
+- **Real products.** Every product shown, chairs above all, must match a real
+  catalogue item: colour, back shape, frame, seat fabric, arms and base.
+  Check it against the manufacturer photos before review.
+
+Method:
+
+1. Make the master still (the slider photo) with Nano Banana Pro
+   image-to-image, with the product sheet as input 2.
+2. Render one continuous Kling 4.5 clip, 30 s at 1080p, from the master still
+   as the **first frame only**. The prompt describes one stabilized gimbal walk
+   along a stated route, plus "the building is rigid... nothing slides, morphs,
+   appears or disappears". Render 2 variants and keep the cleaner one.
+3. Check a 1 fps contact sheet (`ffmpeg -vf fps=1,scale=480:-1,tile=6x5`) for
+   drift: any wall, door or furniture that changes between frames is a fail.
+   Scroll films do not need to loop.
+4. Crop to 1920×1072 and encode with `-g 12` for scrubbing. The phone cut is
+   the same file, cropped live by the `film.focus` track. Set `film.video`,
+   `film.focus`, `film.scroll`, and `beats[].at` to sync captions with the
+   furniture on screen.
 
 Pass: under 12 MB; seeking anywhere shows a frame within 0.2 s on a laptop.
 
@@ -209,6 +225,12 @@ Then paste this into ChatGPT with the repo link (or the files
 > Do not rewrite the page. Only report.
 
 Merge both reviews into one list; fix every "Fix" before Step 9.
+
+Scored loop (all four spaces, Artur 2026-12-20): send 19 screenshots (desktop
+1440×900 and phone 390×844: film frames, slider, labels, tools, drawer, spec
+sheet) to ChatGPT with `review-tools/chatgpt_review_any.py`. Fix the ranked
+list and repeat until it scores 9/10 or better. Review files live in project
+files `<slug>-review/roundN/`.
 
 ## Step 9. Ship
 

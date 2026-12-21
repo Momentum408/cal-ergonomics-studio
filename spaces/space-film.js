@@ -42,6 +42,7 @@
     const slug = chapter.dataset.activeSpace;
     space = slug !== 'corporate' && spaces[slug] && spaces[slug].film ? spaces[slug] : null;
     chapter.toggleAttribute('data-space-film', !!space && !reduced.matches);
+    chapter.style.setProperty('--space-film-h', ((space && space.film.scroll) || 640) + 'svh');
     canvas.hidden = caption.hidden = meter.hidden = !space;
     lastBeat = -1;
     if (!space) {
@@ -77,7 +78,12 @@
   // Each beat holds for the first part of its segment, then the camera eases on.
   function camera(p) {
     const beats = space.film.beats;
-    if (!beats[0].cam) return {cam: null, beat: Math.min(beats.length - 1, Math.floor(p * beats.length))};
+    if (!beats[0].cam) {
+      // Film beats start at beats[].at (share of the scroll), or evenly.
+      let beat = 0;
+      beats.forEach((b, i) => { if (p >= (b.at ?? i / beats.length)) beat = i; });
+      return {cam: null, beat};
+    }
     const t = p * (beats.length - 1);
     const i = Math.min(beats.length - 2, Math.floor(t));
     const f = ease(clamp((t - i - .4) / .6));
@@ -107,7 +113,7 @@
       const source = film ? video : photo;
       const sw = source.videoWidth || source.naturalWidth, sh = source.videoHeight || source.naturalHeight;
       if (sw && sh) {
-        const fx = film && sw < sh ? .5 : (space.film.focusX ?? .5);
+        const fx = film && sw < sh ? .5 : focusAt(p, cw < ch);
         let w = sw, h = sw * ch / cw;
         if (h > sh) { h = sh; w = sh * cw / ch; }
         const sx = clamp(fx * sw - w / 2, 0, sw - w), sy = (sh - h) / 2;
@@ -123,7 +129,20 @@
       caption.querySelector('h3').textContent = item.title;
       caption.querySelector('.space-beat-text').textContent = item.text;
       caption.toggleAttribute('data-first', beat === 0);
+      const skip = caption.querySelector('.space-beat-skip');
+      skip.textContent = (item.cta || 'Explore the room') + ' ↓';
+      skip.dataset.spot = item.spot || '';
     }
+  }
+  // Horizontal focus of the cover crop. On portrait screens a film can give a
+  // track of [progress, x] points so the crop follows the furniture.
+  function focusAt(p, portrait) {
+    const track = space.film.focus;
+    if (!portrait || !track) return space.film.focusX ?? .5;
+    let i = 0;
+    while (i < track.length - 2 && p > track[i + 1][0]) i++;
+    const [p0, x0] = track[i], [p1, x1] = track[i + 1];
+    return lerp(x0, x1, ease(clamp((p - p0) / Math.max(.001, p1 - p0))));
   }
   // Camera move over a still (spaces with beats[].cam but no film).
   function drawCamera(source, cam, beat, cw, ch, dpr) {
@@ -161,6 +180,11 @@
   }
   function schedule() { if (!raf) raf = requestAnimationFrame(draw); }
 
+  // A caption's link jumps to the room below and lights the piece it names.
+  caption.querySelector('.space-beat-skip').addEventListener('click', event => {
+    const spot = event.currentTarget.dataset.spot;
+    if (spot) setTimeout(() => document.dispatchEvent(new CustomEvent('space-spot', {detail: spot})), 450);
+  });
   addEventListener('scroll', schedule, {passive: true});
   let wasPhone = phone();
   addEventListener('resize', () => {
