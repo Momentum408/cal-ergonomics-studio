@@ -177,10 +177,10 @@ const spaces = {
     name:'Laboratories & Technical / ESD', short:'lab', source:`${SITE}/labs/`,
     headline:'Engineered for precision and <em>discovery.</em>',
     blurb:'Erfi technical benching and lab seating for R&D, biotech, testing and ESD work.',
-    image:'../assets/labs-room.webp', width:1920, height:1072,
-    alt:'A lab with an orange lab stool at a grey height-adjustable bench with a monitor arm, overhead shelf with lab devices and LED light, and a row of workstations with blue drawer pedestals by the windows.',
+    image:'../assets/labs-room.webp', occupied:'../assets/labs-room-people.webp', width:1920, height:1072,
+    alt:'A full-width electronics lab: two rows of grey height-adjustable benches with shelves, test devices and power rails, black and orange lab stools, and blue-pedestal workstations by the windows. An orange lab stool at a grey height-adjustable bench with a monitor arm, overhead shelf with lab devices and LED light, and a row of workstations with blue drawer pedestals by the windows.',
     film:{
-      video:'../assets/labs-film.mp4', phoneVideo:'../assets/labs-film-phone.mp4', poster:'../assets/labs-room.webp', focusX:.72,
+      video:'../assets/labs-film.mp4', poster:'../assets/labs-room.webp', focusX:.72,
       beats:[
         {title:'Engineered for precision and discovery.', text:'A technical lab, furnished by Cal Ergonomics.'},
         {title:'The workbench', text:'Erfi elneos connect with elneos six devices, LightCorp task light and a Lone Star monitor arm. OM Seating PAC® stool.'},
@@ -189,25 +189,25 @@ const spaces = {
       ]
     },
     hotspots:[
-      {id:'abz', zone:'R&D & hardware engineering', label:'ABZ workstations', maker:'Erfi', polys:[[875,345,1255,345,1255,600,1115,622,965,626,910,600,885,575]], products:['erfi-abz','erfi-lab','erfi-test']},
-      {id:'dividers', zone:'R&D & hardware engineering', label:'Desk dividers', maker:'MergeWorks', polys:[[875,345,995,345,995,425,875,425],[1022,345,1145,345,1145,425,1022,425]], products:['mw-desk','mw-dividers']},
-      {id:'werksy', zone:'R&D & hardware engineering', label:'Task stools', maker:'OM Seating', polys:[[808,405,880,405,886,566,805,566]], products:['werksy','pac-lab-stools']},
-      {id:'light', zone:'Lighting & power', label:'Task lighting', maker:'LightCorp', polys:[[1236,165,1850,12,1850,240,1325,300,1236,300]], products:['lc-lighting','lc-accessories']},
-      {id:'devices', zone:'Electronics & testing', label:'elneos six devices', maker:'Erfi', polys:[[1395,122,1615,122,1615,255,1395,255]], products:['erfi-six','erfi-test']},
-      {id:'power', zone:'Lighting & power', label:'Power modules', maker:'LightCorp', polys:[[1345,380,1440,380,1440,432,1345,432],[1720,395,1845,395,1845,466,1720,466]], products:['lc-power','ls-power']},
-      {id:'arm', zone:'Electronics & testing', label:'Monitor arms', maker:'Lone Star Ergo', polys:[[1418,308,1640,308,1640,516,1515,516,1418,456]], products:['ls-arms','ls-cables']},
-      {id:'bench', zone:'Electronics & testing', label:'elneos connect bench', maker:'Erfi', polys:[[1078,482,1870,560,1870,615,1520,626,1340,600,1225,560,1078,506]], products:['erfi-connect','erfi-didactic']},
-      {id:'stool', zone:'Lab seating', label:'Lab stools', maker:'OM Seating', polys:[[1106,472,1215,472,1376,650,1380,692,1290,702,1396,932,1250,976,1100,932,1155,700,1126,690]], products:['pac-lab-stools','ce2']}
+      {id:'abz', zone:'R&D & hardware engineering', label:'ABZ workstations', maker:'Erfi', polys:[[880,418,1255,418,1255,620,1115,622,965,626,910,600,885,575]], products:['erfi-abz','erfi-lab','erfi-test']},
+      {id:'dividers', zone:'R&D & hardware engineering', label:'Desk dividers', maker:'MergeWorks', polys:[[875,345,995,345,995,425,875,425],[1020,345,1145,345,1145,420,1020,420],[565,345,685,345,685,430,565,430]], products:['mw-desk','mw-dividers']},
+      {id:'werksy', zone:'R&D & hardware engineering', label:'Task stools', maker:'OM Seating', polys:[[815,405,845,405,850,455,885,470,885,520,860,530,885,565,810,565,830,530,820,460],[585,420,612,420,610,480,640,505,625,560,620,600,628,640,540,640,560,600,548,520,580,500]], products:['werksy','pac-lab-stools']},
+      {id:'light', zone:'Lighting & power', label:'Task lighting', maker:'LightCorp', polys:[[1320,240,1850,222,1850,262,1320,300],[150,280,460,320,460,335,150,300]], products:['lc-lighting','lc-accessories']},
+      {id:'devices', zone:'Electronics & testing', label:'elneos six devices', maker:'Erfi', polys:[[1395,120,1615,120,1615,258,1395,258],[200,195,330,195,330,300,200,300]], products:['erfi-six','erfi-test']},
+      {id:'power', zone:'Lighting & power', label:'Power modules', maker:'LightCorp', polys:[[1720,395,1845,395,1845,462,1720,462],[1340,385,1385,385,1385,425,1340,425],[85,405,130,405,130,462,85,462]], products:['lc-power','ls-power']},
+      {id:'arm', zone:'Electronics & testing', label:'Monitor arms', maker:'Lone Star Ergo', polys:[[1633,357,1610,348,1560,366,1555,309,1427,316,1419,445,1554,458,1578,429,1556,439,1557,399,1616,378,1615,413,1574,457,1633,405]], products:['ls-arms','ls-cables']},
+      {id:'bench', zone:'Electronics & testing', label:'elneos connect bench', maker:'Erfi', polys:[[1080,482,1870,560,1870,615,1520,625,1340,600,1225,560,1078,506],[80,470,560,440,560,520,330,560,80,560]], products:['erfi-connect','erfi-didactic']},
+      {id:'stool', zone:'Lab seating', label:'Lab stools', maker:'OM Seating', polys:[[1109,473,1127,682,1238,703,1233,799,1147,820,1154,872,1108,889,1099,929,1119,932,1128,900,1229,886,1232,966,1255,973,1257,905,1279,887,1368,907,1369,936,1389,942,1389,898,1339,876,1353,826,1263,801,1257,762,1263,700,1306,739,1275,695,1376,664,1282,625,1212,626,1222,579,1194,497],[499,583,396,577,335,606,335,623,425,634,430,684,420,721,354,721,343,746,356,762,352,789,311,808,315,844,335,838,333,814,411,791,436,807,447,857,469,846,453,787,544,791,551,815,570,810,559,781,503,762,520,727,494,711,447,717,441,637,475,629,474,602,506,591],[490,450,545,450,548,560,520,600,485,600]], products:['pac-lab-stools','ce2']}
     ]
   },
   education: {
     name:'Education', short:'classroom', source:`${SITE}/education/`,
     headline:'Inspire the spaces where minds <em>grow.</em>',
     blurb:'Mobile, nesting and stackable furniture for classrooms that change by the hour.',
-    image:'../assets/education-room.webp', width:1920, height:1072,
-    alt:'A sunlit classroom with rows of mobile training tables and sage rocking chairs, a bookshelf, cart, acoustic wall panels, stacked chairs, folded nesting tables, a curved sage and rust lounge, swivel chairs and wood study tables by the windows.',
+    image:'../assets/education-room.webp', occupied:'../assets/education-room-people.webp', width:1920, height:1072,
+    alt:'A full-width sunlit classroom with a mobile whiteboard, rows of mobile training tables and sage rocking chairs, a bookshelf, cart, acoustic wall panels, stacked chairs, folded nesting tables, a curved sage and rust lounge, swivel chairs and wood study tables by the windows.',
     film:{
-      video:'../assets/education-film.mp4', phoneVideo:'../assets/education-film-phone.mp4', poster:'../assets/education-room.webp', focusX:.62,
+      video:'../assets/education-film.mp4', poster:'../assets/education-room.webp', focusX:.62,
       beats:[
         {title:'Inspire the spaces where minds grow.', text:'A learning space, furnished by Cal Ergonomics.'},
         {title:'K–12 & university classrooms', text:'OM5 Active® rocking chairs at Simii mobile training tables.'},
@@ -216,17 +216,17 @@ const spaces = {
       ]
     },
     hotspots:[
-      {id:'lighting', zone:'K–12 & university classrooms', label:'Linear lighting', maker:'LightCorp', polys:[[582,16,1500,16,1500,44,582,44],[582,90,1370,90,1370,112,582,112]], products:['lc-lighting','lc-power']},
-      {id:'storage', zone:'K–12 & university classrooms', label:'Storage & carts', maker:'SurfaceWorks', polys:[[583,155,825,155,825,440,583,440],[855,365,988,365,988,445,855,445]], products:['sw-storage']},
-      {id:'acoustic', zone:'Libraries & student commons', label:'Acoustic wall panels', maker:'MergeWorks', polys:[[860,200,1155,200,1155,350,860,350]], products:['mw-wall','mw-baffles','mw-dividers']},
-      {id:'stack', zone:'K–12 & university classrooms', label:'Stacking chairs', maker:'OM Seating', polys:[[1010,355,1095,355,1095,520,1015,520]], products:['tibidi','yes']},
-      {id:'nesting', zone:'K–12 & university classrooms', label:'Flip-top nesting tables', maker:'SurfaceWorks', polys:[[1100,345,1395,345,1395,455,1200,460,1200,530,1100,530]], products:['sw-newton','sw-dewey']},
-      {id:'lounge', zone:'Libraries & student commons', label:'Modular lounge', maker:'Flexxform', polys:[[1198,420,1660,435,1640,600,1500,600,1440,570,1340,556,1210,556]], products:['ff-modular','ff-ottomans','ff-lounge']},
-      {id:'swivel', zone:'Libraries & student commons', label:'Swivel chairs', maker:'OM Seating', polys:[[1530,456,1690,456,1690,600,1640,660,1525,640],[1640,480,1810,480,1790,650,1660,700]], products:['plot-twist','ginny']},
-      {id:'rows', zone:'K–12 & university classrooms', label:'Training tables', maker:'Simii', polys:[[583,440,1070,450,1072,660,1010,780,920,990,880,990,900,660,790,650,583,580]], products:['si-training','si-equals']},
-      {id:'study', zone:'Libraries & student commons', label:'Study tables', maker:'StudioWise', polys:[[1648,652,1920,652,1920,1072,1750,1072,1690,1030,1690,720]], products:['stw-tables','sw-cafe','si-cafe']},
-      {id:'side', zone:'Libraries & student commons', label:'Side chairs', maker:'OM Seating', polys:[[1555,665,1700,700,1760,820,1920,840,1920,1072,1560,1072]], products:['tibidi','yes']},
-      {id:'chairs', zone:'K–12 & university classrooms', label:'OM5 Active® chairs', maker:'OM Seating', polys:[[590,608,770,608,850,740,870,920,800,1010,640,1000,583,960],[720,522,862,522,862,600,720,600]], products:['om5-active','tibidi','plot-twist']}
+      {id:'lighting', zone:'K–12 & university classrooms', label:'Linear lighting', maker:'LightCorp', polys:[[120,24,1490,24,1490,40,120,40],[330,94,1370,94,1370,110,330,110]], products:['lc-lighting','lc-power']},
+      {id:'storage', zone:'K–12 & university classrooms', label:'Storage & carts', maker:'SurfaceWorks', polys:[[320,156,824,156,824,493,320,493],[853,387,987,387,987,513,853,513]], products:['sw-storage']},
+      {id:'acoustic', zone:'Libraries & student commons', label:'Acoustic wall panels', maker:'MergeWorks', polys:[[864,200,1153,200,1153,353,864,353],[0,167,100,167,100,360,0,360]], products:['mw-wall','mw-baffles','mw-dividers']},
+      {id:'stack', zone:'K–12 & university classrooms', label:'Stacking chairs', maker:'OM Seating', polys:[[1012,360,1085,360,1095,445,1090,530,1010,530,1010,420]], products:['tibidi','yes']},
+      {id:'nesting', zone:'K–12 & university classrooms', label:'Flip-top nesting tables', maker:'SurfaceWorks', polys:[[1100,344,1393,344,1393,505,1150,530,1110,530]], products:['sw-newton','sw-dewey']},
+      {id:'lounge', zone:'Libraries & student commons', label:'Modular lounge', maker:'Flexxform', polys:[[1198,428,1560,440,1570,470,1520,500,1515,600,1460,590,1340,556,1220,556,1198,520]], products:['ff-modular','ff-ottomans','ff-lounge']},
+      {id:'swivel', zone:'Libraries & student commons', label:'Swivel chairs', maker:'OM Seating', polys:[[1568,458,1560,490,1544,500,1540,536,1532,547,1534,555,1549,563,1571,566,1658,563,1664,571,1674,569,1681,580,1688,564,1674,566,1673,559,1684,529,1683,502,1689,487,1685,458],[1636,519,1635,562,1647,563,1638,584,1644,598,1662,596,1716,607,1760,604,1782,592,1809,487,1777,485,1747,513,1683,521,1681,503,1689,480,1679,500,1649,508]], products:['plot-twist','ginny']},
+      {id:'rows', zone:'K–12 & university classrooms', label:'Training tables', maker:'Simii', polys:[[0,549,220,513,433,467,553,444,1060,447,1073,480,1024,513,1020,547,960,620,920,660,307,627,253,627,0,587]], products:['si-training','si-equals']},
+      {id:'study', zone:'Libraries & student commons', label:'Study tables', maker:'StudioWise', polys:[[1650,655,1920,650,1920,1072,1880,1072,1870,820,1720,750,1700,1030,1680,1030,1680,700]], products:['stw-tables','sw-cafe','si-cafe']},
+      {id:'side', zone:'Libraries & student commons', label:'Side chairs', maker:'OM Seating', polys:[[1564,667,1554,672,1596,832,1553,1023,1553,1071,1597,894,1683,949,1682,1019,1694,1032,1710,1028,1745,884,1736,814,1701,732,1586,687]], products:['tibidi','yes']},
+      {id:'chairs', zone:'K–12 & university classrooms', label:'OM5 Active® chairs', maker:'OM Seating', polys:[[0,581,0,750,131,756,212,720,233,723,241,698,141,695,134,626,198,629,205,643,217,630,260,628,253,700,261,696,259,608],[316,597,330,764,292,915,326,857,376,843,389,860,392,831,397,881,319,938,288,941,279,915,273,962,339,942,427,866,415,782,492,779,473,981,561,938,552,984,589,980,584,720,501,709,478,605],[592,612,601,772,660,801,662,886,575,982,620,957,679,884,670,802,778,803,774,999,808,999,867,910,847,738,784,728,762,621]], products:['om5-active','tibidi','plot-twist']}
     ]
   },
   // Spaces below have products and copy but no scene yet. The pipeline
