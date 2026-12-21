@@ -66,7 +66,9 @@ function configuration(chair){
   if(configurations.has(chair.slug))return configurations.get(chair.slug);
   let saved;
   try{saved=JSON.parse(sessionStorage.getItem('cal-chair-v1-'+chair.slug));}catch{}
-  const shared=sharedConfig();if(shared&&shared.s===chair.slug){saved={codes:shared.c,quantity:shared.q};sharedOpened={slug:chair.slug,unit:shared.u,quantity:shared.q,version:shared.p};}
+  const shared=sharedConfig();
+  if(shared?.ref){const r=parseReference(chair,shared.ref);if(r&&!r.left){saved={codes:r.codes,quantity:shared.q};sharedOpened={slug:chair.slug,unit:null,quantity:shared.q,version:'reference '+shared.ref};}}
+  else if(shared&&shared.s===chair.slug){saved={codes:shared.c,quantity:shared.q};sharedOpened={slug:chair.slug,unit:shared.u,quantity:shared.q,version:shared.p};}
   const indices=chair.parts.map((group,i)=>{
     const idx=group.options.findIndex(o=>o.code===saved?.codes?.[i]);return idx>=0?idx:chair.defaults[i];
   });
@@ -79,7 +81,9 @@ function configuration(chair){
 let sharedOpened=null,sharedRead=false,sharedCache=null;
 function sharedConfig(){
   if(sharedRead)return sharedCache;sharedRead=true;
-  const raw=new URLSearchParams(location.search).get('cfg');if(!raw)return null;
+  const params=new URLSearchParams(location.search),raw=params.get('cfg'),ref=params.get('ref');
+  if(!raw&&ref){const q=+params.get('qty');sharedCache={ref,q:Number.isInteger(q)&&q>=1&&q<=9999?q:1};history.replaceState(history.state,'',location.pathname+location.hash);return sharedCache;}
+  if(!raw)return null;
   try{const j=JSON.parse(decodeURIComponent(escape(atob(raw.replace(/-/g,'+').replace(/_/g,'/')))));if(j&&j.v===1&&typeof j.s==='string'&&Array.isArray(j.c))sharedCache={s:j.s,c:j.c.map(String),q:Number.isInteger(j.q)&&j.q>=1&&j.q<=9999?j.q:1,u:Number(j.u)||null,p:String(j.p||'')};}catch{}
   history.replaceState(history.state,'',location.pathname+location.hash);
   return sharedCache;
@@ -91,6 +95,15 @@ function shareURL(chair){
   const b=btoa(unescape(encodeURIComponent(JSON.stringify(j)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   return PUBLIC_BASE+location.pathname+'?cfg='+b+'#'+chair.slug+'/inspect';
 }
+function refURL(chair){
+  // short restore link from the printed configuration reference (also typed into ?ref= by hand)
+  return PUBLIC_BASE+location.pathname+'?ref='+encodeURIComponent(nomenclature(chair,selection(chair)))+'&qty='+configuration(chair).quantity+'#'+chair.slug+'/inspect';
+}
+function specMeta(){
+  const g=id=>(document.getElementById(id)?.value||'').trim(),sel=document.getElementById('board-space'),room=sel&&sel.value?sel.options[sel.selectedIndex].textContent:'';
+  return {project:g('spec-project'),room,tag:g('spec-tag')};
+}
+function qrSVG(text){try{if(!window.qrcode)return '';const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:2,margin:0,scalable:true});}catch{return '';}}
 function unitWith(chair,indices){
   const cfg=configuration(chair),keep=cfg.indices.slice();cfg.indices.splice(0,cfg.indices.length,...indices);
   const u=selection(chair).reduce((s,o)=>s+o.upcharge,chair.basePrice);cfg.indices.splice(0,cfg.indices.length,...keep);return u;
@@ -107,6 +120,22 @@ function selection(chair){
   return list;
 }
 function chosenCodes(list){return Object.fromEntries(list.filter(o=>o.group).map(o=>[o.group,o.code]));}
+// Configuration reference -> options, so a printed or emailed reference can be typed back in (?ref=TY64a8-TYS-…)
+function parseReference(chair,ref){
+  if(!chair.modelCode||!chair.nomenclature)return null;
+  ref=String(ref||'').trim().toUpperCase().replace(/\s+/g,'');const m=chair.modelCode.match(/^(.*)\{(\w+)\}(.*)$/);if(!m||!ref)return null;
+  const mi=chair.parts.findIndex(p=>p.key===m[2]),codes=chair.defaults.map((n,i)=>chair.parts[i].options[n].code);
+  const fits=(rest,t)=>rest===t||rest.startsWith(t+'-');
+  const mo=chair.parts[mi].options.map(o=>[o,(m[1]+o.code+m[3]).toUpperCase()]).sort((a,b)=>b[1].length-a[1].length).find(([,t])=>fits(ref,t));
+  if(!mo)return null;codes[mi]=mo[0].code;let rest=ref.slice(mo[1].length+1);
+  for(const key of chair.nomenclature){
+    const i=chair.parts.findIndex(p=>p.key===key);if(i<0||!rest)continue;
+    if(!partApplies(chair.parts[i],Object.fromEntries(chair.parts.map((p,k)=>[p.key,codes[k]]))))continue;
+    const hit=chair.parts[i].options.map(o=>[o,String(o.order??o.code).toUpperCase()]).filter(([,t])=>t).sort((a,b)=>b[1].length-a[1].length).find(([,t])=>fits(rest,t));
+    if(hit){codes[i]=hit[0].code;rest=rest.slice(hit[1].length+1);}
+  }
+  return {codes,left:rest};
+}
 function partApplies(part,codes){return !part.when||Object.entries(part.when).every(([key,allowed])=>allowed.includes(codes[key]));}
 function modelCode(chair,list=selection(chair)){
   if(!chair.modelCode)return chair.model;
@@ -237,7 +266,8 @@ function optLabel(o,list){
 }
 function specText(chair){
   const list=selection(chair),qty=configuration(chair).quantity,unit=list.reduce((s,o)=>s+o.upcharge,chair.basePrice);
-  const lines=[chair.manufacturer.toUpperCase(),chair.name+' '+modelCode(chair,list),'','CONFIGURATION REFERENCE',nomenclature(chair,list)];
+  const meta=specMeta(),mt=[['Project',meta.project],['Room',meta.room],['Tag',meta.tag]].filter(x=>x[1]).map(([k,v])=>k+': '+v);
+  const lines=[chair.manufacturer.toUpperCase(),chair.name+' '+modelCode(chair,list),...(mt.length?['',...mt]:[]),'','CONFIGURATION REFERENCE',nomenclature(chair,list)];
   const pad=t=>t.length<22?t+' '.repeat(22-t.length):t+'  ';
   const inModel=o=>chair.modelCode&&o.group==='mechanism';
   const item=(o,i)=>pad(chair.parts[i].label)+optLabel(o,list)+(inModel(o)?' (in model price)':o.upcharge?' ('+(o.upcharge>0?'+':'\u2212')+dollar.format(Math.abs(o.upcharge))+')':'');
@@ -245,7 +275,7 @@ function specText(chair){
   const groups=chair.specGroups||[['Options',chair.parts.map(p=>p.key)]];const used=new Set();
   groups.forEach(([title,keys])=>{const rows=[];keys.forEach(k=>{const i=chair.parts.findIndex(p=>p.key===k);if(i<0||used.has(i))return;used.add(i);if(list[i].applies!==false)rows.push(item(list[i],i));});if(rows.length)lines.push('',title.toUpperCase(),...rows);});
   const rest=[];list.forEach((o,i)=>{if(!used.has(i)&&o.applies!==false)rest.push(item(o,i));});if(rest.length)lines.push('','OTHER',...rest);
-  lines.push('','LIST ESTIMATE',pad('Unit list')+dollar.format(unit),pad('Quantity')+qty,pad('Extended list')+dollar.format(unit*qty),'',chair.priceBasis,...(list.some(o=>o.code==='COM')?['Customer-supplied (COM) material and its handling are not included.']:[]),'Verify ordering codes against OM\u2019s order worksheet before ordering.','','Configuration link: '+shareURL(chair));
+  lines.push('','LIST ESTIMATE',pad('Unit list')+dollar.format(unit),pad('Quantity')+qty,pad('Extended list')+dollar.format(unit*qty),'',chair.priceBasis,...(hasTB133(list)?[TB133_NOTE]:[]),...(list.some(o=>o.code==='COM')?['Customer-supplied (COM) material and its handling are not included.']:[]),...((changeLogs[chair.slug]||[]).filter(e=>!e.undone).length?['Changed automatically while configuring: '+changeLogs[chair.slug].filter(e=>!e.undone).map(e=>e.list.join(' ')).join(' ')]:[]),'Verify ordering codes against OM\u2019s order worksheet before ordering.','','Configuration link: '+shareURL(chair),'Short link (from the reference): '+refURL(chair));
   return lines.join('\n');
 }
 // phone bottom bar follows the reader: customize first, then the estimate, then the dealer request
@@ -263,34 +293,38 @@ $('#quote-bar').onclick=()=>{
   if(mode==='customize'){const c=$('.components');c.style.scrollMarginTop=($('.inspect-heading').offsetHeight+8)+'px';c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});$('.part-tabs button')?.focus({preventScroll:true});return;}
   $('#quote-details').open=true;const h=$('#quote-heading');h.style.scrollMarginTop=($('.inspect-heading').offsetHeight+16)+'px';h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});h.focus({preventScroll:true});
 };
+const TB133_NOTE='OM offers TB133 only where permitted. Confirm project requirements and local restrictions with Cal Ergonomics before ordering.',hasTB133=list=>list.some(o=>/TB133/.test(o.order||''));
 function printHTML(chair){
   // Letter document: product, configuration by group with each option's list price, then qty, unit and extension, and a clickable link back to this exact chair.
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-  const list=selection(chair),qty=configuration(chair).quantity,unit=list.reduce((s,o)=>s+o.upcharge,chair.basePrice),code=modelCode(chair,list),link=shareURL(chair);
+  const list=selection(chair),qty=configuration(chair).quantity,unit=list.reduce((s,o)=>s+o.upcharge,chair.basePrice),code=modelCode(chair,list),link=shareURL(chair),short=refURL(chair),qr=qrSVG(short),meta=specMeta();
+  const mrow=[['Project',meta.project],['Room',meta.room],['Tag',meta.tag]].filter(x=>x[1]).map(([k,v])=>'<span><b>'+k+'</b>'+esc(v)+'</span>').join('');
+  const log=(changeLogs[chair.slug]||[]).filter(e=>!e.undone);
   const today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}),money=n=>(n<0?'\u2212':'')+dollar.format(Math.abs(n));
   const groups=chair.specGroups||[['Options',chair.parts.map(p=>p.key)]],used=new Set();let rows='';
   const line=(o,i)=>'<tr><td>'+esc(chair.parts[i].label)+'</td><td>'+esc(optLabel(o,list))+'</td><td class="n">'+(o.upcharge?(o.upcharge>0?'+':'')+money(o.upcharge):'\u2014')+'</td></tr>';
   groups.forEach(([title,keys])=>{let r='';keys.forEach(k=>{const i=chair.parts.findIndex(p=>p.key===k);if(i<0||used.has(i))return;used.add(i);if(list[i].applies!==false)r+=line(list[i],i);});if(r)rows+='<tr class="g"><th colspan="3">'+esc(title)+'</th></tr>'+r;});
   let rest='';list.forEach((o,i)=>{if(!used.has(i)&&o.applies!==false)rest+=line(o,i);});if(rest)rows+='<tr class="g"><th colspan="3">Other</th></tr>'+rest;
-  const notes=[chair.priceBasis,list.some(o=>o.code==='COM')?'Customer-supplied (COM) material and its handling are not included.':'','Verify the configuration reference against OM\u2019s order worksheet before ordering.'].filter(Boolean);
+  const notes=[chair.priceBasis,hasTB133(list)?TB133_NOTE:'',list.some(o=>o.code==='COM')?'Customer-supplied (COM) material and its handling are not included.':'',log.length?'Changed automatically while configuring: '+log.map(e=>e.list.join(' ')).join(' '):'','Verify the configuration reference against OM\u2019s order worksheet before ordering.'].filter(Boolean);
+  const hy=t=>esc(t).replace(/-/g,'-<wbr>');
   return '<!doctype html><html><head><meta charset="utf-8"><title>'+esc(chair.name+' '+code+' specification')+'</title><style>@page{size:letter;margin:.5in .55in}body{font:9.6pt/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f2a24;margin:0}'+
   'header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5pt solid #19392d;padding-bottom:6pt;margin-bottom:10pt}header p{margin:0;font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:#4c6a55}header h1{margin:1pt 0 0;font-size:15pt}header span{font-size:8.5pt;color:#555;text-align:right}'+
-  '.ref{font:9pt ui-monospace,Menlo,Consolas,monospace;margin:0 0 8pt;word-break:break-all}.ref b{font:600 7.5pt system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4c6a55;display:block}'+
+  '.ref{font:9pt ui-monospace,Menlo,Consolas,monospace;margin:0 0 8pt;overflow-wrap:normal}.meta{display:flex;gap:14pt;margin:-4pt 0 8pt;font-size:9pt}.meta b{font:600 7.5pt system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4c6a55;margin-right:4pt}.end{display:flex;gap:16pt;align-items:flex-start;margin-top:9pt;break-inside:avoid}.end .tot{width:40%;margin:0;flex:none}.restore{display:flex;gap:9pt;align-items:flex-start;flex:1;min-width:0}.restore svg{width:.95in;height:.95in;flex:none}.restore p{margin:0 0 3pt;font-size:8.6pt}.restore code{font:8pt ui-monospace,Menlo,Consolas,monospace}.ref b{font:600 7.5pt system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4c6a55;display:block}'+
   'table{width:100%;border-collapse:collapse}td,th{padding:2.6pt 4pt;border-bottom:.5pt solid #dde2d8;text-align:left;vertical-align:top}td:first-child{color:#4a564d;width:28%}.n{text-align:right;white-space:nowrap;width:14%}tr.g th{font-size:7.5pt;letter-spacing:.06em;text-transform:uppercase;color:#19392d;border-bottom:.75pt solid #9aa79c;padding-top:7pt}'+
   '.tot{margin-top:9pt;break-inside:avoid}.tot td{border:0;padding:2pt 4pt}.tot tr:last-child td{border-top:1pt solid #19392d;font-weight:700;font-size:11pt;padding-top:4pt}'+
   '.notes{margin:9pt 0 0;padding:0 0 0 12pt;font-size:8.3pt;color:#4a564d}.link{margin:8pt 0 0;font-size:9pt}.link a{color:#19392d;font-weight:600}footer{margin-top:8pt;padding-top:5pt;border-top:.75pt solid #999;font-size:8pt;color:#555;break-inside:avoid}</style></head><body>'+
   '<header><div><p>Cal Ergonomics \u00b7 Specification &amp; list estimate</p><h1>'+esc(chair.manufacturer+' '+chair.name+' '+code)+'</h1></div><span>'+esc(today)+'<br>'+qty+(qty>1?' chairs':' chair')+'</span></header>'+
-  '<p class="ref"><b>Configuration reference</b>'+esc(nomenclature(chair,list))+'</p>'+
+  (mrow?'<p class="meta">'+mrow+'</p>':'')+'<p class="ref"><b>Configuration reference</b>'+hy(nomenclature(chair,list))+'</p>'+
   '<table><tr><td>Model &amp; mechanism</td><td>'+esc(code)+' frame and control</td><td class="n">'+money(chair.basePrice+(list.find(o=>o.group==='mechanism')?.upcharge||0))+'</td></tr>'+rows.replace(/(<tr><td>Control<\/td><td>[^<]*<\/td><td class="n">)[^<]*(<\/td><\/tr>)/,'$1incl.$2')+'</table>'+
+  '<div class="end">'+'<div class="restore">'+qr+'<div><p class="link" style="margin:0 0 3pt">Reopen this exact configuration online: <a href="'+esc(link)+'">'+esc(chair.name+' '+code+' \u00b7 '+qty+(qty>1?' chairs':' chair')+' \u00b7 '+money(unit*qty))+'</a></p><p>'+(qr?'Scan the code, or open':'Or open')+' <a href="'+esc(short)+'">'+esc(short.replace(/^https?:\/\//,'').replace(/\?.*$/,''))+'</a> and enter the reference above (<code>?ref=</code>'+hy(nomenclature(chair,list))+').</p></div></div>'+
   '<table class="tot"><tr><td>Unit list</td><td class="n">'+money(unit)+'</td></tr><tr><td>Quantity</td><td class="n">'+qty+'</td></tr><tr><td>Extended list</td><td class="n">'+money(unit*qty)+'</td></tr></table>'+
-  '<ul class="notes">'+notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>'+
-  '<p class="link">Reopen this exact configuration online: <a href="'+esc(link)+'">'+esc(chair.name+' '+code+' \u00b7 '+qty+(qty>1?' chairs':' chair')+' \u00b7 '+money(unit*qty))+'</a></p>'+
+  '</div>'+'<ul class="notes">'+notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>'+
   '<footer>Cal Ergonomics \u00b7 21730 Stevens Creek Blvd, Suite 103, Cupertino, CA 95014 \u00b7 (408) 253-0985 \u00b7 support@omcal.com. Public list estimate, not a quotation.</footer></body></html>';
 }
 function quoteMail(chair){
   const list=selection(chair),code=modelCode(chair,list),qty=configuration(chair).quantity;
   const subject='Dealer quote request: '+chair.manufacturer+' '+chair.name+' '+code+' \u00d7 '+qty;
-  const body='Hello Cal Ergonomics,\n\nPlease quote the configuration below.\n\nProject / company:\nDelivery location:\nTimeline:\n\n'+specText(chair);
+  const body='Hello Cal Ergonomics,\n\nPlease quote the configuration below.\n\nProject / company: '+(specMeta().project||'')+'\nDelivery location:\nTimeline:\n\n'+specText(chair);
   return 'mailto:support@omcal.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 }
 // Project board handoff: the configured chair (codes, quantity, prices, date, link) becomes its own board line.
@@ -325,12 +359,16 @@ async function boardAdd(){
   const space=$('#board-space').value,sp=window.calSpaces?.[space],zone=sp?.groups?.find(g=>(g.products||[]).includes(id))?.zone||'';
   const cfg=boardCfg(inspected),qty=configuration(inspected).quantity;if(thumb)cfg.thumb=thumb;
   const found=items.find(x=>x.id===id&&(x.space||'')===space&&x.cfg?.spec===cfg.spec);
-  if(found)found.qty+=qty;else items.push({id,space,zone,qty,note:'',cfg});
+  const tag=specMeta().tag;if(found)found.qty+=qty;else items.push({id,space,zone,qty,note:tag?'Tag: '+tag:'',cfg});
   try{localStorage.setItem(BOARD_KEY,JSON.stringify(items));}catch{}
   const st=$('#board-status');st.replaceChildren((found?'Added '+qty+' more to the existing line':'Added as a new line')+' \u00b7 ');
   const a=document.createElement('a');a.href='../index.html#project-board';a.textContent='Open project board';st.append(a);
 }
 $('#board-add-btn').onclick=boardAdd;
+// project name is shared with the project board; tag and room travel on the spec, email and board line
+(()=>{const pj=$('#spec-project'),tg=$('#spec-tag');if(!pj)return;try{pj.value=localStorage.getItem(BOARD_KEY+'-name')||'';tg.value=sessionStorage.getItem('cal-spec-tag')||'';}catch{}
+  const sync=()=>{try{localStorage.setItem(BOARD_KEY+'-name',pj.value);sessionStorage.setItem('cal-spec-tag',tg.value);}catch{}if(inspected)$('#request-quote').href=quoteMail(inspected);};
+  pj.addEventListener('input',sync);tg.addEventListener('input',sync);$('#board-space').addEventListener('change',sync);})();
 function showViewer(){
   if(!matchMedia('(max-width: 760px)').matches)return;const v=$('#detail-orbit');if(!v)return;const r=v.getBoundingClientRect(),top=$('.inspect-heading').getBoundingClientRect().bottom;
   if(r.top>=top-4&&r.bottom<=innerHeight)return;v.style.scrollMarginTop=($('.inspect-heading').offsetHeight+8)+'px';v.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
@@ -801,6 +839,18 @@ function resolveConflicts(chair,changed){
   return notes;
 }
 let undoState=null;
+// Session log of automatic changes, kept until the chair is closed, so a substitution can't go unnoticed after later edits.
+const changeLogs=(()=>{try{return JSON.parse(sessionStorage.getItem('cal-change-log')||'{}')}catch{return {}}})();
+function saveChangeLog(){try{sessionStorage.setItem('cal-change-log',JSON.stringify(changeLogs))}catch{}}
+function logChanges(list,was,now,choice){
+  const log=changeLogs[inspected.slug]??=[];log.push({at:new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),list,was,now,choice});saveChangeLog();renderChangeLog();
+}
+function amendChangeLog(patch){const log=changeLogs[inspected.slug];if(!log||!log.length)return;Object.assign(log[log.length-1],patch);saveChangeLog();renderChangeLog();}
+function renderChangeLog(){
+  const box=$('#change-log'),log=changeLogs[inspected?.slug]||[];box.hidden=!log.length;if(!log.length)return;
+  box.querySelector('summary').textContent='Automatic changes this session ('+log.length+')';const ol=box.querySelector('ol');ol.replaceChildren();
+  log.forEach(e=>{const li=document.createElement('li');li.textContent=e.at+' \u00b7 '+e.list.join(' ')+' Unit '+dollar.format(e.was)+' \u2192 '+dollar.format(e.now)+(e.choice?' (alternative offered'+(e.picked?'; chose '+e.picked:'')+')':'')+(e.undone?' Undone.':'.');ol.append(li);});
+}
 function chooseOption(index){
   const cfg=configuration(inspected);const prev=cfg.indices.slice();cfg.indices[partIndex]=index;sharedOpened=null;
   const part=inspected.parts[partIndex],picked=part.options[index];
@@ -810,23 +860,25 @@ function chooseOption(index){
     // two ways to make it orderable: change the other component (A) or use the alternative of the picked option (B, keeps what was already specified)
     const A=cfg.indices.slice(),aNotes=changes;cfg.indices.splice(0,cfg.indices.length,...prev);cfg.indices[partIndex]=altIdx;
     const bNotes=resolveConflicts(inspected,partIndex),B=cfg.indices.slice();
-    if(!bNotes.length){
-      const key=Object.keys(picked.excludes||{})[0],ki=inspected.parts.findIndex(p=>p.key===key),keepLabel=ki>=0?inspected.parts[ki].options[prev[ki]].label:'';
+    // the component A gave up (e.g. a THR headrest or a seat-only barrier); B is offered when it keeps that component and is orderable
+    const ki=A.findIndex((n,i)=>i!==partIndex&&n!==prev[i]),keepLabel=ki>=0?shortLabel(inspected.parts[ki].options[prev[ki]]):'';
+    if(ki>=0&&B[ki]===prev[ki]&&!conflicts(inspected,selection(inspected)).length){
       const sh=o=>shortLabel(o).split(',')[0],diff=(st,skip)=>st.map((n,i)=>n!==prev[i]&&i!==skip?sh(inspected.parts[i].options[n]):null).filter(Boolean).join(' \u00b7 ');
       choices=[{indices:B,text:'Keep '+sh(inspected.parts[ki].options[prev[ki]])+' \u00b7 '+diff(B)},{indices:A,text:'Switch to '+[diff(A,partIndex),sh(picked)].filter(Boolean).join(' \u00b7 ')}];
-      changes=[part.label+' is now '+part.options[altIdx].label+': '+shortLabel(picked)+' can\u2019t be combined with '+keepLabel+'.'];
+      changes=[part.label+' is now '+part.options[altIdx].label+': '+shortLabel(picked)+' can\u2019t be combined with '+keepLabel+'.',...bNotes.filter(t=>!t.startsWith(part.label+' '))];
     }else cfg.indices.splice(0,cfg.indices.length,...A);
   }
   const note=$('#quote-change');
   note.textContent=changes.join(' ');note.hidden=true;const near=$('#choice-change');near.replaceChildren();near.hidden=!changes.length;undoState=changes.length?prev:null;
   near.dataset.prevUnit=changes.length?unitWith(inspected,prev):'';
   if(changes.length){const head=document.createElement('b');head.textContent=changes.length>1?changes.length+' changes to keep this orderable':'Changed to keep this orderable';near.append(head);const ul=document.createElement('ul');ul.className='change-list';changes.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.append(li);});near.append(ul);
-    const was=unitWith(inspected,prev),fmt=u=>dollar.format(u)+' each, '+(u-was===0?'no change':(u>was?'+':'\u2212')+dollar.format(Math.abs(u-was)));
+    const was=unitWith(inspected,prev),q=cfg.quantity||1,sg=n=>(n>0?'+':'\u2212')+dollar.format(Math.abs(n)),fmt=u=>dollar.format(u)+' each, '+(u-was===0?'no change':sg(u-was)+(q>1?' each, '+sg((u-was)*q)+' for '+q:''))+'; was '+dollar.format(was);
     if(choices){const box=document.createElement('span');box.className='change-choices';box.setAttribute('role','group');box.setAttribute('aria-label','Choose how to resolve');
       choices.forEach((c,k)=>{const b=document.createElement('button');b.type='button';b.className='change-choice';b.textContent=c.text+' ('+fmt(unitWith(inspected,c.indices))+')';b.setAttribute('aria-pressed',String(k===0));
-        b.onclick=()=>{cfg.indices.splice(0,cfg.indices.length,...c.indices);box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));persist(inspected);describeSelection(cfg.indices[partIndex]);renderQuote();showMode(true);};box.append(b);});
+        b.onclick=()=>{cfg.indices.splice(0,cfg.indices.length,...c.indices);box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));persist(inspected);amendChangeLog({now:unitWith(inspected,c.indices),picked:c.text});describeSelection(cfg.indices[partIndex]);renderQuote();showMode(true);};box.append(b);});
       near.append(box,' ');}
-    else{near.append('('+fmt(unitWith(inspected,cfg.indices))+') ');}const u=document.createElement('button');u.type='button';u.className='undo-change';u.textContent='Undo';u.onclick=()=>{if(!undoState)return;cfg.indices.splice(0,cfg.indices.length,...undoState);undoState=null;near.hidden=true;$('#quote-change').hidden=true;persist(inspected);choosePart(partIndex);renderQuote();showMode(true);};near.append(u);}
+    else{near.append('('+fmt(unitWith(inspected,cfg.indices))+') ');}const u=document.createElement('button');u.type='button';u.className='undo-change';u.textContent='Undo';u.onclick=()=>{if(!undoState)return;cfg.indices.splice(0,cfg.indices.length,...undoState);undoState=null;near.hidden=true;$('#quote-change').hidden=true;amendChangeLog({undone:true});persist(inspected);choosePart(partIndex);renderQuote();showMode(true);};near.append(u);}
+  if(changes.length)logChanges(changes,unitWith(inspected,prev),unitWith(inspected,cfg.indices),!!choices);
   matchGuestFeet(inspected,partIndex,index);persist(inspected);
   describeSelection(configuration(inspected).indices[partIndex]);renderQuote();showMode(true);
   if(inspected.parts[partIndex].key==='mechanism')renderCompare(inspected.parts[partIndex]);

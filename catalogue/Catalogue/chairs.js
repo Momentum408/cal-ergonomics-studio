@@ -4516,7 +4516,7 @@ const chairCatalogue = [
     {
       "key": "fire",
       "label": "Fire barrier",
-      "note": "For TB133 codes. Check your state’s rules.",
+      "note": "For TB133 codes. Check your state’s rules. OM offers TB133 only where permitted. Confirm project requirements and local restrictions with Cal Ergonomics before ordering.",
       "options": [
         {
           "code": "NONE",
@@ -4540,7 +4540,7 @@ const chairCatalogue = [
             ]
           },
           "alt": "TB133",
-          "note": "Seat-only barrier, for the Polyback (PBK) back. With a Jacket or Wrap, choose TB133-3."
+          "note": "Seat-only barrier, for the Polyback (PBK) back. With a Jacket or Wrap, choose TB133-3. OM offers TB133 only where permitted. Confirm project requirements and local restrictions with Cal Ergonomics before ordering."
         },
         {
           "code": "TB133",
@@ -4554,7 +4554,7 @@ const chairCatalogue = [
             ]
           },
           "alt": "CA133",
-          "note": "Covers the full seat and the Jacket or Wrap, so it needs an upholstered back (J or W)."
+          "note": "Covers the full seat and the Jacket or Wrap, so it needs an upholstered back (J or W). OM offers TB133 only where permitted. Confirm project requirements and local restrictions with Cal Ergonomics before ordering."
         }
       ]
     }

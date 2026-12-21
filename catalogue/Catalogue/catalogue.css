@@ -362,3 +362,9 @@ dialog{width:min(1170px,95vw);padding:0;max-height:92svh;background:var(--paper)
 .part-tabs .tab-group-label{flex:0 0 100%;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#5b705f);margin-bottom:-.05rem}
 
 #quote-fallback{font-size:.78rem;color:var(--muted,#5b705f);margin:.6rem 0 0}
+#change-log{margin:-.4rem 0 1rem;font-size:.8rem;color:var(--muted,#5b705f)}#change-log summary{cursor:pointer}#change-log ol{margin:.3rem 0 0 1.1rem;padding:0}#change-log li{margin:.15rem 0}
+
+/* R11: project / tag fields that travel on the spec, the email and the board line */
+#spec-fields{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px}
+#spec-fields label{display:flex;flex-direction:column;gap:3px;font-size:.78rem;letter-spacing:.04em;color:#4a564d;flex:1 1 150px;min-width:0}
+#spec-fields input{font:inherit;font-size:.95rem;letter-spacing:0;color:#1f2a24;padding:8px 10px;border:1px solid #c9d0c4;border-radius:8px;background:#fff;min-height:44px;box-sizing:border-box;width:100%}
