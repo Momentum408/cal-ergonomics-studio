@@ -91,7 +91,7 @@
       const Z = 2.6;
       mainBtn.addEventListener('pointerenter', () => {
         if (!current) return;
-        pane.style.backgroundImage = `url("${current.dataset.full}")`;
+        pane.style.backgroundImage = `url("${current.dataset.zoom || current.dataset.full}")`;
         stage.dataset.zooming = '';
       });
       mainBtn.addEventListener('pointerleave', () => { delete stage.dataset.zooming; });
@@ -123,7 +123,30 @@
     const code = c.dataset.modelChip;
     document.querySelectorAll('.hero-actions [data-add], .sticky-buy [data-add]').forEach(b => { b.dataset.model = code; });
     const sm = document.querySelector('[data-sticky-model]');
-    if (sm) sm.textContent = code;
+    const cn = document.querySelector('[data-cfg-name]');
+    if (sm) { const o = [...(document.querySelector('[data-model-select]')?.options || [])].find(x => x.value === code); sm.textContent = 'Selected: ' + (o ? o.textContent : code); if (cn) cn.setAttribute('aria-label', 'Configure ' + sm.textContent.replace(/^Selected: /, '')); }
+  });
+
+  // model selector drives the (hidden) chips; section jump menu on phones
+  document.addEventListener('change', e => {
+    const sel = e.target.closest('[data-model-select]');
+    if (sel) { const c = [...document.querySelectorAll('[data-model-chip]')].find(x => x.dataset.modelChip === sel.value); if (c) c.click(); }
+    const j = e.target.closest('[data-jump]');
+    if (j) { const t = document.querySelector(j.value); if (t) { t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); t.setAttribute('tabindex', '-1'); t.focus({preventScroll: true}); } }
+  });
+  // close the More menu on outside click or Escape
+  document.addEventListener('click', e => { document.querySelectorAll('.more-menu[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.more-menu[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
+
+  document.addEventListener('click', e => {
+    const mm = e.target.closest('[data-models-more]');
+    if (mm) { mm.previousElementSibling.classList.add('all'); mm.remove(); }
+  });
+  document.addEventListener('click', e => {
+    const m = e.target.closest('[data-sw-more]');
+    if (!m) return;
+    m.previousElementSibling.querySelectorAll('.sw-x').forEach(li => li.classList.remove('sw-x'));
+    m.remove();
   });
 
   // full-screen viewer: arrows, swipe, click or Zoom to magnify and drag
@@ -134,8 +157,8 @@
     let list = [], idx = 0, zoom = false, px = 0.5, py = 0.5;
     const paint = () => {
       const t = list[idx];
-      img.src = t.dataset.full; img.alt = t.dataset.label;
-      count.textContent = `${idx + 1} / ${list.length} · ${t.dataset.group === 'setting' ? 'In a setting' : 'Product'}`;
+      img.src = t.dataset.zoom || t.dataset.full; img.alt = t.dataset.label;
+      count.textContent = `${idx + 1} / ${list.length} · ${{setting: 'In a setting', swatch: 'Swatch'}[t.dataset.group] || 'Product'}`;
       cap.textContent = t.dataset.label;
       setZoom(false);
     };
@@ -150,6 +173,12 @@
     const step = d => { idx = (idx + d + list.length) % list.length; paint(); };
     document.addEventListener('click', e => {
       if (e.target.closest('[data-lightbox]')) { e.preventDefault(); open(current || thumbs[0]); }
+      const sw = e.target.closest('[data-swatch]');
+      if (sw) {
+        const all = [...document.querySelectorAll('[data-swatch]')];
+        all.forEach(b => { b.dataset.group = 'swatch'; b.dataset.full = b.dataset.photo || b.querySelector('img').getAttribute('src'); b.dataset.label = b.dataset.swatch; });
+        list = all; idx = all.indexOf(sw); paint(); lb.showModal(); return;
+      }
       const g = e.target.closest('[data-open-setting]');
       if (g) { const t = inGroup('setting')[+g.dataset.openSetting]; if (t) open(t); }
     });
@@ -298,18 +327,27 @@
   let qty = Math.max(1, +state.qty || 1);
 
   const optKey = o => o.code || o.label;
+  const clip = new Set(), open = new Set();
+  let fgrade = '';
+  const spec = (f, k) => (f.specs || []).find(x => x[0] === k)?.[1];
+  const fabOpt = f => ({label: `${f.coll} ${f.code} ${f.name}`, code: `${f.code}`, img: f.file, grade: f.grade,
+    notes: [f.grade, spec(f, 'Content'), spec(f, 'Abrasion'), spec(f, 'Cleaning Code') && 'Cleaning code ' + spec(f, 'Cleaning Code')].filter(Boolean)});
   // OM lists arms as several 'Arm Group N' lists; show them as one Arms choice.
   function view(groups) {
     const out = [], arms = {group: 'Arms', options: [], sets: []};
     groups.forEach(g => {
       if (/^arm group/i.test(g.group)) { arms.sets.push(g); arms.options.push(...g.options); }
-      else out.push(g);
+      else out.push(/^arm options$/i.test(g.group) ? {...g, group: 'Arms'} : g);
     });
     if (arms.options.length) out.splice(Math.min(1, out.length), 0, arms);
     return out;
   }
   function render() {
+    const hs = document.querySelector('[data-model-select]');
+    if (hs && [...hs.options].some(o => o.value === model.code) && hs.value !== model.code) { hs.value = model.code; const c = [...document.querySelectorAll('[data-model-chip]')].find(x => x.dataset.modelChip === model.code); if (c) c.click(); }
+    document.querySelectorAll('[data-pick]').forEach(b => { const c = b.closest('.model'); if (!c) return; const on = b.dataset.pick === model.code; c.classList.toggle('sel', on); on ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current'); b.textContent = on ? 'Configure' : 'Select & configure'; });
     const groupsView = view(model.options);
+    if (fam.fabrics && model.fab && model.fab.length) groupsView.push({group: 'Fabric', fabric: true, options: model.fab.map(i => fabOpt(fam.fabrics[i]))});
     // keep only options that exist for this model
     const valid = {};
     groupsView.forEach(g => {
@@ -317,27 +355,39 @@
       if (chosen && g.options.some(o => optKey(o) === chosen)) valid[g.group] = chosen;
     });
     opts = valid;
+    const tile = (g, o, i, j) => {
+      const v = optKey(o), on = opts[g.group] === v;
+      const pic = o.img ? `<img src="${esc(o.img)}" alt="" loading="lazy" decoding="async" width="160" height="160">` : '<span class="opt-noimg" aria-hidden="true">No drawing</span>';
+      const x = !on && ((g.fabric && fgrade && o.grade !== fgrade) || (clip.has(g.group) && g.options.indexOf(o) >= 8));
+      return `<label class="opt${on ? ' on' : ''}${x ? ' opt-x' : ''}"><input type="radio" name="bld-${i}" value="${esc(v)}" data-group="${esc(g.group)}"${on ? ' checked' : ''}>${pic}${(() => { const m = o.label.match(/^(.+?)\s*\(([^()]{1,12})\)$/); return m ? `<span class="opt-name">${esc(m[1])}</span><span class="opt-code">${esc(m[2])}</span>` : `<span class="opt-name">${esc(o.label)}</span>${o.code && !o.label.includes(o.code) ? `<span class="opt-code">${esc(o.code.split(' | ')[0])}</span>` : ''}`; })()}</label>`;
+    };
     const groups = groupsView.map((g, i) => {
-      const id = `bld-${i}`;
-      const one = o => `<option value="${esc(optKey(o))}"${opts[g.group] === optKey(o) ? ' selected' : ''}>${esc(o.label)}</option>`;
-      const choices = g.sets ? g.sets.map(set => `<optgroup label="${esc(set.group)}">${set.options.map(one).join('')}</optgroup>`).join('') : g.options.map(one).join('');
+      if (g.options.length > 10 && !open.has(g.group) && !(g.fabric && fgrade)) clip.add(g.group); else clip.delete(g.group);
+      const grades = g.fabric ? [...new Set(g.options.map(o => o.grade))] : [];
+      const gf = grades.length > 1 ? `<div class="opt-filter" role="group" aria-label="Filter fabrics by grade"><button type="button" data-fgrade="" aria-pressed="${!fgrade}">All ${g.options.length}</button>${grades.map(x => `<button type="button" data-fgrade="${esc(x)}" aria-pressed="${fgrade === x}">${esc(x)}</button>`).join('')}</div>` : '';
       const sel = g.options.find(o => optKey(o) === opts[g.group]);
-      const note = sel && sel.notes && sel.notes.length ? `<span class="bld-note">${esc(sel.notes.slice(0, 2).join(' · '))}</span>` : '';
-      return `<label for="${id}">${esc(g.group)}<select id="${id}" data-group="${esc(g.group)}"><option value="">Standard / decide later</option>${choices}</select>${note}</label>`;
+      const note = sel && sel.notes && sel.notes.length ? `<p class="bld-note">${esc(sel.notes.slice(0, 2).join(' · '))}</p>` : '';
+      const std = sel ? `<label class="opt-clear"><input type="radio" name="bld-${i}" value="" data-group="${esc(g.group)}"><span>Clear<span class="vh"> ${esc(g.group.toLowerCase())}</span></span></label>` : '';
+      const body = g.sets
+        ? g.sets.map(set => `<p class="opt-set">${esc(set.group)}</p><div class="opt-row">${set.options.map((o, j) => tile(g, o, i, j)).join('')}</div>`).join('')
+        : `<div class="opt-row">${g.options.map((o, j) => tile(g, o, i, j)).join('')}</div>`;
+      return `<fieldset class="bld-group"><legend>${esc(g.group.replace(/\b([A-Z])([a-z]+)\b/g, (w, a, b, i) => i ? a.toLowerCase() + b : w))} ${sel ? `<span class="opt-picked">${esc(sel.label)}</span>` : ''}</legend>${std}${gf}${body}${clip.has(g.group) ? `<button type="button" class="opt-more" data-more="${esc(g.group)}">Show all ${g.options.length} ${esc(g.group.toLowerCase())} options</button>` : ''}${note}</fieldset>`;
     }).join('');
-    const modelOpts = models.map(m => `<option value="${esc(m.code)}"${m.code === model.code ? ' selected' : ''}>${esc(m.code)} · ${esc(m.group)}</option>`).join('');
+    const modelOpts = models.map(m => `<option value="${esc(m.code)}"${m.code === model.code ? ' selected' : ''}>${esc(m.label || (m.code + ' · ' + m.group))}</option>`).join('');
     const chosen = Object.entries(opts);
+    const picks = groupsView.map(g => g.options.find(o => optKey(o) === opts[g.group])).filter(o => o && o.img);
     const spec = [model.code, ...chosen.map(([, v]) => v)].join(' · ');
     const dims = model.dims.filter(([k]) => /height|width|seat|back|depth/i.test(k)).slice(0, 5);
     host.innerHTML = `
       <div class="bld-fields">
-        <label for="bld-model">Model<select id="bld-model">${modelOpts}</select></label>
+        <div class="bld-model" id="bld-current" tabindex="-1"><p><span class="vh">Configuring </span><strong>${esc(model.label || model.code)}</strong></p><details class="bld-change"><summary>Change</summary><label for="bld-model" class="vh">Model</label><select id="bld-model">${modelOpts}</select></details><p class="fine" data-saved hidden>✓ Saved on this device</p></div>
         ${groups || '<p class="muted">OM lists no separate options for this model. Fabric and finish are chosen with your rep.</p>'}
       </div>
       <div class="bld-out" aria-live="polite">
         <h3>Your spec</h3>
         <p class="bld-code">${esc(spec)}</p>
-        <ul>${chosen.map(([g, v]) => `<li>${esc(g)}: ${esc(v)}</li>`).join('') || '<li>Standard options</li>'}
+        ${picks.length ? `<ul class="bld-picks">${picks.map(o => `<li><img src="${esc(o.img)}" alt="" width="64" height="64" loading="lazy"><span>${esc(o.label)}</span></li>`).join('')}</ul>` : ''}
+        <ul>${chosen.map(([g, v]) => `<li>${esc(g)}: ${esc(v)}</li>`).join('') || '<li>No options specified yet</li>'}
         ${dims.map(([k, v]) => `<li>${esc(k)}: <span data-dim="${esc(v)}">${esc(v)}</span></li>`).join('')}</ul>
         <label class="bld-qty" for="bld-qty">Quantity <input id="bld-qty" type="number" min="1" max="999" value="${qty}"></label>
         <button class="btn" type="button" data-bld-add>Add this spec to project board</button>
@@ -359,12 +409,16 @@
     try { localStorage.setItem(KEY, JSON.stringify({model: model.code, opts, qty})); } catch {}
   }
   host.addEventListener('change', e => {
-    if (e.target.id === 'bld-model') { model = find(e.target.value); render(); return; }
+    if (e.target.id === 'bld-model') { model = find(e.target.value); render(); document.getElementById('bld-current').focus(); return; }
     if (e.target.id === 'bld-qty') { qty = Math.max(1, Math.min(999, +e.target.value || 1)); save(); return; }
     const g = e.target.dataset.group;
-    if (g) { if (e.target.value) opts[g] = e.target.value; else delete opts[g]; render(); document.querySelector(`[data-group="${CSS.escape(g)}"]`)?.focus(); }
+    if (g) { if (e.target.value) opts[g] = e.target.value; else delete opts[g]; render(); host.querySelector('[data-saved]').hidden = false; host.querySelector(`[data-group="${CSS.escape(g)}"]:checked`)?.focus({preventScroll: true}); }
   });
   host.addEventListener('click', e => {
+    const fg = e.target.closest('[data-fgrade]');
+    if (fg) { fgrade = fg.dataset.fgrade; render(); host.querySelector(`[data-fgrade="${CSS.escape(fgrade)}"]`)?.focus({preventScroll: true}); return; }
+    const more = e.target.closest('[data-more]');
+    if (more) { open.add(more.dataset.more); render(); host.querySelector(`[data-group="${CSS.escape(more.dataset.more)}"]:checked`)?.focus({preventScroll: true}); return; }
     const msg = host.querySelector('[data-bld-msg]');
     const spec = [model.code, ...Object.values(opts)].join(' · ');
     if (e.target.closest('[data-bld-add]')) {
@@ -387,9 +441,74 @@
     if (!p) return;
     model = find(p.dataset.pick); opts = {}; render();
     document.getElementById('builder').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-    document.getElementById('bld-model').focus({preventScroll: true});
+    document.getElementById('bld-current').focus({preventScroll: true});
   });
   function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); }
+  document.addEventListener('change', e => { const hs = e.target.closest('[data-model-select]'); if (hs && hs.value !== model.code && models.some(m => m.code === hs.value)) { model = find(hs.value); opts = {}; render(); } });
   render();
   }
 })();
+// one model selection: cards, hero select, sticky bar
+(function () {
+  const hs = document.querySelector('[data-model-select]');
+  const mark = v => document.querySelectorAll('[data-select-model]').forEach(b => {
+    const on = b.dataset.selectModel === v;
+    b.closest('.model')?.classList.toggle('sel', on);
+    b.setAttribute('aria-pressed', on); b.textContent = on ? 'Selected' : 'Select';
+    const c = b.closest('.model'); if (c) on ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current');
+  });
+  if (!hs || !document.querySelector('[data-select-model]')) return;
+  const vals = new Set([...hs.options].map(o => o.value));
+  document.querySelectorAll('[data-select-model]').forEach(b => { if (!vals.has(b.dataset.selectModel)) b.hidden = true; });
+  mark(hs.value);
+  hs.addEventListener('change', () => mark(hs.value));
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-select-model]');
+    if (!b) return;
+    hs.value = b.dataset.selectModel; hs.dispatchEvent(new Event('change', {bubbles: true})); mark(hs.value);
+    const st = document.querySelector('[data-hero-msg]'); if (st) st.textContent = `Selected ${b.dataset.selectModel}`;
+  });
+})();
+// sticky bar: Configure leads until the builder is on screen
+(function () {
+  const sb = document.querySelector('.sticky-buy.has-cfg'), bl = document.getElementById('builder');
+  if (!sb || !bl || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([en]) => sb.classList.toggle('in-bld', en.isIntersecting)).observe(bl);
+})();
+// find a finish / colour: filters every swatch list in the section by name or code
+(function () {
+  const inp = document.querySelector('[data-fin-find]');
+  if (!inp) return;
+  const sec = inp.closest('section'), msg = sec.querySelector('[data-fin-msg]');
+  const noun = /color/i.test(inp.closest('label').textContent) ? ['color', 'colors'] : ['finish', 'finishes'];
+  inp.addEventListener('input', () => {
+    const q = inp.value.trim().toLowerCase();
+    let hits = 0;
+    sec.querySelectorAll('.swatches li').forEach(li => {
+      const ok = !q || li.textContent.toLowerCase().includes(q) || (li.querySelector('[data-swatch]')?.dataset.swatch || '').toLowerCase().includes(q);
+      li.classList.toggle('sw-hit', !!q && ok); li.classList.toggle('sw-miss', !!q && !ok);
+      if (q && ok) hits++;
+    });
+    sec.querySelectorAll('.opt-group').forEach(g => {
+      const n = g.querySelectorAll('.sw-hit').length;
+      g.classList.toggle('fin-none', !!q && !n);
+      if (q && n) g.open = true;
+    });
+    sec.classList.toggle('fin-q', !!q);
+    msg.textContent = q ? (hits ? `${hits} matching ${hits === 1 ? noun[0] : noun[1]}` : `No ${noun[1]} match`) : '';
+  });
+})();
+// sticky model label only once the hero selector has scrolled away
+(function () {
+  const sel = document.querySelector('[data-model-select]'), sb = document.querySelector('.sticky-buy');
+  if (!sel || !sb || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([en]) => sb.classList.toggle('sel-vis', en.isIntersecting)).observe(sel);
+})();
+
+// selected card: jump back to the synced photo without moving away on selection
+document.addEventListener('click', e => {
+  const v = e.target.closest('[data-view-photo]');
+  if (!v) return;
+  const st = document.querySelector('[data-stage]');
+  if (st) { st.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'}); st.setAttribute('tabindex', '-1'); st.focus({preventScroll: true}); }
+});

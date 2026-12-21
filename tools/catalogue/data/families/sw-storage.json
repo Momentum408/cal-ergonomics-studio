@@ -189,6 +189,7 @@
 "ogtitle": "Training Table Tops | SurfaceWorks",
 "meta": "Bring flexible shapes, durable edge options, and integrated accessories to your existing bases to create adaptable spaces for learning, collaboration, and more.",
 "images": [
+"https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a735b56eae66599958196ce_TrainingTableTops_HeroMarquee_2000x1600.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a7369c00004c8aa6986f92a_TrainingTableTops_Feature2_2000x1600.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a73693d524e6d1f6514ec18_TrainingTableTops_Feature1_2000x1600.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/695ea7ca22a5cb6e58ea118c_F-L004.avif",
@@ -218,9 +219,9 @@
 "text": [
 "Bring flexible shapes, durable edge options, and integrated accessories to your existing bases to create adaptable spaces for learning, collaboration, and more.",
 "Rectangle, half-round top, and custom shapes available",
-"Sizes ranging from 18\"–36\" deep and 42\"–84\" wide",
+"Sizes ranging from 18\"\u201336\" deep and 42\"\u201384\" wide",
 "Edgeband, Urethane edge, and Wood Edge options",
-"Refresh What’s Already There",
+"Refresh What\u2019s Already There",
 "A broad range of shapes, sizes, finishes, and edge options makes it easy to replace worn surfaces while continuing to use existing table bases.",
 "Add Performance to Any Space",
 "Optional power, wire management grommets, table connectors, and modesty panels bring updated functionality to training and learning spaces.",
@@ -245,7 +246,7 @@
 "Small Eased Profile WB1",
 "Small Eased Profile, Wood Edge, A-Series: same profile on all sides",
 "Urethane Edges",
-"UltraFlex™ Profile MT9F",
+"UltraFlex\u2122 Profile MT9F",
 "UltraFlex Profile, PURTech Urethane Edge, F-Series: EB Edgeband on non-user sides",
 "Medium Eased Profile MA7F",
 "Medium Eased Profile, PURTech Urethane Edge, F-Series: EB Edgeband on non-user sides",
@@ -255,8 +256,8 @@
 "Comfort Profile, PURTech Urethane Edge, F-Series: EB Edgeband on non-user sides",
 "Comfort Profile MT6Y",
 "Comfort Profile, PURTech Urethane Edge, Y-Series: thin flat profile rrethane on non-user sides",
-"UltraFlex™ Profile MT9Y",
-"Ultraflex™ Profile, PURTech Urethane Edge, Y-Series thin flat profile urethane on non-user sides",
+"UltraFlex\u2122 Profile MT9Y",
+"Ultraflex\u2122 Profile, PURTech Urethane Edge, Y-Series thin flat profile urethane on non-user sides",
 "Post Form Edges",
 "Vinyl T-Edges",
 "Bumper Profile T4",
@@ -420,13 +421,13 @@
 ],
 "text": [
 "Newton Lockers give personal belongings a secure, organized home in classrooms, commons, and communal learning areas with flexible finish and lock options that perfectly fit the needs of its surroundings.",
-"17\"D × 24\"W × 75\"H with ten individual compartments",
+"17\"D \u00d7 24\"W \u00d7 75\"H with ten individual compartments",
 "Soft-close doors, finished backs, powder-coated legs with adjustable glides, and optional wire management.",
 "Multi-color standard pulls, or four-digit surface mounted combination locks",
 "Individual Storage for Shared Spaces",
 "Ten soft close locker style compartments keep bags, devices, and everyday essentials organized and available when they are needed.",
 "Color for Coordination and Wayfinding",
-"Coordinate case, door, pull, and base finishes, or mix up to three pull colors to add personality, reinforce intuitive wayfinding, or connect with the room’s broader palette.",
+"Coordinate case, door, pull, and base finishes, or mix up to three pull colors to add personality, reinforce intuitive wayfinding, or connect with the room\u2019s broader palette.",
 "Flexible Security Options",
 "Choose standard pulls, keyed locks for select compartments, or flush-mounted combination locks that support both assigned and one-time use.",
 "Casegood Melamine",
@@ -485,9 +486,9 @@
 "Layered Contrasting Finishes",
 "Create contrast and character with finish options across the outer case and door/drawer fronts for a layered design that adds warmth and depth to any space.",
 "Recycled HDPE Doors",
-"In partnership with Design Declassified, optional recycled HDPE doors give new life to reclaimed plastic—creating a striking study in texture and materiality. It’s a design-forward way to support sustainability without sacrificing aesthetics.",
+"In partnership with Design Declassified, optional recycled HDPE doors give new life to reclaimed plastic\u2014creating a striking study in texture and materiality. It\u2019s a design-forward way to support sustainability without sacrificing aesthetics.",
 "Integrated Storage for AV and Refrigeration",
-"Select configurations accommodate AV racks, undercounter refrigeration, and pull-out recycling bins—keeping equipment discreetly concealed and out of sight. The result is a clean, integrated solution designed for hospitality, workplace, and multi-use environments.",
+"Select configurations accommodate AV racks, undercounter refrigeration, and pull-out recycling bins\u2014keeping equipment discreetly concealed and out of sight. The result is a clean, integrated solution designed for hospitality, workplace, and multi-use environments.",
 "Casegood Melamine",
 "Casegood Laminates",
 "Casegood Fenix NTM Laminates",
@@ -546,7 +547,7 @@
 "Storage Configurations for Spaces Large and Small",
 "Make these casegoods work for you by selecting from options that include fully enclosed storage or partially opened shelving, adding drawers or cabinets, and selecting from sizes that fit little alcoves to something that adds significant storage to any space.",
 "Mix-and-Match Case and Front Finishes",
-"The options for mixing and matching materials are truly endless—whether all one finish or varying the cabinet fronts vs. the outer shell. The standard pulls blend into the design perfectly and are powder-coated to match the legs.",
+"The options for mixing and matching materials are truly endless\u2014whether all one finish or varying the cabinet fronts vs. the outer shell. The standard pulls blend into the design perfectly and are powder-coated to match the legs.",
 "Integrated Refrigeration, AV, or Recycling",
 "As an bonus, you can customize most casegoods to integrate a fridge, AV rack, and/or slide-out recycling bin. Pick what works best for your space.",
 "Casegood Melamine",
@@ -562,10 +563,13 @@
 },
 {
 "url": "https://www.surfaceworks.us/products/dewey-r-media-cabinet",
-"name": "Dewey® Media Cabinet",
-"ogtitle": "Dewey® Media Cabinet | SurfaceWorks",
+"name": "Dewey\u00ae Media Cabinet",
+"ogtitle": "Dewey\u00ae Media Cabinet | SurfaceWorks",
 "meta": "Dewey Media Cabinets keep classroom technology, supplies, and everyday essentials organized and within reach.",
 "images": [
+"https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8a98a77cb6107780f415_6a2c4ed98e0ace1945283b4c_Dewey%2520Media%2520Cabinet_HeroMarquee_2000x1600.avif",
+"https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8a9aa77cb6107780f5fb_6a2c508df7ff0dc4b0ffa6fd_DeweyMediaCabinet-E01.jpeg",
+"https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8a9aa77cb6107780f60e_6a2c5091f7ff0dc4b0ffa7dc_DeweyMediaCabinet-d01.jpeg",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/69694daab27e2a823715717d_F-M349.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/69694d75a074fdee027b0d7d_F-M348.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/69694d4b35ec6d7fa8094195_F-M300.avif",
@@ -608,16 +612,19 @@
 "Standard Colors",
 "Related Products",
 "Resources",
-"Interested in the Dewey® Media Cabinet?",
+"Interested in the Dewey\u00ae Media Cabinet?",
 "Connect with our knowledgeable team to explore product options, review specifications, and find the right solutions for your project."
 ]
 },
 {
 "url": "https://www.surfaceworks.us/products/dewey-r-tech-cart",
-"name": "Dewey® Tech Cart",
-"ogtitle": "Dewey® Tech Cart | SurfaceWorks",
+"name": "Dewey\u00ae Tech Cart",
+"ogtitle": "Dewey\u00ae Tech Cart | SurfaceWorks",
 "meta": "Dewey Tech Carts bring displays, storage, and idea-sharing tools wherever the work takes you.",
 "images": [
+"https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8a99a77cb6107780f4c3_6a2c46094e23ee1f8898d46d_Dewey%2520Tech%2520Cart_HeroMarquee_2000x1600.avif",
+"https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8a9aa77cb6107780f69f_6a2c49b20a20d699958b9da1_DeweyTechCart-E09.jpeg",
+"https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8a99a77cb6107780f4c6_6a2c49bb4f0d7c069a3b097c_DeweyTechCart-W03.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/695ea7ca22a5cb6e58ea118c_F-L004.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/695ea844b35a2d576edcecfd_F-L148.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6966adbeac2f189608c8c488_F-L150.avif",
@@ -664,16 +671,19 @@
 "Panel Fabric",
 "Related Products",
 "Resources",
-"Interested in the Dewey® Tech Cart?",
+"Interested in the Dewey\u00ae Tech Cart?",
 "Connect with our knowledgeable team to explore product options, review specifications, and find the right solutions for your project."
 ]
 },
 {
 "url": "https://www.surfaceworks.us/products/dewey-r-bookshelf",
-"name": "Dewey® Bookshelf",
-"ogtitle": "Dewey® Bookshelf | SurfaceWorks",
+"name": "Dewey\u00ae Bookshelf",
+"ogtitle": "Dewey\u00ae Bookshelf | SurfaceWorks",
 "meta": "Dewey Bookshelves add adaptable storage while helping open spaces feel more comfortable, focused, and connected.",
 "images": [
+"https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8a99a77cb6107780f52d_6a345baf08a5932d6a285a03_Dewey%2520Bookshelf_HeroMarquee_2000x1600.jpeg",
+"https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8a9aa77cb6107780f631_6a2c358672e22d94a115358b_DeweyBookshelf-E01.jpeg",
+"https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8a9aa77cb6107780f66c_6a2c358c1a081e622085bd92_DeweyBookshelf-E03.jpeg",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/69694daab27e2a823715717d_F-M349.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/69694d75a074fdee027b0d7d_F-M348.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/69694d4b35ec6d7fa8094195_F-M300.avif",
@@ -724,14 +734,14 @@
 "Standard Colors",
 "Related Products",
 "Resources",
-"Interested in the Dewey® Bookshelf?",
+"Interested in the Dewey\u00ae Bookshelf?",
 "Connect with our knowledgeable team to explore product options, review specifications, and find the right solutions for your project."
 ]
 },
 {
 "url": "https://www.surfaceworks.us/products/audrey-tm-seating",
-"name": "Audrey™ Seating",
-"ogtitle": "Audrey™ Seating | SurfaceWorks",
+"name": "Audrey\u2122 Seating",
+"ogtitle": "Audrey\u2122 Seating | SurfaceWorks",
 "meta": "Audrey Seating brings comfort, storage, and optional power together in a refined modular bench.",
 "images": [
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8ab6364a5656fa1ca998_6a2869058e5ca9909d6e9af1_Audrey%2520Seating_Varient1_600x480.avif",
@@ -772,14 +782,14 @@
 "Standard Colors",
 "Related Products",
 "Resources",
-"Interested in the Audrey™ Seating?",
+"Interested in the Audrey\u2122 Seating?",
 "Connect with our knowledgeable team to explore product options, review specifications, and find the right solutions for your project."
 ]
 },
 {
 "url": "https://www.surfaceworks.us/products/audrey-tm-storage",
-"name": "Audrey™ Storage",
-"ogtitle": "Audrey™ Storage | SurfaceWorks",
+"name": "Audrey\u2122 Storage",
+"ogtitle": "Audrey\u2122 Storage | SurfaceWorks",
 "meta": "Audrey Storage uses clean modular forms to organize, define, and adapt spaces as needs change.",
 "images": [
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8ab6364a5656fa1ca9b2_6a208e58a33be06d748a0c60_Audrey%2520Storage_LowStorage2_600x480.avif",
@@ -826,14 +836,14 @@
 "Standard Colors",
 "Related Products",
 "Resources",
-"Interested in the Audrey™ Storage?",
+"Interested in the Audrey\u2122 Storage?",
 "Connect with our knowledgeable team to explore product options, review specifications, and find the right solutions for your project."
 ]
 },
 {
 "url": "https://www.surfaceworks.us/products/rapport-r-wall-mounted-credenza",
-"name": "Rapport® Wall-Mounted Credenza",
-"ogtitle": "Rapport® Wall-Mounted Credenza | SurfaceWorks",
+"name": "Rapport\u00ae Wall-Mounted Credenza",
+"ogtitle": "Rapport\u00ae Wall-Mounted Credenza | SurfaceWorks",
 "meta": "Rapport Wall-Mounted Credenzas add streamlined storage and a clean, floating profile to modern meeting spaces.",
 "images": [
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8a6e5fee41df1b35ea7e_6a3413701474a490f40cf19e_Rapport%2520Wall-Mounted%2520Credenza_FeatureImage_1200x960.avif",
@@ -867,7 +877,7 @@
 "https://www.dropbox.com/scl/fi/iaut65fxwks5n3iib9u77/SW_Brochure_Rapport_Web.pdf?rlkey=ns3h2xkuyp3pmhbscoy2kjn6p&st=cpgzbnok&dl=1"
 ],
 [
-"Rapport® Wall-Mounted Credenza Cut Sheet",
+"Rapport\u00ae Wall-Mounted Credenza Cut Sheet",
 "https://www.dropbox.com/scl/fi/jyk1bage9jc9719hhja41/SW_CutSheet_RapportCredenza.pdf?rlkey=7112mdod5itcj9f11euetlt66&raw=1"
 ]
 ],
@@ -884,16 +894,19 @@
 "Standard Colors",
 "Related Products",
 "Resources",
-"Interested in the Rapport® Wall-Mounted Credenza?",
+"Interested in the Rapport\u00ae Wall-Mounted Credenza?",
 "Connect with our knowledgeable team to explore product options, review specifications, and find the right solutions for your project."
 ]
 },
 {
 "url": "https://www.surfaceworks.us/products/rapport-r-buffet-credenza",
-"name": "Rapport® Buffet Credenza",
-"ogtitle": "Rapport® Buffet Credenza | SurfaceWorks",
+"name": "Rapport\u00ae Buffet Credenza",
+"ogtitle": "Rapport\u00ae Buffet Credenza | SurfaceWorks",
 "meta": "Rapport Buffet Credenzas offer generous, customizable storage with the quiet refinement of soft-close doors.",
 "images": [
+"https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8a6f5fee41df1b35ebd5_6a34074e06289008ad1f18ff_Rapport%2520Buffet%2520Credenza_HeroMarquee_2000x1600.avif",
+"https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8a6f5fee41df1b35ebc2_6a3409ac06289008ad216516_RapportCredenzaBuffet-E01.avif",
+"https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8a6f5fee41df1b35ebc5_6a3409b0f2f9c15217da6845_RapportCredenzaBuffet-W01.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/69694daab27e2a823715717d_F-M349.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/69694d75a074fdee027b0d7d_F-M348.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/69694d4b35ec6d7fa8094195_F-M300.avif",
@@ -925,7 +938,7 @@
 "https://www.dropbox.com/scl/fi/iaut65fxwks5n3iib9u77/SW_Brochure_Rapport_Web.pdf?rlkey=ns3h2xkuyp3pmhbscoy2kjn6p&st=cpgzbnok&dl=1"
 ],
 [
-"Rapport® Buffet Credenza Cut Sheet",
+"Rapport\u00ae Buffet Credenza Cut Sheet",
 "https://www.dropbox.com/scl/fi/jyk1bage9jc9719hhja41/SW_CutSheet_RapportCredenza.pdf?rlkey=7112mdod5itcj9f11euetlt66&raw=1"
 ]
 ],
@@ -940,7 +953,7 @@
 "Standard Colors",
 "Related Products",
 "Resources",
-"Interested in the Rapport® Buffet Credenza?",
+"Interested in the Rapport\u00ae Buffet Credenza?",
 "Connect with our knowledgeable team to explore product options, review specifications, and find the right solutions for your project."
 ]
 }

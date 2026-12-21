@@ -79,17 +79,26 @@ for m in om['models']:
     f = os.path.join(raw, items[0]['cad'].replace(' ', '-').replace('_', '-') + '.glb')
     cands = [os.path.join(raw, x) for x in os.listdir(raw) if re.sub(r'[^A-Z0-9]', '', x.upper()) == re.sub(r'[^A-Z0-9]', '', items[0]['cad'].upper()) + 'GLB']
     if not cands: print('no raw', m['code']); continue
-    mesh = trimesh.load(cands[0], force='mesh')
+    scene = trimesh.load(cands[0])
+    parts = scene.dump() if hasattr(scene, 'dump') else [scene]
+    mesh = trimesh.util.concatenate(parts)
+    seat_top = None
+    fab = [m for m in parts if 'fabric' in str(m.metadata.get('name', '')) + str(m.metadata.get('node', ''))]
+    if fab:
+        fv = np.vstack([m.vertices for m in fab])
+        ymax = mesh.vertices[:, 1].max()
+        low = fv[fv[:, 1] < ymax * 0.62]
+        if len(low): seat_top = low[:, 1].max() * IN
     front = view(mesh, (0, 1), 1, [0, 0, 1])        # x right, y up
     side = view(mesh, (2, -1), 1, [1, 0, 0])        # front (+z) to the left
     dims = {a.lower(): b for a, b in chairs.get(str(m['cid']), {}).get('dims', [])}
     fb, sb = front.bounds, side.bounds
     s = 7.0  # px per inch
-    pad, gap = 130, 90
+    pad, gap = 150, 90
     fw, fh = (fb[2] - fb[0]) * s, (fb[3] - fb[1]) * s
     sw, sh = (sb[2] - sb[0]) * s, (sb[3] - sb[1]) * s
     H = max(fh, sh) + pad * 2 + 40
-    W = pad + fw + gap + sw + pad + 60
+    W = pad + fw + gap + sw + pad + 170
     oy = pad + max(fh, sh) + 10
     ox1 = pad - fb[0] * s
     ox2 = pad + fw + gap - sb[0] * s
@@ -99,11 +108,22 @@ for m in om['models']:
     def hdim(x0, x1, y, label):
         out_l.append(f'<line x1="{x0:.1f}" y1="{y:.1f}" x2="{x1:.1f}" y2="{y:.1f}" class="d"/><line x1="{x0:.1f}" y1="{y-6:.1f}" x2="{x0:.1f}" y2="{y+6:.1f}" class="d"/><line x1="{x1:.1f}" y1="{y-6:.1f}" x2="{x1:.1f}" y2="{y+6:.1f}" class="d"/><text x="{(x0+x1)/2:.1f}" y="{y+22:.1f}" class="t" text-anchor="middle">{esc(label)}</text>')
     def vdim(x, y0, y1, label, anchor='end', dx=-10):
-        out_l.append(f'<line x1="{x:.1f}" y1="{y0:.1f}" x2="{x:.1f}" y2="{y1:.1f}" class="d"/><line x1="{x-6:.1f}" y1="{y0:.1f}" x2="{x+6:.1f}" y2="{y0:.1f}" class="d"/><line x1="{x-6:.1f}" y1="{y1:.1f}" x2="{x+6:.1f}" y2="{y1:.1f}" class="d"/><text x="{x+dx:.1f}" y="{(y0+y1)/2:.1f}" class="t" text-anchor="{anchor}" dominant-baseline="middle">{esc(label)}</text>')
+        out_l.append(f'<line x1="{x:.1f}" y1="{y0:.1f}" x2="{x:.1f}" y2="{y1:.1f}" class="d"/><line x1="{x-6:.1f}" y1="{y0:.1f}" x2="{x+6:.1f}" y2="{y0:.1f}" class="d"/><line x1="{x-6:.1f}" y1="{y1:.1f}" x2="{x+6:.1f}" y2="{y1:.1f}" class="d"/>{vtext(x+dx, (y0+y1)/2, label, anchor)}')
+    def vtext(x, y, label, anchor):
+        # stack long labels: prefix line, then one line per "/"-separated value
+        if len(label) <= 14:
+            return f'<text x="{x:.1f}" y="{y:.1f}" class="t" text-anchor="{anchor}" dominant-baseline="middle">{esc(label)}</text>'
+        head, _, rest = label.partition(' ') if not label.startswith('Seat H ') else ('Seat H', ' ', label[7:])
+        lines = [head] + [v.strip() for v in rest.split('/')]
+        y0 = y - (len(lines) - 1) * 12
+        sp = ''.join(f'<tspan x="{x:.1f}" y="{y0 + i * 24:.1f}">{esc(t)}</tspan>' for i, t in enumerate(lines))
+        return f'<text class="t" text-anchor="{anchor}" dominant-baseline="middle">{sp}</text>'
     if dims.get('overall width'):
         hdim(ox1 + fb[0] * s, ox1 + fb[2] * s, oy + 18, 'W ' + dims['overall width'])
     if dims.get('overall height'):
         vdim(ox1 + fb[0] * s - 22, oy - fb[3] * s, oy - fb[1] * s, 'H ' + dims['overall height'])
+    if seat_top and dims.get('seat height'):
+        vdim(ox2 + sb[2] * s + 26, oy - seat_top * s, oy, 'Seat H ' + dims['seat height'], anchor='start', dx=10)
     if dims.get('overall depth'):
         hdim(ox2 + sb[0] * s, ox2 + sb[2] * s, oy + 18, 'D ' + dims['overall depth'])
     notes = [f'{k.title()}: {dims[k]}' for k in ('seat height', 'seat', 'back', 'arms', 'travel range (ht.)') if dims.get(k)]

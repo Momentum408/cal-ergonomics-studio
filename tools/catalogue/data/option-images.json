@@ -1,0 +1,4504 @@
+{
+ "shadowspec-unity": [
+  {
+   "group": "Canopy color",
+   "note": "ShadowSpec’s own canopy fabric swatches.",
+   "items": [
+    {
+     "label": "Oyster",
+     "img": "../media/swatch/ss-col-oyster.webp"
+    },
+    {
+     "label": "Black",
+     "img": "../media/swatch/ss-col-black.webp"
+    },
+    {
+     "label": "Natural",
+     "img": "../media/swatch/ss-col-natural.webp"
+    },
+    {
+     "label": "Storm",
+     "img": "../media/swatch/ss-col-storm.webp"
+    },
+    {
+     "label": "Charcoal",
+     "img": "../media/swatch/ss-col-charcoal.webp"
+    },
+    {
+     "label": "Linen",
+     "img": "../media/swatch/ss-col-linen.webp"
+    },
+    {
+     "label": "Taupe",
+     "img": "../media/swatch/ss-col-taupe.webp"
+    },
+    {
+     "label": "Slate",
+     "img": "../media/swatch/ss-col-slate.webp"
+    },
+    {
+     "label": "Terracotta",
+     "img": "../media/swatch/ss-col-terracotta.webp"
+    },
+    {
+     "label": "Captain Navy",
+     "img": "../media/swatch/ss-col-captain-navy.webp"
+    },
+    {
+     "label": "Fern",
+     "img": "../media/swatch/ss-col-fern.webp"
+    },
+    {
+     "label": "Sunflower Yellow",
+     "img": "../media/swatch/ss-col-sunflower-yellow.webp"
+    },
+    {
+     "label": "Charcoal Tweed",
+     "img": "../media/swatch/ss-col-charcoal-tweed.webp"
+    }
+   ]
+  },
+  {
+   "group": "Canopy size and layout",
+   "items": [
+    {
+     "label": "2.5m Uno",
+     "img": "../media/swatch/ss-size-2-5m-uno.webp"
+    },
+    {
+     "label": "2.5m Duo",
+     "img": "../media/swatch/ss-size-2-5m-duo.webp"
+    },
+    {
+     "label": "2.5m Trio",
+     "img": "../media/swatch/ss-size-2-5m-trio.webp"
+    },
+    {
+     "label": "2.5m Quattro",
+     "img": "../media/swatch/ss-size-2-5m-quattro.webp"
+    },
+    {
+     "label": "3.0m Uno",
+     "img": "../media/swatch/ss-size-3-0m-uno.webp"
+    },
+    {
+     "label": "3.0m Duo",
+     "img": "../media/swatch/ss-size-3-0m-duo.webp"
+    },
+    {
+     "label": "3.0m Trio",
+     "img": "../media/swatch/ss-size-3-0m-trio.webp"
+    },
+    {
+     "label": "3.0. Quattro",
+     "img": "../media/swatch/ss-size-3-0-quattro.webp"
+    },
+    {
+     "label": "3.5m Uno",
+     "img": "../media/swatch/ss-size-3-5m-uno.webp"
+    },
+    {
+     "label": "3.5m Duo",
+     "img": "../media/swatch/ss-size-3-5m-duo.webp"
+    },
+    {
+     "label": "4.0m Uno",
+     "img": "../media/swatch/ss-size-4-0m-uno.webp"
+    },
+    {
+     "label": "4.0m Duo",
+     "img": "../media/swatch/ss-size-4-0m-duo.webp"
+    }
+   ]
+  },
+  {
+   "group": "Mounting",
+   "items": [
+    {
+     "label": "Surface Plate",
+     "img": "../media/swatch/ss-mount-surface-plate.webp"
+    },
+    {
+     "label": "In-Ground Anchor",
+     "img": "../media/swatch/ss-mount-in-ground-anchor.webp"
+    },
+    {
+     "label": "Free Standing Base",
+     "img": "../media/swatch/ss-mount-free-standing-base.webp"
+    },
+    {
+     "label": "Wall Mounted Brackets",
+     "img": "../media/swatch/ss-mount-wall-mounted-brackets.webp"
+    }
+   ]
+  },
+  {
+   "group": "Frame color",
+   "items": [
+    {
+     "label": "Heron Black"
+    },
+    {
+     "label": "Space Grey"
+    }
+   ]
+  }
+ ],
+ "shadowspec-serenity": [
+  {
+   "group": "Canopy color",
+   "note": "ShadowSpec’s own canopy fabric swatches.",
+   "items": [
+    {
+     "label": "Oyster",
+     "img": "../media/swatch/ss-col-oyster.webp"
+    },
+    {
+     "label": "Black",
+     "img": "../media/swatch/ss-col-black.webp"
+    },
+    {
+     "label": "Natural",
+     "img": "../media/swatch/ss-col-natural.webp"
+    },
+    {
+     "label": "Storm",
+     "img": "../media/swatch/ss-col-storm.webp"
+    },
+    {
+     "label": "Charcoal",
+     "img": "../media/swatch/ss-col-charcoal.webp"
+    },
+    {
+     "label": "Linen",
+     "img": "../media/swatch/ss-col-linen.webp"
+    },
+    {
+     "label": "Taupe",
+     "img": "../media/swatch/ss-col-taupe.webp"
+    },
+    {
+     "label": "Slate",
+     "img": "../media/swatch/ss-col-slate.webp"
+    },
+    {
+     "label": "Terracotta",
+     "img": "../media/swatch/ss-col-terracotta.webp"
+    },
+    {
+     "label": "Captain Navy",
+     "img": "../media/swatch/ss-col-captain-navy.webp"
+    },
+    {
+     "label": "Fern",
+     "img": "../media/swatch/ss-col-fern.webp"
+    },
+    {
+     "label": "Sunflower Yellow",
+     "img": "../media/swatch/ss-col-sunflower-yellow.webp"
+    },
+    {
+     "label": "Charcoal Tweed",
+     "img": "../media/swatch/ss-col-charcoal-tweed.webp"
+    }
+   ]
+  },
+  {
+   "group": "Canopy size and layout",
+   "items": [
+    {
+     "label": "Square 2.5m",
+     "img": "../media/swatch/ss-size-square-2-5m.webp"
+    },
+    {
+     "label": "Square 3.0m",
+     "img": "../media/swatch/ss-size-square-3-0m.webp"
+    },
+    {
+     "label": "Octagon 3.5m",
+     "img": "../media/swatch/ss-size-octagon-3-5m.webp"
+    },
+    {
+     "label": "Octagon 4.0m",
+     "img": "../media/swatch/ss-size-octagon-4-0m.webp"
+    }
+   ]
+  },
+  {
+   "group": "Mounting",
+   "items": [
+    {
+     "label": "Surface Plate",
+     "img": "../media/swatch/ss-mount-surface-plate.webp"
+    },
+    {
+     "label": "In-Ground Anchor",
+     "img": "../media/swatch/ss-mount-in-ground-anchor.webp"
+    },
+    {
+     "label": "Free Standing Base",
+     "img": "../media/swatch/ss-mount-free-standing-base.webp"
+    },
+    {
+     "label": "Wall Mounted Brackets",
+     "img": "../media/swatch/ss-mount-wall-mounted-brackets.webp"
+    }
+   ]
+  },
+  {
+   "group": "Frame color",
+   "items": [
+    {
+     "label": "Heron Black"
+    },
+    {
+     "label": "Space Grey"
+    }
+   ]
+  }
+ ],
+ "_maker:simii": {
+  "title": "Finishes Simii offers",
+  "note": "Simii’s finish library across its tables. Which finishes each table takes is confirmed with your Cal rep.",
+  "groups": [
+   {
+    "group": "Laminate surfaces",
+    "items": [
+     {
+      "label": "Winter",
+      "img": "../media/swatch/simii-laminate-surfaces-winter.webp"
+     },
+     {
+      "label": "Pale Brushstroke",
+      "img": "../media/swatch/simii-laminate-surfaces-pale-brushstroke.webp"
+     },
+     {
+      "label": "Wood Brushstroke",
+      "img": "../media/swatch/simii-laminate-surfaces-wood-brushstroke.webp"
+     },
+     {
+      "label": "Natural Cerise",
+      "img": "../media/swatch/simii-laminate-surfaces-natural-cerise.webp"
+     },
+     {
+      "label": "Bleached Legno",
+      "img": "../media/swatch/simii-laminate-surfaces-bleached-legno.webp"
+     },
+     {
+      "label": "Gallery Teak",
+      "img": "../media/swatch/simii-laminate-surfaces-gallery-teak.webp"
+     },
+     {
+      "label": "Chestnut Woodline",
+      "img": "../media/swatch/simii-laminate-surfaces-chestnut-woodline.webp"
+     },
+     {
+      "label": "Charcoal Cerise",
+      "img": "../media/swatch/simii-laminate-surfaces-charcoal-cerise.webp"
+     }
+    ]
+   },
+   {
+    "group": "Man made marble surfaces",
+    "items": [
+     {
+      "label": "Calacatta Oro Venato",
+      "img": "../media/swatch/simii-man-made-marble-surf-calacatta-oro-venato.webp"
+     },
+     {
+      "label": "Noir Desir",
+      "img": "../media/swatch/simii-man-made-marble-surf-noir-desir.webp"
+     }
+    ]
+   },
+   {
+    "group": "Powdercoat surfaces",
+    "items": [
+     {
+      "label": "Signal",
+      "img": "../media/swatch/simii-powdercoat-surfaces-signal.webp"
+     },
+     {
+      "label": "Black",
+      "img": "../media/swatch/simii-powdercoat-surfaces-black.webp"
+     }
+    ]
+   },
+   {
+    "group": "Diamante with FENIX overlay surfaces",
+    "items": [
+     {
+      "label": "Dune",
+      "img": "../media/swatch/simii-diamante-with-fenix--dune.webp"
+     },
+     {
+      "label": "Fog",
+      "img": "../media/swatch/simii-diamante-with-fenix--fog.webp"
+     },
+     {
+      "label": "Cattail",
+      "img": "../media/swatch/simii-diamante-with-fenix--cattail.webp"
+     },
+     {
+      "label": "Onyx",
+      "img": "../media/swatch/simii-diamante-with-fenix--onyx.webp"
+     }
+    ]
+   },
+   {
+    "group": "Wood surfaces",
+    "items": [
+     {
+      "label": "Teak",
+      "img": "../media/swatch/simii-wood-surfaces-teak.webp"
+     },
+     {
+      "label": "Black Stained Oak",
+      "img": "../media/swatch/simii-wood-surfaces-black-stained-oak.webp"
+     }
+    ]
+   },
+   {
+    "group": "Concrete surfaces",
+    "items": [
+     {
+      "label": "White",
+      "img": "../media/swatch/simii-concrete-surfaces-white.webp"
+     },
+     {
+      "label": "Natural",
+      "img": "../media/swatch/simii-concrete-surfaces-natural.webp"
+     }
+    ]
+   },
+   {
+    "group": "PET",
+    "items": [
+     {
+      "label": "Cloud",
+      "img": "../media/swatch/simii-pet-cloud.webp"
+     },
+     {
+      "label": "Slate",
+      "img": "../media/swatch/simii-pet-slate.webp"
+     }
+    ]
+   },
+   {
+    "group": "Powdercoat",
+    "items": [
+     {
+      "label": "Frost",
+      "img": "../media/swatch/simii-powdercoat-frost.webp"
+     },
+     {
+      "label": "Beige",
+      "img": "../media/swatch/simii-powdercoat-beige.webp"
+     },
+     {
+      "label": "Silver",
+      "img": "../media/swatch/simii-powdercoat-silver.webp"
+     },
+     {
+      "label": "Charcoal",
+      "img": "../media/swatch/simii-powdercoat-charcoal.webp"
+     },
+     {
+      "label": "Black",
+      "img": "../media/swatch/simii-powdercoat-black.webp"
+     }
+    ]
+   }
+  ],
+  "source": "https://simiidesign.com/pages/finishes"
+ },
+ "_maker:studiowise": {
+  "title": "Finishes StudioWise offers",
+  "note": "StudioWise’s finish library. Which finishes each collection takes is confirmed with your Cal rep.",
+  "groups": [
+   {
+    "group": "Studio Quartz",
+    "items": [
+     {
+      "label": "Calacatta",
+      "img": "../media/swatch/stw-calacatta.webp"
+     },
+     {
+      "label": "Aurora",
+      "img": "../media/swatch/stw-aurora.webp"
+     },
+     {
+      "label": "Temple",
+      "img": "../media/swatch/stw-temple.webp"
+     },
+     {
+      "label": "Carrara",
+      "img": "../media/swatch/stw-carrara.webp"
+     },
+     {
+      "label": "Roma",
+      "img": "../media/swatch/stw-roma.webp"
+     },
+     {
+      "label": "Tiffany Gold",
+      "img": "../media/swatch/stw-gold.webp"
+     },
+     {
+      "label": "Dark Smoke",
+      "img": "../media/swatch/stw-smoke.webp"
+     },
+     {
+      "label": "Metro Slate",
+      "img": "../media/swatch/stw-slate.webp"
+     }
+    ]
+   },
+   {
+    "group": "Exterior",
+    "items": [
+     {
+      "label": "Teak (ETK)",
+      "img": "../media/swatch/stw-teak.webp"
+     },
+     {
+      "label": "Cypress (ECP)",
+      "img": "../media/swatch/stw-cypress.webp"
+     }
+    ]
+   },
+   {
+    "group": "Fuse Butcher Block",
+    "items": [
+     {
+      "label": "Ash (NA)",
+      "img": "../media/swatch/stw-ash-birch.webp"
+     },
+     {
+      "label": "Cherry (NC)",
+      "img": "../media/swatch/stw-cherry-birch.webp"
+     },
+     {
+      "label": "Maple (NM)",
+      "img": "../media/swatch/stw-maple-birch.webp"
+     },
+     {
+      "label": "Walnut (NW)",
+      "img": "../media/swatch/stw-walnut-birch.webp"
+     },
+     {
+      "label": "Byre (BY)",
+      "img": "../media/swatch/stw-byre-birch.webp"
+     },
+     {
+      "label": "Dawn (DW)",
+      "img": "../media/swatch/stw-dawn-birch.webp"
+     },
+     {
+      "label": "Denim (DM)",
+      "img": "../media/swatch/stw-denim-birch.webp"
+     },
+     {
+      "label": "Ghost (GH)",
+      "img": "../media/swatch/stw-ghost-birch.webp"
+     },
+     {
+      "label": "Nut (NT)",
+      "img": "../media/swatch/stw-nut-birch.webp"
+     },
+     {
+      "label": "Smokehouse (SH)",
+      "img": "../media/swatch/stw-smokehouse-birch.webp"
+     },
+     {
+      "label": "Urban Steel (US)",
+      "img": "../media/swatch/stw-urbansteel-birch.webp"
+     },
+     {
+      "label": "Vellum (VM)",
+      "img": "../media/swatch/stw-vellum-birch.webp"
+     }
+    ]
+   },
+   {
+    "group": "Metal finishes",
+    "items": [
+     {
+      "label": "Aged Brass (MAG)",
+      "img": "../media/swatch/stw-aged-brass.webp"
+     },
+     {
+      "label": "Aloe (MAL)",
+      "img": "../media/swatch/stw-aloe.webp"
+     },
+     {
+      "label": "Brick (MBK)",
+      "img": "../media/swatch/stw-brick.webp"
+     },
+     {
+      "label": "Champagne (MCH)",
+      "img": "../media/swatch/stw-champagne.webp"
+     },
+     {
+      "label": "Clay (MCY)",
+      "img": "../media/swatch/stw-clay.webp"
+     },
+     {
+      "label": "Fog (MFG)",
+      "img": "../media/swatch/stw-fog.webp"
+     },
+     {
+      "label": "Home (MHM)",
+      "img": "../media/swatch/stw-home.webp"
+     },
+     {
+      "label": "Ink (MIK)",
+      "img": "../media/swatch/stw-ink.webp"
+     },
+     {
+      "label": "Jet (MJT)",
+      "img": "../media/swatch/stw-jet.webp"
+     },
+     {
+      "label": "Milk (MMK)",
+      "img": "../media/swatch/stw-milk.webp"
+     },
+     {
+      "label": "Mud (MMD)",
+      "img": "../media/swatch/stw-mud.webp"
+     },
+     {
+      "label": "Natural (MNM)",
+      "img": "../media/swatch/stw-natural.webp"
+     },
+     {
+      "label": "Platinum (MPL)",
+      "img": "../media/swatch/stw-platinum.webp"
+     },
+     {
+      "label": "Spice (MSP)",
+      "img": "../media/swatch/stw-spice.webp"
+     },
+     {
+      "label": "Tang (MTG)",
+      "img": "../media/swatch/stw-tang.webp"
+     },
+     {
+      "label": "Terra (MTR)",
+      "img": "../media/swatch/stw-terra.webp"
+     },
+     {
+      "label": "Zest (MZS)",
+      "img": "../media/swatch/stw-zest.webp"
+     },
+     {
+      "label": "Saratoga (MSB)",
+      "img": "../media/swatch/stw-saratoga.webp"
+     },
+     {
+      "label": "Alexandrite (MAX)",
+      "img": "../media/swatch/stw-alexandrite.webp"
+     },
+     {
+      "label": "Chrome Illusion (MCI)",
+      "img": "../media/swatch/stw-chrome-illustion.webp"
+     },
+     {
+      "label": "Reflective Copper (MRC)",
+      "img": "../media/swatch/stw-reflective-copper.webp"
+     }
+    ]
+   }
+  ],
+  "source": "https://studiowisedesign.com/finishes"
+ },
+ "_maker:flexxform": {
+  "title": "Finishes Flexxform offers",
+  "note": "Flexxform’s finish library for tops, legs and frames. Upholstery is chosen from Flexxform’s graded-in program with your Cal rep. Which finishes each piece takes is confirmed with your rep.",
+  "groups": [
+   {
+    "group": "Corian® solid surface",
+    "items": [
+     {
+      "label": "Bisque",
+      "img": "../media/swatch/ff-bisque.webp"
+     },
+     {
+      "label": "Silver Gray",
+      "img": "../media/swatch/ff-silver-gray.webp"
+     },
+     {
+      "label": "Glacier White",
+      "img": "../media/swatch/ff-glacier-white.webp"
+     },
+     {
+      "label": "Linen",
+      "img": "../media/swatch/ff-linen.webp"
+     },
+     {
+      "label": "Pearl Gray",
+      "img": "../media/swatch/ff-pearl-gray.webp"
+     }
+    ]
+   },
+   {
+    "group": "Wood stain",
+    "items": [
+     {
+      "label": "Trytoo Savatre",
+      "img": "../media/swatch/ff-trytoo-savatre.webp"
+     },
+     {
+      "label": "Formal Walnut",
+      "img": "../media/swatch/ff-formal-walnut.webp"
+     },
+     {
+      "label": "Kensington Maple",
+      "img": "../media/swatch/ff-kensington-maple.webp"
+     },
+     {
+      "label": "Weathered Ash",
+      "img": "../media/swatch/ff-weathered-ash.webp"
+     },
+     {
+      "label": "Witchcraft",
+      "img": "../media/swatch/ff-witchcraft.webp"
+     },
+     {
+      "label": "Wild Cherry",
+      "img": "../media/swatch/ff-wild-cherry.webp"
+     },
+     {
+      "label": "Buff Elm",
+      "img": "../media/swatch/ff-buff-elm.webp"
+     },
+     {
+      "label": "Natural",
+      "img": "../media/swatch/ff-natural.webp"
+     },
+     {
+      "label": "River Cherry",
+      "img": "../media/swatch/ff-river-cherry.webp"
+     },
+     {
+      "label": "Monticello Maple",
+      "img": "../media/swatch/ff-monticello-maple.webp"
+     }
+    ]
+   },
+   {
+    "group": "Powder coat",
+    "items": [
+     {
+      "label": "Silver",
+      "img": "../media/swatch/ff-silver.webp"
+     },
+     {
+      "label": "Black",
+      "img": "../media/swatch/ff-black.webp"
+     }
+    ]
+   }
+  ],
+  "source": "https://www.flexxform.co/finishes"
+ },
+ "sw-media": [
+  {
+   "group": "Group 1 standard laminates",
+   "items": [
+    {
+     "label": "Folkstone",
+     "img": "../media/swatch/sw-695ea7ca22a5cb6e58ea118c-f-l004.webp"
+    },
+    {
+     "label": "White Ash",
+     "img": "../media/swatch/sw-695ea844b35a2d576edcecfd-f-l148.webp"
+    },
+    {
+     "label": "Natural Ash",
+     "img": "../media/swatch/sw-6966adbeac2f189608c8c488-f-l150.webp"
+    },
+    {
+     "label": "Rainier Cherry",
+     "img": "../media/swatch/sw-6966ae38dfe70f8bca8fe920-f-l152.webp"
+    },
+    {
+     "label": "Sugar Maple",
+     "img": "../media/swatch/sw-6966ae67df9e3dd74b21c0da-f-l153.webp"
+    },
+    {
+     "label": "White Drops",
+     "img": "../media/swatch/sw-6966af572554f00271527f5d-f-l162.webp"
+    },
+    {
+     "label": "Chateau Veer",
+     "img": "../media/swatch/sw-6966b1273505e01c9d7a56ae-f-l188.webp"
+    },
+    {
+     "label": "Cloud Veer",
+     "img": "../media/swatch/sw-6966b4093035715a3bd0d02f-f-l189.webp"
+    },
+    {
+     "label": "Silver Madera",
+     "img": "../media/swatch/sw-6966b47d3cef7ef0cff2ef7d-f-l192.webp"
+    },
+    {
+     "label": "Black Madera",
+     "img": "../media/swatch/sw-6966b4a05dc699d41769e458-f-l193.webp"
+    },
+    {
+     "label": "Cool Rain",
+     "img": "../media/swatch/sw-6966b513e813a7d69eb6b61e-f-l201.webp"
+    },
+    {
+     "label": "Cocoa Pear",
+     "img": "../media/swatch/sw-6966b601ab265d6ac4d2eb24-f-l212.webp"
+    },
+    {
+     "label": "Urban Cinder",
+     "img": "../media/swatch/sw-6966b69cdf63070dcb858a60-f-l215.webp"
+    },
+    {
+     "label": "Clear Maple",
+     "img": "../media/swatch/sw-6966b6e7beb80d03473f8e2b-f-l219.webp"
+    },
+    {
+     "label": "Black",
+     "img": "../media/swatch/sw-6966bd16537a3b3fbe615446-f-l300.webp"
+    },
+    {
+     "label": "Designer White",
+     "img": "../media/swatch/sw-6966be1c1af3fee9fd4a1bb9-f-l348.webp"
+    },
+    {
+     "label": "Brownstone",
+     "img": "../media/swatch/sw-695ea7ebcd903152bf51f404-f-l006.webp"
+    },
+    {
+     "label": "Pepperdust",
+     "img": "../media/swatch/sw-696519d8053ece999ae1a5cf-f-l007.webp"
+    },
+    {
+     "label": "Graphite",
+     "img": "../media/swatch/sw-6966ac9a0315a9a8c7b983f3-f-l008.webp"
+    },
+    {
+     "label": "Shaker Gray",
+     "img": "../media/swatch/sw-6966acec64f600c7920d25c8-f-l026.webp"
+    },
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-6966ad296b0499d8a99fbc45-f-l048.webp"
+    },
+    {
+     "label": "Khaki Brown",
+     "img": "../media/swatch/sw-6966ad59377eaa3e946ac082-f-l064.webp"
+    },
+    {
+     "label": "Smoky Brown Pear",
+     "img": "../media/swatch/sw-695ea825c425062f8cc512aa-f-l140.webp"
+    },
+    {
+     "label": "Weathered Ash",
+     "img": "../media/swatch/sw-6966ad877ea4b4edb59ae978-f-l149.webp"
+    },
+    {
+     "label": "Classic Mahogany",
+     "img": "../media/swatch/sw-6966ae09d9572a22e3a0987f-f-l151.webp"
+    },
+    {
+     "label": "Montana Walnut",
+     "img": "../media/swatch/sw-6966ae8f4dd9082b25d44d9b-f-l154.webp"
+    },
+    {
+     "label": "Pewter Mesh",
+     "img": "../media/swatch/sw-6966aedf716d43caff49de0d-f-l160.webp"
+    },
+    {
+     "label": "Gray Mesh",
+     "img": "../media/swatch/sw-6966af2ac8689d7905d2ade1-f-l161.webp"
+    },
+    {
+     "label": "Tawny Maple",
+     "img": "../media/swatch/sw-6966b01c6487b40a941cfc00-f-l181.webp"
+    },
+    {
+     "label": "Hard Rock Maple",
+     "img": "../media/swatch/sw-6966b0489decc60e0d2ed9bc-f-l182.webp"
+    },
+    {
+     "label": "Autumn Glow",
+     "img": "../media/swatch/sw-6966b07287d9c22b6f09c1bb-f-l183.webp"
+    },
+    {
+     "label": "Neo Walnut",
+     "img": "../media/swatch/sw-6966b0951f78f0b52052bb16-f-l184.webp"
+    },
+    {
+     "label": "Friar Walnut",
+     "img": "../media/swatch/sw-695eb02a34af873b4a007a5e-f-l185.webp"
+    },
+    {
+     "label": "Ginger Madera",
+     "img": "../media/swatch/sw-6966b0e1f9a7eeadd7d1c44d-f-l186.webp"
+    },
+    {
+     "label": "Corteza Veer",
+     "img": "../media/swatch/sw-6966b42bcf41d3df5a966c75-f-l190.webp"
+    },
+    {
+     "label": "Graphite Veer",
+     "img": "../media/swatch/sw-6966b45f510fb94ceca4740e-f-l191.webp"
+    },
+    {
+     "label": "Pecan Strati",
+     "img": "../media/swatch/sw-6966b4c5c38dc7b31ab5ebd9-f-l194.webp"
+    },
+    {
+     "label": "Mocha Strati",
+     "img": "../media/swatch/sw-6966b4e8716d43caff4b68b5-f-l195.webp"
+    },
+    {
+     "label": "Midnight Rain",
+     "img": "../media/swatch/sw-6966b565c504f562eba9360c-f-l203.webp"
+    },
+    {
+     "label": "Summer Rain",
+     "img": "../media/swatch/sw-6966b587e0f3207b720ee849-f-l204.webp"
+    },
+    {
+     "label": "Candlelight Maple",
+     "img": "../media/swatch/sw-6966b5b317f46fa9d2d5b89e-f-l206.webp"
+    },
+    {
+     "label": "Washington Cherry",
+     "img": "../media/swatch/sw-6966b5de56a66b34d876ff9e-f-l208.webp"
+    },
+    {
+     "label": "Norway Maple",
+     "img": "../media/swatch/sw-6966b67ad3cc11df092f6ee2-f-l213.webp"
+    },
+    {
+     "label": "Urban Carob",
+     "img": "../media/swatch/sw-6966b6bf2b75811c74f1e2c9-f-l218.webp"
+    },
+    {
+     "label": "Stonehenge",
+     "img": "../media/swatch/sw-6966b712c7357f3c4bb875ee-f-l254.webp"
+    },
+    {
+     "label": "Thunder Island",
+     "img": "../media/swatch/sw-6966b96614f1dae947111e8c-f-l255.webp"
+    },
+    {
+     "label": "Lava Beach",
+     "img": "../media/swatch/sw-6966bb09c504f562ebaaf75d-f-l265.webp"
+    },
+    {
+     "label": "Vanilla Gauze",
+     "img": "../media/swatch/sw-6966bb382675ab0fd1e00df4-f-l270.webp"
+    },
+    {
+     "label": "Chelsea Gauze",
+     "img": "../media/swatch/sw-6966bb670eb40ab595225529-f-l276.webp"
+    },
+    {
+     "label": "Paloma Beton",
+     "img": "../media/swatch/sw-6966bb8e6b0499d8a9a37dce-f-l279.webp"
+    },
+    {
+     "label": "Antique White",
+     "img": "../media/swatch/sw-6966bd9db7e4e34bc0ea5832-f-l320.webp"
+    },
+    {
+     "label": "Pearl",
+     "img": "../media/swatch/sw-6966bdf5dbda38e1023a066d-f-l333.webp"
+    },
+    {
+     "label": "Dove Gray",
+     "img": "../media/swatch/sw-6966be4c0a9ff80593933635-f-l349.webp"
+    },
+    {
+     "label": "Stone Cliff",
+     "img": "../media/swatch/sw-69694723fdeb98de2db5c65b-f-l359.webp"
+    },
+    {
+     "label": "Warm Stone",
+     "img": "../media/swatch/sw-69694751e161fce7d498521b-f-l394.webp"
+    },
+    {
+     "label": "Dover White",
+     "img": "../media/swatch/sw-69694777980340b6d51d2bac-f-l623.webp"
+    },
+    {
+     "label": "Citadel",
+     "img": "../media/swatch/sw-696947b31a7fe5ff7667fb11-f-l686.webp"
+    },
+    {
+     "label": "Dorian Gray",
+     "img": "../media/swatch/sw-696947e118526e18aeddefc0-f-l687.webp"
+    }
+   ]
+  },
+  {
+   "group": "FENIX NTM laminate",
+   "items": [
+    {
+     "label": "Verde Kitami",
+     "img": "../media/swatch/sw-69694c19f440d7a07992ad14-f-lfx-j0794.webp"
+    },
+    {
+     "label": "Grigio Aragona",
+     "img": "../media/swatch/sw-69694bec2d61ec6b6460b28b-f-lfx-j0793.webp"
+    },
+    {
+     "label": "Grigio Antrim",
+     "img": "../media/swatch/sw-69694bc68a2c196466d05909-f-lfx-j0752.webp"
+    },
+    {
+     "label": "Verde Comodoro",
+     "img": "../media/swatch/sw-69694ba03cff9404354c5441-f-lfx-j0750.webp"
+    },
+    {
+     "label": "Beige Arizona",
+     "img": "../media/swatch/sw-69694b7f2250718600decc70-f-lfx-j0748.webp"
+    },
+    {
+     "label": "Grigio Efeso",
+     "img": "../media/swatch/sw-69694b39bfb6acb0fcb69a40-f-lfx-j0725.webp"
+    },
+    {
+     "label": "Beige Luxor",
+     "img": "../media/swatch/sw-69694aea1e9b524dee69ef6b-f-lfx-j0719.webp"
+    },
+    {
+     "label": "Bianco Kos",
+     "img": "../media/swatch/sw-69694a2caa176bf2b4db4cfa-f-lfx-j0032.webp"
+    },
+    {
+     "label": "Rosso Namib",
+     "img": "../media/swatch/sw-695ead5c22a5cb6e58eba175-f-lfx-j0789.webp"
+    },
+    {
+     "label": "Blu Shaba",
+     "img": "../media/swatch/sw-695eac2107b8a6775c533230-f-lfx-j0792.webp"
+    }
+   ]
+  },
+  {
+   "group": "Forbo furniture linoleum",
+   "items": [
+    {
+     "label": "Vapour",
+     "img": "../media/swatch/sw-69694947e84b4a0802a7f36f-f-lfl-4177.webp"
+    },
+    {
+     "label": "Mushroom",
+     "img": "../media/swatch/sw-6969491cc1f99efee809ee94-f-lfl-4176.webp"
+    },
+    {
+     "label": "Pebble",
+     "img": "../media/swatch/sw-696948e1d207929dd411371b-f-lfl-4175.webp"
+    },
+    {
+     "label": "Conifer",
+     "img": "../media/swatch/sw-696948b617b36d882ec9712d-f-lfl-4174.webp"
+    },
+    {
+     "label": "Mauve",
+     "img": "../media/swatch/sw-6969489051ac245b47c9b9c8-f-lfl-4172.webp"
+    },
+    {
+     "label": "Burgundy",
+     "img": "../media/swatch/sw-69694860c28cc6aba3f03f7c-f-lfl-4154.webp"
+    },
+    {
+     "label": "Macadamia",
+     "img": "../media/swatch/sw-696948404f286f27838a36db-f-lfl-4007.webp"
+    },
+    {
+     "label": "Walnut",
+     "img": "../media/swatch/sw-69651a94f4ad384369128ba6-f-lfl-4003.webp"
+    },
+    {
+     "label": "Smokey Blue",
+     "img": "../media/swatch/sw-695eae664b06060e56396ca2-f-lfl-4179.webp"
+    }
+   ]
+  },
+  {
+   "group": "Specialty surfaces",
+   "items": [
+    {
+     "label": "Solid Butcherblock Top",
+     "img": "../media/swatch/sw-6a4fc0c0fcc194460516df61-s768.webp"
+    },
+    {
+     "label": "Brushed Stainless Steel",
+     "img": "../media/swatch/sw-6a4fbc5233ca7681bf26bdbd-l403.webp"
+    },
+    {
+     "label": "Trespa® TopLab®PLUS",
+     "img": "../media/swatch/sw-6a4fb96aab90ba3f75e0c3e1-t9000-black.webp"
+    }
+   ]
+  },
+  {
+   "group": "Casegood case and front laminates (standard)",
+   "items": [
+    {
+     "label": "Dove Gray",
+     "img": "../media/swatch/sw-69694daab27e2a823715717d-f-m349.webp"
+    },
+    {
+     "label": "Designer White",
+     "img": "../media/swatch/sw-69694d75a074fdee027b0d7d-f-m348.webp"
+    },
+    {
+     "label": "Black",
+     "img": "../media/swatch/sw-69694d4b35ec6d7fa8094195-f-m300.webp"
+    },
+    {
+     "label": "Autumn Glow",
+     "img": "../media/swatch/sw-69694d2c0af2aadea592b2f2-f-m183.webp"
+    },
+    {
+     "label": "Hard Rock Maple",
+     "img": "../media/swatch/sw-69694d0f258c079039958076-f-m182.webp"
+    },
+    {
+     "label": "Sugar Maple",
+     "img": "../media/swatch/sw-69694cecfbe18d28cdb24442-f-m153.webp"
+    },
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-69694cc7a38084d3b6c27fac-f-m048.webp"
+    },
+    {
+     "label": "Folkstone",
+     "img": "../media/swatch/sw-69694c96f440d7a07992c666-f-m004.webp"
+    },
+    {
+     "label": "Rainier Cherry",
+     "img": "../media/swatch/sw-695eb28a6e8325b3af18b9dc-f-m152.webp"
+    }
+   ]
+  },
+  {
+   "group": "Casegood laminates",
+   "items": [
+    {
+     "label": "Folkstone",
+     "img": "../media/swatch/sw-695ea7ca22a5cb6e58ea118c-f-l004.webp"
+    },
+    {
+     "label": "White Ash",
+     "img": "../media/swatch/sw-695ea844b35a2d576edcecfd-f-l148.webp"
+    },
+    {
+     "label": "Natural Ash",
+     "img": "../media/swatch/sw-6966adbeac2f189608c8c488-f-l150.webp"
+    },
+    {
+     "label": "Rainier Cherry",
+     "img": "../media/swatch/sw-6966ae38dfe70f8bca8fe920-f-l152.webp"
+    },
+    {
+     "label": "Sugar Maple",
+     "img": "../media/swatch/sw-6966ae67df9e3dd74b21c0da-f-l153.webp"
+    },
+    {
+     "label": "Chateau Veer",
+     "img": "../media/swatch/sw-6966b1273505e01c9d7a56ae-f-l188.webp"
+    },
+    {
+     "label": "Cloud Veer",
+     "img": "../media/swatch/sw-6966b4093035715a3bd0d02f-f-l189.webp"
+    },
+    {
+     "label": "Silver Madera",
+     "img": "../media/swatch/sw-6966b47d3cef7ef0cff2ef7d-f-l192.webp"
+    },
+    {
+     "label": "Black Madera",
+     "img": "../media/swatch/sw-6966b4a05dc699d41769e458-f-l193.webp"
+    },
+    {
+     "label": "Cool Rain",
+     "img": "../media/swatch/sw-6966b513e813a7d69eb6b61e-f-l201.webp"
+    },
+    {
+     "label": "Cocoa Pear",
+     "img": "../media/swatch/sw-6966b601ab265d6ac4d2eb24-f-l212.webp"
+    },
+    {
+     "label": "Clear Maple",
+     "img": "../media/swatch/sw-6966b6e7beb80d03473f8e2b-f-l219.webp"
+    },
+    {
+     "label": "Black",
+     "img": "../media/swatch/sw-6966bd16537a3b3fbe615446-f-l300.webp"
+    },
+    {
+     "label": "Designer White",
+     "img": "../media/swatch/sw-6966be1c1af3fee9fd4a1bb9-f-l348.webp"
+    },
+    {
+     "label": "Brownstone",
+     "img": "../media/swatch/sw-695ea7ebcd903152bf51f404-f-l006.webp"
+    },
+    {
+     "label": "Pepperdust",
+     "img": "../media/swatch/sw-696519d8053ece999ae1a5cf-f-l007.webp"
+    },
+    {
+     "label": "Graphite",
+     "img": "../media/swatch/sw-6966ac9a0315a9a8c7b983f3-f-l008.webp"
+    },
+    {
+     "label": "Shaker Gray",
+     "img": "../media/swatch/sw-6966acec64f600c7920d25c8-f-l026.webp"
+    },
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-6966ad296b0499d8a99fbc45-f-l048.webp"
+    },
+    {
+     "label": "Khaki Brown",
+     "img": "../media/swatch/sw-6966ad59377eaa3e946ac082-f-l064.webp"
+    },
+    {
+     "label": "White Drops",
+     "img": "../media/swatch/sw-6966af572554f00271527f5d-f-l162.webp"
+    },
+    {
+     "label": "Urban Cinder",
+     "img": "../media/swatch/sw-6966b69cdf63070dcb858a60-f-l215.webp"
+    }
+   ]
+  },
+  {
+   "group": "Casegood FENIX NTM laminates",
+   "items": [
+    {
+     "label": "Verde Kitami",
+     "img": "../media/swatch/sw-69694c19f440d7a07992ad14-f-lfx-j0794.webp"
+    },
+    {
+     "label": "Grigio Aragona",
+     "img": "../media/swatch/sw-69694bec2d61ec6b6460b28b-f-lfx-j0793.webp"
+    },
+    {
+     "label": "Grigio Antrim",
+     "img": "../media/swatch/sw-69694bc68a2c196466d05909-f-lfx-j0752.webp"
+    },
+    {
+     "label": "Verde Comodoro",
+     "img": "../media/swatch/sw-69694ba03cff9404354c5441-f-lfx-j0750.webp"
+    },
+    {
+     "label": "Beige Arizona",
+     "img": "../media/swatch/sw-69694b7f2250718600decc70-f-lfx-j0748.webp"
+    },
+    {
+     "label": "Grigio Efeso",
+     "img": "../media/swatch/sw-69694b39bfb6acb0fcb69a40-f-lfx-j0725.webp"
+    },
+    {
+     "label": "Beige Luxor",
+     "img": "../media/swatch/sw-69694aea1e9b524dee69ef6b-f-lfx-j0719.webp"
+    },
+    {
+     "label": "Bianco Kos",
+     "img": "../media/swatch/sw-69694a2caa176bf2b4db4cfa-f-lfx-j0032.webp"
+    },
+    {
+     "label": "Rosso Namib",
+     "img": "../media/swatch/sw-695ead5c22a5cb6e58eba175-f-lfx-j0789.webp"
+    },
+    {
+     "label": "Blu Shaba",
+     "img": "../media/swatch/sw-695eac2107b8a6775c533230-f-lfx-j0792.webp"
+    }
+   ]
+  },
+  {
+   "group": "Powder coat colors",
+   "items": [
+    {
+     "label": "Black",
+     "img": "../media/swatch/sw-984ca5f95251986a4379-black-p300-cylinder.webp"
+    },
+    {
+     "label": "Designer White",
+     "img": "../media/swatch/sw-76064f2d440-designer-white-p348-cylinder.webp"
+    },
+    {
+     "label": "HM Medium Tone",
+     "img": "../media/swatch/sw-0d203b72373-hm-medium-tone-p354-cylinder.webp"
+    },
+    {
+     "label": "HW Sand",
+     "img": "../media/swatch/sw-507dd2ff660d73a1e2-hw-sand-p378-cylinder.webp"
+    },
+    {
+     "label": "HM Innertone Light",
+     "img": "../media/swatch/sw-fc3e95e-hm-innertone-light-p387-cylinder.webp"
+    },
+    {
+     "label": "Black Wrinkle",
+     "img": "../media/swatch/sw-b5e874e62b1f-black-wrinkle-p406-cylinder.webp"
+    },
+    {
+     "label": "Metallic Silver",
+     "img": "../media/swatch/sw-660d73a219-metallic-silver-p431-cylinder.webp"
+    },
+    {
+     "label": "Champagne Metallic",
+     "img": "../media/swatch/sw-ed540de-champagne-metallic-p466-cylinder.webp"
+    },
+    {
+     "label": "Aegean",
+     "img": "../media/swatch/sw-84c4ccedf1bd3208dd1-aegean-p690-cylinder.webp"
+    },
+    {
+     "label": "Red Rock",
+     "img": "../media/swatch/sw-1a3aaa2975eafd80c-red-rock-p691-cylinder.webp"
+    },
+    {
+     "label": "Toasted Ivory",
+     "img": "../media/swatch/sw-293d09cd1ab4-toasted-ivory-p692-cylinder.webp"
+    },
+    {
+     "label": "Sangria",
+     "img": "../media/swatch/sw-51b9ef5ef06542dc5d-sangria-p693-cylinder.webp"
+    },
+    {
+     "label": "Parsley",
+     "img": "../media/swatch/sw-50ddbcdeb6bf58df5f-parsley-p694-cylinder.webp"
+    },
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-8d7681e9f15f15-anchor-gray-p048-cylinder.webp"
+    },
+    {
+     "label": "Fern Green",
+     "img": "../media/swatch/sw-3ea461e05c88123-fern-green-p695-cylinder.webp"
+    },
+    {
+     "label": "Glacier Blue",
+     "img": "../media/swatch/sw-a461e05c880bc-glacier-blue-p696-cylinder.webp"
+    }
+   ]
+  },
+  {
+   "group": "Powder coat colors (upcharge)",
+   "items": [
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-653055635-anchor-gray-rendered-image-300.webp"
+    },
+    {
+     "label": "Aegean",
+     "img": "../media/swatch/sw-8c91fbfdd27106-aegean-rendered-image-300.webp"
+    },
+    {
+     "label": "Red Rock",
+     "img": "../media/swatch/sw-55f5e1c442e5-red-rock-rendered-image-300.webp"
+    },
+    {
+     "label": "Toasted Ivory",
+     "img": "../media/swatch/sw-319d6b4-toasted-ivory-rendered-image-300.webp"
+    },
+    {
+     "label": "Parsley",
+     "img": "../media/swatch/sw-7cdc34857cbc6-parsley-rendered-image-300.webp"
+    },
+    {
+     "label": "Sangria",
+     "img": "../media/swatch/sw-c36bfe9031cd5-sangria-rendered-image-300.webp"
+    },
+    {
+     "label": "Fern Green",
+     "img": "../media/swatch/sw-fbfdd25cfa-fern-green-rendered-image-300.webp"
+    },
+    {
+     "label": "Glacier Blue",
+     "img": "../media/swatch/sw-49e707ff-glacier-blue-rendered-image-300.webp"
+    }
+   ]
+  }
+ ],
+ "sw-height-adjustable": [
+  {
+   "group": "Group 1 standard laminates",
+   "items": [
+    {
+     "label": "Folkstone",
+     "img": "../media/swatch/sw-695ea7ca22a5cb6e58ea118c-f-l004.webp"
+    },
+    {
+     "label": "White Ash",
+     "img": "../media/swatch/sw-695ea844b35a2d576edcecfd-f-l148.webp"
+    },
+    {
+     "label": "Natural Ash",
+     "img": "../media/swatch/sw-6966adbeac2f189608c8c488-f-l150.webp"
+    },
+    {
+     "label": "Rainier Cherry",
+     "img": "../media/swatch/sw-6966ae38dfe70f8bca8fe920-f-l152.webp"
+    },
+    {
+     "label": "Sugar Maple",
+     "img": "../media/swatch/sw-6966ae67df9e3dd74b21c0da-f-l153.webp"
+    },
+    {
+     "label": "White Drops",
+     "img": "../media/swatch/sw-6966af572554f00271527f5d-f-l162.webp"
+    },
+    {
+     "label": "Chateau Veer",
+     "img": "../media/swatch/sw-6966b1273505e01c9d7a56ae-f-l188.webp"
+    },
+    {
+     "label": "Cloud Veer",
+     "img": "../media/swatch/sw-6966b4093035715a3bd0d02f-f-l189.webp"
+    },
+    {
+     "label": "Silver Madera",
+     "img": "../media/swatch/sw-6966b47d3cef7ef0cff2ef7d-f-l192.webp"
+    },
+    {
+     "label": "Black Madera",
+     "img": "../media/swatch/sw-6966b4a05dc699d41769e458-f-l193.webp"
+    },
+    {
+     "label": "Cool Rain",
+     "img": "../media/swatch/sw-6966b513e813a7d69eb6b61e-f-l201.webp"
+    },
+    {
+     "label": "Cocoa Pear",
+     "img": "../media/swatch/sw-6966b601ab265d6ac4d2eb24-f-l212.webp"
+    },
+    {
+     "label": "Urban Cinder",
+     "img": "../media/swatch/sw-6966b69cdf63070dcb858a60-f-l215.webp"
+    },
+    {
+     "label": "Clear Maple",
+     "img": "../media/swatch/sw-6966b6e7beb80d03473f8e2b-f-l219.webp"
+    },
+    {
+     "label": "Black",
+     "img": "../media/swatch/sw-6966bd16537a3b3fbe615446-f-l300.webp"
+    },
+    {
+     "label": "Designer White",
+     "img": "../media/swatch/sw-6966be1c1af3fee9fd4a1bb9-f-l348.webp"
+    },
+    {
+     "label": "Brownstone",
+     "img": "../media/swatch/sw-695ea7ebcd903152bf51f404-f-l006.webp"
+    },
+    {
+     "label": "Pepperdust",
+     "img": "../media/swatch/sw-696519d8053ece999ae1a5cf-f-l007.webp"
+    },
+    {
+     "label": "Graphite",
+     "img": "../media/swatch/sw-6966ac9a0315a9a8c7b983f3-f-l008.webp"
+    },
+    {
+     "label": "Shaker Gray",
+     "img": "../media/swatch/sw-6966acec64f600c7920d25c8-f-l026.webp"
+    },
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-6966ad296b0499d8a99fbc45-f-l048.webp"
+    },
+    {
+     "label": "Khaki Brown",
+     "img": "../media/swatch/sw-6966ad59377eaa3e946ac082-f-l064.webp"
+    },
+    {
+     "label": "Smoky Brown Pear",
+     "img": "../media/swatch/sw-695ea825c425062f8cc512aa-f-l140.webp"
+    },
+    {
+     "label": "Weathered Ash",
+     "img": "../media/swatch/sw-6966ad877ea4b4edb59ae978-f-l149.webp"
+    },
+    {
+     "label": "Classic Mahogany",
+     "img": "../media/swatch/sw-6966ae09d9572a22e3a0987f-f-l151.webp"
+    },
+    {
+     "label": "Montana Walnut",
+     "img": "../media/swatch/sw-6966ae8f4dd9082b25d44d9b-f-l154.webp"
+    },
+    {
+     "label": "Pewter Mesh",
+     "img": "../media/swatch/sw-6966aedf716d43caff49de0d-f-l160.webp"
+    },
+    {
+     "label": "Gray Mesh",
+     "img": "../media/swatch/sw-6966af2ac8689d7905d2ade1-f-l161.webp"
+    },
+    {
+     "label": "Tawny Maple",
+     "img": "../media/swatch/sw-6966b01c6487b40a941cfc00-f-l181.webp"
+    },
+    {
+     "label": "Hard Rock Maple",
+     "img": "../media/swatch/sw-6966b0489decc60e0d2ed9bc-f-l182.webp"
+    },
+    {
+     "label": "Autumn Glow",
+     "img": "../media/swatch/sw-6966b07287d9c22b6f09c1bb-f-l183.webp"
+    },
+    {
+     "label": "Neo Walnut",
+     "img": "../media/swatch/sw-6966b0951f78f0b52052bb16-f-l184.webp"
+    },
+    {
+     "label": "Friar Walnut",
+     "img": "../media/swatch/sw-695eb02a34af873b4a007a5e-f-l185.webp"
+    },
+    {
+     "label": "Ginger Madera",
+     "img": "../media/swatch/sw-6966b0e1f9a7eeadd7d1c44d-f-l186.webp"
+    },
+    {
+     "label": "Corteza Veer",
+     "img": "../media/swatch/sw-6966b42bcf41d3df5a966c75-f-l190.webp"
+    },
+    {
+     "label": "Graphite Veer",
+     "img": "../media/swatch/sw-6966b45f510fb94ceca4740e-f-l191.webp"
+    },
+    {
+     "label": "Pecan Strati",
+     "img": "../media/swatch/sw-6966b4c5c38dc7b31ab5ebd9-f-l194.webp"
+    },
+    {
+     "label": "Mocha Strati",
+     "img": "../media/swatch/sw-6966b4e8716d43caff4b68b5-f-l195.webp"
+    },
+    {
+     "label": "Midnight Rain",
+     "img": "../media/swatch/sw-6966b565c504f562eba9360c-f-l203.webp"
+    },
+    {
+     "label": "Summer Rain",
+     "img": "../media/swatch/sw-6966b587e0f3207b720ee849-f-l204.webp"
+    },
+    {
+     "label": "Candlelight Maple",
+     "img": "../media/swatch/sw-6966b5b317f46fa9d2d5b89e-f-l206.webp"
+    },
+    {
+     "label": "Washington Cherry",
+     "img": "../media/swatch/sw-6966b5de56a66b34d876ff9e-f-l208.webp"
+    },
+    {
+     "label": "Norway Maple",
+     "img": "../media/swatch/sw-6966b67ad3cc11df092f6ee2-f-l213.webp"
+    },
+    {
+     "label": "Urban Carob",
+     "img": "../media/swatch/sw-6966b6bf2b75811c74f1e2c9-f-l218.webp"
+    },
+    {
+     "label": "Stonehenge",
+     "img": "../media/swatch/sw-6966b712c7357f3c4bb875ee-f-l254.webp"
+    },
+    {
+     "label": "Thunder Island",
+     "img": "../media/swatch/sw-6966b96614f1dae947111e8c-f-l255.webp"
+    },
+    {
+     "label": "Lava Beach",
+     "img": "../media/swatch/sw-6966bb09c504f562ebaaf75d-f-l265.webp"
+    },
+    {
+     "label": "Vanilla Gauze",
+     "img": "../media/swatch/sw-6966bb382675ab0fd1e00df4-f-l270.webp"
+    },
+    {
+     "label": "Chelsea Gauze",
+     "img": "../media/swatch/sw-6966bb670eb40ab595225529-f-l276.webp"
+    },
+    {
+     "label": "Paloma Beton",
+     "img": "../media/swatch/sw-6966bb8e6b0499d8a9a37dce-f-l279.webp"
+    },
+    {
+     "label": "Antique White",
+     "img": "../media/swatch/sw-6966bd9db7e4e34bc0ea5832-f-l320.webp"
+    },
+    {
+     "label": "Pearl",
+     "img": "../media/swatch/sw-6966bdf5dbda38e1023a066d-f-l333.webp"
+    },
+    {
+     "label": "Dove Gray",
+     "img": "../media/swatch/sw-6966be4c0a9ff80593933635-f-l349.webp"
+    },
+    {
+     "label": "Stone Cliff",
+     "img": "../media/swatch/sw-69694723fdeb98de2db5c65b-f-l359.webp"
+    },
+    {
+     "label": "Warm Stone",
+     "img": "../media/swatch/sw-69694751e161fce7d498521b-f-l394.webp"
+    },
+    {
+     "label": "Dover White",
+     "img": "../media/swatch/sw-69694777980340b6d51d2bac-f-l623.webp"
+    },
+    {
+     "label": "Citadel",
+     "img": "../media/swatch/sw-696947b31a7fe5ff7667fb11-f-l686.webp"
+    },
+    {
+     "label": "Dorian Gray",
+     "img": "../media/swatch/sw-696947e118526e18aeddefc0-f-l687.webp"
+    }
+   ]
+  },
+  {
+   "group": "FENIX NTM laminate",
+   "items": [
+    {
+     "label": "Verde Kitami",
+     "img": "../media/swatch/sw-69694c19f440d7a07992ad14-f-lfx-j0794.webp"
+    },
+    {
+     "label": "Grigio Aragona",
+     "img": "../media/swatch/sw-69694bec2d61ec6b6460b28b-f-lfx-j0793.webp"
+    },
+    {
+     "label": "Grigio Antrim",
+     "img": "../media/swatch/sw-69694bc68a2c196466d05909-f-lfx-j0752.webp"
+    },
+    {
+     "label": "Verde Comodoro",
+     "img": "../media/swatch/sw-69694ba03cff9404354c5441-f-lfx-j0750.webp"
+    },
+    {
+     "label": "Beige Arizona",
+     "img": "../media/swatch/sw-69694b7f2250718600decc70-f-lfx-j0748.webp"
+    },
+    {
+     "label": "Grigio Efeso",
+     "img": "../media/swatch/sw-69694b39bfb6acb0fcb69a40-f-lfx-j0725.webp"
+    },
+    {
+     "label": "Beige Luxor",
+     "img": "../media/swatch/sw-69694aea1e9b524dee69ef6b-f-lfx-j0719.webp"
+    },
+    {
+     "label": "Bianco Kos",
+     "img": "../media/swatch/sw-69694a2caa176bf2b4db4cfa-f-lfx-j0032.webp"
+    },
+    {
+     "label": "Rosso Namib",
+     "img": "../media/swatch/sw-695ead5c22a5cb6e58eba175-f-lfx-j0789.webp"
+    },
+    {
+     "label": "Blu Shaba",
+     "img": "../media/swatch/sw-695eac2107b8a6775c533230-f-lfx-j0792.webp"
+    }
+   ]
+  },
+  {
+   "group": "Forbo furniture linoleum",
+   "items": [
+    {
+     "label": "Vapour",
+     "img": "../media/swatch/sw-69694947e84b4a0802a7f36f-f-lfl-4177.webp"
+    },
+    {
+     "label": "Mushroom",
+     "img": "../media/swatch/sw-6969491cc1f99efee809ee94-f-lfl-4176.webp"
+    },
+    {
+     "label": "Pebble",
+     "img": "../media/swatch/sw-696948e1d207929dd411371b-f-lfl-4175.webp"
+    },
+    {
+     "label": "Conifer",
+     "img": "../media/swatch/sw-696948b617b36d882ec9712d-f-lfl-4174.webp"
+    },
+    {
+     "label": "Mauve",
+     "img": "../media/swatch/sw-6969489051ac245b47c9b9c8-f-lfl-4172.webp"
+    },
+    {
+     "label": "Burgundy",
+     "img": "../media/swatch/sw-69694860c28cc6aba3f03f7c-f-lfl-4154.webp"
+    },
+    {
+     "label": "Macadamia",
+     "img": "../media/swatch/sw-696948404f286f27838a36db-f-lfl-4007.webp"
+    },
+    {
+     "label": "Walnut",
+     "img": "../media/swatch/sw-69651a94f4ad384369128ba6-f-lfl-4003.webp"
+    },
+    {
+     "label": "Smokey Blue",
+     "img": "../media/swatch/sw-695eae664b06060e56396ca2-f-lfl-4179.webp"
+    }
+   ]
+  },
+  {
+   "group": "Specialty surfaces",
+   "items": [
+    {
+     "label": "Solid Butcherblock Top",
+     "img": "../media/swatch/sw-6a4fc0c0fcc194460516df61-s768.webp"
+    },
+    {
+     "label": "Brushed Stainless Steel",
+     "img": "../media/swatch/sw-6a4fbc5233ca7681bf26bdbd-l403.webp"
+    },
+    {
+     "label": "Trespa® TopLab®PLUS",
+     "img": "../media/swatch/sw-6a4fb96aab90ba3f75e0c3e1-t9000-black.webp"
+    }
+   ]
+  },
+  {
+   "group": "Powder coat colors",
+   "items": [
+    {
+     "label": "Black",
+     "img": "../media/swatch/sw-984ca5f95251986a4379-black-p300-cylinder.webp"
+    },
+    {
+     "label": "Designer White",
+     "img": "../media/swatch/sw-76064f2d440-designer-white-p348-cylinder.webp"
+    },
+    {
+     "label": "HM Medium Tone",
+     "img": "../media/swatch/sw-0d203b72373-hm-medium-tone-p354-cylinder.webp"
+    },
+    {
+     "label": "HW Sand",
+     "img": "../media/swatch/sw-507dd2ff660d73a1e2-hw-sand-p378-cylinder.webp"
+    },
+    {
+     "label": "HM Innertone Light",
+     "img": "../media/swatch/sw-fc3e95e-hm-innertone-light-p387-cylinder.webp"
+    },
+    {
+     "label": "Black Wrinkle",
+     "img": "../media/swatch/sw-b5e874e62b1f-black-wrinkle-p406-cylinder.webp"
+    },
+    {
+     "label": "Metallic Silver",
+     "img": "../media/swatch/sw-660d73a219-metallic-silver-p431-cylinder.webp"
+    },
+    {
+     "label": "Champagne Metallic",
+     "img": "../media/swatch/sw-ed540de-champagne-metallic-p466-cylinder.webp"
+    },
+    {
+     "label": "Aegean",
+     "img": "../media/swatch/sw-84c4ccedf1bd3208dd1-aegean-p690-cylinder.webp"
+    },
+    {
+     "label": "Red Rock",
+     "img": "../media/swatch/sw-1a3aaa2975eafd80c-red-rock-p691-cylinder.webp"
+    },
+    {
+     "label": "Toasted Ivory",
+     "img": "../media/swatch/sw-293d09cd1ab4-toasted-ivory-p692-cylinder.webp"
+    },
+    {
+     "label": "Sangria",
+     "img": "../media/swatch/sw-51b9ef5ef06542dc5d-sangria-p693-cylinder.webp"
+    },
+    {
+     "label": "Parsley",
+     "img": "../media/swatch/sw-50ddbcdeb6bf58df5f-parsley-p694-cylinder.webp"
+    },
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-8d7681e9f15f15-anchor-gray-p048-cylinder.webp"
+    },
+    {
+     "label": "Fern Green",
+     "img": "../media/swatch/sw-3ea461e05c88123-fern-green-p695-cylinder.webp"
+    },
+    {
+     "label": "Glacier Blue",
+     "img": "../media/swatch/sw-a461e05c880bc-glacier-blue-p696-cylinder.webp"
+    },
+    {
+     "label": "HM Light Tone",
+     "img": "../media/swatch/sw-c518d147392a-hm-light-tone-p353-cylinder.webp"
+    },
+    {
+     "label": "Dover White",
+     "img": "../media/swatch/sw-f723a803cb5eb5-dover-white-p623-cylinder.webp"
+    }
+   ]
+  },
+  {
+   "group": "Casegood case and front laminates (standard)",
+   "items": [
+    {
+     "label": "Dove Gray",
+     "img": "../media/swatch/sw-69694daab27e2a823715717d-f-m349.webp"
+    },
+    {
+     "label": "Designer White",
+     "img": "../media/swatch/sw-69694d75a074fdee027b0d7d-f-m348.webp"
+    },
+    {
+     "label": "Black",
+     "img": "../media/swatch/sw-69694d4b35ec6d7fa8094195-f-m300.webp"
+    },
+    {
+     "label": "Autumn Glow",
+     "img": "../media/swatch/sw-69694d2c0af2aadea592b2f2-f-m183.webp"
+    },
+    {
+     "label": "Hard Rock Maple",
+     "img": "../media/swatch/sw-69694d0f258c079039958076-f-m182.webp"
+    },
+    {
+     "label": "Sugar Maple",
+     "img": "../media/swatch/sw-69694cecfbe18d28cdb24442-f-m153.webp"
+    },
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-69694cc7a38084d3b6c27fac-f-m048.webp"
+    },
+    {
+     "label": "Folkstone",
+     "img": "../media/swatch/sw-69694c96f440d7a07992c666-f-m004.webp"
+    },
+    {
+     "label": "Rainier Cherry",
+     "img": "../media/swatch/sw-695eb28a6e8325b3af18b9dc-f-m152.webp"
+    }
+   ]
+  },
+  {
+   "group": "Casegood laminates",
+   "items": [
+    {
+     "label": "Folkstone",
+     "img": "../media/swatch/sw-695ea7ca22a5cb6e58ea118c-f-l004.webp"
+    },
+    {
+     "label": "White Ash",
+     "img": "../media/swatch/sw-695ea844b35a2d576edcecfd-f-l148.webp"
+    },
+    {
+     "label": "Natural Ash",
+     "img": "../media/swatch/sw-6966adbeac2f189608c8c488-f-l150.webp"
+    },
+    {
+     "label": "Rainier Cherry",
+     "img": "../media/swatch/sw-6966ae38dfe70f8bca8fe920-f-l152.webp"
+    },
+    {
+     "label": "Sugar Maple",
+     "img": "../media/swatch/sw-6966ae67df9e3dd74b21c0da-f-l153.webp"
+    },
+    {
+     "label": "Chateau Veer",
+     "img": "../media/swatch/sw-6966b1273505e01c9d7a56ae-f-l188.webp"
+    },
+    {
+     "label": "Cloud Veer",
+     "img": "../media/swatch/sw-6966b4093035715a3bd0d02f-f-l189.webp"
+    },
+    {
+     "label": "Silver Madera",
+     "img": "../media/swatch/sw-6966b47d3cef7ef0cff2ef7d-f-l192.webp"
+    },
+    {
+     "label": "Black Madera",
+     "img": "../media/swatch/sw-6966b4a05dc699d41769e458-f-l193.webp"
+    },
+    {
+     "label": "Cool Rain",
+     "img": "../media/swatch/sw-6966b513e813a7d69eb6b61e-f-l201.webp"
+    },
+    {
+     "label": "Cocoa Pear",
+     "img": "../media/swatch/sw-6966b601ab265d6ac4d2eb24-f-l212.webp"
+    },
+    {
+     "label": "Clear Maple",
+     "img": "../media/swatch/sw-6966b6e7beb80d03473f8e2b-f-l219.webp"
+    },
+    {
+     "label": "Black",
+     "img": "../media/swatch/sw-6966bd16537a3b3fbe615446-f-l300.webp"
+    },
+    {
+     "label": "Designer White",
+     "img": "../media/swatch/sw-6966be1c1af3fee9fd4a1bb9-f-l348.webp"
+    },
+    {
+     "label": "Brownstone",
+     "img": "../media/swatch/sw-695ea7ebcd903152bf51f404-f-l006.webp"
+    },
+    {
+     "label": "Pepperdust",
+     "img": "../media/swatch/sw-696519d8053ece999ae1a5cf-f-l007.webp"
+    },
+    {
+     "label": "Graphite",
+     "img": "../media/swatch/sw-6966ac9a0315a9a8c7b983f3-f-l008.webp"
+    },
+    {
+     "label": "Shaker Gray",
+     "img": "../media/swatch/sw-6966acec64f600c7920d25c8-f-l026.webp"
+    },
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-6966ad296b0499d8a99fbc45-f-l048.webp"
+    },
+    {
+     "label": "Khaki Brown",
+     "img": "../media/swatch/sw-6966ad59377eaa3e946ac082-f-l064.webp"
+    },
+    {
+     "label": "White Drops",
+     "img": "../media/swatch/sw-6966af572554f00271527f5d-f-l162.webp"
+    },
+    {
+     "label": "Urban Cinder",
+     "img": "../media/swatch/sw-6966b69cdf63070dcb858a60-f-l215.webp"
+    }
+   ]
+  },
+  {
+   "group": "Casegood FENIX NTM laminates",
+   "items": [
+    {
+     "label": "Verde Kitami",
+     "img": "../media/swatch/sw-69694c19f440d7a07992ad14-f-lfx-j0794.webp"
+    },
+    {
+     "label": "Grigio Aragona",
+     "img": "../media/swatch/sw-69694bec2d61ec6b6460b28b-f-lfx-j0793.webp"
+    },
+    {
+     "label": "Grigio Antrim",
+     "img": "../media/swatch/sw-69694bc68a2c196466d05909-f-lfx-j0752.webp"
+    },
+    {
+     "label": "Verde Comodoro",
+     "img": "../media/swatch/sw-69694ba03cff9404354c5441-f-lfx-j0750.webp"
+    },
+    {
+     "label": "Beige Arizona",
+     "img": "../media/swatch/sw-69694b7f2250718600decc70-f-lfx-j0748.webp"
+    },
+    {
+     "label": "Grigio Efeso",
+     "img": "../media/swatch/sw-69694b39bfb6acb0fcb69a40-f-lfx-j0725.webp"
+    },
+    {
+     "label": "Beige Luxor",
+     "img": "../media/swatch/sw-69694aea1e9b524dee69ef6b-f-lfx-j0719.webp"
+    },
+    {
+     "label": "Bianco Kos",
+     "img": "../media/swatch/sw-69694a2caa176bf2b4db4cfa-f-lfx-j0032.webp"
+    },
+    {
+     "label": "Rosso Namib",
+     "img": "../media/swatch/sw-695ead5c22a5cb6e58eba175-f-lfx-j0789.webp"
+    },
+    {
+     "label": "Blu Shaba",
+     "img": "../media/swatch/sw-695eac2107b8a6775c533230-f-lfx-j0792.webp"
+    }
+   ]
+  }
+ ],
+ "sw-storage": [
+  {
+   "group": "Group 1 standard laminates",
+   "items": [
+    {
+     "label": "Folkstone",
+     "img": "../media/swatch/sw-695ea7ca22a5cb6e58ea118c-f-l004.webp"
+    },
+    {
+     "label": "White Ash",
+     "img": "../media/swatch/sw-695ea844b35a2d576edcecfd-f-l148.webp"
+    },
+    {
+     "label": "Natural Ash",
+     "img": "../media/swatch/sw-6966adbeac2f189608c8c488-f-l150.webp"
+    },
+    {
+     "label": "Rainier Cherry",
+     "img": "../media/swatch/sw-6966ae38dfe70f8bca8fe920-f-l152.webp"
+    },
+    {
+     "label": "Sugar Maple",
+     "img": "../media/swatch/sw-6966ae67df9e3dd74b21c0da-f-l153.webp"
+    },
+    {
+     "label": "White Drops",
+     "img": "../media/swatch/sw-6966af572554f00271527f5d-f-l162.webp"
+    },
+    {
+     "label": "Chateau Veer",
+     "img": "../media/swatch/sw-6966b1273505e01c9d7a56ae-f-l188.webp"
+    },
+    {
+     "label": "Cloud Veer",
+     "img": "../media/swatch/sw-6966b4093035715a3bd0d02f-f-l189.webp"
+    },
+    {
+     "label": "Silver Madera",
+     "img": "../media/swatch/sw-6966b47d3cef7ef0cff2ef7d-f-l192.webp"
+    },
+    {
+     "label": "Black Madera",
+     "img": "../media/swatch/sw-6966b4a05dc699d41769e458-f-l193.webp"
+    },
+    {
+     "label": "Cool Rain",
+     "img": "../media/swatch/sw-6966b513e813a7d69eb6b61e-f-l201.webp"
+    },
+    {
+     "label": "Cocoa Pear",
+     "img": "../media/swatch/sw-6966b601ab265d6ac4d2eb24-f-l212.webp"
+    },
+    {
+     "label": "Urban Cinder",
+     "img": "../media/swatch/sw-6966b69cdf63070dcb858a60-f-l215.webp"
+    },
+    {
+     "label": "Clear Maple",
+     "img": "../media/swatch/sw-6966b6e7beb80d03473f8e2b-f-l219.webp"
+    },
+    {
+     "label": "Black",
+     "img": "../media/swatch/sw-6966bd16537a3b3fbe615446-f-l300.webp"
+    },
+    {
+     "label": "Designer White",
+     "img": "../media/swatch/sw-6966be1c1af3fee9fd4a1bb9-f-l348.webp"
+    },
+    {
+     "label": "Brownstone",
+     "img": "../media/swatch/sw-695ea7ebcd903152bf51f404-f-l006.webp"
+    },
+    {
+     "label": "Pepperdust",
+     "img": "../media/swatch/sw-696519d8053ece999ae1a5cf-f-l007.webp"
+    },
+    {
+     "label": "Graphite",
+     "img": "../media/swatch/sw-6966ac9a0315a9a8c7b983f3-f-l008.webp"
+    },
+    {
+     "label": "Shaker Gray",
+     "img": "../media/swatch/sw-6966acec64f600c7920d25c8-f-l026.webp"
+    },
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-6966ad296b0499d8a99fbc45-f-l048.webp"
+    },
+    {
+     "label": "Khaki Brown",
+     "img": "../media/swatch/sw-6966ad59377eaa3e946ac082-f-l064.webp"
+    },
+    {
+     "label": "Smoky Brown Pear",
+     "img": "../media/swatch/sw-695ea825c425062f8cc512aa-f-l140.webp"
+    },
+    {
+     "label": "Weathered Ash",
+     "img": "../media/swatch/sw-6966ad877ea4b4edb59ae978-f-l149.webp"
+    },
+    {
+     "label": "Classic Mahogany",
+     "img": "../media/swatch/sw-6966ae09d9572a22e3a0987f-f-l151.webp"
+    },
+    {
+     "label": "Montana Walnut",
+     "img": "../media/swatch/sw-6966ae8f4dd9082b25d44d9b-f-l154.webp"
+    },
+    {
+     "label": "Pewter Mesh",
+     "img": "../media/swatch/sw-6966aedf716d43caff49de0d-f-l160.webp"
+    },
+    {
+     "label": "Gray Mesh",
+     "img": "../media/swatch/sw-6966af2ac8689d7905d2ade1-f-l161.webp"
+    },
+    {
+     "label": "Tawny Maple",
+     "img": "../media/swatch/sw-6966b01c6487b40a941cfc00-f-l181.webp"
+    },
+    {
+     "label": "Hard Rock Maple",
+     "img": "../media/swatch/sw-6966b0489decc60e0d2ed9bc-f-l182.webp"
+    },
+    {
+     "label": "Autumn Glow",
+     "img": "../media/swatch/sw-6966b07287d9c22b6f09c1bb-f-l183.webp"
+    },
+    {
+     "label": "Neo Walnut",
+     "img": "../media/swatch/sw-6966b0951f78f0b52052bb16-f-l184.webp"
+    },
+    {
+     "label": "Friar Walnut",
+     "img": "../media/swatch/sw-695eb02a34af873b4a007a5e-f-l185.webp"
+    },
+    {
+     "label": "Ginger Madera",
+     "img": "../media/swatch/sw-6966b0e1f9a7eeadd7d1c44d-f-l186.webp"
+    },
+    {
+     "label": "Corteza Veer",
+     "img": "../media/swatch/sw-6966b42bcf41d3df5a966c75-f-l190.webp"
+    },
+    {
+     "label": "Graphite Veer",
+     "img": "../media/swatch/sw-6966b45f510fb94ceca4740e-f-l191.webp"
+    },
+    {
+     "label": "Pecan Strati",
+     "img": "../media/swatch/sw-6966b4c5c38dc7b31ab5ebd9-f-l194.webp"
+    },
+    {
+     "label": "Mocha Strati",
+     "img": "../media/swatch/sw-6966b4e8716d43caff4b68b5-f-l195.webp"
+    },
+    {
+     "label": "Midnight Rain",
+     "img": "../media/swatch/sw-6966b565c504f562eba9360c-f-l203.webp"
+    },
+    {
+     "label": "Summer Rain",
+     "img": "../media/swatch/sw-6966b587e0f3207b720ee849-f-l204.webp"
+    },
+    {
+     "label": "Candlelight Maple",
+     "img": "../media/swatch/sw-6966b5b317f46fa9d2d5b89e-f-l206.webp"
+    },
+    {
+     "label": "Washington Cherry",
+     "img": "../media/swatch/sw-6966b5de56a66b34d876ff9e-f-l208.webp"
+    },
+    {
+     "label": "Norway Maple",
+     "img": "../media/swatch/sw-6966b67ad3cc11df092f6ee2-f-l213.webp"
+    },
+    {
+     "label": "Urban Carob",
+     "img": "../media/swatch/sw-6966b6bf2b75811c74f1e2c9-f-l218.webp"
+    },
+    {
+     "label": "Stonehenge",
+     "img": "../media/swatch/sw-6966b712c7357f3c4bb875ee-f-l254.webp"
+    },
+    {
+     "label": "Thunder Island",
+     "img": "../media/swatch/sw-6966b96614f1dae947111e8c-f-l255.webp"
+    },
+    {
+     "label": "Lava Beach",
+     "img": "../media/swatch/sw-6966bb09c504f562ebaaf75d-f-l265.webp"
+    },
+    {
+     "label": "Vanilla Gauze",
+     "img": "../media/swatch/sw-6966bb382675ab0fd1e00df4-f-l270.webp"
+    },
+    {
+     "label": "Chelsea Gauze",
+     "img": "../media/swatch/sw-6966bb670eb40ab595225529-f-l276.webp"
+    },
+    {
+     "label": "Paloma Beton",
+     "img": "../media/swatch/sw-6966bb8e6b0499d8a9a37dce-f-l279.webp"
+    },
+    {
+     "label": "Antique White",
+     "img": "../media/swatch/sw-6966bd9db7e4e34bc0ea5832-f-l320.webp"
+    },
+    {
+     "label": "Pearl",
+     "img": "../media/swatch/sw-6966bdf5dbda38e1023a066d-f-l333.webp"
+    },
+    {
+     "label": "Dove Gray",
+     "img": "../media/swatch/sw-6966be4c0a9ff80593933635-f-l349.webp"
+    },
+    {
+     "label": "Stone Cliff",
+     "img": "../media/swatch/sw-69694723fdeb98de2db5c65b-f-l359.webp"
+    },
+    {
+     "label": "Warm Stone",
+     "img": "../media/swatch/sw-69694751e161fce7d498521b-f-l394.webp"
+    },
+    {
+     "label": "Dover White",
+     "img": "../media/swatch/sw-69694777980340b6d51d2bac-f-l623.webp"
+    },
+    {
+     "label": "Citadel",
+     "img": "../media/swatch/sw-696947b31a7fe5ff7667fb11-f-l686.webp"
+    },
+    {
+     "label": "Dorian Gray",
+     "img": "../media/swatch/sw-696947e118526e18aeddefc0-f-l687.webp"
+    }
+   ]
+  },
+  {
+   "group": "FENIX NTM laminate",
+   "items": [
+    {
+     "label": "Verde Kitami",
+     "img": "../media/swatch/sw-69694c19f440d7a07992ad14-f-lfx-j0794.webp"
+    },
+    {
+     "label": "Grigio Aragona",
+     "img": "../media/swatch/sw-69694bec2d61ec6b6460b28b-f-lfx-j0793.webp"
+    },
+    {
+     "label": "Grigio Antrim",
+     "img": "../media/swatch/sw-69694bc68a2c196466d05909-f-lfx-j0752.webp"
+    },
+    {
+     "label": "Verde Comodoro",
+     "img": "../media/swatch/sw-69694ba03cff9404354c5441-f-lfx-j0750.webp"
+    },
+    {
+     "label": "Beige Arizona",
+     "img": "../media/swatch/sw-69694b7f2250718600decc70-f-lfx-j0748.webp"
+    },
+    {
+     "label": "Grigio Efeso",
+     "img": "../media/swatch/sw-69694b39bfb6acb0fcb69a40-f-lfx-j0725.webp"
+    },
+    {
+     "label": "Beige Luxor",
+     "img": "../media/swatch/sw-69694aea1e9b524dee69ef6b-f-lfx-j0719.webp"
+    },
+    {
+     "label": "Bianco Kos",
+     "img": "../media/swatch/sw-69694a2caa176bf2b4db4cfa-f-lfx-j0032.webp"
+    },
+    {
+     "label": "Rosso Namib",
+     "img": "../media/swatch/sw-695ead5c22a5cb6e58eba175-f-lfx-j0789.webp"
+    },
+    {
+     "label": "Blu Shaba",
+     "img": "../media/swatch/sw-695eac2107b8a6775c533230-f-lfx-j0792.webp"
+    }
+   ]
+  },
+  {
+   "group": "Forbo furniture linoleum",
+   "items": [
+    {
+     "label": "Vapour",
+     "img": "../media/swatch/sw-69694947e84b4a0802a7f36f-f-lfl-4177.webp"
+    },
+    {
+     "label": "Mushroom",
+     "img": "../media/swatch/sw-6969491cc1f99efee809ee94-f-lfl-4176.webp"
+    },
+    {
+     "label": "Pebble",
+     "img": "../media/swatch/sw-696948e1d207929dd411371b-f-lfl-4175.webp"
+    },
+    {
+     "label": "Conifer",
+     "img": "../media/swatch/sw-696948b617b36d882ec9712d-f-lfl-4174.webp"
+    },
+    {
+     "label": "Mauve",
+     "img": "../media/swatch/sw-6969489051ac245b47c9b9c8-f-lfl-4172.webp"
+    },
+    {
+     "label": "Burgundy",
+     "img": "../media/swatch/sw-69694860c28cc6aba3f03f7c-f-lfl-4154.webp"
+    },
+    {
+     "label": "Macadamia",
+     "img": "../media/swatch/sw-696948404f286f27838a36db-f-lfl-4007.webp"
+    },
+    {
+     "label": "Walnut",
+     "img": "../media/swatch/sw-69651a94f4ad384369128ba6-f-lfl-4003.webp"
+    },
+    {
+     "label": "Smokey Blue",
+     "img": "../media/swatch/sw-695eae664b06060e56396ca2-f-lfl-4179.webp"
+    }
+   ]
+  },
+  {
+   "group": "Specialty surfaces",
+   "items": [
+    {
+     "label": "Solid Butcherblock Top",
+     "img": "../media/swatch/sw-6a4fc0c0fcc194460516df61-s768.webp"
+    },
+    {
+     "label": "Brushed Stainless Steel",
+     "img": "../media/swatch/sw-6a4fbc5233ca7681bf26bdbd-l403.webp"
+    },
+    {
+     "label": "Trespa® TopLab®PLUS",
+     "img": "../media/swatch/sw-6a4fb96aab90ba3f75e0c3e1-t9000-black.webp"
+    }
+   ]
+  },
+  {
+   "group": "Casegood case and front laminates (standard)",
+   "items": [
+    {
+     "label": "Dove Gray",
+     "img": "../media/swatch/sw-69694daab27e2a823715717d-f-m349.webp"
+    },
+    {
+     "label": "Designer White",
+     "img": "../media/swatch/sw-69694d75a074fdee027b0d7d-f-m348.webp"
+    },
+    {
+     "label": "Black",
+     "img": "../media/swatch/sw-69694d4b35ec6d7fa8094195-f-m300.webp"
+    },
+    {
+     "label": "Autumn Glow",
+     "img": "../media/swatch/sw-69694d2c0af2aadea592b2f2-f-m183.webp"
+    },
+    {
+     "label": "Hard Rock Maple",
+     "img": "../media/swatch/sw-69694d0f258c079039958076-f-m182.webp"
+    },
+    {
+     "label": "Sugar Maple",
+     "img": "../media/swatch/sw-69694cecfbe18d28cdb24442-f-m153.webp"
+    },
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-69694cc7a38084d3b6c27fac-f-m048.webp"
+    },
+    {
+     "label": "Folkstone",
+     "img": "../media/swatch/sw-69694c96f440d7a07992c666-f-m004.webp"
+    },
+    {
+     "label": "Rainier Cherry",
+     "img": "../media/swatch/sw-695eb28a6e8325b3af18b9dc-f-m152.webp"
+    }
+   ]
+  },
+  {
+   "group": "Casegood laminates",
+   "items": [
+    {
+     "label": "Folkstone",
+     "img": "../media/swatch/sw-695ea7ca22a5cb6e58ea118c-f-l004.webp"
+    },
+    {
+     "label": "White Ash",
+     "img": "../media/swatch/sw-695ea844b35a2d576edcecfd-f-l148.webp"
+    },
+    {
+     "label": "Natural Ash",
+     "img": "../media/swatch/sw-6966adbeac2f189608c8c488-f-l150.webp"
+    },
+    {
+     "label": "Rainier Cherry",
+     "img": "../media/swatch/sw-6966ae38dfe70f8bca8fe920-f-l152.webp"
+    },
+    {
+     "label": "Sugar Maple",
+     "img": "../media/swatch/sw-6966ae67df9e3dd74b21c0da-f-l153.webp"
+    },
+    {
+     "label": "Chateau Veer",
+     "img": "../media/swatch/sw-6966b1273505e01c9d7a56ae-f-l188.webp"
+    },
+    {
+     "label": "Cloud Veer",
+     "img": "../media/swatch/sw-6966b4093035715a3bd0d02f-f-l189.webp"
+    },
+    {
+     "label": "Silver Madera",
+     "img": "../media/swatch/sw-6966b47d3cef7ef0cff2ef7d-f-l192.webp"
+    },
+    {
+     "label": "Black Madera",
+     "img": "../media/swatch/sw-6966b4a05dc699d41769e458-f-l193.webp"
+    },
+    {
+     "label": "Cool Rain",
+     "img": "../media/swatch/sw-6966b513e813a7d69eb6b61e-f-l201.webp"
+    },
+    {
+     "label": "Cocoa Pear",
+     "img": "../media/swatch/sw-6966b601ab265d6ac4d2eb24-f-l212.webp"
+    },
+    {
+     "label": "Clear Maple",
+     "img": "../media/swatch/sw-6966b6e7beb80d03473f8e2b-f-l219.webp"
+    },
+    {
+     "label": "Black",
+     "img": "../media/swatch/sw-6966bd16537a3b3fbe615446-f-l300.webp"
+    },
+    {
+     "label": "Designer White",
+     "img": "../media/swatch/sw-6966be1c1af3fee9fd4a1bb9-f-l348.webp"
+    },
+    {
+     "label": "Brownstone",
+     "img": "../media/swatch/sw-695ea7ebcd903152bf51f404-f-l006.webp"
+    },
+    {
+     "label": "Pepperdust",
+     "img": "../media/swatch/sw-696519d8053ece999ae1a5cf-f-l007.webp"
+    },
+    {
+     "label": "Graphite",
+     "img": "../media/swatch/sw-6966ac9a0315a9a8c7b983f3-f-l008.webp"
+    },
+    {
+     "label": "Shaker Gray",
+     "img": "../media/swatch/sw-6966acec64f600c7920d25c8-f-l026.webp"
+    },
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-6966ad296b0499d8a99fbc45-f-l048.webp"
+    },
+    {
+     "label": "Khaki Brown",
+     "img": "../media/swatch/sw-6966ad59377eaa3e946ac082-f-l064.webp"
+    },
+    {
+     "label": "White Drops",
+     "img": "../media/swatch/sw-6966af572554f00271527f5d-f-l162.webp"
+    },
+    {
+     "label": "Urban Cinder",
+     "img": "../media/swatch/sw-6966b69cdf63070dcb858a60-f-l215.webp"
+    }
+   ]
+  },
+  {
+   "group": "Casegood FENIX NTM laminates",
+   "items": [
+    {
+     "label": "Verde Kitami",
+     "img": "../media/swatch/sw-69694c19f440d7a07992ad14-f-lfx-j0794.webp"
+    },
+    {
+     "label": "Grigio Aragona",
+     "img": "../media/swatch/sw-69694bec2d61ec6b6460b28b-f-lfx-j0793.webp"
+    },
+    {
+     "label": "Grigio Antrim",
+     "img": "../media/swatch/sw-69694bc68a2c196466d05909-f-lfx-j0752.webp"
+    },
+    {
+     "label": "Verde Comodoro",
+     "img": "../media/swatch/sw-69694ba03cff9404354c5441-f-lfx-j0750.webp"
+    },
+    {
+     "label": "Beige Arizona",
+     "img": "../media/swatch/sw-69694b7f2250718600decc70-f-lfx-j0748.webp"
+    },
+    {
+     "label": "Grigio Efeso",
+     "img": "../media/swatch/sw-69694b39bfb6acb0fcb69a40-f-lfx-j0725.webp"
+    },
+    {
+     "label": "Beige Luxor",
+     "img": "../media/swatch/sw-69694aea1e9b524dee69ef6b-f-lfx-j0719.webp"
+    },
+    {
+     "label": "Bianco Kos",
+     "img": "../media/swatch/sw-69694a2caa176bf2b4db4cfa-f-lfx-j0032.webp"
+    },
+    {
+     "label": "Rosso Namib",
+     "img": "../media/swatch/sw-695ead5c22a5cb6e58eba175-f-lfx-j0789.webp"
+    },
+    {
+     "label": "Blu Shaba",
+     "img": "../media/swatch/sw-695eac2107b8a6775c533230-f-lfx-j0792.webp"
+    }
+   ]
+  },
+  {
+   "group": "Powder coat colors",
+   "items": [
+    {
+     "label": "Black",
+     "img": "../media/swatch/sw-984ca5f95251986a4379-black-p300-cylinder.webp"
+    },
+    {
+     "label": "Designer White",
+     "img": "../media/swatch/sw-76064f2d440-designer-white-p348-cylinder.webp"
+    },
+    {
+     "label": "HM Medium Tone",
+     "img": "../media/swatch/sw-0d203b72373-hm-medium-tone-p354-cylinder.webp"
+    },
+    {
+     "label": "HW Sand",
+     "img": "../media/swatch/sw-507dd2ff660d73a1e2-hw-sand-p378-cylinder.webp"
+    },
+    {
+     "label": "HM Innertone Light",
+     "img": "../media/swatch/sw-fc3e95e-hm-innertone-light-p387-cylinder.webp"
+    },
+    {
+     "label": "Black Wrinkle",
+     "img": "../media/swatch/sw-b5e874e62b1f-black-wrinkle-p406-cylinder.webp"
+    },
+    {
+     "label": "Metallic Silver",
+     "img": "../media/swatch/sw-660d73a219-metallic-silver-p431-cylinder.webp"
+    },
+    {
+     "label": "Champagne Metallic",
+     "img": "../media/swatch/sw-ed540de-champagne-metallic-p466-cylinder.webp"
+    },
+    {
+     "label": "Aegean",
+     "img": "../media/swatch/sw-84c4ccedf1bd3208dd1-aegean-p690-cylinder.webp"
+    },
+    {
+     "label": "Red Rock",
+     "img": "../media/swatch/sw-1a3aaa2975eafd80c-red-rock-p691-cylinder.webp"
+    },
+    {
+     "label": "Toasted Ivory",
+     "img": "../media/swatch/sw-293d09cd1ab4-toasted-ivory-p692-cylinder.webp"
+    },
+    {
+     "label": "Sangria",
+     "img": "../media/swatch/sw-51b9ef5ef06542dc5d-sangria-p693-cylinder.webp"
+    },
+    {
+     "label": "Parsley",
+     "img": "../media/swatch/sw-50ddbcdeb6bf58df5f-parsley-p694-cylinder.webp"
+    },
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-8d7681e9f15f15-anchor-gray-p048-cylinder.webp"
+    },
+    {
+     "label": "Fern Green",
+     "img": "../media/swatch/sw-3ea461e05c88123-fern-green-p695-cylinder.webp"
+    },
+    {
+     "label": "Glacier Blue",
+     "img": "../media/swatch/sw-a461e05c880bc-glacier-blue-p696-cylinder.webp"
+    },
+    {
+     "label": "Dover White",
+     "img": "../media/swatch/sw-f723a803cb5eb5-dover-white-p623-cylinder.webp"
+    },
+    {
+     "label": "Anodized Aluminum",
+     "img": "../media/swatch/sw-1f2-p444-anodized-aluminum-cylinder-1000.webp"
+    }
+   ]
+  },
+  {
+   "group": "Upholstery fabric",
+   "items": [
+    {
+     "label": "Intuition-Viridian",
+     "img": "../media/swatch/sw-8f9f1e7018df5f-fiz-fg-intuition-viridian.webp"
+    },
+    {
+     "label": "Intuition-Slate",
+     "img": "../media/swatch/sw-fe743fd6fb8330090-fiz-fg-intuition-slate.webp"
+    },
+    {
+     "label": "Intuition-Scarlet",
+     "img": "../media/swatch/sw-1a7ee57ff9784b9-fiz-fg-intuition-scarlet.webp"
+    },
+    {
+     "label": "Intuition-Sand",
+     "img": "../media/swatch/sw-14019c192cbb780f33-fiz-fg-intuition-sand.webp"
+    },
+    {
+     "label": "Intuition-Sage",
+     "img": "../media/swatch/sw-9f76595ab5775dcf3b-fiz-fg-intuition-sage.webp"
+    },
+    {
+     "label": "Intuition-Platinum",
+     "img": "../media/swatch/sw-f3639ed5a396b7-fiz-fg-intuition-platinum.webp"
+    },
+    {
+     "label": "Intuition-Peacock",
+     "img": "../media/swatch/sw-0d03fd19695f269-fiz-fg-intuition-peacock.webp"
+    },
+    {
+     "label": "Intuition-Ochre",
+     "img": "../media/swatch/sw-f31570dee2759d6f7-fiz-fg-intuition-ochre.webp"
+    },
+    {
+     "label": "Intuition-Honey",
+     "img": "../media/swatch/sw-478e7b7a4f77d47de-fiz-fg-intuition-honey.webp"
+    },
+    {
+     "label": "Intuition-Hickory",
+     "img": "../media/swatch/sw-34e920f7bf85b98-fiz-fg-intuition-hickory.webp"
+    },
+    {
+     "label": "Intuition-Coral",
+     "img": "../media/swatch/sw-1e853b538daeadf9e-fiz-fg-intuition-coral.webp"
+    },
+    {
+     "label": "Intuition-Charcoal",
+     "img": "../media/swatch/sw-64fda0b026760a-fiz-fg-intuition-charcoal.webp"
+    },
+    {
+     "label": "Intuition-Bisque",
+     "img": "../media/swatch/sw-558a4c58397c1103-fiz-fg-intuition-bisque.webp"
+    },
+    {
+     "label": "Intuition-Admiral",
+     "img": "../media/swatch/sw-c7d86e3c25d42df-fiz-fg-intuition-admiral.webp"
+    },
+    {
+     "label": "Emerge-Terra Rose",
+     "img": "../media/swatch/sw-f1f933e424c6b02e-fiz-fg-emerge-terrarose.webp"
+    },
+    {
+     "label": "Emerge-Squid Ink",
+     "img": "../media/swatch/sw-e33049a00c7edf285-fiz-fg-emerge-squidink.webp"
+    },
+    {
+     "label": "Emerge-Smoke",
+     "img": "../media/swatch/sw-88cb2030eb31b63769e8-fiz-fg-emerge-smoke.webp"
+    },
+    {
+     "label": "Emerge-Parchment",
+     "img": "../media/swatch/sw-a61bf42a1ce80c13-fiz-fg-emerge-parchment.webp"
+    },
+    {
+     "label": "Emerge-Graphite",
+     "img": "../media/swatch/sw-053df694f516fe123-fiz-fg-emerge-graphite.webp"
+    },
+    {
+     "label": "Emerge-Featherstone",
+     "img": "../media/swatch/sw-8cdc672ddb159-fiz-fg-emerge-featherstone.webp"
+    },
+    {
+     "label": "Emerge-Evening",
+     "img": "../media/swatch/sw-8ce964fda0b02306b3-fiz-fg-emerge-evening.webp"
+    },
+    {
+     "label": "Emerge-Emerald",
+     "img": "../media/swatch/sw-44d65a69fa3a23d55d-fiz-fg-emerge-emerald.webp"
+    },
+    {
+     "label": "Emerge-Cobalt",
+     "img": "../media/swatch/sw-6d38e9fd763b3f01e77-fiz-fg-emerge-cobalt.webp"
+    },
+    {
+     "label": "Emerge-Cloud",
+     "img": "../media/swatch/sw-868490b4e68e338efb2a-fiz-fg-emerge-cloud.webp"
+    },
+    {
+     "label": "Emerge-Clay",
+     "img": "../media/swatch/sw-d86036df41c1d382314f2-fiz-fg-emerge-clay.webp"
+    },
+    {
+     "label": "Emerge-Citrine",
+     "img": "../media/swatch/sw-224e7c38672a42051b-fiz-fg-emerge-citrine.webp"
+    },
+    {
+     "label": "Emerge-Cerise",
+     "img": "../media/swatch/sw-4cf8aad01de1ce2e617-fiz-fg-emerge-cerise.webp"
+    },
+    {
+     "label": "Emerge-Atmosphere",
+     "img": "../media/swatch/sw-6194e234abceb06-fiz-fg-emerge-atmosphere.webp"
+    },
+    {
+     "label": "Emerge-Aloe",
+     "img": "../media/swatch/sw-fce36738476b9a021c303-fiz-fg-emerge-aloe.webp"
+    }
+   ]
+  },
+  {
+   "group": "HDPE door panels (select casegood doors)",
+   "items": [
+    {
+     "label": "Moonlight HDPE",
+     "img": "../media/swatch/sw-6a4fc2502f5fb076fe363bb1-f-m430.webp"
+    },
+    {
+     "label": "Thundersnow HDPE",
+     "img": "../media/swatch/sw-6a4fc266a09c6da6900f86ed-f-m429.webp"
+    }
+   ]
+  },
+  {
+   "group": "Powder coat colors (upcharge)",
+   "items": [
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-653055635-anchor-gray-rendered-image-300.webp"
+    },
+    {
+     "label": "Aegean",
+     "img": "../media/swatch/sw-8c91fbfdd27106-aegean-rendered-image-300.webp"
+    },
+    {
+     "label": "Red Rock",
+     "img": "../media/swatch/sw-55f5e1c442e5-red-rock-rendered-image-300.webp"
+    },
+    {
+     "label": "Toasted Ivory",
+     "img": "../media/swatch/sw-319d6b4-toasted-ivory-rendered-image-300.webp"
+    },
+    {
+     "label": "Parsley",
+     "img": "../media/swatch/sw-7cdc34857cbc6-parsley-rendered-image-300.webp"
+    },
+    {
+     "label": "Sangria",
+     "img": "../media/swatch/sw-c36bfe9031cd5-sangria-rendered-image-300.webp"
+    },
+    {
+     "label": "Fern Green",
+     "img": "../media/swatch/sw-fbfdd25cfa-fern-green-rendered-image-300.webp"
+    },
+    {
+     "label": "Glacier Blue",
+     "img": "../media/swatch/sw-49e707ff-glacier-blue-rendered-image-300.webp"
+    }
+   ]
+  },
+  {
+   "group": "Writable surfaces",
+   "items": [
+    {
+     "label": "Laminate Markerboard",
+     "img": "../media/swatch/sw-6a4fc5551f063771e7684a80-f-l610.webp"
+    }
+   ]
+  },
+  {
+   "group": "Panel fabric",
+   "items": [
+    {
+     "label": "FR701-Yellow",
+     "img": "../media/swatch/sw-d0d6669141f3c8881659-fiz-fg-fr701-yellow.webp"
+    },
+    {
+     "label": "FR701-White",
+     "img": "../media/swatch/sw-dd06cd5e459ecaa712b55-fiz-fg-fr701-white.webp"
+    },
+    {
+     "label": "FR701-Wheat",
+     "img": "../media/swatch/sw-dd006c258193667b04eb5-fiz-fg-fr701-wheat.webp"
+    },
+    {
+     "label": "FR701-Wedgewood",
+     "img": "../media/swatch/sw-7b6f9ffe6443abd8a-fiz-fg-fr701-wedgewood.webp"
+    },
+    {
+     "label": "FR701-Verte Papier",
+     "img": "../media/swatch/sw-4dfacdfe0557c20-fiz-fg-fr701-vertepapier.webp"
+    },
+    {
+     "label": "FR701-Vanilla Neutral",
+     "img": "../media/swatch/sw-59ecaa7097e1-fiz-fg-fr701-vanillaneutral.webp"
+    },
+    {
+     "label": "FR701-Ultramarine",
+     "img": "../media/swatch/sw-41e2b8eac7ba987-fiz-fg-fr701-ultramarine.webp"
+    },
+    {
+     "label": "FR701-Terra",
+     "img": "../media/swatch/sw-dce46ecf4f9491636ba08-fiz-fg-fr701-terra.webp"
+    },
+    {
+     "label": "FR701-Teal",
+     "img": "../media/swatch/sw-1dcdeabd160503bfb96004-fiz-fg-fr701-teal.webp"
+    },
+    {
+     "label": "FR701-Sunshine",
+     "img": "../media/swatch/sw-3bbbaa4b5e9b1ce8d7-fiz-fg-fr701-sunshine.webp"
+    },
+    {
+     "label": "FR701-Stream",
+     "img": "../media/swatch/sw-bddd83386b7d869a88f1-fiz-fg-fr701-stream.webp"
+    },
+    {
+     "label": "FR701-Straw",
+     "img": "../media/swatch/sw-dbd9f76feb5df432e9bae-fiz-fg-fr701-straw.webp"
+    },
+    {
+     "label": "FR701-Steel Grey",
+     "img": "../media/swatch/sw-ec5e5f0c301904141-fiz-fg-fr701-steelgrey.webp"
+    },
+    {
+     "label": "FR701-Sky",
+     "img": "../media/swatch/sw-a1dbcb4f3739425d945d802-fiz-fg-fr701-sky.webp"
+    },
+    {
+     "label": "FR701-Silver Papier",
+     "img": "../media/swatch/sw-8c85c252ccb87a-fiz-fg-fr701-silverpapier.webp"
+    },
+    {
+     "label": "FR701-Silver Neutral",
+     "img": "../media/swatch/sw-042d5e142b989-fiz-fg-fr701-silverneutral.webp"
+    },
+    {
+     "label": "FR701-Sapphire",
+     "img": "../media/swatch/sw-787d2619c3e2c23132-fiz-fg-fr701-sapphire.webp"
+    },
+    {
+     "label": "FR701-Red",
+     "img": "../media/swatch/sw-a1dbb306d556ac71ec9680d-fiz-fg-fr701-red.webp"
+    },
+    {
+     "label": "FR701-Quartz",
+     "img": "../media/swatch/sw-ba6556826bed1d031a08-fiz-fg-fr701-quartz.webp"
+    },
+    {
+     "label": "FR701-Pumice",
+     "img": "../media/swatch/sw-b9dda1357a609dbcb9d0-fiz-fg-fr701-pumice.webp"
+    },
+    {
+     "label": "FR701-Pearl",
+     "img": "../media/swatch/sw-db98bec9693447dcc98f9-fiz-fg-fr701-pearl.webp"
+    },
+    {
+     "label": "FR701-Orange",
+     "img": "../media/swatch/sw-b8f42f403410f8df2367-fiz-fg-fr701-orange.webp"
+    },
+    {
+     "label": "FR701-Opal",
+     "img": "../media/swatch/sw-1db8b9319ed4528af4d49c-fiz-fg-fr701-opal.webp"
+    },
+    {
+     "label": "FR701-Moleskin",
+     "img": "../media/swatch/sw-14e7eafc19ddd3f517-fiz-fg-fr701-moleskin.webp"
+    },
+    {
+     "label": "FR701-Medium Grey",
+     "img": "../media/swatch/sw-2efa3d5183d2cb6e-fiz-fg-fr701-mediumgrey.webp"
+    },
+    {
+     "label": "FR701-Lime",
+     "img": "../media/swatch/sw-1db7a34c8a8cb0d9eaa0da-fiz-fg-fr701-lime.webp"
+    },
+    {
+     "label": "FR701-Light Moss",
+     "img": "../media/swatch/sw-c272aa8e9a9ae54c0-fiz-fg-fr701-lightmoss.webp"
+    },
+    {
+     "label": "FR701-Leaf",
+     "img": "../media/swatch/sw-1db5f9e9d8270db814e631-fiz-fg-fr701-leaf.webp"
+    },
+    {
+     "label": "FR701-Lavender Neutral",
+     "img": "../media/swatch/sw-29d760559d2-fiz-fg-fr701-lavenderneutral.webp"
+    },
+    {
+     "label": "FR701-Iris",
+     "img": "../media/swatch/sw-1db51b89d2035df4bdf75a-fiz-fg-fr701-iris.webp"
+    },
+    {
+     "label": "FR701-Grey Mix",
+     "img": "../media/swatch/sw-4c5b342521cd5ee4e3a-fiz-fg-fr701-greymix.webp"
+    },
+    {
+     "label": "FR701-Green Neutral",
+     "img": "../media/swatch/sw-16c9ba50063a9c-fiz-fg-fr701-greenneutral.webp"
+    },
+    {
+     "label": "FR701-Flannel",
+     "img": "../media/swatch/sw-448b9c639543fbd15ba-fiz-fg-fr701-flannel.webp"
+    },
+    {
+     "label": "FR701-Fir",
+     "img": "../media/swatch/sw-a1db408fe4841e4814a6471-fiz-fg-fr701-fir.webp"
+    },
+    {
+     "label": "FR701-Eucalyptus",
+     "img": "../media/swatch/sw-5d670aa7a3988893-fiz-fg-fr701-eucalyptus.webp"
+    },
+    {
+     "label": "FR701-Eggshell",
+     "img": "../media/swatch/sw-50d3562e14f221efde-fiz-fg-fr701-eggshell.webp"
+    },
+    {
+     "label": "FR701-Earth",
+     "img": "../media/swatch/sw-db318c029735a8f42d666-fiz-fg-fr701-earth.webp"
+    },
+    {
+     "label": "FR701-Dune",
+     "img": "../media/swatch/sw-1db2c8bf52a755847c576f-fiz-fg-fr701-dune.webp"
+    },
+    {
+     "label": "FR701-Desert Sand",
+     "img": "../media/swatch/sw-6f27b2707a0422f8-fiz-fg-fr701-desertsand.webp"
+    },
+    {
+     "label": "FR701-Deep Burgundy",
+     "img": "../media/swatch/sw-9196bce65e18c3-fiz-fg-fr701-deepburgundy.webp"
+    },
+    {
+     "label": "FR701-Crystal Blue",
+     "img": "../media/swatch/sw-a323daca887ad3f-fiz-fg-fr701-crystalblue.webp"
+    },
+    {
+     "label": "FR701-Colbalt",
+     "img": "../media/swatch/sw-b102a093a9dde1e7ea89-fiz-fg-fr701-cobalt.webp"
+    },
+    {
+     "label": "FR701-Coin",
+     "img": "../media/swatch/sw-1db0b610f9800bae56ca29-fiz-fg-fr701-coin.webp"
+    },
+    {
+     "label": "FR701-Claret Accent",
+     "img": "../media/swatch/sw-2d693423eb4741-fiz-fg-fr701-claretaccent.webp"
+    },
+    {
+     "label": "FR701-Cinnabar",
+     "img": "../media/swatch/sw-2ae9d8270db8117371-fiz-fg-fr701-cinnabar.webp"
+    },
+    {
+     "label": "FR701-Chocolate",
+     "img": "../media/swatch/sw-d038e594da0a6c289-fiz-fg-fr701-chocolate.webp"
+    },
+    {
+     "label": "FR701-Cherry Neutral",
+     "img": "../media/swatch/sw-f8732e7de329e-fiz-fg-fr701-cherryneutral.webp"
+    },
+    {
+     "label": "FR701-Chartreuse",
+     "img": "../media/swatch/sw-7103b8775f9688e0-fiz-fg-fr701-chartreuse.webp"
+    },
+    {
+     "label": "FR701-Cement Mix",
+     "img": "../media/swatch/sw-6a363927366e4038c-fiz-fg-fr701-cementmix.webp"
+    },
+    {
+     "label": "FR701-Cardinal",
+     "img": "../media/swatch/sw-bf0e5b6fd4612fb3d4-fiz-fg-fr701-cardinal.webp"
+    },
+    {
+     "label": "FR701-Bone",
+     "img": "../media/swatch/sw-1dac6faf7e160682d76562-fiz-fg-fr701-bone.webp"
+    },
+    {
+     "label": "FR701-Blue Spruce",
+     "img": "../media/swatch/sw-1ee4831e7119edb2-fiz-fg-fr701-bluespruce.webp"
+    },
+    {
+     "label": "FR701-Blue Plum",
+     "img": "../media/swatch/sw-a73e7a625af84814b0-fiz-fg-fr701-blueplum.webp"
+    },
+    {
+     "label": "FR701-Blue Papier",
+     "img": "../media/swatch/sw-96116e1c87df2ffb-fiz-fg-fr701-bluepapier.webp"
+    },
+    {
+     "label": "FR701-Blue Neutral",
+     "img": "../media/swatch/sw-270fb76d40cfd85-fiz-fg-fr701-blueneutral.webp"
+    },
+    {
+     "label": "FR701-Black",
+     "img": "../media/swatch/sw-daa967643cb2d4127e47c-fiz-fg-fr701-black.webp"
+    },
+    {
+     "label": "FR701-Bayberry",
+     "img": "../media/swatch/sw-4aee8b90b29e6fdad0-fiz-fg-fr701-bayberry.webp"
+    },
+    {
+     "label": "FR701-Baltic",
+     "img": "../media/swatch/sw-a9cd038e594da0a36608-fiz-fg-fr701-baltic.webp"
+    },
+    {
+     "label": "FR701-Aquamarine",
+     "img": "../media/swatch/sw-89d2035df4b6ae41-fiz-fg-fr701-aquamarine.webp"
+    },
+    {
+     "label": "FR701-Apricot Neutral",
+     "img": "../media/swatch/sw-7fb93f831f1d-fiz-fg-fr701-apricotneutral.webp"
+    },
+    {
+     "label": "FR701-Amethyst",
+     "img": "../media/swatch/sw-a71ee4831e7117d80b-fiz-fg-fr701-amethyst.webp"
+    },
+    {
+     "label": "Script-Zinc",
+     "img": "../media/swatch/sw-da81f984289f3923815c6-fiz-fm-script-zinc.webp"
+    },
+    {
+     "label": "Script-Taupe",
+     "img": "../media/swatch/sw-a7bb984289f39237d6ad-fiz-fm-script-taupe.webp"
+    },
+    {
+     "label": "Script-Sterling",
+     "img": "../media/swatch/sw-9501ab7150801ee66-fiz-fm-script-sterling.webp"
+    },
+    {
+     "label": "Script-Shadow",
+     "img": "../media/swatch/sw-762d427cd5f26ddea76-fiz-fm-script-shadow.webp"
+    },
+    {
+     "label": "Script-Sand",
+     "img": "../media/swatch/sw-da728b342521cd5e5f304-fiz-fm-script-sand.webp"
+    },
+    {
+     "label": "Script-Patina",
+     "img": "../media/swatch/sw-6f5bf52a75584757176-fiz-fm-script-patina.webp"
+    },
+    {
+     "label": "Script-Feldspar",
+     "img": "../media/swatch/sw-42efa3d5183c918b6-fiz-fm-script-feldspar.webp"
+    },
+    {
+     "label": "Script-Charcoal",
+     "img": "../media/swatch/sw-593401e34d5feb3a0-fiz-fm-script-charcoal.webp"
+    },
+    {
+     "label": "Pact-Toasty",
+     "img": "../media/swatch/sw-da59e431e29f29e58bfcb-fiz-fm-pact-toasty.webp"
+    },
+    {
+     "label": "Pact-Taupe",
+     "img": "../media/swatch/sw-1da56d63e7d3fa5fafca4d-fiz-fm-pact-taupe.webp"
+    },
+    {
+     "label": "Pact-Tanzanite",
+     "img": "../media/swatch/sw-37f8d7076977259cc8-fiz-fm-pact-tanzanite.webp"
+    },
+    {
+     "label": "Pact-Sketch",
+     "img": "../media/swatch/sw-da508ecbbddf1ac2a7183-fiz-fm-pact-sketch.webp"
+    },
+    {
+     "label": "Pact-Rubine",
+     "img": "../media/swatch/sw-da4c80eeda901f06c776b-fiz-fm-pact-rubine.webp"
+    },
+    {
+     "label": "Pact-Roma",
+     "img": "../media/swatch/sw-a1da4a13e2e78b6c86232d0-fiz-fm-pact-roma.webp"
+    },
+    {
+     "label": "Pact-Roast",
+     "img": "../media/swatch/sw-1da466ecbbddf1ac2a0ca3-fiz-fm-pact-roast.webp"
+    },
+    {
+     "label": "Pact-Putty",
+     "img": "../media/swatch/sw-1da427f91e0b6d8863ae48-fiz-fm-pact-putty.webp"
+    },
+    {
+     "label": "Pact-Patina",
+     "img": "../media/swatch/sw-da3ebbf145220e254a016-fiz-fm-pact-patina.webp"
+    },
+    {
+     "label": "Pact-Nectar",
+     "img": "../media/swatch/sw-da3bac324c5f2a8fc78c7-fiz-fm-pact-nectar.webp"
+    },
+    {
+     "label": "Pact-Midnight",
+     "img": "../media/swatch/sw-37faf0d17c9cd485bfd-fiz-fm-pact-midnight.webp"
+    },
+    {
+     "label": "Pact-Lime",
+     "img": "../media/swatch/sw-a1da34963e7d3fa5fae36d9-fiz-fm-pact-lime.webp"
+    },
+    {
+     "label": "Pact-Lily",
+     "img": "../media/swatch/sw-a1da3047ae9492de7e3d44b-fiz-fm-pact-lily.webp"
+    },
+    {
+     "label": "Pact-Harbour",
+     "img": "../media/swatch/sw-a2d8af0d17c9cd47f19f-fiz-fm-pact-harbour.webp"
+    },
+    {
+     "label": "Pact-Fern",
+     "img": "../media/swatch/sw-a1da27b78a861b809a0c806-fiz-fm-pact-fern.webp"
+    },
+    {
+     "label": "Pact-Eureka",
+     "img": "../media/swatch/sw-da244ecbbddf1ac28a9cc-fiz-fm-pact-eureka.webp"
+    },
+    {
+     "label": "Pact-Dragon",
+     "img": "../media/swatch/sw-da209c324c5f2a8fb4752-fiz-fm-pact-dragon.webp"
+    },
+    {
+     "label": "Pact-Dove",
+     "img": "../media/swatch/sw-a1da1e26b41d9347129fdaa-fiz-fm-pact-dove.webp"
+    },
+    {
+     "label": "Pact-Delft",
+     "img": "../media/swatch/sw-1da196e5f872843ee9c86d-fiz-fm-pact-delft.webp"
+    },
+    {
+     "label": "Pact-Coastal",
+     "img": "../media/swatch/sw-a12950ff5b3e2679303a-fiz-fm-pact-coastal.webp"
+    },
+    {
+     "label": "Pact-Calla",
+     "img": "../media/swatch/sw-1da0ed1446e29348abfe68-fiz-fm-pact-calla.webp"
+    },
+    {
+     "label": "Pact-Azure",
+     "img": "../media/swatch/sw-1da08cf9562472169b9fee-fiz-fm-pact-azure.webp"
+    },
+    {
+     "label": "Pact-Aloe",
+     "img": "../media/swatch/sw-a1d9eae9e1b96d78dd20ed9-fiz-fm-pact-aloe.webp"
+    },
+    {
+     "label": "Blazer Lite-Worship",
+     "img": "../media/swatch/sw-bc657dc65c2e93-fiz-fc-blazerlite-worship.webp"
+    },
+    {
+     "label": "Blazer Lite-Wish",
+     "img": "../media/swatch/sw-22144fb60e8b5b4ab-fiz-fc-blazerlite-wish.webp"
+    },
+    {
+     "label": "Blazer Lite-Verity",
+     "img": "../media/swatch/sw-db42768d4e2f52b-fiz-fc-blazerlite-verity.webp"
+    },
+    {
+     "label": "Blazer Lite-True",
+     "img": "../media/swatch/sw-4df18b7c16b40322c-fiz-fc-blazerlite-true.webp"
+    },
+    {
+     "label": "Blazer Lite-Tender",
+     "img": "../media/swatch/sw-d3ac094d791346e-fiz-fc-blazerlite-tender.webp"
+    },
+    {
+     "label": "Blazer Lite-Solace",
+     "img": "../media/swatch/sw-5258aa92c86cd71-fiz-fc-blazerlite-solace.webp"
+    },
+    {
+     "label": "Blazer Lite-Shelter",
+     "img": "../media/swatch/sw-268793cdd66790-fiz-fc-blazerlite-shelter.webp"
+    },
+    {
+     "label": "Blazer Lite-Retreat",
+     "img": "../media/swatch/sw-fca9f2305e00f2-fiz-fc-blazerlite-retreat.webp"
+    }
+   ]
+  }
+ ],
+ "sw-conference": [
+  {
+   "group": "Group 1 standard laminates",
+   "items": [
+    {
+     "label": "Folkstone",
+     "img": "../media/swatch/sw-695ea7ca22a5cb6e58ea118c-f-l004.webp"
+    },
+    {
+     "label": "White Ash",
+     "img": "../media/swatch/sw-695ea844b35a2d576edcecfd-f-l148.webp"
+    },
+    {
+     "label": "Natural Ash",
+     "img": "../media/swatch/sw-6966adbeac2f189608c8c488-f-l150.webp"
+    },
+    {
+     "label": "Rainier Cherry",
+     "img": "../media/swatch/sw-6966ae38dfe70f8bca8fe920-f-l152.webp"
+    },
+    {
+     "label": "Sugar Maple",
+     "img": "../media/swatch/sw-6966ae67df9e3dd74b21c0da-f-l153.webp"
+    },
+    {
+     "label": "White Drops",
+     "img": "../media/swatch/sw-6966af572554f00271527f5d-f-l162.webp"
+    },
+    {
+     "label": "Chateau Veer",
+     "img": "../media/swatch/sw-6966b1273505e01c9d7a56ae-f-l188.webp"
+    },
+    {
+     "label": "Cloud Veer",
+     "img": "../media/swatch/sw-6966b4093035715a3bd0d02f-f-l189.webp"
+    },
+    {
+     "label": "Silver Madera",
+     "img": "../media/swatch/sw-6966b47d3cef7ef0cff2ef7d-f-l192.webp"
+    },
+    {
+     "label": "Black Madera",
+     "img": "../media/swatch/sw-6966b4a05dc699d41769e458-f-l193.webp"
+    },
+    {
+     "label": "Cool Rain",
+     "img": "../media/swatch/sw-6966b513e813a7d69eb6b61e-f-l201.webp"
+    },
+    {
+     "label": "Cocoa Pear",
+     "img": "../media/swatch/sw-6966b601ab265d6ac4d2eb24-f-l212.webp"
+    },
+    {
+     "label": "Urban Cinder",
+     "img": "../media/swatch/sw-6966b69cdf63070dcb858a60-f-l215.webp"
+    },
+    {
+     "label": "Clear Maple",
+     "img": "../media/swatch/sw-6966b6e7beb80d03473f8e2b-f-l219.webp"
+    },
+    {
+     "label": "Black",
+     "img": "../media/swatch/sw-6966bd16537a3b3fbe615446-f-l300.webp"
+    },
+    {
+     "label": "Designer White",
+     "img": "../media/swatch/sw-6966be1c1af3fee9fd4a1bb9-f-l348.webp"
+    },
+    {
+     "label": "Brownstone",
+     "img": "../media/swatch/sw-695ea7ebcd903152bf51f404-f-l006.webp"
+    },
+    {
+     "label": "Pepperdust",
+     "img": "../media/swatch/sw-696519d8053ece999ae1a5cf-f-l007.webp"
+    },
+    {
+     "label": "Graphite",
+     "img": "../media/swatch/sw-6966ac9a0315a9a8c7b983f3-f-l008.webp"
+    },
+    {
+     "label": "Shaker Gray",
+     "img": "../media/swatch/sw-6966acec64f600c7920d25c8-f-l026.webp"
+    },
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-6966ad296b0499d8a99fbc45-f-l048.webp"
+    },
+    {
+     "label": "Khaki Brown",
+     "img": "../media/swatch/sw-6966ad59377eaa3e946ac082-f-l064.webp"
+    },
+    {
+     "label": "Smoky Brown Pear",
+     "img": "../media/swatch/sw-695ea825c425062f8cc512aa-f-l140.webp"
+    },
+    {
+     "label": "Weathered Ash",
+     "img": "../media/swatch/sw-6966ad877ea4b4edb59ae978-f-l149.webp"
+    },
+    {
+     "label": "Classic Mahogany",
+     "img": "../media/swatch/sw-6966ae09d9572a22e3a0987f-f-l151.webp"
+    },
+    {
+     "label": "Montana Walnut",
+     "img": "../media/swatch/sw-6966ae8f4dd9082b25d44d9b-f-l154.webp"
+    },
+    {
+     "label": "Pewter Mesh",
+     "img": "../media/swatch/sw-6966aedf716d43caff49de0d-f-l160.webp"
+    },
+    {
+     "label": "Gray Mesh",
+     "img": "../media/swatch/sw-6966af2ac8689d7905d2ade1-f-l161.webp"
+    },
+    {
+     "label": "Tawny Maple",
+     "img": "../media/swatch/sw-6966b01c6487b40a941cfc00-f-l181.webp"
+    },
+    {
+     "label": "Hard Rock Maple",
+     "img": "../media/swatch/sw-6966b0489decc60e0d2ed9bc-f-l182.webp"
+    },
+    {
+     "label": "Autumn Glow",
+     "img": "../media/swatch/sw-6966b07287d9c22b6f09c1bb-f-l183.webp"
+    },
+    {
+     "label": "Neo Walnut",
+     "img": "../media/swatch/sw-6966b0951f78f0b52052bb16-f-l184.webp"
+    },
+    {
+     "label": "Friar Walnut",
+     "img": "../media/swatch/sw-695eb02a34af873b4a007a5e-f-l185.webp"
+    },
+    {
+     "label": "Ginger Madera",
+     "img": "../media/swatch/sw-6966b0e1f9a7eeadd7d1c44d-f-l186.webp"
+    },
+    {
+     "label": "Corteza Veer",
+     "img": "../media/swatch/sw-6966b42bcf41d3df5a966c75-f-l190.webp"
+    },
+    {
+     "label": "Graphite Veer",
+     "img": "../media/swatch/sw-6966b45f510fb94ceca4740e-f-l191.webp"
+    },
+    {
+     "label": "Pecan Strati",
+     "img": "../media/swatch/sw-6966b4c5c38dc7b31ab5ebd9-f-l194.webp"
+    },
+    {
+     "label": "Mocha Strati",
+     "img": "../media/swatch/sw-6966b4e8716d43caff4b68b5-f-l195.webp"
+    },
+    {
+     "label": "Midnight Rain",
+     "img": "../media/swatch/sw-6966b565c504f562eba9360c-f-l203.webp"
+    },
+    {
+     "label": "Summer Rain",
+     "img": "../media/swatch/sw-6966b587e0f3207b720ee849-f-l204.webp"
+    },
+    {
+     "label": "Candlelight Maple",
+     "img": "../media/swatch/sw-6966b5b317f46fa9d2d5b89e-f-l206.webp"
+    },
+    {
+     "label": "Washington Cherry",
+     "img": "../media/swatch/sw-6966b5de56a66b34d876ff9e-f-l208.webp"
+    },
+    {
+     "label": "Norway Maple",
+     "img": "../media/swatch/sw-6966b67ad3cc11df092f6ee2-f-l213.webp"
+    },
+    {
+     "label": "Urban Carob",
+     "img": "../media/swatch/sw-6966b6bf2b75811c74f1e2c9-f-l218.webp"
+    },
+    {
+     "label": "Stonehenge",
+     "img": "../media/swatch/sw-6966b712c7357f3c4bb875ee-f-l254.webp"
+    },
+    {
+     "label": "Thunder Island",
+     "img": "../media/swatch/sw-6966b96614f1dae947111e8c-f-l255.webp"
+    },
+    {
+     "label": "Lava Beach",
+     "img": "../media/swatch/sw-6966bb09c504f562ebaaf75d-f-l265.webp"
+    },
+    {
+     "label": "Vanilla Gauze",
+     "img": "../media/swatch/sw-6966bb382675ab0fd1e00df4-f-l270.webp"
+    },
+    {
+     "label": "Chelsea Gauze",
+     "img": "../media/swatch/sw-6966bb670eb40ab595225529-f-l276.webp"
+    },
+    {
+     "label": "Paloma Beton",
+     "img": "../media/swatch/sw-6966bb8e6b0499d8a9a37dce-f-l279.webp"
+    },
+    {
+     "label": "Antique White",
+     "img": "../media/swatch/sw-6966bd9db7e4e34bc0ea5832-f-l320.webp"
+    },
+    {
+     "label": "Pearl",
+     "img": "../media/swatch/sw-6966bdf5dbda38e1023a066d-f-l333.webp"
+    },
+    {
+     "label": "Dove Gray",
+     "img": "../media/swatch/sw-6966be4c0a9ff80593933635-f-l349.webp"
+    },
+    {
+     "label": "Stone Cliff",
+     "img": "../media/swatch/sw-69694723fdeb98de2db5c65b-f-l359.webp"
+    },
+    {
+     "label": "Warm Stone",
+     "img": "../media/swatch/sw-69694751e161fce7d498521b-f-l394.webp"
+    },
+    {
+     "label": "Dover White",
+     "img": "../media/swatch/sw-69694777980340b6d51d2bac-f-l623.webp"
+    },
+    {
+     "label": "Citadel",
+     "img": "../media/swatch/sw-696947b31a7fe5ff7667fb11-f-l686.webp"
+    },
+    {
+     "label": "Dorian Gray",
+     "img": "../media/swatch/sw-696947e118526e18aeddefc0-f-l687.webp"
+    }
+   ]
+  },
+  {
+   "group": "FENIX NTM laminate",
+   "items": [
+    {
+     "label": "Verde Kitami",
+     "img": "../media/swatch/sw-69694c19f440d7a07992ad14-f-lfx-j0794.webp"
+    },
+    {
+     "label": "Grigio Aragona",
+     "img": "../media/swatch/sw-69694bec2d61ec6b6460b28b-f-lfx-j0793.webp"
+    },
+    {
+     "label": "Grigio Antrim",
+     "img": "../media/swatch/sw-69694bc68a2c196466d05909-f-lfx-j0752.webp"
+    },
+    {
+     "label": "Verde Comodoro",
+     "img": "../media/swatch/sw-69694ba03cff9404354c5441-f-lfx-j0750.webp"
+    },
+    {
+     "label": "Beige Arizona",
+     "img": "../media/swatch/sw-69694b7f2250718600decc70-f-lfx-j0748.webp"
+    },
+    {
+     "label": "Grigio Efeso",
+     "img": "../media/swatch/sw-69694b39bfb6acb0fcb69a40-f-lfx-j0725.webp"
+    },
+    {
+     "label": "Beige Luxor",
+     "img": "../media/swatch/sw-69694aea1e9b524dee69ef6b-f-lfx-j0719.webp"
+    },
+    {
+     "label": "Bianco Kos",
+     "img": "../media/swatch/sw-69694a2caa176bf2b4db4cfa-f-lfx-j0032.webp"
+    },
+    {
+     "label": "Rosso Namib",
+     "img": "../media/swatch/sw-695ead5c22a5cb6e58eba175-f-lfx-j0789.webp"
+    },
+    {
+     "label": "Blu Shaba",
+     "img": "../media/swatch/sw-695eac2107b8a6775c533230-f-lfx-j0792.webp"
+    }
+   ]
+  },
+  {
+   "group": "Forbo furniture linoleum",
+   "items": [
+    {
+     "label": "Vapour",
+     "img": "../media/swatch/sw-69694947e84b4a0802a7f36f-f-lfl-4177.webp"
+    },
+    {
+     "label": "Mushroom",
+     "img": "../media/swatch/sw-6969491cc1f99efee809ee94-f-lfl-4176.webp"
+    },
+    {
+     "label": "Pebble",
+     "img": "../media/swatch/sw-696948e1d207929dd411371b-f-lfl-4175.webp"
+    },
+    {
+     "label": "Conifer",
+     "img": "../media/swatch/sw-696948b617b36d882ec9712d-f-lfl-4174.webp"
+    },
+    {
+     "label": "Mauve",
+     "img": "../media/swatch/sw-6969489051ac245b47c9b9c8-f-lfl-4172.webp"
+    },
+    {
+     "label": "Burgundy",
+     "img": "../media/swatch/sw-69694860c28cc6aba3f03f7c-f-lfl-4154.webp"
+    },
+    {
+     "label": "Macadamia",
+     "img": "../media/swatch/sw-696948404f286f27838a36db-f-lfl-4007.webp"
+    },
+    {
+     "label": "Walnut",
+     "img": "../media/swatch/sw-69651a94f4ad384369128ba6-f-lfl-4003.webp"
+    },
+    {
+     "label": "Smokey Blue",
+     "img": "../media/swatch/sw-695eae664b06060e56396ca2-f-lfl-4179.webp"
+    }
+   ]
+  },
+  {
+   "group": "Specialty surfaces",
+   "items": [
+    {
+     "label": "Solid Butcherblock Top",
+     "img": "../media/swatch/sw-6a4fc0c0fcc194460516df61-s768.webp"
+    },
+    {
+     "label": "Brushed Stainless Steel",
+     "img": "../media/swatch/sw-6a4fbc5233ca7681bf26bdbd-l403.webp"
+    },
+    {
+     "label": "Trespa® TopLab®PLUS",
+     "img": "../media/swatch/sw-6a4fb96aab90ba3f75e0c3e1-t9000-black.webp"
+    }
+   ]
+  },
+  {
+   "group": "Powder coat colors",
+   "items": [
+    {
+     "label": "Black",
+     "img": "../media/swatch/sw-984ca5f95251986a4379-black-p300-cylinder.webp"
+    },
+    {
+     "label": "Designer White",
+     "img": "../media/swatch/sw-76064f2d440-designer-white-p348-cylinder.webp"
+    },
+    {
+     "label": "HM Medium Tone",
+     "img": "../media/swatch/sw-0d203b72373-hm-medium-tone-p354-cylinder.webp"
+    },
+    {
+     "label": "HW Sand",
+     "img": "../media/swatch/sw-507dd2ff660d73a1e2-hw-sand-p378-cylinder.webp"
+    },
+    {
+     "label": "HM Innertone Light",
+     "img": "../media/swatch/sw-fc3e95e-hm-innertone-light-p387-cylinder.webp"
+    },
+    {
+     "label": "Black Wrinkle",
+     "img": "../media/swatch/sw-b5e874e62b1f-black-wrinkle-p406-cylinder.webp"
+    },
+    {
+     "label": "Metallic Silver",
+     "img": "../media/swatch/sw-660d73a219-metallic-silver-p431-cylinder.webp"
+    },
+    {
+     "label": "Champagne Metallic",
+     "img": "../media/swatch/sw-ed540de-champagne-metallic-p466-cylinder.webp"
+    },
+    {
+     "label": "Aegean",
+     "img": "../media/swatch/sw-84c4ccedf1bd3208dd1-aegean-p690-cylinder.webp"
+    },
+    {
+     "label": "Red Rock",
+     "img": "../media/swatch/sw-1a3aaa2975eafd80c-red-rock-p691-cylinder.webp"
+    },
+    {
+     "label": "Toasted Ivory",
+     "img": "../media/swatch/sw-293d09cd1ab4-toasted-ivory-p692-cylinder.webp"
+    },
+    {
+     "label": "Sangria",
+     "img": "../media/swatch/sw-51b9ef5ef06542dc5d-sangria-p693-cylinder.webp"
+    },
+    {
+     "label": "Parsley",
+     "img": "../media/swatch/sw-50ddbcdeb6bf58df5f-parsley-p694-cylinder.webp"
+    },
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-8d7681e9f15f15-anchor-gray-p048-cylinder.webp"
+    },
+    {
+     "label": "Fern Green",
+     "img": "../media/swatch/sw-3ea461e05c88123-fern-green-p695-cylinder.webp"
+    },
+    {
+     "label": "Glacier Blue",
+     "img": "../media/swatch/sw-a461e05c880bc-glacier-blue-p696-cylinder.webp"
+    }
+   ]
+  },
+  {
+   "group": "Powder coat colors (upcharge)",
+   "items": [
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-653055635-anchor-gray-rendered-image-300.webp"
+    },
+    {
+     "label": "Aegean",
+     "img": "../media/swatch/sw-8c91fbfdd27106-aegean-rendered-image-300.webp"
+    },
+    {
+     "label": "Red Rock",
+     "img": "../media/swatch/sw-55f5e1c442e5-red-rock-rendered-image-300.webp"
+    },
+    {
+     "label": "Toasted Ivory",
+     "img": "../media/swatch/sw-319d6b4-toasted-ivory-rendered-image-300.webp"
+    },
+    {
+     "label": "Parsley",
+     "img": "../media/swatch/sw-7cdc34857cbc6-parsley-rendered-image-300.webp"
+    },
+    {
+     "label": "Sangria",
+     "img": "../media/swatch/sw-c36bfe9031cd5-sangria-rendered-image-300.webp"
+    },
+    {
+     "label": "Fern Green",
+     "img": "../media/swatch/sw-fbfdd25cfa-fern-green-rendered-image-300.webp"
+    },
+    {
+     "label": "Glacier Blue",
+     "img": "../media/swatch/sw-49e707ff-glacier-blue-rendered-image-300.webp"
+    }
+   ]
+  }
+ ],
+ "sw-training": [
+  {
+   "group": "Group 1 standard laminates",
+   "items": [
+    {
+     "label": "Folkstone",
+     "img": "../media/swatch/sw-695ea7ca22a5cb6e58ea118c-f-l004.webp"
+    },
+    {
+     "label": "White Ash",
+     "img": "../media/swatch/sw-695ea844b35a2d576edcecfd-f-l148.webp"
+    },
+    {
+     "label": "Natural Ash",
+     "img": "../media/swatch/sw-6966adbeac2f189608c8c488-f-l150.webp"
+    },
+    {
+     "label": "Rainier Cherry",
+     "img": "../media/swatch/sw-6966ae38dfe70f8bca8fe920-f-l152.webp"
+    },
+    {
+     "label": "Sugar Maple",
+     "img": "../media/swatch/sw-6966ae67df9e3dd74b21c0da-f-l153.webp"
+    },
+    {
+     "label": "White Drops",
+     "img": "../media/swatch/sw-6966af572554f00271527f5d-f-l162.webp"
+    },
+    {
+     "label": "Chateau Veer",
+     "img": "../media/swatch/sw-6966b1273505e01c9d7a56ae-f-l188.webp"
+    },
+    {
+     "label": "Cloud Veer",
+     "img": "../media/swatch/sw-6966b4093035715a3bd0d02f-f-l189.webp"
+    },
+    {
+     "label": "Silver Madera",
+     "img": "../media/swatch/sw-6966b47d3cef7ef0cff2ef7d-f-l192.webp"
+    },
+    {
+     "label": "Black Madera",
+     "img": "../media/swatch/sw-6966b4a05dc699d41769e458-f-l193.webp"
+    },
+    {
+     "label": "Cool Rain",
+     "img": "../media/swatch/sw-6966b513e813a7d69eb6b61e-f-l201.webp"
+    },
+    {
+     "label": "Cocoa Pear",
+     "img": "../media/swatch/sw-6966b601ab265d6ac4d2eb24-f-l212.webp"
+    },
+    {
+     "label": "Urban Cinder",
+     "img": "../media/swatch/sw-6966b69cdf63070dcb858a60-f-l215.webp"
+    },
+    {
+     "label": "Clear Maple",
+     "img": "../media/swatch/sw-6966b6e7beb80d03473f8e2b-f-l219.webp"
+    },
+    {
+     "label": "Black",
+     "img": "../media/swatch/sw-6966bd16537a3b3fbe615446-f-l300.webp"
+    },
+    {
+     "label": "Designer White",
+     "img": "../media/swatch/sw-6966be1c1af3fee9fd4a1bb9-f-l348.webp"
+    },
+    {
+     "label": "Brownstone",
+     "img": "../media/swatch/sw-695ea7ebcd903152bf51f404-f-l006.webp"
+    },
+    {
+     "label": "Pepperdust",
+     "img": "../media/swatch/sw-696519d8053ece999ae1a5cf-f-l007.webp"
+    },
+    {
+     "label": "Graphite",
+     "img": "../media/swatch/sw-6966ac9a0315a9a8c7b983f3-f-l008.webp"
+    },
+    {
+     "label": "Shaker Gray",
+     "img": "../media/swatch/sw-6966acec64f600c7920d25c8-f-l026.webp"
+    },
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-6966ad296b0499d8a99fbc45-f-l048.webp"
+    },
+    {
+     "label": "Khaki Brown",
+     "img": "../media/swatch/sw-6966ad59377eaa3e946ac082-f-l064.webp"
+    },
+    {
+     "label": "Smoky Brown Pear",
+     "img": "../media/swatch/sw-695ea825c425062f8cc512aa-f-l140.webp"
+    },
+    {
+     "label": "Weathered Ash",
+     "img": "../media/swatch/sw-6966ad877ea4b4edb59ae978-f-l149.webp"
+    },
+    {
+     "label": "Classic Mahogany",
+     "img": "../media/swatch/sw-6966ae09d9572a22e3a0987f-f-l151.webp"
+    },
+    {
+     "label": "Montana Walnut",
+     "img": "../media/swatch/sw-6966ae8f4dd9082b25d44d9b-f-l154.webp"
+    },
+    {
+     "label": "Pewter Mesh",
+     "img": "../media/swatch/sw-6966aedf716d43caff49de0d-f-l160.webp"
+    },
+    {
+     "label": "Gray Mesh",
+     "img": "../media/swatch/sw-6966af2ac8689d7905d2ade1-f-l161.webp"
+    },
+    {
+     "label": "Tawny Maple",
+     "img": "../media/swatch/sw-6966b01c6487b40a941cfc00-f-l181.webp"
+    },
+    {
+     "label": "Hard Rock Maple",
+     "img": "../media/swatch/sw-6966b0489decc60e0d2ed9bc-f-l182.webp"
+    },
+    {
+     "label": "Autumn Glow",
+     "img": "../media/swatch/sw-6966b07287d9c22b6f09c1bb-f-l183.webp"
+    },
+    {
+     "label": "Neo Walnut",
+     "img": "../media/swatch/sw-6966b0951f78f0b52052bb16-f-l184.webp"
+    },
+    {
+     "label": "Friar Walnut",
+     "img": "../media/swatch/sw-695eb02a34af873b4a007a5e-f-l185.webp"
+    },
+    {
+     "label": "Ginger Madera",
+     "img": "../media/swatch/sw-6966b0e1f9a7eeadd7d1c44d-f-l186.webp"
+    },
+    {
+     "label": "Corteza Veer",
+     "img": "../media/swatch/sw-6966b42bcf41d3df5a966c75-f-l190.webp"
+    },
+    {
+     "label": "Graphite Veer",
+     "img": "../media/swatch/sw-6966b45f510fb94ceca4740e-f-l191.webp"
+    },
+    {
+     "label": "Pecan Strati",
+     "img": "../media/swatch/sw-6966b4c5c38dc7b31ab5ebd9-f-l194.webp"
+    },
+    {
+     "label": "Mocha Strati",
+     "img": "../media/swatch/sw-6966b4e8716d43caff4b68b5-f-l195.webp"
+    },
+    {
+     "label": "Midnight Rain",
+     "img": "../media/swatch/sw-6966b565c504f562eba9360c-f-l203.webp"
+    },
+    {
+     "label": "Summer Rain",
+     "img": "../media/swatch/sw-6966b587e0f3207b720ee849-f-l204.webp"
+    },
+    {
+     "label": "Candlelight Maple",
+     "img": "../media/swatch/sw-6966b5b317f46fa9d2d5b89e-f-l206.webp"
+    },
+    {
+     "label": "Washington Cherry",
+     "img": "../media/swatch/sw-6966b5de56a66b34d876ff9e-f-l208.webp"
+    },
+    {
+     "label": "Norway Maple",
+     "img": "../media/swatch/sw-6966b67ad3cc11df092f6ee2-f-l213.webp"
+    },
+    {
+     "label": "Urban Carob",
+     "img": "../media/swatch/sw-6966b6bf2b75811c74f1e2c9-f-l218.webp"
+    },
+    {
+     "label": "Stonehenge",
+     "img": "../media/swatch/sw-6966b712c7357f3c4bb875ee-f-l254.webp"
+    },
+    {
+     "label": "Thunder Island",
+     "img": "../media/swatch/sw-6966b96614f1dae947111e8c-f-l255.webp"
+    },
+    {
+     "label": "Lava Beach",
+     "img": "../media/swatch/sw-6966bb09c504f562ebaaf75d-f-l265.webp"
+    },
+    {
+     "label": "Vanilla Gauze",
+     "img": "../media/swatch/sw-6966bb382675ab0fd1e00df4-f-l270.webp"
+    },
+    {
+     "label": "Chelsea Gauze",
+     "img": "../media/swatch/sw-6966bb670eb40ab595225529-f-l276.webp"
+    },
+    {
+     "label": "Paloma Beton",
+     "img": "../media/swatch/sw-6966bb8e6b0499d8a9a37dce-f-l279.webp"
+    },
+    {
+     "label": "Antique White",
+     "img": "../media/swatch/sw-6966bd9db7e4e34bc0ea5832-f-l320.webp"
+    },
+    {
+     "label": "Pearl",
+     "img": "../media/swatch/sw-6966bdf5dbda38e1023a066d-f-l333.webp"
+    },
+    {
+     "label": "Dove Gray",
+     "img": "../media/swatch/sw-6966be4c0a9ff80593933635-f-l349.webp"
+    },
+    {
+     "label": "Stone Cliff",
+     "img": "../media/swatch/sw-69694723fdeb98de2db5c65b-f-l359.webp"
+    },
+    {
+     "label": "Warm Stone",
+     "img": "../media/swatch/sw-69694751e161fce7d498521b-f-l394.webp"
+    },
+    {
+     "label": "Dover White",
+     "img": "../media/swatch/sw-69694777980340b6d51d2bac-f-l623.webp"
+    },
+    {
+     "label": "Citadel",
+     "img": "../media/swatch/sw-696947b31a7fe5ff7667fb11-f-l686.webp"
+    },
+    {
+     "label": "Dorian Gray",
+     "img": "../media/swatch/sw-696947e118526e18aeddefc0-f-l687.webp"
+    }
+   ]
+  },
+  {
+   "group": "FENIX NTM laminate",
+   "items": [
+    {
+     "label": "Verde Kitami",
+     "img": "../media/swatch/sw-69694c19f440d7a07992ad14-f-lfx-j0794.webp"
+    },
+    {
+     "label": "Grigio Aragona",
+     "img": "../media/swatch/sw-69694bec2d61ec6b6460b28b-f-lfx-j0793.webp"
+    },
+    {
+     "label": "Grigio Antrim",
+     "img": "../media/swatch/sw-69694bc68a2c196466d05909-f-lfx-j0752.webp"
+    },
+    {
+     "label": "Verde Comodoro",
+     "img": "../media/swatch/sw-69694ba03cff9404354c5441-f-lfx-j0750.webp"
+    },
+    {
+     "label": "Beige Arizona",
+     "img": "../media/swatch/sw-69694b7f2250718600decc70-f-lfx-j0748.webp"
+    },
+    {
+     "label": "Grigio Efeso",
+     "img": "../media/swatch/sw-69694b39bfb6acb0fcb69a40-f-lfx-j0725.webp"
+    },
+    {
+     "label": "Beige Luxor",
+     "img": "../media/swatch/sw-69694aea1e9b524dee69ef6b-f-lfx-j0719.webp"
+    },
+    {
+     "label": "Bianco Kos",
+     "img": "../media/swatch/sw-69694a2caa176bf2b4db4cfa-f-lfx-j0032.webp"
+    },
+    {
+     "label": "Rosso Namib",
+     "img": "../media/swatch/sw-695ead5c22a5cb6e58eba175-f-lfx-j0789.webp"
+    },
+    {
+     "label": "Blu Shaba",
+     "img": "../media/swatch/sw-695eac2107b8a6775c533230-f-lfx-j0792.webp"
+    }
+   ]
+  },
+  {
+   "group": "Forbo furniture linoleum",
+   "items": [
+    {
+     "label": "Vapour",
+     "img": "../media/swatch/sw-69694947e84b4a0802a7f36f-f-lfl-4177.webp"
+    },
+    {
+     "label": "Mushroom",
+     "img": "../media/swatch/sw-6969491cc1f99efee809ee94-f-lfl-4176.webp"
+    },
+    {
+     "label": "Pebble",
+     "img": "../media/swatch/sw-696948e1d207929dd411371b-f-lfl-4175.webp"
+    },
+    {
+     "label": "Conifer",
+     "img": "../media/swatch/sw-696948b617b36d882ec9712d-f-lfl-4174.webp"
+    },
+    {
+     "label": "Mauve",
+     "img": "../media/swatch/sw-6969489051ac245b47c9b9c8-f-lfl-4172.webp"
+    },
+    {
+     "label": "Burgundy",
+     "img": "../media/swatch/sw-69694860c28cc6aba3f03f7c-f-lfl-4154.webp"
+    },
+    {
+     "label": "Macadamia",
+     "img": "../media/swatch/sw-696948404f286f27838a36db-f-lfl-4007.webp"
+    },
+    {
+     "label": "Walnut",
+     "img": "../media/swatch/sw-69651a94f4ad384369128ba6-f-lfl-4003.webp"
+    },
+    {
+     "label": "Smokey Blue",
+     "img": "../media/swatch/sw-695eae664b06060e56396ca2-f-lfl-4179.webp"
+    }
+   ]
+  },
+  {
+   "group": "Specialty surfaces",
+   "items": [
+    {
+     "label": "Solid Butcherblock Top",
+     "img": "../media/swatch/sw-6a4fc0c0fcc194460516df61-s768.webp"
+    },
+    {
+     "label": "Brushed Stainless Steel",
+     "img": "../media/swatch/sw-6a4fbc5233ca7681bf26bdbd-l403.webp"
+    },
+    {
+     "label": "Trespa® TopLab®PLUS",
+     "img": "../media/swatch/sw-6a4fb96aab90ba3f75e0c3e1-t9000-black.webp"
+    }
+   ]
+  },
+  {
+   "group": "Powder coat colors",
+   "items": [
+    {
+     "label": "Black",
+     "img": "../media/swatch/sw-984ca5f95251986a4379-black-p300-cylinder.webp"
+    },
+    {
+     "label": "Designer White",
+     "img": "../media/swatch/sw-76064f2d440-designer-white-p348-cylinder.webp"
+    },
+    {
+     "label": "HM Medium Tone",
+     "img": "../media/swatch/sw-0d203b72373-hm-medium-tone-p354-cylinder.webp"
+    },
+    {
+     "label": "HW Sand",
+     "img": "../media/swatch/sw-507dd2ff660d73a1e2-hw-sand-p378-cylinder.webp"
+    },
+    {
+     "label": "HM Innertone Light",
+     "img": "../media/swatch/sw-fc3e95e-hm-innertone-light-p387-cylinder.webp"
+    },
+    {
+     "label": "Black Wrinkle",
+     "img": "../media/swatch/sw-b5e874e62b1f-black-wrinkle-p406-cylinder.webp"
+    },
+    {
+     "label": "Metallic Silver",
+     "img": "../media/swatch/sw-660d73a219-metallic-silver-p431-cylinder.webp"
+    },
+    {
+     "label": "Champagne Metallic",
+     "img": "../media/swatch/sw-ed540de-champagne-metallic-p466-cylinder.webp"
+    },
+    {
+     "label": "Aegean",
+     "img": "../media/swatch/sw-84c4ccedf1bd3208dd1-aegean-p690-cylinder.webp"
+    },
+    {
+     "label": "Red Rock",
+     "img": "../media/swatch/sw-1a3aaa2975eafd80c-red-rock-p691-cylinder.webp"
+    },
+    {
+     "label": "Toasted Ivory",
+     "img": "../media/swatch/sw-293d09cd1ab4-toasted-ivory-p692-cylinder.webp"
+    },
+    {
+     "label": "Sangria",
+     "img": "../media/swatch/sw-51b9ef5ef06542dc5d-sangria-p693-cylinder.webp"
+    },
+    {
+     "label": "Parsley",
+     "img": "../media/swatch/sw-50ddbcdeb6bf58df5f-parsley-p694-cylinder.webp"
+    },
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-8d7681e9f15f15-anchor-gray-p048-cylinder.webp"
+    },
+    {
+     "label": "Fern Green",
+     "img": "../media/swatch/sw-3ea461e05c88123-fern-green-p695-cylinder.webp"
+    },
+    {
+     "label": "Glacier Blue",
+     "img": "../media/swatch/sw-a461e05c880bc-glacier-blue-p696-cylinder.webp"
+    },
+    {
+     "label": "Polished Aluminum",
+     "img": "../media/swatch/sw-e9ef8f50-polished-aluminum-p449-cylinder.webp"
+    },
+    {
+     "label": "Dover White",
+     "img": "../media/swatch/sw-f723a803cb5eb5-dover-white-p623-cylinder.webp"
+    },
+    {
+     "label": "Polished Chrome",
+     "img": "../media/swatch/sw-660d73a2c2-polished-chrome-p448-cylinder.webp"
+    }
+   ]
+  },
+  {
+   "group": "Powder coat colors (upcharge)",
+   "items": [
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-653055635-anchor-gray-rendered-image-300.webp"
+    },
+    {
+     "label": "Aegean",
+     "img": "../media/swatch/sw-8c91fbfdd27106-aegean-rendered-image-300.webp"
+    },
+    {
+     "label": "Red Rock",
+     "img": "../media/swatch/sw-55f5e1c442e5-red-rock-rendered-image-300.webp"
+    },
+    {
+     "label": "Toasted Ivory",
+     "img": "../media/swatch/sw-319d6b4-toasted-ivory-rendered-image-300.webp"
+    },
+    {
+     "label": "Parsley",
+     "img": "../media/swatch/sw-7cdc34857cbc6-parsley-rendered-image-300.webp"
+    },
+    {
+     "label": "Sangria",
+     "img": "../media/swatch/sw-c36bfe9031cd5-sangria-rendered-image-300.webp"
+    },
+    {
+     "label": "Fern Green",
+     "img": "../media/swatch/sw-fbfdd25cfa-fern-green-rendered-image-300.webp"
+    },
+    {
+     "label": "Glacier Blue",
+     "img": "../media/swatch/sw-49e707ff-glacier-blue-rendered-image-300.webp"
+    }
+   ]
+  }
+ ],
+ "sw-cafe": [
+  {
+   "group": "Group 1 standard laminates",
+   "items": [
+    {
+     "label": "Folkstone",
+     "img": "../media/swatch/sw-695ea7ca22a5cb6e58ea118c-f-l004.webp"
+    },
+    {
+     "label": "White Ash",
+     "img": "../media/swatch/sw-695ea844b35a2d576edcecfd-f-l148.webp"
+    },
+    {
+     "label": "Natural Ash",
+     "img": "../media/swatch/sw-6966adbeac2f189608c8c488-f-l150.webp"
+    },
+    {
+     "label": "Rainier Cherry",
+     "img": "../media/swatch/sw-6966ae38dfe70f8bca8fe920-f-l152.webp"
+    },
+    {
+     "label": "Sugar Maple",
+     "img": "../media/swatch/sw-6966ae67df9e3dd74b21c0da-f-l153.webp"
+    },
+    {
+     "label": "White Drops",
+     "img": "../media/swatch/sw-6966af572554f00271527f5d-f-l162.webp"
+    },
+    {
+     "label": "Chateau Veer",
+     "img": "../media/swatch/sw-6966b1273505e01c9d7a56ae-f-l188.webp"
+    },
+    {
+     "label": "Cloud Veer",
+     "img": "../media/swatch/sw-6966b4093035715a3bd0d02f-f-l189.webp"
+    },
+    {
+     "label": "Silver Madera",
+     "img": "../media/swatch/sw-6966b47d3cef7ef0cff2ef7d-f-l192.webp"
+    },
+    {
+     "label": "Black Madera",
+     "img": "../media/swatch/sw-6966b4a05dc699d41769e458-f-l193.webp"
+    },
+    {
+     "label": "Cool Rain",
+     "img": "../media/swatch/sw-6966b513e813a7d69eb6b61e-f-l201.webp"
+    },
+    {
+     "label": "Cocoa Pear",
+     "img": "../media/swatch/sw-6966b601ab265d6ac4d2eb24-f-l212.webp"
+    },
+    {
+     "label": "Urban Cinder",
+     "img": "../media/swatch/sw-6966b69cdf63070dcb858a60-f-l215.webp"
+    },
+    {
+     "label": "Clear Maple",
+     "img": "../media/swatch/sw-6966b6e7beb80d03473f8e2b-f-l219.webp"
+    },
+    {
+     "label": "Black",
+     "img": "../media/swatch/sw-6966bd16537a3b3fbe615446-f-l300.webp"
+    },
+    {
+     "label": "Designer White",
+     "img": "../media/swatch/sw-6966be1c1af3fee9fd4a1bb9-f-l348.webp"
+    },
+    {
+     "label": "Brownstone",
+     "img": "../media/swatch/sw-695ea7ebcd903152bf51f404-f-l006.webp"
+    },
+    {
+     "label": "Pepperdust",
+     "img": "../media/swatch/sw-696519d8053ece999ae1a5cf-f-l007.webp"
+    },
+    {
+     "label": "Graphite",
+     "img": "../media/swatch/sw-6966ac9a0315a9a8c7b983f3-f-l008.webp"
+    },
+    {
+     "label": "Shaker Gray",
+     "img": "../media/swatch/sw-6966acec64f600c7920d25c8-f-l026.webp"
+    },
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-6966ad296b0499d8a99fbc45-f-l048.webp"
+    },
+    {
+     "label": "Khaki Brown",
+     "img": "../media/swatch/sw-6966ad59377eaa3e946ac082-f-l064.webp"
+    },
+    {
+     "label": "Smoky Brown Pear",
+     "img": "../media/swatch/sw-695ea825c425062f8cc512aa-f-l140.webp"
+    },
+    {
+     "label": "Weathered Ash",
+     "img": "../media/swatch/sw-6966ad877ea4b4edb59ae978-f-l149.webp"
+    },
+    {
+     "label": "Classic Mahogany",
+     "img": "../media/swatch/sw-6966ae09d9572a22e3a0987f-f-l151.webp"
+    },
+    {
+     "label": "Montana Walnut",
+     "img": "../media/swatch/sw-6966ae8f4dd9082b25d44d9b-f-l154.webp"
+    },
+    {
+     "label": "Pewter Mesh",
+     "img": "../media/swatch/sw-6966aedf716d43caff49de0d-f-l160.webp"
+    },
+    {
+     "label": "Gray Mesh",
+     "img": "../media/swatch/sw-6966af2ac8689d7905d2ade1-f-l161.webp"
+    },
+    {
+     "label": "Tawny Maple",
+     "img": "../media/swatch/sw-6966b01c6487b40a941cfc00-f-l181.webp"
+    },
+    {
+     "label": "Hard Rock Maple",
+     "img": "../media/swatch/sw-6966b0489decc60e0d2ed9bc-f-l182.webp"
+    },
+    {
+     "label": "Autumn Glow",
+     "img": "../media/swatch/sw-6966b07287d9c22b6f09c1bb-f-l183.webp"
+    },
+    {
+     "label": "Neo Walnut",
+     "img": "../media/swatch/sw-6966b0951f78f0b52052bb16-f-l184.webp"
+    },
+    {
+     "label": "Friar Walnut",
+     "img": "../media/swatch/sw-695eb02a34af873b4a007a5e-f-l185.webp"
+    },
+    {
+     "label": "Ginger Madera",
+     "img": "../media/swatch/sw-6966b0e1f9a7eeadd7d1c44d-f-l186.webp"
+    },
+    {
+     "label": "Corteza Veer",
+     "img": "../media/swatch/sw-6966b42bcf41d3df5a966c75-f-l190.webp"
+    },
+    {
+     "label": "Graphite Veer",
+     "img": "../media/swatch/sw-6966b45f510fb94ceca4740e-f-l191.webp"
+    },
+    {
+     "label": "Pecan Strati",
+     "img": "../media/swatch/sw-6966b4c5c38dc7b31ab5ebd9-f-l194.webp"
+    },
+    {
+     "label": "Mocha Strati",
+     "img": "../media/swatch/sw-6966b4e8716d43caff4b68b5-f-l195.webp"
+    },
+    {
+     "label": "Midnight Rain",
+     "img": "../media/swatch/sw-6966b565c504f562eba9360c-f-l203.webp"
+    },
+    {
+     "label": "Summer Rain",
+     "img": "../media/swatch/sw-6966b587e0f3207b720ee849-f-l204.webp"
+    },
+    {
+     "label": "Candlelight Maple",
+     "img": "../media/swatch/sw-6966b5b317f46fa9d2d5b89e-f-l206.webp"
+    },
+    {
+     "label": "Washington Cherry",
+     "img": "../media/swatch/sw-6966b5de56a66b34d876ff9e-f-l208.webp"
+    },
+    {
+     "label": "Norway Maple",
+     "img": "../media/swatch/sw-6966b67ad3cc11df092f6ee2-f-l213.webp"
+    },
+    {
+     "label": "Urban Carob",
+     "img": "../media/swatch/sw-6966b6bf2b75811c74f1e2c9-f-l218.webp"
+    },
+    {
+     "label": "Stonehenge",
+     "img": "../media/swatch/sw-6966b712c7357f3c4bb875ee-f-l254.webp"
+    },
+    {
+     "label": "Thunder Island",
+     "img": "../media/swatch/sw-6966b96614f1dae947111e8c-f-l255.webp"
+    },
+    {
+     "label": "Lava Beach",
+     "img": "../media/swatch/sw-6966bb09c504f562ebaaf75d-f-l265.webp"
+    },
+    {
+     "label": "Vanilla Gauze",
+     "img": "../media/swatch/sw-6966bb382675ab0fd1e00df4-f-l270.webp"
+    },
+    {
+     "label": "Chelsea Gauze",
+     "img": "../media/swatch/sw-6966bb670eb40ab595225529-f-l276.webp"
+    },
+    {
+     "label": "Paloma Beton",
+     "img": "../media/swatch/sw-6966bb8e6b0499d8a9a37dce-f-l279.webp"
+    },
+    {
+     "label": "Antique White",
+     "img": "../media/swatch/sw-6966bd9db7e4e34bc0ea5832-f-l320.webp"
+    },
+    {
+     "label": "Pearl",
+     "img": "../media/swatch/sw-6966bdf5dbda38e1023a066d-f-l333.webp"
+    },
+    {
+     "label": "Dove Gray",
+     "img": "../media/swatch/sw-6966be4c0a9ff80593933635-f-l349.webp"
+    },
+    {
+     "label": "Stone Cliff",
+     "img": "../media/swatch/sw-69694723fdeb98de2db5c65b-f-l359.webp"
+    },
+    {
+     "label": "Warm Stone",
+     "img": "../media/swatch/sw-69694751e161fce7d498521b-f-l394.webp"
+    },
+    {
+     "label": "Dover White",
+     "img": "../media/swatch/sw-69694777980340b6d51d2bac-f-l623.webp"
+    },
+    {
+     "label": "Citadel",
+     "img": "../media/swatch/sw-696947b31a7fe5ff7667fb11-f-l686.webp"
+    },
+    {
+     "label": "Dorian Gray",
+     "img": "../media/swatch/sw-696947e118526e18aeddefc0-f-l687.webp"
+    }
+   ]
+  },
+  {
+   "group": "FENIX NTM laminate",
+   "items": [
+    {
+     "label": "Verde Kitami",
+     "img": "../media/swatch/sw-69694c19f440d7a07992ad14-f-lfx-j0794.webp"
+    },
+    {
+     "label": "Grigio Aragona",
+     "img": "../media/swatch/sw-69694bec2d61ec6b6460b28b-f-lfx-j0793.webp"
+    },
+    {
+     "label": "Grigio Antrim",
+     "img": "../media/swatch/sw-69694bc68a2c196466d05909-f-lfx-j0752.webp"
+    },
+    {
+     "label": "Verde Comodoro",
+     "img": "../media/swatch/sw-69694ba03cff9404354c5441-f-lfx-j0750.webp"
+    },
+    {
+     "label": "Beige Arizona",
+     "img": "../media/swatch/sw-69694b7f2250718600decc70-f-lfx-j0748.webp"
+    },
+    {
+     "label": "Grigio Efeso",
+     "img": "../media/swatch/sw-69694b39bfb6acb0fcb69a40-f-lfx-j0725.webp"
+    },
+    {
+     "label": "Beige Luxor",
+     "img": "../media/swatch/sw-69694aea1e9b524dee69ef6b-f-lfx-j0719.webp"
+    },
+    {
+     "label": "Bianco Kos",
+     "img": "../media/swatch/sw-69694a2caa176bf2b4db4cfa-f-lfx-j0032.webp"
+    },
+    {
+     "label": "Rosso Namib",
+     "img": "../media/swatch/sw-695ead5c22a5cb6e58eba175-f-lfx-j0789.webp"
+    },
+    {
+     "label": "Blu Shaba",
+     "img": "../media/swatch/sw-695eac2107b8a6775c533230-f-lfx-j0792.webp"
+    }
+   ]
+  },
+  {
+   "group": "Forbo furniture linoleum",
+   "items": [
+    {
+     "label": "Vapour",
+     "img": "../media/swatch/sw-69694947e84b4a0802a7f36f-f-lfl-4177.webp"
+    },
+    {
+     "label": "Mushroom",
+     "img": "../media/swatch/sw-6969491cc1f99efee809ee94-f-lfl-4176.webp"
+    },
+    {
+     "label": "Pebble",
+     "img": "../media/swatch/sw-696948e1d207929dd411371b-f-lfl-4175.webp"
+    },
+    {
+     "label": "Conifer",
+     "img": "../media/swatch/sw-696948b617b36d882ec9712d-f-lfl-4174.webp"
+    },
+    {
+     "label": "Mauve",
+     "img": "../media/swatch/sw-6969489051ac245b47c9b9c8-f-lfl-4172.webp"
+    },
+    {
+     "label": "Burgundy",
+     "img": "../media/swatch/sw-69694860c28cc6aba3f03f7c-f-lfl-4154.webp"
+    },
+    {
+     "label": "Macadamia",
+     "img": "../media/swatch/sw-696948404f286f27838a36db-f-lfl-4007.webp"
+    },
+    {
+     "label": "Walnut",
+     "img": "../media/swatch/sw-69651a94f4ad384369128ba6-f-lfl-4003.webp"
+    },
+    {
+     "label": "Smokey Blue",
+     "img": "../media/swatch/sw-695eae664b06060e56396ca2-f-lfl-4179.webp"
+    }
+   ]
+  },
+  {
+   "group": "Specialty surfaces",
+   "items": [
+    {
+     "label": "Solid Butcherblock Top",
+     "img": "../media/swatch/sw-6a4fc0c0fcc194460516df61-s768.webp"
+    },
+    {
+     "label": "Brushed Stainless Steel",
+     "img": "../media/swatch/sw-6a4fbc5233ca7681bf26bdbd-l403.webp"
+    },
+    {
+     "label": "Trespa® TopLab®PLUS",
+     "img": "../media/swatch/sw-6a4fb96aab90ba3f75e0c3e1-t9000-black.webp"
+    }
+   ]
+  },
+  {
+   "group": "Powder coat colors",
+   "items": [
+    {
+     "label": "Black",
+     "img": "../media/swatch/sw-984ca5f95251986a4379-black-p300-cylinder.webp"
+    },
+    {
+     "label": "Designer White",
+     "img": "../media/swatch/sw-76064f2d440-designer-white-p348-cylinder.webp"
+    },
+    {
+     "label": "HM Medium Tone",
+     "img": "../media/swatch/sw-0d203b72373-hm-medium-tone-p354-cylinder.webp"
+    },
+    {
+     "label": "HW Sand",
+     "img": "../media/swatch/sw-507dd2ff660d73a1e2-hw-sand-p378-cylinder.webp"
+    },
+    {
+     "label": "HM Innertone Light",
+     "img": "../media/swatch/sw-fc3e95e-hm-innertone-light-p387-cylinder.webp"
+    },
+    {
+     "label": "Black Wrinkle",
+     "img": "../media/swatch/sw-b5e874e62b1f-black-wrinkle-p406-cylinder.webp"
+    },
+    {
+     "label": "Metallic Silver",
+     "img": "../media/swatch/sw-660d73a219-metallic-silver-p431-cylinder.webp"
+    },
+    {
+     "label": "Champagne Metallic",
+     "img": "../media/swatch/sw-ed540de-champagne-metallic-p466-cylinder.webp"
+    },
+    {
+     "label": "Aegean",
+     "img": "../media/swatch/sw-84c4ccedf1bd3208dd1-aegean-p690-cylinder.webp"
+    },
+    {
+     "label": "Red Rock",
+     "img": "../media/swatch/sw-1a3aaa2975eafd80c-red-rock-p691-cylinder.webp"
+    },
+    {
+     "label": "Toasted Ivory",
+     "img": "../media/swatch/sw-293d09cd1ab4-toasted-ivory-p692-cylinder.webp"
+    },
+    {
+     "label": "Sangria",
+     "img": "../media/swatch/sw-51b9ef5ef06542dc5d-sangria-p693-cylinder.webp"
+    },
+    {
+     "label": "Parsley",
+     "img": "../media/swatch/sw-50ddbcdeb6bf58df5f-parsley-p694-cylinder.webp"
+    },
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-8d7681e9f15f15-anchor-gray-p048-cylinder.webp"
+    },
+    {
+     "label": "Fern Green",
+     "img": "../media/swatch/sw-3ea461e05c88123-fern-green-p695-cylinder.webp"
+    },
+    {
+     "label": "Glacier Blue",
+     "img": "../media/swatch/sw-a461e05c880bc-glacier-blue-p696-cylinder.webp"
+    },
+    {
+     "label": "Folkstone",
+     "img": "../media/swatch/sw-e2e7c518d1473852-folkstone-p004-cylinder.webp"
+    },
+    {
+     "label": "Salsa",
+     "img": "../media/swatch/sw-dd2ff660d73a331-salsa-p072-p072-cylinder.webp"
+    },
+    {
+     "label": "HM Light Tone",
+     "img": "../media/swatch/sw-c518d147392a-hm-light-tone-p353-cylinder.webp"
+    },
+    {
+     "label": "Satin Nickel",
+     "img": "../media/swatch/sw-ab3010a88f61c-satin-nickel-p470-cylinder.webp"
+    },
+    {
+     "label": "Pickle",
+     "img": "../media/swatch/sw-850a5f95251986a4684-pickle-p531-cylinder.webp"
+    },
+    {
+     "label": "Cranberry",
+     "img": "../media/swatch/sw-f634293d09cd17e9-cranberry-p532-cylinder.webp"
+    },
+    {
+     "label": "Macaw",
+     "img": "../media/swatch/sw-9850a3aaa2975eafd70a-macaw-p534-cylinder.webp"
+    },
+    {
+     "label": "Dover White",
+     "img": "../media/swatch/sw-f723a803cb5eb5-dover-white-p623-cylinder.webp"
+    },
+    {
+     "label": "Anodized Aluminum",
+     "img": "../media/swatch/sw-1f2-p444-anodized-aluminum-cylinder-1000.webp"
+    }
+   ]
+  },
+  {
+   "group": "Powder coat colors (upcharge)",
+   "items": [
+    {
+     "label": "Anchor Gray",
+     "img": "../media/swatch/sw-653055635-anchor-gray-rendered-image-300.webp"
+    },
+    {
+     "label": "Aegean",
+     "img": "../media/swatch/sw-8c91fbfdd27106-aegean-rendered-image-300.webp"
+    },
+    {
+     "label": "Red Rock",
+     "img": "../media/swatch/sw-55f5e1c442e5-red-rock-rendered-image-300.webp"
+    },
+    {
+     "label": "Toasted Ivory",
+     "img": "../media/swatch/sw-319d6b4-toasted-ivory-rendered-image-300.webp"
+    },
+    {
+     "label": "Parsley",
+     "img": "../media/swatch/sw-7cdc34857cbc6-parsley-rendered-image-300.webp"
+    },
+    {
+     "label": "Sangria",
+     "img": "../media/swatch/sw-c36bfe9031cd5-sangria-rendered-image-300.webp"
+    },
+    {
+     "label": "Fern Green",
+     "img": "../media/swatch/sw-fbfdd25cfa-fern-green-rendered-image-300.webp"
+    },
+    {
+     "label": "Glacier Blue",
+     "img": "../media/swatch/sw-49e707ff-glacier-blue-rendered-image-300.webp"
+    }
+   ]
+  }
+ ]
+}
