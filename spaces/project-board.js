@@ -18,21 +18,33 @@
     render();
     listeners.forEach(fn => fn(items));
   }
-  const keyOf = item => item.id + '|' + (item.space || '');
-  const has = (id, space) => items.some(item => item.id === id && item.space === space);
+  // A configured chair (item.cfg) is its own line: two different Truly builds in one room stay separate.
+  const keyOf = item => item.id + '|' + (item.space || '') + '|' + (item.cfg ? item.cfg.spec : '');
+  const has = (id, space) => items.some(item => item.id === id && item.space === space && !item.cfg);
+  const money = n => '$' + Math.round(n).toLocaleString('en-US');
+  const cfgOk = c => c && typeof c.spec === 'string' && Array.isArray(c.opts) && Number.isFinite(+c.unit);
 
   function add(id, space, zone) {
     if (!products[id]) return;
-    const found = items.find(item => item.id === id && item.space === space);
+    const found = items.find(item => item.id === id && item.space === space && !item.cfg);
     if (found) found.qty += 1;
     else items.push({id, space, zone: zone || '', qty: 1, note: ''});
     save();
     toast(`${products[id].name} added to your project board`);
   }
 
+  // Configured products (from the catalogue customizer) are written straight into the same storage.
+  function addConfigured(id, space, zone, qty, cfg) {
+    if (!products[id] || !cfgOk(cfg)) return;
+    const probe = {id, space, cfg}, found = items.find(item => keyOf(item) === keyOf(probe));
+    if (found) found.qty += qty || 1;
+    else items.push({id, space, zone: zone || '', qty: qty || 1, note: '', cfg});
+    save();
+  }
+
   // Shared links carry the board in ?board=… so a designer can hand a list to a client.
   function encode() {
-    const compact = items.map(i => [i.id, i.space, i.zone, i.qty, i.note]);
+    const compact = items.map(i => i.cfg ? [i.id, i.space, i.zone, i.qty, i.note, i.cfg] : [i.id, i.space, i.zone, i.qty, i.note]);
     return btoa(unescape(encodeURIComponent(JSON.stringify(compact)))).replace(/=+$/, '');
   }
   function importShared() {
@@ -42,9 +54,11 @@
     try {
       const rows = JSON.parse(decodeURIComponent(escape(atob(shared))));
       let added = 0;
-      for (const [id, space, zone, qty, note] of rows) {
-        if (!products[id] || has(id, space)) continue;
-        items.push({id, space, zone, qty: Math.max(1, +qty || 1), note: note || ''}); added++;
+      for (const [id, space, zone, qty, note, cfg] of rows) {
+        const item = {id, space, zone, qty: Math.max(1, +qty || 1), note: note || ''};
+        if (cfgOk(cfg)) item.cfg = cfg;
+        if (!products[id] || items.some(other => keyOf(other) === keyOf(item))) continue;
+        items.push(item); added++;
       }
       params.delete('board');
       history.replaceState(null, '', location.pathname + (params.size ? '?' + params : '') + location.hash);
@@ -57,17 +71,24 @@
     const product = products[item.id];
     return {
       space: spaces[item.space] ? spaces[item.space].name : '',
-      zone: item.zone, maker: product.maker, name: product.name, kind: product.kind,
-      qty: item.qty, note: item.note, url: product.url
+      zone: item.zone, maker: product.maker, name: item.cfg ? item.cfg.title : product.name, kind: product.kind,
+      qty: item.qty, note: item.note, url: item.cfg ? item.cfg.link : product.url,
+      ref: item.cfg ? item.cfg.spec : '', options: item.cfg ? item.cfg.opts.map(([k, v]) => k + ': ' + v).join('; ') : '',
+      unit: item.cfg ? +item.cfg.unit : null, ext: item.cfg ? +item.cfg.unit * item.qty : null,
+      source: item.cfg ? item.cfg.pv : '', date: item.cfg ? item.cfg.at : ''
     };
   });
   function asText() {
-    return rows().map(r => `${r.qty} × ${r.name} (${r.maker}, ${r.kind})${r.space ? ` · ${r.space}${r.zone ? ' / ' + r.zone : ''}` : ''}${r.note ? ` · Note: ${r.note}` : ''}`).join('\n');
+    const lines = rows().map(r => `${r.qty} × ${r.name} (${r.maker}, ${r.kind})${r.space ? ` · ${r.space}${r.zone ? ' / ' + r.zone : ''}` : ''}${r.note ? ` · Note: ${r.note}` : ''}` +
+      (r.ref ? `\n    Configuration reference: ${r.ref}\n    ${r.options}\n    List ${money(r.unit)} each, ${money(r.ext)} for ${r.qty} · ${r.source} · configured ${r.date}\n    ${r.url}` : ''));
+    const priced = rows().filter(r => r.ref);
+    if (priced.length) lines.push('', `Estimated list for configured items: ${money(priced.reduce((s, r) => s + r.ext, 0))} (public list estimate, not a dealer quote).`);
+    return lines.join('\n');
   }
   function asCSV() {
     const cell = value => `"${String(value ?? '').replace(/"/g, '""')}"`;
-    const head = ['Space', 'Zone', 'Manufacturer', 'Product', 'Type', 'Quantity', 'Notes', 'Link'];
-    return [head, ...rows().map(r => [r.space, r.zone, r.maker, r.name, r.kind, r.qty, r.note, r.url])].map(line => line.map(cell).join(',')).join('\r\n');
+    const head = ['Space', 'Zone', 'Manufacturer', 'Product', 'Type', 'Quantity', 'Configuration reference', 'Options', 'Unit list (USD)', 'Extended list (USD)', 'Price source', 'Configured on', 'Notes', 'Link'];
+    return [head, ...rows().map(r => [r.space, r.zone, r.maker, r.name, r.kind, r.qty, r.ref, r.options, r.unit ?? '', r.ext ?? '', r.source, r.date, r.note, r.url])].map(line => line.map(cell).join(',')).join('\r\n');
   }
 
   // Interface: a floating button and a dialog.
@@ -109,6 +130,7 @@
     toastTimer = setTimeout(() => live.removeAttribute('data-show'), 2600);
   }
 
+  const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
   function render() {
     const total = items.reduce((sum, item) => sum + item.qty, 0);
     button.querySelector('b').textContent = total;
@@ -130,7 +152,7 @@
         const row = document.createElement('div');
         row.className = 'board-row';
         row.innerHTML = `<img src="${new URL(product.img, base).href}" alt="" loading="lazy" ${product.cutout ? 'data-cutout' : ''}>
-          <div class="board-info"><p>${product.maker} · ${item.zone || product.kind}</p><h4>${product.name}</h4>
+          <div class="board-info"><p>${product.maker} · ${item.zone || product.kind}</p><h4>${item.cfg ? esc(item.cfg.title) : product.name}</h4>${item.cfg ? `<p class="board-cfg"><code>${esc(item.cfg.spec)}</code><br>${esc(item.cfg.opts.slice(0, 6).map(([k, v]) => v).join(' · '))}<br>List ${money(item.cfg.unit)} each · <b>${money(item.cfg.unit * item.qty)}</b> · ${esc(item.cfg.pv)} · configured ${esc(item.cfg.at)} · <a href="${esc(item.cfg.link)}">Open configuration</a></p>` : ''}
           <input type="text" class="board-note" placeholder="Notes: finish, fabric, room…" aria-label="Notes for ${product.name}"></div>
           <div class="board-qty"><button type="button" aria-label="Fewer ${product.name}">−</button><input type="number" min="1" inputmode="numeric" aria-label="Quantity of ${product.name}"><button type="button" aria-label="More ${product.name}">+</button></div>
           <button type="button" class="board-remove" aria-label="Remove ${product.name}">✕</button>`;
@@ -186,7 +208,8 @@
   dialog.querySelector('.board-close').addEventListener('click', () => dialog.close());
   button.addEventListener('click', () => dialog.showModal());
 
-  window.calBoard = {add, has, open: () => dialog.showModal(), onChange: fn => listeners.add(fn), get items() { return items; }};
+  if (location.hash === '#project-board') setTimeout(() => dialog.showModal(), 0);
+  window.calBoard = {add, addConfigured, has, open: () => dialog.showModal(), onChange: fn => listeners.add(fn), get items() { return items; }};
   render();
   importShared();
 })();

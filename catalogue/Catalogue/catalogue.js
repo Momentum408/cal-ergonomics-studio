@@ -181,7 +181,7 @@ function showMode(model){
   live=model;
   $('#detail-orbit').hidden=!model;$('.photo-floor').hidden=model;$('#views').hidden=model;
   $('#live-mode').setAttribute('aria-pressed',String(model));$('#photos-mode').setAttribute('aria-pressed',String(!model));
-  $('#cad-note').textContent=model?(inspected.slug==='truly'?'Truly. visualization model built from OM\u2019s own 3D CAD. Every option, fabric and price comes from OM\u2019s configurator and 2026 list.':'OM CAD with illustrative finishes and fittings.'):'OM reference photography shows the pictured factory configuration.';if(model&&inspected.slug==='truly'&&chosenCodes(selection(inspected)).seatFabric==='COM')$('#cad-note').textContent+=' Seat shown in a neutral illustrative weave (COM, customer\u2019s own material).';
+  $('#cad-note').textContent=model?(inspected.slug==='truly'?'Truly. visualization model built from OM\u2019s own 3D CAD. Options, fabrics and prices are taken from OM\u2019s online configurator data and July 2026 price list; confirm codes on OM\u2019s order worksheet.':'OM CAD with illustrative finishes and fittings.'):'OM reference photography shows the pictured factory configuration.';if(model&&inspected.slug==='truly'&&chosenCodes(selection(inspected)).seatFabric==='COM')$('#cad-note').textContent+=' Seat shown in a neutral illustrative weave (COM, customer\u2019s own material).';
   $('#lift-demo').hidden=!(model&&inspected.slug==='truly');
   syncDesignFilm();
   if(model)mountModel($('#detail-orbit'),inspected);
@@ -192,7 +192,8 @@ function renderQuote(){
   const code=modelCode(inspected,selected),spec=nomenclature(inspected,selected),notes=conflicts(inspected,selected);
   $('#detail-title').textContent=inspected.name+' '+code;
   $('#spec-line').hidden=!spec;$('#spec-code').textContent=notes.length?'Not orderable: resolve the conflict below':'Configuration reference '+spec;$('#share-spec').hidden=!!notes.length;
-  $('#copy-spec').hidden=!!notes.length;$('#print-spec').hidden=!!notes.length;
+  $('#copy-spec').hidden=!!notes.length;$('#print-spec').hidden=!!notes.length;$('#request-quote').hidden=!!notes.length;$('#board-add').hidden=!!notes.length||!BOARD_IDS[inspected.slug];boardRooms();$('#request-quote').href=quoteMail(inspected);
+  $('#sticky-price').textContent=notes.length?'Not orderable: resolve the conflict':dollar.format(unit)+' each \u00b7 '+qty+(qty>1?' chairs \u00b7 ':' chair \u00b7 ')+dollar.format(unit*qty)+' list';
   $('#quote-bar-total').textContent=notes.length?'Not orderable':dollar.format(selected.reduce((s,o)=>s+o.upcharge,inspected.basePrice)*qty)+' list \u00b7 '+qty+(qty>1?' chairs':' chair');
   const lines=$('#quote-lines');lines.replaceChildren();
   function row(what,amount,part){const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=what;dd.textContent=amount;div.append(dt,dd);if(part!=null){const ed=document.createElement('button');ed.type='button';ed.className='edit-line';ed.textContent='Edit';ed.setAttribute('aria-label','Edit '+inspected.parts[part].label);ed.onclick=()=>{choosePart(part);const t=$('.part-tabs [data-part="'+part+'"]');$('.components').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});t?.focus({preventScroll:true});};dt.append(' ',ed);}lines.append(div);}
@@ -229,15 +230,62 @@ function specText(chair){
   lines.push('','LIST ESTIMATE',pad('Unit list')+dollar.format(unit),pad('Quantity')+qty,pad('Extended list')+dollar.format(unit*qty),'',chair.priceBasis,...(list.some(o=>o.code==='COM')?['Customer-supplied (COM) material and its handling are not included.']:[]),'Verify ordering codes against OM\u2019s order worksheet before ordering.','','Configuration link: '+shareURL(chair));
   return lines.join('\n');
 }
+// phone bottom bar follows the reader: customize first, then the estimate, then the dealer request
+const barModes={customize:'Customize options \u2193',estimate:'Review estimate \u2193',request:'Request dealer quote \u2192'};
+function setBarMode(m){const b=$('#quote-bar');if(b.dataset.mode===m)return;b.dataset.mode=m;$('#quote-bar-action').textContent=barModes[m];}
+function syncBar(){const H=innerHeight,c=$('.components').getBoundingClientRect().top,q=$('#quote-heading').getBoundingClientRect().top;
+  const d=document.querySelector('dialog[open]'),end=d&&d.scrollTop+d.clientHeight>=d.scrollHeight-4;setBarMode(q<H*.45||(end&&q<H*.8)?'request':c<H*.6?'estimate':'customize');}
+document.addEventListener('scroll',syncBar,{capture:true,passive:true});addEventListener('resize',syncBar);
 $('#quote-bar').onclick=()=>{
+  const mode=$('#quote-bar').dataset.mode;
+  if(mode==='request'){if(!$('#request-quote').hidden)location.href=$('#request-quote').href;return;}
+  if(mode==='customize'){const c=$('.components');c.style.scrollMarginTop=($('.inspect-heading').offsetHeight+8)+'px';c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});$('.part-tabs button')?.focus({preventScroll:true});return;}
   $('#quote-details').open=true;const h=$('#quote-heading');h.style.scrollMarginTop=($('.inspect-heading').offsetHeight+16)+'px';h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});h.focus({preventScroll:true});
 };
+function printHTML(chair){
+  const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+  const today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  return '<!doctype html><html><head><meta charset="utf-8"><title>'+esc(chair.name+' '+modelCode(chair,selection(chair))+' specification')+'</title><style>@page{size:letter;margin:.6in}body{font:10.5pt/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f2a24;margin:0}header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5pt solid #1f2a24;padding-bottom:6pt;margin-bottom:12pt}header b{font-size:14pt}header span{font-size:9pt;color:#555}pre{font:9.5pt/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;margin:0}footer{margin-top:14pt;padding-top:6pt;border-top:.75pt solid #999;font-size:8.5pt;color:#555}</style></head><body><header><b>Cal Ergonomics \u00b7 Specification &amp; list estimate</b><span>'+esc(today)+'</span></header><pre>'+esc(specText(chair))+'</pre><footer>Cal Ergonomics \u00b7 21730 Stevens Creek Blvd, Suite 103, Cupertino, CA 95014 \u00b7 (408) 253-0985 \u00b7 support@omcal.com. List estimate only, not a quotation.</footer></body></html>';
+}
+function quoteMail(chair){
+  const list=selection(chair),code=modelCode(chair,list),qty=configuration(chair).quantity;
+  const subject='Dealer quote request: '+chair.manufacturer+' '+chair.name+' '+code+' \u00d7 '+qty;
+  const body='Hello Cal Ergonomics,\n\nPlease quote the configuration below.\n\nProject / company:\nDelivery location:\nTimeline:\n\n'+specText(chair);
+  return 'mailto:support@omcal.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+}
+// Project board handoff: the configured chair (codes, quantity, prices, date, link) becomes its own board line.
+const BOARD_KEY='cal-project-board-v1',BOARD_IDS={truly:'truly'};
+function boardRooms(){
+  const sel=$('#board-space');if(sel.options.length||!window.calSpaces)return;
+  for(const [key,sp] of Object.entries(window.calSpaces)){const o=document.createElement('option');o.value=key;o.textContent=sp.name;sel.append(o);}
+  const none=document.createElement('option');none.value='';none.textContent='No room yet';sel.append(none);
+}
+function boardCfg(chair){
+  const list=selection(chair),unit=list.reduce((s,o)=>s+o.upcharge,chair.basePrice);
+  return {spec:nomenclature(chair,list),title:chair.name+' '+modelCode(chair,list),opts:list.map((o,i)=>o.applies===false?null:[chair.parts[i].label,optLabel(o,list)]).filter(Boolean),unit,pv:chair.priceVersion||'OM 2026 list pricing',at:new Date().toISOString().slice(0,10),link:shareURL(chair)};
+}
+function boardAdd(){
+  const id=BOARD_IDS[inspected.slug];if(!id)return;
+  let items=[];try{items=JSON.parse(localStorage.getItem(BOARD_KEY))||[];}catch{}
+  const space=$('#board-space').value,sp=window.calSpaces?.[space],zone=sp?.groups?.find(g=>(g.products||[]).includes(id))?.zone||'';
+  const cfg=boardCfg(inspected),qty=configuration(inspected).quantity;
+  const found=items.find(x=>x.id===id&&(x.space||'')===space&&x.cfg?.spec===cfg.spec);
+  if(found)found.qty+=qty;else items.push({id,space,zone,qty,note:'',cfg});
+  try{localStorage.setItem(BOARD_KEY,JSON.stringify(items));}catch{}
+  const st=$('#board-status');st.replaceChildren((found?'Added '+qty+' more to the existing line':'Added as a new line')+' \u00b7 ');
+  const a=document.createElement('a');a.href='../index.html#project-board';a.textContent='Open project board';st.append(a);
+}
+$('#board-add-btn').onclick=boardAdd;
+function turnView(target){
+  if(!viewer?.getYaw)return;const from=viewer.getYaw();if(from==null)return;
+  const d=((target-from)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;if(Math.abs(d)<.05)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){viewer.setYaw(target);return;}
+  const t0=performance.now(),step=now=>{const k=Math.min(1,(now-t0)/900),e=k<.5?2*k*k:1-(-2*k+2)**2/2;viewer.setYaw(from+d*e);if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);
+}
 $('#print-spec').onclick=()=>{
   const frame=document.createElement('iframe');frame.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';document.body.append(frame);
-  const doc=frame.contentDocument,pre=doc.createElement('pre'),h=doc.createElement('h1');
-  doc.title=inspected.name+' specification';h.textContent='Cal Ergonomics \u00b7 Specification & list estimate';pre.textContent=specText(inspected);
-  const st=doc.createElement('style');st.textContent='body{font:12pt/1.45 system-ui,sans-serif;margin:18mm}h1{font-size:15pt;margin:0 0 10pt}pre{font:inherit;white-space:pre-wrap}';
-  doc.head.append(st);doc.body.append(h,pre);frame.contentWindow.focus();frame.contentWindow.print();setTimeout(()=>frame.remove(),1000);
+  const doc=frame.contentDocument;doc.open();doc.write(printHTML(inspected));doc.close();
+  frame.contentWindow.focus();frame.contentWindow.print();setTimeout(()=>frame.remove(),1000);
 };
 $('#copy-spec').onclick=async e=>{
   try{await navigator.clipboard.writeText(specText(inspected));e.target.textContent='Copied';}catch{e.target.textContent='Copy failed';}
@@ -720,6 +768,9 @@ function chooseOption(index){
     else{near.append('('+fmt(unitWith(inspected,cfg.indices))+') ');}const u=document.createElement('button');u.type='button';u.className='undo-change';u.textContent='Undo';u.onclick=()=>{if(!undoState)return;cfg.indices.splice(0,cfg.indices.length,...undoState);undoState=null;near.hidden=true;$('#quote-change').hidden=true;persist(inspected);choosePart(partIndex);renderQuote();showMode(true);};near.append(u);}
   matchGuestFeet(inspected,partIndex,index);persist(inspected);
   describeSelection(configuration(inspected).indices[partIndex]);renderQuote();showMode(true);
+  const key=inspected.parts[partIndex].key,back=chosenCodes(selection(inspected)).back;
+  if(inspected.slug==='truly'&&(key==='back'||key==='backFabric')&&(back==='J'||back==='W'))setTimeout(()=>turnView(.51+2.55),60);
+  else if(inspected.slug==='truly'&&key==='back')setTimeout(()=>turnView(.51),60);
 }
 function choosePart(i) {
   partIndex=i;
@@ -778,7 +829,7 @@ function openInspector(chair,trigger) {
     spot.style.left=part.point[0]*100+'%';spot.style.top=part.point[1]*100+'%';
   });
   chair.views.forEach((label,i)=>button(label,()=>renderPhoto(i),views));
-  renderPhoto(0);choosePart(0);renderQuote();dialog.showModal();showMode(true);dialog.scrollTop=0;$('#close-detail').focus({preventScroll:true});
+  renderPhoto(0);choosePart(0);renderQuote();dialog.showModal();showMode(true);dialog.scrollTop=0;syncBar();$('#close-detail').focus({preventScroll:true});
 }
 $('#open-detail').onclick=e=>openInspector(collection[active],e.currentTarget);
 $('#close-detail').onclick=()=>dialog.close();

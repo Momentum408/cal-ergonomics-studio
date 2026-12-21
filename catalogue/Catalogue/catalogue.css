@@ -286,7 +286,7 @@ dialog{width:min(1170px,95vw);padding:0;max-height:92svh;background:var(--paper)
 }
 
 .choices.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px;max-height:300px;overflow:auto;padding-right:4px}.choices .swatch-head{grid-column:1/-1;margin:.5rem 0 0;font-size:.74rem;color:var(--muted)}.choices .swatch-head:first-child{margin-top:0}.choices button.swatch{padding:0;aspect-ratio:1;border-radius:4px;overflow:hidden;border:1px solid #b4bfb4}.choices button.swatch img{width:100%;height:100%;object-fit:cover;display:block}.choices button.swatch[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink);border-color:var(--ink)}.choices button.swatch:disabled{opacity:.25}.part-tabs button{padding:.38rem .7rem}#quote-warning{margin:.4rem 0 0;padding:.5rem .7rem;border-left:3px solid #b5542b;background:#f7ece4;font-size:.82rem}
-#spec-line{margin:.35rem 0 0;font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}#spec-code{font-family:ui-monospace,Menlo,monospace;font-size:.76rem;word-break:break-all}#copy-spec,#print-spec{border:1px solid var(--ink);background:none;border-radius:20px;padding:.22rem .7rem;font-size:.76rem}#option-search{width:100%;margin:0 0 .6rem;padding:.5rem .7rem;border:1px solid #b4bfb4;border-radius:6px;background:white;font:inherit;font-size:.85rem}#quote-change{margin:.4rem 0 0;padding:.5rem .7rem;border-left:3px solid #2f6b4f;background:#e6efe6;font-size:.82rem}#quote-total.void{text-decoration:line-through;opacity:.45}#quote-bar{display:none}@media(max-width:760px){#quote-bar{display:flex;position:sticky;bottom:0;z-index:5;justify-content:space-between;gap:1rem;padding:.8rem 1rem;background:var(--ink);color:white;text-decoration:none;font-size:.9rem;font-weight:600}}
+#spec-line{margin:.35rem 0 0;font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}#spec-code{font-family:ui-monospace,Menlo,monospace;font-size:.76rem;word-break:break-all}#copy-spec,#print-spec,#share-spec{border:1px solid var(--ink);background:none;border-radius:20px;padding:.22rem .7rem;font-size:.76rem}#option-search{width:100%;margin:0 0 .6rem;padding:.5rem .7rem;border:1px solid #b4bfb4;border-radius:6px;background:white;font:inherit;font-size:.85rem}#quote-change{margin:.4rem 0 0;padding:.5rem .7rem;border-left:3px solid #2f6b4f;background:#e6efe6;font-size:.82rem}#quote-total.void{text-decoration:line-through;opacity:.45}#quote-bar{display:none}@media(max-width:760px){#quote-bar{display:flex;position:sticky;bottom:0;z-index:5;justify-content:space-between;gap:1rem;padding:.8rem 1rem;background:var(--ink);color:white;text-decoration:none;font-size:.9rem;font-weight:600}}
 #quote-lines div{min-width:0}#quote-lines dt,#quote-lines dd{min-width:0;overflow-wrap:anywhere}
 #quote-lines dd{white-space:normal;text-align:right}
 
@@ -312,3 +312,12 @@ dialog{width:min(1170px,95vw);padding:0;max-height:92svh;background:var(--paper)
 .choices details.unavailable{grid-column:1/-1;flex-basis:100%;width:100%;margin-top:10px;display:contents}
 .choices details.unavailable:not([open]){display:block}
 .choices details.unavailable>summary{grid-column:1/-1;cursor:pointer;font-size:12px;color:#565d53;padding:6px 0}
+#request-quote{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:20px;padding:.22rem .8rem;font-size:.76rem;text-decoration:none}
+#sticky-price{position:sticky;top:0;z-index:4;margin:0 0 .6rem;padding:.45rem .7rem;background:#f4f6f1;border:1px solid #d6ddd3;border-radius:6px;font-size:.82rem;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:760px){#sticky-price{display:none}}
+#board-add{flex-basis:100%;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:.76rem;margin-top:.2rem}
+#board-space{font:inherit;padding:.15rem .3rem;border:1px solid #b4bfb4;border-radius:6px;background:#fff}
+#board-add-btn{border:1px solid var(--ink);background:none;border-radius:20px;padding:.22rem .7rem;font-size:.76rem}
+#board-status a{color:inherit}
+#board-add{margin-top:.9rem;padding-top:.7rem;border-top:1px solid #d6ddd3}
+@media(max-width:760px){#spec-line #request-quote{display:none}}
