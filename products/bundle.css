@@ -907,6 +907,74 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,
 }
 @media (max-width:700px){.sc-progress{display:flex!important;font-size:.9rem}.sc-jump{max-width:none}}
 @media (min-width:901px){.sc-item img{max-height:calc(100svh - var(--hdr,4rem) - 15rem)!important;max-width:60%!important}}
+/* Astra UX round 5: one disclosure component, selection states, compact controls */
+.fit-feats>summary,.fold>summary,details.mdesc>summary,.mrow>summary,.opt-group>summary,.qa>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:44px;cursor:pointer;font-weight:550}
+.fit-feats>summary::-webkit-details-marker,.fold>summary::-webkit-details-marker,details.mdesc>summary::-webkit-details-marker,.mrow>summary::-webkit-details-marker,.opt-group>summary::-webkit-details-marker{display:none}
+.fit-feats>summary::after,.fold>summary::after,details.mdesc>summary::after,.mrow>summary::after,.opt-group>summary::after,.qa>summary::after{content:"+";font-size:1.25rem;font-weight:400;line-height:1;color:var(--ink);margin:0;padding:0}
+.fit-feats[open]>summary::after,.fold[open]>summary::after,details.mdesc[open]>summary::after,.mrow[open]>summary::after,.opt-group[open]>summary::after,.qa[open]>summary::after{content:"\2212"}
+.mrow>summary,details.mdesc>summary{display:flex;font-size:.95rem;border-top:1px solid var(--line)}
+.fit-feats{border-top:1px solid var(--line);grid-column:1/-1}
+.fit-feats>summary{font-size:.95rem}
+.swatch small,.swatch span small{display:block;font-size:.8rem;color:var(--muted);font-weight:500;letter-spacing:.02em}
+@media (min-width:901px){.opt-images .swatches,#models .swatches{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:700px){.opt-images .swatches,#models .swatches{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sample-note{display:flex;flex-wrap:wrap;gap:.2rem .5rem;align-items:center}
+.doc-group h3 small{font-weight:500;color:var(--muted);font-size:.8rem}
+.doc-more{background:var(--soft)}
+/* model selection: a mark, not a focus ring */
+.model.sel{outline:0;border-color:var(--ink);box-shadow:inset 3px 0 0 var(--ink)}
+.model.sel .model-name::after{content:"✓ Selected";display:inline-block;margin-left:.6rem;padding:.1rem .5rem;border-radius:999px;background:var(--ink);color:#fff;font:600 .75rem/1.5 "DM Sans",Arial,sans-serif;vertical-align:middle}
+.dims dt{text-transform:none!important;letter-spacing:0!important}
+/* builder */
+.bld-model{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;padding:.7rem 1rem;border:1px solid var(--line);border-radius:.6rem;background:#fff;margin-bottom:1rem}
+.bld-model p{margin:0}.bld-model strong{font-size:1.05rem}
+.bld-change>summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;list-style:none}
+.bld-change>summary::-webkit-details-marker{display:none}
+.bld-change[open]{flex-basis:100%}.bld-change select{width:100%;min-height:44px;margin-top:.3rem}
+.bld-model [data-saved]{flex-basis:100%;margin:0}
+.bld-group legend{text-transform:none!important;letter-spacing:0!important;font-size:1rem!important;font-weight:600;color:var(--ink)!important}
+.opt-std{border:1px dashed var(--line)!important;background:transparent!important;min-height:44px;padding:.3rem .8rem!important;width:auto!important;justify-self:start}
+.opt-row-std{display:flex!important}
+.opt-std .opt-name{font-size:.9rem;color:var(--muted)}
+.opt-std.on{border-style:solid!important;border-color:var(--ink)!important}
+.opt-std.on .opt-name{color:var(--ink)}
+.bld-group .opt-row:not(.opt-row-std){display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr));gap:.5rem}
+.opt .opt-name{font-size:.85rem;line-height:1.3}
+/* hero shortcuts: one 2-column grid on phones, Share & print as a lighter 4th cell */
+@media (max-width:700px){
+ .hero-tools{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+ .hero-tools .pp-short{display:contents}
+ .hero-tools .more-menu{grid-column:auto}
+ .hero-tools .more-menu>summary{width:100%;min-height:44px;justify-content:center;border:1px dashed #9aa79d;border-radius:999px;display:flex;align-items:center}
+ .pp-hero-media{margin-bottom:0}
+ .stage-tabs,.gal-tabs{margin-top:.4rem}
+}
+.hero-tools .more-menu>summary{color:var(--ink)}
+/* library controls */
+.lib-tools{display:flex;gap:.5rem;align-items:center}
+.lib-tools .cmp-toggle,.lib-tools .sort select{min-height:44px;border:1px solid #9aa79d;border-radius:.4rem;background:#fff;padding:.4rem .8rem;font:inherit;font-size:.92rem;color:var(--ink)}
+.lib-tools .cmp-toggle[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (max-width:700px){
+ .lib .lib-head{margin:.2rem 0 .4rem!important;padding:0!important}
+ .lib .lib-head h1{font-size:2.1rem;margin:0}
+ .lib .filters{grid-template-columns:minmax(0,1fr) auto!important;padding:.5rem 0!important;gap:.5rem!important;position:static}
+ .lib .filters .f-search{grid-column:1/-1}
+ .lib .filters .f-search>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .lib .filters .f-more{grid-column:1/-1!important}
+ .lib-bar{flex-wrap:nowrap}
+}
+/* maker header */
+.lib-head .mk-id{display:grid;gap:.2rem}
+.lib-head .mk-id h1,.lib-head .mk-id p{margin:0}
+@media (min-width:901px){main.lib>.lib-head:has(.mk-id){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem}main.lib>.lib-head .hero-actions{margin:0}}
+@media (max-width:700px){.lib-head .hero-actions{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}}
+.lib-head h1 .count,h1 .count{font-family:"DM Sans",Arial,sans-serif;font-size:1rem;font-weight:600;color:var(--muted);vertical-align:middle}
+/* scroll catalogue */
+.sc-name,.sc-title{text-wrap:balance}
+.sc-arrows button{border:1.5px solid var(--ink)!important;color:var(--ink);font-weight:700;font-size:1.1rem;background:#fff;border-radius:999px}
+.sc-arrows{margin-left:0!important}
+.sc-item img{padding:3%}
+@media (max-width:700px){.stage-tools .stage-full{display:inline-flex!important;font-size:0;width:44px;height:44px;padding:0;justify-content:center}.stage-tools .stage-full span{font-size:1.2rem}}
 
 /* spaces/space-room.css: project board only */
 /* Project board */

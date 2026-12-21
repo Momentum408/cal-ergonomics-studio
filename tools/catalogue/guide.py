@@ -233,7 +233,7 @@ G = [
  ('sw-conference','surfaceworks','Conference & executive tables','Tables',['corporate','government'],
   'Boardrooms, meeting rooms and executive offices.',
   'Choose SurfaceWorks conference tables for concealed cable management.',
-  'Plan power and data connections before choosing dimensions.'),
+  'Confirm power and data locations before sizing.'),
  ('sw-media','surfaceworks','Media & collaboration tables','Tables',['corporate','education'],
   'Teams that share one screen around a table.',
   'Choose Rapport and Miles media tables with monitor mounts and technology troughs.',

@@ -342,6 +342,8 @@
     return out;
   }
   function render() {
+    const hs = document.querySelector('[data-model-select]');
+    if (hs && [...hs.options].some(o => o.value === model.code) && hs.value !== model.code) { hs.value = model.code; const c = [...document.querySelectorAll('[data-model-chip]')].find(x => x.dataset.modelChip === model.code); if (c) c.click(); }
     document.querySelectorAll('[data-pick]').forEach(b => b.closest('.model')?.classList.toggle('sel', b.dataset.pick === model.code));
     const groupsView = view(model.options);
     if (fam.fabrics && model.fab && model.fab.length) groupsView.push({group: 'Fabric', fabric: true, options: model.fab.map(i => fabOpt(fam.fabrics[i]))});
@@ -377,7 +379,7 @@
     const dims = model.dims.filter(([k]) => /height|width|seat|back|depth/i.test(k)).slice(0, 5);
     host.innerHTML = `
       <div class="bld-fields">
-        <label for="bld-model">Model<select id="bld-model">${modelOpts}</select></label>
+        <div class="bld-model" id="bld-current" tabindex="-1"><p><span class="vh">Configuring </span><strong>${esc(model.label || model.code)}</strong></p><details class="bld-change"><summary>Change</summary><label for="bld-model" class="vh">Model</label><select id="bld-model">${modelOpts}</select></details><p class="fine" data-saved hidden>✓ Saved on this device</p></div>
         ${groups || '<p class="muted">OM lists no separate options for this model. Fabric and finish are chosen with your rep.</p>'}
       </div>
       <div class="bld-out" aria-live="polite">
@@ -406,10 +408,10 @@
     try { localStorage.setItem(KEY, JSON.stringify({model: model.code, opts, qty})); } catch {}
   }
   host.addEventListener('change', e => {
-    if (e.target.id === 'bld-model') { model = find(e.target.value); render(); return; }
+    if (e.target.id === 'bld-model') { model = find(e.target.value); render(); document.getElementById('bld-current').focus(); return; }
     if (e.target.id === 'bld-qty') { qty = Math.max(1, Math.min(999, +e.target.value || 1)); save(); return; }
     const g = e.target.dataset.group;
-    if (g) { if (e.target.value) opts[g] = e.target.value; else delete opts[g]; render(); host.querySelector(`[data-group="${CSS.escape(g)}"]:checked`)?.focus({preventScroll: true}); }
+    if (g) { if (e.target.value) opts[g] = e.target.value; else delete opts[g]; render(); host.querySelector('[data-saved]').hidden = false; host.querySelector(`[data-group="${CSS.escape(g)}"]:checked`)?.focus({preventScroll: true}); }
   });
   host.addEventListener('click', e => {
     const fg = e.target.closest('[data-fgrade]');
@@ -438,9 +440,10 @@
     if (!p) return;
     model = find(p.dataset.pick); opts = {}; render();
     document.getElementById('builder').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-    document.getElementById('bld-model').focus({preventScroll: true});
+    document.getElementById('bld-current').focus({preventScroll: true});
   });
   function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); }
+  document.addEventListener('change', e => { const hs = e.target.closest('[data-model-select]'); if (hs && hs.value !== model.code && models.some(m => m.code === hs.value)) { model = find(hs.value); opts = {}; render(); } });
   render();
   }
 })();
