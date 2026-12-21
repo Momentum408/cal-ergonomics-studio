@@ -182,7 +182,7 @@ const spaces = {
     drawerNote:'Confirm worktop size and material, equipment loads, electrical requirements and ESD provisions (worksurface, grounding, seating) for the selected configuration with your Cal Ergonomics rep.',
     headline:'Engineered for precision and <em>discovery.</em>',
     blurb:'Erfi technical workbenches and coordinated lab seating for electronics, R&D and ESD-controlled environments.',
-    image:'../assets/labs-room.webp?v=3', occupied:'../assets/labs-room-people.webp?v=3', width:1920, height:1072,
+    image:'../assets/labs-room.webp?v=3', occupied:'../assets/labs-room-people.webp?v=4', width:1920, height:1072,
     alt:'A full-width electronics lab: two rows of grey height-adjustable benches with shelves, test devices and power rails, black and orange lab stools, and blue-pedestal workstations by the windows. An orange lab stool at a grey height-adjustable bench with a monitor arm, overhead shelf with lab devices and LED light, and a row of workstations with blue drawer pedestals by the windows.',
     film:{
       video:'../assets/labs-film.mp4?v=2', poster:'../assets/labs-room.webp?v=3', focusX:.6,
