@@ -44,6 +44,8 @@ const products = {
   'ginny': {maker:'OM Seating', name:'Ginny', kind:'Guest & collaborative seating', img:img('ginny'), url:om('ginny'), cutout:true,
     text:'A versatile seating collection pairing inviting design with ergonomic support.', use:'Guest seating in offices and consult rooms', when:'You want one family for guest and collaborative seating'},
   // Flexxform
+  'ff-sol': {maker:'Flexxform', name:'Sol (SOL248)', kind:'Modular lounge', img:img('ff-sol'), url:'https://www.flexxform.co/products/sol',
+    text:'Armless two-seat lounge module that combines with corner and ottoman modules from the Sol family.', use:'Reception and breakout lounges', when:'A lounge needs to reconfigure as modules rather than fixed sofas'},
   'ff-lounge': {maker:'Flexxform', name:'Lounge seating', kind:'Lounge & guest', img:img('ff-lounge'), url:maker('flexxform'),
     text:'Armchairs, love seats and sofas with cleanable tight seams, tablet arms and moisture barriers.', use:'Waiting rooms and lobbies: armchairs, love seats, sofas', when:'Seats need cleanable seams, moisture barriers or tablet arms'},
   'ff-modular': {maker:'Flexxform', name:'Modular seating', kind:'Modular lounge', img:img('ff-modular'), url:maker('flexxform'),
@@ -250,12 +252,13 @@ const spaces = {
     blurb:'Task seating, workstations, booths, lounge and acoustics for technology offices.',
     drawerNote:'The office is illustrative and shows typical applications. The products listed are real options; confirm models, finishes and lead times with your Cal Ergonomics rep.',
     groups:[
-      {zone:'Open office', label:'Task chairs', maker:'OM Seating', products:['truly'], related:{title:'Other task seating', products:['om5-evolved']}},
-      {zone:'Open office', label:'Cubicles & workstations', maker:'Sunline', products:['sun-signature'], related:{title:'Coordinate with', products:['mw-desk']}},
-      {zone:'Focus & meeting', label:'Privacy booths', maker:'Sunline', products:['sun-booth'], related:{title:'Glass enclosures', products:['sun-glass']}},
-      {zone:'Lounge & social', label:'Lounge seating', maker:'Flexxform', products:['ff-lounge'], related:{title:'Related lounge pieces', products:['ff-modular','ff-ottomans']}},
-      {zone:'Lounge & social', label:'Tables', maker:'Simii', products:['si-cafe'], related:{title:'Lounge tables', products:['ff-tables']}},
-      {zone:'Acoustics', label:'Ceiling baffles, cloud & wall panels', maker:'MergeWorks', products:['mw-baffles','mw-wall']}
+      {id:'chair', zone:'Open office', label:'Task chairs', maker:'OM Seating', products:['truly'], related:{title:'Other task seating', products:['om5-evolved']}},
+      {id:'cubicle', zone:'Open office', label:'Cubicles & workstations', maker:'Sunline', products:['sun-signature'], related:{title:'Coordinate with', products:['mw-desk']}},
+      {id:'pod', zone:'Focus & meeting', label:'Privacy booths', maker:'Sunline', products:['sun-booth'], related:{title:'Glass enclosures', products:['sun-glass']}},
+      {id:'lounge', zone:'Lounge & social', label:'Lounge seating', maker:'Flexxform', products:['ff-sol'], related:{title:'Related lounge pieces', products:['ff-modular','ff-lounge','ff-ottomans']}},
+      {id:'table', zone:'Lounge & social', label:'Tables', maker:'Simii', products:['si-cafe'], related:{title:'Lounge tables', products:['ff-tables']}},
+      {id:'acoustic', zone:'Acoustics', label:'Ceiling baffles & cloud', maker:'MergeWorks', products:['mw-baffles'], related:{title:'Coordinate with', products:['mw-wall']}},
+      {id:'acoustic-wall', zone:'Acoustics', label:'Acoustic wall panels', maker:'MergeWorks', products:['mw-wall']}
     ]
   },
   esd: {
