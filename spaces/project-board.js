@@ -127,7 +127,7 @@
   dialog.className = 'board';
   dialog.setAttribute('aria-labelledby', 'board-title');
   dialog.innerHTML = `
-    <div class="board-head"><div><p>Your shortlist</p><h2 id="board-title">Project board</h2></div><button type="button" class="board-close">Close</button></div>
+    <div class="board-head"><div><p>Saved in this browser · share it with a link</p><h2 id="board-title">Project board</h2></div><button type="button" class="board-close">Close</button></div>
     <label class="board-project">Project name <input type="text" placeholder="e.g. Valley Clinic, 2nd floor" autocomplete="off"></label>
     <div class="board-list"></div>
     <div class="board-summary" aria-live="polite"></div>
@@ -181,7 +181,7 @@
       (t.priced.length ? '<p class="board-fine">Public list estimate from manufacturer list prices, not a dealer quote.</p>' : '') : '';
     const bySpace = new Map();
     for (const item of items) {
-      const name = spaces[item.space] ? spaces[item.space].name : 'Other';
+      const name = spaces[item.space] ? spaces[item.space].name : 'No room yet';
       if (!bySpace.has(name)) bySpace.set(name, []);
       bySpace.get(name).push(item);
     }

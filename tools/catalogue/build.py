@@ -448,7 +448,7 @@ def foot(depth, scripts=''):
   </footer>
   <script src="{up}spaces/space-data.js?v=p2" defer></script>
   <script src="{up}products/catalog-data.js?v=1" defer></script>
-  <script src="{up}spaces/project-board.js?v=r17" defer></script>
+  <script src="{up}spaces/project-board.js?v=r18" defer></script>
   <script src="{up}products/site-nav.js?v=1" defer></script>
 {scripts}</body>
 </html>
@@ -599,7 +599,8 @@ def build(args):
     sr = open(os.path.join(ROOT, 'spaces', 'space-room.css'), encoding='utf-8').read()
     a = sr.index('/* Project board */')
     b = sr.index('\n}\n', sr.index('.board-fab:not([data-filled]) b::before')) + 3
-    extra = [ln for ln in sr.splitlines() if ln.startswith(('.board-close', '.sr-drawer-close,.board-close', '.board-fab{transition', '.board-cfg'))]
+    # later board rules (titles, prices, summary, configured lines) are one-line rules further down the file
+    extra = [ln for ln in sr[b:].splitlines() if 'board' in ln and ln.count('{') == ln.count('}') and ln.count('{') > 0]
     css += '/* spaces/space-room.css: project board only */\n' + sr[a:b] + '\n' + '\n'.join(extra) + '\n'
     CSS_V = hashlib.md5(css.encode()).hexdigest()[:8]
     with open(os.path.join(ROOT, 'products', 'bundle.css'), 'w', encoding='utf-8') as fh:
