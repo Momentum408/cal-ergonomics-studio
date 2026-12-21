@@ -1111,6 +1111,10 @@ main.lib,main.sc-ix{padding-bottom:2.5rem!important}
 .bld-group .opt .opt-name{display:inline}
 .sticky-buy.in-bld>div{display:none!important}
 .model.sel [data-pick]{display:inline-flex!important}
+.sel-state{gap:.9rem;flex-wrap:wrap}
+.sel-state [data-view-photo]{min-height:44px}
+.model-links .textlink{padding:.4rem .2rem;margin-right:.6rem}
+@media (max-width:700px){.model .dims div{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap}.model .dims dt{min-width:0}}
 
 /* spaces/space-room.css: project board only */
 /* Project board */

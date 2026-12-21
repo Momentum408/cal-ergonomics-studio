@@ -996,7 +996,8 @@ def family_page(f, fams):
         facts.append(('Certifications', ', '.join(c.replace(' ', '\u00a0') if len(c) < 18 else c for c in f['certs'])))
     if any(x['type'] in ('CAD', 'Revit') for x in f['downloads']):
         pass
-    facts.insert(0, ('Best for', f['need'].rstrip('.')))
+    if not (_words(f['need']) & _words(re.sub(r'[®™]', '', f['name']))):
+        facts.insert(0, ('Best for', f['need'].rstrip('.')))
     if not overlaps(benefit(f['choose']), LEDES.get(f['id']) or ''):
         facts.insert(1, ('Key benefit', benefit(f['choose']).rstrip('.')))
     facts_html = ''.join(f'<div><dt>{esc(x[0])}</dt><dd>{f"<a href={chr(34)}{x[2]}{chr(34)}>{x[1]}</a>" if len(x) > 2 else esc(x[1])}</dd></div>' for x in facts)
@@ -1072,7 +1073,7 @@ def family_page(f, fams):
     <section class="related recent" aria-labelledby="recent-title" data-recent hidden><h2 id="recent-title">Recently viewed</h2><ul class="grid" data-recent-list></ul></section>
   </main>
   <aside aria-label="Quick actions" class="sticky-buy{' has-cfg' if om else ''}" data-sticky hidden>
-    <div><p>{esc(f["maker"])} · {esc(f["name"])}</p><strong data-sticky-model>{esc(first_model_label(f) or f["name"])}</strong></div>
+    <div><p>{esc(f["maker"])} · {esc(f["name"])}</p><strong data-sticky-model>{esc(("Selected: " + first_model_label(f)) if first_model_label(f) else f["name"])}</strong></div>
     {'<a class="btn sticky-cfg" href="#builder" data-cfg-name>Configure</a>' if om else ''}<button class="btn{' ghost' if om else ''}" type="button" data-add="{esc(f["id"])}"><span class="lg">Save to board</span><span class="sm">Save</span></button>
     <a class="btn ghost" href="mailto:support@omcal.com?subject={esc('Quote request: ' + f['maker'] + ' ' + f['name'])}" data-quote><span class="lg">Request quote</span><span class="sm">Quote</span></a>
   </aside>
@@ -1096,7 +1097,7 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=22" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=23" defer></script>\n')
 
 
 DIM_LABEL = {'com': 'Customer’s own material (COM)', 'travel range (ht.)': 'Seat-height adjustment', 'travel range': 'Seat-height adjustment'}
@@ -1123,10 +1124,15 @@ def first_model_label(f):
     return om_name(ms[0]) if ms[0].get('code') else ms[0].get('name', '')
 
 
-def om_title(m, shared=()):
+def om_title(m, shared=(), grouped=False):
     n = om_name(m)
     if ' — ' in n:
         code, d = n.split(' — ', 1)
+        if grouped:
+            norm = lambda t: re.sub(r'[^a-z]', '', t.lower())
+            if norm(d) == norm(m.get('group') or ''):
+                return f'{esc(code)}<span class="vh"> — {esc(d)}</span>'
+            return f'{esc(code)}<small class="mcode">{esc(d[:1].upper() + d[1:])}</small>'
         lab = code
         return f'{esc(d[:1].upper() + d[1:])}<small class="mcode">{esc(lab)}</small>'
     return esc(n)
@@ -1146,6 +1152,10 @@ def om_name(m):
 
 def om_models(f):
     _codes = [om_name(m).split(' — ')[0] for m in f['models']]
+    _g = {}
+    for m in f['models']:
+        _g.setdefault(m['group'], []).append(m)
+    grouped = len(_g) > 1 and any(len(v) > 1 for v in _g.values()) and len(set(_codes)) == len(_codes)
     shared = {c for c in _codes if _codes.count(c) > 1}
     ip = os.path.join(ROOT, 'products', f['id'], '3d', 'index.json')
     dp = os.path.join(ROOT, 'products', f['id'], 'dims', 'index.json')
@@ -1180,9 +1190,9 @@ def om_models(f):
             more_dims = f'<details class="mdesc"><summary>Details</summary><dl class="dims">{"".join(row(a, b) for a, b in rest)}</dl></details>' if rest else ''
             items.append(f'''<li class="model" id="m-{esc(slug(m['code']))}">
           <div class="model-img">{img_tag(m['img'], f"{f['maker']} {f['name']} {m['code']}", 'm-img', '(max-width:700px) 40vw, 14rem')}</div>
-          <div class="model-text"><h3 class="model-name">{om_title(m, shared)}</h3><dl class="dims">{dims}</dl>{more_dims}
+          <div class="model-text"><h3 class="model-name">{om_title(m, shared, grouped)}</h3><dl class="dims">{dims}</dl>{more_dims}
           <p class="model-links"><button class="btn small ghost" type="button" data-pick="{esc(m['code'])}" aria-label="Select &amp; configure {esc(om_name(m))}">Select &amp; configure</button><span class="sel-state" aria-hidden="true">✓ Selected</span>{f'<button class="textlink" type="button" data-dims="dims/{esc(gd[m["code"]]["file"])}" data-code="{esc(m["code"])}">Dimension drawing</button>' if m['code'] in gd else ''}{f'<button class="textlink" type="button" data-3d data-code="{esc(m["code"])}">View in 3D</button>' if m['code'] in g3 else ''}</p></div></li>''')
-        tabs.append(f'<h3>{esc(g)} <span class="count">{len(ms)}</span></h3><ul class="models">{"".join(items)}</ul>')
+        tabs.append(f'<h3>{esc(re.sub(r"(?i)\b(mid|high|low)back\b", lambda x: x.group(1).capitalize() + "-back", g))} <span class="count">({len(ms)})</span></h3><ul class="models">{"".join(items)}</ul>')
     first = f['models'][0]
     fabrics = ''
     if first.get('fabrics'):
@@ -1192,8 +1202,8 @@ def om_models(f):
     return f'''<section class="block" id="models" aria-labelledby="models-title">
       <div class="block-head"><h2 id="models-title">Models &amp; specs <span class="count">({len(f['models'])})</span></h2>
       <div class="units" role="group" aria-label="Units"><button type="button" aria-pressed="true" data-unit="in">in</button><button type="button" aria-pressed="false" data-unit="cm">cm</button></div></div>
-      {''.join(tabs) if len(groups) > 1 and any(len(v) > 1 for v in groups.values()) else '<ul class="models">' + ''.join(t.split('<ul class="models">', 1)[1].rsplit('</ul>', 1)[0] for t in tabs) + '</ul>'}
       {f'<details class="fold cmp-specs"><summary>Compare specs <span class="count">({len(cmp_rows)})</span></summary><div class="cmp-wrap"><table class="cmp-table"><caption class="vh">{esc(f["name"])} model dimensions</caption><thead><tr><th scope="col">Model</th><th scope="col">Width</th><th scope="col">Depth</th><th scope="col">Height</th><th scope="col">Seat height</th></tr></thead><tbody>{"".join(cmp_rows)}</tbody></table></div></details>' if len(cmp_rows) > 2 else ''}
+      {''.join(tabs) if len(groups) > 1 and any(len(v) > 1 for v in groups.values()) else '<ul class="models">' + ''.join(t.split('<ul class="models">', 1)[1].rsplit('</ul>', 1)[0] for t in tabs) + '</ul>'}
       {fabrics}
     </section>
     <section class="block builder" id="builder" aria-labelledby="builder-title">
@@ -1241,7 +1251,7 @@ def option_images(f):
         out += f'<details class="opt-group"{" open" if not opened else ""}><summary><{hx}>{esc(gname)} <span class="count">({len(g["items"])})</span></{hx}></summary>{note}<ul class="swatches">{lis}</ul>{more}</details>'
         opened = True
     if out:
-        out = f'<section class="block opt-images" id="finishes" aria-labelledby="fin-title"><h2 id="fin-title">Finishes &amp; options</h2>{'<label class="fin-find"><span>Find a finish</span><input type="search" data-fin-find placeholder="Name or code" autocomplete="off"></label><p class="fine" data-fin-msg aria-live="polite"></p>' if sum(len(g['items']) for g in groups) > 30 else ''}<p class="fine">Colors vary by screen. <a class="textlink" href="mailto:support@omcal.com?subject={esc("Sample request: " + f["maker"] + " " + f["name"])}">Request samples</a></p>{out}</section>'
+        out = f'<section class="block opt-images" id="finishes" aria-labelledby="fin-title"><h2 id="fin-title">Finishes &amp; options <span class="count">({sum(len(g["items"]) for g in groups)})</span></h2>{'<label class="fin-find"><span>Find a finish</span><input type="search" data-fin-find placeholder="Name or code" autocomplete="off"></label><p class="fine" data-fin-msg aria-live="polite"></p>' if sum(len(g['items']) for g in groups) > 30 else ''}<p class="fine">Colors vary by screen. <a class="textlink" href="mailto:support@omcal.com?subject={esc("Sample request: " + f["maker"] + " " + f["name"])}">Request samples</a></p>{out}</section>'
     return out
 
 
@@ -1326,9 +1336,9 @@ def other_models(f):
         items.append(f'''<li class="model" id="m-{esc(slug(m['name']))}">
           <div class="model-img">{img_tag(m['img'], f"{f['maker']} {m['name']}", 'm-img', '(max-width:700px) 40vw, 14rem')}</div>
           <div class="model-text"><h3 class="model-name">{short_title(m['name'], sfx)}</h3>{f'<dl class="dims key">{"".join(chr(60) + "div>" + chr(60) + "dt>" + esc(a) + chr(60) + "/dt>" + chr(60) + "dd data-dim=" + chr(34) + esc(b) + chr(34) + ">" + esc(b) + chr(60) + "/dd>" + chr(60) + "/div>" for a, b in m["specs"][:2])}</dl>' if m['specs'] else ''}
-          <details class="mrow"><summary>Details</summary>
+          <details class="mrow"><summary>About this model</summary>
           {f'<p>{esc(desc)}</p>' if desc else ''}{f'<dl class="dims">{specs}</dl>' if specs else ''}{fin}{variants}
-          <p class="model-links">{'' if f['id'] in UNIT else f'<button class="textlink" type="button" data-add="{esc(f["id"])}" data-model="{esc(m["name"])}">Save {esc(m["name"])} to board</button>'}<a class="textlink" href="{esc(m['url'])}" rel="noopener" target="_blank">Manufacturer specs<span class="vh"> for {esc(m['name'])} (opens on {esc(host(m['url']))})</span> ↗</a></p></details>{f'<button class="btn small ghost mpick" type="button" data-select-model="{esc(m["name"])}" aria-label="Select model: {esc(m["name"])}">Select model</button><span class="sel-state" aria-hidden="true">✓ Selected</span>' if len(f['models']) > 1 and f['id'] not in UNIT else ''}</div></li>''')
+          <p class="model-links">{'' if f['id'] in UNIT else f'<button class="textlink" type="button" data-add="{esc(f["id"])}" data-model="{esc(m["name"])}">Save {esc(m["name"])} to board</button>'}<a class="textlink" href="{esc(m['url'])}" rel="noopener" target="_blank">Manufacturer specs<span class="vh"> for {esc(m['name'])} (opens on {esc(host(m['url']))})</span> ↗</a></p></details>{f'<button class="btn small ghost mpick" type="button" data-select-model="{esc(m["name"])}" aria-label="Select model: {esc(m["name"])}">Select model</button><span class="sel-state"><span aria-hidden="true">✓ Selected</span><button type="button" class="textlink" data-view-photo>View photo <span aria-hidden="true">↑</span></button></span>' if len(f['models']) > 1 and f['id'] not in UNIT else ''}</div></li>''')
     return f'''<section class="block" id="models" aria-labelledby="models-title">
       <div class="block-head"><h2 id="models-title">{'Models &amp; specs' if any(m['specs'] for m in f['models']) else 'Models'} <span class="count">({len(f['models'])})</span></h2>
       {'<div class="units" role="group" aria-label="Units"><button type="button" aria-pressed="true" data-unit="in">in</button><button type="button" aria-pressed="false" data-unit="cm">cm</button></div>' if any(m['specs'] for m in f['models']) else ''}</div>

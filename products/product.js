@@ -124,7 +124,7 @@
     document.querySelectorAll('.hero-actions [data-add], .sticky-buy [data-add]').forEach(b => { b.dataset.model = code; });
     const sm = document.querySelector('[data-sticky-model]');
     const cn = document.querySelector('[data-cfg-name]');
-    if (sm) { const o = [...(document.querySelector('[data-model-select]')?.options || [])].find(x => x.value === code); sm.textContent = o ? o.textContent : code; if (cn) cn.setAttribute('aria-label', 'Configure ' + sm.textContent); }
+    if (sm) { const o = [...(document.querySelector('[data-model-select]')?.options || [])].find(x => x.value === code); sm.textContent = 'Selected: ' + (o ? o.textContent : code); if (cn) cn.setAttribute('aria-label', 'Configure ' + sm.textContent.replace(/^Selected: /, '')); }
   });
 
   // model selector drives the (hidden) chips; section jump menu on phones
@@ -504,3 +504,11 @@
   if (!sel || !sb || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(([en]) => sb.classList.toggle('sel-vis', en.isIntersecting)).observe(sel);
 })();
+
+// selected card: jump back to the synced photo without moving away on selection
+document.addEventListener('click', e => {
+  const v = e.target.closest('[data-view-photo]');
+  if (!v) return;
+  const st = document.querySelector('[data-stage]');
+  if (st) { st.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'}); st.setAttribute('tabindex', '-1'); st.focus({preventScroll: true}); }
+});
