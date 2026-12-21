@@ -23,14 +23,14 @@ const products = {
     text:'The flagship task chair: six polyback colors, four controls, three seat sizes.'},
   'om5-active': {maker:'OM Seating', name:'OM5 Active®', kind:'Active-learning seating', img:img('om5-active'), url:om('om5-active'), cat:'catalogue/index.html#om5active/inspect', cutout:true,
     text:'Active-learning seating that nests, stacks and repositions for rooms that change layout daily.'},
-  'affirm': {maker:'OM Seating', name:'Affirm', kind:'Task seating', img:img('affirm'), url:om('affirm'), cutout:true,
-    text:'A streamlined ergonomic task chair with proven support and exceptional value.'},
+  'affirm': {maker:'OM Seating', name:'Affirm', kind:'General task seating', img:img('affirm'), url:om('affirm'), cutout:true,
+    text:'General-use ergonomic task chair for admin and reception desks, not rated for 24/7 use.'},
   'pt-paramount': {maker:'OM Seating', name:'PT Paramount', kind:'Executive seating', img:img('pt-paramount'), url:om('pt-paramount'), cutout:true,
     text:'Full ergonomic adjustment in a high-back executive profile for C-suite and boardroom installs.'},
   'pt-247': {maker:'OM Seating', name:'PT 24/7', kind:'24/7 intensive-use seating', img:img('pt-247'), url:om('pt-intensive-use-24-7'), cutout:true,
     text:'Rated for continuous multi-shift use: dispatch, security and hospital nursing stations. Antimicrobial upholstery.'},
-  'pt-heavy-duty': {maker:'OM Seating', name:'PT Heavy Duty', kind:'Heavy-duty seating', img:img('pt-heavy-duty'), url:om('pt-intensive-use-heavy-duty'), cutout:true,
-    text:'Extended weight capacity and reinforced construction for when the standard spec won’t hold.'},
+  'pt-heavy-duty': {maker:'OM Seating', name:'PT Heavy Duty', kind:'Higher-capacity seating', img:img('pt-heavy-duty'), url:om('pt-intensive-use-heavy-duty'), cutout:true,
+    text:'Reinforced task seating for applications that need a higher user-weight rating. Confirm the rating for your configuration with your rep.'},
   'pac-lab-stools': {maker:'OM Seating', name:'PAC® Lab Stools', kind:'Lab & cleanroom stools', img:img('pac-lab-stools'), url:om('pac-lab-stools'), cutout:true,
     text:'Height-adjustable, easy-to-sanitize polyurethane seating for wet labs, R&D benches and cleanrooms.'},
   'ce2': {maker:'OM Seating', name:'CE2', kind:'Exam stools', img:img('ce2'), url:om('ce2'), cutout:true,
@@ -139,30 +139,38 @@ const products = {
 
 const spaces = {
   healthcare: {
-    name:'Healthcare', short:'healthcare clinic', source:`${SITE}/healthcare/`,
+    name:'Healthcare', short:'clinic', source:`${SITE}/healthcare/`,
     headline:'Support the people who <em>care.</em>',
-    blurb:'Cleanable, 24/7 furniture for patients, caregivers and medical staff.',
+    blurb:'Furniture for patient comfort, clinical work and around-the-clock care.',
     image:'../assets/healthcare-room.webp', width:1920, height:1072,
-    alt:'A clinic waiting area with teal lounge chairs, a bench and drum side tables by a wood reception desk, a hallway with a nurse station, exam stool, privacy booth and guest chairs under a window.',
+    alt:'A sunlit clinic lobby with sage-green guest chairs, grey upholstered benches and oak drum tables, a freestanding glass-door privacy booth, a corridor with a nurse station, task chairs and an exam stool, and a white reception desk with monitors on arms in front of an oak slat wall.',
     film:{
-      video:'../assets/healthcare-film.mp4', phoneVideo:'../assets/healthcare-film-phone.mp4', poster:'../assets/healthcare-room.webp', focusX:.68,
+      // One continuous Kling 4.0 take (lobby → reception → corridor → nurse
+      // station, 30 s) plus a Kling 4.5 return to the lobby (15 s).
+      video:'../assets/healthcare-film.mp4', poster:'../assets/healthcare-room.webp', focusX:.6,
+      // Phone framing follows the furniture: [film progress, focus x].
+      focus:[[0,.74],[.12,.72],[.22,.45],[.33,.3],[.5,.32],[.66,.34],[.8,.4],[.92,.66],[1,.74]],
+      scroll:900,
       beats:[
-        {title:'Support the people who care.', text:'A healthcare floor, furnished by Cal Ergonomics.'},
-        {title:'Patient waiting & lobbies', text:'Flexxform lounge chairs, benches and drum tables with bleach-cleanable upholstery.'},
-        {title:'Nurse stations & exam rooms', text:'OM Seating PT 24/7 task chairs, CE2 exam stools and a Sunline Serenity privacy booth.'},
-        {title:'Plan your healthcare space', text:'Explore the clinic below. Every piece opens its catalogue.'}
+        {at:0, title:'Support the people who care.', text:'A healthcare floor, furnished by Cal Ergonomics.'},
+        {at:.09, title:'Patient waiting & reception', text:'Flexxform seating with bleach-cleanable upholstery options, with benches and occasional tables.', cta:'See the waiting-area seating', spot:'lounge'},
+        {at:.4, title:'Nurse stations & exam rooms', text:'OM Seating task chairs for multi-shift work, mobile exam stools and a Sunline privacy booth for calls.', cta:'See the clinical seating', spot:'nurse'},
+        {at:.72, title:'Plan your healthcare space', text:'Select a piece to compare products, review details and build your project board.', cta:'Explore the clinic'}
       ]
     },
     hotspots:[
-      {id:'wayfinding', zone:'Exam rooms & clinics', label:'Wayfinding & ADA', maker:'People Signs', polys:[[220,180,302,180,302,292,220,292]], products:['ps-wayfinding','ps-branding']},
-      {id:'booth', zone:'Exam rooms & clinics', label:'Privacy booth', maker:'Sunline', polys:[[630,210,700,232,700,690,630,690]], products:['sun-booth']},
-      {id:'guest', zone:'Exam rooms & clinics', label:'Guest chairs', maker:'OM Seating', polys:[[938,425,1108,425,1108,515,938,515]], products:['ginny','yes']},
-      {id:'nurse', zone:'Nurse stations & admin', label:'24/7 task seating', maker:'OM Seating', polys:[[780,428,895,428,898,585,862,608,785,608]], products:['pt-247','pt-heavy-duty','affirm']},
-      {id:'stool', zone:'Exam rooms & clinics', label:'Exam stools', maker:'OM Seating', polys:[[632,578,745,578,778,700,742,734,632,734]], products:['ce2','pac-lab-stools']},
-      {id:'reception', zone:'Nurse stations & admin', label:'Monitor arms & power', maker:'Lone Star Ergo', polys:[[1398,365,1522,365,1522,420,1398,420],[1686,365,1772,365,1772,420,1686,420]], products:['ls-arms','ls-power','ls-cables','ls-bases']},
-      {id:'bench', zone:'Patient waiting & lobbies', label:'Bench seating', maker:'Flexxform', polys:[[1103,553,1258,553,1258,708,1132,708,1103,640]], products:['ff-benches','ff-modular']},
-      {id:'table', zone:'Patient waiting & lobbies', label:'Occasional tables', maker:'Flexxform', polys:[[1575,700,1790,700,1792,905,1580,905]], products:['ff-tables']},
-      {id:'lounge', zone:'Patient waiting & lobbies', label:'Lounge & guest seating', maker:'Flexxform', polys:[[1238,512,1500,512,1572,615,1580,912,1500,916,1300,916,1238,862],[1690,505,1920,505,1920,1072,1650,1072,1660,770,1690,752]], products:['ff-lounge','ff-ottomans']}
+      {id:'lounge', zone:'Patient waiting & reception', label:'Waiting-room chairs', maker:'Flexxform', polys:[[47,505,60,492,180,487,205,500,215,560,300,568,330,580,345,630,345,675,338,690,340,765,330,765,320,700,245,705,250,820,238,822,225,712,205,705,200,770,190,770,195,720,80,720,70,700,70,640,60,590],[207,490,220,480,285,477,315,490,325,545,430,545,440,560,447,610,447,650,445,705,438,705,432,655,380,660,378,750,368,750,362,660,300,662,292,735,285,735,290,660,345,640,345,630,330,580,300,568,215,560],[1261,515,1238,858,1253,853,1260,743,1291,762,1298,918,1312,916,1312,771,1556,767,1561,910,1578,912,1571,636,1495,603,1481,515],[1698,509,1689,522,1694,616,1706,611,1781,635,1793,789,1805,789,1800,653,1860,649,1881,634,1919,629,1919,551,1899,510,1857,504],[1673,771,1649,1071,1680,1071,1685,975,1785,1071,1843,1071,1825,840,1797,814,1715,773]], products:['ff-lounge','ff-ottomans']},
+      {id:'bench', zone:'Patient waiting & reception', label:'Bench seating', maker:'Flexxform', polys:[[697,693,510,684,246,818,238,945,255,1030,274,1025,282,975,496,978,503,1031,520,1033,538,963,596,901,605,920,627,910,633,863,671,821,688,838],[1106,555,1104,611,1116,666,1122,667,1131,706,1243,707,1254,590,1210,554]], products:['ff-benches','ff-modular']},
+      {id:'table', zone:'Patient waiting & reception', label:'Occasional tables', maker:'Flexxform', polys:[[1576,712,1640,700,1700,698,1760,702,1792,716,1790,890,1740,908,1660,910,1600,900,1576,888],[440,604,480,600,506,610,506,712,480,724,445,728,440,690],[137,731,46,722,45,729,20,727,0,734,0,965,91,946,125,931,144,911,144,737]], products:['ff-tables']},
+      {id:'reception', zone:'Patient waiting & reception', label:'Monitor arms & power', maker:'Lone Star Ergo', polys:[[1397,367,1522,367,1522,419,1397,419],[1686,367,1772,367,1772,419,1686,419]], products:['ls-arms','ls-power','ls-cables','ls-bases']},
+      {id:'nurse', zone:'Nurse stations & exam rooms', label:'Clinical task seating', maker:'OM Seating', polys:[[844,542,841,553,821,559,821,568,815,569,808,581,799,586,797,608,804,608,805,593,817,595,818,583,838,586,842,591,855,594,854,604,857,607,864,604,865,570,845,553],[878,424,848,428,837,437,836,535,846,532,849,526,871,523,880,509,887,509,891,518,900,517,899,510,896,515,889,514,889,496,888,502,876,503,871,493,876,479,867,473,867,461,876,459,878,465,892,461,897,470,900,458,872,453]], products:['pt-247','pt-heavy-duty','affirm']},
+      {id:'stool', zone:'Nurse stations & exam rooms', label:'Exam stools', maker:'OM Seating', polys:[[642,586,662,579,720,579,741,588,740,606,700,612,700,690,732,692,770,700,778,712,740,716,738,730,724,730,700,712,672,712,640,708,646,698,686,690,686,612,644,606]], products:['ce2','pac-lab-stools']},
+      {id:'guest', zone:'Nurse stations & exam rooms', label:'Clinic guest chairs', maker:'OM Seating', polys:[[956,428,940,442,941,513,980,510,983,514,986,508,988,453,983,449,981,457,973,459,966,448,955,448,953,438,956,435,969,434,969,429],[1050,448,1050,514,1058,514,1061,511,1103,511,1103,489,1101,499,1094,499,1090,491,1091,484,1100,483,1083,480,1084,472,1092,472,1097,467,1071,467,1057,463,1054,447]], products:['ginny','yes']},
+      {id:'booth', zone:'Privacy & wayfinding', label:'Privacy booth', maker:'Sunline', polys:[[432,202,470,192,612,190,640,196,690,214,704,248,702,652,690,668,640,684,610,676,436,668]], products:['sun-booth']}
+    ],
+    // On the spec sheet and board but not pictured in the room.
+    extraGroups:[
+      {id:'wayfinding', zone:'Privacy & wayfinding', label:'Wayfinding & ADA signage', maker:'People Signs', products:['ps-wayfinding','ps-branding']}
     ]
   },
   labs: {
@@ -260,7 +268,7 @@ const spaces = {
 // Spaces with a scene expose their hotspots as groups too, so every tool can
 // use one list.
 for (const space of Object.values(spaces)) {
-  if (space.hotspots && !space.groups) space.groups = space.hotspots;
+  if (space.hotspots && !space.groups) space.groups = space.hotspots.concat(space.extraGroups || []);
 }
 window.calProducts = products;
 window.calSpaces = spaces;

@@ -7,18 +7,25 @@
   <title>Space spec sheet · Cal Ergonomics</title>
   <link rel="stylesheet" href="../homepage.css">
   <link rel="stylesheet" href="spaces.css?v=mobile-gallery">
-  <link rel="stylesheet" href="space-room.css?v=space-films">
+  <link rel="stylesheet" href="space-room.css?v=hc9">
   <style>
     .spec{max-width:86rem;margin:auto;padding:0 var(--pad) 4rem}
     .spec-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;margin:clamp(1.6rem,4vw,3rem) 0 1.2rem}
     .spec-top p.kicker{font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:#5b705f}
-    .spec h1{font:400 clamp(2.8rem,6vw,5.6rem)/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.04em;margin:.3rem 0 .5rem}
+    .spec h1{font:400 clamp(2.2rem,4.4vw,3.8rem)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.04em;margin:.3rem 0 .5rem}
     .spec h1 em{font-weight:400}
     .spec-lede{max-width:56ch;line-height:1.5;color:#3f5546}
     .spec-pick{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
     .spec-pick select,.spec-pick button,.spec-pick a{border:1px solid #b9c4b9;background:#fff;border-radius:2rem;min-height:42px;padding:.45rem 1rem;font:inherit;font-size:.9rem;color:#19392d;text-decoration:none;display:inline-flex;align-items:center}
     .spec-pick .primary{background:#19392d;color:#fff;border-color:#19392d}
-    .spec-hero{display:block;width:100%;aspect-ratio:1920/700;object-fit:cover;border-radius:.6rem;margin:0 0 1rem}
+    .spec-hero{display:block;width:100%;aspect-ratio:1920/440;object-fit:cover;border-radius:.6rem;margin:0 0 1rem}
+    .spec-schedule{width:100%;border-collapse:collapse;margin:0 0 1rem;font-size:.92rem;background:#fffffa;border:1px solid #ccd2c7;border-radius:.6rem;overflow:hidden}
+    .spec-schedule caption{text-align:left;padding:0 0 .5rem;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:#5b705f}
+    .spec-schedule th,.spec-schedule td{text-align:left;vertical-align:top;padding:.6rem .8rem;border-bottom:1px solid #e0e4dc}
+    .spec-schedule th{font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:#5b705f;background:#f3f4ee}
+    .spec-schedule td small{display:block;color:#5b705f}
+    .spec-schedule a{color:#19392d}
+    .spec-meta{font-size:.85rem;color:#5b705f;margin:.2rem 0 0}
     .spec-zone{margin-top:2rem}
     .spec-zone>h2{font:400 clamp(1.8rem,3vw,2.6rem)/1 "Instrument Serif",Georgia,serif;margin:0 0 .2rem}
     .spec-group{margin:1rem 0 0}
@@ -27,7 +34,8 @@
     .spec-grid .sr-card{grid-template-columns:7rem 1fr}
     .spec-note{margin-top:2.5rem;padding:1.2rem 1.4rem;border:1px solid #ccd2c7;border-radius:.6rem;background:#fffffa;line-height:1.5;color:#3f5546}
     @media print{
-      .spaces-header,.spec-pick,.sr-card-actions,.board-fab,.board-toast,.spec-hero{display:none!important}
+      .spaces-header,.spec-pick,.sr-card-actions,.board-fab,.board-toast,.spec-hero,.spec-zone .sr-card-photo{display:none!important}
+      .spec-schedule{font-size:10pt}
       .spec-grid{grid-template-columns:1fr 1fr}
       .sr-card{break-inside:avoid}
       body{background:#fff}
@@ -60,11 +68,12 @@
       </div>
     </div>
     <img class="spec-hero" id="spec-hero" alt="" hidden>
+    <table class="spec-schedule" id="spec-schedule"></table>
     <div id="spec-zones"></div>
-    <p class="spec-note">Cal Ergonomics represents these manufacturers across Northern California and Nevada. Products and descriptions come from <a id="spec-source" href="https://cal-ergonomics.com/">cal-ergonomics.com</a>. Your rep confirms finishes, quantities, pricing and lead times. <a href="https://cal-ergonomics.com/start-a-project/">Start a project ↗</a></p>
+    <p class="spec-note">Cal Ergonomics represents these manufacturers across Northern California and Nevada. Products and descriptions come from <a id="spec-source" href="https://cal-ergonomics.com/">cal-ergonomics.com</a>. Ratings, finishes, quantities, pricing and lead times vary by configuration; your rep confirms them with each manufacturer before you specify. <a href="https://cal-ergonomics.com/start-a-project/">Start a project ↗</a></p>
   </main>
-  <script src="space-data.js?v=space-films"></script>
-  <script src="project-board.js?v=space-films"></script>
+  <script src="space-data.js?v=hc9"></script>
+  <script src="project-board.js?v=hc9"></script>
   <script>
   (() => {
     const spaces = window.calSpaces, products = window.calProducts;
@@ -77,8 +86,8 @@
       const space = spaces[slug];
       picker.value = slug;
       document.title = `${space.name} spec sheet · Cal Ergonomics`;
-      document.getElementById('spec-title').innerHTML = space.headline;
-      document.getElementById('spec-lede').textContent = `${space.name}. ${space.blurb}`;
+      document.getElementById('spec-title').textContent = `${space.name} furniture specification sheet`;
+      document.getElementById('spec-lede').innerHTML = `Selected products by zone and manufacturer. ${esc(space.blurb)}<span class="spec-meta" style="display:block">Revision ${new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'})} · Cal Ergonomics, 21730 Stevens Creek Blvd, Cupertino · (408) 253-0985</span>`;
       document.getElementById('spec-source').href = space.source;
       const sceneSlug = space.hotspots ? slug : space.scene;
       const room = document.getElementById('spec-room');
@@ -87,6 +96,9 @@
       const hero = document.getElementById('spec-hero');
       hero.hidden = !space.image;
       if (space.image) { hero.src = space.image; hero.alt = space.alt; }
+      document.getElementById('spec-schedule').innerHTML = `<caption>Product schedule</caption>
+        <thead><tr><th>Zone</th><th>Item</th><th>Manufacturer</th><th>Product options</th></tr></thead>
+        <tbody>${space.groups.map(g => `<tr><td>${esc(g.zone)}</td><td>${esc(g.label)}</td><td>${esc(g.maker)}</td><td>${g.products.map(id => { const p = products[id]; return `<a href="${p.url}" target="_blank" rel="noopener">${esc(p.name)}</a><small>${esc(p.maker)} · ${esc(p.kind)}</small>`; }).join('')}</td></tr>`).join('')}</tbody>`;
       const zones = new Map();
       for (const group of space.groups) {
         if (!zones.has(group.zone)) zones.set(group.zone, []);

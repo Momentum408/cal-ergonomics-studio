@@ -1,7 +1,8 @@
 // Interactive room for every non-corporate space on the homepage, laid out
-// like Corporate's tech office: drag the handle to reveal the furniture
-// names, and every piece in the photo is clickable. A click opens a drawer with the products for that piece, grouped
-// the way cal-ergonomics.com groups them, each one addable to the project board.
+// like Corporate's tech office: drag the handle to reveal the product labels,
+// and every piece in the photo is clickable. A click opens a drawer with the
+// products for that piece, each one addable to the project board.
+// On phones the labels become numbered markers that match the list below.
 (() => {
   const spaces = window.calSpaces, products = window.calProducts;
   const chapter = document.getElementById('office-chapter');
@@ -12,14 +13,13 @@
   const asset = path => new URL(path, base).href;
   const site = path => /^https?:/.test(path) ? path : new URL(path, root).href;
   const esc = text => String(text).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const compact = matchMedia('(max-width: 700px)');
+  const coarse = matchMedia('(pointer: coarse)');
 
-  // Same layout as Corporate's tech office: guide line, a photo whose left
-  // side (up to the handle) shows the furniture outlined and named, and
-  // catalogue links underneath. A slim tools row follows.
   host.innerHTML = `
-    <h2 id="space-room-title">View our interactive room.</h2>
+    <h2 id="space-room-title">Explore the furniture in this room.</h2>
     <div class="sr-guide">
-      <p id="sr-hint">Swipe to reveal the furniture names. Tap a piece in the photo to open its catalogue.</p>
+      <p id="sr-hint"></p>
       <button type="button" class="sr-all" aria-pressed="false">Show all labels</button>
     </div>
     <div class="sr-room" style="--reveal:60%">
@@ -29,36 +29,48 @@
         <svg class="sr-map" role="group" aria-label="Furniture in this room" aria-describedby="sr-hint"></svg>
         <div class="sr-labels"></div>
       </div>
-      <div class="sr-handle" tabindex="0" role="slider" aria-label="Reveal the furniture names" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><svg width="30" height="20" viewBox="0 0 30 20" fill="none" aria-hidden="true"><path d="m9 5-5 5 5 5m12-10 5 5-5 5M15 3v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sr-handle" tabindex="0" role="slider" aria-label="Reveal the product labels" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><svg width="30" height="20" viewBox="0 0 30 20" fill="none" aria-hidden="true"><path d="M10 4 4 10l6 6M20 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-handle-tip" aria-hidden="true">Drag</span></div>
     </div>
-    <nav class="sr-categories" aria-label="Browse this room's product catalogues"></nav>
+    <div class="sr-categories" role="navigation" aria-label="Browse this room's products"></div>
     <div class="sr-tools">
-      <a class="sr-tool" data-tool="spec" href="#">Spec sheet<span>Every product, by zone. Print or save as PDF.</span></a>
-      <button type="button" class="sr-tool" data-tool="board">Project board<span>Shortlist, share, or send to your rep.</span></button>
-      <a class="sr-tool" data-tool="source" href="#" target="_blank" rel="noopener">Space guide ↗<span>The full write-up on cal-ergonomics.com.</span></a>
-    </div>`;
+      <a class="sr-tool" data-tool="spec" href="#"><b>Specification sheet</b><span>Every product in this space by zone, ready to print or save as a PDF.</span><em>View spec sheet →</em></a>
+      <button type="button" class="sr-tool" data-tool="board"><b>Project board</b><span>Shortlist pieces, set quantities and notes, then share or send to your rep.</span><em>Open project board →</em></button>
+      <a class="sr-tool" data-tool="source" href="#" target="_blank" rel="noopener"><b>Space guide</b><span>Planning notes and product applications for this kind of space.</span><em>Read the guide ↗</em></a>
+    </div>
+    <p class="sr-proof"><b>Supporting furniture projects since 1988.</b> From our Cupertino showroom, we help dealers and designers compare products, coordinate finishes and confirm specifications with each manufacturer. <a href="https://cal-ergonomics.com/start-a-project/">Request pricing &amp; specification help ↗</a></p>`;
   const drawer = document.createElement('dialog');
   drawer.className = 'sr-drawer';
   drawer.setAttribute('aria-labelledby', 'sr-drawer-title');
   document.body.append(drawer);
 
   const room = host.querySelector('.sr-room');
-  const camera = host.querySelector('.sr-camera');
   const map = host.querySelector('.sr-map');
   const lines = host.querySelector('.sr-lines');
   const labelLayer = host.querySelector('.sr-labels');
   const handle = host.querySelector('.sr-handle');
   const allButton = host.querySelector('.sr-all');
   const chips = host.querySelector('.sr-categories');
-  let space = null, slug = '', reveal = 50;
+  let space = null, slug = '', reveal = 60;
 
   function centroid(poly) {
     let x = 0, y = 0;
     for (let i = 0; i < poly.length; i += 2) { x += poly[i]; y += poly[i + 1]; }
     return [x / (poly.length / 2), y / (poly.length / 2)];
   }
+  function bounds(poly) {
+    const xs = poly.filter((_, i) => i % 2 === 0), ys = poly.filter((_, i) => i % 2);
+    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  }
+  // The label sits over the biggest outline of a piece.
+  const mainPoly = spot => spot.polys.reduce((a, b) => { const A = bounds(a), B = bounds(b); return (B[2] - B[0]) * (B[3] - B[1]) > (A[2] - A[0]) * (A[3] - A[1]) ? b : a; });
   const pathOf = poly => 'M' + poly.join(' ').replace(/(\d+) (\d+)/g, '$1,$2') + 'Z';
   const pathAll = spot => spot.polys.map(pathOf).join('');
+
+  function hint() {
+    host.querySelector('#sr-hint').textContent = compact.matches
+      ? 'Tap a number to see its products, or swipe the photo to reveal them.'
+      : `${coarse.matches ? 'Swipe' : 'Drag the handle'} to reveal product labels. Select any piece to compare options and save it to your project board.`;
+  }
 
   function build() {
     slug = chapter ? chapter.dataset.activeSpace : new URLSearchParams(location.search).get('space');
@@ -66,38 +78,45 @@
     host.hidden = !space;
     if (!space) return;
     const W = space.width, H = space.height;
-    host.querySelector('#space-room-title').textContent = `View our interactive ${space.short}.`;
+    host.querySelector('#space-room-title').textContent = `Explore the furniture in this ${space.short}.`;
+    hint();
     const photo = host.querySelector('.sr-photo');
     photo.src = asset(space.image); photo.width = W; photo.height = H; photo.alt = space.alt;
     room.style.aspectRatio = `${W} / ${H}`;
     host.querySelector('[data-tool="spec"]').href = asset(`spec.html?space=${slug}`);
     host.querySelector('[data-tool="source"]').href = space.source;
     for (const svg of [map, lines]) { svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none'); }
-    map.innerHTML = space.hotspots.map(spot => `<a class="sr-hot" href="#" data-id="${spot.id}" aria-label="${esc(spot.label)} by ${esc(spot.maker)}: see products"><title>${esc(spot.label)} · ${esc(spot.maker)}</title><path d="${pathAll(spot)}"/></a>`).join('');
+    map.innerHTML = space.hotspots.map(spot => `<a class="sr-hot" href="#" data-id="${spot.id}" aria-label="${esc(spot.label)} by ${esc(spot.maker)}: compare products"><title>${esc(spot.label)} · ${esc(spot.maker)}</title><path d="${pathAll(spot)}"/></a>`).join('');
     lines.innerHTML = space.hotspots.map(spot => `<path data-id="${spot.id}" d="${pathAll(spot)}"/>`).join('');
-    labelLayer.innerHTML = space.hotspots.map(spot => {
-      const [x, y] = centroid(spot.polys[0]);
-      return `<button type="button" class="sr-label" data-id="${spot.id}" tabindex="-1" style="--x:${(x / W * 100).toFixed(2)}%;--y:${(y / H * 100).toFixed(2)}%"><strong>${esc(spot.maker)}</strong><span>${esc(spot.label)}</span></button>`;
-    }).join('');
-    // Catalogue links under the photo, like Corporate's: one per piece, each
-    // opening that piece's product catalogue, then the full spec sheet.
-    chips.innerHTML = space.hotspots.map(spot => `<a href="#" data-id="${spot.id}" aria-label="Browse ${esc(spot.maker)} ${esc(spot.label.toLowerCase())}">${esc(spot.label)}</a>`).join('')
+    labelLayer.innerHTML = space.hotspots.map((spot, i) =>
+      `<button type="button" class="sr-label" data-id="${spot.id}" tabindex="-1"><i>${i + 1}</i><strong>${esc(spot.maker)}</strong><span>${esc(spot.label)}</span></button>`).join('');
+    // Product links under the photo, grouped by zone, numbered to match the
+    // phone markers, then the full spec sheet.
+    const zones = new Map();
+    space.hotspots.forEach((spot, i) => { if (!zones.has(spot.zone)) zones.set(spot.zone, []); zones.get(spot.zone).push([spot, i]); });
+    chips.innerHTML = `<p class="sr-cat-title">Browse by product category</p><div class="sr-cat-zones">${[...zones].map(([zone, list]) =>
+      `<div class="sr-cat-zone"><h3>${esc(zone)}</h3>${list.map(([spot, i]) => `<a href="#" data-id="${spot.id}"><i>${i + 1}</i>${esc(spot.label)}<small>${esc(spot.maker)}</small></a>`).join('')}</div>`).join('')}</div>`
       + `<a class="sr-all-link" href="${asset(`spec.html?space=${slug}`)}">All ${esc(space.name)} products →</a>`;
+    setAll(false);
     setReveal(60);
     requestAnimationFrame(spreadLabels);
   }
 
-  // Labels sit on each piece's centroid; where two would overlap, push the
-  // lower one down (or up near the bottom edge) until they clear.
+  // Desktop labels sit just above their piece, so they don't cover it; phone
+  // markers sit on the piece. Where two would overlap, push one along until
+  // they clear.
   function spreadLabels() {
     if (!space) return;
     const box = room.getBoundingClientRect();
     if (!box.width) return;
+    const sx = box.width / space.width, sy = box.height / space.height;
     const items = [...labelLayer.children].map(label => {
       const spot = space.hotspots.find(s => s.id === label.dataset.id);
-      const [x, y] = centroid(spot.polys[0]);
+      const poly = mainPoly(spot);
+      const [x, y] = centroid(poly), [, top] = bounds(poly);
       const w = label.offsetWidth, h = label.offsetHeight;
-      return {label, cx: x / space.width * box.width, cy: y / space.height * box.height, w, h};
+      const cy = compact.matches ? y * sy : top * sy - h / 2 - 6;
+      return {label, cx: x * sx, cy, w, h};
     }).sort((a, b) => a.cy - b.cy);
     const placed = [];
     const clash = item => placed.find(o => Math.abs(o.cx - item.cx) < (o.w + item.w) / 2 + 4 && Math.abs(o.cy - item.cy) < (o.h + item.h) / 2 + 3);
@@ -107,15 +126,15 @@
     };
     for (const item of items) {
       fit(item);
-      const home = item.cy;
-      // Try the nearest clear spot below, then above, the piece's centre.
-      for (const dir of [1, -1]) {
-        item.cy = home; fit(item);
+      const home = {x: item.cx, y: item.cy};
+      search: for (const [dx, dy] of [[0, -1], [0, 1], [1, 0], [-1, 0]]) {
+        item.cx = home.x; item.cy = home.y; fit(item);
         for (let tries = 0, hit; (hit = clash(item)) && tries < 12; tries++) {
-          item.cy = hit.cy + dir * ((hit.h + item.h) / 2 + 3);
+          if (dy) item.cy = hit.cy + dy * ((hit.h + item.h) / 2 + 3);
+          else item.cx = hit.cx + dx * ((hit.w + item.w) / 2 + 4);
           fit(item);
         }
-        if (!clash(item)) break;
+        if (!clash(item)) break search;
       }
       item.label.style.setProperty('--x', (item.cx / box.width * 100).toFixed(2) + '%');
       item.label.style.setProperty('--y', (item.cy / box.height * 100).toFixed(2) + '%');
@@ -128,30 +147,41 @@
     reveal = Math.max(0, Math.min(100, value));
     room.style.setProperty('--reveal', reveal + '%');
     handle.setAttribute('aria-valuenow', Math.round(reveal));
-    handle.setAttribute('aria-valuetext', `Furniture names shown on ${Math.round(reveal)} percent of the photo`);
+    handle.setAttribute('aria-valuetext', `Labels shown on ${Math.round(reveal)} percent of the photo`);
+    updateLabels();
+  }
+  const showingAll = () => allButton.getAttribute('aria-pressed') === 'true';
+  function setAll(on) {
+    allButton.setAttribute('aria-pressed', String(on));
+    allButton.textContent = on ? 'Hide labels' : 'Show all labels';
+    room.toggleAttribute('data-all', on);
     updateLabels();
   }
   // A label shows left of the handle, or everywhere with "Show all labels".
   function updateLabels() {
-    const showAll = allButton.getAttribute('aria-pressed') === 'true';
     const box = room.getBoundingClientRect();
     for (const label of labelLayer.children) {
       const r = label.getBoundingClientRect();
       const x = box.width ? (r.left + r.width / 2 - box.left) / box.width * 100 : 0;
-      label.toggleAttribute('data-shown', showAll || x < reveal);
+      label.toggleAttribute('data-shown', showingAll() || x < reveal);
     }
   }
 
   // Dragging anywhere on the room moves the handle; a tap on a piece opens it.
   let drag = null;
+  const touched = () => room.setAttribute('data-touched', '');
   room.addEventListener('pointerdown', event => {
     if (event.button !== 0) return;
-    drag = {x: event.clientX, moved: false, id: event.pointerId, onHandle: !!event.target.closest('.sr-handle')};
+    drag = {x: event.clientX, moved: false, id: event.pointerId};
   });
   room.addEventListener('pointermove', event => {
     if (!drag || drag.id !== event.pointerId) return;
     if (!drag.moved && Math.abs(event.clientX - drag.x) < 6) return;
-    if (!drag.moved) { drag.moved = true; room.setPointerCapture(event.pointerId); room.toggleAttribute('data-dragging', true); }
+    if (!drag.moved) {
+      drag.moved = true; touched();
+      if (showingAll()) setAll(false);
+      room.setPointerCapture(event.pointerId); room.toggleAttribute('data-dragging', true);
+    }
     const box = room.getBoundingClientRect();
     setReveal((event.clientX - box.left) / box.width * 100);
   });
@@ -168,11 +198,11 @@
   handle.addEventListener('keydown', event => {
     const step = event.shiftKey ? 25 : 5;
     const moves = {ArrowLeft: -step, ArrowDown: -step, ArrowRight: step, ArrowUp: step};
-    if (event.key in moves) { event.preventDefault(); setReveal(reveal + moves[event.key]); }
+    if (event.key in moves) { event.preventDefault(); touched(); setReveal(reveal + moves[event.key]); }
     else if (event.key === 'Home') { event.preventDefault(); setReveal(0); }
     else if (event.key === 'End') { event.preventDefault(); setReveal(100); }
   });
-  // Hovering a piece, label or chip lights its outline.
+  // Hovering a piece, label or link lights its outline everywhere.
   function light(id, on) {
     for (const el of host.querySelectorAll(`[data-id="${id}"]`)) el.toggleAttribute('data-lit', on);
   }
@@ -181,13 +211,20 @@
   host.addEventListener('focusin', event => { const t = event.target.closest('[data-id]'); if (t) light(t.dataset.id, true); });
   host.addEventListener('focusout', event => { const t = event.target.closest('[data-id]'); if (t) light(t.dataset.id, false); });
   chips.addEventListener('click', event => { const t = event.target.closest('[data-id]'); if (t) { event.preventDefault(); open(t.dataset.id, t); } });
-  allButton.addEventListener('click', () => {
-    allButton.setAttribute('aria-pressed', String(allButton.getAttribute('aria-pressed') !== 'true'));
-    allButton.textContent = allButton.getAttribute('aria-pressed') === 'true' ? 'Hide labels' : 'Show all labels';
-    updateLabels();
-  });
+  allButton.addEventListener('click', () => { touched(); setAll(!showingAll()); });
   host.querySelector('[data-tool="board"]').addEventListener('click', () => window.calBoard && window.calBoard.open());
   addEventListener('resize', spreadLabels);
+  compact.addEventListener('change', () => { hint(); requestAnimationFrame(spreadLabels); });
+
+  // A caption link in the film above points at one piece: show it lit.
+  document.addEventListener('space-spot', event => {
+    if (!space) return;
+    const id = event.detail;
+    setReveal(100);
+    light(id, true);
+    room.setAttribute('data-focus', id);
+    setTimeout(() => { light(id, false); room.removeAttribute('data-focus'); }, 2600);
+  });
 
   // Product drawer.
   let opener = null;
@@ -198,19 +235,21 @@
       <div class="sr-card-photo" ${p.cutout ? 'data-cutout' : ''}><img src="${asset(p.img)}" alt="${esc(p.name)} by ${esc(p.maker)}" loading="lazy"></div>
       <div class="sr-card-body"><p>${esc(p.maker)} · ${esc(p.kind)}</p><h4>${esc(p.name)}</h4><p class="sr-card-text">${esc(p.text)}</p>
       <div class="sr-card-actions"><button type="button" class="sr-add" data-product="${id}" data-zone="${esc(spot.zone)}" ${inBoard ? 'data-added' : ''}>${inBoard ? 'Added ✓ (add another)' : 'Add to project board'}</button>
-      ${p.cat ? `<a href="${site(p.cat)}">Configure in 3D catalogue →</a>` : ''}<a href="${p.url}" target="_blank" rel="noopener">Details ↗</a></div></div>
+      ${p.cat ? `<a href="${site(p.cat)}">Configure in 3D →</a>` : ''}<a href="${p.url}" target="_blank" rel="noopener">Manufacturer details ↗</a></div></div>
     </article>`;
   }
   function open(id, from) {
     const spot = space.hotspots.find(item => item.id === id);
     if (!spot) return;
     opener = from;
+    const makers = [...new Set(spot.products.map(pid => products[pid].maker))];
     const others = space.hotspots.filter(item => item.zone === spot.zone && item.id !== spot.id);
     drawer.innerHTML = `
-      <div class="sr-drawer-head"><div><p>${esc(space.name)} · ${esc(spot.zone)}</p><h3 id="sr-drawer-title">${esc(spot.label)}</h3><p class="sr-drawer-maker">${esc(spot.maker)}${spot.products.length > 1 ? ` and partners · ${spot.products.length} options` : ''}</p></div><button type="button" class="sr-drawer-close">Close</button></div>
+      <div class="sr-drawer-head"><div><p>${esc(space.name)} · ${esc(spot.zone)}</p><h3 id="sr-drawer-title">${esc(spot.label)}</h3><p class="sr-drawer-maker">${esc(makers.join(' · '))} · ${spot.products.length} ${spot.products.length > 1 ? 'options to compare' : 'option'}</p></div><button type="button" class="sr-drawer-close">Close</button></div>
       <div class="sr-cards">${spot.products.map(pid => card(pid, spot)).join('')}</div>
+      <p class="sr-drawer-note">Ratings, finishes and lead times vary by configuration. Your Cal Ergonomics rep confirms them with the manufacturer.</p>
       ${others.length ? `<div class="sr-drawer-more"><p>Also in ${esc(spot.zone)}</p>${others.map(o => `<button type="button" data-open="${o.id}">${esc(o.label)} · ${esc(o.maker)}</button>`).join('')}</div>` : ''}
-      <div class="sr-drawer-foot"><a href="${asset(`spec.html?space=${slug}`)}">Full ${esc(space.name)} spec sheet</a><a class="sr-drawer-cta" href="https://cal-ergonomics.com/start-a-project/">Start a project ↗</a></div>`;
+      <div class="sr-drawer-foot"><a href="${asset(`spec.html?space=${slug}`)}">${esc(space.name)} spec sheet</a><a class="sr-drawer-cta" href="https://cal-ergonomics.com/start-a-project/">Request pricing &amp; spec help ↗</a></div>`;
     if (!drawer.open) drawer.showModal();
     drawer.querySelector('.sr-drawer-close').focus();
   }
