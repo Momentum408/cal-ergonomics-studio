@@ -86,48 +86,55 @@ const chairCatalogue = [
           "label": "Nitro Black (BK02) nameplate",
           "upcharge": 0,
           "image": "media/truly/options/Nitro_Black_nameplate.webp",
-          "color": "#2a2a2a"
+          "color": "#2a2a2a",
+          "order": "BK02"
         },
         {
           "code": "NGR07",
           "label": "Ash Grey (GR07) nameplate",
           "upcharge": 0,
           "image": "media/truly/options/Ash_Grey_nameplate.webp",
-          "color": "#a5a5a5"
+          "color": "#a5a5a5",
+          "order": "GR07"
         },
         {
           "code": "NWT05",
           "label": "Frost White (WT05) nameplate",
           "upcharge": 0,
           "image": "media/truly/options/Frost_White_nameplate.webp",
-          "color": "#f2f2ee"
+          "color": "#f2f2ee",
+          "order": "WT05"
         },
         {
           "code": "NBL03",
           "label": "Bay Marine (BL03) nameplate",
           "upcharge": 0,
           "image": "media/truly/options/Bay_Marine_nameplate.webp",
-          "color": "#1fb1ae"
+          "color": "#1fb1ae",
+          "order": "BL03"
         },
         {
           "code": "NGN02",
           "label": "Lemongrass (GN02) nameplate",
           "upcharge": 0,
           "image": "media/truly/options/Lemongrass_nameplate.webp",
-          "color": "#cac34c"
+          "color": "#cac34c",
+          "order": "GN02"
         },
         {
           "code": "NGR02",
           "label": "Warm Slate (GR02) nameplate",
           "upcharge": 0,
           "image": "media/truly/options/Warm_Slate_nameplate.webp",
-          "color": "#8b8376"
+          "color": "#8b8376",
+          "order": "GR02"
         },
         {
           "code": "HRD",
           "label": "Truly. Deluxe Headrest (THR)",
           "upcharge": 256,
           "image": "media/truly/options/HRD.webp",
+          "order": "THR",
           "note": "Replaces the nameplate. Not offered with the Jacket back.",
           "excludes": {
             "back": [
@@ -2427,13 +2434,14 @@ const chairCatalogue = [
         0.6,
         0.5
       ],
-      "note": "Every seat fabric OM offers on Truly., from Grade 1 to leather. Price follows the grade.",
+      "note": "Seat textiles from OM’s Truly. Figure Tool, grouped by grade. Search by code, pattern or color.",
       "options": [
         {
           "code": "COM",
-          "label": "COM · customer’s own material (as photographed)",
-          "grade": "Grade 1 / COM",
-          "pattern": "As photographed",
+          "label": "COM · customer’s own material",
+          "grade": "COM",
+          "pattern": "Your approved textile",
+          "note": "Supply your own OM-approved textile; material cost is not in this estimate. Confirm yardage and approval with OM. The 3D model shows the textile from OM’s product photography for reference only.",
           "upcharge": 0,
           "image": "media/truly/fabrics/photo-com.jpg",
           "texture": "media/truly/fabrics/photo-com.jpg",
@@ -4056,7 +4064,7 @@ const chairCatalogue = [
         },
         {
           "code": "AR81",
-          "label": "AR81",
+          "label": "AR81 · 1D motion",
           "upcharge": 210,
           "image": "media/truly/options/AR81.webp",
           "geometry": "AR81",
@@ -4064,7 +4072,7 @@ const chairCatalogue = [
         },
         {
           "code": "AR82BLK",
-          "label": "AR82-BLK",
+          "label": "AR82-BLK · Fixed",
           "upcharge": 195,
           "image": "media/truly/options/AR82-BLK.webp",
           "geometry": "AR82BLK",
@@ -4072,7 +4080,7 @@ const chairCatalogue = [
         },
         {
           "code": "AR82PLH",
-          "label": "AR82-PLH",
+          "label": "AR82-PLH · Fixed",
           "upcharge": 210,
           "image": "media/truly/options/AR82-PLH.webp",
           "geometry": "AR82PLH",
@@ -4080,7 +4088,7 @@ const chairCatalogue = [
         },
         {
           "code": "AR485",
-          "label": "AR485",
+          "label": "AR485 · 3D motion",
           "upcharge": 365,
           "image": "media/truly/options/AR485.webp",
           "geometry": "AR485",
@@ -4088,7 +4096,7 @@ const chairCatalogue = [
         },
         {
           "code": "JR39",
-          "label": "JR39",
+          "label": "JR39 · 2D motion",
           "upcharge": 125,
           "image": "media/truly/options/JR39.webp",
           "geometry": "KR200",
@@ -4096,7 +4104,7 @@ const chairCatalogue = [
         },
         {
           "code": "JR39M",
-          "label": "JR39M",
+          "label": "JR39M · 2D motion",
           "upcharge": 170,
           "image": "media/truly/options/JR39M.webp",
           "geometry": "KR200",
@@ -4104,7 +4112,7 @@ const chairCatalogue = [
         },
         {
           "code": "JR49",
-          "label": "JR49",
+          "label": "JR49 · 4D motion",
           "upcharge": 215,
           "image": "media/truly/options/JR49.webp",
           "geometry": "KR200",
@@ -4112,7 +4120,7 @@ const chairCatalogue = [
         },
         {
           "code": "JR59",
-          "label": "JR59",
+          "label": "JR59 · 4D+ Motion",
           "upcharge": 225,
           "image": "media/truly/options/JR59.webp",
           "geometry": "KR200",
@@ -4120,7 +4128,7 @@ const chairCatalogue = [
         },
         {
           "code": "JR69",
-          "label": "JR69",
+          "label": "JR69 · 4D motion",
           "upcharge": 215,
           "image": "media/truly/options/JR69.webp",
           "geometry": "KR200",
@@ -4128,7 +4136,7 @@ const chairCatalogue = [
         },
         {
           "code": "KR21",
-          "label": "KR21",
+          "label": "KR21 · 1D motion",
           "upcharge": 70,
           "image": "media/truly/options/KR-21.webp",
           "geometry": "KR21",
@@ -4136,7 +4144,7 @@ const chairCatalogue = [
         },
         {
           "code": "KR23",
-          "label": "KR23",
+          "label": "KR23 · 1D motion",
           "upcharge": 70,
           "image": "media/truly/options/KR23.webp",
           "geometry": "KR23",
@@ -4165,7 +4173,7 @@ const chairCatalogue = [
         },
         {
           "code": "KR300",
-          "label": "KR300",
+          "label": "KR300 · 2D motion, Tall Height",
           "upcharge": 125,
           "image": "media/truly/options/KR300.webp",
           "geometry": "KR300",
@@ -4173,7 +4181,7 @@ const chairCatalogue = [
         },
         {
           "code": "KR300M",
-          "label": "KR300M",
+          "label": "KR300M · 2D motion, Tall Height",
           "upcharge": 170,
           "image": "media/truly/options/KR-300-M.webp",
           "geometry": "KR300",
@@ -4181,7 +4189,7 @@ const chairCatalogue = [
         },
         {
           "code": "KR30045",
-          "label": "KR300-45",
+          "label": "KR300-45 · 4D motion, Tall Height",
           "upcharge": 215,
           "image": "media/truly/options/KR300-45.webp",
           "geometry": "KR300",
@@ -4189,7 +4197,7 @@ const chairCatalogue = [
         },
         {
           "code": "KR30050",
-          "label": "KR300-50 (formerly KR-600)",
+          "label": "KR300-50 (formerly KR-600) · 4D+ Motion, Tall Height",
           "upcharge": 225,
           "image": "media/truly/options/KR300-45.webp",
           "geometry": "KR300",
@@ -4197,7 +4205,7 @@ const chairCatalogue = [
         },
         {
           "code": "KR30065",
-          "label": "KR300-65",
+          "label": "KR300-65 · 4D motion, Tall Height",
           "upcharge": 215,
           "image": "media/truly/options/KR300-65.webp",
           "geometry": "KR300",
@@ -4205,7 +4213,7 @@ const chairCatalogue = [
         },
         {
           "code": "KR25",
-          "label": "KR25",
+          "label": "KR25 · 1D motion",
           "upcharge": 70,
           "image": "media/truly/options/KR25.webp",
           "geometry": "KR23",
@@ -4213,7 +4221,7 @@ const chairCatalogue = [
         },
         {
           "code": "KR25M",
-          "label": "KR25M",
+          "label": "KR25M · 1D motion",
           "upcharge": 115,
           "image": "media/truly/options/KR25M.webp",
           "geometry": "KR23",
@@ -4242,7 +4250,7 @@ const chairCatalogue = [
         },
         {
           "code": "KR100M",
-          "label": "KR100M (formerly KR-240M)",
+          "label": "KR100M (formerly KR-240M) · 2D motion, Low Height",
           "upcharge": 170,
           "image": "media/truly/options/KR240M.webp",
           "geometry": "KR100",
@@ -4250,7 +4258,7 @@ const chairCatalogue = [
         },
         {
           "code": "KR10045",
-          "label": "KR100-45 (formerly KR-445)",
+          "label": "KR100-45 (formerly KR-445) · 4D motion, Low Height",
           "upcharge": 215,
           "image": "media/truly/options/KR-100-45.webp",
           "geometry": "KR100",
@@ -4258,7 +4266,7 @@ const chairCatalogue = [
         },
         {
           "code": "KR10050",
-          "label": "KR100-50 (formerly KR-540)",
+          "label": "KR100-50 (formerly KR-540) · 4D+ Motion, Low Height",
           "upcharge": 225,
           "image": "media/truly/options/KR540.webp",
           "geometry": "KR100",
@@ -4266,7 +4274,7 @@ const chairCatalogue = [
         },
         {
           "code": "KR10065",
-          "label": "KR100-65 (formerly KR-465)",
+          "label": "KR100-65 (formerly KR-465) · 4D motion, Low Height",
           "upcharge": 215,
           "image": "media/truly/options/KR100-65.webp",
           "geometry": "KR100",
@@ -4274,7 +4282,7 @@ const chairCatalogue = [
         },
         {
           "code": "KR200",
-          "label": "KR200",
+          "label": "KR200 · 2D motion, Average Height",
           "upcharge": 125,
           "image": "media/truly/options/KR200.webp",
           "geometry": "KR200",
@@ -4282,7 +4290,7 @@ const chairCatalogue = [
         },
         {
           "code": "KR200M",
-          "label": "KR200M",
+          "label": "KR200M · 2D motion, Average Height",
           "upcharge": 170,
           "image": "media/truly/options/KR-200-M.webp",
           "geometry": "KR200",
@@ -4290,7 +4298,7 @@ const chairCatalogue = [
         },
         {
           "code": "KR20045",
-          "label": "KR200-45",
+          "label": "KR200-45 · 4D motion, Average Height",
           "upcharge": 215,
           "image": "media/truly/options/KR200-45.webp",
           "geometry": "KR200",
@@ -4298,7 +4306,7 @@ const chairCatalogue = [
         },
         {
           "code": "KR20050",
-          "label": "KR200-50 (formerly KR-500)",
+          "label": "KR200-50 (formerly KR-500) · 4D+ Motion, Average Height",
           "upcharge": 225,
           "image": "media/truly/options/KR500.webp",
           "geometry": "KR200",
@@ -4306,7 +4314,7 @@ const chairCatalogue = [
         },
         {
           "code": "KR20065",
-          "label": "KR200-65",
+          "label": "KR200-65 · 4D motion, Average Height",
           "upcharge": 215,
           "image": "media/truly/options/KR200-65.webp",
           "geometry": "KR200",
@@ -4314,7 +4322,7 @@ const chairCatalogue = [
         },
         {
           "code": "KR48",
-          "label": "KR48",
+          "label": "KR48 · Fixed",
           "upcharge": 110,
           "image": "media/truly/options/KR48.webp",
           "geometry": "KR48",
@@ -4322,7 +4330,7 @@ const chairCatalogue = [
         },
         {
           "code": "JR77",
-          "label": "JR77",
+          "label": "JR77 · 1D motion",
           "upcharge": 100,
           "image": "media/truly/options/JR77.webp",
           "geometry": "KR21",
@@ -4330,7 +4338,7 @@ const chairCatalogue = [
         },
         {
           "code": "JR77M",
-          "label": "JR77M",
+          "label": "JR77M · 1D motion",
           "upcharge": 145,
           "image": "media/truly/options/JR77M.webp",
           "geometry": "KR21",
@@ -4338,7 +4346,7 @@ const chairCatalogue = [
         },
         {
           "code": "JRBN",
-          "label": "JRBN",
+          "label": "JRBN · 1D motion",
           "upcharge": 275,
           "image": "media/truly/options/JRBN.webp",
           "geometry": "KR21",
@@ -4346,7 +4354,7 @@ const chairCatalogue = [
         },
         {
           "code": "JRPD",
-          "label": "JRPD",
+          "label": "JRPD · 1D motion",
           "upcharge": 275,
           "image": "media/truly/options/JRPD.webp",
           "geometry": "KR21",
@@ -4396,13 +4404,14 @@ const chairCatalogue = [
     {
       "key": "yoke",
       "label": "Yoke",
-      "note": "The yoke ties the back to the control. Keep the package finish or choose one.",
+      "note": "The yoke ties the back to the control. Its finish comes with the base package (BLK with black packages, PLH with polished); either can be specified instead at no charge.",
       "options": [
         {
           "code": "PKG",
-          "label": "Match base package",
+          "label": "Included with base package",
           "upcharge": 0,
-          "image": "media/truly/options/Polished_Aluminum.webp"
+          "image": "media/truly/options/Polished_Aluminum.webp",
+          "order": ""
         },
         {
           "code": "BLK",
@@ -4432,9 +4441,10 @@ const chairCatalogue = [
       "options": [
         {
           "code": "PKG",
-          "label": "Package cylinder (5BTY black or 5CTY chrome)",
+          "label": "Included with base package (5BTY black or 5CTY chrome)",
           "upcharge": 0,
-          "image": "media/truly/options/5CTY.webp"
+          "image": "media/truly/options/5CTY.webp",
+          "order": ""
         },
         {
           "code": "5AF",
@@ -4455,9 +4465,10 @@ const chairCatalogue = [
       "options": [
         {
           "code": "55MSTY",
-          "label": "55mm Truly. multi-surface soft casters (55MSTY)",
+          "label": "55mm Truly. multi-surface soft casters (55MSTY) · included with base package",
           "upcharge": 0,
-          "image": "media/truly/options/55MSTY.webp"
+          "image": "media/truly/options/55MSTY.webp",
+          "order": ""
         },
         {
           "code": "65MS",
@@ -4489,7 +4500,8 @@ const chairCatalogue = [
           "code": "NONE",
           "label": "Standard seat foam",
           "upcharge": 0,
-          "image": "media/truly/options/TYS.webp"
+          "image": "media/truly/options/TYS.webp",
+          "order": ""
         },
         {
           "code": "CFT",
@@ -4508,20 +4520,35 @@ const chairCatalogue = [
           "code": "NONE",
           "label": "No fire barrier",
           "upcharge": 0,
-          "image": "media/truly/options/Fire_Barrier.webp"
+          "image": "media/truly/options/Fire_Barrier.webp",
+          "order": ""
         },
         {
           "code": "CA133",
           "label": "TB133 barrier, seat only (TB133-1)",
           "upcharge": 80,
-          "image": "media/truly/options/Fire_Barrier.webp"
+          "image": "media/truly/options/Fire_Barrier.webp",
+          "order": "TB133-1",
+          "excludes": {
+            "back": [
+              "J",
+              "W"
+            ]
+          },
+          "note": "Seat-only barrier, for the Polyback (PBK) back. With a Jacket or Wrap, choose TB133-3."
         },
         {
           "code": "TB133",
           "label": "TB133 barrier, seat and back cover (TB133-3)",
           "upcharge": 158,
           "image": "media/truly/options/Fire_Barrier.webp",
-          "note": "Covers the full seat and the Jacket or Wrap."
+          "order": "TB133-3",
+          "excludes": {
+            "back": [
+              "PBK"
+            ]
+          },
+          "note": "Covers the full seat and the Jacket or Wrap, so it needs an upholstered back (J or W)."
         }
       ]
     }
@@ -4535,7 +4562,7 @@ const chairCatalogue = [
     "Rear"
   ],
   "basePrice": 937,
-  "priceBasis": "OM 2026 list: TY6 frame $937 plus options. Polyback back, Grade 1 / COM seat. Dealer discounts not applied.",
+  "priceBasis": "OM 2026 list pricing (TY6 frame $937 plus options, July 2026 price list). Dealer net pricing, freight, installation and tax are not included.",
   "defaults": [
     3,
     3,
@@ -4607,20 +4634,21 @@ const chairCatalogue = [
   ],
   "modelCode": "TY6{mechanism}8",
   "nomenclature": [
+    "seat",
     "arms",
     "polyback",
     "nameplate",
     "back",
     "backFabric",
-    "seat",
     "seatFabric",
     "base",
+    "casters",
     "yoke",
     "cylinder",
-    "casters",
     "foam",
     "fire"
-  ]
+  ],
+  "nomenclatureSource": "Field order 1-8 of the Truly. order worksheet, OM 2026 price list; substitutions follow as other options."
 },
   {
     "slug": "yes",
