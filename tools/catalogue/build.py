@@ -427,6 +427,7 @@ def head(title, desc, depth, extra_css='', canonical=''):
       <a href="{up}products/index.html"{' aria-current="page"' if title.startswith('Products ·') else ''}>Products</a>
       <a href="{up}products/sections/index.html"{' aria-current="page"' if 'catalog' in title.lower() else ''}>Catalogs</a>
       <a href="{up}manufacturers/index.html"{' aria-current="page"' if title.startswith('Manufacturers') else ''}>Manufacturers</a>
+      <a href="{up}catalogue/index.html#truly/tour">3D Studio</a>
       <a href="{up}resources/index.html"{' aria-current="page"' if title.startswith('Resources') else ''}>Resources</a>
       <a href="{up}showroom/index.html">Showroom</a>
       <a href="{up}about/index.html">About</a>
