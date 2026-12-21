@@ -378,6 +378,8 @@ dialog{width:min(1170px,95vw);padding:0;max-height:92svh;background:var(--paper)
 @media (max-width:420px){.choices.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* R12: a pick that needs other changes waits for the reader to accept one way of making it orderable */
 .choices [data-pending]{outline:2px dashed #b5651d;outline-offset:1px}
+#choice-change[data-state=info]{border-left-color:#5d7f74;background:#eef4f1}
+#choice-change[data-state=info] p{margin:0}
 #choice-change[data-state=pending]{border-left-color:#b5542b;background:#fbeee4}
 .change-choice{display:flex;flex-direction:column;gap:2px;min-height:44px}
 .change-choice .cc-what{font-weight:600}
@@ -411,3 +413,5 @@ dialog{width:min(1170px,95vw);padding:0;max-height:92svh;background:var(--paper)
   .part-tabs.grouped button{flex:none;min-height:44px;scroll-snap-align:start;white-space:nowrap}
 }
 @media (max-width:760px){.components{min-width:0;max-width:100%}.part-tabs.grouped{max-width:calc(100vw - 32px)}}
+
+.part-tabs button.inactive{opacity:.45;cursor:not-allowed;text-decoration:line-through;text-decoration-thickness:1px}
