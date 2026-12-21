@@ -46,3 +46,15 @@
 .end-actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
 .end-actions a, .end-actions button { font: inherit; font-size: .9rem; padding: .6rem 1.1rem; border-radius: 999px; border: 1px solid rgba(248, 247, 241, .8); color: #f8f7f1; background: transparent; text-decoration: none; cursor: pointer; }
 .end-actions a:first-child { background: #f8f7f1; color: #1f2a24; border-color: #f8f7f1; }
+
+/* film v3 end card: one primary action, one secondary, quiet replay */
+.end-card { background: linear-gradient(180deg, rgba(121, 94, 73, 0) 0%, rgba(121, 94, 73, 0) 42%, rgba(96, 74, 57, .82) 78%); justify-content: flex-end; padding-bottom: 2.2rem; animation: endIn .6s ease both; }
+@keyframes endIn { from { opacity: 0 } to { opacity: 1 } }
+@media (prefers-reduced-motion: reduce) { .end-card { animation: none; } }
+.end-card .end-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 1.4rem; }
+.end-card .end-actions a, .end-card .end-actions button { all: unset; cursor: pointer; }
+.end-card .end-actions .end-primary { background: #f8f7f1; color: #2b2520; border-radius: 999px; padding: .75rem 1.5rem; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; }
+.end-card .end-actions .end-secondary { color: #f8f7f1; text-decoration: underline; text-underline-offset: .25em; min-height: 44px; display: inline-flex; align-items: center; }
+.end-card .end-actions .replay { color: rgba(248, 247, 241, .78); font-size: .85rem; min-height: 44px; display: inline-flex; align-items: center; gap: .3rem; }
+.end-card a:focus-visible, .end-card button:focus-visible { outline: 2px solid #f8f7f1; outline-offset: 3px; }
+@media (max-width: 600px) { .end-card .end-actions { flex-direction: column; gap: .2rem; } .end-card .end-title { margin-bottom: .4rem; } }
