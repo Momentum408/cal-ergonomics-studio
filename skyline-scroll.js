@@ -32,7 +32,7 @@
     indexAt: officeFilm.indexAt,
     stillEntranceAlt: officeFilm.frames[0].alt
   };
-  const phoneMP4 = new URL('office-mobile.mp4', officeFilm.base).href;
+  const phoneMP4 = new URL('office-mobile.mp4?v=truly', officeFilm.base).href;
   const film = () => officeFilm.portrait.matches ? phoneFilm : officeFilm;
   const fps = officeFilm.fps;
   const lastFrame = () => Math.round(film().duration * fps) - 1;
@@ -94,7 +94,7 @@
       return;
     }
     const key=f===phoneFilm ? 'mobile-' + shot : shot==='entrance' ? 'entrance-still' : shot;
-    const url = new URL(key + '.webp', officeFilm.base).href;
+    const url = new URL(key + '.webp?v=truly', officeFilm.base).href;
     let image=stills.get(url);
     if (!image) {
       image=new Image();image.decoding='async';image.onload=schedule;

@@ -4,12 +4,12 @@ const officeFilm = {
   duration: 769 / 24,
   frames: [
     { time: 0 / 24, start: 0 / 24, key: "entrance", title: "Comfort, engineered for performance.", alt: "“Comfort, engineered for performance.” appears over the sunlit glass atrium, then dissolves into particles." },
-    { time: 203 / 24, start: 80 / 24, key: "chair", title: "Taking a seat", alt: "A woman in a red jacket lowers herself into a turquoise task chair beside a long table." },
+    { time: 203 / 24, start: 80 / 24, key: "chair", title: "Taking a seat", alt: "A woman in a red jacket lowers herself into a teal Truly task chair beside a long table." },
     { time: 268 / 24, start: 214 / 24, key: "details", title: "Chair details", alt: "Labels point to the slotted backrest, padded armrests, upholstered seat and five-star caster base." },
     { time: 384 / 24, start: 290 / 24, key: "desk", title: "At the workstation", alt: "A woman in a turquoise chair faces a monitor displaying a sunlit office building." },
     { time: 446 / 24, start: 434 / 24, key: "delivery", title: "Office delivery", alt: "A white Cal Ergonomics delivery truck travels along a tree-lined road." },
-    { time: 639 / 24, start: 506 / 24, key: "office", title: "The tech office", alt: "A turquoise task chair stands among lounge seating, partitioned desks and two glass-fronted privacy pods." },
-    { time: 768 / 24, start: 660 / 24, key: "logo", title: "Cal Ergonomics", alt: "The orange sun and Cal Ergonomics wordmark appear over the furnished office." }
+    { time: 639 / 24, start: 506 / 24, key: "office", title: "The tech office", alt: "A teal OM Seating Truly task chair in an open office with felt ceiling baffles, an acoustic cloud, felt wall panels, lounge seating, workstations and two phone booths." },
+    { time: 768 / 24, start: 660 / 24, key: "logo", title: "Cal Ergonomics", alt: "The Cal Ergonomics logo fades in over the furnished office." }
   ],
   // Match the original camera time used to render the extended standing shot.
   sourceTime(frame) {
@@ -30,13 +30,13 @@ const officeFilm = {
   },
   portrait: matchMedia('(max-width: 900px) and (orientation: portrait)'),
   still(key) {
-    return new URL(key + (this.portrait.matches ? '-phone.webp' : '.webp'), this.base).href;
+    return new URL(key + (this.portrait.matches ? '-phone.webp?v=truly' : '.webp?v=truly'), this.base).href;
   },
   get mp4() {
-    return new URL(this.portrait.matches ? 'office-phone.mp4' : 'office-4k.mp4', this.base).href;
+    return new URL(this.portrait.matches ? 'office-phone.mp4?v=truly' : 'office-4k.mp4?v=truly', this.base).href;
   },
   attach(video, onFailure, {widescreen = false, phone = null} = {}) {
-    const wideMP4 = new URL('office-4k.mp4', this.base).href;
+    const wideMP4 = new URL('office-4k.mp4?v=truly', this.base).href;
     let generation = 0, timeout, resumeAt = null, resumePlaying = false;
     let fallback = false;
     function recover() {
