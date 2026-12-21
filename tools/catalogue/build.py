@@ -290,8 +290,8 @@ def other_family(fid, cid, media):
         if fid == 'sw-height-adjustable' and not re.search(r'height[- ]adjust|sit[- ]to[- ]stand|electric', ' '.join(text + [name]), re.I):
             continue
         seen.add(name)
-        imgs = [media.for_url(u) for u in [u for u in pr.get('images', []) if u not in SHARED_IMGS][:3]]
-        imgs = [i for i in imgs if i]
+        cand = [u for u in pr.get('images', []) if u not in SHARED_IMGS and not SWATCH_URL.search(u)]
+        imgs = [i for i in (media.for_url(u) for u in cand) if i][:3]
         desc = pr.get('desc') or []
         if not desc:
             desc = [t for t in text if 40 < len(t) < 400 and not re.search(r'cookie|newsletter|©|copyright|privacy', t, re.I)][:3]
@@ -496,10 +496,14 @@ def build(args):
 
     from collections import Counter
     seen_on = Counter()
+    prod_imgs = {}  # the same product page listed in several families counts once
     for fp in glob.glob(os.path.join(HERE, 'data', 'families', '*.json')):
         for pr in load(fp).get('products', []):
-            for u in set((pr or {}).get('images', [])):
-                seen_on[u] += 1
+            pr = pr or {}
+            prod_imgs.setdefault(pr.get('url') or id(pr), set()).update(pr.get('images', []))
+    for imgs in prod_imgs.values():
+        for u in imgs:
+            seen_on[u] += 1
     global SHARED_IMGS
     SHARED_IMGS = {u for u, n in seen_on.items() if n >= 3 or re.search(r'og-image|screenshot|logo|placeholder', u, re.I)}
 
@@ -720,6 +724,9 @@ OM_FAB = json.load(open(os.path.join(HERE, 'data', 'om-fabrics.json'), encoding=
 OPT_IMGS = json.load(open(os.path.join(HERE, 'data', 'option-images.json'), encoding='utf-8')) if os.path.exists(os.path.join(HERE, 'data', 'option-images.json')) else {}
 
 FINISH_COLORS = json.load(open(os.path.join(HERE, 'data', 'finish-colors.json'), encoding='utf-8')) if os.path.exists(os.path.join(HERE, 'data', 'finish-colors.json')) else {}
+
+# finish swatch files that maker product pages list among their photos (SurfaceWorks F-L004.avif, F-M349.avif ...)
+SWATCH_URL = re.compile(r'/[0-9a-f]{24}_F-[A-Z0-9-]+\.(avif|jpe?g|png|webp)$', re.I)
 
 GLB = {}  # family id -> GLB path. Only models checked part by part against the maker's photos belong here.
 

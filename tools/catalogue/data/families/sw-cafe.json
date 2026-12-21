@@ -1,7 +1,7 @@
 {
 "id": "sw-cafe",
 "maker": "SurfaceWorks",
-"name": "Café & hospitality tables",
+"name": "Caf\u00e9 & hospitality tables",
 "cat": "Tables",
 "src": "https://www.surfaceworks.us/product-categories/cafe-dining",
 "find": "surfaceworks\\.us/products/",
@@ -189,6 +189,7 @@
 "ogtitle": "Training Table Tops | SurfaceWorks",
 "meta": "Bring flexible shapes, durable edge options, and integrated accessories to your existing bases to create adaptable spaces for learning, collaboration, and more.",
 "images": [
+"https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a735b56eae66599958196ce_TrainingTableTops_HeroMarquee_2000x1600.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a7369c00004c8aa6986f92a_TrainingTableTops_Feature2_2000x1600.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a73693d524e6d1f6514ec18_TrainingTableTops_Feature1_2000x1600.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/695ea7ca22a5cb6e58ea118c_F-L004.avif",
@@ -218,9 +219,9 @@
 "text": [
 "Bring flexible shapes, durable edge options, and integrated accessories to your existing bases to create adaptable spaces for learning, collaboration, and more.",
 "Rectangle, half-round top, and custom shapes available",
-"Sizes ranging from 18\"–36\" deep and 42\"–84\" wide",
+"Sizes ranging from 18\"\u201336\" deep and 42\"\u201384\" wide",
 "Edgeband, Urethane edge, and Wood Edge options",
-"Refresh What’s Already There",
+"Refresh What\u2019s Already There",
 "A broad range of shapes, sizes, finishes, and edge options makes it easy to replace worn surfaces while continuing to use existing table bases.",
 "Add Performance to Any Space",
 "Optional power, wire management grommets, table connectors, and modesty panels bring updated functionality to training and learning spaces.",
@@ -245,7 +246,7 @@
 "Small Eased Profile WB1",
 "Small Eased Profile, Wood Edge, A-Series: same profile on all sides",
 "Urethane Edges",
-"UltraFlex™ Profile MT9F",
+"UltraFlex\u2122 Profile MT9F",
 "UltraFlex Profile, PURTech Urethane Edge, F-Series: EB Edgeband on non-user sides",
 "Medium Eased Profile MA7F",
 "Medium Eased Profile, PURTech Urethane Edge, F-Series: EB Edgeband on non-user sides",
@@ -255,8 +256,8 @@
 "Comfort Profile, PURTech Urethane Edge, F-Series: EB Edgeband on non-user sides",
 "Comfort Profile MT6Y",
 "Comfort Profile, PURTech Urethane Edge, Y-Series: thin flat profile rrethane on non-user sides",
-"UltraFlex™ Profile MT9Y",
-"Ultraflex™ Profile, PURTech Urethane Edge, Y-Series thin flat profile urethane on non-user sides",
+"UltraFlex\u2122 Profile MT9Y",
+"Ultraflex\u2122 Profile, PURTech Urethane Edge, Y-Series thin flat profile urethane on non-user sides",
 "Post Form Edges",
 "Vinyl T-Edges",
 "Bumper Profile T4",
@@ -274,7 +275,7 @@
 "url": "https://www.surfaceworks.us/products/newton-accent-table",
 "name": "Newton Accent Table",
 "ogtitle": "Newton Accent Table | SurfaceWorks",
-"meta": "Newton Accent Tables extend the collection’s welcoming character into cafés, commons, and social areas to create versatile places to connect.",
+"meta": "Newton Accent Tables extend the collection\u2019s welcoming character into caf\u00e9s, commons, and social areas to create versatile places to connect.",
 "images": [
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a8dc370cf76d539b9a1bd21_NewtonAccentTable_WhiteSweep2.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a8dc37c830c36b0bd96c4a7_NewtonAccentTable_WhiteSweep3.avif",
@@ -308,7 +309,7 @@
 ]
 ],
 "text": [
-"Newton Accent Tables extend the collection’s welcoming character into cafés, commons, and social areas to create versatile places to connect.",
+"Newton Accent Tables extend the collection\u2019s welcoming character into caf\u00e9s, commons, and social areas to create versatile places to connect.",
 "Round, Square, and Soft Square tops from 24\" to 36\"",
 "29\" seated, 42\" standing, or height adjustable from 27\" to 44\"",
 "Optional in-surface power routed through base column",
@@ -351,7 +352,7 @@
 "url": "https://www.surfaceworks.us/products/miles-cafe-tables",
 "name": "Miles Cafe Table",
 "ogtitle": "Miles Cafe Table | SurfaceWorks",
-"meta": "Miles Café Tables bring personality to hospitality and lounge spaces with a fresh, modern take on the classic café table.",
+"meta": "Miles Caf\u00e9 Tables bring personality to hospitality and lounge spaces with a fresh, modern take on the classic caf\u00e9 table.",
 "images": [
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8a6d5fee41df1b35e9cd_6a3439c1154a15fb00b14d80_Miles%2520Cafe%2520Tables_WhiteSweep_500x480.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8a6d5fee41df1b35e9d0_6a5a345b447c8dd95fd39e99_Miles%2520Cafe%2520Tables_Variant2_600x480.avif",
@@ -385,7 +386,7 @@
 ]
 ],
 "text": [
-"Miles Café Tables bring personality to hospitality and lounge spaces with a fresh, modern take on the classic café table.",
+"Miles Caf\u00e9 Tables bring personality to hospitality and lounge spaces with a fresh, modern take on the classic caf\u00e9 table.",
 "29\" seated tables in square, rounded square, and round up to 54\"",
 "42\" standing tables in square, rounded square, and round up to 36\"",
 "Powder-coated X-bases with adjustable glides and concealed power routing",
@@ -495,9 +496,9 @@
 },
 {
 "url": "https://www.surfaceworks.us/products/journey-cafe-table",
-"name": "Journey Café Table",
-"ogtitle": "Journey Café Table | SurfaceWorks",
-"meta": "Journey Café Tables bring a balanced, welcoming presence to casual meetings, dining, and gathering spaces.",
+"name": "Journey Caf\u00e9 Table",
+"ogtitle": "Journey Caf\u00e9 Table | SurfaceWorks",
+"meta": "Journey Caf\u00e9 Tables bring a balanced, welcoming presence to casual meetings, dining, and gathering spaces.",
 "images": [
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a91aa71c9ab6fc659b518d0_Journey%20Cafe%20Table_WhiteSweep2.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a91aa5c724c51d58d3538ae_Journey%20Cafe%20Table_WhiteSweep1.avif",
@@ -531,15 +532,15 @@
 ]
 ],
 "text": [
-"Journey Café Tables bring a balanced, welcoming presence to casual meetings, dining, and gathering spaces.",
+"Journey Caf\u00e9 Tables bring a balanced, welcoming presence to casual meetings, dining, and gathering spaces.",
 "Round, square, and rounded-square tops up to 48\"",
 "29\" seated and 42\" standing heights",
 "Salt and Pepper power options",
 "Featured Models",
-"Café Shapes and Sizes to Mix Across a Space",
-"These tables come in all your standard café sizes from 30\" to 48\" in square, rounded square, and round shapes. Pick the solution that works for you or mix and match across a space.",
+"Caf\u00e9 Shapes and Sizes to Mix Across a Space",
+"These tables come in all your standard caf\u00e9 sizes from 30\" to 48\" in square, rounded square, and round shapes. Pick the solution that works for you or mix and match across a space.",
 "Stable Disc Bases at Seated and Standing Heights",
-"The disc base solution brings a host of benefits—including the stability to work in both a seated and standing height offerings.",
+"The disc base solution brings a host of benefits\u2014including the stability to work in both a seated and standing height offerings.",
 "Group 1 Standard Laminates",
 "Fenix NTM Laminate",
 "Forbo Linoleum",
@@ -564,7 +565,7 @@
 "Standard Colors",
 "Related Products",
 "Resources",
-"Interested in the Journey Café Table?",
+"Interested in the Journey Caf\u00e9 Table?",
 "Connect with our knowledgeable team to explore product options, review specifications, and find the right solutions for your project."
 ]
 },
@@ -612,11 +613,11 @@
 "Welded frames with optional footrests",
 "Featured Models",
 "Mobile Tables for Focus or Collaboration",
-"Whether you need a standing-height table that moves around your workspace or the perfect perch to bring a group together for collaboration, there’s a solution with Drew.",
+"Whether you need a standing-height table that moves around your workspace or the perfect perch to bring a group together for collaboration, there\u2019s a solution with Drew.",
 "Make it Uniquely Yours",
 "With options in seated, counter, and standing heights, and a mix of lengths and widths, the base alone has 96 size configurations and comes in 17 curated colors. Make it completely yours with extra accessories like hooks, power units, and casters.",
 "Lower-Impact Materials for Long-Term Use",
-"Drew is made with options that meet your sustainability priorities—whether that’s a long lifespan, recycled content, or materials made from bio-based or rapidly renewable resources.",
+"Drew is made with options that meet your sustainability priorities\u2014whether that\u2019s a long lifespan, recycled content, or materials made from bio-based or rapidly renewable resources.",
 "Group 1 Standard Laminates",
 "Fenix NTM Laminate",
 "Forbo Linoleum",
@@ -645,8 +646,8 @@
 },
 {
 "url": "https://www.surfaceworks.us/products/dewey-r-x-base-companion-table",
-"name": "Dewey® X-Base Companion Table",
-"ogtitle": "Dewey® X-Base Companion Table | SurfaceWorks",
+"name": "Dewey\u00ae X-Base Companion Table",
+"ogtitle": "Dewey\u00ae X-Base Companion Table | SurfaceWorks",
 "meta": "Dewey X-Base Companion Tables create inviting places to gather, connect, and share ideas.",
 "images": [
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8a98a77cb6107780f3f7_6a2c3c510a8941d46d813146_Dewey%2520X-Base%2520Companion%2520Table_WhiteSweep_600x480.avif",
@@ -704,16 +705,19 @@
 "Standard Colors",
 "Related Products",
 "Resources",
-"Interested in the Dewey® X-Base Companion Table?",
+"Interested in the Dewey\u00ae X-Base Companion Table?",
 "Connect with our knowledgeable team to explore product options, review specifications, and find the right solutions for your project."
 ]
 },
 {
 "url": "https://www.surfaceworks.us/products/audrey-tm-companion-table",
-"name": "Audrey™ Companion Table",
-"ogtitle": "Audrey™ Companion Table | SurfaceWorks",
+"name": "Audrey\u2122 Companion Table",
+"ogtitle": "Audrey\u2122 Companion Table | SurfaceWorks",
 "meta": "Audrey Companion Tables offer a simple, grounded place to meet, dine, or work together.",
 "images": [
+"https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8ab7364a5656fa1caa66_6a3559d41da774829923ae26_Audrey%2520Companion%2520Table_HeroMarquee_2000x1600.avif",
+"https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8ab9364a5656fa1cacc0_6a2959b6eded846051739f74_AudreyCompanionTable-E08.jpeg",
+"https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8ab7364a5656fa1cab2e_6a2959d2cc404a1f5b6fcd89_AudreyCompanionTable-W01.jpeg",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/695ea7ca22a5cb6e58ea118c_F-L004.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/695ea844b35a2d576edcecfd_F-L148.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6966adbeac2f189608c8c488_F-L150.avif",
@@ -763,7 +767,7 @@
 "Standard Colors",
 "Related Products",
 "Resources",
-"Interested in the Audrey™ Companion Table?",
+"Interested in the Audrey\u2122 Companion Table?",
 "Connect with our knowledgeable team to explore product options, review specifications, and find the right solutions for your project."
 ]
 },
@@ -773,6 +777,8 @@
 "ogtitle": "Versa-Shape Hospitality Table | SurfaceWorks",
 "meta": "Versa-Shape Tables shift easily between square and round, giving hospitality spaces more ways to gather.",
 "images": [
+"https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5f8125980d9efd56deeaec_6a5f80e0c06cde6f4b2f8cda_versa-shape-hospitality-table-environmental-v2-2000x1600.avif",
+"https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8a715fee41df1b35ecd9_6a33fd8b8d238653c7456b91_VERSASHAPEGINNY-W01.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/695ea7ca22a5cb6e58ea118c_F-L004.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/695ea844b35a2d576edcecfd_F-L148.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6966adbeac2f189608c8c488_F-L150.avif",
@@ -859,8 +865,8 @@
 },
 {
 "url": "https://www.surfaceworks.us/products/jamestown-tm-hospitality-table",
-"name": "Jamestown™ Hospitality Table",
-"ogtitle": "Jamestown™ Hospitality Table | SurfaceWorks",
+"name": "Jamestown\u2122 Hospitality Table",
+"ogtitle": "Jamestown\u2122 Hospitality Table | SurfaceWorks",
 "meta": "Jamestown Tables bring timeless character and dependable support to dining, hospitality, and gathering spaces.",
 "images": [
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8a6f5fee41df1b35eb0b_6a33f38efded1c915700f411_Jamestown%2520Hospitality%2520Table_WhiteSweep_600x480.avif",
@@ -890,7 +896,7 @@
 ],
 "pdfs": [
 [
-"Jamestown™ Hospitality Table Cut Sheet",
+"Jamestown\u2122 Hospitality Table Cut Sheet",
 "https://www.dropbox.com/scl/fi/rn7oftcb5gf0b0ztnrvph/SW_CutSheet_Jamestown.pdf?rlkey=fvyx0m6rmn1vkmbnvpie2n9h6&raw=1"
 ]
 ],
@@ -952,14 +958,14 @@
 "Standard Colors",
 "Related Products",
 "Resources",
-"Interested in the Jamestown™ Hospitality Table?",
+"Interested in the Jamestown\u2122 Hospitality Table?",
 "Connect with our knowledgeable team to explore product options, review specifications, and find the right solutions for your project."
 ]
 },
 {
 "url": "https://www.surfaceworks.us/products/gordy-tm-hospitality-table",
-"name": "Gordy™ Hospitality Table",
-"ogtitle": "Gordy™ Hospitality Table | SurfaceWorks",
+"name": "Gordy\u2122 Hospitality Table",
+"ogtitle": "Gordy\u2122 Hospitality Table | SurfaceWorks",
 "meta": "Gordy Tables pair a classic hospitality profile with durable construction for everyday gathering spaces.",
 "images": [
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5f92e2e44d983d7b83b3f8_Gordy%20Hospitality%20Table_Variant1_600x480.avif",
@@ -1044,15 +1050,15 @@
 "Standard Colors",
 "Related Products",
 "Resources",
-"Interested in the Gordy™ Hospitality Table?",
+"Interested in the Gordy\u2122 Hospitality Table?",
 "Connect with our knowledgeable team to explore product options, review specifications, and find the right solutions for your project."
 ]
 },
 {
 "url": "https://www.surfaceworks.us/products/ginny-tm-hospitality-table",
-"name": "Ginny™ Hospitality Table",
-"ogtitle": "Ginny™ Hospitality Table | SurfaceWorks",
-"meta": "Ginny Tables bring a clean, familiar silhouette and dependable performance to cafés and hospitality spaces.",
+"name": "Ginny\u2122 Hospitality Table",
+"ogtitle": "Ginny\u2122 Hospitality Table | SurfaceWorks",
+"meta": "Ginny Tables bring a clean, familiar silhouette and dependable performance to caf\u00e9s and hospitality spaces.",
 "images": [
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8a6e5fee41df1b35ead5_6a33e7839f0270ac310a69fa_Ginny%2520Hospitality%2520Table_WhiteSweep_600x480.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5e8a6f5fee41df1b35eb0e_6a33e9cad726305b58fc1378_Ginny%2520Hospitality%2520Table_Variant2_600x480.avif",
@@ -1081,7 +1087,7 @@
 ],
 "pdfs": [],
 "text": [
-"Ginny Tables bring a clean, familiar silhouette and dependable performance to cafés and hospitality spaces.",
+"Ginny Tables bring a clean, familiar silhouette and dependable performance to caf\u00e9s and hospitality spaces.",
 "Round, square, and rectangle tops up to 96\" wide",
 "29.75\" seated and 42.5\" standing heights",
 "Stamped-steel disc bases for hospitality settings",
@@ -1124,15 +1130,15 @@
 "Standard Colors",
 "Related Products",
 "Resources",
-"Interested in the Ginny™ Hospitality Table?",
+"Interested in the Ginny\u2122 Hospitality Table?",
 "Connect with our knowledgeable team to explore product options, review specifications, and find the right solutions for your project."
 ]
 },
 {
 "url": "https://www.surfaceworks.us/products/rawson-tm-performance-table",
-"name": "Rawson™ Performance Table",
-"ogtitle": "Rawson™ Performance Table | SurfaceWorks",
-"meta": "Rawson Performance Tables offer a versatile, grounded foundation for cafés, meetings, and everyday collaboration.",
+"name": "Rawson\u2122 Performance Table",
+"ogtitle": "Rawson\u2122 Performance Table | SurfaceWorks",
+"meta": "Rawson Performance Tables offer a versatile, grounded foundation for caf\u00e9s, meetings, and everyday collaboration.",
 "images": [
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5f9c1bee9300399fc5c7e8_Rawson%20Performance%20Table_Variant1_600x480.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a5f9c0e36b0f5f590b55148_Rawson%20Performance%20Table_Variant2_600x480.avif",
@@ -1161,7 +1167,7 @@
 ],
 "pdfs": [],
 "text": [
-"Rawson Performance Tables offer a versatile, grounded foundation for cafés, meetings, and everyday collaboration.",
+"Rawson Performance Tables offer a versatile, grounded foundation for caf\u00e9s, meetings, and everyday collaboration.",
 "Round, square, and rectangle tops up to 84\" wide",
 "Fixed 29\" seated height",
 "Cross-style metal bases with glides or casters",
@@ -1218,7 +1224,7 @@
 "Standard Colors",
 "Related Products",
 "Resources",
-"Interested in the Rawson™ Performance Table?",
+"Interested in the Rawson\u2122 Performance Table?",
 "Connect with our knowledgeable team to explore product options, review specifications, and find the right solutions for your project."
 ]
 }
@@ -1227,7 +1233,7 @@
 "url": "https://www.surfaceworks.us/product-categories/cafe-dining",
 "name": "Cafe & Dining Tables",
 "ogtitle": "Cafe & Dining Tables Tables | SurfaceWorks",
-"meta": "Café and dining tables create inviting settings for gathering, dining, and informal collaboration across workplace, education, hospitality, and community environments.",
+"meta": "Caf\u00e9 and dining tables create inviting settings for gathering, dining, and informal collaboration across workplace, education, hospitality, and community environments.",
 "images": [
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a8dc31228d39e71c4d3d213_NewtonAccentTable_WhiteSweep1.avif",
 "https://cdn.prod.website-files.com/68d2f6f5fcd7692f1dac1204/6a8dc26ccf76d539b9a0792c_NewtonAccentTable_HeroMarqueeSmall.avif",
@@ -1256,7 +1262,7 @@
 ],
 "pdfs": [],
 "text": [
-"Café and dining tables create inviting settings for gathering, dining, and informal collaboration across workplace, education, hospitality, and community environments.",
+"Caf\u00e9 and dining tables create inviting settings for gathering, dining, and informal collaboration across workplace, education, hospitality, and community environments.",
 "Have a question about our Cafe & Dining Tables?",
 "Connect with our knowledgeable team to explore product options, review specifications, and find the right solutions for your project."
 ]
