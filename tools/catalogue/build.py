@@ -819,7 +819,7 @@ def family_page(f, fams):
     alltext = ' '.join(f.get('features', []) + [(f.get('facts') or {}).get('intro', '')])
     nrc = re.search(r'NRC[^0-9]{0,20}(0?\.\d+)', alltext)
     if nrc:
-        facts.append(('Acoustic rating', f'NRC {nrc.group(1)}'))
+        facts.append(('Acoustic rating', f'NRC {nrc.group(1)}, per {f["maker"]}’s test data'))
     ncol = len((f.get('facts') or {}).get('colors', []))
     if ncol:
         facts.append(('Colors', str(ncol)))
@@ -884,7 +884,7 @@ def family_page(f, fams):
         {truly_cta}
       </div>
     </section>
-    <nav class="pp-jump" aria-label="On this page"><a href="#fit">Is it right?</a>{'<a href="#models">Models &amp; dimensions</a>' if nm else ''}{'<a href="#builder">Build a spec</a>' if om else ''}{'<a href="#gallery">In a setting</a>' if gal else ''}<a href="#resources">Resources</a><a href="#faq">Questions</a><a href="#rep-title">Get a quote</a></nav>
+    <nav class="pp-jump" aria-label="On this page"><a href="#fit">Is it right?</a>{f'<a href="#models">{"Models &amp; dimensions" if om else esc(unit(f).split(" ", 1)[1].capitalize())}</a>' if nm else ''}{'<a href="#builder">Build a spec</a>' if om else ''}{'<a href="#gallery">In a setting</a>' if gal else ''}<a href="#resources">Resources</a><a href="#faq">Questions</a><a href="#rep-title">Get a quote</a></nav>
     <div class="pp-body">
       <div class="pp-main">
         <section class="block fit" id="fit" aria-labelledby="fit-title">
@@ -1009,11 +1009,11 @@ def other_models(f):
         items.append(f'''<li class="model" id="m-{esc(slug(m['name']))}">
           <div class="model-img">{img_tag(m['img'], f"{f['maker']} {m['name']}", 'm-img', '(max-width:700px) 40vw, 14rem')}</div>
           <div class="model-text"><h3 class="model-name">{esc(m['name'])}</h3>{f'<p>{esc(desc)}</p>' if desc else ''}{f'<dl class="dims">{specs}</dl>' if specs else ''}{fin}{variants}
-          <p class="model-links"><button class="textlink" type="button" data-add="{esc(f['id'])}" data-model="{esc(m['name'])}">Add to board</button><a class="textlink" href="{esc(m['url'])}" rel="noopener" target="_blank">On {esc(host(m['url']))}</a></p></div></li>''')
+          <p class="model-links">{'' if f['id'] in UNIT else f'<button class="textlink" type="button" data-add="{esc(f["id"])}" data-model="{esc(m["name"])}">Add to board</button>'}<a class="textlink" href="{esc(m['url'])}" rel="noopener" target="_blank">On {esc(host(m['url']))}</a></p></div></li>''')
     return f'''<section class="block" id="models" aria-labelledby="models-title">
-      <div class="block-head"><h2 id="models-title">Models</h2>
+      <div class="block-head"><h2 id="models-title">{esc(unit(f).split(' ', 1)[1].capitalize())}</h2>
       <div class="units" role="group" aria-label="Units"><button type="button" aria-pressed="true" data-unit="in">in</button><button type="button" aria-pressed="false" data-unit="cm">cm</button></div></div>
-      <p class="muted">{len(f['models'])} models from {esc(host(f['source']))}, the page Cal’s {esc(f['maker'])} listing links to.</p>
+      <p class="muted">{esc(unit(f))} from {esc(host(f['source']))}, the page Cal’s {esc(f['maker'])} listing links to.{' These are parts of one system, specified together with your Cal rep, not separate products.' if f['id'] in UNIT else ''}</p>
       <ul class="models">{''.join(items)}</ul></section>'''
 
 
