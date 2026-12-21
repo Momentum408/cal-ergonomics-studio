@@ -30,13 +30,13 @@ const officeFilm = {
   },
   portrait: matchMedia('(max-width: 900px) and (orientation: portrait)'),
   still(key) {
-    return new URL(key + (this.portrait.matches ? '-phone.webp?v=truly' : '.webp?v=truly'), this.base).href;
+    return new URL(key + (this.portrait.matches ? '-phone.webp?v=truly2' : '.webp?v=truly2'), this.base).href;
   },
   get mp4() {
-    return new URL(this.portrait.matches ? 'office-phone.mp4?v=truly' : 'office-4k.mp4?v=truly', this.base).href;
+    return new URL(this.portrait.matches ? 'office-phone.mp4?v=truly2' : 'office-4k.mp4?v=truly2', this.base).href;
   },
   attach(video, onFailure, {widescreen = false, phone = null} = {}) {
-    const wideMP4 = new URL('office-4k.mp4?v=truly', this.base).href;
+    const wideMP4 = new URL('office-4k.mp4?v=truly2', this.base).href;
     let generation = 0, timeout, resumeAt = null, resumePlaying = false;
     let fallback = false;
     function recover() {

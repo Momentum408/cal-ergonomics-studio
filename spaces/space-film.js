@@ -1,7 +1,7 @@
 // Scroll film for every non-corporate space on the homepage.
 // If a space has a rendered Kling film (film.video), scrolling through the
 // chapter scrubs that film full frame, like the Corporate film; portrait
-// phones get film.phoneVideo (a 9:16 cut) when there is one. Spaces without
+// phones get film.phoneVideo (a 9:16 cut, with phonePoster as its still) when there is one. Spaces without
 // a film fall back to a camera moving over the still between beats[].cam.
 (() => {
   const spaces = window.calSpaces;
@@ -56,7 +56,8 @@
     lede.textContent = space.blurb;
     photo = new Image();
     photo.decoding = 'async';
-    photo.src = new URL(space.image, base).href;
+    const still = phone() && space.film.phonePoster ? space.film.phonePoster : space.image;
+    photo.src = new URL(still, base).href;
     photo.onload = schedule;
     const file = phone() && space.film.phoneVideo ? space.film.phoneVideo : space.film.video;
     if (file) {
@@ -122,7 +123,7 @@
       const source = film ? video : photo;
       const sw = source.videoWidth || source.naturalWidth, sh = source.videoHeight || source.naturalHeight;
       if (sw && sh) {
-        const fx = film && sw < sh ? .5 : focusAt(p, cw < ch);
+        const fx = sw < sh ? .5 : focusAt(p, cw < ch);
         let w = sw, h = sw * ch / cw;
         if (h > sh) { h = sh; w = sh * cw / ch; }
         const sx = clamp(fx * sw - w / 2, 0, sw - w), sy = (sh - h) / 2;

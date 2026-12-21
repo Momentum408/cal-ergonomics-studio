@@ -162,9 +162,10 @@ const chairCatalogue = [
         {
           "code": "J",
           "label": "Jacket (J)",
+          "alt": "W",
           "upcharge": 0,
           "image": "media/truly/options/J.webp",
-          "note": "An upholstered cover over the rear backshell. Price depends on the back fabric grade.",
+          "note": "A removable upholstered cover over the front of the polyback that wraps over the top of the backshell; the slotted polyback stays visible lower on the rear. Price depends on the back fabric grade.",
           "priceNote": "Priced with back fabric"
         },
         {
@@ -189,7 +190,7 @@ const chairCatalogue = [
         ]
       },
       "whenNote": "Applies only with a Jacket or Wrap back.",
-      "note": "Fabric for the Jacket or Wrap. The upcharge is the back upholstery price at that grade.",
+      "note": "Fabric for the Jacket or Wrap. The upcharge is the back upholstery price at that grade. Grade 6 is priced by OM (Jacket +$246, Wrap +$209) but OM’s configurator lists no Grade 6 patterns: ask Cal Ergonomics for one.",
       "options": [
         {
           "code": "1031",
@@ -2434,7 +2435,7 @@ const chairCatalogue = [
         0.6,
         0.5
       ],
-      "note": "Seat textiles from OM’s Truly. Figure Tool, grouped by grade. Search by code, pattern or color.",
+      "note": "Seat textiles from OM’s Truly. Figure Tool, grouped by grade. Search by code, pattern or color. Grade 6 seats are priced by OM (+$100) but no Grade 6 patterns are listed: ask Cal Ergonomics for one.",
       "options": [
         {
           "code": "COM",
@@ -2442,7 +2443,7 @@ const chairCatalogue = [
           "priceNote": "No upholstery surcharge shown",
           "grade": "COM",
           "pattern": "Illustrative upholstery",
-          "note": "Supply your own OM-approved textile; material cost is not in this estimate. Confirm yardage and approval with OM. The 3D model shows a neutral illustrative weave, not a real textile.",
+          "note": "Supply your own OM-approved textile; material cost is not in this estimate. OM lists 1 yd. of COM per seat; for big pattern repeats, check with OM. Confirm approval with OM before ordering. The 3D model shows a neutral illustrative weave, not a real textile.",
           "upcharge": 0,
           "image": "media/truly/fabrics/com-illustrative.jpg?v=2",
           "texture": "media/truly/fabrics/com-illustrative.jpg?v=2",
@@ -4377,28 +4378,28 @@ const chairCatalogue = [
           "label": "Low, black (XSB) · 15.5\"–19.5\"",
           "upcharge": 0,
           "image": "media/truly/options/XSB.webp",
-          "note": "27\" black powdercoat base, black yoke, 4\" cylinder."
+          "note": "Base 27\" black powdercoated aluminum (27BYS) · Yoke black powdercoat (BLK) · Cylinder 4\" black (4HD) · Casters 55MSTY. Low-height base shape differs from Standard."
         },
         {
           "code": "STDB",
           "label": "Standard, black (STDB) · 17\"–22\"",
           "upcharge": 0,
           "image": "media/truly/options/STDB.webp",
-          "note": "27\" black nylon base, black yoke, 5\" black cylinder."
+          "note": "Base 27\" black nylon (27BTY) · Yoke black powdercoat (BLK) · Cylinder 5\" black (5BTY) · Casters 55MSTY."
         },
         {
           "code": "XSP",
           "label": "Low, polished (XSP) · 15.5\"–19.5\"",
           "upcharge": 65,
           "image": "media/truly/options/XSP.webp",
-          "note": "27\" polished aluminum base, polished yoke, 4\" cylinder."
+          "note": "Base 27\" polished aluminum (27PYS) · Yoke polished aluminum (PLH) · Cylinder 4\" black (4HD) · Casters 55MSTY. Low-height base shape differs from Standard."
         },
         {
           "code": "STDP",
           "label": "Standard, polished (STDP) · 17\"–22\"",
           "upcharge": 30,
           "image": "media/truly/options/STDP.webp",
-          "note": "27\" polished aluminum base, polished yoke, 5\" chrome cylinder."
+          "note": "Base 27\" polished aluminum (27PTY) · Yoke polished aluminum (PLH) · Cylinder 5\" chrome (5CTY) · Casters 55MSTY."
         }
       ]
     },
@@ -4442,7 +4443,7 @@ const chairCatalogue = [
       "options": [
         {
           "code": "PKG",
-          "label": "Included with base package (5BTY black or 5CTY chrome)",
+          "label": "Included with base package (4HD, 5BTY or 5CTY)",
           "upcharge": 0,
           "image": "media/truly/options/5CTY.webp",
           "order": ""
@@ -4515,22 +4516,24 @@ const chairCatalogue = [
     {
       "key": "fire",
       "label": "Fire barrier",
-      "note": "For TB133 codes. Check your state’s rules.",
+      "note": "For TB133 codes. Check your state’s rules. OM offers TB133 only where permitted. Confirm project requirements and local restrictions with Cal Ergonomics before ordering.",
       "options": [
         {
           "code": "NONE",
+          "plain": "no fire barrier",
           "label": "None specified",
           "upcharge": 0,
-          "image": "media/truly/options/Fire_Barrier.webp",
+          "image": "media/truly/options/Fire_Barrier_none.webp",
           "order": "",
           "priceNote": "Standard",
           "note": "No TB133 barrier specified. A barrier does not by itself certify project code compliance; check your state’s rules."
         },
         {
           "code": "CA133",
+          "plain": "the barrier covers the seat only, not the back",
           "label": "TB133 barrier, seat only (TB133-1)",
           "upcharge": 80,
-          "image": "media/truly/options/Fire_Barrier.webp",
+          "image": "media/truly/options/Fire_Barrier_seat.webp",
           "order": "TB133-1",
           "excludes": {
             "back": [
@@ -4539,13 +4542,14 @@ const chairCatalogue = [
             ]
           },
           "alt": "TB133",
-          "note": "Seat-only barrier, for the Polyback (PBK) back. With a Jacket or Wrap, choose TB133-3."
+          "note": "Seat-only barrier, for the Polyback (PBK) back. With a Jacket or Wrap, choose TB133-3. OM offers TB133 only where permitted. Confirm project requirements and local restrictions with Cal Ergonomics before ordering."
         },
         {
           "code": "TB133",
+          "plain": "the barrier covers the seat and the back",
           "label": "TB133 barrier, seat and back cover (TB133-3)",
           "upcharge": 158,
-          "image": "media/truly/options/Fire_Barrier.webp",
+          "image": "media/truly/options/Fire_Barrier_seat_back.webp",
           "order": "TB133-3",
           "excludes": {
             "back": [
@@ -4553,7 +4557,7 @@ const chairCatalogue = [
             ]
           },
           "alt": "CA133",
-          "note": "Covers the full seat and the Jacket or Wrap, so it needs an upholstered back (J or W)."
+          "note": "Covers the full seat and the Jacket or Wrap, so it needs an upholstered back (J or W). OM offers TB133 only where permitted. Confirm project requirements and local restrictions with Cal Ergonomics before ordering."
         }
       ]
     }
@@ -4567,7 +4571,7 @@ const chairCatalogue = [
     "Rear"
   ],
   "basePrice": 937,
-  "priceBasis": "OM 2026 list pricing (TY6 frame $937 plus options, July 2026 price list). Dealer net pricing, freight, installation and tax are not included.",
+  "priceBasis": "OM July 2026 list pricing: model and mechanism as priced by OM (TY608 $937 to TY628 $1,095; TY64a8 $1,040), plus options. Dealer net pricing, freight, installation and tax are not included.",
   "defaults": [
     3,
     3,
@@ -4655,6 +4659,10 @@ const chairCatalogue = [
   ],
   "nomenclatureSource": "Field order 1-8 of the Truly. order worksheet, OM 2026 price list; substitutions follow as other options.",
   "priceVersion": "OM Seating July 2026 list pricing",
+  "specs": [["Weight capacity", "300 lb", "OM Truly. price list 2026, p.5"], ["Warranty", "Lifetime Limited Warranty", "OM Truly. price list 2026, p.5"], ["Overall size", "27\" W × 27\" D × 38.25\"-47.5\" H", "OM Truly. price list 2026, p.6"], ["Seat (standard TYS)", "19\" W; depth 17.5\"-20.6\"; height 17\"-22\"", "OM Truly. price list 2026, p.6"], ["Back", "20\" W × 24\" H; TruFit self-conforming Polyback; EZ-back height travel 4.25\"; lumbar depth adjustment", "OM Truly. price list 2026, p.5; OM Truly. price list 2026, p.6"], ["Control on this chair", "Quick-Adjust Synchro (Simple), TY64a8: 5 tilt range limiter positions, 7 tilt tension quick-adjust settings", "OM Truly. price list 2026, p.5"], ["Step-up control", "TY64b8 Quick-Adjust Synchro (Advanced) adds independent back angle and forward seat angle (+$39 list)", "OM Truly. price list 2026, p.5"], ["Seat sizes", "Petite TYP 18\" W, depth 16.5\"-19.6\"; Full TYF 20.75\" W, depth 18\"-21.1\" (0.6\" less depth on TY628)", "OM Truly. price list 2026, p.5; OM Truly. price list 2026, p.6"], ["Seat height options", "19\"-24\" with the 5AF cylinder; 15.5\"-19.5\" with the XSB/XSP low packages", "OM Truly. price list 2026, p.5; OM Truly. price list 2026, p.6"], ["Back upholstery", "Jacket and Wrap carry a 1\" foam layer; Polyback is not upholstered. COM seat needs 1 yd", "OM Truly. price list 2026, p.5; OM Truly. price list 2026, p.6"], ["Shipping", "Carton 70 lb; FedEx billed weight 101 lb", "OM Truly. price list 2026, p.6"], ["Fire barrier", "TB133 is offered only in states where it is permitted; confirm before ordering", "OM Truly. price list 2026, p.5"]],
+  "resources": [["Design files", "Revit families", "https://www.omseating.com/wp-content/uploads/2024/09/Truly.-REVIT.zip", "ZIP"], ["Design files", "DWG 2D and 3D", "https://www.omseating.com/wp-content/uploads/2023/08/CAD_Truly_Series.zip", "ZIP"], ["Install and end of life", "Assembly instructions", "https://www.omseating.com/wp-content/uploads/2023/08/Assembly_Instructions_Truly-Series.pdf", "PDF"], ["Install and end of life", "Disassembly and recycling", "https://www.omseating.com/wp-content/uploads/2023/08/Disassembly_Recycling_Instructions_Truly-1.pdf", "PDF"], ["Certificates", "BIFMA LEVEL certificate", "https://www.omseating.com/wp-content/uploads/2024/07/OMSeating_2025_SCS-SCF-07218_s.pdf", "PDF"], ["Certificates", "GREENGUARD certificate", "https://www.omseating.com/wp-content/uploads/2026/10/GREENGUARD_Certificate_Truly_Series_1.pdf", "PDF"], ["Materials and pricing", "Approved tested materials", "https://www.omseating.com/wp-content/uploads/2026/01/Truly.-Approved-Tested-Materials.pdf", "PDF"], ["Materials and pricing", "Price list 2026", "https://www.omseating.com/wp-content/uploads/2026/07/19.2026_PRICE-LIST_Truly.pdf", "PDF"], ["Materials and pricing", "Brochure 2026", "https://www.omseating.com/wp-content/uploads/2026/06/2026-Truly.%C2%AE-Brochure.pdf", "PDF"], ["Materials and pricing", "Sales tutorial", "https://www.omseating.com/wp-content/uploads/2023/08/Truly-Sales-Tutorial.pdf", "PDF"]],
+  "resourcesChecked": "2026-12-21",
+  "resourcesPage": "https://www.omseating.com/series/truly/",
   "specGroups": [
     [
       "Back",
