@@ -1,0 +1,539 @@
+{
+"id": "shadowspec-unity",
+"maker": "ShadowSpec",
+"name": "Unity umbrellas",
+"cat": "Outdoor",
+"src": "https://www.shadowspec.com/products/shadowspec-unity",
+"find": "shopify1:shadowspec-unity",
+"products": [
+{
+"url": "https://www.shadowspec.com/products/shadowspec-unity",
+"name": "Shadowspec Unity™",
+"desc": [
+"Multi-Canopy Cantilever Umbrella - The Evolution of Shade",
+"Elegant, innovative, and resilient, our flagship cantilever model takes inspiration from nature. Hand-built in aluminium and 316 stainless steel, the Shadowspec Unity™ looks stunning as a pool umbrella at home , or for resort and outdoor dining settings."
+],
+"images": [
+"https://cdn.shopify.com/s/files/1/0838/6700/9313/files/Shadowspec-Unity-Header-1.jpg?v=1777868967",
+"https://cdn.shopify.com/s/files/1/0838/6700/9313/files/Shadowspec-Unity-Header-2.jpg?v=1777868966",
+"https://cdn.shopify.com/s/files/1/0838/6700/9313/files/Shadowspec-Unity-Header-3.jpg?v=1777868966",
+"https://cdn.shopify.com/s/files/1/0838/6700/9313/files/Shadowspec-Unity-Header-4.jpg?v=1777868966",
+"https://cdn.shopify.com/s/files/1/0838/6700/9313/files/Shadowspec-Unity-Header-5.jpg?v=1777868966",
+"https://cdn.shopify.com/s/files/1/0838/6700/9313/files/Shadowspec-Unity-Header-6.jpg?v=1777868966"
+],
+"variants": [
+[
+"2.5m Uno / Space Grey / Oyster",
+null,
+"6099.00"
+],
+[
+"2.5m Uno / Space Grey / Alpine Stone",
+null,
+"6099.00"
+],
+[
+"2.5m Uno / Space Grey / Charcoal Tweed",
+null,
+"6099.00"
+],
+[
+"2.5m Uno / Space Grey / Black",
+null,
+"6099.00"
+],
+[
+"2.5m Uno / Space Grey / Natural",
+null,
+"6099.00"
+],
+[
+"2.5m Uno / Space Grey / Storm",
+null,
+"6099.00"
+],
+[
+"2.5m Uno / Space Grey / Charcoal",
+null,
+"6099.00"
+],
+[
+"2.5m Uno / Space Grey / Linen",
+null,
+"6099.00"
+],
+[
+"2.5m Uno / Space Grey / Taupe",
+null,
+"6099.00"
+],
+[
+"2.5m Uno / Space Grey / Slate",
+null,
+"6099.00"
+],
+[
+"2.5m Uno / Space Grey / Terracotta",
+null,
+"6099.00"
+],
+[
+"2.5m Uno / Space Grey / Captain Navy",
+null,
+"6099.00"
+],
+[
+"2.5m Uno / Space Grey / Fern",
+null,
+"6099.00"
+],
+[
+"2.5m Uno / Space Grey / Sunflower Yellow",
+null,
+"6099.00"
+],
+[
+"2.5m Duo / Space Grey / Oyster",
+null,
+"6099.00"
+],
+[
+"2.5m Duo / Space Grey / Alpine Stone",
+null,
+"6099.00"
+],
+[
+"2.5m Duo / Space Grey / Charcoal Tweed",
+null,
+"6099.00"
+],
+[
+"2.5m Duo / Space Grey / Black",
+null,
+"6099.00"
+],
+[
+"2.5m Duo / Space Grey / Natural",
+null,
+"6099.00"
+],
+[
+"2.5m Duo / Space Grey / Storm",
+null,
+"6099.00"
+],
+[
+"2.5m Duo / Space Grey / Charcoal",
+null,
+"6099.00"
+],
+[
+"2.5m Duo / Space Grey / Linen",
+null,
+"6099.00"
+],
+[
+"2.5m Duo / Space Grey / Taupe",
+null,
+"6099.00"
+],
+[
+"2.5m Duo / Space Grey / Slate",
+null,
+"6099.00"
+],
+[
+"2.5m Duo / Space Grey / Terracotta",
+null,
+"6099.00"
+],
+[
+"2.5m Duo / Space Grey / Captain Navy",
+null,
+"6099.00"
+],
+[
+"2.5m Duo / Space Grey / Fern",
+null,
+"6099.00"
+],
+[
+"2.5m Duo / Space Grey / Sunflower Yellow",
+null,
+"6099.00"
+],
+[
+"2.5m Trio / Space Grey / Oyster",
+null,
+"6099.00"
+],
+[
+"2.5m Trio / Space Grey / Alpine Stone",
+null,
+"6099.00"
+],
+[
+"2.5m Trio / Space Grey / Charcoal Tweed",
+null,
+"6099.00"
+],
+[
+"2.5m Trio / Space Grey / Black",
+null,
+"6099.00"
+],
+[
+"2.5m Trio / Space Grey / Natural",
+null,
+"6099.00"
+],
+[
+"2.5m Trio / Space Grey / Storm",
+null,
+"6099.00"
+],
+[
+"2.5m Trio / Space Grey / Charcoal",
+null,
+"6099.00"
+],
+[
+"2.5m Trio / Space Grey / Linen",
+null,
+"6099.00"
+],
+[
+"2.5m Trio / Space Grey / Taupe",
+null,
+"6099.00"
+],
+[
+"2.5m Trio / Space Grey / Slate",
+null,
+"6099.00"
+],
+[
+"2.5m Trio / Space Grey / Terracotta",
+null,
+"6099.00"
+],
+[
+"2.5m Trio / Space Grey / Captain Navy",
+null,
+"6099.00"
+],
+[
+"2.5m Trio / Space Grey / Fern",
+null,
+"6099.00"
+],
+[
+"2.5m Trio / Space Grey / Sunflower Yellow",
+null,
+"6099.00"
+],
+[
+"2.5m Quattro / Space Grey / Oyster",
+null,
+"6099.00"
+],
+[
+"2.5m Quattro / Space Grey / Alpine Stone",
+null,
+"6099.00"
+],
+[
+"2.5m Quattro / Space Grey / Charcoal Tweed",
+null,
+"6099.00"
+],
+[
+"2.5m Quattro / Space Grey / Black",
+null,
+"6099.00"
+],
+[
+"2.5m Quattro / Space Grey / Natural",
+null,
+"6099.00"
+],
+[
+"2.5m Quattro / Space Grey / Storm",
+null,
+"6099.00"
+],
+[
+"2.5m Quattro / Space Grey / Charcoal",
+null,
+"6099.00"
+],
+[
+"2.5m Quattro / Space Grey / Linen",
+null,
+"6099.00"
+],
+[
+"2.5m Quattro / Space Grey / Taupe",
+null,
+"6099.00"
+],
+[
+"2.5m Quattro / Space Grey / Slate",
+null,
+"6099.00"
+],
+[
+"2.5m Quattro / Space Grey / Terracotta",
+null,
+"6099.00"
+],
+[
+"2.5m Quattro / Space Grey / Captain Navy",
+null,
+"6099.00"
+],
+[
+"2.5m Quattro / Space Grey / Fern",
+null,
+"6099.00"
+],
+[
+"2.5m Quattro / Space Grey / Sunflower Yellow",
+null,
+"6099.00"
+],
+[
+"3.0m Uno / Space Grey / Natural",
+null,
+"6099.00"
+],
+[
+"3.0m Uno / Space Grey / Storm",
+null,
+"6099.00"
+],
+[
+"3.0m Uno / Space Grey / Charcoal",
+null,
+"6099.00"
+],
+[
+"3.0m Uno / Space Grey / Linen",
+null,
+"6099.00"
+]
+],
+"options": [
+[
+"Size",
+[
+"2.5m Uno",
+"2.5m Duo",
+"2.5m Trio",
+"2.5m Quattro",
+"3.0m Uno",
+"3.0m Duo",
+"3.0m Trio",
+"3.0. Quattro",
+"3.5m Uno",
+"3.5m Duo",
+"4.0m Uno",
+"4.0m Duo"
+]
+],
+[
+"Frame Color",
+[
+"Space Grey",
+"Heron Black"
+]
+],
+[
+"Color",
+[
+"Oyster",
+"Alpine Stone",
+"Charcoal Tweed",
+"Black",
+"Natural",
+"Storm",
+"Charcoal",
+"Linen",
+"Taupe",
+"Slate",
+"Terracotta",
+"Captain Navy",
+"Fern",
+"Sunflower Yellow"
+]
+]
+],
+"type": "",
+"tags": "cantilever, compare-product, Large Cantilevers, Shadowspec, Unity"
+}
+],
+"page": {
+"url": "https://www.shadowspec.com/products/shadowspec-unity",
+"name": "Shadowspec Unity™",
+"ogtitle": "Shadowspec Unity™ Multi Canopy Umbrella for Big Spaces | Shadowspec US",
+"meta": "The Shadowspec Unity™ multi canopy umbrella joins up to four canopies on one mast to shade big patios, pools and venues. Hand-built in New Zealand. Plan your layout.",
+"images": [
+"http://www.shadowspec.com/cdn/shop/files/Shadowspec-Unity-Header-1.jpg?v=1777868967",
+"https://www.shadowspec.com/cdn/shop/files/Shadowspec_Badge_RGB_72dpi_1.png?v=1755687407",
+"https://cdn.shopify.com/s/files/1/0838/6700/9313/files/rrow.png?v=1756722465",
+"https://www.shadowspec.com/cdn/shop/files/Unity-Menu-2.jpg?v=1769476504",
+"https://www.shadowspec.com/cdn/shop/files/Serenity-Menu-2.jpg?v=1769476504",
+"https://www.shadowspec.com/cdn/shop/files/Oasis-Menu-2.jpg?v=1769476504",
+"https://www.shadowspec.com/cdn/shop/files/Retreat-Menu-2.jpg?v=1769476504",
+"https://www.shadowspec.com/cdn/shop/files/menu-hand-built.jpg?v=1768956755",
+"https://www.shadowspec.com/cdn/shop/files/menu-home-garden.jpg?v=1768956756",
+"https://www.shadowspec.com/cdn/shop/files/menu-cafe.jpg?v=1768956755",
+"https://www.shadowspec.com/cdn/shop/files/menu-clubs.jpg?v=1768956755",
+"https://www.shadowspec.com/cdn/shop/files/menu-resort.jpg?v=1768956755",
+"https://www.shadowspec.com/cdn/shop/files/menu-cantilever.jpg?v=1769132093",
+"https://www.shadowspec.com/cdn/shop/files/menu-outdoor.jpg?v=1768956756",
+"https://www.shadowspec.com/cdn/shop/files/menu-pool.jpg?v=1768956755",
+"https://www.shadowspec.com/cdn/shop/files/menu-wall-mounted.jpg?v=1769131838",
+"https://www.shadowspec.com/cdn/shop/files/menu-market.jpg?v=1768956755",
+"https://www.shadowspec.com/cdn/shop/files/menu-patio.jpg?v=1768956755",
+"https://www.shadowspec.com/cdn/shop/files/Shadowspec-Unity-Header-1.jpg?v=1777868967&width=2560",
+"https://www.shadowspec.com/cdn/shop/files/Shadowspec-Unity-Header-2.jpg?v=1777868966&width=2560",
+"https://www.shadowspec.com/cdn/shop/files/Shadowspec-Unity-Header-3.jpg?v=1777868966&width=2560",
+"https://www.shadowspec.com/cdn/shop/files/Shadowspec-Unity-Header-4.jpg?v=1777868966&width=2560",
+"https://www.shadowspec.com/cdn/shop/files/Shadowspec-Unity-Header-5.jpg?v=1777868966&width=2560",
+"https://www.shadowspec.com/cdn/shop/files/Shadowspec-Unity-Header-6.jpg?v=1777868966&width=2560"
+],
+"pdfs": [
+[
+"Specsheet Specsheet",
+"https://cdn.shopify.com/s/files/1/0838/6700/9313/files/Shadowspec_Unity_Specsheet.pdf?v=1761268483"
+],
+[
+"Installation Manual Installation Manual",
+"https://cdn.shopify.com/s/files/1/0838/6700/9313/files/Unity_-_Instruction_Manual_-_2024.pdf?v=1761268500"
+]
+],
+"text": [
+"Umbrellas",
+"Spaces",
+"About",
+"Contact",
+"Umbrella Selector",
+"Call Now",
+"AUD NZD USD Call Now",
+"AUD NZD USD",
+"Back",
+"Configure",
+"Choose the perfect umbrella for your space from our range of colours, sizes and shapes.",
+"Select Shade",
+"Multi-canopy shade is here. Choose your size and shape.",
+"2.5m Uno 8' Uno",
+"2.5m Duo 8' Duo",
+"2.5m Trio 8' Trio",
+"2.5m Quattro 8' Quattro",
+"3.0m Uno 10' Uno",
+"3.0m Duo 10' Duo",
+"3.0m Trio 10' Trio",
+"3.0m Quattro 10' Quattro",
+"3.5m Uno 11' Uno",
+"3.5m Duo 11' Duo",
+"4.0m Uno 13' Uno",
+"4.0m Duo 13' Duo",
+"Colour Options",
+"A curated range of Sunbrella and Recasens fabrics to create perfect shade at your place",
+"Select Frame",
+"Create a luxury outdoor space with your choice of frame colours.",
+"Functional Mounting, Adaptable Installs",
+"Choose the perfect mounting option to suit your situation. Optimize your umbrella’s functionality by positioning it in the best location that will enhance your outdoor space. All made with Marine-grade 316 Stainless Steel.",
+"Surface Plate",
+"For mounting onto existing decking, patio or even concrete.",
+"In-Ground Anchor",
+"Great for new builds or anywhere you can pour fresh concrete.",
+"Free Standing Base",
+"Great for moving your umbrella away at the end of the day.",
+"Wall Mounted Brackets",
+"When you can’t fix your umbrella to the ground, attach to the wall.",
+"Quantity",
+"Summary",
+"Shade",
+"Select An Option",
+"Colour",
+"Frame",
+"Need Help?",
+"Features & Resources",
+"The Shadowspec Unity™ has been engineered with marine grade aluminium and stainless steel to provide you with an outdoor umbrella that stands up and stands out. Every component has been considered and designed in a way that ensures your cantilever umbrella will survive in the wild. We’ve taken inspiration from our mascot, the black heron to bring you an outdoor umbrella that’s easy to use, is beautiful and lifts any outdoor setting.",
+"The Shadowspec Unity™ has no peer, it stands up to the elements and features an ingenious deployment system with no internal moving parts, or cables to break and best of all, no antiquated crank handles.",
+"We’re committed to evolving and innovating and our patent-pending technology is a prime example of that, giving you the ability to open or close the Unity™ in just 5 seconds. The umbrella has been designed to be ready to go right out of the box; install it anywhere in your outdoor space and get the instant benefit of a rotatable shade solution.",
+"You’ll continue to be inspired by this brilliant, modern and modular outdoor shade umbrella. Explore designer shade with the Shadowspec Unity™ and come along on this adventure with us.",
+"316 Stainless Steel Spigot",
+"We include the best materials and components with every Shadowspec Unity™ we build.",
+"Built-in Rotation",
+"The Shadowspec Unity can rotate 360° at every size & configuration.",
+"Heron Black",
+"Space Grey",
+"10 year fabric warranty",
+"6 year frame warranty",
+"Fernmark Licence no.101031 This trademark symbol is the international symbol of New Zealand and represents a mark of trust to consumers around the globe.",
+"Any product carrying this symbol has been issued a licence by the New Zealand government and demonstrates that the New Zealand business has met the eligibility criteria set by the FernMark Licence Programme.",
+"Using calculated geometry and expert engineering the sliding mechanism works in complete harmony to open or close your umbrella in 5 seconds.",
+"Gas-assisted, anti-gravity, easy lift. Shadowlift™ is the most advanced umbrella deployment system in the industry. Lift your world of shade with ease.",
+"Integrated into the mast of the umbrella, Shadowlock™ is a functional solution to wind-protection and 360 degree umbrella rotation.",
+"Dimensions",
+"Ground to central frame hub when closed",
+"Height of umbrella to top of mast cap",
+"Ground to central frame hub when open",
+"Ground to lower outer edge of canopy",
+"Centre of Spigot to outside edge of canopy",
+"Flat edge to flat edge of canopy",
+"Duo/Quattro umbrella width edge to edge",
+"Diagonal from centre of mast to corner",
+"Duo umbrella width edge to edge",
+"Design Philosophy",
+"Great service and their Umbrella products from a very satisfied customer. Sure there are cheaper products on the market, but who regrets buying quality?",
+"Murray K.",
+"New Zealand",
+"This is a quality, rugged, professionally engineered and precision manufactured product supported by an incredible group of employees and stakeholders who sincerely want your experience to be enjoyable and exceed your expectations.",
+"Rich C.",
+"CO, USA",
+"After researching all the outdoor umbrellas available, we chose Shadowspecs. They are a very high quality umbrella, strong, durable, and built to last. The umbrella is easy to raise and lower and also rotate, and the cover is well designed and easy to put on. Best of all they are made in New Zealand (we like to buy local).",
+"Phillipa G.",
+"Christchurch, New Zealand",
+"What a great product, excellent assistance from Craig in answering all my pre-purchase questions. The Umbrellas look great and are easy as to put up and equally close and cover. Quality materials, well built, extremely happy with the choice and would recommend to everyone. All our visitors comment on the look, ease of function and overall Shadowspec product. Worth every cent!",
+"Gerard O.",
+"QLD, Australia",
+"Compare Umbrellas",
+"Number of Canopies",
+"Octagon Canopy",
+"Square Canopy",
+"Umbrella Tilts",
+"Smart Battery for LED Light",
+"Subscribe to our newsletter to receive the latest updates on products, product specials and services from us.",
+"Products",
+"Shop All",
+"Cantilever Umbrellas",
+"Outdoor Umbrellas",
+"Market Umbrellas",
+"Umbrella Lights",
+"Umbrella Accessories",
+"Umbrella Orders",
+"Learn",
+"Help Center",
+"Comparison Guide",
+"Socials",
+"Facebook",
+"Instagram",
+"LinkedIn",
+"Pinterest",
+"Youtube",
+"Resources",
+"CAD Files",
+"Warranty",
+"Shipping",
+"Returns",
+"Privacy Policy and Disclaimer",
+"Terms of Service",
+"Mobile Apps",
+"© 2026, Shadowspec. All rights reserved."
+]
+}
+}

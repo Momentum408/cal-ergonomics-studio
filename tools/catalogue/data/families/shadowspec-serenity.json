@@ -1,0 +1,534 @@
+{
+"id": "shadowspec-serenity",
+"maker": "ShadowSpec",
+"name": "Serenity umbrellas",
+"cat": "Outdoor",
+"src": "https://www.shadowspec.com/products/shadowspec-serenity",
+"find": "shopify1:shadowspec-serenity",
+"products": [
+{
+"url": "https://www.shadowspec.com/products/shadowspec-serenity",
+"name": "Shadowspec Serenity™",
+"desc": [
+"Hand built in New Zealand from marine-grade aluminum and 316 stainless steel, the Shadowspec Serenity is built for effortless performance and durability."
+],
+"images": [
+"https://cdn.shopify.com/s/files/1/0838/6700/9313/files/header_image-Serenity-02_1_9eac8a9e-091c-4354-9323-4eafe3caa025.webp?v=1774756371",
+"https://cdn.shopify.com/s/files/1/0838/6700/9313/files/shadowspec-serenity-product-1.jpg?v=1777867842",
+"https://cdn.shopify.com/s/files/1/0838/6700/9313/files/shadowspec-serenity-product-5.jpg?v=1777867842",
+"https://cdn.shopify.com/s/files/1/0838/6700/9313/files/shadowspec-serenity-product-2.jpg?v=1777867842",
+"https://cdn.shopify.com/s/files/1/0838/6700/9313/files/shadowspec-serenity-product-4.jpg?v=1777867842",
+"https://cdn.shopify.com/s/files/1/0838/6700/9313/files/shadowspec-serenity-product-3.jpg?v=1777867842"
+],
+"variants": [
+[
+"Square 2.5m / Space Grey / Oyster",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Space Grey / Oyster",
+null,
+"5232.00"
+],
+[
+"Octagon 3.5m / Space Grey / Oyster",
+null,
+"5232.00"
+],
+[
+"Octagon 4.0m / Space Grey / Oyster",
+null,
+"5232.00"
+],
+[
+"Square 2.5m / Space Grey / Alpine Stone",
+null,
+"5232.00"
+],
+[
+"Square 2.5m / Space Grey / Charcoal Tweed",
+null,
+"5232.00"
+],
+[
+"Square 2.5m / Space Grey / Black",
+null,
+"5232.00"
+],
+[
+"Square 2.5m / Space Grey / Natural",
+null,
+"5232.00"
+],
+[
+"Square 2.5m / Space Grey / Storm",
+null,
+"5232.00"
+],
+[
+"Square 2.5m / Space Grey / Charcoal",
+null,
+"5232.00"
+],
+[
+"Square 2.5m / Space Grey / Linen",
+null,
+"5232.00"
+],
+[
+"Square 2.5m / Space Grey / Taupe",
+null,
+"5232.00"
+],
+[
+"Square 2.5m / Space Grey / Slate",
+null,
+"5232.00"
+],
+[
+"Square 2.5m / Space Grey / Terracotta",
+null,
+"5232.00"
+],
+[
+"Square 2.5m / Space Grey / Captain Navy",
+null,
+"5232.00"
+],
+[
+"Square 2.5m / Space Grey / Fern",
+null,
+"5232.00"
+],
+[
+"Square 2.5m / Space Grey / Sunflower Yellow",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Space Grey / Alpine Stone",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Space Grey / Charcoal Tweed",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Space Grey / Black",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Space Grey / Natural",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Space Grey / Storm",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Space Grey / Charcoal",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Space Grey / Linen",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Space Grey / Taupe",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Space Grey / Slate",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Space Grey / Terracotta",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Space Grey / Captain Navy",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Space Grey / Fern",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Space Grey / Sunflower Yellow",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Heron Black / Oyster",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Heron Black / Alpine Stone",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Heron Black / Charcoal Tweed",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Heron Black / Black",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Heron Black / Natural",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Heron Black / Storm",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Heron Black / Charcoal",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Heron Black / Linen",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Heron Black / Taupe",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Heron Black / Slate",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Heron Black / Terracotta",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Heron Black / Captain Navy",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Heron Black / Fern",
+null,
+"5232.00"
+],
+[
+"Square 3.0m / Heron Black / Sunflower Yellow",
+null,
+"5232.00"
+],
+[
+"Octagon 3.5m / Space Grey / Alpine Stone",
+null,
+"5232.00"
+],
+[
+"Octagon 3.5m / Space Grey / Charcoal Tweed",
+null,
+"5232.00"
+],
+[
+"Octagon 3.5m / Space Grey / Black",
+null,
+"5232.00"
+],
+[
+"Octagon 3.5m / Space Grey / Natural",
+null,
+"5232.00"
+],
+[
+"Octagon 3.5m / Space Grey / Storm",
+null,
+"5232.00"
+],
+[
+"Octagon 3.5m / Space Grey / Charcoal",
+null,
+"5232.00"
+],
+[
+"Octagon 3.5m / Space Grey / Linen",
+null,
+"5232.00"
+],
+[
+"Octagon 3.5m / Space Grey / Taupe",
+null,
+"5232.00"
+],
+[
+"Octagon 3.5m / Space Grey / Slate",
+null,
+"5232.00"
+],
+[
+"Octagon 3.5m / Space Grey / Terracotta",
+null,
+"5232.00"
+],
+[
+"Octagon 3.5m / Space Grey / Captain Navy",
+null,
+"5232.00"
+],
+[
+"Octagon 3.5m / Space Grey / Fern",
+null,
+"5232.00"
+],
+[
+"Octagon 3.5m / Space Grey / Sunflower Yellow",
+null,
+"5232.00"
+],
+[
+"Octagon 4.0m / Space Grey / Alpine Stone",
+null,
+"5232.00"
+],
+[
+"Octagon 4.0m / Space Grey / Charcoal Tweed",
+null,
+"5232.00"
+],
+[
+"Octagon 4.0m / Space Grey / Black",
+null,
+"5232.00"
+]
+],
+"options": [
+[
+"Size",
+[
+"Square 2.5m",
+"Square 3.0m",
+"Octagon 3.5m",
+"Octagon 4.0m"
+]
+],
+[
+"Frame Color",
+[
+"Space Grey",
+"Heron Black"
+]
+],
+[
+"Color",
+[
+"Oyster",
+"Alpine Stone",
+"Charcoal Tweed",
+"Black",
+"Natural",
+"Storm",
+"Charcoal",
+"Linen",
+"Taupe",
+"Slate",
+"Terracotta",
+"Captain Navy",
+"Fern",
+"Sunflower Yellow"
+]
+]
+],
+"type": "",
+"tags": "cafe-project, cantilever, compare-product, medium-shade-setting, north-america"
+}
+],
+"page": {
+"url": "https://www.shadowspec.com/products/shadowspec-serenity",
+"name": "Shadowspec Serenity™",
+"ogtitle": "Shadowspec Serenity™ Rotating Cantilever Umbrella | Shadowspec US",
+"meta": "The Shadowspec Serenity™ rotating cantilever umbrella turns 360 degrees and lifts open with ease. Hand-built in New Zealand for patios and pools. Build yours now.",
+"images": [
+"http://www.shadowspec.com/cdn/shop/files/header_image-Serenity-02_1_9eac8a9e-091c-4354-9323-4eafe3caa025.webp?v=1774756371",
+"https://www.shadowspec.com/cdn/shop/files/Shadowspec_Badge_RGB_72dpi_1.png?v=1755687407",
+"https://cdn.shopify.com/s/files/1/0838/6700/9313/files/rrow.png?v=1756722465",
+"https://www.shadowspec.com/cdn/shop/files/Unity-Menu-2.jpg?v=1769476504",
+"https://www.shadowspec.com/cdn/shop/files/Serenity-Menu-2.jpg?v=1769476504",
+"https://www.shadowspec.com/cdn/shop/files/Oasis-Menu-2.jpg?v=1769476504",
+"https://www.shadowspec.com/cdn/shop/files/Retreat-Menu-2.jpg?v=1769476504",
+"https://www.shadowspec.com/cdn/shop/files/menu-hand-built.jpg?v=1768956755",
+"https://www.shadowspec.com/cdn/shop/files/menu-home-garden.jpg?v=1768956756",
+"https://www.shadowspec.com/cdn/shop/files/menu-cafe.jpg?v=1768956755",
+"https://www.shadowspec.com/cdn/shop/files/menu-clubs.jpg?v=1768956755",
+"https://www.shadowspec.com/cdn/shop/files/menu-resort.jpg?v=1768956755",
+"https://www.shadowspec.com/cdn/shop/files/menu-cantilever.jpg?v=1769132093",
+"https://www.shadowspec.com/cdn/shop/files/menu-outdoor.jpg?v=1768956756",
+"https://www.shadowspec.com/cdn/shop/files/menu-pool.jpg?v=1768956755",
+"https://www.shadowspec.com/cdn/shop/files/menu-wall-mounted.jpg?v=1769131838",
+"https://www.shadowspec.com/cdn/shop/files/menu-market.jpg?v=1768956755",
+"https://www.shadowspec.com/cdn/shop/files/menu-patio.jpg?v=1768956755",
+"https://www.shadowspec.com/cdn/shop/files/header_image-Serenity-02_1_9eac8a9e-091c-4354-9323-4eafe3caa025.webp?v=1774756371&width=2560",
+"https://www.shadowspec.com/cdn/shop/files/shadowspec-serenity-product-1.jpg?v=1777867842&width=2560",
+"https://www.shadowspec.com/cdn/shop/files/shadowspec-serenity-product-5.jpg?v=1777867842&width=2560",
+"https://www.shadowspec.com/cdn/shop/files/shadowspec-serenity-product-2.jpg?v=1777867842&width=2560",
+"https://www.shadowspec.com/cdn/shop/files/shadowspec-serenity-product-4.jpg?v=1777867842&width=2560",
+"https://www.shadowspec.com/cdn/shop/files/shadowspec-serenity-product-3.jpg?v=1777867842&width=2560"
+],
+"pdfs": [
+[
+"Specsheet Specsheet",
+"https://cdn.shopify.com/s/files/1/0838/6700/9313/files/Shadowspec_Serenity_Specsheet.pdf?v=1761268901"
+],
+[
+"Installation Manual Installation Manual",
+"https://cdn.shopify.com/s/files/1/0838/6700/9313/files/Serenity_-_Instruction_Manual_-_2024.pdf?v=1761268879"
+],
+[
+"Download Specs Download Specs",
+"https://cdn.shopify.com/s/files/1/0838/6700/9313/files/Shadowspec-Serenity-Specsheet.pdf?v=1750976567"
+]
+],
+"text": [
+"Umbrellas",
+"Spaces",
+"About",
+"Contact",
+"Umbrella Selector",
+"Call Now",
+"AUD NZD USD Call Now",
+"AUD NZD USD",
+"Back",
+"Configure",
+"Choose the perfect umbrella for your space from our range of colours, sizes and shapes.",
+"Select Shade",
+"Rotating shade is here. Choose your size and shape.",
+"2.5m 8'",
+"3.0m 10'",
+"3.5m 11'",
+"4.0m 13'",
+"Colour Options",
+"A curated range of Sunbrella and Recasens fabrics to create perfect shade at your place",
+"Select Frame",
+"Create a luxury outdoor space with your choice of frame colours.",
+"Functional Mounting, Adaptable Installs",
+"Choose the perfect mounting option to suit your situation. Optimize your umbrella’s functionality by positioning it in the best location that will enhance your outdoor space. All made with Marine-grade 316 Stainless Steel.",
+"Surface Plate",
+"For mounting onto existing decking, patio or even concrete.",
+"In-Ground Anchor",
+"Great for new builds or anywhere you can pour fresh concrete.",
+"Free Standing Base",
+"Great for moving your umbrella away at the end of the day.",
+"Wall Mounted Brackets",
+"When you can’t fix your umbrella to the ground, attach to the wall.",
+"Quantity",
+"Summary",
+"Shade",
+"Select An Option",
+"Colour",
+"Frame",
+"Need Help?",
+"Features & Resources",
+"The Shadowspec Serenity™ has been engineered with grade aluminum and stainless steel to provide you with an outdoor umbrella that stands up and stands out. Every component has been considered and designed in a way that ensures your cantilever umbrella will survive in the wild. We’ve taken inspiration from our mascot, the heron to bring you an outdoor umbrella that’s the easiest to use, is beautiful and lifts any outdoor setting.",
+"The Shadowspec Serenity™ has no peer, it stands up to the elements and features an ingenious deployment system with no internal moving parts, or cables to break and best of all, no antiquated crank handles.",
+"We’re committed to evolving and innovating and our patent-pending technology is a prime example of that, giving you the ability to open or close the Serenity™ in just 3 seconds. The umbrella has been designed to be ready to go right out of the box; install it anywhere in your outdoor space and get the instant benefit of a rotatable shade solution.",
+"You’ll continue to be inspired by this brilliant, modern and modular outdoor shade umbrella. Expand your sense of adventure with the Shadowspec Serenity™ and come along on this adventure with us.",
+"316 Stainless Steel Spigot",
+"We include the best materials and components with every Shadowspec Serenity™ we build.",
+"Built-In Rotation",
+"The Shadowspec Serenity™ can rotate 360° at every size & configuration.",
+"Heron Black",
+"Space Grey",
+"10 year fabric warranty",
+"6 year frame warranty",
+"Fernmark Licence no.101031 This trademark symbol is the international symbol of New Zealand and represents a mark of trust to consumers around the globe.",
+"Any product carrying this symbol has been issued a licence by the New Zealand government and demonstrates that the New Zealand business has met the eligibility criteria set by the FernMark Licence Programme.",
+"Gas-assisted, anti-gravity, easy lift. Shadowlift™ is the most advanced umbrella deployment system in the industry. Lift your world of shade with ease.",
+"Using calculated geometry and expert engineering the sliding mechanism works in complete harmony to open or close your umbrella in 5 seconds.",
+"Integrated into the mast of the umbrella, Shadowlock™ is a functional solution to wind-protection and 360 degree umbrella rotation.",
+"Dimensions",
+"Ground to central frame hub when closed",
+"Height of umbrella to top of mast",
+"Ground to central frame hub when open",
+"Ground to lower outer edge of canopy",
+"Centre of Spigot to outside edge of canopy",
+"Diagonal from centre of mast to corner",
+"Height of umbrella to top of mast cap",
+"Center of Spigot to outside edge of canopy",
+"Diagonal from center of mast to corner",
+"Design Philosophy",
+"Great service and their Umbrella products from a very satisfied customer. Sure there are cheaper products on the market, but who regrets buying quality?",
+"Murray K.",
+"New Zealand",
+"This is a quality, rugged, professionally engineered and precision manufactured product supported by an incredible group of employees and stakeholders who sincerely want your experience to be enjoyable and exceed your expectations.",
+"Rich C.",
+"CO, USA",
+"After researching all the outdoor umbrellas available, we chose Shadowspecs. They are a very high quality umbrella, strong, durable, and built to last. The umbrella is easy to raise and lower and also rotate, and the cover is well designed and easy to put on. Best of all they are made in New Zealand (we like to buy local).",
+"Phillipa G.",
+"Christchurch, New Zealand",
+"What a great product, excellent assistance from Craig in answering all my pre-purchase questions. The Umbrellas look great and are easy as to put up and equally close and cover. Quality materials, well built, extremely happy with the choice and would recommend to everyone. All our visitors comment on the look, ease of function and overall Shadowspec product. Worth every cent!",
+"Gerard O.",
+"QLD, Australia",
+"Compare Umbrellas",
+"Number of Canopies",
+"Octagon Canopy",
+"Square Canopy",
+"Umbrella Tilts",
+"Smart Battery for LED Light",
+"Subscribe to our newsletter to receive the latest updates on products, product specials and services from us.",
+"Products",
+"Shop All",
+"Cantilever Umbrellas",
+"Outdoor Umbrellas",
+"Market Umbrellas",
+"Umbrella Lights",
+"Umbrella Accessories",
+"Umbrella Orders",
+"Learn",
+"Help Center",
+"Comparison Guide",
+"Socials",
+"Facebook",
+"Instagram",
+"LinkedIn",
+"Pinterest",
+"Youtube",
+"Resources",
+"CAD Files",
+"Warranty",
+"Shipping",
+"Returns",
+"Privacy Policy and Disclaimer",
+"Terms of Service",
+"Mobile Apps",
+"© 2026, Shadowspec. All rights reserved.",
+"Customize your perfect umbrella by selecting from our premium options designed to suit your style, space, and shade needs.",
+"Let’s define the area you’re working on:",
+"Select up to 4:",
+"Select up to 3:",
+"We’ve found your perfect umbrella! Fill in your details for your shade solution.",
+"Based on your selection, here is the umbrella model that best fits your needs.",
+"Shadowspec Serenity™",
+"Available in: 4 Sizes | 4 Stock Colours"
+]
+}
+}

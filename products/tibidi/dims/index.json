@@ -1,0 +1,14 @@
+{
+ "TD2": {
+  "file": "TD2.svg",
+  "cad": "TD2-A"
+ },
+ "TD2-S": {
+  "file": "TD2-S.svg",
+  "cad": "TD2-S-A"
+ },
+ "TD2-F": {
+  "file": "TD2-F.svg",
+  "cad": "TD2-F-A"
+ }
+}

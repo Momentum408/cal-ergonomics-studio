@@ -1,0 +1,673 @@
+{
+ "om5-evolved": {
+  "maker": "OM Seating",
+  "name": "OM5® evolved",
+  "kind": "Task seating",
+  "url": "https://cal-ergonomics.com/product-series/om5-evolved/",
+  "text": "OM’s newest flagship: mesh back, refined ergonomics and active nesting for collaborative environments.",
+  "spaces": []
+ },
+ "yes": {
+  "maker": "OM Seating",
+  "name": "Yes Series",
+  "kind": "Task & guest seating",
+  "url": "https://cal-ergonomics.com/product-series/yes-series/",
+  "text": "OM’s value-tier contract chair without the value-tier feel. Full ergonomic adjustment and a range of fabrics.",
+  "use": "Task and guest seating",
+  "when": "A full-adjustment chair at a value price point",
+  "spaces": [
+   "healthcare",
+   "education"
+  ]
+ },
+ "lorien": {
+  "maker": "OM Seating",
+  "name": "Lórien®",
+  "kind": "Conference seating",
+  "url": "https://cal-ergonomics.com/product-series/lorien/",
+  "text": "A refined mesh task chair with an airy profile. Polished aluminum base option for boardroom installs.",
+  "spaces": [
+   "publicspaces"
+  ]
+ },
+ "truly": {
+  "maker": "OM Seating",
+  "name": "Truly.®",
+  "kind": "Task seating",
+  "url": "https://cal-ergonomics.com/product-series/truly/",
+  "text": "The flagship task chair: six polyback colors, four controls, three seat sizes.",
+  "spaces": [
+   "government"
+  ]
+ },
+ "om5-active": {
+  "maker": "OM Seating",
+  "name": "OM5 Active®",
+  "kind": "Active-learning seating",
+  "url": "https://cal-ergonomics.com/product-series/om5-active/",
+  "text": "Active-learning seating for rooms that change layout often. Confirm nesting and stacking options for your configuration with your rep.",
+  "use": "Active-learning classrooms",
+  "when": "Rooms change between lecture and group work",
+  "spaces": [
+   "education"
+  ]
+ },
+ "affirm": {
+  "maker": "OM Seating",
+  "name": "Affirm",
+  "kind": "General task seating",
+  "url": "https://cal-ergonomics.com/product-series/affirm/",
+  "text": "General-purpose ergonomic task seating for administrative workstations and reception desks.",
+  "use": "Administration and reception desks",
+  "when": "Selecting general-purpose task seating",
+  "spaces": [
+   "healthcare",
+   "government"
+  ]
+ },
+ "pt-paramount": {
+  "maker": "OM Seating",
+  "name": "PT Paramount",
+  "kind": "Executive seating",
+  "url": "https://cal-ergonomics.com/product-series/pt-paramount/",
+  "text": "Full ergonomic adjustment in a high-back executive profile for C-suite and boardroom installs.",
+  "spaces": []
+ },
+ "pt-247": {
+  "maker": "OM Seating",
+  "name": "PT 24/7",
+  "kind": "24/7 intensive-use seating",
+  "url": "https://cal-ergonomics.com/product-series/pt-intensive-use-24-7/",
+  "text": "Intensive-use seating built for multi-shift work such as dispatch, security and nursing stations.",
+  "use": "Shared, multi-shift workstations: nurse stations, dispatch, security",
+  "when": "Seats are used around the clock by several people",
+  "spaces": [
+   "healthcare",
+   "government"
+  ]
+ },
+ "pt-heavy-duty": {
+  "maker": "OM Seating",
+  "name": "PT Heavy Duty",
+  "kind": "Higher-capacity seating",
+  "url": "https://cal-ergonomics.com/product-series/pt-intensive-use-heavy-duty/",
+  "text": "Reinforced task seating for applications that need a higher user-weight rating.",
+  "use": "Higher-capacity task seating",
+  "when": "The project needs additional user-weight capacity",
+  "spaces": [
+   "healthcare"
+  ]
+ },
+ "pac-lab-stools": {
+  "maker": "OM Seating",
+  "name": "PAC® Lab Stools",
+  "kind": "Lab & cleanroom stools",
+  "url": "https://cal-ergonomics.com/product-series/pac-lab-stools/",
+  "text": "Height-adjustable, easy-to-sanitize polyurethane seating for wet labs, R&D benches and cleanrooms.",
+  "use": "Labs, procedure areas and cleanrooms",
+  "when": "Surfaces must be sanitized often",
+  "spaces": [
+   "healthcare",
+   "labs",
+   "esd"
+  ]
+ },
+ "ce2": {
+  "maker": "OM Seating",
+  "name": "CE2",
+  "kind": "Exam stools",
+  "url": "https://cal-ergonomics.com/product-series/ce2/",
+  "text": "Pneumatic exam stool with easy-clean upholstery and a stable five-star base. Built for the clinic floor.",
+  "use": "Exam and treatment rooms",
+  "when": "Clinicians need a mobile, easy-clean stool",
+  "spaces": [
+   "healthcare"
+  ]
+ },
+ "werksy": {
+  "maker": "OM Seating",
+  "name": "Werksy®",
+  "kind": "Task stools",
+  "url": "https://cal-ergonomics.com/product-series/werksy/",
+  "text": "A configurable task stool line: specify base, seat, back, height and material in OM’s Figure Tool.",
+  "use": "Task stools at bench and counter height",
+  "when": "You want to configure base, seat, back and height",
+  "spaces": [
+   "labs",
+   "esd"
+  ]
+ },
+ "plot-twist": {
+  "maker": "OM Seating",
+  "name": "Plot Twist®",
+  "kind": "Training seating",
+  "url": "https://cal-ergonomics.com/product-series/plot-twist/",
+  "text": "A swivel-back chair that lets the user face any direction without moving the chair.",
+  "use": "Training rooms and collaborative areas",
+  "when": "Users turn between the front of the room and their group",
+  "spaces": [
+   "education"
+  ]
+ },
+ "tibidi": {
+  "maker": "OM Seating",
+  "name": "Tibidi®",
+  "kind": "Stacking side chair",
+  "url": "https://cal-ergonomics.com/product-series/tibidi/",
+  "text": "A lightweight stackable side chair for multipurpose rooms, training rooms and classrooms.",
+  "use": "Multipurpose and training rooms",
+  "when": "Chairs must stack away quickly",
+  "spaces": [
+   "education",
+   "publicspaces"
+  ]
+ },
+ "ginny": {
+  "maker": "OM Seating",
+  "name": "Ginny",
+  "kind": "Guest & collaborative seating",
+  "url": "https://cal-ergonomics.com/product-series/ginny/",
+  "text": "A versatile seating collection pairing inviting design with ergonomic support.",
+  "use": "Guest seating in offices and consult rooms",
+  "when": "You want one family for guest and collaborative seating",
+  "spaces": [
+   "healthcare",
+   "education",
+   "publicspaces"
+  ]
+ },
+ "ff-lounge": {
+  "maker": "Flexxform",
+  "name": "Lounge seating",
+  "kind": "Lounge & guest",
+  "url": "https://cal-ergonomics.com/manufactures/flexxform/",
+  "text": "Armchairs, love seats and sofas with cleanable tight seams, tablet arms and moisture barriers.",
+  "use": "Waiting rooms and lobbies: armchairs, love seats, sofas",
+  "when": "Seats need cleanable seams, moisture barriers or tablet arms",
+  "spaces": [
+   "healthcare",
+   "education",
+   "publicspaces"
+  ]
+ },
+ "ff-modular": {
+  "maker": "Flexxform",
+  "name": "Modular seating",
+  "kind": "Modular lounge",
+  "url": "https://cal-ergonomics.com/manufactures/flexxform/",
+  "text": "Lounge systems that link, shift and reconfigure, with ganging brackets and power integration.",
+  "use": "Linked lounge runs",
+  "when": "The layout needs to reconfigure or include power",
+  "spaces": [
+   "healthcare",
+   "education",
+   "publicspaces"
+  ]
+ },
+ "ff-benches": {
+  "maker": "Flexxform",
+  "name": "Bench seating",
+  "kind": "Benches",
+  "url": "https://cal-ergonomics.com/manufactures/flexxform/",
+  "text": "Linear and curved benches for corridors and waiting areas, with optional integrated power.",
+  "use": "Corridors and waiting areas",
+  "when": "Seating many people along a wall, with optional power",
+  "spaces": [
+   "healthcare",
+   "publicspaces"
+  ]
+ },
+ "ff-ottomans": {
+  "maker": "Flexxform",
+  "name": "Ottomans & poufs",
+  "kind": "Perch seating",
+  "url": "https://cal-ergonomics.com/manufactures/flexxform/",
+  "text": "Casual perch seating and geometric ottomans, light enough to move around the room.",
+  "use": "Casual perch seating alongside waiting chairs",
+  "when": "Adding light, movable seats around the main seating",
+  "spaces": [
+   "healthcare",
+   "education",
+   "publicspaces"
+  ]
+ },
+ "ff-tables": {
+  "maker": "Flexxform",
+  "name": "Occasional tables",
+  "kind": "Tables & accents",
+  "url": "https://cal-ergonomics.com/manufactures/flexxform/",
+  "text": "Laptop, drum and accent tables with laminate or Corian tops and integrated charging.",
+  "use": "Beside waiting seating",
+  "when": "Guests need a surface or a charging point",
+  "spaces": [
+   "healthcare"
+  ]
+ },
+ "erfi-connect": {
+  "maker": "Erfi",
+  "name": "elneos connect",
+  "kind": "Technical workstations",
+  "url": "https://cal-ergonomics.com/manufactures/erfi/",
+  "text": "Height-adjustable, ESD-capable, IoT-ready workstation with 19 worktop variants.",
+  "use": "Electronics R&D, assembly and testing",
+  "when": "Benches need height adjustment, ESD options and integrated instruments",
+  "spaces": [
+   "labs",
+   "esd"
+  ]
+ },
+ "erfi-six": {
+  "maker": "Erfi",
+  "name": "elneos six",
+  "kind": "Lab devices",
+  "url": "https://cal-ergonomics.com/manufactures/erfi/",
+  "text": "19″ lab devices that mount into the elneos cockpit, with voice and 3D gesture control.",
+  "use": "Instrument modules mounted in the bench cockpit",
+  "when": "Test equipment should sit within reach, off the worktop",
+  "spaces": [
+   "labs",
+   "esd"
+  ]
+ },
+ "erfi-test": {
+  "maker": "Erfi",
+  "name": "Test & analysis systems",
+  "kind": "Quality control",
+  "url": "https://cal-ergonomics.com/manufactures/erfi/",
+  "text": "Automated safety and functional testing for quality assurance and production testing.",
+  "use": "Quality assurance and production testing",
+  "when": "You need a complete safety or functional test system",
+  "spaces": [
+   "labs",
+   "esd"
+  ]
+ },
+ "erfi-abz": {
+  "maker": "Erfi",
+  "name": "ABZ system",
+  "kind": "Assembly workstations",
+  "url": "https://cal-ergonomics.com/manufactures/erfi/",
+  "text": "Aluminum rear-frame workstation with stepless height adjustment and a 19″ device cockpit.",
+  "use": "Assembly and R&D workstations",
+  "when": "Users need stepless height adjustment and a device cockpit",
+  "spaces": [
+   "labs",
+   "esd"
+  ]
+ },
+ "erfi-didactic": {
+  "maker": "Erfi",
+  "name": "Didactic systems",
+  "kind": "Training labs",
+  "url": "https://cal-ergonomics.com/manufactures/erfi/",
+  "text": "Training workstations for schools, universities and corporate technical training.",
+  "use": "Schools, universities and technical training",
+  "when": "Equipping a teaching or training lab",
+  "spaces": [
+   "labs"
+  ]
+ },
+ "erfi-lab": {
+  "maker": "Erfi",
+  "name": "highline lab benches",
+  "kind": "Lab benches",
+  "url": "https://cal-ergonomics.com/manufactures/erfi/",
+  "text": "Modular aluminum benching with integrated power, lighting and instrumentation.",
+  "use": "Modular lab benching runs",
+  "when": "Benches need integrated power, lighting and instrumentation",
+  "spaces": [
+   "labs"
+  ]
+ },
+ "lc-lighting": {
+  "maker": "LightCorp",
+  "name": "Task & linear lighting",
+  "kind": "Lighting",
+  "url": "https://cal-ergonomics.com/manufactures/lightcorp/",
+  "text": "Human-centric LED task lights and under-shelf linear fixtures with occupancy sensing.",
+  "use": "Task and under-shelf lighting",
+  "when": "Bench work needs even, glare-controlled light",
+  "spaces": [
+   "labs",
+   "education"
+  ]
+ },
+ "lc-power": {
+  "maker": "LightCorp",
+  "name": "Power & connectivity",
+  "kind": "Power",
+  "url": "https://cal-ergonomics.com/manufactures/lightcorp/",
+  "text": "Surface, clamp-on and under-desk power modules with USB-C power delivery.",
+  "use": "Power at the bench or desk",
+  "when": "Users need outlets and USB-C within reach",
+  "spaces": [
+   "labs",
+   "education"
+  ]
+ },
+ "lc-accessories": {
+  "maker": "LightCorp",
+  "name": "Accessories",
+  "kind": "Cable management",
+  "url": "https://cal-ergonomics.com/manufactures/lightcorp/",
+  "text": "Under-desk cable troughs and wire-management spines.",
+  "use": "Cable troughs and spines",
+  "when": "Keeping cords off the floor and worktop",
+  "spaces": [
+   "labs"
+  ]
+ },
+ "ls-arms": {
+  "maker": "Lone Star Ergo",
+  "name": "Monitor arms",
+  "kind": "Monitor support",
+  "url": "https://cal-ergonomics.com/manufactures/lone-start-ergo/",
+  "text": "Gas-spring monitor arms, VESA compatible, with quick-release mounts.",
+  "use": "Reception and clinical workstations",
+  "when": "Screens must adjust between users and shifts",
+  "spaces": [
+   "healthcare",
+   "labs"
+  ]
+ },
+ "ls-bases": {
+  "maker": "Lone Star Ergo",
+  "name": "Height-adjustable bases",
+  "kind": "Sit-stand",
+  "url": "https://cal-ergonomics.com/manufactures/lone-start-ergo/",
+  "text": "Sit-stand bases with memory presets, smooth motors and collision detection.",
+  "use": "Sit-stand workstations",
+  "when": "Staff alternate between sitting and standing",
+  "spaces": [
+   "healthcare"
+  ]
+ },
+ "ls-cables": {
+  "maker": "Lone Star Ergo",
+  "name": "Cable management",
+  "kind": "Organization",
+  "url": "https://cal-ergonomics.com/manufactures/lone-start-ergo/",
+  "text": "Flexible cable spines and wire troughs with tool-free entry.",
+  "use": "Cable routing under and along the desk",
+  "when": "Keeping cords off the floor and work surface",
+  "spaces": [
+   "healthcare",
+   "labs"
+  ]
+ },
+ "ls-power": {
+  "maker": "Lone Star Ergo",
+  "name": "Desktop power",
+  "kind": "Power",
+  "url": "https://cal-ergonomics.com/manufactures/lone-start-ergo/",
+  "text": "Edge-clamp or grommet power with USB-C and spill-resistant outlets.",
+  "use": "Desktop power at the work surface",
+  "when": "Staff need power and USB-C at the desk",
+  "spaces": [
+   "healthcare",
+   "labs"
+  ]
+ },
+ "mw-wall": {
+  "maker": "MergeWorks",
+  "name": "Acoustic wall panels",
+  "kind": "Acoustics",
+  "url": "https://cal-ergonomics.com/manufactures/mergeworks/",
+  "text": "EchoDeco® and EchoLayer™ wall panels and tiles, 26 colors, NRC 0.85.",
+  "use": "Acoustic wall panels and tiles",
+  "when": "Reducing echo in classrooms and commons",
+  "spaces": [
+   "education",
+   "publicspaces"
+  ]
+ },
+ "mw-baffles": {
+  "maker": "MergeWorks",
+  "name": "Ceiling baffles & clouds",
+  "kind": "Acoustics",
+  "url": "https://cal-ergonomics.com/manufactures/mergeworks/",
+  "text": "Baffles and clouds that hang from a standard ceiling grid, no structural work.",
+  "use": "Ceiling baffles and clouds",
+  "when": "Treating sound overhead without structural work",
+  "spaces": [
+   "education",
+   "publicspaces"
+  ]
+ },
+ "mw-desk": {
+  "maker": "MergeWorks",
+  "name": "Desk dividers",
+  "kind": "Privacy",
+  "url": "https://cal-ergonomics.com/manufactures/mergeworks/",
+  "text": "Desk-mounted acoustic dividers: Enclave®, EchoWrap®, SwitchIT®, Midtown™.",
+  "use": "Desk-mounted screens",
+  "when": "Adding privacy and sound control between neighbours",
+  "spaces": [
+   "labs"
+  ]
+ },
+ "mw-dividers": {
+  "maker": "MergeWorks",
+  "name": "Room dividers",
+  "kind": "Space division",
+  "url": "https://cal-ergonomics.com/manufactures/mergeworks/",
+  "text": "Villa Wall™, Urban Wall® and Fold-N-Roll: divide a room with no attachments.",
+  "use": "Freestanding room division",
+  "when": "Dividing a room with no attachments",
+  "spaces": [
+   "labs",
+   "education"
+  ]
+ },
+ "sw-newton": {
+  "maker": "SurfaceWorks",
+  "name": "Newton",
+  "kind": "Flip-top nesting tables",
+  "url": "https://cal-ergonomics.com/manufactures/surfaceworks/",
+  "text": "Flip-top nesting table that moves rooms from lecture rows to group pods in seconds.",
+  "use": "Flip-top nesting tables",
+  "when": "Rooms switch between rows and group pods",
+  "spaces": [
+   "education"
+  ]
+ },
+ "sw-dewey": {
+  "maker": "SurfaceWorks",
+  "name": "Dewey",
+  "kind": "Training tables",
+  "url": "https://cal-ergonomics.com/manufactures/surfaceworks/",
+  "text": "Training and flip-top tables with dense 4″ nesting and impact-resistant edges.",
+  "use": "Training and flip-top tables",
+  "when": "You need dense nesting and durable edges",
+  "spaces": [
+   "education"
+  ]
+ },
+ "sw-freedom": {
+  "maker": "SurfaceWorks",
+  "name": "Freedom",
+  "kind": "Height-adjustable tables",
+  "url": "https://cal-ergonomics.com/manufactures/surfaceworks/",
+  "text": "Electric sit-to-stand tables with quiet lift and memory controllers.",
+  "spaces": []
+ },
+ "sw-rapport": {
+  "maker": "SurfaceWorks",
+  "name": "Rapport",
+  "kind": "Conference & media tables",
+  "url": "https://cal-ergonomics.com/manufactures/surfaceworks/",
+  "text": "Boardroom and media tables with monitor mounts and concealed power.",
+  "spaces": [
+   "government"
+  ]
+ },
+ "sw-cafe": {
+  "maker": "SurfaceWorks",
+  "name": "Café tables",
+  "kind": "Café & hospitality",
+  "url": "https://cal-ergonomics.com/manufactures/surfaceworks/",
+  "text": "Breakroom and bar-height tables on heavy cast bases.",
+  "use": "Café and bar-height tables",
+  "when": "Adding casual perch seating spots",
+  "spaces": [
+   "education",
+   "publicspaces"
+  ]
+ },
+ "sw-storage": {
+  "maker": "SurfaceWorks",
+  "name": "Storage, carts & lecterns",
+  "kind": "Room accessories",
+  "url": "https://cal-ergonomics.com/manufactures/surfaceworks/",
+  "text": "Storage, carts and lecterns that finish a training room.",
+  "use": "Storage, carts and lecterns",
+  "when": "Finishing a training room or classroom",
+  "spaces": [
+   "education"
+  ]
+ },
+ "si-training": {
+  "maker": "Simii",
+  "name": "Training & nesting tables",
+  "kind": "Training tables",
+  "url": "https://cal-ergonomics.com/manufactures/simii/",
+  "text": "Flip-top mobile tables with dense nesting and locking casters.",
+  "use": "Mobile training tables",
+  "when": "Tables must fold, nest and roll away",
+  "spaces": [
+   "education"
+  ]
+ },
+ "si-equals": {
+  "maker": "Simii",
+  "name": "Equals tables & workstations",
+  "kind": "Workstations",
+  "url": "https://cal-ergonomics.com/manufactures/simii/",
+  "text": "Frame-based tables assembled with a single tool, with integrated cable paths.",
+  "use": "Frame-based tables and workstations",
+  "when": "Permanent tables with cable paths",
+  "spaces": [
+   "education"
+  ]
+ },
+ "si-meeting": {
+  "maker": "Simii",
+  "name": "Conference & meeting",
+  "kind": "Meeting tables",
+  "url": "https://cal-ergonomics.com/manufactures/simii/",
+  "text": "Meeting tables with concealed wire management and modular bases.",
+  "spaces": [
+   "government"
+  ]
+ },
+ "si-benching": {
+  "maker": "Simii",
+  "name": "Linear benching",
+  "kind": "Benching",
+  "url": "https://cal-ergonomics.com/manufactures/simii/",
+  "text": "Open-plan benching with integrated power channels and optional privacy screens.",
+  "spaces": []
+ },
+ "si-cafe": {
+  "maker": "Simii",
+  "name": "Café & communal",
+  "kind": "Café tables",
+  "url": "https://cal-ergonomics.com/manufactures/simii/",
+  "text": "Bar and counter-height tables for cafeterias and casual meeting spots.",
+  "use": "Café and counter-height tables",
+  "when": "Furnishing cafeterias and casual study",
+  "spaces": [
+   "education",
+   "publicspaces"
+  ]
+ },
+ "stw-tables": {
+  "maker": "StudioWise",
+  "name": "Dining & team tables",
+  "kind": "Custom tables",
+  "url": "https://cal-ergonomics.com/manufactures/studio-wise/",
+  "text": "Handcrafted wood and stone tables in any finish, shape or size the project calls for.",
+  "use": "Study and team tables",
+  "when": "A custom size, shape or finish is needed",
+  "spaces": [
+   "education",
+   "publicspaces"
+  ]
+ },
+ "ps-wayfinding": {
+  "maker": "People Signs",
+  "name": "Wayfinding & ADA",
+  "kind": "Signage",
+  "url": "https://cal-ergonomics.com/manufactures/peoplesigns/",
+  "text": "Tactile raised lettering, Grade II Braille and directional signs.",
+  "use": "Room IDs, directional and ADA signage",
+  "when": "Patients need to find their way on their own",
+  "spaces": [
+   "healthcare",
+   "government"
+  ]
+ },
+ "ps-branding": {
+  "maker": "People Signs",
+  "name": "Branding",
+  "kind": "Architectural identity",
+  "url": "https://cal-ergonomics.com/manufactures/peoplesigns/",
+  "text": "Cut letters, backlit panels and wall wraps.",
+  "use": "Lobby identity and feature walls",
+  "when": "Bringing the practice’s brand into the space",
+  "spaces": [
+   "healthcare",
+   "government"
+  ]
+ },
+ "ps-recognition": {
+  "maker": "People Signs",
+  "name": "Recognition",
+  "kind": "Donor displays",
+  "url": "https://cal-ergonomics.com/manufactures/peoplesigns/",
+  "text": "Donor and honoree displays in wood, metal and glass.",
+  "spaces": [
+   "government"
+  ]
+ },
+ "sun-signature": {
+  "maker": "Sunline",
+  "name": "Sunline Signature",
+  "kind": "Panel systems",
+  "url": "https://cal-ergonomics.com/manufactures/sunline/",
+  "text": "Tool-free sliding panel workstations, 41″ to 82.5″, with a lifetime parts-and-labor warranty.",
+  "spaces": [
+   "government"
+  ]
+ },
+ "sun-booth": {
+  "maker": "Sunline",
+  "name": "Sunline Serenity",
+  "kind": "Privacy booths",
+  "url": "https://cal-ergonomics.com/manufactures/sunline/",
+  "text": "Soundproof single and multi-person booths, including a lactation station configuration.",
+  "use": "Private calls, consults and lactation rooms",
+  "when": "A quiet room without construction",
+  "spaces": [
+   "healthcare"
+  ]
+ },
+ "sun-glass": {
+  "maker": "Sunline",
+  "name": "Sunline Synergy",
+  "kind": "Glass walls",
+  "url": "https://cal-ergonomics.com/manufactures/sunline/",
+  "text": "Glass offices installed as furniture, with no construction permits.",
+  "spaces": [
+   "government"
+  ]
+ },
+ "sun-seating": {
+  "maker": "Sunline",
+  "name": "Sunline Seating",
+  "kind": "Task & guest seating",
+  "url": "https://cal-ergonomics.com/manufactures/sunline/",
+  "text": "Task, guest, conference, nesting and stacking chairs from one source.",
+  "spaces": []
+ }
+}

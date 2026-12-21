@@ -1,0 +1,145 @@
+{
+"id": "simii-cafe",
+"maker": "Simii",
+"name": "Café & communal tables",
+"cat": "Tables",
+"src": "https://simiidesign.com/pages/cafe-hospitality",
+"find": "shopify:basalto",
+"products": [
+{
+"url": "https://simiidesign.com/products/basalto-coffee-table",
+"name": "Basalto Coffee Table",
+"desc": [
+"The teak and oak tabletop choices undergo sustainable harvesting and meticulous hand-finishing, featuring a sleek knife-edge profile. They are then sealed with a biocidal coating to inhibit mold growth, ensuring suitability for both indoor and outdoor environments. The concrete tabletop is available in both white and natural color options.",
+"Fiber-reinforced concrete is designed to withstand corrosion and cracking, thus improving its durability while maintaining a lightweight yet robust structure."
+],
+"images": [
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/files/Basalto-CoffeeTable-WhiteConcrete-Teak.jpg?v=1711372881",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/files/SCENE3_CAMERA6.png?v=1711372945",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/files/Basalto-CoffeeTable-WhiteConcrete-WhiteConcrete.jpg?v=1711372970",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/files/Basalto-CoffeeTable-WhiteConcrete-BlackOak.jpg?v=1711372983",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/files/Basalto-CoffeeTable-NaturalConcrete-NaturalConcrete.jpg?v=1711372993",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/files/Basalto-CoffeeTable-NaturalConcrete-WhiteConcrete.jpg?v=1711373008"
+],
+"variants": [
+[
+"30\" / 17\"",
+null,
+"1288.00"
+]
+],
+"options": [
+[
+"Size",
+[
+"30\""
+]
+],
+[
+"Height",
+[
+"17\""
+]
+]
+],
+"type": "",
+"tags": "Basalto"
+},
+{
+"url": "https://simiidesign.com/products/basalto-end-table",
+"name": "Basalto End Table",
+"desc": [
+"The teak and oak tabletop choices undergo sustainable harvesting and meticulous hand-finishing, featuring a sleek knife-edge profile. They are then sealed with a biocidal coating to inhibit mold growth, ensuring suitability for both indoor and outdoor environments. The concrete tabletop is available in both white and natural color options.",
+"Fiber-reinforced concrete is designed to withstand corrosion and cracking, thus improving its durability while maintaining a lightweight yet robust structure."
+],
+"images": [
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/files/Basalto-EndTable-NaturalConcrete-Teak.jpg?v=1711377927",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/files/4.jpg?v=1711377964",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/files/Basalto-EndTable-WhiteConcrete-WhiteConcrete.jpg?v=1711377985",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/files/Basalto-EndTable-NaturalConcrete-BlackOak.jpg?v=1711377997",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/files/Basalto-EndTable-NaturalConcrete-WhiteConcrete.jpg?v=1711378010"
+],
+"variants": [
+[
+"20\" / 14\"",
+null,
+"838.00"
+]
+],
+"options": [
+[
+"Size",
+[
+"20\""
+]
+],
+[
+"Height",
+[
+"14\""
+]
+]
+],
+"type": "",
+"tags": "Basalto"
+},
+{
+"url": "https://simiidesign.com/products/basalto-side-table",
+"name": "Basalto Stool  / Side Table",
+"desc": [
+"The teak and oak tabletop choices undergo sustainable harvesting and meticulous hand-finishing, featuring a sleek knife-edge profile. They are then sealed with a biocidal coating to inhibit mold growth, ensuring suitability for both indoor and outdoor environments. The concrete tabletop is available in both white and natural color options.",
+"Fiber-reinforced concrete is designed to withstand corrosion and cracking, thus improving its durability while maintaining a lightweight yet robust structure."
+],
+"images": [
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/files/Basalto-SideTable-NaturalConcrete-WhiteConcrete.jpg?v=1711379254",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/files/VISTA10.jpg?v=1712594759",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/files/Basalto-SideTable-NaturalConcrete-Teak.jpg?v=1712594759",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/files/Basalto-SideTable-WhiteConcrete-BlackOak.jpg?v=1711379286",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/files/Basalto-SideTable-WhiteConcrete-NaturalConcrete.jpg?v=1711379286"
+],
+"variants": [
+[
+"14\" / 18\"",
+null,
+"773.00"
+]
+],
+"options": [
+[
+"Size",
+[
+"14\""
+]
+],
+[
+"Height",
+[
+"18\""
+]
+]
+],
+"type": "",
+"tags": "Basalto"
+}
+],
+"page": {
+"url": "https://simiidesign.com/pages/cafe-hospitality",
+"name": "CAFE + HOSPITALITY",
+"ogtitle": "CAFE + HOSPITALITY",
+"meta": "Design, develop and deliver best-in-class product with exceptional value and undeniable quality.",
+"images": [
+"http://simiidesign.com/cdn/shop/files/simii-socialimages.jpg?v=1682521300",
+"https://simiidesign.com/cdn/shop/files/185002_Trellex_Env_round_05_small_691d4656-d5f9-4e05-be39-f85e9b6e0e5a.jpg?v=1727279933&width=1",
+"https://simiidesign.com/cdn/shop/files/Newhouse_b147df9c-0d2e-4a66-96cb-1af0a2f60b81.jpg?v=1687454699&width=1",
+"https://simiidesign.com/cdn/shop/files/Equals_Tables_3_688a4e66-c063-461b-a3e4-c85d7a75a61d.jpg?v=1682359536&width=1",
+"https://simiidesign.com/cdn/shop/files/Wake_Flip.jpg?v=1679318406&width=1",
+"https://simiidesign.com/cdn/shop/files/Park.jpg?v=1679316865&width=1",
+"https://simiidesign.com/cdn/shop/files/Basalto.jpg?v=1712599409&width=1",
+"https://simiidesign.com/cdn/shop/files/182140-Simii-EqualsWoodLeg_Env-Complimentaryview.jpg?v=1747317229&width=1"
+],
+"pdfs": [],
+"text": [
+"Choosing a selection results in a full page refresh."
+]
+}
+}

@@ -1,0 +1,3783 @@
+{
+"key": "ginny",
+"url": "https://www.omseating.com/series/ginny/",
+"title": "Ginny Archives - OM | OM Seating",
+"features_raw": "",
+"tagline": "Upholstered back for a finished look.",
+"models": [
+{
+"group": "Guest",
+"code": "GY44-G",
+"cid": "7307",
+"thumb": "https://www.omseating.com/wp-content/uploads/2026/02/GY44-G-A-CHGR-DUB-M-GLD_1-scaled.jpg"
+},
+{
+"group": "Guest",
+"code": "GY42-G",
+"cid": "7308",
+"thumb": "https://www.omseating.com/wp-content/uploads/2023/08/GY4G-SLR_1.jpg"
+},
+{
+"group": "Bariatric",
+"code": "GY42-B-30",
+"cid": "6335",
+"thumb": "https://www.omseating.com/wp-content/uploads/2023/08/GY4B-30-BLK_1.jpg"
+},
+{
+"group": "Bariatric",
+"code": "GY42-B-26",
+"cid": "3369",
+"thumb": "https://www.omseating.com/wp-content/uploads/2023/08/GY4B-26-BLK_1.jpg"
+},
+{
+"group": "Multi-Tasker",
+"code": "GY42-T",
+"cid": "9977",
+"thumb": "https://www.omseating.com/wp-content/uploads/2026/02/GY42-T-T1a-A-BKCM-DUB-M-STDB_1-scaled.jpg"
+},
+{
+"group": "Multi-Tasker",
+"code": "GY44-T",
+"cid": "9978",
+"thumb": "https://www.omseating.com/wp-content/uploads/2026/02/GY44-T-T1a-A-BKCM-DUB-M-STDB_1-scaled.jpg"
+},
+{
+"group": "Multi-Tasker Stool",
+"code": "GY42-TS",
+"cid": "9979",
+"thumb": "https://www.omseating.com/wp-content/uploads/2026/06/GY42-TS-GSb-A-BKCM-DUB-M-8TLB_1-scaled.jpg"
+},
+{
+"group": "Multi-Tasker Stool",
+"code": "GY44-TS",
+"cid": "9980",
+"thumb": "https://www.omseating.com/wp-content/uploads/2026/02/GY44-TS-T1a-DUB-M-8TLB_1-scaled.jpg"
+},
+{
+"group": "Casual Conference",
+"code": "GY42-CC",
+"cid": "9974",
+"thumb": "https://www.omseating.com/wp-content/uploads/2026/02/GY42-CC-T1a-DUB-M-STDP_1-scaled.jpg"
+},
+{
+"group": "Casual Conference",
+"code": "GY44-CC",
+"cid": "9976",
+"thumb": "https://www.omseating.com/wp-content/uploads/2026/02/GY44-CC-T1a-DUB-M-STDP_1-scaled.jpg"
+},
+{
+"group": "Casual Conference Stool",
+"code": "GY42-CC-TS",
+"cid": "9975",
+"thumb": "https://www.omseating.com/wp-content/uploads/2026/02/GY42-CC-TS-GSb-DUB-M-8TLP_1-scaled.jpg"
+},
+{
+"group": "Casual Conference Stool",
+"code": "GY44-CC-TS",
+"cid": "9970",
+"thumb": "https://www.omseating.com/wp-content/uploads/2026/02/GY44-CC-TS-GSb-DUB-M-8TLB_1-scaled.jpg"
+},
+{
+"group": "4-Star",
+"code": "GY42-CC-4S",
+"cid": "9981",
+"thumb": "https://www.omseating.com/wp-content/uploads/2026/02/GY42-CC-4S-T1a-DUB-M-STDP_1-scaled.jpg"
+},
+{
+"group": "4-Star",
+"code": "GY44-CC-4S",
+"cid": "9982",
+"thumb": "https://www.omseating.com/wp-content/uploads/2026/02/GY44-CC-4S-T1a-DUB-M-STDB_1-scaled.jpg"
+}
+],
+"downloads": [
+[
+"Brochure",
+"https://www.omseating.com/wp-content/uploads/2023/08/Brochure_Ginny_Series-1.pdf"
+],
+[
+"Ginny Multi-Tasker Brochure",
+"https://www.omseating.com/wp-content/uploads/2023/08/Ginny-Multi-Tasker-Brochure-1.pdf"
+],
+[
+"Sales Tutorial",
+"https://www.omseating.com/wp-content/uploads/2023/08/Ginny-Sales-Tutorial-1.pdf"
+],
+[
+"Ginny Price List (2026)",
+"https://www.omseating.com/wp-content/uploads/2026/07/6.2026_PRICE-LIST_Ginny.pdf"
+],
+[
+"REVIT",
+"https://www.omseating.com/wp-content/uploads/2026/07/Ginny-REVIT.zip"
+],
+[
+"Assembly Instructions",
+"https://www.omseating.com/wp-content/uploads/2023/08/Assembly_Instructions_Ginny-Series.pdf"
+],
+[
+"GREENGUARD_Certificate",
+"https://www.omseating.com/wp-content/uploads/2026/10/GREENGUARD_Certificate_Ginny_Series_1.pdf"
+],
+[
+"BIFMA LEVEL® Certificate",
+"https://www.omseating.com/wp-content/uploads/2024/07/OMSeating_2025_SCS-SCF-07218_s.pdf"
+],
+[
+"Disassembly & Recycling Instructions",
+"https://www.omseating.com/wp-content/uploads/2024/03/Disassembly_Recycling_Instructions_Ginny.pdf"
+]
+],
+"ext_links": [
+[
+"REVIT",
+"https://www.omseating.com/wp-content/uploads/2026/07/Ginny-REVIT.zip"
+]
+],
+"recommend": [
+"OM5 Active®",
+"Plot Twist®",
+"Werksy®"
+],
+"chairs": [
+{
+"id": "7307",
+"code": "GY44-G",
+"dims": [
+[
+"Overall Width",
+"20.5″ (without arms)"
+],
+[
+"Overall Height",
+"37.25″"
+],
+[
+"Back",
+"19.5″w x 20″h"
+],
+[
+"Seat",
+"19.5″w x 18″d"
+],
+[
+"Seat Height",
+"18″"
+],
+[
+"COM",
+"0.85 yard for back. 0.8 yard for seat. 0.7 yard for back shell"
+],
+[
+"Carton Weight",
+"39 pounds"
+],
+[
+"FedEx Weight",
+"121 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-G-A-CHGR-DUB-M-GLD_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-G-A-CHGR-DUB-M-GLD_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-G-A-CHGR-DUB-M-GLD_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-G-A-CHGR-DUB-M-GLD_5-scaled.jpg"
+],
+"options": [
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/N-GY.jpg",
+"notes": [
+"No arms"
+]
+},
+{
+"label": "With Arms (A)",
+"code": "A",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/Outboard_Arms_GY.jpg",
+"notes": [
+"With arms"
+]
+},
+{
+"label": "Left Arm Only (LA)",
+"code": "LA",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/LA.jpg",
+"notes": [
+"Left arm only"
+]
+},
+{
+"label": "Right Arm Only (RA)",
+"code": "RA",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/RA.jpg",
+"notes": [
+"Right arm only"
+]
+}
+]
+},
+{
+"group": "Finish Options",
+"options": [
+{
+"label": "Black Powdercoat Frame and Arm Pads (BKCM)",
+"code": "BK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BKCM.jpg",
+"notes": [
+"Black powdercoat frame",
+"Black arm pads"
+]
+},
+{
+"label": "Silver Powdercoat Frame, Grey Arm Pads (SLGR)",
+"code": "SLGR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/SLGR.jpg",
+"notes": [
+"Silver powdercoat frame",
+"Grey arm pads"
+]
+},
+{
+"label": "Chrome Frame, Black Arm Pads (CHBK)",
+"code": "CHBK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/A-CHBK-Ginny.jpg",
+"notes": [
+"Chrome frame",
+"Black arm pads"
+]
+},
+{
+"label": "Chrome Frame, Grey Arm Pads (CHGR)",
+"code": "CHGR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/A-CHGR-Ginny.jpg",
+"notes": [
+"Chrome frame",
+"Grey arm pads"
+]
+},
+{
+"label": "Black Powdercoat Frame - Standard (BLK)",
+"code": "BLK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BLK-GY.jpg",
+"notes": [
+"Black powdercoat frame (Standard)"
+]
+}
+]
+},
+{
+"group": "BackSHELL Upholstery Options",
+"options": [
+{
+"label": "Ballistic Nylon Back (UPH-PD)",
+"code": "UPH-PD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/UPH-PD-GY.jpg",
+"notes": [
+"Ballistic Nylon Back"
+]
+},
+{
+"label": "Ballistic Nylon Backshell (DUB-B)",
+"code": "DUB-B",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-B-GY4G.jpg",
+"notes": [
+"Ballistic nylon backshell"
+]
+},
+{
+"label": "ComfortKnit Patterns Backshell (DUB-K)",
+"code": "DUB-K",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/DUB-K-GY4-G.jpg",
+"notes": [
+"ComfortKnit patterns backshell (Solids, Architect and Myth)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "Ginny Glides (GLD)",
+"code": "GLD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLD-GY.jpg",
+"notes": [
+"Ginny Glides"
+]
+},
+{
+"label": "Ginny Soft Casters (SC)",
+"code": "SC",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/SC-GY.jpg",
+"notes": [
+"Ginny Soft Casters",
+"Note: For 19.5'' seat width only"
+]
+}
+]
+},
+{
+"group": "Seat Options",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later-1.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort). Call OM for compatibility."
+]
+}
+]
+},
+{
+"group": "Ganging",
+"options": [
+{
+"label": "Ganging Bars - Black",
+"code": "Ginny Ganging Bar Notes:",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/Ganging-Bar-Black.jpg",
+"notes": [
+"Ganging bars (& mounting bolts) are sold in pairs for connecting Ginny chairs with their neighbor",
+"To calculate quantity: Total Ginny – 1 = qty. of ganging bars"
+]
+},
+{
+"label": "Ganging Bars - Silver",
+"code": "Ginny Ganging Bar Notes:",
+"img": "https://www.omseating.com/wp-content/uploads/2024/09/Ganging-Bar-Silver.jpg",
+"notes": [
+"Ganging bars (& mounting bolts) are sold in pairs for connecting Ginny chairs with their neighbor",
+"To calculate quantity: Total Ginny – 1 = qty. of ganging bars"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "TB133-2",
+"code": "TB133-2",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet the former CA-TB133 fire code"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Guest"
+},
+{
+"id": "7308",
+"code": "GY42-G",
+"dims": [
+[
+"Overall Width",
+"20.5″ (without arms)"
+],
+[
+"Overall Height",
+"33.25″"
+],
+[
+"Back",
+"19.5″w x 16″h"
+],
+[
+"Seat",
+"19.5″w x 18″d"
+],
+[
+"Seat Height",
+"18″"
+],
+[
+"COM",
+"0.80 yard for back. 0.80 yard for seat. 0.70 yard for back shell"
+],
+[
+"Carton Weight",
+"39 pounds"
+],
+[
+"FedEx Weight",
+"121 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2023/08/GY4G-SLR_1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/GY4G-SLR_5.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/GY4G-SLR_6.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/GY4G-SLR_9.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/GY4G-SLR_12.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/GY4G-SLR_11.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/Ginny_ganged_arms_1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/Ginny_ganged_bench_1.jpg"
+],
+"options": [
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/N-GY.jpg",
+"notes": [
+"No arms"
+]
+},
+{
+"label": "With Arms (A)",
+"code": "A",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/Outboard_Arms_GY.jpg",
+"notes": [
+"With arms"
+]
+},
+{
+"label": "Left Arm Only (LA)",
+"code": "LA",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/LA.jpg",
+"notes": [
+"Left arm only"
+]
+},
+{
+"label": "Right Arm Only (RA)",
+"code": "RA",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/RA.jpg",
+"notes": [
+"Right arm only"
+]
+}
+]
+},
+{
+"group": "Finish Options",
+"options": [
+{
+"label": "Black Powdercoat Frame and Arm Pads (BKCM)",
+"code": "BK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BKCM.jpg",
+"notes": [
+"Black powdercoat frame",
+"Black arm pads"
+]
+},
+{
+"label": "Silver Powdercoat Frame, Grey Arm Pads (SLGR)",
+"code": "SLGR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/SLGR.jpg",
+"notes": [
+"Silver powdercoat frame",
+"Grey arm pads"
+]
+},
+{
+"label": "Chrome Frame, Black Arm Pads (CHBK)",
+"code": "CHBK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/A-CHBK-Ginny.jpg",
+"notes": [
+"Chrome frame",
+"Black arm pads"
+]
+},
+{
+"label": "Chrome Frame, Grey Arm Pads (CHGR)",
+"code": "CHGR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/A-CHGR-Ginny.jpg",
+"notes": [
+"Chrome frame",
+"Grey arm pads"
+]
+},
+{
+"label": "Black Powdercoat Frame - Standard (BLK)",
+"code": "BLK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BLK-GY.jpg",
+"notes": [
+"Black powdercoat frame (Standard)"
+]
+}
+]
+},
+{
+"group": "BackSHELL Upholstery Options",
+"options": [
+{
+"label": "Ballistic Nylon Back (UPH-PD)",
+"code": "UPH-PD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/UPH-PD-GY.jpg",
+"notes": [
+"Ballistic Nylon Back"
+]
+},
+{
+"label": "Ballistic Nylon Backshell (DUB-B)",
+"code": "DUB-B",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-B-GY4G.jpg",
+"notes": [
+"Ballistic nylon backshell"
+]
+},
+{
+"label": "ComfortKnit Patterns Backshell (DUB-K)",
+"code": "DUB-K",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/DUB-K-GY4-G.jpg",
+"notes": [
+"ComfortKnit patterns backshell (Solids, Architect and Myth)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "Ginny Glides (GLD)",
+"code": "GLD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLD-GY.jpg",
+"notes": [
+"Ginny Glides"
+]
+},
+{
+"label": "Ginny Soft Casters (SC)",
+"code": "SC",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/SC-GY.jpg",
+"notes": [
+"Ginny Soft Casters",
+"Note: For 19.5'' seat width only"
+]
+}
+]
+},
+{
+"group": "Seat Options",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later-1.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort). Call OM for compatibility."
+]
+}
+]
+},
+{
+"group": "Ganging",
+"options": [
+{
+"label": "Ganging Bars - Black",
+"code": "Ginny Ganging Bar Notes:",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/Ganging-Bar-Black.jpg",
+"notes": [
+"Ganging bars (& mounting bolts) are sold in pairs for connecting Ginny chairs with their neighbor",
+"To calculate quantity: Total Ginny – 1 = qty. of ganging bars"
+]
+},
+{
+"label": "Ganging Bars - Silver",
+"code": "Ginny Ganging Bar Notes:",
+"img": "https://www.omseating.com/wp-content/uploads/2024/09/Ganging-Bar-Silver.jpg",
+"notes": [
+"Ganging bars (& mounting bolts) are sold in pairs for connecting Ginny chairs with their neighbor",
+"To calculate quantity: Total Ginny – 1 = qty. of ganging bars"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "TB133-2",
+"code": "TB133-2",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet the former CA-TB133 fire code"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Guest"
+},
+{
+"id": "6335",
+"code": "GY42-B-30",
+"dims": [
+[
+"Overall Width",
+"36.25″"
+],
+[
+"Overall Height",
+"33.25″"
+],
+[
+"Overall Depth",
+"24.5″"
+],
+[
+"Back",
+"30″w x 16″h"
+],
+[
+"Seat",
+"30″w x 18″d"
+],
+[
+"Seat Height",
+"18″"
+],
+[
+"COM",
+"0.8 yard (back), 0.8 yard (seat), 0.7 yard (backshell)"
+],
+[
+"Carton Weight",
+"61 pounds"
+],
+[
+"FedEx Weight",
+"N/A"
+],
+[
+"Arms",
+"Included"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2023/08/GY4B-30-BLK_1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/12/GY4B-30-BLK_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/GY4B-30-BLK_3.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/12/GY4B-30-BLK_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/GY4B-30-SLR_1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/12/GY4B-30-SLR_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/GY4B-30-SLR_3.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/12/GY4B-30-SLR_4-scaled.jpg"
+],
+"options": [
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "With Arms (A)",
+"code": "A",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/Outboard_Arms_GY.jpg",
+"notes": [
+"With arms"
+]
+}
+]
+},
+{
+"group": "Finish Options",
+"options": [
+{
+"label": "Black Powdercoat Frame and Arm Pads (BKCM)",
+"code": "BK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BKCM.jpg",
+"notes": [
+"Black powdercoat frame",
+"Black arm pads"
+]
+},
+{
+"label": "Silver Powdercoat Frame, Grey Arm Pads (SLGR)",
+"code": "SLGR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/SLGR.jpg",
+"notes": [
+"Silver powdercoat frame",
+"Grey arm pads"
+]
+}
+]
+},
+{
+"group": "BackSHELL Upholstery Options",
+"options": [
+{
+"label": "Ballistic Nylon Backshell (DUB-B)",
+"code": "DUB-B",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-B-GY4G.jpg",
+"notes": [
+"Ballistic nylon backshell"
+]
+},
+{
+"label": "Ballistic Nylon Back (UPH-PD)",
+"code": "UPH-PD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/UPH-PD-GY.jpg",
+"notes": [
+"Ballistic Nylon Back"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "Ginny Glides (GLD)",
+"code": "GLD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLD-GY.jpg",
+"notes": [
+"Ginny Glides"
+]
+}
+]
+},
+{
+"group": "Ganging",
+"options": [
+{
+"label": "Ganging Bars - Black",
+"code": "Ginny Ganging Bar Notes:",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/Ganging-Bar-Black.jpg",
+"notes": [
+"Ganging bars (& mounting bolts) are sold in pairs for connecting Ginny chairs with their neighbor",
+"To calculate quantity: Total Ginny – 1 = qty. of ganging bars"
+]
+},
+{
+"label": "Ganging Bars - Silver",
+"code": "Ginny Ganging Bar Notes:",
+"img": "https://www.omseating.com/wp-content/uploads/2024/09/Ganging-Bar-Silver.jpg",
+"notes": [
+"Ganging bars (& mounting bolts) are sold in pairs for connecting Ginny chairs with their neighbor",
+"To calculate quantity: Total Ginny – 1 = qty. of ganging bars"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "TB133-3",
+"code": "TB133-3",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet the former CA-TB133 fire code"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Bariatric"
+},
+{
+"id": "3369",
+"code": "GY42-B-26",
+"dims": [
+[
+"Overall Width",
+"32″"
+],
+[
+"Overall Height",
+"33.25″"
+],
+[
+"Overall Depth",
+"24.5″"
+],
+[
+"Back",
+"26″w x 16″h"
+],
+[
+"Seat",
+"26″w x 18″d"
+],
+[
+"Seat Height",
+"18″"
+],
+[
+"COM",
+"0.8 yard (back), 0.8 yard (seat), 0.7 yard (backshell)"
+],
+[
+"Carton Weight",
+"56 pounds"
+],
+[
+"FedEx Weight",
+"N/A"
+],
+[
+"Arms",
+"Included"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2023/08/GY4B-26-BLK_1.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/GY4B-26-BLK_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/GY4B-26-BLK_3.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/GY4B-26-BLK_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/GY4B-26-SLR_1.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/GY4B-26-SLR_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/GY4B-26-SLR_3.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/GY4B-26-SLR_4-scaled.jpg"
+],
+"options": [
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "With Arms (A)",
+"code": "A",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/Outboard_Arms_GY.jpg",
+"notes": [
+"With arms"
+]
+}
+]
+},
+{
+"group": "Finish Options",
+"options": [
+{
+"label": "Black Powdercoat Frame and Arm Pads (BKCM)",
+"code": "BK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BKCM.jpg",
+"notes": [
+"Black powdercoat frame",
+"Black arm pads"
+]
+},
+{
+"label": "Silver Powdercoat Frame, Grey Arm Pads (SLGR)",
+"code": "SLGR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/SLGR.jpg",
+"notes": [
+"Silver powdercoat frame",
+"Grey arm pads"
+]
+}
+]
+},
+{
+"group": "BackSHELL Upholstery Options",
+"options": [
+{
+"label": "Ballistic Nylon Backshell (DUB-B)",
+"code": "DUB-B",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-B-GY4G.jpg",
+"notes": [
+"Ballistic nylon backshell"
+]
+},
+{
+"label": "Ballistic Nylon Back (UPH-PD)",
+"code": "UPH-PD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/UPH-PD-GY.jpg",
+"notes": [
+"Ballistic Nylon Back"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "Ginny Glides (GLD)",
+"code": "GLD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLD-GY.jpg",
+"notes": [
+"Ginny Glides"
+]
+}
+]
+},
+{
+"group": "Ganging",
+"options": [
+{
+"label": "Ganging Bars - Black",
+"code": "Ginny Ganging Bar Notes:",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/Ganging-Bar-Black.jpg",
+"notes": [
+"Ganging bars (& mounting bolts) are sold in pairs for connecting Ginny chairs with their neighbor",
+"To calculate quantity: Total Ginny – 1 = qty. of ganging bars"
+]
+},
+{
+"label": "Ganging Bars - Silver",
+"code": "Ginny Ganging Bar Notes:",
+"img": "https://www.omseating.com/wp-content/uploads/2024/09/Ganging-Bar-Silver.jpg",
+"notes": [
+"Ganging bars (& mounting bolts) are sold in pairs for connecting Ginny chairs with their neighbor",
+"To calculate quantity: Total Ginny – 1 = qty. of ganging bars"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "TB133-3",
+"code": "TB133-3",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet the former CA-TB133 fire code"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Bariatric"
+},
+{
+"id": "9977",
+"code": "GY42-T",
+"dims": [
+[
+"Overall Width",
+"28″"
+],
+[
+"Overall Height",
+"32″ – 37″"
+],
+[
+"Back",
+"19.5″w x 16″h"
+],
+[
+"Seat",
+"19.5″w x 18″d"
+],
+[
+"Seat Height",
+"17″ – 22″"
+],
+[
+"COM",
+"0.80 yard for back. 0.80 yard for seat. 0.70 yard for back shell"
+],
+[
+"Carton Weight",
+"38 pounds"
+],
+[
+"FedEx Weight",
+"121 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-T-T1a-A-CHGR-DUB-M-STDP_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-T-T1a-A-CHGR-DUB-M-STDP_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-T-T1a-A-CHGR-DUB-M-STDP_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-T-T1a-A-CHGR-DUB-M-STDP_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-T-T1a-A-BKCM-DUB-M-STDB_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-T-T1a-A-BKCM-DUB-M-STDB_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-T-T1a-A-BKCM-DUB-M-STDB_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-T-T1a-A-BKCM-DUB-M-STDB_5-scaled.jpg"
+],
+"options": [
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Tilt Mechanism (T1a)",
+"code": "T1a",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Ginny__T1a.jpg",
+"notes": [
+"Height Adjustable",
+"Light Tilt Motion"
+]
+},
+{
+"label": "Guest Swivel (Gsb)",
+"code": "Gsb",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Ginny__T0b.jpg",
+"notes": [
+"Height Adjustable"
+]
+},
+{
+"label": "Executive Knee Tilt (KTa)",
+"code": "KTa",
+"img": "https://www.omseating.com/wp-content/uploads/2026/07/Ginny_LineArt_KTa.jpg",
+"notes": [
+"A. Height adjustable",
+"B. 4 position tilt lock",
+"C. Tilt adjustment"
+]
+}
+]
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arm (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Ginny__Tasker-No-Arm-LowBack.jpg",
+"notes": [
+"No arm"
+]
+}
+]
+},
+{
+"group": "Finish Options",
+"options": [
+{
+"label": "Black Powdercoat Frame and Arm Pads (BKCM)",
+"code": "BK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BKCM.jpg",
+"notes": [
+"Black powdercoat frame",
+"Black arm pads"
+]
+},
+{
+"label": "Chrome Frame, Black Arm Pads (CHBK)",
+"code": "CHBK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/A-CHBK-Ginny.jpg",
+"notes": [
+"Chrome frame",
+"Black arm pads"
+]
+},
+{
+"label": "Chrome Frame, Grey Arm Pads (CHGR)",
+"code": "CHGR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/A-CHGR-Ginny.jpg",
+"notes": [
+"Chrome frame",
+"Grey arm pads"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Low Seat Height Package - Black (XSB)",
+"code": "XSB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_XSB.jpg",
+"notes": [
+"(Seat Height: 15.5'' - 19.5'')",
+"Cylinder : 4'' black (4BCE)",
+"Base : 28'' black nylon (28NXT)",
+"Casters : 55mm black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - Black (STDB)",
+"code": "STDB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_STDB.jpg",
+"notes": [
+"(Seat Height: 17'' - 22'')",
+"Cylinder : 5'' black (5BM)",
+"Base : 28'' black nylon (28NXT)",
+"Casters : 55mm black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "High Seat Height Package - Black (HIB)",
+"code": "HIB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_HIB.jpg",
+"notes": [
+"(Seat Height: 18.5'' - 23.5'')",
+"Cylinder : 5\" black (5BWY)",
+"Base : 28\" black nylon (28NXT)",
+"Casters : 55mm black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Low Seat Height Package - Polished (XSP)",
+"code": "XSP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_XSP.jpg",
+"notes": [
+"(Seat Height: 15.5'' - 19.5'')",
+"Cylinder : 4'' chrome (4CCE)",
+"Base : 28'' polished aluminum (28PXT)",
+"Casters : 55mm Quiet Stem black two-tone multi-surface (55QMSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - Polished (STDP)",
+"code": "STDP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_STDP.jpg",
+"notes": [
+"(Seat Height: 17'' - 22'')",
+"Cylinder : 5'' chrome (5CM)",
+"Base : 28'' polished aluminum (28PXT)",
+"Casters : 55mm Quiet Stem black two-tone multi-surface (55QMSB)"
+]
+},
+{
+"label": "High Seat Height Package - Polished (HIP)",
+"code": "HIP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_HIP.jpg",
+"notes": [
+"(Seat Height: 18.5'' - 23.5'')",
+"Cylinder : 5'' chrome (5CR)",
+"Base : 28'' polished aluminum (28PXT)",
+"Casters : 55mm Quiet Stem black two-tone multi-surface (55QMSB)"
+]
+}
+]
+},
+{
+"group": "BackSHELL Upholstery Options",
+"options": [
+{
+"label": "Ballistic Nylon Back (UPH-PD)",
+"code": "UPH-PD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/UPH-PD-GY.jpg",
+"notes": [
+"Ballistic Nylon Back"
+]
+},
+{
+"label": "Ballistic Nylon Backshell (DUB-B)",
+"code": "DUB-B",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-B-GY4G.jpg",
+"notes": [
+"Ballistic nylon backshell"
+]
+},
+{
+"label": "ComfortKnit Patterns Backshell (DUB-K)",
+"code": "DUB-K",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/DUB-K-GY4-G.jpg",
+"notes": [
+"ComfortKnit Patterns Backshell (Solids, Architect and Myth)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS-GY4T.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+}
+]
+},
+{
+"group": "Seat Options",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later-1.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort). Call OM for compatibility."
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Multi-Tasker"
+},
+{
+"id": "9978",
+"code": "GY44-T",
+"dims": [
+[
+"Overall Width",
+"28″"
+],
+[
+"Overall Height",
+"36″ – 41″"
+],
+[
+"Back",
+"19.5″w x 20″h"
+],
+[
+"Seat",
+"19.5″w x 18″d"
+],
+[
+"Seat Height",
+"17″ – 22″"
+],
+[
+"COM",
+"0.85 yard for back. 0.80 yard for seat. 0.70 yard for back shell"
+],
+[
+"Carton Weight",
+"38 pounds"
+],
+[
+"FedEx Weight",
+"121 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-T-T1a-A-BKCM-DUB-M-STDB_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-T-T1a-A-BKCM-DUB-M-STDB_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-T-T1a-A-BKCM-DUB-M-STDB_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-T-T1a-A-BKCM-DUB-M-STDB_4-scaled.jpg"
+],
+"options": [
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Tilt Mechanism (T1a)",
+"code": "T1a",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Ginny__T1a.jpg",
+"notes": [
+"Height Adjustable",
+"Light Tilt Motion"
+]
+},
+{
+"label": "Guest Swivel (Gsb)",
+"code": "Gsb",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Ginny__T0b.jpg",
+"notes": [
+"Height Adjustable"
+]
+},
+{
+"label": "Executive Knee Tilt (KTa)",
+"code": "KTa",
+"img": "https://www.omseating.com/wp-content/uploads/2026/07/Ginny_LineArt_KTa.jpg",
+"notes": [
+"A. Height adjustable",
+"B. 4 position tilt lock",
+"C. Tilt adjustment"
+]
+}
+]
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/N-GY.jpg",
+"notes": [
+"No arms"
+]
+}
+]
+},
+{
+"group": "Finish Options",
+"options": [
+{
+"label": "Black Powdercoat Frame and Arm Pads (BKCM)",
+"code": "BK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BKCM.jpg",
+"notes": [
+"Black powdercoat frame",
+"Black arm pads"
+]
+},
+{
+"label": "Chrome Frame, Black Arm Pads (CHBK)",
+"code": "CHBK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/A-CHBK-Ginny.jpg",
+"notes": [
+"Chrome frame",
+"Black arm pads"
+]
+},
+{
+"label": "Chrome Frame, Grey Arm Pads (CHGR)",
+"code": "CHGR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/A-CHGR-Ginny.jpg",
+"notes": [
+"Chrome frame",
+"Grey arm pads"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Low Seat Height Package - Black (XSB)",
+"code": "XSB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_XSB.jpg",
+"notes": [
+"(Seat Height: 15.5'' - 19.5'')",
+"Cylinder : 4'' black (4BCE)",
+"Base : 28'' black nylon (28NXT)",
+"Casters : 55mm black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - Black (STDB)",
+"code": "STDB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_STDB.jpg",
+"notes": [
+"(Seat Height: 17'' - 22'')",
+"Cylinder : 5'' black (5BM)",
+"Base : 28'' black nylon (28NXT)",
+"Casters : 55mm black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "High Seat Height Package - Black (HIB)",
+"code": "HIB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_HIB.jpg",
+"notes": [
+"(Seat Height: 18.5'' - 23.5'')",
+"Cylinder : 5\" black (5BWY)",
+"Base : 28\" black nylon (28NXT)",
+"Casters : 55mm black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Low Seat Height Package - Polished (XSP)",
+"code": "XSP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_XSP.jpg",
+"notes": [
+"(Seat Height: 15.5'' - 19.5'')",
+"Cylinder : 4'' chrome (4CCE)",
+"Base : 28'' polished aluminum (28PXT)",
+"Casters : 55mm Quiet Stem black two-tone multi-surface (55QMSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - Polished (STDP)",
+"code": "STDP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_STDP.jpg",
+"notes": [
+"(Seat Height: 17'' - 22'')",
+"Cylinder : 5'' chrome (5CM)",
+"Base : 28'' polished aluminum (28PXT)",
+"Casters : 55mm Quiet Stem black two-tone multi-surface (55QMSB)"
+]
+},
+{
+"label": "High Seat Height Package - Polished (HIP)",
+"code": "HIP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_HIP.jpg",
+"notes": [
+"(Seat Height: 18.5'' - 23.5'')",
+"Cylinder : 5'' chrome (5CR)",
+"Base : 28'' polished aluminum (28PXT)",
+"Casters : 55mm Quiet Stem black two-tone multi-surface (55QMSB)"
+]
+}
+]
+},
+{
+"group": "BackSHELL Upholstery Options",
+"options": [
+{
+"label": "Ballistic Nylon Back (UPH-PD)",
+"code": "UPH-PD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/UPH-PD-GY.jpg",
+"notes": [
+"Ballistic Nylon Back"
+]
+},
+{
+"label": "Ballistic Nylon Backshell (DUB-B)",
+"code": "DUB-B",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-B-GY4G.jpg",
+"notes": [
+"Ballistic nylon backshell"
+]
+},
+{
+"label": "ComfortKnit Patterns Backshell (DUB-K)",
+"code": "DUB-K",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/DUB-K-GY4-G.jpg",
+"notes": [
+"ComfortKnit Patterns Backshell (Solids, Architect and Myth)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+}
+]
+},
+{
+"group": "Seat Options",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later-1.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort). Call OM for compatibility."
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Multi-Tasker"
+},
+{
+"id": "9979",
+"code": "GY42-TS",
+"dims": [
+[
+"Overall Width",
+"28″"
+],
+[
+"Overall Height",
+"37″ – 45″"
+],
+[
+"Back",
+"19.5″w x 16″h"
+],
+[
+"Seat",
+"19.5″w x 18″d"
+],
+[
+"Seat Height",
+"22″ – 30″"
+],
+[
+"COM",
+"0.80 yard for back. 0.80 yard for seat. 0.70 yard for back shell"
+],
+[
+"Carton Weight",
+"48 pounds"
+],
+[
+"FedEx Weight",
+"121 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-TS-GSb-A-BKCM-DUB-M-8TLB_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-TS-GSb-A-BKCM-DUB-M-8TLB_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-TS-GSb-A-BKCM-DUB-M-8TLB_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-TS-GSb-A-BKCM-DUB-M-8TLB_5-scaled.jpg"
+],
+"options": [
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Guest Swivel (Gsb)",
+"code": "Gsb",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Ginny__T0b.jpg",
+"notes": [
+"Height Adjustable"
+]
+}
+]
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/N-GY.jpg",
+"notes": [
+"No arms"
+]
+}
+]
+},
+{
+"group": "Finish Options",
+"options": [
+{
+"label": "Black Powdercoat Frame and Arm Pads (BKCM)",
+"code": "BK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BKCM.jpg",
+"notes": [
+"Black powdercoat frame",
+"Black arm pads"
+]
+},
+{
+"label": "Chrome Frame, Black Arm Pads (CHBK)",
+"code": "CHBK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/A-CHBK-Ginny.jpg",
+"notes": [
+"Chrome frame",
+"Black arm pads"
+]
+},
+{
+"label": "Chrome Frame, Grey Arm Pads (CHGR)",
+"code": "CHGR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/A-CHGR-Ginny.jpg",
+"notes": [
+"Chrome frame",
+"Grey arm pads"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Standard Height Package with Adjustable Footring - Black (8TLB)",
+"code": "8TLB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_8TLB.jpg",
+"notes": [
+"(Seat Height: 22'' - 30'')",
+"Cylinder : 8'' black (8BAT)",
+"Footring : 20'' turn-lock footring",
+"Base : 28'' black nylon (28NXT)",
+"Casters : 55mm black two-tone multi-surface soft caster (55MSB)"
+]
+},
+{
+"label": "Standard Height Package with Adjustable Footring - Polished (8TLP)",
+"code": "8TLP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_8TLP.jpg",
+"notes": [
+"(Seat Height: 22'' - 30'')",
+"Cylinder : 8'' chrome heavy duty (8CHD)",
+"Footring : 20'' turn-lock footring",
+"Base : 28'' polished aluminum (28PXT)",
+"Casters : 55mm Quiet Stem black two-tone multi-surface (55QMSB)"
+]
+}
+]
+},
+{
+"group": "BackSHELL Upholstery Options",
+"options": [
+{
+"label": "Ballistic Nylon Backshell (DUB-B)",
+"code": "DUB-B",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-B-GY4G.jpg",
+"notes": [
+"Ballistic nylon backshell"
+]
+},
+{
+"label": "Ballistic Nylon Lower Back (UPH-PD)",
+"code": "UPH-PD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/UPH-PD-GY.jpg",
+"notes": [
+"Ballistic nylon lower back"
+]
+},
+{
+"label": "ComfortKnit Patterns Backshell (DUB-K)",
+"code": "DUB-K",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/DUB-K-GY4-G.jpg",
+"notes": [
+"ComfortKnit Patterns Backshell (Solids, Architect and Myth)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+}
+]
+},
+{
+"group": "Seat Options",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later-1.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort). Call OM for compatibility."
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Multi-Tasker Stool"
+},
+{
+"id": "9980",
+"code": "GY44-TS",
+"dims": [
+[
+"Overall Width",
+"28″"
+],
+[
+"Overall Height",
+"41″ – 49″"
+],
+[
+"Back",
+"19.5″w x 20″h"
+],
+[
+"Seat",
+"19.5″w x 18″d"
+],
+[
+"Seat Height",
+"22″ – 30″"
+],
+[
+"COM",
+"0.85 yard for back. 0.80 yard for seat. 0.70 yard for back shell"
+],
+[
+"Carton Weight",
+"48 pounds"
+],
+[
+"FedEx Weight",
+"121 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-TS-T1a-DUB-M-8TLB_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-TS-T1a-DUB-M-8TLB_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-T-T1a-DUB-M-8TLB_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-T-T1a-DUB-M-8TLB_4-scaled.jpg"
+],
+"options": [
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Guest Swivel (Gsb)",
+"code": "Gsb",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Ginny__T0b.jpg",
+"notes": [
+"Height Adjustable"
+]
+}
+]
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/N-GY.jpg",
+"notes": [
+"No arms"
+]
+}
+]
+},
+{
+"group": "Finish Options",
+"options": [
+{
+"label": "Black Powdercoat Frame and Arm Pads (BKCM)",
+"code": "BK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BKCM.jpg",
+"notes": [
+"Black powdercoat frame",
+"Black arm pads"
+]
+},
+{
+"label": "Chrome Frame, Black Arm Pads (CHBK)",
+"code": "CHBK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/A-CHBK-Ginny.jpg",
+"notes": [
+"Chrome frame",
+"Black arm pads"
+]
+},
+{
+"label": "Chrome Frame, Grey Arm Pads (CHGR)",
+"code": "CHGR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/A-CHGR-Ginny.jpg",
+"notes": [
+"Chrome frame",
+"Grey arm pads"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Standard Height Package with Adjustable Footring - Black (8TLB)",
+"code": "8TLB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_8TLB.jpg",
+"notes": [
+"(Seat Height: 22'' - 30'')",
+"Cylinder : 8'' black (8BAT)",
+"Footring : 20'' turn-lock footring",
+"Base : 28'' black nylon (28NXT)",
+"Casters : 55mm black two-tone multi-surface soft caster (55MSB)"
+]
+},
+{
+"label": "Standard Height Package with Adjustable Footring - Polished (8TLP)",
+"code": "8TLP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_8TLP.jpg",
+"notes": [
+"(Seat Height: 22'' - 30'')",
+"Cylinder : 8'' chrome heavy duty (8CHD)",
+"Footring : 20'' turn-lock footring",
+"Base : 28'' polished aluminum (28PXT)",
+"Casters : 55mm Quiet Stem black two-tone multi-surface (55QMSB)"
+]
+}
+]
+},
+{
+"group": "BackSHELL Upholstery Options",
+"options": [
+{
+"label": "Ballistic Nylon Back (UPH-PD)",
+"code": "UPH-PD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/UPH-PD-GY.jpg",
+"notes": [
+"Ballistic Nylon Back"
+]
+},
+{
+"label": "Ballistic Nylon Backshell (DUB-B)",
+"code": "DUB-B",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-B-GY4G.jpg",
+"notes": [
+"Ballistic nylon backshell"
+]
+},
+{
+"label": "ComfortKnit Patterns Backshell (DUB-K)",
+"code": "DUB-K",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/DUB-K-GY4-G.jpg",
+"notes": [
+"ComfortKnit Patterns Backshell (Solids, Architect and Myth)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+}
+]
+},
+{
+"group": "Seat Options",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later-1.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort). Call OM for compatibility."
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Multi-Tasker Stool"
+},
+{
+"id": "9974",
+"code": "GY42-CC",
+"dims": [
+[
+"Overall Width",
+"28″"
+],
+[
+"Overall Height",
+"30″ – 34″"
+],
+[
+"Back",
+"19.5″w x 16″h"
+],
+[
+"Seat",
+"19.5″w x 18″d"
+],
+[
+"Seat Height",
+"16″ – 20″"
+],
+[
+"COM",
+"0.80 yard for back. 0.80 yard for seat. 0.70 yard for back shell. 1.2 yard for Uph. Arms"
+],
+[
+"Carton Weight",
+"38 pounds"
+],
+[
+"FedEx Weight",
+"121 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-CC-T1a-DUB-M-STDP_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-CC-T1a-DUB-M-STDP_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-CC-T1a-DUB-M-STDP_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-CC-T1a-DUB-M-STDP_5-scaled.jpg"
+],
+"options": [
+{
+"group": "Upholstered Arms",
+"options": []
+},
+{
+"group": "Upholstered Arms",
+"options": []
+},
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Executive Knee Tilt (KTa)",
+"code": "KTa",
+"img": "https://www.omseating.com/wp-content/uploads/2026/07/Ginny_LineArt_KTa.jpg",
+"notes": [
+"A. Height adjustable",
+"B. 4 position tilt lock",
+"C. Tilt adjustment"
+]
+},
+{
+"label": "Guest Swivel (Gsb)",
+"code": "Gsb",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Ginny__T0b.jpg",
+"notes": [
+"Height Adjustable"
+]
+},
+{
+"label": "Tilt Mechanism (T1a)",
+"code": "T1a",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Ginny__T1a.jpg",
+"notes": [
+"Height Adjustable",
+"Light Tilt Motion"
+]
+}
+]
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/N-GY.jpg",
+"notes": [
+"No arms"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Low Seat Height Package - Black (XSB)",
+"code": "XSB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_XSB.jpg",
+"notes": [
+"(Seat Height: 15.5'' - 19.5'')",
+"Cylinder : 4'' black (4BCE)",
+"Base : 28'' black nylon (28NXT)",
+"Casters : 55mm black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - Black (STDB)",
+"code": "STDB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_STDB.jpg",
+"notes": [
+"(Seat Height: 17'' - 22'')",
+"Cylinder : 5'' black (5BM)",
+"Base : 28'' black nylon (28NXT)",
+"Casters : 55mm black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "High Seat Height Package - Black (HIB)",
+"code": "HIB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_HIB.jpg",
+"notes": [
+"(Seat Height: 18.5'' - 23.5'')",
+"Cylinder : 5\" black (5BWY)",
+"Base : 28\" black nylon (28NXT)",
+"Casters : 55mm black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Low Seat Height Package - Polished (XSP)",
+"code": "XSP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_XSP.jpg",
+"notes": [
+"(Seat Height: 15.5'' - 19.5'')",
+"Cylinder : 4'' chrome (4CCE)",
+"Base : 28'' polished aluminum (28PXT)",
+"Casters : 55mm Quiet Stem black two-tone multi-surface (55QMSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - Polished (STDP)",
+"code": "STDP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_STDP.jpg",
+"notes": [
+"(Seat Height: 17'' - 22'')",
+"Cylinder : 5'' chrome (5CM)",
+"Base : 28'' polished aluminum (28PXT)",
+"Casters : 55mm Quiet Stem black two-tone multi-surface (55QMSB)"
+]
+},
+{
+"label": "High Seat Height Package - Polished (HIP)",
+"code": "HIP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_HIP.jpg",
+"notes": [
+"(Seat Height: 18.5'' - 23.5'')",
+"Cylinder : 5'' chrome (5CR)",
+"Base : 28'' polished aluminum (28PXT)",
+"Casters : 55mm Quiet Stem black two-tone multi-surface (55QMSB)"
+]
+}
+]
+},
+{
+"group": "BackSHELL Upholstery Options",
+"options": [
+{
+"label": "Ballistic Nylon Back (UPH-PD)",
+"code": "UPH-PD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/UPH-PD-GY.jpg",
+"notes": [
+"Ballistic Nylon Back"
+]
+},
+{
+"label": "Ballistic Nylon Backshell (DUB-B)",
+"code": "DUB-B",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-B-GY4G.jpg",
+"notes": [
+"Ballistic nylon backshell"
+]
+},
+{
+"label": "ComfortKnit Patterns Backshell (DUB-K)",
+"code": "DUB-K",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/DUB-K-GY4-G.jpg",
+"notes": [
+"ComfortKnit Patterns Backshell (Solids, Architect and Myth)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+}
+]
+},
+{
+"group": "Seat Options",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later-1.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort). Call OM for compatibility."
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Casual Conference"
+},
+{
+"id": "9976",
+"code": "GY44-CC",
+"dims": [
+[
+"Overall Width",
+"28″"
+],
+[
+"Overall Height",
+"34″ – 38″"
+],
+[
+"Back",
+"19.5″w x 20″h"
+],
+[
+"Seat",
+"19.5″w x 18″d"
+],
+[
+"Seat Height",
+"16″ – 20″"
+],
+[
+"COM",
+"0.85 yard for back. 0.80 yard for seat. 0.70 yard for back shell. 1.2 yard for Uph. Arms"
+],
+[
+"Carton Weight",
+"38 pounds"
+],
+[
+"FedEx Weight",
+"121 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-CC-T1a-DUB-M-STDP_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-CC-T1a-DUB-M-STDP_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-CC-T1a-DUB-M-STDP_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-CC-T1a-DUB-M-STDP_5-scaled.jpg"
+],
+"options": [
+{
+"group": "Upholstered Arms",
+"options": []
+},
+{
+"group": "Upholstered Arms",
+"options": []
+},
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Guest Swivel (Gsb)",
+"code": "Gsb",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Ginny__T0b.jpg",
+"notes": [
+"Height Adjustable"
+]
+},
+{
+"label": "Tilt Mechanism (T1a)",
+"code": "T1a",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Ginny__T1a.jpg",
+"notes": [
+"Height Adjustable",
+"Light Tilt Motion"
+]
+},
+{
+"label": "Executive Knee Tilt (KTa)",
+"code": "KTa",
+"img": "https://www.omseating.com/wp-content/uploads/2026/07/Ginny_LineArt_KTa.jpg",
+"notes": [
+"A. Height adjustable",
+"B. 4 position tilt lock",
+"C. Tilt adjustment"
+]
+}
+]
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/N-GY.jpg",
+"notes": [
+"No arms"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Low Seat Height Package - Black (XSB)",
+"code": "XSB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_XSB.jpg",
+"notes": [
+"(Seat Height: 15.5'' - 19.5'')",
+"Cylinder : 4'' black (4BCE)",
+"Base : 28'' black nylon (28NXT)",
+"Casters : 55mm black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - Black (STDB)",
+"code": "STDB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_STDB.jpg",
+"notes": [
+"(Seat Height: 17'' - 22'')",
+"Cylinder : 5'' black (5BM)",
+"Base : 28'' black nylon (28NXT)",
+"Casters : 55mm black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "High Seat Height Package - Black (HIB)",
+"code": "HIB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_HIB.jpg",
+"notes": [
+"(Seat Height: 18.5'' - 23.5'')",
+"Cylinder : 5\" black (5BWY)",
+"Base : 28\" black nylon (28NXT)",
+"Casters : 55mm black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Low Seat Height Package - Polished (XSP)",
+"code": "XSP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_XSP.jpg",
+"notes": [
+"(Seat Height: 15.5'' - 19.5'')",
+"Cylinder : 4'' chrome (4CCE)",
+"Base : 28'' polished aluminum (28PXT)",
+"Casters : 55mm Quiet Stem black two-tone multi-surface (55QMSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - Polished (STDP)",
+"code": "STDP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_STDP.jpg",
+"notes": [
+"(Seat Height: 17'' - 22'')",
+"Cylinder : 5'' chrome (5CM)",
+"Base : 28'' polished aluminum (28PXT)",
+"Casters : 55mm Quiet Stem black two-tone multi-surface (55QMSB)"
+]
+},
+{
+"label": "High Seat Height Package - Polished (HIP)",
+"code": "HIP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_HIP.jpg",
+"notes": [
+"(Seat Height: 18.5'' - 23.5'')",
+"Cylinder : 5'' chrome (5CR)",
+"Base : 28'' polished aluminum (28PXT)",
+"Casters : 55mm Quiet Stem black two-tone multi-surface (55QMSB)"
+]
+}
+]
+},
+{
+"group": "BackSHELL Upholstery Options",
+"options": [
+{
+"label": "Ballistic Nylon Back (UPH-PD)",
+"code": "UPH-PD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/UPH-PD-GY.jpg",
+"notes": [
+"Ballistic Nylon Back"
+]
+},
+{
+"label": "Ballistic Nylon Backshell (DUB-B)",
+"code": "DUB-B",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-B-GY4G.jpg",
+"notes": [
+"Ballistic nylon backshell"
+]
+},
+{
+"label": "ComfortKnit Patterns Backshell (DUB-K)",
+"code": "DUB-K",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/DUB-K-GY4-G.jpg",
+"notes": [
+"ComfortKnit Patterns Backshell (Solids, Architect and Myth)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+}
+]
+},
+{
+"group": "Seat Options",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later-1.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort). Call OM for compatibility."
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Casual Conference"
+},
+{
+"id": "9975",
+"code": "GY42-CC-TS",
+"dims": [
+[
+"Overall Width",
+"28″"
+],
+[
+"Overall Height",
+"37″ – 45″"
+],
+[
+"Back",
+"19.5″w x 16″h"
+],
+[
+"Seat",
+"19.5″w x 18″d"
+],
+[
+"Seat Height",
+"22″ – 30″"
+],
+[
+"COM",
+"0.80 yard for back. 0.80 yard for seat. 0.70 yard for back shell. 1.2 yard for Uph. Arms"
+],
+[
+"Carton Weight",
+"48 pounds"
+],
+[
+"FedEx Weight",
+"121 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-CC-TS-GSb-DUB-M-8TLP_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-CC-TS-GSb-DUB-M-8TLP_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-CC-TS-GSb-DUB-M-8TLP_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42CC-TS-GSb-DUB-M-8TLP_4-scaled.jpg"
+],
+"options": [
+{
+"group": "Upholstered Arms",
+"options": []
+},
+{
+"group": "Upholstered Arms",
+"options": []
+},
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Guest Swivel (Gsb)",
+"code": "Gsb",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Ginny__T0b.jpg",
+"notes": [
+"Height Adjustable"
+]
+}
+]
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/N-GY.jpg",
+"notes": [
+"No arms"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Standard Height Package with Adjustable Footring - Black (8TLB)",
+"code": "8TLB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_8TLB.jpg",
+"notes": [
+"(Seat Height: 22'' - 30'')",
+"Cylinder : 8'' black (8BAT)",
+"Footring : 20'' turn-lock footring",
+"Base : 28'' black nylon (28NXT)",
+"Casters : 55mm black two-tone multi-surface soft caster (55MSB)"
+]
+},
+{
+"label": "Standard Height Package with Adjustable Footring - Polished (8TLP)",
+"code": "8TLP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_8TLP.jpg",
+"notes": [
+"(Seat Height: 22'' - 30'')",
+"Cylinder : 8'' chrome heavy duty (8CHD)",
+"Footring : 20'' turn-lock footring",
+"Base : 28'' polished aluminum (28PXT)",
+"Casters : 55mm Quiet Stem black two-tone multi-surface (55QMSB)"
+]
+}
+]
+},
+{
+"group": "BackSHELL Upholstery Options",
+"options": [
+{
+"label": "Ballistic Nylon Back (UPH-PD)",
+"code": "UPH-PD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/UPH-PD-GY.jpg",
+"notes": [
+"Ballistic Nylon Back"
+]
+},
+{
+"label": "Ballistic Nylon Backshell (DUB-B)",
+"code": "DUB-B",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-B-GY4G.jpg",
+"notes": [
+"Ballistic nylon backshell"
+]
+},
+{
+"label": "ComfortKnit Patterns Backshell (DUB-K)",
+"code": "DUB-K",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/DUB-K-GY4-G.jpg",
+"notes": [
+"ComfortKnit Patterns Backshell (Solids, Architect and Myth)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+}
+]
+},
+{
+"group": "Seat Options",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later-1.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort). Call OM for compatibility."
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Casual Conference Stool"
+},
+{
+"id": "9970",
+"code": "GY44-CC-TS",
+"dims": [
+[
+"Overall Width",
+"28″"
+],
+[
+"Overall Height",
+"41″ – 49″"
+],
+[
+"Back",
+"19.5″w x 20″h"
+],
+[
+"Seat",
+"19.5″w x 18″d"
+],
+[
+"Seat Height",
+"22″ – 30″"
+],
+[
+"COM",
+"0.85 yard for back. 0.80 yard for seat. 0.70 yard for back shell. 1.2 yard for Uph. Arms"
+],
+[
+"Carton Weight",
+"48 pounds"
+],
+[
+"FedEx Weight",
+"121 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-CC-TS-GSb-DUB-M-8TLB_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-CC-TS-GSb-DUB-M-8TLB_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-CC-TS-GSb-DUB-M-8TLB_4-scaled.jpg"
+],
+"options": [
+{
+"group": "Upholstered Arms",
+"options": []
+},
+{
+"group": "Upholstered Arms",
+"options": []
+},
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Guest Swivel (Gsb)",
+"code": "Gsb",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Ginny__T0b.jpg",
+"notes": [
+"Height Adjustable"
+]
+}
+]
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/N-GY.jpg",
+"notes": [
+"No arms"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Standard Height Package with Adjustable Footring - Black (8TLB)",
+"code": "8TLB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_8TLB.jpg",
+"notes": [
+"(Seat Height: 22'' - 30'')",
+"Cylinder : 8'' black (8BAT)",
+"Footring : 20'' turn-lock footring",
+"Base : 28'' black nylon (28NXT)",
+"Casters : 55mm black two-tone multi-surface soft caster (55MSB)"
+]
+},
+{
+"label": "Standard Height Package with Adjustable Footring - Polished (8TLP)",
+"code": "8TLP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/GimnyTask_base_8TLP.jpg",
+"notes": [
+"(Seat Height: 22'' - 30'')",
+"Cylinder : 8'' chrome heavy duty (8CHD)",
+"Footring : 20'' turn-lock footring",
+"Base : 28'' polished aluminum (28PXT)",
+"Casters : 55mm Quiet Stem black two-tone multi-surface (55QMSB)"
+]
+}
+]
+},
+{
+"group": "BackSHELL Upholstery Options",
+"options": [
+{
+"label": "Ballistic Nylon Back (UPH-PD)",
+"code": "UPH-PD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/UPH-PD-GY.jpg",
+"notes": [
+"Ballistic Nylon Back"
+]
+},
+{
+"label": "Ballistic Nylon Backshell (DUB-B)",
+"code": "DUB-B",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-B-GY4G.jpg",
+"notes": [
+"Ballistic nylon backshell"
+]
+},
+{
+"label": "ComfortKnit Patterns Backshell (DUB-K)",
+"code": "DUB-K",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/DUB-K-GY4-G.jpg",
+"notes": [
+"ComfortKnit Patterns Backshell (Solids, Architect and Myth)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+}
+]
+},
+{
+"group": "Seat Options",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later-1.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort). Call OM for compatibility."
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Casual Conference Stool"
+},
+{
+"id": "9981",
+"code": "GY42-CC-4S",
+"dims": [
+[
+"Overall Width",
+"28″"
+],
+[
+"Overall Height",
+"31″ – 35″"
+],
+[
+"Back",
+"19.5″w x 16″h"
+],
+[
+"Seat",
+"19.5″w x 18″d"
+],
+[
+"Seat Height",
+"17″ – 21″"
+],
+[
+"COM",
+"0.80 yard for back. 0.80 yard for seat. 0.70 yard for back shell. 1.2 yard for Uph. Arms"
+],
+[
+"Carton Weight",
+"38 pounds"
+],
+[
+"FedEx Weight",
+"121 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-CC-4S-T1a-DUB-M-STDP_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-CC-4S-T1a-DUB-M-STDP_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-CC-4S-T1a-DUB-M-STDP_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY42-CC-4S-T1a-DUB-M-STDP_4-scaled.jpg"
+],
+"options": [
+{
+"group": "Upholstered Arms",
+"options": []
+},
+{
+"group": "Upholstered Arms",
+"options": []
+},
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Guest Swivel (Gsb)",
+"code": "Gsb",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Ginny__T0b.jpg",
+"notes": [
+"Height Adjustable"
+]
+},
+{
+"label": "Tilt Mechanism (T1a)",
+"code": "T1a",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Ginny__T1a.jpg",
+"notes": [
+"Height Adjustable",
+"Light Tilt Motion"
+]
+}
+]
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/N-GY.jpg",
+"notes": [
+"No arms"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Standard Seat Height Package - Black (STDB)",
+"code": "STDB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/STDB_WY2-4S.jpg",
+"notes": [
+"(Seat Height: 16.5'' - 20.5'')",
+"Cylinder : 4'' Black (4BCE)",
+"Base : 4-star Black (27BL4)"
+]
+},
+{
+"label": "Standard Seat Height Package - Polished (STDP)",
+"code": "STDP",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/STDP_WY2-4S.jpg",
+"notes": [
+"(Seat Height: 16.5'' - 20.5'')",
+"Cylinder : 4'' Chrome (4CCE)",
+"Base : 4-star Polished (27PL4)"
+]
+},
+{
+"label": "Fixed Height Package - Black (FHB)",
+"code": "FHB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/FHB_WY2-4S.jpg",
+"notes": [
+"(Seat Height: 18.5'')",
+"Cylinder : 5'' Black (5BCEF)",
+"Base : 4-star Black (27BL4)"
+]
+},
+{
+"label": "Fixed Height Package - Polished (FHP)",
+"code": "FHP",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/FHP_WY2-4S.jpg",
+"notes": [
+"(Seat Height: 18.5'')",
+"Cylinder : 5'' Chrome (5CCEF)",
+"Base : 4-star Polished (27PL4)"
+]
+}
+]
+},
+{
+"group": "BackSHELL Upholstery Options",
+"options": [
+{
+"label": "Ballistic Nylon Back (UPH-PD)",
+"code": "UPH-PD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/UPH-PD-GY.jpg",
+"notes": [
+"Ballistic Nylon Back"
+]
+},
+{
+"label": "Ballistic Nylon Backshell (DUB-B)",
+"code": "DUB-B",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-B-GY4G.jpg",
+"notes": [
+"Ballistic nylon backshell"
+]
+},
+{
+"label": "ComfortKnit Patterns Backshell (DUB-K)",
+"code": "DUB-K",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/DUB-K-GY4-G.jpg",
+"notes": [
+"ComfortKnit Patterns Backshell (Solids, Architect and Myth)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Seat Options",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later-1.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort). Call OM for compatibility."
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "4-Star"
+},
+{
+"id": "9982",
+"code": "GY44-CC-4S",
+"dims": [
+[
+"Overall Width",
+"28″"
+],
+[
+"Overall Height",
+"35″ – 39″"
+],
+[
+"Back",
+"19.5″w x 16″h"
+],
+[
+"Seat",
+"19.5″w x 18″d"
+],
+[
+"Seat Height",
+"16.5″ – 20.5″"
+],
+[
+"COM",
+"0.85 yard for back. 0.80 yard for seat. 0.70 yard for back shell. 1.2 yard for Uph. Arms"
+],
+[
+"Carton Weight",
+"38 pounds"
+],
+[
+"FedEx Weight",
+"121 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-CC-4S-T1a-DUB-M-STDB_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-CC-4S-T1a-DUB-M-STDB_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-CC-4S-T1a-DUB-M-STDB_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-CC-4S-T1a-DUB-M-STDB_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-CC-4S-T1a-A-DUB-M-STDP_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-CC-4S-T1a-A-DUB-M-STDP_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-CC-4S-T1a-A-DUB-M-STDP_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/02/GY44-CC-4S-T1a-A-DUB-M-STDP_5-scaled.jpg"
+],
+"options": [
+{
+"group": "Upholstered Arms",
+"options": []
+},
+{
+"group": "Upholstered Arms",
+"options": []
+},
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Guest Swivel (Gsb)",
+"code": "Gsb",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Ginny__T0b.jpg",
+"notes": [
+"Height Adjustable"
+]
+},
+{
+"label": "Tilt Mechanism (T1a)",
+"code": "T1a",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Ginny__T1a.jpg",
+"notes": [
+"Height Adjustable",
+"Light Tilt Motion"
+]
+}
+]
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/N-GY.jpg",
+"notes": [
+"No arms"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Standard Seat Height Package - Black (STDB)",
+"code": "STDB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/STDB_WY2-4S.jpg",
+"notes": [
+"(Seat Height: 16.5'' - 20.5'')",
+"Cylinder : 4'' Black (4BCE)",
+"Base : 4-star Black (27BL4)"
+]
+},
+{
+"label": "Standard Seat Height Package - Polished (STDP)",
+"code": "STDP",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/STDP_WY2-4S.jpg",
+"notes": [
+"(Seat Height: 16.5'' - 20.5'')",
+"Cylinder : 4'' Chrome (4CCE)",
+"Base : 4-star Polished (27PL4)"
+]
+},
+{
+"label": "Fixed Height Package - Black (FHB)",
+"code": "FHB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/FHB_WY2-4S.jpg",
+"notes": [
+"(Seat Height: 18.5'')",
+"Cylinder : 5'' Black (5BCEF)",
+"Base : 4-star Black (27BL4)"
+]
+},
+{
+"label": "Fixed Height Package - Polished (FHP)",
+"code": "FHP",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/FHP_WY2-4S.jpg",
+"notes": [
+"(Seat Height: 18.5'')",
+"Cylinder : 5'' Chrome (5CCEF)",
+"Base : 4-star Polished (27PL4)"
+]
+}
+]
+},
+{
+"group": "BackSHELL Upholstery Options",
+"options": [
+{
+"label": "Ballistic Nylon Back (UPH-PD)",
+"code": "UPH-PD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/UPH-PD-GY.jpg",
+"notes": [
+"Ballistic Nylon Back"
+]
+},
+{
+"label": "Ballistic Nylon Backshell (DUB-B)",
+"code": "DUB-B",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-B-GY4G.jpg",
+"notes": [
+"Ballistic nylon backshell"
+]
+},
+{
+"label": "ComfortKnit Patterns Backshell (DUB-K)",
+"code": "DUB-K",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/DUB-K-GY4-G.jpg",
+"notes": [
+"ComfortKnit Patterns Backshell (Solids, Architect and Myth)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Seat Options",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later-1.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort). Call OM for compatibility."
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "4-Star"
+}
+],
+"features": [
+"Wall Saver keeps walls from being scuffed on Ginny Guest and Bariatric models",
+"Vertical Clean-out for easy cleaning",
+"Upholstered Backshell for a finished look",
+"Designed flairs including: Flat oval tubing & mirror-curved arm frames",
+"Soft touch PU Arms",
+"Myriad options (casters, glides, arms/armless, frame colors, etc.)",
+"600 lbs (Ginny Bariatric) and 300 lbs (Ginny Guest and Tasker) rated",
+"Ginny Guest stacks 3 high"
+],
+"lifestyle": [
+"https://www.omseating.com/wp-content/uploads/2023/08/250_5.jpeg",
+"https://www.omseating.com/wp-content/uploads/2023/08/Ginny-Truly-Play-Room.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/Ginny-Tree.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/09/GinnyWaiting_Area_1500.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/250_1.jpeg",
+"https://www.omseating.com/wp-content/uploads/2023/08/250_2.jpeg",
+"https://www.omseating.com/wp-content/uploads/2023/08/Ginny-Lobby.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/250_3.jpeg",
+"https://www.omseating.com/wp-content/uploads/2023/09/Ginny-1500.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/Ginny-Tasker-Home-Office_1-scaled-1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/Ginny-Tasker-Home-Office_2-scaled-1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/09/Ginny-task-1500.jpg"
+],
+"bim": [
+[
+"REVIT",
+"https://www.omseating.com/wp-content/uploads/2026/07/Ginny-REVIT.zip"
+]
+]
+}

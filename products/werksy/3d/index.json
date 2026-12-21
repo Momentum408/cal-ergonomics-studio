@@ -1,0 +1,20 @@
+{
+ "WY2-G": [
+  {
+   "file": "WY2G.glb",
+   "cad": "WY2G"
+  }
+ ],
+ "WY2-T": [
+  {
+   "file": "WY2T.glb",
+   "cad": "WY2T"
+  }
+ ],
+ "WY2-R": [
+  {
+   "file": "WY2R.glb",
+   "cad": "WY2R"
+  }
+ ]
+}

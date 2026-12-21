@@ -1,0 +1,381 @@
+{
+"id": "simii-benching",
+"maker": "Simii",
+"name": "Equals linear benching",
+"cat": "Workstations & systems",
+"src": "https://simiidesign.com/collections/equals-linear-tables",
+"find": "shopify:equals-linear-tables",
+"products": [
+{
+"url": "https://simiidesign.com/products/equals-circlet",
+"name": "Equals Circlet",
+"desc": [
+"Circlet's cockpit orientation allows users a clear site line to their technology with generous room for work tools and other items.",
+"Side tool rails and privacy panels are standard to make specifications easy.",
+"Power, wire management, and center privacy screen options allow customization of your environment."
+],
+"images": [
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/small-whitetop-oakpan-charlegeditfinal.png?v=1680031205",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/lg-oaktop-oakpanel-silverleg.jpg?v=1680031635",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/Overhead2edit.png?v=1680031635",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/P1032499.png?v=1680031635"
+],
+"variants": [
+[
+"7' x 7' / 29\"",
+null,
+"6249.00"
+],
+[
+"8' x 8' / 29\"",
+"",
+"7199.00"
+]
+],
+"options": [
+[
+"Size",
+[
+"7' x 7'",
+"8' x 8'"
+]
+],
+[
+"Height",
+[
+"29\""
+]
+]
+],
+"type": "",
+"tags": "equals"
+},
+{
+"url": "https://simiidesign.com/products/equals-linear-benching",
+"name": "Equals Linear Benching 2 Pack",
+"desc": [
+"Equals Linear Benching comes in a variety of sizes ranging from a 2-pack to a 10-pack.",
+"The center tool rail and privacy panel are standard making specification easy.",
+"Plug & Play power, wire management and side privacy screen options allow customization of your environment."
+],
+"images": [
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/171601-DSA-Simii_WestElm-EqualsBenching2-Pack_Charcoal-Slate-Clay.jpg?v=1681409253",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/DSC_6456.jpg?v=1681754654",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/DSC_6425.jpg?v=1681754654"
+],
+"variants": [
+[
+"24\" x 60\" / 29\"",
+null,
+"2634.00"
+],
+[
+"30\" x 60\" / 29\"",
+null,
+"2664.00"
+],
+[
+"24\" x 72\" / 29\"",
+null,
+"2906.00"
+],
+[
+"30\" x 72\" / 29\"",
+null,
+"2932.00"
+]
+],
+"options": [
+[
+"Size",
+[
+"24\" x 60\"",
+"30\" x 60\"",
+"24\" x 72\"",
+"30\" x 72\""
+]
+],
+[
+"Height",
+[
+"29\""
+]
+]
+],
+"type": "",
+"tags": "equals"
+},
+{
+"url": "https://simiidesign.com/products/equals-linear-benching-4-pack",
+"name": "Equals Linear Benching 4 Pack",
+"desc": [
+"Equals Linear Benching comes in a variety of sizes ranging from a 2-pack to a 10-pack.",
+"The center tool rail and privacy panel are standard making specification easy.",
+"Plug & Play power, wire management and side privacy screen options allow customization of your environment."
+],
+"images": [
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/171601-DSA-Simii_WestElm-EqualsBenching4-Pack_Charcoal-Slate-Clay.jpg?v=1681409365",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/DSC_6234Corrected.jpg?v=1681409365",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/DSC_6210cropped.png?v=1681409365",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/Prw-171601-DSA-Simii_WestElm-EqualsBenchingFullyLoaded.jpg?v=1681409365"
+],
+"variants": [
+[
+"24\" x 60\" / 29\"",
+null,
+"5469.00"
+],
+[
+"30\" x 60\" / 29\"",
+null,
+"5529.00"
+],
+[
+"24\" x 72\" / 29\"",
+null,
+"6013.00"
+],
+[
+"30\" x 72\" / 29\"",
+null,
+"6065.00"
+]
+],
+"options": [
+[
+"Size",
+[
+"24\" x 60\"",
+"30\" x 60\"",
+"24\" x 72\"",
+"30\" x 72\""
+]
+],
+[
+"Height",
+[
+"29\""
+]
+]
+],
+"type": "",
+"tags": "equals"
+},
+{
+"url": "https://simiidesign.com/products/equals-linear-benching-6-pack",
+"name": "Equals Linear Benching 6 Pack",
+"desc": [
+"Equals Linear Benching comes in a variety of sizes ranging from a 2-pack to a 10-pack.",
+"The center tool rail and privacy panel are standard making specification easy.",
+"Plug & Play power, wire management and side privacy screen options allow customization of your environment."
+],
+"images": [
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/171601-DSA-Simii_WestElm-EqualsBenching6-Pack_Charcoal-Cloud-Oak.jpg?v=1681409329",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/DSC_6234Corrected_52c502b8-3f2d-4eff-8fef-d512cea2f4d8.jpg?v=1681409329",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/DSC_6210cropped_df56205b-b5c8-4ad0-8a3c-bcd00d220a53.png?v=1681409329",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/171601-DSA-Simii_WestElm-EqualsBenching6-Pack_Charcoal-Slate-Clay.jpg?v=1681409329"
+],
+"variants": [
+[
+"24\" x 60\" / 29\"",
+null,
+"8304.00"
+],
+[
+"30\" x 60\" / 29\"",
+null,
+"8394.00"
+],
+[
+"24\" x 72\" / 29\"",
+null,
+"9120.00"
+],
+[
+"30\" x 72\" / 29\"",
+null,
+"9198.00"
+]
+],
+"options": [
+[
+"Size",
+[
+"24\" x 60\"",
+"30\" x 60\"",
+"24\" x 72\"",
+"30\" x 72\""
+]
+],
+[
+"Height",
+[
+"29\""
+]
+]
+],
+"type": "",
+"tags": "equals"
+},
+{
+"url": "https://simiidesign.com/products/equals-linear-benching-8-pack",
+"name": "Equals Linear Benching 8 Pack",
+"desc": [
+"Equals Linear Benching comes in a variety of sizes ranging from a 2-pack to a 10-pack.",
+"The center tool rail and privacy panel are standard making specification easy.",
+"Plug & Play power, wire management and side privacy screen options allow customization of your environment."
+],
+"images": [
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/171601-DSA-Simii_WestElm-EqualsBenching8-Pack_Charcoal-Slate-Clay.jpg?v=1681409582",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/DSC_6234Corrected_0d429b15-f100-4ea7-8029-168196b6cedc.jpg?v=1681409582",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/DSC_6210cropped_279cbf30-8391-41d5-9644-210b5f68f904.png?v=1681409582"
+],
+"variants": [
+[
+"24\" x 60\" / 29\"",
+null,
+"11139.00"
+],
+[
+"30\" x 60\" / 29\"",
+null,
+"11259.00"
+],
+[
+"24\" x 72\" / 29\"",
+null,
+"12227.00"
+],
+[
+"30\" x 72\" / 29\"",
+null,
+"12331.00"
+]
+],
+"options": [
+[
+"Size",
+[
+"24\" x 60\"",
+"30\" x 60\"",
+"24\" x 72\"",
+"30\" x 72\""
+]
+],
+[
+"Height",
+[
+"29\""
+]
+]
+],
+"type": "",
+"tags": "equals"
+},
+{
+"url": "https://simiidesign.com/products/equals-linear-benching-10-pack-1",
+"name": "Equals Linear Benching 10 Pack",
+"desc": [
+"Equals Linear Benching comes in a variety of sizes ranging from a 2-pack to a 10-pack.",
+"The center tool rail and privacy panel are standard making specification easy.",
+"Plug & Play power, wire management and side privacy screen options allow customization of your environment."
+],
+"images": [
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/171601-DSA-Simii_WestElm-EqualsBenching10-Pack_Charcoal-Slate-Clay.jpg?v=1681410832",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/DSC_6234Corrected_c7519a0e-679a-4efb-b269-d5b4b1edd75b.jpg?v=1681410832",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/DSC_6210cropped_506b5f40-3a04-4a07-8669-ceebc91ca93a.png?v=1681410832"
+],
+"variants": [
+[
+"24\" x 60\" / 29\"",
+null,
+"13974.00"
+],
+[
+"30\" x 60\" / 29\"",
+null,
+"14124.00"
+],
+[
+"24\" x 72\" / 29\"",
+null,
+"15334.00"
+],
+[
+"30\" x 72\" / 29\"",
+null,
+"15464.00"
+]
+],
+"options": [
+[
+"Size",
+[
+"24\" x 60\"",
+"30\" x 60\"",
+"24\" x 72\"",
+"30\" x 72\""
+]
+],
+[
+"Height",
+[
+"29\""
+]
+]
+],
+"type": "",
+"tags": "equals"
+}
+],
+"page": {
+"url": "https://simiidesign.com/collections/equals-linear-tables",
+"name": "EQUALS SHARED SPACES",
+"ogtitle": "EQUALS SHARED SPACES",
+"meta": "Design, develop and deliver best-in-class product with exceptional value and undeniable quality.",
+"images": [
+"http://simiidesign.com/cdn/shop/collections/DSC_6210_cropped.png?v=1707398627",
+"https://simiidesign.com/cdn/shop/files/Equals_Share_Spaces.jpg?v=1737490380",
+"https://simiidesign.com/cdn/shop/collections/DSC_6210_cropped.png?v=1707398627",
+"https://simiidesign.com/cdn/shop/products/small-whitetop-oakpan-charlegeditfinal.png?v=1680031205&width=1",
+"https://simiidesign.com/cdn/shop/products/171601-DSA-Simii_WestElm-EqualsBenching2-Pack_Charcoal-Slate-Clay.jpg?v=1681409253&width=1",
+"https://simiidesign.com/cdn/shop/products/171601-DSA-Simii_WestElm-EqualsBenching4-Pack_Charcoal-Slate-Clay.jpg?v=1681409365&width=1",
+"https://simiidesign.com/cdn/shop/products/171601-DSA-Simii_WestElm-EqualsBenching6-Pack_Charcoal-Cloud-Oak.jpg?v=1681409329&width=1",
+"https://simiidesign.com/cdn/shop/products/171601-DSA-Simii_WestElm-EqualsBenching8-Pack_Charcoal-Slate-Clay.jpg?v=1681409582&width=1",
+"https://simiidesign.com/cdn/shop/products/171601-DSA-Simii_WestElm-EqualsBenching10-Pack_Charcoal-Slate-Clay.jpg?v=1681410832&width=1",
+"https://simiidesign.com/cdn/shop/files/Circlet_2_2246b6b9-bdef-4951-9bd0-791fd7d7feb7.jpg?v=1681226823&width=1",
+"https://simiidesign.com/cdn/shop/files/Circlet_1.jpg?v=1681222962&width=1",
+"https://simiidesign.com/cdn/shop/files/ELB_1.jpg?v=1681226003&width=1",
+"https://simiidesign.com/cdn/shop/files/Features1.jpg?v=1680208427&width=1",
+"https://simiidesign.com/cdn/shop/files/Equals_Share_Spaces.jpg?v=1737490380&width=1",
+"https://simiidesign.com/cdn/shop/files/Statement_of_Line_d9aab113-cdf8-4e67-9915-22ebab2b1791.png?v=1681423362&width=1",
+"https://simiidesign.com/cdn/shop/files/Materials_Finishes.png?v=1680183968&width=1",
+"https://simiidesign.com/cdn/shop/files/Specs_3bd3efd9-f445-42db-90d3-ae562517ed07.png?v=1680183968&width=1",
+"https://simiidesign.com/cdn/shop/files/Equals_Installation.png?v=1682009561&width=1"
+],
+"pdfs": [
+[
+"EQUALS SHARED SPACES",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/files/SOL-SIMII-Equals-Bench-Pack_Rev.02.pdf?v=1721748924"
+]
+],
+"text": [
+"The Original Plus: Because one amazing desk is never enough. Benching and various work formations are available to best suit your needs and layout.",
+"COLLECTION PRODUCTS",
+"Equals Circlet",
+"Equals Linear Benching 2 Pack",
+"Equals Linear Benching 4 Pack",
+"Equals Linear Benching 6 Pack",
+"Equals Linear Benching 8 Pack",
+"Equals Linear Benching 10 Pack",
+"FEATURES",
+"Equals is thoughtfully designed with the user in mind from selecting options to putting your product together. The frame combines light-scale aesthetics with intense weight capability. High-intelligence components create connectivity and adaptability.",
+"RESOURCES",
+"Statement of Line",
+"Materials + Finishes",
+"Specifications",
+"Assembly Instructions",
+"Choosing a selection results in a full page refresh."
+]
+}
+}

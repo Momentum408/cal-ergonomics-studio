@@ -1,0 +1,4091 @@
+{
+"key": "pt-247",
+"url": "https://www.omseating.com/series/pt-intensive-use-24-seven/",
+"title": "PT Intensive Use 24-Seven Archives - OM | OM Seating",
+"features_raw": "Standard 300 lbs . rated, 24/7 usage Intensive-Use Series Ever feel like you’re  working twenty- eight hours a day? Our comfortable IU chairs work to support you any day, all day! Aesthetic complement to the PT series , but with  reinforced componentry for  longer hours of use Mid-back, High-back and Stool options available in two different designs",
+"tagline": "The perfect chair for any 24/7 workplace.",
+"models": [
+{
+"group": "Average / Medium Build",
+"code": "PT54IU",
+"cid": "3409",
+"thumb": "https://www.omseating.com/wp-content/uploads/2023/08/IU54_1.jpg"
+},
+{
+"group": "Average / Medium Build",
+"code": "PT72IU",
+"cid": "3413",
+"thumb": "https://www.omseating.com/wp-content/uploads/2023/08/IU72_1.jpg"
+},
+{
+"group": "Large / Tall Build",
+"code": "PT58IU",
+"cid": "3417",
+"thumb": "https://www.omseating.com/wp-content/uploads/2023/08/IU58_1.jpg"
+},
+{
+"group": "Large / Tall Build",
+"code": "PT76IU",
+"cid": "3423",
+"thumb": "https://www.omseating.com/wp-content/uploads/2023/08/IU76_1.jpg"
+},
+{
+"group": "Stools",
+"code": "PT55IU",
+"cid": "3429",
+"thumb": "https://www.omseating.com/wp-content/uploads/2023/08/IU55_1.jpg"
+},
+{
+"group": "Stools",
+"code": "PT73IU",
+"cid": "3433",
+"thumb": "https://www.omseating.com/wp-content/uploads/2023/08/IU73_1.jpg"
+}
+],
+"downloads": [
+[
+"Brochure",
+"https://www.omseating.com/wp-content/uploads/2023/08/Brochure_Intensive_Use_Heavy_Duty_Series.pdf"
+],
+[
+"PT Paramount (Intensive Use) Price List (2026)",
+"https://www.omseating.com/wp-content/uploads/2026/07/15.2026_PRICE-LIST_PTIU_PTHD.pdf"
+],
+[
+"Assembly Instructions",
+"https://www.omseating.com/wp-content/uploads/2023/08/Assembly_Intensive_Use_Heavy_Duty_Series-2.pdf"
+],
+[
+"DWG (2D/3D)",
+"https://www.omseating.com/wp-content/uploads/2023/08/CAD_Intensive_Use_Heavy_Duty_Series.zip"
+],
+[
+"GREENGUARD_Certificate",
+"https://www.omseating.com/wp-content/uploads/2026/10/GREENGUARD_Certificate_24-Seven_Intensive-Use_Series_1.pdf"
+],
+[
+"BIFMA LEVEL® Certificate",
+"https://www.omseating.com/wp-content/uploads/2024/07/OMSeating_2025_SCS-SCF-07218_s.pdf"
+],
+[
+"Disassembly & Recycling Instructions",
+"https://www.omseating.com/wp-content/uploads/2024/03/Disassembly_Recycling_Instructions_Intensive-Use-24-Seven.pdf"
+]
+],
+"ext_links": [],
+"recommend": [
+"Affirm",
+"PAC Lab Stools",
+"Discovery Back",
+"PT Intensive Use Heavy Duty",
+"PT Paramount"
+],
+"chairs": [
+{
+"id": "3409",
+"code": "PT54IU",
+"dims": [
+[
+"Overall Width",
+"27″"
+],
+[
+"Overall Height",
+"38-47″"
+],
+[
+"Back",
+"20″w x 20″h"
+],
+[
+"Seat",
+"21″w x 17.9-21″d"
+],
+[
+"Seat Height",
+"17-22″"
+],
+[
+"Travel Range (Ht.)",
+"4″ (back) / 5″ (seat)"
+],
+[
+"COM",
+"1.5 yards"
+],
+[
+"Carton Weight",
+"48 pounds"
+],
+[
+"FedEx Weight",
+"101 pounds"
+],
+[
+"Arms",
+"Groups 1 & 4"
+],
+[
+"Warranty",
+"10 year limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2025/04/PT54IU_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/PT54IU_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/PT54IU_3-scaled.jpg"
+],
+"options": [
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Simple Multi-Function (-7b)",
+"code": "-7b",
+"img": "https://www.omseating.com/wp-content/uploads/2024/09/7b.jpg",
+"notes": [
+"A. Seat Height",
+"B. Seat Slider",
+"C. Seat/Back Tilt and Lock (free-float)",
+"D. Independent Back Angle"
+]
+}
+]
+},
+{
+"group": "Arm Options",
+"options": []
+},
+{
+"group": "Arm Group 1",
+"options": [
+{
+"label": "KR21",
+"code": "KR21",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR21.jpg",
+"notes": [
+"1D MOTION: Fixed width, turn-knob height adjustable T-arms",
+"Adjustable height range of 2.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR23",
+"code": "KR23",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR23.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms",
+"Adjustable height range of 3.5''",
+"7-year limited warranty on arm frames",
+"2-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR25",
+"code": "KR25",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR25.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms featuring natural grip control",
+"Adjustable height range of 2.75''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR25M",
+"code": "KR25M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR25M.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms featuring natural grip control",
+"Same as KR25 with Memosoft arm pads",
+"Adjustable height range = 2.75''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR48",
+"code": "KR48",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR48.jpg",
+"notes": [
+"FIXED ARMS: Fixed loop arms",
+"12-year limited warranty"
+]
+},
+{
+"label": "KR100M",
+"code": "KR100M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control and Memosoft arm pads",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR100-45",
+"code": "KR100-45",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-45.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with fore-aft, side-side, and inward pivoting arm top (RP-45)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR100-50",
+"code": "KR100-50",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-50.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, removable T-arms with 6-way ultra adjustable, omni directional arm top (RP-50)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 3.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR100-51M",
+"code": "KR100-51M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-51M.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with ultra-mobility arm tops that extend forward, pivot a full 360° at 2 different points; serves as a light-duty track arm to move with your hands as you work (RP-51M)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 6.25'' per side",
+"12-year limited warranty on arm frame",
+"5-year limited warranty on arm pads",
+"1-year limited warranty on specialty arm tops",
+"Note: This is a specialty arm that is NOT designed to bear substantial weight and is NOT recommended for use on heavy-duty"
+]
+},
+{
+"label": "KR100-65",
+"code": "KR100-65",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-65.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200",
+"code": "KR200 | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200M",
+"code": "KR200M | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Same as KR200 with Memosoft arm pads",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200-45",
+"code": "KR200-45 | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200-45.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with fore-aft, side-side, and inward pivoting arm top (RP-45)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200-50",
+"code": "KR200-50",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200-50.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, removable T-arms with 6-way ultra adjustable, omni directional arm top (RP-50 arm tops)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 3.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200-51M",
+"code": "KR200-51M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/KR200-51M.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with ultra-mobility arm tops that extend forward, pivot a full 360° at 2 different points; serves as a light-duty track arm to move with your hands as you work (RP-51M)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 6.25'' per side",
+"12-year limited warranty on arm frame",
+"5-year limited warranty on arm pads",
+"1-year limited warranty on specialty arm tops",
+"Note: This is a specialty arm that is NOT designed to bear substantial weight and is NOT recommended for use on heavy-duty"
+]
+},
+{
+"label": "KR200-65",
+"code": "KR200-65 | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200-65.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300",
+"code": "KR300 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300M",
+"code": "KR300M | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Same as KR300 with Memosoft arm pads",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300-45",
+"code": "KR300-45 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300-45.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with fore-aft, side-side, and inward pivoting arm top (RP-45)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300-50",
+"code": "KR300-50",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300-50.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, removable T-arms with 6-way ultra adjustable, omni directional arm top (RP-50)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 3.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300-65",
+"code": "KR300-65 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300-65.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR77",
+"code": "JR77",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR77.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms with molded arm pads",
+"Adjustable height range of 4.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR77M",
+"code": "JR77M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR77M.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms with molded arm pads",
+"Same as JR77 with Memosoft arm pads",
+"Adjustable height range of 4.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR77-65",
+"code": "JR77-65 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/JR77-65.jpg",
+"notes": [
+"4D MOTION: Fixed width, height adjustable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 4.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JRBN",
+"code": "JRBN",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JRBN.jpg",
+"notes": [
+"1D MOTION: Fixed width T-arms with fold back feature and trigger-style height control with ballistic nylon upholstered arm pads",
+"Adjustable height range of 2.5''",
+"5-year limited warranty on arm frames",
+"2-year limited warranty on upholstered arm pads"
+]
+},
+{
+"label": "JRPD",
+"code": "JRPD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JRPD.jpg",
+"notes": [
+"1D MOTION: Fixed width T-arms with fold back feature and trigger-style height control with Memosoft arm pads",
+"Adjustable height range of 2.5''",
+"5-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+}
+]
+},
+{
+"group": "Arm Group 4",
+"options": [
+{
+"label": "AR81",
+"code": "AR81",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/AR81.jpg",
+"notes": [
+"1D MOTION : Width adjustable, fixed height polished aluminum loop top arm",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames or 5-year limited warranty on arm pads"
+]
+},
+{
+"label": "AR485",
+"code": "AR485",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/AR485.jpg",
+"notes": [
+"3D MOTION: Height and width adjustable polished aluminum loop top arms with pivoting motion",
+"Adjustable height range of 4''",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR39",
+"code": "JR39",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR39.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable forward slanting T-arms with soft touch width adjustment trigger",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR39M",
+"code": "JR39M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR39M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable forward slanting T-arms with soft touch width adjustment trigger",
+"Same as JR39 with Memosoft arm pads",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR49",
+"code": "JR49",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR49.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, forward slanting T-arms with soft touch width adjustment trigger, fore-aft, side-side and inward pivoting arm tops (RP-45)",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 2.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR59",
+"code": "JR59",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR59.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, forward slanting T-arms with soft touch width adjustment and 6-way ultra adjustable, omni directional arm top (RP-50)",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 3.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR69",
+"code": "JR69",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR69.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, forward slanting T-arm with soft touch width adjustment trigger, lockable arm top, fore-aft, sideside, pivoting arm top (RP-65)",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 2.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+}
+]
+},
+{
+"group": "Upholstered Backshell",
+"options": [
+{
+"label": "Upholstery Back for Complex Backshells (DUB3)",
+"code": "DUB3",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB3.jpg",
+"notes": [
+"Upholstery back for complex backshells (1 yd.)",
+"Upholstery back for complex backshells (1 yd.)"
+]
+},
+{
+"label": "Ballistic Nylon Upholstery on Backshell (DUB-B)",
+"code": "DUB-B",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-B.jpg",
+"notes": [
+"Ballistic Nylon upholstery on backshell",
+"Ballistic Nylon upholstery on backshell"
+]
+},
+{
+"label": "Upholstery Back for Chairs Using Comfort Knit (DUB-K)",
+"code": "DUB-K",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-K.jpg",
+"notes": [
+"Upholstery back for chairs using Comfort Knit",
+"Upholstery back for chairs using Comfort Knit"
+]
+}
+]
+},
+{
+"group": "TLC Seat",
+"options": [
+{
+"label": "TLC78",
+"code": "TLC78",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/TLC.jpg",
+"notes": [
+"Two Layer Comfort (TLC) Technology",
+"A unique, layered system of dual ILD foam - combining a conforming, soft outer layer, with a firmer core layer of OM Seating's high-resilience cushioning"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "50mm Reverse Braking Caster (50R)",
+"code": "50R",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50R.jpg",
+"notes": [
+"50mm Reverse Braking Caster",
+"Restricted chair movement when chair IS in use"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+},
+{
+"label": "Carpet Caster (55C)",
+"code": "55C",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/55C.jpg",
+"notes": [
+"55mm Carpet Caster"
+]
+},
+{
+"label": "Rubber Caster (RUB)",
+"code": "RUB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RUB.jpg",
+"notes": [
+"Rubber Caster",
+"Designed for concrete and other hard surfaces"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+}
+]
+},
+{
+"group": "Lumbar",
+"options": [
+{
+"label": "Adjustable Lumbar (LUM)",
+"code": "LUM",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/LUM.jpg",
+"notes": [
+"Adjustable lumbar option add-on"
+]
+}
+]
+},
+{
+"group": "Cylinder",
+"options": [
+{
+"label": "4'' Black Heavy-Duty Cylinder (4HD)",
+"code": "4HD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/4HD.jpg",
+"notes": [
+"4'' black heavy-duty cylinder (check with factory for model compatibility)"
+]
+},
+{
+"label": "5'' Black Heavy-Duty Cylinder (5HD)",
+"code": "5HD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/5HD.jpg",
+"notes": [
+"5'' black heavy-duty cylinder (check with factory for model compatibility)"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "TB133-2",
+"code": "TB133-2",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet the former CA-TB133 fire code"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Average / Medium Build"
+},
+{
+"id": "3413",
+"code": "PT72IU",
+"dims": [
+[
+"Overall Width",
+"27″"
+],
+[
+"Overall Height",
+"36-45″"
+],
+[
+"Back",
+"17″w x 18″h"
+],
+[
+"Seat",
+"20″w x 17-20.1″d"
+],
+[
+"Seat Height",
+"17-22″"
+],
+[
+"Travel Range (Ht.)",
+"4″ (back) / 5″ (seat)"
+],
+[
+"COM",
+"1 yard"
+],
+[
+"Carton Weight",
+"54 pounds"
+],
+[
+"FedEx Weight",
+"101 pounds"
+],
+[
+"Arms",
+"Groups 1 & 4"
+],
+[
+"Warranty",
+"10 year limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2025/04/PT72IU_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/PT72IU_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/PT72IU_3-scaled.jpg"
+],
+"options": [
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Simple Multi-Function (-7b)",
+"code": "-7b",
+"img": "https://www.omseating.com/wp-content/uploads/2024/09/7b.jpg",
+"notes": [
+"A. Seat Height",
+"B. Seat Slider",
+"C. Seat/Back Tilt and Lock (free-float)",
+"D. Independent Back Angle"
+]
+}
+]
+},
+{
+"group": "Arm Options",
+"options": []
+},
+{
+"group": "Arm Group 1",
+"options": [
+{
+"label": "KR21",
+"code": "KR21",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR21.jpg",
+"notes": [
+"1D MOTION: Fixed width, turn-knob height adjustable T-arms",
+"Adjustable height range of 2.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR23",
+"code": "KR23",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR23.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms",
+"Adjustable height range of 3.5''",
+"7-year limited warranty on arm frames",
+"2-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR25",
+"code": "KR25",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR25.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms featuring natural grip control",
+"Adjustable height range of 2.75''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR25M",
+"code": "KR25M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR25M.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms featuring natural grip control",
+"Same as KR25 with Memosoft arm pads",
+"Adjustable height range = 2.75''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR48",
+"code": "KR48",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR48.jpg",
+"notes": [
+"FIXED ARMS: Fixed loop arms",
+"12-year limited warranty"
+]
+},
+{
+"label": "KR100M",
+"code": "KR100M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control and Memosoft arm pads",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR100-45",
+"code": "KR100-45",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-45.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with fore-aft, side-side, and inward pivoting arm top (RP-45)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR100-50",
+"code": "KR100-50",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-50.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, removable T-arms with 6-way ultra adjustable, omni directional arm top (RP-50)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 3.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR100-51M",
+"code": "KR100-51M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-51M.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with ultra-mobility arm tops that extend forward, pivot a full 360° at 2 different points; serves as a light-duty track arm to move with your hands as you work (RP-51M)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 6.25'' per side",
+"12-year limited warranty on arm frame",
+"5-year limited warranty on arm pads",
+"1-year limited warranty on specialty arm tops",
+"Note: This is a specialty arm that is NOT designed to bear substantial weight and is NOT recommended for use on heavy-duty"
+]
+},
+{
+"label": "KR100-65",
+"code": "KR100-65",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-65.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200",
+"code": "KR200 | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200M",
+"code": "KR200M | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Same as KR200 with Memosoft arm pads",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200-45",
+"code": "KR200-45 | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200-45.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with fore-aft, side-side, and inward pivoting arm top (RP-45)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200-50",
+"code": "KR200-50",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200-50.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, removable T-arms with 6-way ultra adjustable, omni directional arm top (RP-50 arm tops)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 3.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200-51M",
+"code": "KR200-51M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/KR200-51M.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with ultra-mobility arm tops that extend forward, pivot a full 360° at 2 different points; serves as a light-duty track arm to move with your hands as you work (RP-51M)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 6.25'' per side",
+"12-year limited warranty on arm frame",
+"5-year limited warranty on arm pads",
+"1-year limited warranty on specialty arm tops",
+"Note: This is a specialty arm that is NOT designed to bear substantial weight and is NOT recommended for use on heavy-duty"
+]
+},
+{
+"label": "KR200-65",
+"code": "KR200-65 | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200-65.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300",
+"code": "KR300 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300M",
+"code": "KR300M | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Same as KR300 with Memosoft arm pads",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300-45",
+"code": "KR300-45 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300-45.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with fore-aft, side-side, and inward pivoting arm top (RP-45)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300-50",
+"code": "KR300-50",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300-50.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, removable T-arms with 6-way ultra adjustable, omni directional arm top (RP-50)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 3.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300-65",
+"code": "KR300-65 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300-65.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR77",
+"code": "JR77",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR77.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms with molded arm pads",
+"Adjustable height range of 4.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR77M",
+"code": "JR77M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR77M.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms with molded arm pads",
+"Same as JR77 with Memosoft arm pads",
+"Adjustable height range of 4.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR77-65",
+"code": "JR77-65 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/JR77-65.jpg",
+"notes": [
+"4D MOTION: Fixed width, height adjustable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 4.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JRBN",
+"code": "JRBN",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JRBN.jpg",
+"notes": [
+"1D MOTION: Fixed width T-arms with fold back feature and trigger-style height control with ballistic nylon upholstered arm pads",
+"Adjustable height range of 2.5''",
+"5-year limited warranty on arm frames",
+"2-year limited warranty on upholstered arm pads"
+]
+},
+{
+"label": "JRPD",
+"code": "JRPD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JRPD.jpg",
+"notes": [
+"1D MOTION: Fixed width T-arms with fold back feature and trigger-style height control with Memosoft arm pads",
+"Adjustable height range of 2.5''",
+"5-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+}
+]
+},
+{
+"group": "Arm Group 4",
+"options": [
+{
+"label": "AR81",
+"code": "AR81",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/AR81.jpg",
+"notes": [
+"1D MOTION : Width adjustable, fixed height polished aluminum loop top arm",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames or 5-year limited warranty on arm pads"
+]
+},
+{
+"label": "AR485",
+"code": "AR485",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/AR485.jpg",
+"notes": [
+"3D MOTION: Height and width adjustable polished aluminum loop top arms with pivoting motion",
+"Adjustable height range of 4''",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR39",
+"code": "JR39",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR39.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable forward slanting T-arms with soft touch width adjustment trigger",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR39M",
+"code": "JR39M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR39M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable forward slanting T-arms with soft touch width adjustment trigger",
+"Same as JR39 with Memosoft arm pads",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR49",
+"code": "JR49",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR49.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, forward slanting T-arms with soft touch width adjustment trigger, fore-aft, side-side and inward pivoting arm tops (RP-45)",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 2.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR59",
+"code": "JR59",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR59.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, forward slanting T-arms with soft touch width adjustment and 6-way ultra adjustable, omni directional arm top (RP-50)",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 3.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR69",
+"code": "JR69",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR69.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, forward slanting T-arm with soft touch width adjustment trigger, lockable arm top, fore-aft, sideside, pivoting arm top (RP-65)",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 2.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+}
+]
+},
+{
+"group": "Upholstered Backshell",
+"options": [
+{
+"label": "Upholstery Back for Large and BC Series Executive Chairs (DUB2)",
+"code": "DUB2",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB2.jpg",
+"notes": [
+"Upholstery back for large and BC Series executive chairs (0.75 yd.)",
+"Upholstery back for large and BC Series executive chairs (0.75 yd.)"
+]
+},
+{
+"label": "Ballistic Nylon Upholstery on Backshell (DUB-B)",
+"code": "DUB-B",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-B.jpg",
+"notes": [
+"Ballistic Nylon upholstery on backshell",
+"Ballistic Nylon upholstery on backshell"
+]
+},
+{
+"label": "Upholstery Back for Chairs Using Comfort Knit (DUB-K)",
+"code": "DUB-K",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-K.jpg",
+"notes": [
+"Upholstery back for chairs using Comfort Knit",
+"Upholstery back for chairs using Comfort Knit"
+]
+}
+]
+},
+{
+"group": "TLC Seat",
+"options": [
+{
+"label": "TLC74",
+"code": "TLC74",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/TLC.jpg",
+"notes": [
+"Two Layer Comfort (TLC) Technology",
+"A unique, layered system of dual ILD foam - combining a conforming, soft outer layer, with a firmer core layer of OM Seating's high-resilience cushioning"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "50mm Reverse Braking Caster (50R)",
+"code": "50R",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50R.jpg",
+"notes": [
+"50mm Reverse Braking Caster",
+"Restricted chair movement when chair IS in use"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+},
+{
+"label": "Carpet Caster (55C)",
+"code": "55C",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/55C.jpg",
+"notes": [
+"55mm Carpet Caster"
+]
+},
+{
+"label": "Rubber Caster (RUB)",
+"code": "RUB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RUB.jpg",
+"notes": [
+"Rubber Caster",
+"Designed for concrete and other hard surfaces"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+}
+]
+},
+{
+"group": "Lumbar",
+"options": [
+{
+"label": "Adjustable Lumbar (LUM)",
+"code": "LUM",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/LUM.jpg",
+"notes": [
+"Adjustable lumbar option add-on"
+]
+}
+]
+},
+{
+"group": "Cylinder",
+"options": [
+{
+"label": "4'' Black Heavy-Duty Cylinder (4HD)",
+"code": "4HD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/4HD.jpg",
+"notes": [
+"4'' black heavy-duty cylinder (check with factory for model compatibility)"
+]
+},
+{
+"label": "5'' Black Heavy-Duty Cylinder (5HD)",
+"code": "5HD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/5HD.jpg",
+"notes": [
+"5'' black heavy-duty cylinder (check with factory for model compatibility)"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "TB133-2",
+"code": "TB133-2",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet the former CA-TB133 fire code"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Average / Medium Build"
+},
+{
+"id": "3417",
+"code": "PT58IU",
+"dims": [
+[
+"Overall Width",
+"27″"
+],
+[
+"Overall Height",
+"43-52″"
+],
+[
+"Back",
+"20″w x 24″h"
+],
+[
+"Seat",
+"21″w x 17.9-21″d"
+],
+[
+"Seat Height",
+"17-22″"
+],
+[
+"Travel Range (Ht.)",
+"4″ (back) / 5″ (seat)"
+],
+[
+"COM",
+"2 yards"
+],
+[
+"Carton Weight",
+"55 pounds"
+],
+[
+"FedEx Weight",
+"101 pounds"
+],
+[
+"Arms",
+"Groups 1 & 4"
+],
+[
+"Warranty",
+"10 year limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2025/04/PT58IU_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/PT58IU_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/PT58IU_3-scaled.jpg"
+],
+"options": [
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Simple Multi-Function (-7b)",
+"code": "-7b",
+"img": "https://www.omseating.com/wp-content/uploads/2024/09/7b.jpg",
+"notes": [
+"A. Seat Height",
+"B. Seat Slider",
+"C. Seat/Back Tilt and Lock (free-float)",
+"D. Independent Back Angle"
+]
+}
+]
+},
+{
+"group": "Arm Options",
+"options": []
+},
+{
+"group": "Arm Group 1",
+"options": [
+{
+"label": "KR21",
+"code": "KR21",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR21.jpg",
+"notes": [
+"1D MOTION: Fixed width, turn-knob height adjustable T-arms",
+"Adjustable height range of 2.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR23",
+"code": "KR23",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR23.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms",
+"Adjustable height range of 3.5''",
+"7-year limited warranty on arm frames",
+"2-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR25",
+"code": "KR25",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR25.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms featuring natural grip control",
+"Adjustable height range of 2.75''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR25M",
+"code": "KR25M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR25M.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms featuring natural grip control",
+"Same as KR25 with Memosoft arm pads",
+"Adjustable height range = 2.75''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR48",
+"code": "KR48",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR48.jpg",
+"notes": [
+"FIXED ARMS: Fixed loop arms",
+"12-year limited warranty"
+]
+},
+{
+"label": "KR100M",
+"code": "KR100M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control and Memosoft arm pads",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR100-45",
+"code": "KR100-45",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-45.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with fore-aft, side-side, and inward pivoting arm top (RP-45)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR100-50",
+"code": "KR100-50",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-50.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, removable T-arms with 6-way ultra adjustable, omni directional arm top (RP-50)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 3.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR100-51M",
+"code": "KR100-51M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-51M.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with ultra-mobility arm tops that extend forward, pivot a full 360° at 2 different points; serves as a light-duty track arm to move with your hands as you work (RP-51M)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 6.25'' per side",
+"12-year limited warranty on arm frame",
+"5-year limited warranty on arm pads",
+"1-year limited warranty on specialty arm tops",
+"Note: This is a specialty arm that is NOT designed to bear substantial weight and is NOT recommended for use on heavy-duty"
+]
+},
+{
+"label": "KR100-65",
+"code": "KR100-65",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-65.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200",
+"code": "KR200 | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200M",
+"code": "KR200M | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Same as KR200 with Memosoft arm pads",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200-45",
+"code": "KR200-45 | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200-45.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with fore-aft, side-side, and inward pivoting arm top (RP-45)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200-50",
+"code": "KR200-50",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200-50.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, removable T-arms with 6-way ultra adjustable, omni directional arm top (RP-50 arm tops)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 3.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200-51M",
+"code": "KR200-51M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/KR200-51M.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with ultra-mobility arm tops that extend forward, pivot a full 360° at 2 different points; serves as a light-duty track arm to move with your hands as you work (RP-51M)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 6.25'' per side",
+"12-year limited warranty on arm frame",
+"5-year limited warranty on arm pads",
+"1-year limited warranty on specialty arm tops",
+"Note: This is a specialty arm that is NOT designed to bear substantial weight and is NOT recommended for use on heavy-duty"
+]
+},
+{
+"label": "KR200-65",
+"code": "KR200-65 | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200-65.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300",
+"code": "KR300 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300M",
+"code": "KR300M | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Same as KR300 with Memosoft arm pads",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300-45",
+"code": "KR300-45 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300-45.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with fore-aft, side-side, and inward pivoting arm top (RP-45)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300-50",
+"code": "KR300-50",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300-50.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, removable T-arms with 6-way ultra adjustable, omni directional arm top (RP-50)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 3.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300-65",
+"code": "KR300-65 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300-65.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR77",
+"code": "JR77",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR77.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms with molded arm pads",
+"Adjustable height range of 4.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR77M",
+"code": "JR77M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR77M.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms with molded arm pads",
+"Same as JR77 with Memosoft arm pads",
+"Adjustable height range of 4.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR77-65",
+"code": "JR77-65 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/JR77-65.jpg",
+"notes": [
+"4D MOTION: Fixed width, height adjustable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 4.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JRBN",
+"code": "JRBN",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JRBN.jpg",
+"notes": [
+"1D MOTION: Fixed width T-arms with fold back feature and trigger-style height control with ballistic nylon upholstered arm pads",
+"Adjustable height range of 2.5''",
+"5-year limited warranty on arm frames",
+"2-year limited warranty on upholstered arm pads"
+]
+},
+{
+"label": "JRPD",
+"code": "JRPD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JRPD.jpg",
+"notes": [
+"1D MOTION: Fixed width T-arms with fold back feature and trigger-style height control with Memosoft arm pads",
+"Adjustable height range of 2.5''",
+"5-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+}
+]
+},
+{
+"group": "Arm Group 4",
+"options": [
+{
+"label": "AR81",
+"code": "AR81",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/AR81.jpg",
+"notes": [
+"1D MOTION : Width adjustable, fixed height polished aluminum loop top arm",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames or 5-year limited warranty on arm pads"
+]
+},
+{
+"label": "AR485",
+"code": "AR485",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/AR485.jpg",
+"notes": [
+"3D MOTION: Height and width adjustable polished aluminum loop top arms with pivoting motion",
+"Adjustable height range of 4''",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR39",
+"code": "JR39",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR39.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable forward slanting T-arms with soft touch width adjustment trigger",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR39M",
+"code": "JR39M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR39M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable forward slanting T-arms with soft touch width adjustment trigger",
+"Same as JR39 with Memosoft arm pads",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR49",
+"code": "JR49",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR49.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, forward slanting T-arms with soft touch width adjustment trigger, fore-aft, side-side and inward pivoting arm tops (RP-45)",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 2.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR59",
+"code": "JR59",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR59.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, forward slanting T-arms with soft touch width adjustment and 6-way ultra adjustable, omni directional arm top (RP-50)",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 3.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR69",
+"code": "JR69",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR69.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, forward slanting T-arm with soft touch width adjustment trigger, lockable arm top, fore-aft, sideside, pivoting arm top (RP-65)",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 2.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+}
+]
+},
+{
+"group": "Upholstered Backshell",
+"options": [
+{
+"label": "Upholstery Back for Complex Backshells (DUB3)",
+"code": "DUB3",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB3.jpg",
+"notes": [
+"Upholstery back for complex backshells (1 yd.)",
+"Upholstery back for complex backshells (1 yd.)"
+]
+},
+{
+"label": "Ballistic Nylon Upholstery on Backshell (DUB-B)",
+"code": "DUB-B",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-B.jpg",
+"notes": [
+"Ballistic Nylon upholstery on backshell",
+"Ballistic Nylon upholstery on backshell"
+]
+},
+{
+"label": "Upholstery Back for Chairs Using Comfort Knit (DUB-K)",
+"code": "DUB-K",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-K.jpg",
+"notes": [
+"Upholstery back for chairs using Comfort Knit",
+"Upholstery back for chairs using Comfort Knit"
+]
+}
+]
+},
+{
+"group": "TLC Seat",
+"options": [
+{
+"label": "TLC78",
+"code": "TLC78",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/TLC.jpg",
+"notes": [
+"Two Layer Comfort (TLC) Technology",
+"A unique, layered system of dual ILD foam - combining a conforming, soft outer layer, with a firmer core layer of OM Seating's high-resilience cushioning"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "50mm Reverse Braking Caster (50R)",
+"code": "50R",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50R.jpg",
+"notes": [
+"50mm Reverse Braking Caster",
+"Restricted chair movement when chair IS in use"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+},
+{
+"label": "Carpet Caster (55C)",
+"code": "55C",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/55C.jpg",
+"notes": [
+"55mm Carpet Caster"
+]
+},
+{
+"label": "Rubber Caster (RUB)",
+"code": "RUB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RUB.jpg",
+"notes": [
+"Rubber Caster",
+"Designed for concrete and other hard surfaces"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+}
+]
+},
+{
+"group": "Lumbar",
+"options": [
+{
+"label": "Adjustable Lumbar (LUM)",
+"code": "LUM",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/LUM.jpg",
+"notes": [
+"Adjustable lumbar option add-on"
+]
+}
+]
+},
+{
+"group": "Cylinder",
+"options": [
+{
+"label": "4'' Black Heavy-Duty Cylinder (4HD)",
+"code": "4HD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/4HD.jpg",
+"notes": [
+"4'' black heavy-duty cylinder (check with factory for model compatibility)"
+]
+},
+{
+"label": "5'' Black Heavy-Duty Cylinder (5HD)",
+"code": "5HD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/5HD.jpg",
+"notes": [
+"5'' black heavy-duty cylinder (check with factory for model compatibility)"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "TB133-2",
+"code": "TB133-2",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet the former CA-TB133 fire code"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Large / Tall Build"
+},
+{
+"id": "3423",
+"code": "PT76IU",
+"dims": [
+[
+"Overall Width",
+"27″"
+],
+[
+"Overall Height",
+"40-48″"
+],
+[
+"Back",
+"19.5″w x 22″h"
+],
+[
+"Seat",
+"21″w x 18-21.1″d"
+],
+[
+"Seat Height",
+"17-22″"
+],
+[
+"Travel Range (Ht.)",
+"4″ (back) / 5″ (seat)"
+],
+[
+"COM",
+"1.5 yard"
+],
+[
+"Carton Weight",
+"57 pounds"
+],
+[
+"FedEx Weight",
+"101 pounds"
+],
+[
+"Arms",
+"Groups 1 & 4"
+],
+[
+"Warranty",
+"10 year limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2025/04/PT76IU_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/PT76IU_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/PT76IU_3-scaled.jpg"
+],
+"options": [
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Simple Multi-Function (-7b)",
+"code": "-7b",
+"img": "https://www.omseating.com/wp-content/uploads/2024/09/7b.jpg",
+"notes": [
+"A. Seat Height",
+"B. Seat Slider",
+"C. Seat/Back Tilt and Lock (free-float)",
+"D. Independent Back Angle"
+]
+}
+]
+},
+{
+"group": "Arm Options",
+"options": []
+},
+{
+"group": "Arm Group 1",
+"options": [
+{
+"label": "KR21",
+"code": "KR21",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR21.jpg",
+"notes": [
+"1D MOTION: Fixed width, turn-knob height adjustable T-arms",
+"Adjustable height range of 2.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR23",
+"code": "KR23",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR23.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms",
+"Adjustable height range of 3.5''",
+"7-year limited warranty on arm frames",
+"2-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR25",
+"code": "KR25",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR25.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms featuring natural grip control",
+"Adjustable height range of 2.75''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR25M",
+"code": "KR25M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR25M.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms featuring natural grip control",
+"Same as KR25 with Memosoft arm pads",
+"Adjustable height range = 2.75''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR48",
+"code": "KR48",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR48.jpg",
+"notes": [
+"FIXED ARMS: Fixed loop arms",
+"12-year limited warranty"
+]
+},
+{
+"label": "KR100M",
+"code": "KR100M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control and Memosoft arm pads",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR100-45",
+"code": "KR100-45",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-45.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with fore-aft, side-side, and inward pivoting arm top (RP-45)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR100-50",
+"code": "KR100-50",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-50.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, removable T-arms with 6-way ultra adjustable, omni directional arm top (RP-50)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 3.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR100-51M",
+"code": "KR100-51M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-51M.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with ultra-mobility arm tops that extend forward, pivot a full 360° at 2 different points; serves as a light-duty track arm to move with your hands as you work (RP-51M)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 6.25'' per side",
+"12-year limited warranty on arm frame",
+"5-year limited warranty on arm pads",
+"1-year limited warranty on specialty arm tops",
+"Note: This is a specialty arm that is NOT designed to bear substantial weight and is NOT recommended for use on heavy-duty"
+]
+},
+{
+"label": "KR100-65",
+"code": "KR100-65",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-65.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200",
+"code": "KR200 | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200M",
+"code": "KR200M | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Same as KR200 with Memosoft arm pads",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200-45",
+"code": "KR200-45 | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200-45.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with fore-aft, side-side, and inward pivoting arm top (RP-45)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200-50",
+"code": "KR200-50",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200-50.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, removable T-arms with 6-way ultra adjustable, omni directional arm top (RP-50 arm tops)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 3.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200-51M",
+"code": "KR200-51M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/KR200-51M.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with ultra-mobility arm tops that extend forward, pivot a full 360° at 2 different points; serves as a light-duty track arm to move with your hands as you work (RP-51M)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 6.25'' per side",
+"12-year limited warranty on arm frame",
+"5-year limited warranty on arm pads",
+"1-year limited warranty on specialty arm tops",
+"Note: This is a specialty arm that is NOT designed to bear substantial weight and is NOT recommended for use on heavy-duty"
+]
+},
+{
+"label": "KR200-65",
+"code": "KR200-65 | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200-65.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300",
+"code": "KR300 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300M",
+"code": "KR300M | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Same as KR300 with Memosoft arm pads",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300-45",
+"code": "KR300-45 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300-45.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with fore-aft, side-side, and inward pivoting arm top (RP-45)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300-50",
+"code": "KR300-50",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300-50.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, removable T-arms with 6-way ultra adjustable, omni directional arm top (RP-50)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 3.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300-65",
+"code": "KR300-65 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300-65.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR77",
+"code": "JR77",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR77.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms with molded arm pads",
+"Adjustable height range of 4.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR77M",
+"code": "JR77M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR77M.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms with molded arm pads",
+"Same as JR77 with Memosoft arm pads",
+"Adjustable height range of 4.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR77-65",
+"code": "JR77-65 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/JR77-65.jpg",
+"notes": [
+"4D MOTION: Fixed width, height adjustable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 4.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JRBN",
+"code": "JRBN",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JRBN.jpg",
+"notes": [
+"1D MOTION: Fixed width T-arms with fold back feature and trigger-style height control with ballistic nylon upholstered arm pads",
+"Adjustable height range of 2.5''",
+"5-year limited warranty on arm frames",
+"2-year limited warranty on upholstered arm pads"
+]
+},
+{
+"label": "JRPD",
+"code": "JRPD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JRPD.jpg",
+"notes": [
+"1D MOTION: Fixed width T-arms with fold back feature and trigger-style height control with Memosoft arm pads",
+"Adjustable height range of 2.5''",
+"5-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+}
+]
+},
+{
+"group": "Arm Group 4",
+"options": [
+{
+"label": "AR81",
+"code": "AR81",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/AR81.jpg",
+"notes": [
+"1D MOTION : Width adjustable, fixed height polished aluminum loop top arm",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames or 5-year limited warranty on arm pads"
+]
+},
+{
+"label": "AR485",
+"code": "AR485",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/AR485.jpg",
+"notes": [
+"3D MOTION: Height and width adjustable polished aluminum loop top arms with pivoting motion",
+"Adjustable height range of 4''",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR39",
+"code": "JR39",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR39.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable forward slanting T-arms with soft touch width adjustment trigger",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR39M",
+"code": "JR39M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR39M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable forward slanting T-arms with soft touch width adjustment trigger",
+"Same as JR39 with Memosoft arm pads",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR49",
+"code": "JR49",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR49.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, forward slanting T-arms with soft touch width adjustment trigger, fore-aft, side-side and inward pivoting arm tops (RP-45)",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 2.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR59",
+"code": "JR59",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR59.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, forward slanting T-arms with soft touch width adjustment and 6-way ultra adjustable, omni directional arm top (RP-50)",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 3.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR69",
+"code": "JR69",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR69.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, forward slanting T-arm with soft touch width adjustment trigger, lockable arm top, fore-aft, sideside, pivoting arm top (RP-65)",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 2.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+}
+]
+},
+{
+"group": "Upholstered Backshell",
+"options": [
+{
+"label": "Upholstery Back for Large and BC Series Executive Chairs (DUB2)",
+"code": "DUB2",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB2.jpg",
+"notes": [
+"Upholstery back for large and BC Series executive chairs (0.75 yd.)",
+"Upholstery back for large and BC Series executive chairs (0.75 yd.)"
+]
+},
+{
+"label": "Ballistic Nylon Upholstery on Backshell (DUB-B)",
+"code": "DUB-B",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-B.jpg",
+"notes": [
+"Ballistic Nylon upholstery on backshell",
+"Ballistic Nylon upholstery on backshell"
+]
+},
+{
+"label": "Upholstery Back for Chairs Using Comfort Knit (DUB-K)",
+"code": "DUB-K",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-K.jpg",
+"notes": [
+"Upholstery back for chairs using Comfort Knit",
+"Upholstery back for chairs using Comfort Knit"
+]
+}
+]
+},
+{
+"group": "TLC Seat",
+"options": [
+{
+"label": "TLC78",
+"code": "TLC78",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/TLC.jpg",
+"notes": [
+"Two Layer Comfort (TLC) Technology",
+"A unique, layered system of dual ILD foam - combining a conforming, soft outer layer, with a firmer core layer of OM Seating's high-resilience cushioning"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "50mm Reverse Braking Caster (50R)",
+"code": "50R",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50R.jpg",
+"notes": [
+"50mm Reverse Braking Caster",
+"Restricted chair movement when chair IS in use"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+},
+{
+"label": "Carpet Caster (55C)",
+"code": "55C",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/55C.jpg",
+"notes": [
+"55mm Carpet Caster"
+]
+},
+{
+"label": "Rubber Caster (RUB)",
+"code": "RUB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RUB.jpg",
+"notes": [
+"Rubber Caster",
+"Designed for concrete and other hard surfaces"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+}
+]
+},
+{
+"group": "Lumbar",
+"options": [
+{
+"label": "Adjustable Lumbar (LUM)",
+"code": "LUM",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/LUM.jpg",
+"notes": [
+"Adjustable lumbar option add-on"
+]
+}
+]
+},
+{
+"group": "Cylinder",
+"options": [
+{
+"label": "4'' Black Heavy-Duty Cylinder (4HD)",
+"code": "4HD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/4HD.jpg",
+"notes": [
+"4'' black heavy-duty cylinder (check with factory for model compatibility)"
+]
+},
+{
+"label": "5'' Black Heavy-Duty Cylinder (5HD)",
+"code": "5HD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/5HD.jpg",
+"notes": [
+"5'' black heavy-duty cylinder (check with factory for model compatibility)"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "TB133-2",
+"code": "TB133-2",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet the former CA-TB133 fire code"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Large / Tall Build"
+},
+{
+"id": "3429",
+"code": "PT55IU",
+"dims": [
+[
+"Overall Width",
+"27″"
+],
+[
+"Overall Height",
+"45-59″"
+],
+[
+"Back",
+"20″w x 20″h"
+],
+[
+"Seat",
+"21″w x 17-20.1″d"
+],
+[
+"Seat Height",
+"24-34″"
+],
+[
+"Travel Range (Ht.)",
+"4″ (back) / 10″ (seat)"
+],
+[
+"COM",
+"1.5 yards"
+],
+[
+"Carton Weight",
+"53 pounds"
+],
+[
+"FedEx Weight",
+"101 pounds"
+],
+[
+"Arms",
+"Groups 1 & 4"
+],
+[
+"Warranty",
+"10 year limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2025/04/PT55IU_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/PT55IU_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/PT55IU_3-scaled.jpg"
+],
+"options": [
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Simple Multi-Function (-7b)",
+"code": "-7b",
+"img": "https://www.omseating.com/wp-content/uploads/2024/09/7b.jpg",
+"notes": [
+"A. Seat Height",
+"B. Seat Slider",
+"C. Seat/Back Tilt and Lock (free-float)",
+"D. Independent Back Angle"
+]
+}
+]
+},
+{
+"group": "Arm Options",
+"options": []
+},
+{
+"group": "Arm Group 1",
+"options": [
+{
+"label": "KR21",
+"code": "KR21",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR21.jpg",
+"notes": [
+"1D MOTION: Fixed width, turn-knob height adjustable T-arms",
+"Adjustable height range of 2.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR23",
+"code": "KR23",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR23.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms",
+"Adjustable height range of 3.5''",
+"7-year limited warranty on arm frames",
+"2-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR25",
+"code": "KR25",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR25.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms featuring natural grip control",
+"Adjustable height range of 2.75''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR25M",
+"code": "KR25M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR25M.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms featuring natural grip control",
+"Same as KR25 with Memosoft arm pads",
+"Adjustable height range = 2.75''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR48",
+"code": "KR48",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR48.jpg",
+"notes": [
+"FIXED ARMS: Fixed loop arms",
+"12-year limited warranty"
+]
+},
+{
+"label": "KR100M",
+"code": "KR100M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control and Memosoft arm pads",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR100-45",
+"code": "KR100-45",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-45.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with fore-aft, side-side, and inward pivoting arm top (RP-45)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR100-50",
+"code": "KR100-50",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-50.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, removable T-arms with 6-way ultra adjustable, omni directional arm top (RP-50)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 3.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR100-51M",
+"code": "KR100-51M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-51M.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with ultra-mobility arm tops that extend forward, pivot a full 360° at 2 different points; serves as a light-duty track arm to move with your hands as you work (RP-51M)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 6.25'' per side",
+"12-year limited warranty on arm frame",
+"5-year limited warranty on arm pads",
+"1-year limited warranty on specialty arm tops",
+"Note: This is a specialty arm that is NOT designed to bear substantial weight and is NOT recommended for use on heavy-duty"
+]
+},
+{
+"label": "KR100-65",
+"code": "KR100-65",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-65.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200",
+"code": "KR200 | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200M",
+"code": "KR200M | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Same as KR200 with Memosoft arm pads",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200-45",
+"code": "KR200-45 | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200-45.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with fore-aft, side-side, and inward pivoting arm top (RP-45)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200-50",
+"code": "KR200-50",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200-50.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, removable T-arms with 6-way ultra adjustable, omni directional arm top (RP-50 arm tops)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 3.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200-51M",
+"code": "KR200-51M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/KR200-51M.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with ultra-mobility arm tops that extend forward, pivot a full 360° at 2 different points; serves as a light-duty track arm to move with your hands as you work (RP-51M)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 6.25'' per side",
+"12-year limited warranty on arm frame",
+"5-year limited warranty on arm pads",
+"1-year limited warranty on specialty arm tops",
+"Note: This is a specialty arm that is NOT designed to bear substantial weight and is NOT recommended for use on heavy-duty"
+]
+},
+{
+"label": "KR200-65",
+"code": "KR200-65 | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200-65.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300",
+"code": "KR300 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300M",
+"code": "KR300M | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Same as KR300 with Memosoft arm pads",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300-45",
+"code": "KR300-45 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300-45.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with fore-aft, side-side, and inward pivoting arm top (RP-45)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300-50",
+"code": "KR300-50",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300-50.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, removable T-arms with 6-way ultra adjustable, omni directional arm top (RP-50)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 3.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300-65",
+"code": "KR300-65 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300-65.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR77",
+"code": "JR77",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR77.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms with molded arm pads",
+"Adjustable height range of 4.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR77M",
+"code": "JR77M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR77M.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms with molded arm pads",
+"Same as JR77 with Memosoft arm pads",
+"Adjustable height range of 4.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR77-65",
+"code": "JR77-65 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/JR77-65.jpg",
+"notes": [
+"4D MOTION: Fixed width, height adjustable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 4.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JRBN",
+"code": "JRBN",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JRBN.jpg",
+"notes": [
+"1D MOTION: Fixed width T-arms with fold back feature and trigger-style height control with ballistic nylon upholstered arm pads",
+"Adjustable height range of 2.5''",
+"5-year limited warranty on arm frames",
+"2-year limited warranty on upholstered arm pads"
+]
+},
+{
+"label": "JRPD",
+"code": "JRPD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JRPD.jpg",
+"notes": [
+"1D MOTION: Fixed width T-arms with fold back feature and trigger-style height control with Memosoft arm pads",
+"Adjustable height range of 2.5''",
+"5-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+}
+]
+},
+{
+"group": "Arm Group 4",
+"options": [
+{
+"label": "AR81",
+"code": "AR81",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/AR81.jpg",
+"notes": [
+"1D MOTION : Width adjustable, fixed height polished aluminum loop top arm",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames or 5-year limited warranty on arm pads"
+]
+},
+{
+"label": "AR485",
+"code": "AR485",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/AR485.jpg",
+"notes": [
+"3D MOTION: Height and width adjustable polished aluminum loop top arms with pivoting motion",
+"Adjustable height range of 4''",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR39",
+"code": "JR39",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR39.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable forward slanting T-arms with soft touch width adjustment trigger",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR39M",
+"code": "JR39M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR39M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable forward slanting T-arms with soft touch width adjustment trigger",
+"Same as JR39 with Memosoft arm pads",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR49",
+"code": "JR49",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR49.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, forward slanting T-arms with soft touch width adjustment trigger, fore-aft, side-side and inward pivoting arm tops (RP-45)",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 2.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR59",
+"code": "JR59",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR59.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, forward slanting T-arms with soft touch width adjustment and 6-way ultra adjustable, omni directional arm top (RP-50)",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 3.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR69",
+"code": "JR69",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR69.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, forward slanting T-arm with soft touch width adjustment trigger, lockable arm top, fore-aft, sideside, pivoting arm top (RP-65)",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 2.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+}
+]
+},
+{
+"group": "Upholstered Backshell",
+"options": [
+{
+"label": "Upholstery Back for Complex Backshells (DUB3)",
+"code": "DUB3",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB3.jpg",
+"notes": [
+"Upholstery back for complex backshells (1 yd.)",
+"Upholstery back for complex backshells (1 yd.)"
+]
+},
+{
+"label": "Ballistic Nylon Upholstery on Backshell (DUB-B)",
+"code": "DUB-B",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-B.jpg",
+"notes": [
+"Ballistic Nylon upholstery on backshell",
+"Ballistic Nylon upholstery on backshell"
+]
+},
+{
+"label": "Upholstery Back for Chairs Using Comfort Knit (DUB-K)",
+"code": "DUB-K",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-K.jpg",
+"notes": [
+"Upholstery back for chairs using Comfort Knit",
+"Upholstery back for chairs using Comfort Knit"
+]
+}
+]
+},
+{
+"group": "TLC Seat",
+"options": [
+{
+"label": "TLC78",
+"code": "TLC78",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/TLC.jpg",
+"notes": [
+"Two Layer Comfort (TLC) Technology",
+"A unique, layered system of dual ILD foam - combining a conforming, soft outer layer, with a firmer core layer of OM Seating's high-resilience cushioning"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "50mm Reverse Braking Caster (50R)",
+"code": "50R",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50R.jpg",
+"notes": [
+"50mm Reverse Braking Caster",
+"Restricted chair movement when chair IS in use"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+},
+{
+"label": "Carpet Caster (55C)",
+"code": "55C",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/55C.jpg",
+"notes": [
+"55mm Carpet Caster"
+]
+},
+{
+"label": "Rubber Caster (RUB)",
+"code": "RUB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RUB.jpg",
+"notes": [
+"Rubber Caster",
+"Designed for concrete and other hard surfaces"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+}
+]
+},
+{
+"group": "Lumbar",
+"options": [
+{
+"label": "Adjustable Lumbar (LUM)",
+"code": "LUM",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/LUM.jpg",
+"notes": [
+"Adjustable lumbar option add-on"
+]
+}
+]
+},
+{
+"group": "Cylinder",
+"options": [
+{
+"label": "10'' Chrome Heavy-Duty Cylinder (10CHD)",
+"code": "10CHD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/10CHD.jpg",
+"notes": [
+"10'' chrome heavy-duty cylinder for drafting stools"
+]
+},
+{
+"label": "8'' Heavy-Duty Chrome Cylinder (8CHD)",
+"code": "8CHD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/8CHD.jpg",
+"notes": [
+"8'' heavy-duty chrome cylinder to accommodate intermediate drafting desk"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "TB133-2",
+"code": "TB133-2",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet the former CA-TB133 fire code"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Stools"
+},
+{
+"id": "3433",
+"code": "PT73IU",
+"dims": [
+[
+"Overall Width",
+"27″"
+],
+[
+"Overall Height",
+"43-57″"
+],
+[
+"Back",
+"17″w x 18″h"
+],
+[
+"Seat",
+"20″w x 17-20.1″d"
+],
+[
+"Seat Height",
+"24-34″"
+],
+[
+"Travel Range (Ht.)",
+"4″ (back) / 10″ (seat)"
+],
+[
+"COM",
+"1 yard"
+],
+[
+"Carton Weight",
+"59 pounds"
+],
+[
+"FedEx Weight",
+"101 pounds"
+],
+[
+"Arms",
+"Groups 1 & 4"
+],
+[
+"Warranty",
+"10 year limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2025/04/PT73IU_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/PT73IU_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/PT73IU_3-scaled.jpg"
+],
+"options": [
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Simple Multi-Function (-7b)",
+"code": "-7b",
+"img": "https://www.omseating.com/wp-content/uploads/2024/09/7b.jpg",
+"notes": [
+"A. Seat Height",
+"B. Seat Slider",
+"C. Seat/Back Tilt and Lock (free-float)",
+"D. Independent Back Angle"
+]
+}
+]
+},
+{
+"group": "Arm Options",
+"options": []
+},
+{
+"group": "Arm Group 1",
+"options": [
+{
+"label": "KR21",
+"code": "KR21",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR21.jpg",
+"notes": [
+"1D MOTION: Fixed width, turn-knob height adjustable T-arms",
+"Adjustable height range of 2.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR23",
+"code": "KR23",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR23.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms",
+"Adjustable height range of 3.5''",
+"7-year limited warranty on arm frames",
+"2-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR25",
+"code": "KR25",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR25.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms featuring natural grip control",
+"Adjustable height range of 2.75''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR25M",
+"code": "KR25M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR25M.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms featuring natural grip control",
+"Same as KR25 with Memosoft arm pads",
+"Adjustable height range = 2.75''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR48",
+"code": "KR48",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR48.jpg",
+"notes": [
+"FIXED ARMS: Fixed loop arms",
+"12-year limited warranty"
+]
+},
+{
+"label": "KR100M",
+"code": "KR100M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control and Memosoft arm pads",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR100-45",
+"code": "KR100-45",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-45.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with fore-aft, side-side, and inward pivoting arm top (RP-45)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR100-50",
+"code": "KR100-50",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-50.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, removable T-arms with 6-way ultra adjustable, omni directional arm top (RP-50)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 3.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR100-51M",
+"code": "KR100-51M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-51M.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with ultra-mobility arm tops that extend forward, pivot a full 360° at 2 different points; serves as a light-duty track arm to move with your hands as you work (RP-51M)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 6.25'' per side",
+"12-year limited warranty on arm frame",
+"5-year limited warranty on arm pads",
+"1-year limited warranty on specialty arm tops",
+"Note: This is a specialty arm that is NOT designed to bear substantial weight and is NOT recommended for use on heavy-duty"
+]
+},
+{
+"label": "KR100-65",
+"code": "KR100-65",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR100-65.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200",
+"code": "KR200 | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200M",
+"code": "KR200M | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Same as KR200 with Memosoft arm pads",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200-45",
+"code": "KR200-45 | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200-45.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with fore-aft, side-side, and inward pivoting arm top (RP-45)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200-50",
+"code": "KR200-50",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200-50.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, removable T-arms with 6-way ultra adjustable, omni directional arm top (RP-50 arm tops)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 3.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR200-51M",
+"code": "KR200-51M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/KR200-51M.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with ultra-mobility arm tops that extend forward, pivot a full 360° at 2 different points; serves as a light-duty track arm to move with your hands as you work (RP-51M)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 6.25'' per side",
+"12-year limited warranty on arm frame",
+"5-year limited warranty on arm pads",
+"1-year limited warranty on specialty arm tops",
+"Note: This is a specialty arm that is NOT designed to bear substantial weight and is NOT recommended for use on heavy-duty"
+]
+},
+{
+"label": "KR200-65",
+"code": "KR200-65 | AVERAGE Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR200-65.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300",
+"code": "KR300 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300M",
+"code": "KR300M | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable, removable T-arms with natural grip control",
+"Same as KR300 with Memosoft arm pads",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 1.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300-45",
+"code": "KR300-45 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300-45.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with fore-aft, side-side, and inward pivoting arm top (RP-45)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300-50",
+"code": "KR300-50",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300-50.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, removable T-arms with 6-way ultra adjustable, omni directional arm top (RP-50)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 3.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "KR300-65",
+"code": "KR300-65 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/KR300-65.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, removable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 2.75''",
+"Adjustable width range of 2.25'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR77",
+"code": "JR77",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR77.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms with molded arm pads",
+"Adjustable height range of 4.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR77M",
+"code": "JR77M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR77M.jpg",
+"notes": [
+"1D MOTION: Fixed width, height adjustable T-arms with molded arm pads",
+"Same as JR77 with Memosoft arm pads",
+"Adjustable height range of 4.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR77-65",
+"code": "JR77-65 | TALL Height",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/JR77-65.jpg",
+"notes": [
+"4D MOTION: Fixed width, height adjustable T-arms with lockable arm top, fore-aft, side-side, pivoting arm top (RP-65)",
+"Adjustable height range of 4.25''",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JRBN",
+"code": "JRBN",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JRBN.jpg",
+"notes": [
+"1D MOTION: Fixed width T-arms with fold back feature and trigger-style height control with ballistic nylon upholstered arm pads",
+"Adjustable height range of 2.5''",
+"5-year limited warranty on arm frames",
+"2-year limited warranty on upholstered arm pads"
+]
+},
+{
+"label": "JRPD",
+"code": "JRPD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JRPD.jpg",
+"notes": [
+"1D MOTION: Fixed width T-arms with fold back feature and trigger-style height control with Memosoft arm pads",
+"Adjustable height range of 2.5''",
+"5-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+}
+]
+},
+{
+"group": "Arm Group 4",
+"options": [
+{
+"label": "AR81",
+"code": "AR81",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/AR81.jpg",
+"notes": [
+"1D MOTION : Width adjustable, fixed height polished aluminum loop top arm",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames or 5-year limited warranty on arm pads"
+]
+},
+{
+"label": "AR485",
+"code": "AR485",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/AR485.jpg",
+"notes": [
+"3D MOTION: Height and width adjustable polished aluminum loop top arms with pivoting motion",
+"Adjustable height range of 4''",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR39",
+"code": "JR39",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR39.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable forward slanting T-arms with soft touch width adjustment trigger",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR39M",
+"code": "JR39M",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR39M.jpg",
+"notes": [
+"2D MOTION: Height and width adjustable forward slanting T-arms with soft touch width adjustment trigger",
+"Same as JR39 with Memosoft arm pads",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 1.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR49",
+"code": "JR49",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR49.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, forward slanting T-arms with soft touch width adjustment trigger, fore-aft, side-side and inward pivoting arm tops (RP-45)",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 2.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR59",
+"code": "JR59",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR59.jpg",
+"notes": [
+"4D+ MOTION: Height and width adjustable, forward slanting T-arms with soft touch width adjustment and 6-way ultra adjustable, omni directional arm top (RP-50)",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 3.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+},
+{
+"label": "JR69",
+"code": "JR69",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/JR69.jpg",
+"notes": [
+"4D MOTION: Height and width adjustable, forward slanting T-arm with soft touch width adjustment trigger, lockable arm top, fore-aft, sideside, pivoting arm top (RP-65)",
+"Adjustable height range of 4.25''",
+"Adjustable width range of 2.75'' per side",
+"12-year limited warranty on arm frames",
+"5-year limited warranty on arm pads"
+]
+}
+]
+},
+{
+"group": "Upholstered Backshell",
+"options": [
+{
+"label": "Upholstery Back for Large and BC Series Executive Chairs (DUB2)",
+"code": "DUB2",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB2.jpg",
+"notes": [
+"Upholstery back for large and BC Series executive chairs (0.75 yd.)",
+"Upholstery back for large and BC Series executive chairs (0.75 yd.)"
+]
+},
+{
+"label": "Ballistic Nylon Upholstery on Backshell (DUB-B)",
+"code": "DUB-B",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-B.jpg",
+"notes": [
+"Ballistic Nylon upholstery on backshell",
+"Ballistic Nylon upholstery on backshell"
+]
+},
+{
+"label": "Upholstery Back for Chairs Using Comfort Knit (DUB-K)",
+"code": "DUB-K",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/DUB-K.jpg",
+"notes": [
+"Upholstery back for chairs using Comfort Knit",
+"Upholstery back for chairs using Comfort Knit"
+]
+}
+]
+},
+{
+"group": "TLC Seat",
+"options": [
+{
+"label": "TLC74",
+"code": "TLC74",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/TLC.jpg",
+"notes": [
+"Two Layer Comfort (TLC) Technology",
+"A unique, layered system of dual ILD foam - combining a conforming, soft outer layer, with a firmer core layer of OM Seating's high-resilience cushioning"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "50mm Reverse Braking Caster (50R)",
+"code": "50R",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50R.jpg",
+"notes": [
+"50mm Reverse Braking Caster",
+"Restricted chair movement when chair IS in use"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+},
+{
+"label": "Carpet Caster (55C)",
+"code": "55C",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/55C.jpg",
+"notes": [
+"55mm Carpet Caster"
+]
+},
+{
+"label": "Rubber Caster (RUB)",
+"code": "RUB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RUB.jpg",
+"notes": [
+"Rubber Caster",
+"Designed for concrete and other hard surfaces"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+}
+]
+},
+{
+"group": "Lumbar",
+"options": [
+{
+"label": "Adjustable Lumbar (LUM)",
+"code": "LUM",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/LUM.jpg",
+"notes": [
+"Adjustable lumbar option add-on"
+]
+}
+]
+},
+{
+"group": "Cylinder",
+"options": [
+{
+"label": "10'' Chrome Heavy-Duty Cylinder (10CHD)",
+"code": "10CHD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/10CHD.jpg",
+"notes": [
+"10'' chrome heavy-duty cylinder for drafting stools"
+]
+},
+{
+"label": "8'' Heavy-Duty Chrome Cylinder (8CHD)",
+"code": "8CHD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/8CHD.jpg",
+"notes": [
+"8'' heavy-duty chrome cylinder to accommodate intermediate drafting desk"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "TB133-2",
+"code": "TB133-2",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet the former CA-TB133 fire code"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Stools"
+}
+],
+"features": [
+"Standard 300 lbs . rated, 24/7 usage Intensive-Use Series",
+"Ever feel like you’re working twenty- eight hours a day? Our comfortable IU chairs work to support you any day, all day!",
+"Aesthetic complement to the PT series , but with reinforced componentry for longer hours of use",
+"Mid-back, High-back and Stool options available in two different designs"
+],
+"lifestyle": [
+"https://www.omseating.com/wp-content/uploads/2023/08/IU-24-7-web-4-976.jpg"
+],
+"bim": []
+}

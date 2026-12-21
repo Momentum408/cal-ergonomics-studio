@@ -1,0 +1,32 @@
+{
+ "TD2": [
+  {
+   "file": "TD2-A.glb",
+   "cad": "TD2-A"
+  },
+  {
+   "file": "TD2-N.glb",
+   "cad": "TD2-N"
+  }
+ ],
+ "TD2-S": [
+  {
+   "file": "TD2-S-A.glb",
+   "cad": "TD2-S-A"
+  },
+  {
+   "file": "TD2-S-N.glb",
+   "cad": "TD2-S-N"
+  }
+ ],
+ "TD2-F": [
+  {
+   "file": "TD2-F-A.glb",
+   "cad": "TD2-F-A"
+  },
+  {
+   "file": "TD2-F-N.glb",
+   "cad": "TD2-F-N"
+  }
+ ]
+}

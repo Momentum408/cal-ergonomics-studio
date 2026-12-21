@@ -1,0 +1,97 @@
+{
+"id": "lse-power",
+"maker": "Lone Star Ergo",
+"name": "Desktop power",
+"cat": "Power & cable",
+"src": "https://www.lonestarergo.com/desktop-power",
+"find": null,
+"sub": [
+"https://www.lonestarergo.com/dt-power-2b",
+"https://www.lonestarergo.com/dt-power-3b"
+],
+"products": [
+{
+"url": "https://www.lonestarergo.com/dt-power-2b",
+"name": "DT Power 2b | Lone Star Ergo",
+"ogtitle": "DT Power 2b | Lone Star Ergo",
+"meta": "",
+"images": [
+"https://static.wixstatic.com/media/8f4873_1a9a9670ee8e487badf855cc61f9d55a~mv2.jpg/v1/fill/w_612,h_432,al_c/8f4873_1a9a9670ee8e487badf855cc61f9d55a~mv2.jpg",
+"https://www.lonestarergo.com/quality_auto/DP2_Black.png",
+"https://www.lonestarergo.com/quality_auto/Pronto%20P2%20%20Sq_edited.png",
+"https://www.lonestarergo.com/quality_auto/2%20SOCKET%20PWR%20-%20BLK_edited.png",
+"https://www.lonestarergo.com/quality_auto/8f4873_d4fde1a6703448c0b990bdfdb7b4b105~mv2.png",
+"https://www.lonestarergo.com/quality_auto/IMG_6407_JPG.jpg"
+],
+"pdfs": [
+[
+"CUTSHEET",
+"https://www.lonestarergo.com/_files/ugd/8f4873_1598c74799ff47bd90dfd501cd592a74.pdf"
+]
+],
+"text": [
+"2-Outlet Desktop Power",
+"PRODUCT CODE:",
+"LSE-DP-2-* * * ***Available colors - Silver (SLV) - Black (BLK) - White (WHT)",
+"LIST PRICE: $295",
+"FEATURES",
+"• 1 USBC type-A and 1 type-C port • 2 120 VAC outlets • Product size: 8”x5.43”x1.2” • Hanger accessories/back clip • Single port on work: USB 18w/type-C 18w • Double on ports work: USB 3W+type-C 15w • Rated power: 1440w • Current output: 12A • Input/output voltage: 110v-125v • USB output power: 5v 2.1A Compatability QC 2.0 • Surge protection 800J • Limited voltage: 1000v • Power cord size: 59” • Certification: UL, FCC, CE • Surface finish: Matte",
+"OPTIONS",
+"​ Available Colors - Black (BLK) - Silver (SLV) - White (WHT)",
+"RELATED PRODUCTS",
+"Height Adjustable Tables",
+"Cable Management"
+]
+},
+{
+"url": "https://www.lonestarergo.com/dt-power-3b",
+"name": "DT Power 3b | Lone Star Ergo",
+"ogtitle": "DT Power 3b | Lone Star Ergo",
+"meta": "",
+"images": [
+"https://static.wixstatic.com/media/8f4873_e49b327107a840e3b59e7023922a425c~mv2.png/v1/fill/w_418,h_295,al_c/8f4873_e49b327107a840e3b59e7023922a425c~mv2.png",
+"https://www.lonestarergo.com/quality_auto/DP3_Black.png",
+"https://www.lonestarergo.com/quality_auto/Pronto%20P2%20%20Sq_edited.png",
+"https://www.lonestarergo.com/quality_auto/2%20SOCKET%20PWR%20-%20BLK_edited.png",
+"https://www.lonestarergo.com/quality_auto/8f4873_d4fde1a6703448c0b990bdfdb7b4b105~mv2.png",
+"https://www.lonestarergo.com/quality_auto/IMG_6407_JPG.jpg"
+],
+"pdfs": [
+[
+"CUTSHEET",
+"https://www.lonestarergo.com/_files/ugd/8f4873_9212ef7df24e40b799160a7b93377cc4.pdf"
+]
+],
+"text": [
+"3-Outlet Desktop Power",
+"PRODUCT CODE:",
+"LSE-DP-2-* * * ***Available colors - Silver (SLV) - Black (BLK) - White (WHT)",
+"LIST PRICE: $295",
+"FEATURES",
+"• 1 USBC type-A and 1 type-C port • 2 120 VAC outlets • Product size: 8”x5.43”x1.2” • Hanger accessories/back clip • Single port on work: USB 18w/type-C 18w • Double on ports work: USB 3W+type-C 15w • Rated power: 1440w • Current output: 12A • Input/output voltage: 110v-125v • USB output power: 5v 2.1A Compatability QC 2.0 • Surge protection 800J • Limited voltage: 1000v • Power cord size: 59” • Certification: UL, FCC, CE • Surface finish: Matte",
+"OPTIONS",
+"​ Available Colors - Black (BLK) - Silver (SLV) - White (WHT)",
+"RELATED PRODUCTS",
+"Height Adjustable Tables",
+"2-Outlet Desktop Power",
+"Cable Management"
+]
+}
+],
+"page": {
+"url": "https://www.lonestarergo.com/desktop-power",
+"name": "Desktop Power",
+"ogtitle": "Desktop Power | Lone Star Ergo",
+"meta": "",
+"images": [
+"https://static.wixstatic.com/media/8f4873_3b79ce2285ed41618ed08bce86558474~mv2.jpg/v1/fill/w_612,h_432,al_c/8f4873_3b79ce2285ed41618ed08bce86558474~mv2.jpg",
+"https://www.lonestarergo.com/quality_auto/2%20SOCKET%20PWR%20-%20BLK.jpg",
+"https://www.lonestarergo.com/quality_auto/3%20SOCKET%20PWR%20-%20BLK.jpg"
+],
+"pdfs": [],
+"text": [
+"2 Socket Power",
+"3 Socket Power"
+]
+}
+}

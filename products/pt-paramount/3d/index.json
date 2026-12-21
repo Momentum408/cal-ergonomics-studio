@@ -1,0 +1,72 @@
+{
+ "PT62": [
+  {
+   "file": "PT62.glb",
+   "cad": "PT62"
+  }
+ ],
+ "PT69": [
+  {
+   "file": "PT69.glb",
+   "cad": "PT69"
+  }
+ ],
+ "PT72N": [
+  {
+   "file": "PT72N.glb",
+   "cad": "PT72N"
+  }
+ ],
+ "PT74": [
+  {
+   "file": "PT74.glb",
+   "cad": "PT74"
+  }
+ ],
+ "PT76N": [
+  {
+   "file": "PT76N.glb",
+   "cad": "PT76N"
+  }
+ ],
+ "PT78": [
+  {
+   "file": "PT78.glb",
+   "cad": "PT78"
+  }
+ ],
+ "PT79": [
+  {
+   "file": "PT79.glb",
+   "cad": "PT79"
+  }
+ ],
+ "PTYM": [
+  {
+   "file": "PTYM.glb",
+   "cad": "PTYM"
+  },
+  {
+   "file": "PTYM-XL.glb",
+   "cad": "PTYM-XL"
+  }
+ ],
+ "PT74S": [
+  {
+   "file": "PT74S.glb",
+   "cad": "PT74S"
+  }
+ ],
+ "PT76S": [
+  {
+   "file": "PT76S.glb",
+   "cad": "PT76S"
+  }
+ ],
+ "PT78S": [
+  {
+   "file": "PT78S.glb",
+   "cad": "PT78S"
+  }
+ ]
+}

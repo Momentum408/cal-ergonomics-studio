@@ -1,0 +1,395 @@
+// Family page behaviour: unit toggle, project board buttons and the OM spec builder.
+(() => {
+  const main = document.querySelector('main.pp');
+  if (!main) return;
+  const familyId = main.dataset.family;
+  const board = () => window.calBoard;
+  const say = (el, msg) => { if (el) { el.textContent = msg; setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 4000); } };
+
+  // ---- units: inches <-> centimetres on every [data-dim]
+  const inchRe = /(\d+(?:\.\d+)?)(\s*(?:-|–|to)\s*(\d+(?:\.\d+)?))?\s*(″|"|”|in\b|inches)/g;
+  const toCm = text => text.replace(inchRe, (m, a, range, b) => {
+    const c = v => (Math.round(parseFloat(v) * 2.54 * 10) / 10).toString();
+    return range ? `${c(a)}–${c(b)} cm` : `${c(a)} cm`;
+  });
+  const lbRe = /(\d+(?:\.\d+)?)\s*(lbs?|pounds)\b/g;
+  const toKg = text => text.replace(lbRe, (m, a) => `${Math.round(parseFloat(a) * 0.4536)} kg`);
+  function setUnit(unit) {
+    document.querySelectorAll('[data-dim]').forEach(el => {
+      const raw = el.dataset.dim;
+      el.textContent = unit === 'cm' ? toKg(toCm(raw)) : raw;
+    });
+    document.querySelectorAll('[data-unit]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.unit === unit)));
+    try { localStorage.setItem('cal-units', unit); } catch {}
+  }
+  document.addEventListener('click', e => {
+    const u = e.target.closest('[data-unit]');
+    if (u) setUnit(u.dataset.unit);
+  });
+  try { if (localStorage.getItem('cal-units') === 'cm') setUnit('cm'); } catch {}
+
+  // ---- add to board (plain family or a named model)
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-add]');
+    if (!b || !board()) return;
+    const model = b.dataset.model;
+    if (model && board().addConfigured) {
+      board().addConfigured(b.dataset.add, '', '', 1, {spec: model, title: model, opts: [['Model', model]], at: window.calCatalog?.sourced, link: location.pathname});
+    } else {
+      board().add(b.dataset.add, '', model || '');
+    }
+  });
+
+  // ---- product stage: thumbnails, hover zoom box, full-screen viewer, 3D, model chips
+  const stage = document.querySelector('[data-stage]');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const thumbs = stage ? [...stage.querySelectorAll('.thumb')] : [];
+  const mainBtn = stage?.querySelector('.stage-view');
+  const mainImg = stage?.querySelector('.stage-img');
+  const caption = stage?.querySelector('[data-caption]');
+  const pane = stage?.querySelector('.zoom-pane');
+  const lens = stage?.querySelector('.zoom-lens');
+  let current = thumbs[0] || null;
+  const groupOf = () => stage?.dataset.group || 'product';
+  const inGroup = g => thumbs.filter(t => t.dataset.group === g);
+  function show(t) {
+    if (!t || !mainImg) return;
+    current = t;
+    const full = t.dataset.full, w = +t.dataset.w;
+    mainImg.removeAttribute('srcset');
+    mainImg.src = w > 840 ? full.replace(/\.webp$/, '-800.webp') : full;
+    mainImg.width = w; mainImg.height = +t.dataset.h;
+    mainImg.alt = t.dataset.label;
+    mainBtn.className = 'stage-view ' + t.dataset.kind;
+    if (caption) caption.textContent = t.dataset.label;
+    thumbs.forEach(x => x.setAttribute('aria-current', String(x === t)));
+  }
+  function setGroup(g) {
+    if (!stage) return;
+    stage.dataset.group = g;
+    stage.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === g)));
+    show(inGroup(g)[0]);
+  }
+  if (stage) {
+    if (current) thumbs.forEach(x => x.setAttribute('aria-current', String(x === current)));
+    stage.addEventListener('click', e => {
+      const t = e.target.closest('.thumb');
+      if (t) show(t);
+      const tab = e.target.closest('[data-tab]');
+      if (tab) setGroup(tab.dataset.tab);
+    });
+    stage.querySelector('[role=tablist]')?.addEventListener('keydown', e => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      const tabs = [...stage.querySelectorAll('[data-tab]')];
+      const i = tabs.findIndex(b => b.getAttribute('aria-selected') === 'true');
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      n.focus(); setGroup(n.dataset.tab);
+    });
+    // hover zoom box (desktop): a lens on the photo, the magnified area in a box beside it
+    if (fine && pane && lens) {
+      const Z = 2.6;
+      mainBtn.addEventListener('pointerenter', () => {
+        if (!current) return;
+        pane.style.backgroundImage = `url("${current.dataset.full}")`;
+        stage.dataset.zooming = '';
+      });
+      mainBtn.addEventListener('pointerleave', () => { delete stage.dataset.zooming; });
+      mainBtn.addEventListener('pointermove', e => {
+        const r = mainImg.getBoundingClientRect();
+        const ar = (+current?.dataset.w || 1) / (+current?.dataset.h || 1);
+        // the image is letterboxed inside its box (object-fit: contain)
+        let iw = r.width, ih = r.width / ar;
+        if (ih > r.height) { ih = r.height; iw = ih * ar; }
+        const ox = r.left + (r.width - iw) / 2, oy = r.top + (r.height - ih) / 2;
+        const x = Math.min(1, Math.max(0, (e.clientX - ox) / iw)), y = Math.min(1, Math.max(0, (e.clientY - oy) / ih));
+        const pw = pane.clientWidth, ph = pane.clientHeight;
+        const bw = iw * Z, bh = ih * Z;
+        pane.style.backgroundSize = `${bw}px ${bh}px`;
+        pane.style.backgroundPosition = `${-(x * bw - pw / 2)}px ${-(y * bh - ph / 2)}px`;
+        lens.style.width = `${pw / Z}px`; lens.style.height = `${ph / Z}px`;
+        const br = mainBtn.getBoundingClientRect();
+        lens.style.transform = `translate(${ox - br.left + x * iw - pw / Z / 2}px, ${oy - br.top + y * ih - ph / Z / 2}px)`;
+      });
+    }
+  }
+  // model chips swap the photo and carry the model to Add to board
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-model-chip]');
+    if (!c) return;
+    document.querySelectorAll('[data-model-chip]').forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+    const t = thumbs.find(x => x.dataset.full === c.dataset.full);
+    if (t) { setGroup(t.dataset.group); show(t); }
+    const code = c.dataset.modelChip;
+    document.querySelectorAll('.hero-actions [data-add], .sticky-buy [data-add]').forEach(b => { b.dataset.model = code; });
+    const sm = document.querySelector('[data-sticky-model]');
+    if (sm) sm.textContent = code;
+  });
+
+  // full-screen viewer: arrows, swipe, click or Zoom to magnify and drag
+  const lb = document.querySelector('[data-lightbox-dialog]');
+  if (lb && thumbs.length) {
+    const img = lb.querySelector('[data-lb-img]'), frame = lb.querySelector('[data-lb-frame]');
+    const count = lb.querySelector('[data-lb-count]'), cap = lb.querySelector('[data-lb-caption]'), zb = lb.querySelector('[data-lb-zoom]');
+    let list = [], idx = 0, zoom = false, px = 0.5, py = 0.5;
+    const paint = () => {
+      const t = list[idx];
+      img.src = t.dataset.full; img.alt = t.dataset.label;
+      count.textContent = `${idx + 1} / ${list.length} · ${t.dataset.group === 'setting' ? 'In a setting' : 'Product'}`;
+      cap.textContent = t.dataset.label;
+      setZoom(false);
+    };
+    const setZoom = z => {
+      zoom = z; zb.setAttribute('aria-pressed', String(z)); frame.toggleAttribute('data-zoomed', z);
+      img.style.transformOrigin = `${px * 100}% ${py * 100}%`;
+    };
+    const open = (t) => {
+      list = inGroup(t.dataset.group); idx = Math.max(0, list.indexOf(t));
+      paint(); lb.showModal();
+    };
+    const step = d => { idx = (idx + d + list.length) % list.length; paint(); };
+    document.addEventListener('click', e => {
+      if (e.target.closest('[data-lightbox]')) { e.preventDefault(); open(current || thumbs[0]); }
+      const g = e.target.closest('[data-open-setting]');
+      if (g) { const t = inGroup('setting')[+g.dataset.openSetting]; if (t) open(t); }
+    });
+    lb.querySelector('[data-lb-prev]').addEventListener('click', () => step(-1));
+    lb.querySelector('[data-lb-next]').addEventListener('click', () => step(1));
+    lb.querySelector('[data-lb-close]').addEventListener('click', () => lb.close());
+    zb.addEventListener('click', () => setZoom(!zoom));
+    frame.addEventListener('click', e => {
+      const r = img.getBoundingClientRect();
+      px = (e.clientX - r.left) / r.width; py = (e.clientY - r.top) / r.height;
+      setZoom(!zoom);
+    });
+    frame.addEventListener('pointermove', e => {
+      if (!zoom || e.pointerType !== 'mouse') return;
+      const r = frame.getBoundingClientRect();
+      px = (e.clientX - r.left) / r.width; py = (e.clientY - r.top) / r.height;
+      img.style.transformOrigin = `${px * 100}% ${py * 100}%`;
+    });
+    lb.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
+    });
+    let sx = null;
+    frame.addEventListener('touchstart', e => { sx = e.touches.length === 1 && !zoom ? e.touches[0].clientX : null; }, {passive: true});
+    frame.addEventListener('touchend', e => {
+      if (sx == null) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+      sx = null;
+    });
+  }
+
+  // 3D: model-viewer is loaded only when someone asks for it; geometry comes from the maker's CAD per model
+  const v3d = document.querySelector('[data-3d-dialog]');
+  const sel3d = v3d?.querySelector('[data-3d-select]');
+  let mvLoading = null;
+  function load3d(src) {
+    const frame = v3d.querySelector('[data-3d-frame]');
+    let mv = frame.querySelector('model-viewer');
+    if (!mv) {
+      frame.innerHTML = `<model-viewer alt="${document.querySelector('h1')?.textContent || ''} 3D model" camera-controls touch-action="pan-y" shadow-intensity="0.9" shadow-softness="0.8" exposure="1.05" environment-image="neutral" camera-orbit="-30deg 78deg auto" interaction-prompt="auto" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed"${reduce ? '' : ' auto-rotate auto-rotate-delay="2500" rotation-per-second="18deg"'}><button slot="ar-button" class="btn ar-btn">View in your space</button><div slot="progress-bar" class="v3d-progress"></div></model-viewer><p class="v3d-loading">Loading the 3D model…</p>`;
+      mv = frame.querySelector('model-viewer');
+      mv.addEventListener('load', () => frame.querySelector('.v3d-loading')?.setAttribute('hidden', ''));
+      mv.addEventListener('error', () => { const l = frame.querySelector('.v3d-loading'); if (l) { l.hidden = false; l.textContent = 'This 3D model could not load.'; } });
+      self.ModelViewerElement = Object.assign(self.ModelViewerElement || {}, {meshoptDecoderLocation: '../vendor/meshopt-ready.js'});
+      mvLoading = mvLoading || new Promise((res, rej) => { const sc = document.createElement('script'); sc.type = 'module'; sc.src = '../vendor/model-viewer.min.js'; sc.onload = res; sc.onerror = rej; document.head.append(sc); });
+      mvLoading.catch(() => { frame.innerHTML = '<p class="v3d-loading">The 3D viewer could not load on this connection.</p>'; });
+    }
+    frame.querySelector('.v3d-loading')?.removeAttribute('hidden');
+    mv.src = src;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-3d]');
+    if (!b || !v3d || !sel3d) return;
+    const chip = b.dataset.code || document.querySelector('[data-model-chip][aria-pressed=true]')?.dataset.modelChip;
+    const opt = [...sel3d.options].find(o => o.dataset.code === chip) || sel3d.options[0];
+    sel3d.value = opt.value;
+    v3d.showModal();
+    load3d(opt.value);
+  });
+  sel3d?.addEventListener('change', () => load3d(sel3d.value));
+  v3d?.querySelector('[data-3d-close]').addEventListener('click', () => v3d.close());
+
+  // dimension drawings (inline SVG so the page fonts apply)
+  const dd = document.querySelector('[data-dims-dialog]');
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-dims]');
+    if (!b || !dd) return;
+    const frame = dd.querySelector('[data-dims-frame]');
+    dd.querySelector('[data-dims-title]').textContent = `${b.dataset.code} dimensions`;
+    frame.innerHTML = '<p class="v3d-loading">Loading the drawing…</p>';
+    dd.showModal();
+    fetch(b.dataset.dims).then(r => r.ok ? r.text() : Promise.reject()).then(t => { frame.innerHTML = t; }, () => { frame.innerHTML = '<p class="v3d-loading">The drawing could not load.</p>'; });
+  });
+  dd?.querySelector('[data-dims-close]').addEventListener('click', () => dd.close());
+  dd?.querySelector('[data-print-dims]').addEventListener('click', () => { document.body.dataset.printingDims = ''; window.print(); delete document.body.dataset.printingDims; });
+
+  // sticky bar once the hero is out of view
+  const sticky = document.querySelector('[data-sticky]'), hero = document.querySelector('[data-hero]');
+  if (sticky && hero && 'IntersectionObserver' in window) {
+    sticky.hidden = false;
+    new IntersectionObserver(([en]) => sticky.toggleAttribute('data-on', !en.isIntersecting && en.boundingClientRect.top < 0)).observe(hero);
+  }
+
+  // share, print, compare, recently viewed
+  const heroMsg = document.querySelector('[data-hero-msg]');
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-share]')) {
+      const data = {title: document.title, url: location.href.split('#')[0]};
+      if (navigator.share) navigator.share(data).catch(() => {});
+      else (navigator.clipboard ? navigator.clipboard.writeText(data.url) : Promise.reject()).then(() => say(heroMsg, 'Link copied'), () => say(heroMsg, data.url));
+    }
+    if (e.target.closest('[data-print]')) window.print();
+    const c = e.target.closest('[data-compare]');
+    if (c) {
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem('cal-compare')) || []; } catch {}
+      const id = c.dataset.compare;
+      list = list.includes(id) ? list.filter(x => x !== id) : [...list.filter(x => x !== id), id].slice(-3);
+      try { localStorage.setItem('cal-compare', JSON.stringify(list)); } catch {}
+      paintCompare(list);
+      if (list.includes(id)) heroMsg.innerHTML = `Added to compare (${list.length} of 3). <a href="../index.html?compare=${list.join(',')}">Compare now</a>`;
+      else say(heroMsg, 'Removed from compare');
+    }
+  });
+  function paintCompare(list) {
+    document.querySelectorAll('[data-compare]').forEach(b => { const on = list.includes(b.dataset.compare); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'In compare' : 'Compare'; });
+  }
+  try { paintCompare(JSON.parse(localStorage.getItem('cal-compare')) || []); } catch {}
+  try {
+    const KEYR = 'cal-recent';
+    const prev = (JSON.parse(localStorage.getItem(KEYR)) || []).filter(x => x !== familyId);
+    localStorage.setItem(KEYR, JSON.stringify([familyId, ...prev].slice(0, 9)));
+    const fams = Object.fromEntries((window.calCatalog?.families || []).map(f => [f.id, f]));
+    const show = prev.filter(id => fams[id]).slice(0, 4);
+    const box = document.querySelector('[data-recent]');
+    if (box && show.length) {
+      const e = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+      box.querySelector('[data-recent-list]').innerHTML = show.map(id => { const f = fams[id]; return `<li class="card"><a href="../${e(id)}/index.html"><div class="card-media">${f.img ? `<img class="card-img ${e(f.kind)}" src="../${e(f.img)}" alt="" width="${f.w}" height="${f.h}" loading="lazy">` : ''}</div><p class="card-maker">${e(f.maker)}</p><h3 class="card-name">${e(f.name)}</h3></a></li>`; }).join('');
+      box.hidden = false;
+    }
+  } catch {}
+
+  // ---- OM spec builder
+  const dataEl = document.getElementById('family-data');
+  const host = document.querySelector('[data-builder]');
+  if (!dataEl || !host) return;
+  (dataEl.dataset.src ? fetch(dataEl.dataset.src).then(r => r.json()) : Promise.resolve(JSON.parse(dataEl.textContent)))
+    .then(builder, () => { host.innerHTML = '<p class="note">The spec builder could not load. Every model and option is listed above, and your Cal rep can build the spec with you.</p>'; });
+  function builder(fam) {
+  const KEY = 'cal-spec-' + fam.id;
+  const params = new URLSearchParams(location.search);
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+  if (params.get('m')) {
+    state = {model: params.get('m'), opts: {}};
+    (params.get('o') || '').split('|').filter(Boolean).forEach(pair => {
+      const i = pair.indexOf(':');
+      if (i > 0) state.opts[decodeURIComponent(pair.slice(0, i))] = decodeURIComponent(pair.slice(i + 1));
+    });
+  }
+  const models = fam.models;
+  const find = code => models.find(m => m.code === code) || models[0];
+  let model = find(state.model);
+  let opts = state.opts || {};
+  let qty = Math.max(1, +state.qty || 1);
+
+  const optKey = o => o.code || o.label;
+  // OM lists arms as several 'Arm Group N' lists; show them as one Arms choice.
+  function view(groups) {
+    const out = [], arms = {group: 'Arms', options: [], sets: []};
+    groups.forEach(g => {
+      if (/^arm group/i.test(g.group)) { arms.sets.push(g); arms.options.push(...g.options); }
+      else out.push(g);
+    });
+    if (arms.options.length) out.splice(Math.min(1, out.length), 0, arms);
+    return out;
+  }
+  function render() {
+    const groupsView = view(model.options);
+    // keep only options that exist for this model
+    const valid = {};
+    groupsView.forEach(g => {
+      const chosen = opts[g.group];
+      if (chosen && g.options.some(o => optKey(o) === chosen)) valid[g.group] = chosen;
+    });
+    opts = valid;
+    const groups = groupsView.map((g, i) => {
+      const id = `bld-${i}`;
+      const one = o => `<option value="${esc(optKey(o))}"${opts[g.group] === optKey(o) ? ' selected' : ''}>${esc(o.label)}</option>`;
+      const choices = g.sets ? g.sets.map(set => `<optgroup label="${esc(set.group)}">${set.options.map(one).join('')}</optgroup>`).join('') : g.options.map(one).join('');
+      const sel = g.options.find(o => optKey(o) === opts[g.group]);
+      const note = sel && sel.notes && sel.notes.length ? `<span class="bld-note">${esc(sel.notes.slice(0, 2).join(' · '))}</span>` : '';
+      return `<label for="${id}">${esc(g.group)}<select id="${id}" data-group="${esc(g.group)}"><option value="">Standard / decide later</option>${choices}</select>${note}</label>`;
+    }).join('');
+    const modelOpts = models.map(m => `<option value="${esc(m.code)}"${m.code === model.code ? ' selected' : ''}>${esc(m.code)} · ${esc(m.group)}</option>`).join('');
+    const chosen = Object.entries(opts);
+    const spec = [model.code, ...chosen.map(([, v]) => v)].join(' · ');
+    const dims = model.dims.filter(([k]) => /height|width|seat|back|depth/i.test(k)).slice(0, 5);
+    host.innerHTML = `
+      <div class="bld-fields">
+        <label for="bld-model">Model<select id="bld-model">${modelOpts}</select></label>
+        ${groups || '<p class="muted">OM lists no separate options for this model. Fabric and finish are chosen with your rep.</p>'}
+      </div>
+      <div class="bld-out" aria-live="polite">
+        <h3>Your spec</h3>
+        <p class="bld-code">${esc(spec)}</p>
+        <ul>${chosen.map(([g, v]) => `<li>${esc(g)}: ${esc(v)}</li>`).join('') || '<li>Standard options</li>'}
+        ${dims.map(([k, v]) => `<li>${esc(k)}: <span data-dim="${esc(v)}">${esc(v)}</span></li>`).join('')}</ul>
+        <label class="bld-qty" for="bld-qty">Quantity <input id="bld-qty" type="number" min="1" max="999" value="${qty}"></label>
+        <button class="btn" type="button" data-bld-add>Add this spec to project board</button>
+        <button class="btn ghost" type="button" data-bld-copy>Copy spec and link</button>
+        <p class="toast-inline" data-bld-msg></p>
+        <p class="fine">Fabric, color and compatibility are confirmed by your Cal rep with OM. Price comes from OM’s published price list and your dealer quote.</p>
+      </div>`;
+    try { if (localStorage.getItem('cal-units') === 'cm') setUnit('cm'); } catch {}
+    save();
+  }
+  function link() {
+    const p = new URLSearchParams();
+    p.set('m', model.code);
+    const o = Object.entries(opts).map(([g, v]) => encodeURIComponent(g) + ':' + encodeURIComponent(v)).join('|');
+    if (o) p.set('o', o);
+    return location.origin + location.pathname + '?' + p + '#builder';
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({model: model.code, opts, qty})); } catch {}
+  }
+  host.addEventListener('change', e => {
+    if (e.target.id === 'bld-model') { model = find(e.target.value); render(); return; }
+    if (e.target.id === 'bld-qty') { qty = Math.max(1, Math.min(999, +e.target.value || 1)); save(); return; }
+    const g = e.target.dataset.group;
+    if (g) { if (e.target.value) opts[g] = e.target.value; else delete opts[g]; render(); document.querySelector(`[data-group="${CSS.escape(g)}"]`)?.focus(); }
+  });
+  host.addEventListener('click', e => {
+    const msg = host.querySelector('[data-bld-msg]');
+    const spec = [model.code, ...Object.values(opts)].join(' · ');
+    if (e.target.closest('[data-bld-add]')) {
+      if (!board()) return;
+      if (board().addConfigured) {
+        board().addConfigured(fam.id, '', '', qty, {spec, title: `${fam.name} ${model.code}`, opts: [['Model', model.code], ...Object.entries(opts)],
+          unit: null, pv: 'OM published options, ' + (window.calCatalog?.sourced || ''), at: window.calCatalog?.sourced, link: link()});
+      } else {
+        for (let i = 0; i < qty; i++) board().add(fam.id, '', spec);
+      }
+      say(msg, `Added ${qty} × ${spec}`);
+    }
+    if (e.target.closest('[data-bld-copy]')) {
+      const text = `${fam.maker} ${fam.name}\n${spec}\nQty ${qty}\n${link()}`;
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => say(msg, 'Copied'), () => say(msg, link()));
+    }
+  });
+  document.addEventListener('click', e => {
+    const p = e.target.closest('[data-pick]');
+    if (!p) return;
+    model = find(p.dataset.pick); opts = {}; render();
+    document.getElementById('builder').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    document.getElementById('bld-model').focus({preventScroll: true});
+  });
+  function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); }
+  render();
+  }
+})();

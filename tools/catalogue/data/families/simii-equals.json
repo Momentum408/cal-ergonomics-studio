@@ -1,0 +1,301 @@
+{
+"id": "simii-equals",
+"maker": "Simii",
+"name": "Equals tables & desks",
+"cat": "Tables",
+"src": "https://simiidesign.com/collections/equals-tables-desks",
+"find": "shopify:equals-tables-desks",
+"products": [
+{
+"url": "https://simiidesign.com/products/equals-coffee-tables",
+"name": "Equals Coffee Tables",
+"desc": [
+"Equals’ frame-based construction makes assembly easy and quick for a table of any size with a single tool.",
+"Options such as bag hooks, power, cargo nets and wire managers easily attach to the frame."
+],
+"images": [
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/E48RCoffe01-1.jpg?v=1679929040",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/equalscoffeeheight.jpg?v=1681755048",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/E3636Coffee01-1.jpg?v=1681755048",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/E42460Coffee01-1.jpg?v=1681755048"
+],
+"variants": [
+[
+"24\" x 60\" Rec / 15\"",
+null,
+"1224.00"
+],
+[
+"24\" x 72\" Rec / 15\"",
+null,
+"1260.00"
+],
+[
+"30\" x 60\" Rec / 15\"",
+null,
+"1239.00"
+],
+[
+"30\" x 72\" Rec / 15\"",
+null,
+"1263.00"
+],
+[
+"42\" Round / 15\"",
+null,
+"1268.00"
+],
+[
+"48\" Round / 15\"",
+"",
+"1284.00"
+],
+[
+"60\" Round / 15\"",
+"",
+"1400.00"
+],
+[
+"42\" Square / 15\"",
+"",
+"1292.00"
+],
+[
+"48\" Square / 15\"",
+"",
+"1336.00"
+],
+[
+"60\" Square / 15\"",
+"",
+"1442.00"
+]
+],
+"options": [
+[
+"Size",
+[
+"24\" x 60\" Rec",
+"24\" x 72\" Rec",
+"30\" x 60\" Rec",
+"30\" x 72\" Rec",
+"42\" Round",
+"48\" Round",
+"60\" Round",
+"42\" Square",
+"48\" Square",
+"60\" Square"
+]
+],
+[
+"Height",
+[
+"15\""
+]
+]
+],
+"type": "",
+"tags": "equalsnopet"
+},
+{
+"url": "https://simiidesign.com/products/equals-round-tables-1",
+"name": "Equals Rectangle Tables + Desks",
+"desc": [
+"Equals’ frame-based construction makes assembly easy and quick for a table of any size with a single tool.",
+"Options such as bag hooks, power, cargo nets and wire managers easily attach to the frame."
+],
+"images": [
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/E3060Desk02-1_5cc942a8-3558-4a3c-93c4-5c19a8f81c04.jpg?v=1679928605",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/IMG_0287_51c36fe6-01c0-4356-8c95-e65e585ce021.jpg?v=1679928635",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/files/IMG_0447silveredit.png?v=1690998882"
+],
+"variants": [
+[
+"24\" x 60\" / 29\"",
+null,
+"1252.00"
+],
+[
+"24\" x 72\" / 29\"",
+null,
+"1278.00"
+],
+[
+"30\" x 60\" / 29\"",
+null,
+"1267.00"
+],
+[
+"30\" x 72\" / 29\"",
+"",
+"1344.00"
+],
+[
+"48\" x 96\" / 29\"",
+"",
+"1786.00"
+]
+],
+"options": [
+[
+"Size",
+[
+"24\" x 60\"",
+"24\" x 72\"",
+"30\" x 60\"",
+"30\" x 72\"",
+"48\" x 96\""
+]
+],
+[
+"Height",
+[
+"29\""
+]
+]
+],
+"type": "",
+"tags": "equals"
+},
+{
+"url": "https://simiidesign.com/products/equals-round-tables",
+"name": "Equals Round Tables",
+"desc": [
+"Equals’ frame-based construction makes assembly easy and quick for a table of any size with a single tool.",
+"Options such as bag hooks, power, cargo nets and wire managers easily attach to the frame."
+],
+"images": [
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/E42Round01-1.jpg?v=1681411230",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/IMG_0382corrected.png?v=1681754102",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/IMG_0489small.png?v=1681754102",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/files/Equals4.jpg?v=1682430634"
+],
+"variants": [
+[
+"42\" / 29\"",
+null,
+"1296.00"
+],
+[
+"48\" / 29\"",
+null,
+"1312.00"
+],
+[
+"60\" / 29\"",
+null,
+"1481.00"
+]
+],
+"options": [
+[
+"Size",
+[
+"42\"",
+"48\"",
+"60\""
+]
+],
+[
+"Height",
+[
+"29\""
+]
+]
+],
+"type": "",
+"tags": "equalsnopet"
+},
+{
+"url": "https://simiidesign.com/products/equals-square-tables",
+"name": "Equals Square Tables",
+"desc": [
+"Equals’ frame-based construction makes assembly easy and quick for a table of any size with a single tool.",
+"Options such as bag hooks, power, cargo nets and wire managers easily attach to the frame."
+],
+"images": [
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/E6060Desk01-2.jpg?v=1679339623",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/IMG_0218.jpg?v=1679339642",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/products/IMG_0459.jpg?v=1679339698"
+],
+"variants": [
+[
+"42\" / 29\"",
+null,
+"1320.00"
+],
+[
+"48\" / 29\"",
+null,
+"1364.00"
+],
+[
+"60\" / 29\"",
+null,
+"1523.00"
+]
+],
+"options": [
+[
+"Size",
+[
+"42\"",
+"48\"",
+"60\""
+]
+],
+[
+"Height",
+[
+"29\""
+]
+]
+],
+"type": "",
+"tags": "equalsnopet"
+}
+],
+"page": {
+"url": "https://simiidesign.com/collections/equals-tables-desks",
+"name": "EQUALS TABLES + DESKS",
+"ogtitle": "EQUALS TABLES + DESKS",
+"meta": "Design, develop and deliver best-in-class product with exceptional value and undeniable quality.",
+"images": [
+"http://simiidesign.com/cdn/shop/collections/Home_Office.jpg?v=1707233643",
+"https://simiidesign.com/cdn/shop/collections/Home_Office.jpg?v=1707233643",
+"https://simiidesign.com/cdn/shop/products/E48RCoffe01-1.jpg?v=1679929040&width=1",
+"https://simiidesign.com/cdn/shop/products/E3060Desk02-1_5cc942a8-3558-4a3c-93c4-5c19a8f81c04.jpg?v=1679928605&width=1",
+"https://simiidesign.com/cdn/shop/products/E42Round01-1.jpg?v=1681411230&width=1",
+"https://simiidesign.com/cdn/shop/products/E6060Desk01-2.jpg?v=1679339623&width=1",
+"https://simiidesign.com/cdn/shop/files/Equals_2.jpg?v=1681415117&width=1",
+"https://simiidesign.com/cdn/shop/files/IMG_0180corrected.jpg?v=1679927251&width=1",
+"https://simiidesign.com/cdn/shop/files/Equals_1.jpg?v=1681414995&width=1",
+"https://simiidesign.com/cdn/shop/files/Statement_of_Line_d9aab113-cdf8-4e67-9915-22ebab2b1791.png?v=1681423362&width=1",
+"https://simiidesign.com/cdn/shop/files/Materials_Finishes.png?v=1680183968&width=1",
+"https://simiidesign.com/cdn/shop/files/Specs_3bd3efd9-f445-42db-90d3-ae562517ed07.png?v=1680183968&width=1",
+"https://simiidesign.com/cdn/shop/files/Equals_Installation.png?v=1682009561&width=1"
+],
+"pdfs": [
+[
+"EQUALS TABLES + DESKS",
+"https://cdn.shopify.com/s/files/1/0555/9910/4289/files/Equals_SOL_new_CMF.pdf?v=1721748777"
+]
+],
+"text": [
+"The Original: The table that started it all for Simii. Equals is original in design, assembly, functionality and performance.",
+"COLLECTION PRODUCTS",
+"Equals Coffee Tables",
+"Equals Rectangle Tables + Desks",
+"Equals Round Tables",
+"Equals Square Tables",
+"FEATURES",
+"Equals is thoughtfully designed with the user in mind from selecting options to putting your tables and desks together. The frame combines light-scale aesthetics with intense capability. High-intelligence components create connectivity and adaptability.",
+"RESOURCES",
+"Statement of Line",
+"Materials + Finishes",
+"Specifications",
+"Assembly Instructions",
+"Choosing a selection results in a full page refresh."
+]
+}
+}

@@ -1,0 +1,4103 @@
+[
+{
+"id": 4683,
+"date": "2026-07-09T17:10:49",
+"date_gmt": "2026-07-09T17:10:49",
+"guid": {
+"rendered": "https://cal-ergonomics.com/?post_type=product-series&#038;p=4683"
+},
+"modified": "2026-07-13T17:29:02",
+"modified_gmt": "2026-07-13T17:29:02",
+"slug": "om5-evolved",
+"status": "publish",
+"type": "product-series",
+"link": "https://cal-ergonomics.com/product-series/om5-evolved/",
+"title": {
+"rendered": "OM5® evolved"
+},
+"content": {
+"rendered": "\n<p class=\"wp-block-paragraph\">OM&#8217;s newest flagship — a full evolution of one of the most specified task chairs in the line. Mesh back, refined ergonomics, active nesting for collaborative environments. Just shipped.</p>\n",
+"protected": false
+},
+"excerpt": {
+"rendered": "<p>OM&#8217;s newest flagship — a full evolution of one of the most specified task chairs in the line. Mesh back, refined ergonomics, active nesting for collaborative environments. Just shipped.</p>\n",
+"protected": false
+},
+"featured_media": 4835,
+"template": "",
+"environment": [
+18,
+21
+],
+"class_list": [
+"post-4683",
+"product-series",
+"type-product-series",
+"status-publish",
+"has-post-thumbnail",
+"hentry",
+"environment-workspaces",
+"environment-conference-executive"
+],
+"acf": [],
+"post_slider_layout_featured_media_urls": {
+"thumbnail": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/om5evolved-1-150x150.png",
+150,
+150,
+true
+],
+"post_slider_layout_landscape_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/om5evolved-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/om5evolved-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/om5evolved-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_landscape": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/om5evolved-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/om5evolved-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/om5evolved-1.png",
+200,
+300,
+false
+],
+"full": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/om5evolved-1.png",
+200,
+300,
+false
+]
+},
+"yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>OM5® evolved - Cal Ergonomics</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://cal-ergonomics.com/product-series/om5-evolved/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"OM5® evolved - Cal Ergonomics\" />\n<meta property=\"og:description\" content=\"OM&#8217;s newest flagship — a full evolution of one of the most specified task chairs in the line. Mesh back, refined ergonomics, active nesting for collaborative environments. Just shipped.\" />\n<meta property=\"og:url\" content=\"https://cal-ergonomics.com/product-series/om5-evolved/\" />\n<meta property=\"og:site_name\" content=\"Cal Ergonomics\" />\n<meta property=\"article:modified_time\" content=\"2026-07-13T17:29:02+00:00\" />\n<meta property=\"og:image\" content=\"https://cal-ergonomics.com/wp-content/uploads/2026/07/om5evolved-1.png\" />\n\t<meta property=\"og:image:width\" content=\"200\" />\n\t<meta property=\"og:image:height\" content=\"300\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/om5-evolved\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/om5-evolved\\/\",\"name\":\"OM5® evolved - Cal Ergonomics\",\"isPartOf\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/om5-evolved\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/om5-evolved\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/om5evolved-1.png\",\"datePublished\":\"2026-07-09T17:10:49+00:00\",\"dateModified\":\"2026-07-13T17:29:02+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/om5-evolved\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/cal-ergonomics.com\\/product-series\\/om5-evolved\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/om5-evolved\\/#primaryimage\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/om5evolved-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/om5evolved-1.png\",\"width\":200,\"height\":300},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/om5-evolved\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/cal-ergonomics.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"OM5® evolved\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"name\":\"Cal Ergonomics\",\"description\":\"\",\"publisher\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/cal-ergonomics.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\",\"name\":\"Cal Ergonomics\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"width\":650,\"height\":140,\"caption\":\"Cal Ergonomics\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+"yoast_head_json": {
+"title": "OM5® evolved - Cal Ergonomics",
+"robots": {
+"index": "index",
+"follow": "follow",
+"max-snippet": "max-snippet:-1",
+"max-image-preview": "max-image-preview:large",
+"max-video-preview": "max-video-preview:-1"
+},
+"canonical": "https://cal-ergonomics.com/product-series/om5-evolved/",
+"og_locale": "en_US",
+"og_type": "article",
+"og_title": "OM5® evolved - Cal Ergonomics",
+"og_description": "OM&#8217;s newest flagship — a full evolution of one of the most specified task chairs in the line. Mesh back, refined ergonomics, active nesting for collaborative environments. Just shipped.",
+"og_url": "https://cal-ergonomics.com/product-series/om5-evolved/",
+"og_site_name": "Cal Ergonomics",
+"article_modified_time": "2026-07-13T17:29:02+00:00",
+"og_image": [
+{
+"width": 200,
+"height": 300,
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/om5evolved-1.png",
+"type": "image/png"
+}
+],
+"twitter_card": "summary_large_image",
+"schema": {
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebPage",
+"@id": "https://cal-ergonomics.com/product-series/om5-evolved/",
+"url": "https://cal-ergonomics.com/product-series/om5-evolved/",
+"name": "OM5® evolved - Cal Ergonomics",
+"isPartOf": {
+"@id": "https://cal-ergonomics.com/#website"
+},
+"primaryImageOfPage": {
+"@id": "https://cal-ergonomics.com/product-series/om5-evolved/#primaryimage"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/product-series/om5-evolved/#primaryimage"
+},
+"thumbnailUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/om5evolved-1.png",
+"datePublished": "2026-07-09T17:10:49+00:00",
+"dateModified": "2026-07-13T17:29:02+00:00",
+"breadcrumb": {
+"@id": "https://cal-ergonomics.com/product-series/om5-evolved/#breadcrumb"
+},
+"inLanguage": "en-US",
+"potentialAction": [
+{
+"@type": "ReadAction",
+"target": [
+"https://cal-ergonomics.com/product-series/om5-evolved/"
+]
+}
+]
+},
+{
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/product-series/om5-evolved/#primaryimage",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/om5evolved-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/om5evolved-1.png",
+"width": 200,
+"height": 300
+},
+{
+"@type": "BreadcrumbList",
+"@id": "https://cal-ergonomics.com/product-series/om5-evolved/#breadcrumb",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://cal-ergonomics.com/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "OM5® evolved"
+}
+]
+},
+{
+"@type": "WebSite",
+"@id": "https://cal-ergonomics.com/#website",
+"url": "https://cal-ergonomics.com/",
+"name": "Cal Ergonomics",
+"description": "",
+"publisher": {
+"@id": "https://cal-ergonomics.com/#organization"
+},
+"potentialAction": [
+{
+"@type": "SearchAction",
+"target": {
+"@type": "EntryPoint",
+"urlTemplate": "https://cal-ergonomics.com/?s={search_term_string}"
+},
+"query-input": {
+"@type": "PropertyValueSpecification",
+"valueRequired": true,
+"valueName": "search_term_string"
+}
+}
+],
+"inLanguage": "en-US"
+},
+{
+"@type": "Organization",
+"@id": "https://cal-ergonomics.com/#organization",
+"name": "Cal Ergonomics",
+"url": "https://cal-ergonomics.com/",
+"logo": {
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"width": 650,
+"height": 140,
+"caption": "Cal Ergonomics"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/"
+}
+}
+]
+}
+},
+"_links": {
+"self": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series/4683",
+"targetHints": {
+"allow": [
+"GET"
+]
+}
+}
+],
+"collection": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series"
+}
+],
+"about": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/types/product-series"
+}
+],
+"wp:featuredmedia": [
+{
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media/4835"
+}
+],
+"wp:attachment": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media?parent=4683"
+}
+],
+"wp:term": [
+{
+"taxonomy": "environment",
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/environment?post=4683"
+}
+],
+"curies": [
+{
+"name": "wp",
+"href": "https://api.w.org/{rel}",
+"templated": true
+}
+]
+}
+},
+{
+"id": 4704,
+"date": "2026-07-09T17:35:39",
+"date_gmt": "2026-07-09T17:35:39",
+"guid": {
+"rendered": "https://cal-ergonomics.com/?post_type=product-series&#038;p=4704"
+},
+"modified": "2026-07-13T17:30:19",
+"modified_gmt": "2026-07-13T17:30:19",
+"slug": "yes-series",
+"status": "publish",
+"type": "product-series",
+"link": "https://cal-ergonomics.com/product-series/yes-series/",
+"title": {
+"rendered": "Yes Series"
+},
+"content": {
+"rendered": "\n<p class=\"wp-block-paragraph\">OM&#8217;s value-tier contract chair without the value-tier feel. Full ergonomic adjustment, clean lines, and a range of fabric options — for projects where budget is the primary constraint but quality still matters.<br></p>\n",
+"protected": false
+},
+"excerpt": {
+"rendered": "<p>OM&#8217;s value-tier contract chair without the value-tier feel. Full ergonomic adjustment, clean lines, and a range of fabric options — for projects where budget is the primary constraint but quality still matters.</p>\n",
+"protected": false
+},
+"featured_media": 4839,
+"template": "",
+"environment": [
+18,
+24
+],
+"class_list": [
+"post-4704",
+"product-series",
+"type-product-series",
+"status-publish",
+"has-post-thumbnail",
+"hentry",
+"environment-workspaces",
+"environment-guest-stacking"
+],
+"acf": [],
+"post_slider_layout_featured_media_urls": {
+"thumbnail": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Yes-2-150x150.png",
+150,
+150,
+true
+],
+"post_slider_layout_landscape_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Yes-2.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Yes-2.png",
+200,
+300,
+false
+],
+"post_slider_layout_square_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Yes-2.png",
+200,
+300,
+false
+],
+"post_slider_layout_landscape": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Yes-2.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Yes-2.png",
+200,
+300,
+false
+],
+"post_slider_layout_square": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Yes-2.png",
+200,
+300,
+false
+],
+"full": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Yes-2.png",
+200,
+300,
+false
+]
+},
+"yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Yes Series - Cal Ergonomics</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://cal-ergonomics.com/product-series/yes-series/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"Yes Series - Cal Ergonomics\" />\n<meta property=\"og:description\" content=\"OM&#8217;s value-tier contract chair without the value-tier feel. Full ergonomic adjustment, clean lines, and a range of fabric options — for projects where budget is the primary constraint but quality still matters.\" />\n<meta property=\"og:url\" content=\"https://cal-ergonomics.com/product-series/yes-series/\" />\n<meta property=\"og:site_name\" content=\"Cal Ergonomics\" />\n<meta property=\"article:modified_time\" content=\"2026-07-13T17:30:19+00:00\" />\n<meta property=\"og:image\" content=\"https://cal-ergonomics.com/wp-content/uploads/2026/07/Yes-2.png\" />\n\t<meta property=\"og:image:width\" content=\"200\" />\n\t<meta property=\"og:image:height\" content=\"300\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/yes-series\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/yes-series\\/\",\"name\":\"Yes Series - Cal Ergonomics\",\"isPartOf\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/yes-series\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/yes-series\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/Yes-2.png\",\"datePublished\":\"2026-07-09T17:35:39+00:00\",\"dateModified\":\"2026-07-13T17:30:19+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/yes-series\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/cal-ergonomics.com\\/product-series\\/yes-series\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/yes-series\\/#primaryimage\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/Yes-2.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/Yes-2.png\",\"width\":200,\"height\":300},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/yes-series\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/cal-ergonomics.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Yes Series\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"name\":\"Cal Ergonomics\",\"description\":\"\",\"publisher\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/cal-ergonomics.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\",\"name\":\"Cal Ergonomics\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"width\":650,\"height\":140,\"caption\":\"Cal Ergonomics\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+"yoast_head_json": {
+"title": "Yes Series - Cal Ergonomics",
+"robots": {
+"index": "index",
+"follow": "follow",
+"max-snippet": "max-snippet:-1",
+"max-image-preview": "max-image-preview:large",
+"max-video-preview": "max-video-preview:-1"
+},
+"canonical": "https://cal-ergonomics.com/product-series/yes-series/",
+"og_locale": "en_US",
+"og_type": "article",
+"og_title": "Yes Series - Cal Ergonomics",
+"og_description": "OM&#8217;s value-tier contract chair without the value-tier feel. Full ergonomic adjustment, clean lines, and a range of fabric options — for projects where budget is the primary constraint but quality still matters.",
+"og_url": "https://cal-ergonomics.com/product-series/yes-series/",
+"og_site_name": "Cal Ergonomics",
+"article_modified_time": "2026-07-13T17:30:19+00:00",
+"og_image": [
+{
+"width": 200,
+"height": 300,
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/Yes-2.png",
+"type": "image/png"
+}
+],
+"twitter_card": "summary_large_image",
+"schema": {
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebPage",
+"@id": "https://cal-ergonomics.com/product-series/yes-series/",
+"url": "https://cal-ergonomics.com/product-series/yes-series/",
+"name": "Yes Series - Cal Ergonomics",
+"isPartOf": {
+"@id": "https://cal-ergonomics.com/#website"
+},
+"primaryImageOfPage": {
+"@id": "https://cal-ergonomics.com/product-series/yes-series/#primaryimage"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/product-series/yes-series/#primaryimage"
+},
+"thumbnailUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/Yes-2.png",
+"datePublished": "2026-07-09T17:35:39+00:00",
+"dateModified": "2026-07-13T17:30:19+00:00",
+"breadcrumb": {
+"@id": "https://cal-ergonomics.com/product-series/yes-series/#breadcrumb"
+},
+"inLanguage": "en-US",
+"potentialAction": [
+{
+"@type": "ReadAction",
+"target": [
+"https://cal-ergonomics.com/product-series/yes-series/"
+]
+}
+]
+},
+{
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/product-series/yes-series/#primaryimage",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/Yes-2.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/Yes-2.png",
+"width": 200,
+"height": 300
+},
+{
+"@type": "BreadcrumbList",
+"@id": "https://cal-ergonomics.com/product-series/yes-series/#breadcrumb",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://cal-ergonomics.com/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yes Series"
+}
+]
+},
+{
+"@type": "WebSite",
+"@id": "https://cal-ergonomics.com/#website",
+"url": "https://cal-ergonomics.com/",
+"name": "Cal Ergonomics",
+"description": "",
+"publisher": {
+"@id": "https://cal-ergonomics.com/#organization"
+},
+"potentialAction": [
+{
+"@type": "SearchAction",
+"target": {
+"@type": "EntryPoint",
+"urlTemplate": "https://cal-ergonomics.com/?s={search_term_string}"
+},
+"query-input": {
+"@type": "PropertyValueSpecification",
+"valueRequired": true,
+"valueName": "search_term_string"
+}
+}
+],
+"inLanguage": "en-US"
+},
+{
+"@type": "Organization",
+"@id": "https://cal-ergonomics.com/#organization",
+"name": "Cal Ergonomics",
+"url": "https://cal-ergonomics.com/",
+"logo": {
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"width": 650,
+"height": 140,
+"caption": "Cal Ergonomics"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/"
+}
+}
+]
+}
+},
+"_links": {
+"self": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series/4704",
+"targetHints": {
+"allow": [
+"GET"
+]
+}
+}
+],
+"collection": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series"
+}
+],
+"about": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/types/product-series"
+}
+],
+"wp:featuredmedia": [
+{
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media/4839"
+}
+],
+"wp:attachment": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media?parent=4704"
+}
+],
+"wp:term": [
+{
+"taxonomy": "environment",
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/environment?post=4704"
+}
+],
+"curies": [
+{
+"name": "wp",
+"href": "https://api.w.org/{rel}",
+"templated": true
+}
+]
+}
+},
+{
+"id": 4686,
+"date": "2026-07-09T17:16:35",
+"date_gmt": "2026-07-09T17:16:35",
+"guid": {
+"rendered": "https://cal-ergonomics.com/?post_type=product-series&#038;p=4686"
+},
+"modified": "2026-07-13T17:32:49",
+"modified_gmt": "2026-07-13T17:32:49",
+"slug": "lorien",
+"status": "publish",
+"type": "product-series",
+"link": "https://cal-ergonomics.com/product-series/lorien/",
+"title": {
+"rendered": "Lórien®"
+},
+"content": {
+"rendered": "\n<p class=\"wp-block-paragraph\">A refined mesh task chair with an airy profile — conference room presence without the executive price tag. Polished aluminum base option for boardroom installs.<br><br></p>\n",
+"protected": false
+},
+"excerpt": {
+"rendered": "<p>A refined mesh task chair with an airy profile — conference room presence without the executive price tag. Polished aluminum base option for boardroom installs.</p>\n",
+"protected": false
+},
+"featured_media": 4848,
+"template": "",
+"environment": [
+18,
+21,
+24
+],
+"class_list": [
+"post-4686",
+"product-series",
+"type-product-series",
+"status-publish",
+"has-post-thumbnail",
+"hentry",
+"environment-workspaces",
+"environment-conference-executive",
+"environment-guest-stacking"
+],
+"acf": [],
+"post_slider_layout_featured_media_urls": {
+"thumbnail": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/lorien-2-150x150.png",
+150,
+150,
+true
+],
+"post_slider_layout_landscape_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/lorien-2.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/lorien-2.png",
+200,
+300,
+false
+],
+"post_slider_layout_square_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/lorien-2.png",
+200,
+300,
+false
+],
+"post_slider_layout_landscape": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/lorien-2.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/lorien-2.png",
+200,
+300,
+false
+],
+"post_slider_layout_square": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/lorien-2.png",
+200,
+300,
+false
+],
+"full": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/lorien-2.png",
+200,
+300,
+false
+]
+},
+"yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Lórien® - Cal Ergonomics</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://cal-ergonomics.com/product-series/lorien/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"Lórien® - Cal Ergonomics\" />\n<meta property=\"og:description\" content=\"A refined mesh task chair with an airy profile — conference room presence without the executive price tag. Polished aluminum base option for boardroom installs.\" />\n<meta property=\"og:url\" content=\"https://cal-ergonomics.com/product-series/lorien/\" />\n<meta property=\"og:site_name\" content=\"Cal Ergonomics\" />\n<meta property=\"article:modified_time\" content=\"2026-07-13T17:32:49+00:00\" />\n<meta property=\"og:image\" content=\"https://cal-ergonomics.com/wp-content/uploads/2026/07/lorien-2.png\" />\n\t<meta property=\"og:image:width\" content=\"200\" />\n\t<meta property=\"og:image:height\" content=\"300\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/lorien\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/lorien\\/\",\"name\":\"Lórien® - Cal Ergonomics\",\"isPartOf\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/lorien\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/lorien\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/lorien-2.png\",\"datePublished\":\"2026-07-09T17:16:35+00:00\",\"dateModified\":\"2026-07-13T17:32:49+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/lorien\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/cal-ergonomics.com\\/product-series\\/lorien\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/lorien\\/#primaryimage\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/lorien-2.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/lorien-2.png\",\"width\":200,\"height\":300},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/lorien\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/cal-ergonomics.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Lórien®\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"name\":\"Cal Ergonomics\",\"description\":\"\",\"publisher\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/cal-ergonomics.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\",\"name\":\"Cal Ergonomics\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"width\":650,\"height\":140,\"caption\":\"Cal Ergonomics\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+"yoast_head_json": {
+"title": "Lórien® - Cal Ergonomics",
+"robots": {
+"index": "index",
+"follow": "follow",
+"max-snippet": "max-snippet:-1",
+"max-image-preview": "max-image-preview:large",
+"max-video-preview": "max-video-preview:-1"
+},
+"canonical": "https://cal-ergonomics.com/product-series/lorien/",
+"og_locale": "en_US",
+"og_type": "article",
+"og_title": "Lórien® - Cal Ergonomics",
+"og_description": "A refined mesh task chair with an airy profile — conference room presence without the executive price tag. Polished aluminum base option for boardroom installs.",
+"og_url": "https://cal-ergonomics.com/product-series/lorien/",
+"og_site_name": "Cal Ergonomics",
+"article_modified_time": "2026-07-13T17:32:49+00:00",
+"og_image": [
+{
+"width": 200,
+"height": 300,
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/lorien-2.png",
+"type": "image/png"
+}
+],
+"twitter_card": "summary_large_image",
+"schema": {
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebPage",
+"@id": "https://cal-ergonomics.com/product-series/lorien/",
+"url": "https://cal-ergonomics.com/product-series/lorien/",
+"name": "Lórien® - Cal Ergonomics",
+"isPartOf": {
+"@id": "https://cal-ergonomics.com/#website"
+},
+"primaryImageOfPage": {
+"@id": "https://cal-ergonomics.com/product-series/lorien/#primaryimage"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/product-series/lorien/#primaryimage"
+},
+"thumbnailUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/lorien-2.png",
+"datePublished": "2026-07-09T17:16:35+00:00",
+"dateModified": "2026-07-13T17:32:49+00:00",
+"breadcrumb": {
+"@id": "https://cal-ergonomics.com/product-series/lorien/#breadcrumb"
+},
+"inLanguage": "en-US",
+"potentialAction": [
+{
+"@type": "ReadAction",
+"target": [
+"https://cal-ergonomics.com/product-series/lorien/"
+]
+}
+]
+},
+{
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/product-series/lorien/#primaryimage",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/lorien-2.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/lorien-2.png",
+"width": 200,
+"height": 300
+},
+{
+"@type": "BreadcrumbList",
+"@id": "https://cal-ergonomics.com/product-series/lorien/#breadcrumb",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://cal-ergonomics.com/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Lórien®"
+}
+]
+},
+{
+"@type": "WebSite",
+"@id": "https://cal-ergonomics.com/#website",
+"url": "https://cal-ergonomics.com/",
+"name": "Cal Ergonomics",
+"description": "",
+"publisher": {
+"@id": "https://cal-ergonomics.com/#organization"
+},
+"potentialAction": [
+{
+"@type": "SearchAction",
+"target": {
+"@type": "EntryPoint",
+"urlTemplate": "https://cal-ergonomics.com/?s={search_term_string}"
+},
+"query-input": {
+"@type": "PropertyValueSpecification",
+"valueRequired": true,
+"valueName": "search_term_string"
+}
+}
+],
+"inLanguage": "en-US"
+},
+{
+"@type": "Organization",
+"@id": "https://cal-ergonomics.com/#organization",
+"name": "Cal Ergonomics",
+"url": "https://cal-ergonomics.com/",
+"logo": {
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"width": 650,
+"height": 140,
+"caption": "Cal Ergonomics"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/"
+}
+}
+]
+}
+},
+"_links": {
+"self": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series/4686",
+"targetHints": {
+"allow": [
+"GET"
+]
+}
+}
+],
+"collection": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series"
+}
+],
+"about": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/types/product-series"
+}
+],
+"wp:featuredmedia": [
+{
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media/4848"
+}
+],
+"wp:attachment": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media?parent=4686"
+}
+],
+"wp:term": [
+{
+"taxonomy": "environment",
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/environment?post=4686"
+}
+],
+"curies": [
+{
+"name": "wp",
+"href": "https://api.w.org/{rel}",
+"templated": true
+}
+]
+}
+},
+{
+"id": 4684,
+"date": "2026-07-09T17:14:43",
+"date_gmt": "2026-07-09T17:14:43",
+"guid": {
+"rendered": "https://cal-ergonomics.com/?post_type=product-series&#038;p=4684"
+},
+"modified": "2026-08-03T18:43:26",
+"modified_gmt": "2026-08-03T18:43:26",
+"slug": "truly",
+"status": "publish",
+"type": "product-series",
+"link": "https://cal-ergonomics.com/product-series/truly/",
+"title": {
+"rendered": "Truly.®"
+},
+"content": {
+"rendered": "\n<p class=\"wp-block-paragraph\">The flagship task chair — six polyback colors, upholstered or exposed backrest, four control options, three seat sizes. Configurable to virtually any body and any budget tier. Starts at $898 list.</p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+"protected": false
+},
+"excerpt": {
+"rendered": "<p>The flagship task chair — six polyback colors, upholstered or exposed backrest, four control options, three seat sizes. Configurable to virtually any body and any budget tier. Starts at $898 list.</p>\n",
+"protected": false
+},
+"featured_media": 4834,
+"template": "",
+"environment": [
+18
+],
+"class_list": [
+"post-4684",
+"product-series",
+"type-product-series",
+"status-publish",
+"has-post-thumbnail",
+"hentry",
+"environment-workspaces"
+],
+"acf": [],
+"post_slider_layout_featured_media_urls": {
+"thumbnail": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Truly-2-150x150.png",
+150,
+150,
+true
+],
+"post_slider_layout_landscape_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Truly-2.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Truly-2.png",
+200,
+300,
+false
+],
+"post_slider_layout_square_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Truly-2.png",
+200,
+300,
+false
+],
+"post_slider_layout_landscape": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Truly-2.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Truly-2.png",
+200,
+300,
+false
+],
+"post_slider_layout_square": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Truly-2.png",
+200,
+300,
+false
+],
+"full": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Truly-2.png",
+200,
+300,
+false
+]
+},
+"yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Truly.® - Cal Ergonomics</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://cal-ergonomics.com/product-series/truly/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"Truly.® - Cal Ergonomics\" />\n<meta property=\"og:description\" content=\"The flagship task chair — six polyback colors, upholstered or exposed backrest, four control options, three seat sizes. Configurable to virtually any body and any budget tier. Starts at $898 list.\" />\n<meta property=\"og:url\" content=\"https://cal-ergonomics.com/product-series/truly/\" />\n<meta property=\"og:site_name\" content=\"Cal Ergonomics\" />\n<meta property=\"article:modified_time\" content=\"2026-08-03T18:43:26+00:00\" />\n<meta property=\"og:image\" content=\"https://cal-ergonomics.com/wp-content/uploads/2026/07/Truly-2.png\" />\n\t<meta property=\"og:image:width\" content=\"200\" />\n\t<meta property=\"og:image:height\" content=\"300\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data1\" content=\"1 minute\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/truly\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/truly\\/\",\"name\":\"Truly.® - Cal Ergonomics\",\"isPartOf\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/truly\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/truly\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/Truly-2.png\",\"datePublished\":\"2026-07-09T17:14:43+00:00\",\"dateModified\":\"2026-08-03T18:43:26+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/truly\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/cal-ergonomics.com\\/product-series\\/truly\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/truly\\/#primaryimage\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/Truly-2.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/Truly-2.png\",\"width\":200,\"height\":300},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/truly\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/cal-ergonomics.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Truly.®\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"name\":\"Cal Ergonomics\",\"description\":\"\",\"publisher\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/cal-ergonomics.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\",\"name\":\"Cal Ergonomics\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"width\":650,\"height\":140,\"caption\":\"Cal Ergonomics\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+"yoast_head_json": {
+"title": "Truly.® - Cal Ergonomics",
+"robots": {
+"index": "index",
+"follow": "follow",
+"max-snippet": "max-snippet:-1",
+"max-image-preview": "max-image-preview:large",
+"max-video-preview": "max-video-preview:-1"
+},
+"canonical": "https://cal-ergonomics.com/product-series/truly/",
+"og_locale": "en_US",
+"og_type": "article",
+"og_title": "Truly.® - Cal Ergonomics",
+"og_description": "The flagship task chair — six polyback colors, upholstered or exposed backrest, four control options, three seat sizes. Configurable to virtually any body and any budget tier. Starts at $898 list.",
+"og_url": "https://cal-ergonomics.com/product-series/truly/",
+"og_site_name": "Cal Ergonomics",
+"article_modified_time": "2026-08-03T18:43:26+00:00",
+"og_image": [
+{
+"width": 200,
+"height": 300,
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/Truly-2.png",
+"type": "image/png"
+}
+],
+"twitter_card": "summary_large_image",
+"twitter_misc": {
+"Est. reading time": "1 minute"
+},
+"schema": {
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebPage",
+"@id": "https://cal-ergonomics.com/product-series/truly/",
+"url": "https://cal-ergonomics.com/product-series/truly/",
+"name": "Truly.® - Cal Ergonomics",
+"isPartOf": {
+"@id": "https://cal-ergonomics.com/#website"
+},
+"primaryImageOfPage": {
+"@id": "https://cal-ergonomics.com/product-series/truly/#primaryimage"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/product-series/truly/#primaryimage"
+},
+"thumbnailUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/Truly-2.png",
+"datePublished": "2026-07-09T17:14:43+00:00",
+"dateModified": "2026-08-03T18:43:26+00:00",
+"breadcrumb": {
+"@id": "https://cal-ergonomics.com/product-series/truly/#breadcrumb"
+},
+"inLanguage": "en-US",
+"potentialAction": [
+{
+"@type": "ReadAction",
+"target": [
+"https://cal-ergonomics.com/product-series/truly/"
+]
+}
+]
+},
+{
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/product-series/truly/#primaryimage",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/Truly-2.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/Truly-2.png",
+"width": 200,
+"height": 300
+},
+{
+"@type": "BreadcrumbList",
+"@id": "https://cal-ergonomics.com/product-series/truly/#breadcrumb",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://cal-ergonomics.com/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Truly.®"
+}
+]
+},
+{
+"@type": "WebSite",
+"@id": "https://cal-ergonomics.com/#website",
+"url": "https://cal-ergonomics.com/",
+"name": "Cal Ergonomics",
+"description": "",
+"publisher": {
+"@id": "https://cal-ergonomics.com/#organization"
+},
+"potentialAction": [
+{
+"@type": "SearchAction",
+"target": {
+"@type": "EntryPoint",
+"urlTemplate": "https://cal-ergonomics.com/?s={search_term_string}"
+},
+"query-input": {
+"@type": "PropertyValueSpecification",
+"valueRequired": true,
+"valueName": "search_term_string"
+}
+}
+],
+"inLanguage": "en-US"
+},
+{
+"@type": "Organization",
+"@id": "https://cal-ergonomics.com/#organization",
+"name": "Cal Ergonomics",
+"url": "https://cal-ergonomics.com/",
+"logo": {
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"width": 650,
+"height": 140,
+"caption": "Cal Ergonomics"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/"
+}
+}
+]
+}
+},
+"_links": {
+"self": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series/4684",
+"targetHints": {
+"allow": [
+"GET"
+]
+}
+}
+],
+"collection": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series"
+}
+],
+"about": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/types/product-series"
+}
+],
+"wp:featuredmedia": [
+{
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media/4834"
+}
+],
+"wp:attachment": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media?parent=4684"
+}
+],
+"wp:term": [
+{
+"taxonomy": "environment",
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/environment?post=4684"
+}
+],
+"curies": [
+{
+"name": "wp",
+"href": "https://api.w.org/{rel}",
+"templated": true
+}
+]
+}
+},
+{
+"id": 4694,
+"date": "2026-07-09T17:23:21",
+"date_gmt": "2026-07-09T17:23:21",
+"guid": {
+"rendered": "https://cal-ergonomics.com/?post_type=product-series&#038;p=4694"
+},
+"modified": "2026-07-13T17:31:38",
+"modified_gmt": "2026-07-13T17:31:38",
+"slug": "om5-active",
+"status": "publish",
+"type": "product-series",
+"link": "https://cal-ergonomics.com/product-series/om5-active/",
+"title": {
+"rendered": "OM5 Active®"
+},
+"content": {
+"rendered": "\n<p class=\"wp-block-paragraph\">Active-learning seating that nests, stacks, and repositions for rooms that change layout daily. Featured in Cal State Long Beach&#8217;s Industrial Design Department — built for how design studios actually run.<br><br></p>\n",
+"protected": false
+},
+"excerpt": {
+"rendered": "<p>Active-learning seating that nests, stacks, and repositions for rooms that change layout daily. Featured in Cal State Long Beach&#8217;s Industrial Design Department — built for how design studios actually run.</p>\n",
+"protected": false
+},
+"featured_media": 4844,
+"template": "",
+"environment": [
+18,
+20
+],
+"class_list": [
+"post-4694",
+"product-series",
+"type-product-series",
+"status-publish",
+"has-post-thumbnail",
+"hentry",
+"environment-workspaces",
+"environment-education"
+],
+"acf": [],
+"post_slider_layout_featured_media_urls": {
+"thumbnail": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/OM5active-1-150x150.png",
+150,
+150,
+true
+],
+"post_slider_layout_landscape_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/OM5active-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/OM5active-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/OM5active-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_landscape": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/OM5active-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/OM5active-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/OM5active-1.png",
+200,
+300,
+false
+],
+"full": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/OM5active-1.png",
+200,
+300,
+false
+]
+},
+"yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>OM5 Active® - Cal Ergonomics</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://cal-ergonomics.com/product-series/om5-active/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"OM5 Active® - Cal Ergonomics\" />\n<meta property=\"og:description\" content=\"Active-learning seating that nests, stacks, and repositions for rooms that change layout daily. Featured in Cal State Long Beach&#8217;s Industrial Design Department — built for how design studios actually run.\" />\n<meta property=\"og:url\" content=\"https://cal-ergonomics.com/product-series/om5-active/\" />\n<meta property=\"og:site_name\" content=\"Cal Ergonomics\" />\n<meta property=\"article:modified_time\" content=\"2026-07-13T17:31:38+00:00\" />\n<meta property=\"og:image\" content=\"https://cal-ergonomics.com/wp-content/uploads/2026/07/OM5active-1.png\" />\n\t<meta property=\"og:image:width\" content=\"200\" />\n\t<meta property=\"og:image:height\" content=\"300\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/om5-active\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/om5-active\\/\",\"name\":\"OM5 Active® - Cal Ergonomics\",\"isPartOf\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/om5-active\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/om5-active\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/OM5active-1.png\",\"datePublished\":\"2026-07-09T17:23:21+00:00\",\"dateModified\":\"2026-07-13T17:31:38+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/om5-active\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/cal-ergonomics.com\\/product-series\\/om5-active\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/om5-active\\/#primaryimage\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/OM5active-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/OM5active-1.png\",\"width\":200,\"height\":300},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/om5-active\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/cal-ergonomics.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"OM5 Active®\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"name\":\"Cal Ergonomics\",\"description\":\"\",\"publisher\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/cal-ergonomics.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\",\"name\":\"Cal Ergonomics\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"width\":650,\"height\":140,\"caption\":\"Cal Ergonomics\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+"yoast_head_json": {
+"title": "OM5 Active® - Cal Ergonomics",
+"robots": {
+"index": "index",
+"follow": "follow",
+"max-snippet": "max-snippet:-1",
+"max-image-preview": "max-image-preview:large",
+"max-video-preview": "max-video-preview:-1"
+},
+"canonical": "https://cal-ergonomics.com/product-series/om5-active/",
+"og_locale": "en_US",
+"og_type": "article",
+"og_title": "OM5 Active® - Cal Ergonomics",
+"og_description": "Active-learning seating that nests, stacks, and repositions for rooms that change layout daily. Featured in Cal State Long Beach&#8217;s Industrial Design Department — built for how design studios actually run.",
+"og_url": "https://cal-ergonomics.com/product-series/om5-active/",
+"og_site_name": "Cal Ergonomics",
+"article_modified_time": "2026-07-13T17:31:38+00:00",
+"og_image": [
+{
+"width": 200,
+"height": 300,
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/OM5active-1.png",
+"type": "image/png"
+}
+],
+"twitter_card": "summary_large_image",
+"schema": {
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebPage",
+"@id": "https://cal-ergonomics.com/product-series/om5-active/",
+"url": "https://cal-ergonomics.com/product-series/om5-active/",
+"name": "OM5 Active® - Cal Ergonomics",
+"isPartOf": {
+"@id": "https://cal-ergonomics.com/#website"
+},
+"primaryImageOfPage": {
+"@id": "https://cal-ergonomics.com/product-series/om5-active/#primaryimage"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/product-series/om5-active/#primaryimage"
+},
+"thumbnailUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/OM5active-1.png",
+"datePublished": "2026-07-09T17:23:21+00:00",
+"dateModified": "2026-07-13T17:31:38+00:00",
+"breadcrumb": {
+"@id": "https://cal-ergonomics.com/product-series/om5-active/#breadcrumb"
+},
+"inLanguage": "en-US",
+"potentialAction": [
+{
+"@type": "ReadAction",
+"target": [
+"https://cal-ergonomics.com/product-series/om5-active/"
+]
+}
+]
+},
+{
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/product-series/om5-active/#primaryimage",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/OM5active-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/OM5active-1.png",
+"width": 200,
+"height": 300
+},
+{
+"@type": "BreadcrumbList",
+"@id": "https://cal-ergonomics.com/product-series/om5-active/#breadcrumb",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://cal-ergonomics.com/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "OM5 Active®"
+}
+]
+},
+{
+"@type": "WebSite",
+"@id": "https://cal-ergonomics.com/#website",
+"url": "https://cal-ergonomics.com/",
+"name": "Cal Ergonomics",
+"description": "",
+"publisher": {
+"@id": "https://cal-ergonomics.com/#organization"
+},
+"potentialAction": [
+{
+"@type": "SearchAction",
+"target": {
+"@type": "EntryPoint",
+"urlTemplate": "https://cal-ergonomics.com/?s={search_term_string}"
+},
+"query-input": {
+"@type": "PropertyValueSpecification",
+"valueRequired": true,
+"valueName": "search_term_string"
+}
+}
+],
+"inLanguage": "en-US"
+},
+{
+"@type": "Organization",
+"@id": "https://cal-ergonomics.com/#organization",
+"name": "Cal Ergonomics",
+"url": "https://cal-ergonomics.com/",
+"logo": {
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"width": 650,
+"height": 140,
+"caption": "Cal Ergonomics"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/"
+}
+}
+]
+}
+},
+"_links": {
+"self": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series/4694",
+"targetHints": {
+"allow": [
+"GET"
+]
+}
+}
+],
+"collection": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series"
+}
+],
+"about": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/types/product-series"
+}
+],
+"wp:featuredmedia": [
+{
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media/4844"
+}
+],
+"wp:attachment": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media?parent=4694"
+}
+],
+"wp:term": [
+{
+"taxonomy": "environment",
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/environment?post=4694"
+}
+],
+"curies": [
+{
+"name": "wp",
+"href": "https://api.w.org/{rel}",
+"templated": true
+}
+]
+}
+},
+{
+"id": 4748,
+"date": "2026-07-09T21:46:58",
+"date_gmt": "2026-07-09T21:46:58",
+"guid": {
+"rendered": "https://cal-ergonomics.com/?post_type=product-series&#038;p=4748"
+},
+"modified": "2026-08-03T18:44:14",
+"modified_gmt": "2026-08-03T18:44:14",
+"slug": "affirm",
+"status": "publish",
+"type": "product-series",
+"link": "https://cal-ergonomics.com/product-series/affirm/",
+"title": {
+"rendered": "Affirm"
+},
+"content": {
+"rendered": "\n<p class=\"wp-block-paragraph\">A streamlined ergonomic task chair that delivers everyday comfort without unnecessary complexity. Clean design, proven support, and exceptional value for a wide range of workspaces.</p>\n",
+"protected": false
+},
+"excerpt": {
+"rendered": "<p>A streamlined ergonomic task chair that delivers everyday comfort without unnecessary complexity. Clean design, proven support, and exceptional value for a wide range of workspaces.</p>\n",
+"protected": false
+},
+"featured_media": 4837,
+"template": "",
+"environment": [
+18,
+20,
+21
+],
+"class_list": [
+"post-4748",
+"product-series",
+"type-product-series",
+"status-publish",
+"has-post-thumbnail",
+"hentry",
+"environment-workspaces",
+"environment-education",
+"environment-conference-executive"
+],
+"acf": [],
+"post_slider_layout_featured_media_urls": {
+"thumbnail": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Affirm-1-150x150.png",
+150,
+150,
+true
+],
+"post_slider_layout_landscape_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Affirm-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Affirm-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Affirm-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_landscape": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Affirm-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Affirm-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Affirm-1.png",
+200,
+300,
+false
+],
+"full": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Affirm-1.png",
+200,
+300,
+false
+]
+},
+"yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Affirm - Cal Ergonomics</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://cal-ergonomics.com/product-series/affirm/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"Affirm - Cal Ergonomics\" />\n<meta property=\"og:description\" content=\"A streamlined ergonomic task chair that delivers everyday comfort without unnecessary complexity. Clean design, proven support, and exceptional value for a wide range of workspaces.\" />\n<meta property=\"og:url\" content=\"https://cal-ergonomics.com/product-series/affirm/\" />\n<meta property=\"og:site_name\" content=\"Cal Ergonomics\" />\n<meta property=\"article:modified_time\" content=\"2026-08-03T18:44:14+00:00\" />\n<meta property=\"og:image\" content=\"https://cal-ergonomics.com/wp-content/uploads/2026/07/Affirm-1.png\" />\n\t<meta property=\"og:image:width\" content=\"200\" />\n\t<meta property=\"og:image:height\" content=\"300\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data1\" content=\"1 minute\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/affirm\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/affirm\\/\",\"name\":\"Affirm - Cal Ergonomics\",\"isPartOf\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/affirm\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/affirm\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/Affirm-1.png\",\"datePublished\":\"2026-07-09T21:46:58+00:00\",\"dateModified\":\"2026-08-03T18:44:14+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/affirm\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/cal-ergonomics.com\\/product-series\\/affirm\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/affirm\\/#primaryimage\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/Affirm-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/Affirm-1.png\",\"width\":200,\"height\":300},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/affirm\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/cal-ergonomics.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Affirm\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"name\":\"Cal Ergonomics\",\"description\":\"\",\"publisher\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/cal-ergonomics.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\",\"name\":\"Cal Ergonomics\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"width\":650,\"height\":140,\"caption\":\"Cal Ergonomics\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+"yoast_head_json": {
+"title": "Affirm - Cal Ergonomics",
+"robots": {
+"index": "index",
+"follow": "follow",
+"max-snippet": "max-snippet:-1",
+"max-image-preview": "max-image-preview:large",
+"max-video-preview": "max-video-preview:-1"
+},
+"canonical": "https://cal-ergonomics.com/product-series/affirm/",
+"og_locale": "en_US",
+"og_type": "article",
+"og_title": "Affirm - Cal Ergonomics",
+"og_description": "A streamlined ergonomic task chair that delivers everyday comfort without unnecessary complexity. Clean design, proven support, and exceptional value for a wide range of workspaces.",
+"og_url": "https://cal-ergonomics.com/product-series/affirm/",
+"og_site_name": "Cal Ergonomics",
+"article_modified_time": "2026-08-03T18:44:14+00:00",
+"og_image": [
+{
+"width": 200,
+"height": 300,
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/Affirm-1.png",
+"type": "image/png"
+}
+],
+"twitter_card": "summary_large_image",
+"twitter_misc": {
+"Est. reading time": "1 minute"
+},
+"schema": {
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebPage",
+"@id": "https://cal-ergonomics.com/product-series/affirm/",
+"url": "https://cal-ergonomics.com/product-series/affirm/",
+"name": "Affirm - Cal Ergonomics",
+"isPartOf": {
+"@id": "https://cal-ergonomics.com/#website"
+},
+"primaryImageOfPage": {
+"@id": "https://cal-ergonomics.com/product-series/affirm/#primaryimage"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/product-series/affirm/#primaryimage"
+},
+"thumbnailUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/Affirm-1.png",
+"datePublished": "2026-07-09T21:46:58+00:00",
+"dateModified": "2026-08-03T18:44:14+00:00",
+"breadcrumb": {
+"@id": "https://cal-ergonomics.com/product-series/affirm/#breadcrumb"
+},
+"inLanguage": "en-US",
+"potentialAction": [
+{
+"@type": "ReadAction",
+"target": [
+"https://cal-ergonomics.com/product-series/affirm/"
+]
+}
+]
+},
+{
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/product-series/affirm/#primaryimage",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/Affirm-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/Affirm-1.png",
+"width": 200,
+"height": 300
+},
+{
+"@type": "BreadcrumbList",
+"@id": "https://cal-ergonomics.com/product-series/affirm/#breadcrumb",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://cal-ergonomics.com/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Affirm"
+}
+]
+},
+{
+"@type": "WebSite",
+"@id": "https://cal-ergonomics.com/#website",
+"url": "https://cal-ergonomics.com/",
+"name": "Cal Ergonomics",
+"description": "",
+"publisher": {
+"@id": "https://cal-ergonomics.com/#organization"
+},
+"potentialAction": [
+{
+"@type": "SearchAction",
+"target": {
+"@type": "EntryPoint",
+"urlTemplate": "https://cal-ergonomics.com/?s={search_term_string}"
+},
+"query-input": {
+"@type": "PropertyValueSpecification",
+"valueRequired": true,
+"valueName": "search_term_string"
+}
+}
+],
+"inLanguage": "en-US"
+},
+{
+"@type": "Organization",
+"@id": "https://cal-ergonomics.com/#organization",
+"name": "Cal Ergonomics",
+"url": "https://cal-ergonomics.com/",
+"logo": {
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"width": 650,
+"height": 140,
+"caption": "Cal Ergonomics"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/"
+}
+}
+]
+}
+},
+"_links": {
+"self": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series/4748",
+"targetHints": {
+"allow": [
+"GET"
+]
+}
+}
+],
+"collection": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series"
+}
+],
+"about": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/types/product-series"
+}
+],
+"wp:featuredmedia": [
+{
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media/4837"
+}
+],
+"wp:attachment": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media?parent=4748"
+}
+],
+"wp:term": [
+{
+"taxonomy": "environment",
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/environment?post=4748"
+}
+],
+"curies": [
+{
+"name": "wp",
+"href": "https://api.w.org/{rel}",
+"templated": true
+}
+]
+}
+},
+{
+"id": 4688,
+"date": "2026-07-09T17:18:20",
+"date_gmt": "2026-07-09T17:18:20",
+"guid": {
+"rendered": "https://cal-ergonomics.com/?post_type=product-series&#038;p=4688"
+},
+"modified": "2026-07-13T17:32:35",
+"modified_gmt": "2026-07-13T17:32:35",
+"slug": "pt-paramount",
+"status": "publish",
+"type": "product-series",
+"link": "https://cal-ergonomics.com/product-series/pt-paramount/",
+"title": {
+"rendered": "PT Paramount"
+},
+"content": {
+"rendered": "\n<p class=\"wp-block-paragraph\">Full ergonomic adjustment range in a high-back executive profile. The go-to for C-suite and boardroom installs that can&#8217;t sacrifice comfort for aesthetics.<br><br></p>\n",
+"protected": false
+},
+"excerpt": {
+"rendered": "<p>Full ergonomic adjustment range in a high-back executive profile. The go-to for C-suite and boardroom installs that can&#8217;t sacrifice comfort for aesthetics.</p>\n",
+"protected": false
+},
+"featured_media": 4847,
+"template": "",
+"environment": [
+18,
+21
+],
+"class_list": [
+"post-4688",
+"product-series",
+"type-product-series",
+"status-publish",
+"has-post-thumbnail",
+"hentry",
+"environment-workspaces",
+"environment-conference-executive"
+],
+"acf": [],
+"post_slider_layout_featured_media_urls": {
+"thumbnail": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PTParamount-1-150x150.png",
+150,
+150,
+true
+],
+"post_slider_layout_landscape_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PTParamount-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PTParamount-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PTParamount-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_landscape": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PTParamount-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PTParamount-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PTParamount-1.png",
+200,
+300,
+false
+],
+"full": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PTParamount-1.png",
+200,
+300,
+false
+]
+},
+"yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>PT Paramount - Cal Ergonomics</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://cal-ergonomics.com/product-series/pt-paramount/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"PT Paramount - Cal Ergonomics\" />\n<meta property=\"og:description\" content=\"Full ergonomic adjustment range in a high-back executive profile. The go-to for C-suite and boardroom installs that can&#8217;t sacrifice comfort for aesthetics.\" />\n<meta property=\"og:url\" content=\"https://cal-ergonomics.com/product-series/pt-paramount/\" />\n<meta property=\"og:site_name\" content=\"Cal Ergonomics\" />\n<meta property=\"article:modified_time\" content=\"2026-07-13T17:32:35+00:00\" />\n<meta property=\"og:image\" content=\"https://cal-ergonomics.com/wp-content/uploads/2026/07/PTParamount-1.png\" />\n\t<meta property=\"og:image:width\" content=\"200\" />\n\t<meta property=\"og:image:height\" content=\"300\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-paramount\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-paramount\\/\",\"name\":\"PT Paramount - Cal Ergonomics\",\"isPartOf\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-paramount\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-paramount\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/PTParamount-1.png\",\"datePublished\":\"2026-07-09T17:18:20+00:00\",\"dateModified\":\"2026-07-13T17:32:35+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-paramount\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-paramount\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-paramount\\/#primaryimage\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/PTParamount-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/PTParamount-1.png\",\"width\":200,\"height\":300},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-paramount\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/cal-ergonomics.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"PT Paramount\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"name\":\"Cal Ergonomics\",\"description\":\"\",\"publisher\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/cal-ergonomics.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\",\"name\":\"Cal Ergonomics\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"width\":650,\"height\":140,\"caption\":\"Cal Ergonomics\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+"yoast_head_json": {
+"title": "PT Paramount - Cal Ergonomics",
+"robots": {
+"index": "index",
+"follow": "follow",
+"max-snippet": "max-snippet:-1",
+"max-image-preview": "max-image-preview:large",
+"max-video-preview": "max-video-preview:-1"
+},
+"canonical": "https://cal-ergonomics.com/product-series/pt-paramount/",
+"og_locale": "en_US",
+"og_type": "article",
+"og_title": "PT Paramount - Cal Ergonomics",
+"og_description": "Full ergonomic adjustment range in a high-back executive profile. The go-to for C-suite and boardroom installs that can&#8217;t sacrifice comfort for aesthetics.",
+"og_url": "https://cal-ergonomics.com/product-series/pt-paramount/",
+"og_site_name": "Cal Ergonomics",
+"article_modified_time": "2026-07-13T17:32:35+00:00",
+"og_image": [
+{
+"width": 200,
+"height": 300,
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/PTParamount-1.png",
+"type": "image/png"
+}
+],
+"twitter_card": "summary_large_image",
+"schema": {
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebPage",
+"@id": "https://cal-ergonomics.com/product-series/pt-paramount/",
+"url": "https://cal-ergonomics.com/product-series/pt-paramount/",
+"name": "PT Paramount - Cal Ergonomics",
+"isPartOf": {
+"@id": "https://cal-ergonomics.com/#website"
+},
+"primaryImageOfPage": {
+"@id": "https://cal-ergonomics.com/product-series/pt-paramount/#primaryimage"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/product-series/pt-paramount/#primaryimage"
+},
+"thumbnailUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/PTParamount-1.png",
+"datePublished": "2026-07-09T17:18:20+00:00",
+"dateModified": "2026-07-13T17:32:35+00:00",
+"breadcrumb": {
+"@id": "https://cal-ergonomics.com/product-series/pt-paramount/#breadcrumb"
+},
+"inLanguage": "en-US",
+"potentialAction": [
+{
+"@type": "ReadAction",
+"target": [
+"https://cal-ergonomics.com/product-series/pt-paramount/"
+]
+}
+]
+},
+{
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/product-series/pt-paramount/#primaryimage",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/PTParamount-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/PTParamount-1.png",
+"width": 200,
+"height": 300
+},
+{
+"@type": "BreadcrumbList",
+"@id": "https://cal-ergonomics.com/product-series/pt-paramount/#breadcrumb",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://cal-ergonomics.com/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "PT Paramount"
+}
+]
+},
+{
+"@type": "WebSite",
+"@id": "https://cal-ergonomics.com/#website",
+"url": "https://cal-ergonomics.com/",
+"name": "Cal Ergonomics",
+"description": "",
+"publisher": {
+"@id": "https://cal-ergonomics.com/#organization"
+},
+"potentialAction": [
+{
+"@type": "SearchAction",
+"target": {
+"@type": "EntryPoint",
+"urlTemplate": "https://cal-ergonomics.com/?s={search_term_string}"
+},
+"query-input": {
+"@type": "PropertyValueSpecification",
+"valueRequired": true,
+"valueName": "search_term_string"
+}
+}
+],
+"inLanguage": "en-US"
+},
+{
+"@type": "Organization",
+"@id": "https://cal-ergonomics.com/#organization",
+"name": "Cal Ergonomics",
+"url": "https://cal-ergonomics.com/",
+"logo": {
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"width": 650,
+"height": 140,
+"caption": "Cal Ergonomics"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/"
+}
+}
+]
+}
+},
+"_links": {
+"self": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series/4688",
+"targetHints": {
+"allow": [
+"GET"
+]
+}
+}
+],
+"collection": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series"
+}
+],
+"about": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/types/product-series"
+}
+],
+"wp:featuredmedia": [
+{
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media/4847"
+}
+],
+"wp:attachment": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media?parent=4688"
+}
+],
+"wp:term": [
+{
+"taxonomy": "environment",
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/environment?post=4688"
+}
+],
+"curies": [
+{
+"name": "wp",
+"href": "https://api.w.org/{rel}",
+"templated": true
+}
+]
+}
+},
+{
+"id": 4690,
+"date": "2026-07-09T17:20:13",
+"date_gmt": "2026-07-09T17:20:13",
+"guid": {
+"rendered": "https://cal-ergonomics.com/?post_type=product-series&#038;p=4690"
+},
+"modified": "2026-08-03T18:40:02",
+"modified_gmt": "2026-08-03T18:40:02",
+"slug": "pt-intensive-use-24-7",
+"status": "publish",
+"type": "product-series",
+"link": "https://cal-ergonomics.com/product-series/pt-intensive-use-24-7/",
+"title": {
+"rendered": "PT 24/7"
+},
+"content": {
+"rendered": "\n<p class=\"wp-block-paragraph\">Rated for continuous multi-shift use — dispatch centers, security stations, hospital nursing stations. Heavy-duty cylinder, reinforced base, antimicrobial upholstery options.<br><br></p>\n",
+"protected": false
+},
+"excerpt": {
+"rendered": "<p>Rated for continuous multi-shift use — dispatch centers, security stations, hospital nursing stations. Heavy-duty cylinder, reinforced base, antimicrobial upholstery options.</p>\n",
+"protected": false
+},
+"featured_media": 4846,
+"template": "",
+"environment": [
+23,
+22
+],
+"class_list": [
+"post-4690",
+"product-series",
+"type-product-series",
+"status-publish",
+"has-post-thumbnail",
+"hentry",
+"environment-healthcare",
+"environment-heavy-duty"
+],
+"acf": [],
+"post_slider_layout_featured_media_urls": {
+"thumbnail": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PT247-1-150x150.png",
+150,
+150,
+true
+],
+"post_slider_layout_landscape_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PT247-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PT247-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PT247-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_landscape": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PT247-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PT247-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PT247-1.png",
+200,
+300,
+false
+],
+"full": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PT247-1.png",
+200,
+300,
+false
+]
+},
+"yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>PT 24/7 - Cal Ergonomics</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://cal-ergonomics.com/product-series/pt-intensive-use-24-7/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"PT 24/7 - Cal Ergonomics\" />\n<meta property=\"og:description\" content=\"Rated for continuous multi-shift use — dispatch centers, security stations, hospital nursing stations. Heavy-duty cylinder, reinforced base, antimicrobial upholstery options.\" />\n<meta property=\"og:url\" content=\"https://cal-ergonomics.com/product-series/pt-intensive-use-24-7/\" />\n<meta property=\"og:site_name\" content=\"Cal Ergonomics\" />\n<meta property=\"article:modified_time\" content=\"2026-08-03T18:40:02+00:00\" />\n<meta property=\"og:image\" content=\"https://cal-ergonomics.com/wp-content/uploads/2026/07/PT247-1.png\" />\n\t<meta property=\"og:image:width\" content=\"200\" />\n\t<meta property=\"og:image:height\" content=\"300\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data1\" content=\"1 minute\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-intensive-use-24-7\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-intensive-use-24-7\\/\",\"name\":\"PT 24\\/7 - Cal Ergonomics\",\"isPartOf\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-intensive-use-24-7\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-intensive-use-24-7\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/PT247-1.png\",\"datePublished\":\"2026-07-09T17:20:13+00:00\",\"dateModified\":\"2026-08-03T18:40:02+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-intensive-use-24-7\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-intensive-use-24-7\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-intensive-use-24-7\\/#primaryimage\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/PT247-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/PT247-1.png\",\"width\":200,\"height\":300},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-intensive-use-24-7\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/cal-ergonomics.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"PT 24\\/7\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"name\":\"Cal Ergonomics\",\"description\":\"\",\"publisher\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/cal-ergonomics.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\",\"name\":\"Cal Ergonomics\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"width\":650,\"height\":140,\"caption\":\"Cal Ergonomics\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+"yoast_head_json": {
+"title": "PT 24/7 - Cal Ergonomics",
+"robots": {
+"index": "index",
+"follow": "follow",
+"max-snippet": "max-snippet:-1",
+"max-image-preview": "max-image-preview:large",
+"max-video-preview": "max-video-preview:-1"
+},
+"canonical": "https://cal-ergonomics.com/product-series/pt-intensive-use-24-7/",
+"og_locale": "en_US",
+"og_type": "article",
+"og_title": "PT 24/7 - Cal Ergonomics",
+"og_description": "Rated for continuous multi-shift use — dispatch centers, security stations, hospital nursing stations. Heavy-duty cylinder, reinforced base, antimicrobial upholstery options.",
+"og_url": "https://cal-ergonomics.com/product-series/pt-intensive-use-24-7/",
+"og_site_name": "Cal Ergonomics",
+"article_modified_time": "2026-08-03T18:40:02+00:00",
+"og_image": [
+{
+"width": 200,
+"height": 300,
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/PT247-1.png",
+"type": "image/png"
+}
+],
+"twitter_card": "summary_large_image",
+"twitter_misc": {
+"Est. reading time": "1 minute"
+},
+"schema": {
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebPage",
+"@id": "https://cal-ergonomics.com/product-series/pt-intensive-use-24-7/",
+"url": "https://cal-ergonomics.com/product-series/pt-intensive-use-24-7/",
+"name": "PT 24/7 - Cal Ergonomics",
+"isPartOf": {
+"@id": "https://cal-ergonomics.com/#website"
+},
+"primaryImageOfPage": {
+"@id": "https://cal-ergonomics.com/product-series/pt-intensive-use-24-7/#primaryimage"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/product-series/pt-intensive-use-24-7/#primaryimage"
+},
+"thumbnailUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/PT247-1.png",
+"datePublished": "2026-07-09T17:20:13+00:00",
+"dateModified": "2026-08-03T18:40:02+00:00",
+"breadcrumb": {
+"@id": "https://cal-ergonomics.com/product-series/pt-intensive-use-24-7/#breadcrumb"
+},
+"inLanguage": "en-US",
+"potentialAction": [
+{
+"@type": "ReadAction",
+"target": [
+"https://cal-ergonomics.com/product-series/pt-intensive-use-24-7/"
+]
+}
+]
+},
+{
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/product-series/pt-intensive-use-24-7/#primaryimage",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/PT247-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/PT247-1.png",
+"width": 200,
+"height": 300
+},
+{
+"@type": "BreadcrumbList",
+"@id": "https://cal-ergonomics.com/product-series/pt-intensive-use-24-7/#breadcrumb",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://cal-ergonomics.com/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "PT 24/7"
+}
+]
+},
+{
+"@type": "WebSite",
+"@id": "https://cal-ergonomics.com/#website",
+"url": "https://cal-ergonomics.com/",
+"name": "Cal Ergonomics",
+"description": "",
+"publisher": {
+"@id": "https://cal-ergonomics.com/#organization"
+},
+"potentialAction": [
+{
+"@type": "SearchAction",
+"target": {
+"@type": "EntryPoint",
+"urlTemplate": "https://cal-ergonomics.com/?s={search_term_string}"
+},
+"query-input": {
+"@type": "PropertyValueSpecification",
+"valueRequired": true,
+"valueName": "search_term_string"
+}
+}
+],
+"inLanguage": "en-US"
+},
+{
+"@type": "Organization",
+"@id": "https://cal-ergonomics.com/#organization",
+"name": "Cal Ergonomics",
+"url": "https://cal-ergonomics.com/",
+"logo": {
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"width": 650,
+"height": 140,
+"caption": "Cal Ergonomics"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/"
+}
+}
+]
+}
+},
+"_links": {
+"self": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series/4690",
+"targetHints": {
+"allow": [
+"GET"
+]
+}
+}
+],
+"collection": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series"
+}
+],
+"about": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/types/product-series"
+}
+],
+"wp:featuredmedia": [
+{
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media/4846"
+}
+],
+"wp:attachment": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media?parent=4690"
+}
+],
+"wp:term": [
+{
+"taxonomy": "environment",
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/environment?post=4690"
+}
+],
+"curies": [
+{
+"name": "wp",
+"href": "https://api.w.org/{rel}",
+"templated": true
+}
+]
+}
+},
+{
+"id": 4692,
+"date": "2026-07-09T17:21:30",
+"date_gmt": "2026-07-09T17:21:30",
+"guid": {
+"rendered": "https://cal-ergonomics.com/?post_type=product-series&#038;p=4692"
+},
+"modified": "2026-07-13T17:39:08",
+"modified_gmt": "2026-07-13T17:39:08",
+"slug": "pt-intensive-use-heavy-duty",
+"status": "publish",
+"type": "product-series",
+"link": "https://cal-ergonomics.com/product-series/pt-intensive-use-heavy-duty/",
+"title": {
+"rendered": "PT Heavy Duty"
+},
+"content": {
+"rendered": "\n<p class=\"wp-block-paragraph\">Extended weight capacity and reinforced construction for users and environments that push standard task chairs past their limits. When the standard spec won&#8217;t hold up, this one will.<br><br></p>\n",
+"protected": false
+},
+"excerpt": {
+"rendered": "<p>Extended weight capacity and reinforced construction for users and environments that push standard task chairs past their limits. When the standard spec won&#8217;t hold up, this one will.</p>\n",
+"protected": false
+},
+"featured_media": 4845,
+"template": "",
+"environment": [
+22
+],
+"class_list": [
+"post-4692",
+"product-series",
+"type-product-series",
+"status-publish",
+"has-post-thumbnail",
+"hentry",
+"environment-heavy-duty"
+],
+"acf": [],
+"post_slider_layout_featured_media_urls": {
+"thumbnail": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PTHD-1-150x150.png",
+150,
+150,
+true
+],
+"post_slider_layout_landscape_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PTHD-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PTHD-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PTHD-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_landscape": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PTHD-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PTHD-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PTHD-1.png",
+200,
+300,
+false
+],
+"full": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PTHD-1.png",
+200,
+300,
+false
+]
+},
+"yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>PT Heavy Duty - Cal Ergonomics</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://cal-ergonomics.com/product-series/pt-intensive-use-heavy-duty/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"PT Heavy Duty - Cal Ergonomics\" />\n<meta property=\"og:description\" content=\"Extended weight capacity and reinforced construction for users and environments that push standard task chairs past their limits. When the standard spec won&#8217;t hold up, this one will.\" />\n<meta property=\"og:url\" content=\"https://cal-ergonomics.com/product-series/pt-intensive-use-heavy-duty/\" />\n<meta property=\"og:site_name\" content=\"Cal Ergonomics\" />\n<meta property=\"article:modified_time\" content=\"2026-07-13T17:39:08+00:00\" />\n<meta property=\"og:image\" content=\"https://cal-ergonomics.com/wp-content/uploads/2026/07/PTHD-1.png\" />\n\t<meta property=\"og:image:width\" content=\"200\" />\n\t<meta property=\"og:image:height\" content=\"300\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-intensive-use-heavy-duty\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-intensive-use-heavy-duty\\/\",\"name\":\"PT Heavy Duty - Cal Ergonomics\",\"isPartOf\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-intensive-use-heavy-duty\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-intensive-use-heavy-duty\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/PTHD-1.png\",\"datePublished\":\"2026-07-09T17:21:30+00:00\",\"dateModified\":\"2026-07-13T17:39:08+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-intensive-use-heavy-duty\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-intensive-use-heavy-duty\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-intensive-use-heavy-duty\\/#primaryimage\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/PTHD-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/PTHD-1.png\",\"width\":200,\"height\":300},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pt-intensive-use-heavy-duty\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/cal-ergonomics.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"PT Heavy Duty\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"name\":\"Cal Ergonomics\",\"description\":\"\",\"publisher\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/cal-ergonomics.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\",\"name\":\"Cal Ergonomics\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"width\":650,\"height\":140,\"caption\":\"Cal Ergonomics\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+"yoast_head_json": {
+"title": "PT Heavy Duty - Cal Ergonomics",
+"robots": {
+"index": "index",
+"follow": "follow",
+"max-snippet": "max-snippet:-1",
+"max-image-preview": "max-image-preview:large",
+"max-video-preview": "max-video-preview:-1"
+},
+"canonical": "https://cal-ergonomics.com/product-series/pt-intensive-use-heavy-duty/",
+"og_locale": "en_US",
+"og_type": "article",
+"og_title": "PT Heavy Duty - Cal Ergonomics",
+"og_description": "Extended weight capacity and reinforced construction for users and environments that push standard task chairs past their limits. When the standard spec won&#8217;t hold up, this one will.",
+"og_url": "https://cal-ergonomics.com/product-series/pt-intensive-use-heavy-duty/",
+"og_site_name": "Cal Ergonomics",
+"article_modified_time": "2026-07-13T17:39:08+00:00",
+"og_image": [
+{
+"width": 200,
+"height": 300,
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/PTHD-1.png",
+"type": "image/png"
+}
+],
+"twitter_card": "summary_large_image",
+"schema": {
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebPage",
+"@id": "https://cal-ergonomics.com/product-series/pt-intensive-use-heavy-duty/",
+"url": "https://cal-ergonomics.com/product-series/pt-intensive-use-heavy-duty/",
+"name": "PT Heavy Duty - Cal Ergonomics",
+"isPartOf": {
+"@id": "https://cal-ergonomics.com/#website"
+},
+"primaryImageOfPage": {
+"@id": "https://cal-ergonomics.com/product-series/pt-intensive-use-heavy-duty/#primaryimage"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/product-series/pt-intensive-use-heavy-duty/#primaryimage"
+},
+"thumbnailUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/PTHD-1.png",
+"datePublished": "2026-07-09T17:21:30+00:00",
+"dateModified": "2026-07-13T17:39:08+00:00",
+"breadcrumb": {
+"@id": "https://cal-ergonomics.com/product-series/pt-intensive-use-heavy-duty/#breadcrumb"
+},
+"inLanguage": "en-US",
+"potentialAction": [
+{
+"@type": "ReadAction",
+"target": [
+"https://cal-ergonomics.com/product-series/pt-intensive-use-heavy-duty/"
+]
+}
+]
+},
+{
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/product-series/pt-intensive-use-heavy-duty/#primaryimage",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/PTHD-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/PTHD-1.png",
+"width": 200,
+"height": 300
+},
+{
+"@type": "BreadcrumbList",
+"@id": "https://cal-ergonomics.com/product-series/pt-intensive-use-heavy-duty/#breadcrumb",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://cal-ergonomics.com/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "PT Heavy Duty"
+}
+]
+},
+{
+"@type": "WebSite",
+"@id": "https://cal-ergonomics.com/#website",
+"url": "https://cal-ergonomics.com/",
+"name": "Cal Ergonomics",
+"description": "",
+"publisher": {
+"@id": "https://cal-ergonomics.com/#organization"
+},
+"potentialAction": [
+{
+"@type": "SearchAction",
+"target": {
+"@type": "EntryPoint",
+"urlTemplate": "https://cal-ergonomics.com/?s={search_term_string}"
+},
+"query-input": {
+"@type": "PropertyValueSpecification",
+"valueRequired": true,
+"valueName": "search_term_string"
+}
+}
+],
+"inLanguage": "en-US"
+},
+{
+"@type": "Organization",
+"@id": "https://cal-ergonomics.com/#organization",
+"name": "Cal Ergonomics",
+"url": "https://cal-ergonomics.com/",
+"logo": {
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"width": 650,
+"height": 140,
+"caption": "Cal Ergonomics"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/"
+}
+}
+]
+}
+},
+"_links": {
+"self": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series/4692",
+"targetHints": {
+"allow": [
+"GET"
+]
+}
+}
+],
+"collection": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series"
+}
+],
+"about": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/types/product-series"
+}
+],
+"wp:featuredmedia": [
+{
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media/4845"
+}
+],
+"wp:attachment": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media?parent=4692"
+}
+],
+"wp:term": [
+{
+"taxonomy": "environment",
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/environment?post=4692"
+}
+],
+"curies": [
+{
+"name": "wp",
+"href": "https://api.w.org/{rel}",
+"templated": true
+}
+]
+}
+},
+{
+"id": 4746,
+"date": "2026-07-09T21:43:13",
+"date_gmt": "2026-07-09T21:43:13",
+"guid": {
+"rendered": "https://cal-ergonomics.com/?post_type=product-series&#038;p=4746"
+},
+"modified": "2026-07-13T17:30:04",
+"modified_gmt": "2026-07-13T17:30:04",
+"slug": "pac-lab-stools",
+"status": "publish",
+"type": "product-series",
+"link": "https://cal-ergonomics.com/product-series/pac-lab-stools/",
+"title": {
+"rendered": "PAC Lab Stools"
+},
+"content": {
+"rendered": "\n<p class=\"wp-block-paragraph\">Height-adjustable seating designed for demanding workspaces. Stable, durable, and easy to clean with ergonomic support that keeps users comfortable through extended tasks.</p>\n",
+"protected": false
+},
+"excerpt": {
+"rendered": "<p>Height-adjustable seating designed for demanding workspaces. Stable, durable, and easy to clean with ergonomic support that keeps users comfortable through extended tasks.</p>\n",
+"protected": false
+},
+"featured_media": 4838,
+"template": "",
+"environment": [
+18,
+20,
+23
+],
+"class_list": [
+"post-4746",
+"product-series",
+"type-product-series",
+"status-publish",
+"has-post-thumbnail",
+"hentry",
+"environment-workspaces",
+"environment-education",
+"environment-healthcare"
+],
+"acf": [],
+"post_slider_layout_featured_media_urls": {
+"thumbnail": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PAClabstools-1-150x150.png",
+150,
+150,
+true
+],
+"post_slider_layout_landscape_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PAClabstools-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PAClabstools-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PAClabstools-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_landscape": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PAClabstools-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PAClabstools-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PAClabstools-1.png",
+200,
+300,
+false
+],
+"full": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PAClabstools-1.png",
+200,
+300,
+false
+]
+},
+"yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>PAC Lab Stools - Cal Ergonomics</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://cal-ergonomics.com/product-series/pac-lab-stools/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"PAC Lab Stools - Cal Ergonomics\" />\n<meta property=\"og:description\" content=\"Height-adjustable seating designed for demanding workspaces. Stable, durable, and easy to clean with ergonomic support that keeps users comfortable through extended tasks.\" />\n<meta property=\"og:url\" content=\"https://cal-ergonomics.com/product-series/pac-lab-stools/\" />\n<meta property=\"og:site_name\" content=\"Cal Ergonomics\" />\n<meta property=\"article:modified_time\" content=\"2026-07-13T17:30:04+00:00\" />\n<meta property=\"og:image\" content=\"https://cal-ergonomics.com/wp-content/uploads/2026/07/PAClabstools-1.png\" />\n\t<meta property=\"og:image:width\" content=\"200\" />\n\t<meta property=\"og:image:height\" content=\"300\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pac-lab-stools\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pac-lab-stools\\/\",\"name\":\"PAC Lab Stools - Cal Ergonomics\",\"isPartOf\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pac-lab-stools\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pac-lab-stools\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/PAClabstools-1.png\",\"datePublished\":\"2026-07-09T21:43:13+00:00\",\"dateModified\":\"2026-07-13T17:30:04+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pac-lab-stools\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pac-lab-stools\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pac-lab-stools\\/#primaryimage\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/PAClabstools-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/PAClabstools-1.png\",\"width\":200,\"height\":300},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/pac-lab-stools\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/cal-ergonomics.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"PAC Lab Stools\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"name\":\"Cal Ergonomics\",\"description\":\"\",\"publisher\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/cal-ergonomics.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\",\"name\":\"Cal Ergonomics\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"width\":650,\"height\":140,\"caption\":\"Cal Ergonomics\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+"yoast_head_json": {
+"title": "PAC Lab Stools - Cal Ergonomics",
+"robots": {
+"index": "index",
+"follow": "follow",
+"max-snippet": "max-snippet:-1",
+"max-image-preview": "max-image-preview:large",
+"max-video-preview": "max-video-preview:-1"
+},
+"canonical": "https://cal-ergonomics.com/product-series/pac-lab-stools/",
+"og_locale": "en_US",
+"og_type": "article",
+"og_title": "PAC Lab Stools - Cal Ergonomics",
+"og_description": "Height-adjustable seating designed for demanding workspaces. Stable, durable, and easy to clean with ergonomic support that keeps users comfortable through extended tasks.",
+"og_url": "https://cal-ergonomics.com/product-series/pac-lab-stools/",
+"og_site_name": "Cal Ergonomics",
+"article_modified_time": "2026-07-13T17:30:04+00:00",
+"og_image": [
+{
+"width": 200,
+"height": 300,
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/PAClabstools-1.png",
+"type": "image/png"
+}
+],
+"twitter_card": "summary_large_image",
+"schema": {
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebPage",
+"@id": "https://cal-ergonomics.com/product-series/pac-lab-stools/",
+"url": "https://cal-ergonomics.com/product-series/pac-lab-stools/",
+"name": "PAC Lab Stools - Cal Ergonomics",
+"isPartOf": {
+"@id": "https://cal-ergonomics.com/#website"
+},
+"primaryImageOfPage": {
+"@id": "https://cal-ergonomics.com/product-series/pac-lab-stools/#primaryimage"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/product-series/pac-lab-stools/#primaryimage"
+},
+"thumbnailUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/PAClabstools-1.png",
+"datePublished": "2026-07-09T21:43:13+00:00",
+"dateModified": "2026-07-13T17:30:04+00:00",
+"breadcrumb": {
+"@id": "https://cal-ergonomics.com/product-series/pac-lab-stools/#breadcrumb"
+},
+"inLanguage": "en-US",
+"potentialAction": [
+{
+"@type": "ReadAction",
+"target": [
+"https://cal-ergonomics.com/product-series/pac-lab-stools/"
+]
+}
+]
+},
+{
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/product-series/pac-lab-stools/#primaryimage",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/PAClabstools-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/PAClabstools-1.png",
+"width": 200,
+"height": 300
+},
+{
+"@type": "BreadcrumbList",
+"@id": "https://cal-ergonomics.com/product-series/pac-lab-stools/#breadcrumb",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://cal-ergonomics.com/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "PAC Lab Stools"
+}
+]
+},
+{
+"@type": "WebSite",
+"@id": "https://cal-ergonomics.com/#website",
+"url": "https://cal-ergonomics.com/",
+"name": "Cal Ergonomics",
+"description": "",
+"publisher": {
+"@id": "https://cal-ergonomics.com/#organization"
+},
+"potentialAction": [
+{
+"@type": "SearchAction",
+"target": {
+"@type": "EntryPoint",
+"urlTemplate": "https://cal-ergonomics.com/?s={search_term_string}"
+},
+"query-input": {
+"@type": "PropertyValueSpecification",
+"valueRequired": true,
+"valueName": "search_term_string"
+}
+}
+],
+"inLanguage": "en-US"
+},
+{
+"@type": "Organization",
+"@id": "https://cal-ergonomics.com/#organization",
+"name": "Cal Ergonomics",
+"url": "https://cal-ergonomics.com/",
+"logo": {
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"width": 650,
+"height": 140,
+"caption": "Cal Ergonomics"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/"
+}
+}
+]
+}
+},
+"_links": {
+"self": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series/4746",
+"targetHints": {
+"allow": [
+"GET"
+]
+}
+}
+],
+"collection": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series"
+}
+],
+"about": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/types/product-series"
+}
+],
+"wp:featuredmedia": [
+{
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media/4838"
+}
+],
+"wp:attachment": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media?parent=4746"
+}
+],
+"wp:term": [
+{
+"taxonomy": "environment",
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/environment?post=4746"
+}
+],
+"curies": [
+{
+"name": "wp",
+"href": "https://api.w.org/{rel}",
+"templated": true
+}
+]
+}
+},
+{
+"id": 4700,
+"date": "2026-07-09T17:28:08",
+"date_gmt": "2026-07-09T17:28:08",
+"guid": {
+"rendered": "https://cal-ergonomics.com/?post_type=product-series&#038;p=4700"
+},
+"modified": "2026-08-03T18:42:50",
+"modified_gmt": "2026-08-03T18:42:50",
+"slug": "ce2",
+"status": "publish",
+"type": "product-series",
+"link": "https://cal-ergonomics.com/product-series/ce2/",
+"title": {
+"rendered": "CE2"
+},
+"content": {
+"rendered": "\n<p class=\"wp-block-paragraph\">Pneumatic exam stool with easy-clean upholstery and a stable 5-star base. Built for the clinic floor — wipes down fast, adjusts fast, stays out of the way when it needs to.<br><br></p>\n",
+"protected": false
+},
+"excerpt": {
+"rendered": "<p>Pneumatic exam stool with easy-clean upholstery and a stable 5-star base. Built for the clinic floor — wipes down fast, adjusts fast, stays out of the way when it needs to.</p>\n",
+"protected": false
+},
+"featured_media": 4841,
+"template": "",
+"environment": [
+20,
+23
+],
+"class_list": [
+"post-4700",
+"product-series",
+"type-product-series",
+"status-publish",
+"has-post-thumbnail",
+"hentry",
+"environment-education",
+"environment-healthcare"
+],
+"acf": [],
+"post_slider_layout_featured_media_urls": {
+"thumbnail": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/CE2-1-150x150.png",
+150,
+150,
+true
+],
+"post_slider_layout_landscape_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/CE2-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/CE2-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/CE2-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_landscape": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/CE2-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/CE2-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/CE2-1.png",
+200,
+300,
+false
+],
+"full": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/CE2-1.png",
+200,
+300,
+false
+]
+},
+"yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>CE2 - Cal Ergonomics</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://cal-ergonomics.com/product-series/ce2/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"CE2 - Cal Ergonomics\" />\n<meta property=\"og:description\" content=\"Pneumatic exam stool with easy-clean upholstery and a stable 5-star base. Built for the clinic floor — wipes down fast, adjusts fast, stays out of the way when it needs to.\" />\n<meta property=\"og:url\" content=\"https://cal-ergonomics.com/product-series/ce2/\" />\n<meta property=\"og:site_name\" content=\"Cal Ergonomics\" />\n<meta property=\"article:modified_time\" content=\"2026-08-03T18:42:50+00:00\" />\n<meta property=\"og:image\" content=\"https://cal-ergonomics.com/wp-content/uploads/2026/07/CE2-1.png\" />\n\t<meta property=\"og:image:width\" content=\"200\" />\n\t<meta property=\"og:image:height\" content=\"300\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data1\" content=\"1 minute\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/ce2\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/ce2\\/\",\"name\":\"CE2 - Cal Ergonomics\",\"isPartOf\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/ce2\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/ce2\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/CE2-1.png\",\"datePublished\":\"2026-07-09T17:28:08+00:00\",\"dateModified\":\"2026-08-03T18:42:50+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/ce2\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/cal-ergonomics.com\\/product-series\\/ce2\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/ce2\\/#primaryimage\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/CE2-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/CE2-1.png\",\"width\":200,\"height\":300},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/ce2\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/cal-ergonomics.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"CE2\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"name\":\"Cal Ergonomics\",\"description\":\"\",\"publisher\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/cal-ergonomics.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\",\"name\":\"Cal Ergonomics\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"width\":650,\"height\":140,\"caption\":\"Cal Ergonomics\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+"yoast_head_json": {
+"title": "CE2 - Cal Ergonomics",
+"robots": {
+"index": "index",
+"follow": "follow",
+"max-snippet": "max-snippet:-1",
+"max-image-preview": "max-image-preview:large",
+"max-video-preview": "max-video-preview:-1"
+},
+"canonical": "https://cal-ergonomics.com/product-series/ce2/",
+"og_locale": "en_US",
+"og_type": "article",
+"og_title": "CE2 - Cal Ergonomics",
+"og_description": "Pneumatic exam stool with easy-clean upholstery and a stable 5-star base. Built for the clinic floor — wipes down fast, adjusts fast, stays out of the way when it needs to.",
+"og_url": "https://cal-ergonomics.com/product-series/ce2/",
+"og_site_name": "Cal Ergonomics",
+"article_modified_time": "2026-08-03T18:42:50+00:00",
+"og_image": [
+{
+"width": 200,
+"height": 300,
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/CE2-1.png",
+"type": "image/png"
+}
+],
+"twitter_card": "summary_large_image",
+"twitter_misc": {
+"Est. reading time": "1 minute"
+},
+"schema": {
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebPage",
+"@id": "https://cal-ergonomics.com/product-series/ce2/",
+"url": "https://cal-ergonomics.com/product-series/ce2/",
+"name": "CE2 - Cal Ergonomics",
+"isPartOf": {
+"@id": "https://cal-ergonomics.com/#website"
+},
+"primaryImageOfPage": {
+"@id": "https://cal-ergonomics.com/product-series/ce2/#primaryimage"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/product-series/ce2/#primaryimage"
+},
+"thumbnailUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/CE2-1.png",
+"datePublished": "2026-07-09T17:28:08+00:00",
+"dateModified": "2026-08-03T18:42:50+00:00",
+"breadcrumb": {
+"@id": "https://cal-ergonomics.com/product-series/ce2/#breadcrumb"
+},
+"inLanguage": "en-US",
+"potentialAction": [
+{
+"@type": "ReadAction",
+"target": [
+"https://cal-ergonomics.com/product-series/ce2/"
+]
+}
+]
+},
+{
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/product-series/ce2/#primaryimage",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/CE2-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/CE2-1.png",
+"width": 200,
+"height": 300
+},
+{
+"@type": "BreadcrumbList",
+"@id": "https://cal-ergonomics.com/product-series/ce2/#breadcrumb",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://cal-ergonomics.com/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "CE2"
+}
+]
+},
+{
+"@type": "WebSite",
+"@id": "https://cal-ergonomics.com/#website",
+"url": "https://cal-ergonomics.com/",
+"name": "Cal Ergonomics",
+"description": "",
+"publisher": {
+"@id": "https://cal-ergonomics.com/#organization"
+},
+"potentialAction": [
+{
+"@type": "SearchAction",
+"target": {
+"@type": "EntryPoint",
+"urlTemplate": "https://cal-ergonomics.com/?s={search_term_string}"
+},
+"query-input": {
+"@type": "PropertyValueSpecification",
+"valueRequired": true,
+"valueName": "search_term_string"
+}
+}
+],
+"inLanguage": "en-US"
+},
+{
+"@type": "Organization",
+"@id": "https://cal-ergonomics.com/#organization",
+"name": "Cal Ergonomics",
+"url": "https://cal-ergonomics.com/",
+"logo": {
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"width": 650,
+"height": 140,
+"caption": "Cal Ergonomics"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/"
+}
+}
+]
+}
+},
+"_links": {
+"self": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series/4700",
+"targetHints": {
+"allow": [
+"GET"
+]
+}
+}
+],
+"collection": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series"
+}
+],
+"about": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/types/product-series"
+}
+],
+"wp:featuredmedia": [
+{
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media/4841"
+}
+],
+"wp:attachment": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media?parent=4700"
+}
+],
+"wp:term": [
+{
+"taxonomy": "environment",
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/environment?post=4700"
+}
+],
+"curies": [
+{
+"name": "wp",
+"href": "https://api.w.org/{rel}",
+"templated": true
+}
+]
+}
+},
+{
+"id": 4698,
+"date": "2026-07-09T17:26:42",
+"date_gmt": "2026-07-09T17:26:42",
+"guid": {
+"rendered": "https://cal-ergonomics.com/?post_type=product-series&#038;p=4698"
+},
+"modified": "2026-07-13T17:31:05",
+"modified_gmt": "2026-07-13T17:31:05",
+"slug": "werksy",
+"status": "publish",
+"type": "product-series",
+"link": "https://cal-ergonomics.com/product-series/werksy/",
+"title": {
+"rendered": "Werksy®"
+},
+"content": {
+"rendered": "\n<p class=\"wp-block-paragraph\">A highly configurable task stool line available through OM&#8217;s Figure Tool configurator — specify base, seat, back, height, and material online and export a complete spec sheet in minutes.<br><br></p>\n",
+"protected": false
+},
+"excerpt": {
+"rendered": "<p>A highly configurable task stool line available through OM&#8217;s Figure Tool configurator — specify base, seat, back, height, and material online and export a complete spec sheet in minutes.</p>\n",
+"protected": false
+},
+"featured_media": 4842,
+"template": "",
+"environment": [
+18,
+20
+],
+"class_list": [
+"post-4698",
+"product-series",
+"type-product-series",
+"status-publish",
+"has-post-thumbnail",
+"hentry",
+"environment-workspaces",
+"environment-education"
+],
+"acf": [],
+"post_slider_layout_featured_media_urls": {
+"thumbnail": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Wersky-1-150x150.png",
+150,
+150,
+true
+],
+"post_slider_layout_landscape_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Wersky-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Wersky-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Wersky-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_landscape": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Wersky-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Wersky-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Wersky-1.png",
+200,
+300,
+false
+],
+"full": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Wersky-1.png",
+200,
+300,
+false
+]
+},
+"yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Werksy® - Cal Ergonomics</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://cal-ergonomics.com/product-series/werksy/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"Werksy® - Cal Ergonomics\" />\n<meta property=\"og:description\" content=\"A highly configurable task stool line available through OM&#8217;s Figure Tool configurator — specify base, seat, back, height, and material online and export a complete spec sheet in minutes.\" />\n<meta property=\"og:url\" content=\"https://cal-ergonomics.com/product-series/werksy/\" />\n<meta property=\"og:site_name\" content=\"Cal Ergonomics\" />\n<meta property=\"article:modified_time\" content=\"2026-07-13T17:31:05+00:00\" />\n<meta property=\"og:image\" content=\"https://cal-ergonomics.com/wp-content/uploads/2026/07/Wersky-1.png\" />\n\t<meta property=\"og:image:width\" content=\"200\" />\n\t<meta property=\"og:image:height\" content=\"300\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/werksy\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/werksy\\/\",\"name\":\"Werksy® - Cal Ergonomics\",\"isPartOf\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/werksy\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/werksy\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/Wersky-1.png\",\"datePublished\":\"2026-07-09T17:26:42+00:00\",\"dateModified\":\"2026-07-13T17:31:05+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/werksy\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/cal-ergonomics.com\\/product-series\\/werksy\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/werksy\\/#primaryimage\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/Wersky-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/Wersky-1.png\",\"width\":200,\"height\":300},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/werksy\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/cal-ergonomics.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Werksy®\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"name\":\"Cal Ergonomics\",\"description\":\"\",\"publisher\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/cal-ergonomics.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\",\"name\":\"Cal Ergonomics\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"width\":650,\"height\":140,\"caption\":\"Cal Ergonomics\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+"yoast_head_json": {
+"title": "Werksy® - Cal Ergonomics",
+"robots": {
+"index": "index",
+"follow": "follow",
+"max-snippet": "max-snippet:-1",
+"max-image-preview": "max-image-preview:large",
+"max-video-preview": "max-video-preview:-1"
+},
+"canonical": "https://cal-ergonomics.com/product-series/werksy/",
+"og_locale": "en_US",
+"og_type": "article",
+"og_title": "Werksy® - Cal Ergonomics",
+"og_description": "A highly configurable task stool line available through OM&#8217;s Figure Tool configurator — specify base, seat, back, height, and material online and export a complete spec sheet in minutes.",
+"og_url": "https://cal-ergonomics.com/product-series/werksy/",
+"og_site_name": "Cal Ergonomics",
+"article_modified_time": "2026-07-13T17:31:05+00:00",
+"og_image": [
+{
+"width": 200,
+"height": 300,
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/Wersky-1.png",
+"type": "image/png"
+}
+],
+"twitter_card": "summary_large_image",
+"schema": {
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebPage",
+"@id": "https://cal-ergonomics.com/product-series/werksy/",
+"url": "https://cal-ergonomics.com/product-series/werksy/",
+"name": "Werksy® - Cal Ergonomics",
+"isPartOf": {
+"@id": "https://cal-ergonomics.com/#website"
+},
+"primaryImageOfPage": {
+"@id": "https://cal-ergonomics.com/product-series/werksy/#primaryimage"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/product-series/werksy/#primaryimage"
+},
+"thumbnailUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/Wersky-1.png",
+"datePublished": "2026-07-09T17:26:42+00:00",
+"dateModified": "2026-07-13T17:31:05+00:00",
+"breadcrumb": {
+"@id": "https://cal-ergonomics.com/product-series/werksy/#breadcrumb"
+},
+"inLanguage": "en-US",
+"potentialAction": [
+{
+"@type": "ReadAction",
+"target": [
+"https://cal-ergonomics.com/product-series/werksy/"
+]
+}
+]
+},
+{
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/product-series/werksy/#primaryimage",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/Wersky-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/Wersky-1.png",
+"width": 200,
+"height": 300
+},
+{
+"@type": "BreadcrumbList",
+"@id": "https://cal-ergonomics.com/product-series/werksy/#breadcrumb",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://cal-ergonomics.com/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Werksy®"
+}
+]
+},
+{
+"@type": "WebSite",
+"@id": "https://cal-ergonomics.com/#website",
+"url": "https://cal-ergonomics.com/",
+"name": "Cal Ergonomics",
+"description": "",
+"publisher": {
+"@id": "https://cal-ergonomics.com/#organization"
+},
+"potentialAction": [
+{
+"@type": "SearchAction",
+"target": {
+"@type": "EntryPoint",
+"urlTemplate": "https://cal-ergonomics.com/?s={search_term_string}"
+},
+"query-input": {
+"@type": "PropertyValueSpecification",
+"valueRequired": true,
+"valueName": "search_term_string"
+}
+}
+],
+"inLanguage": "en-US"
+},
+{
+"@type": "Organization",
+"@id": "https://cal-ergonomics.com/#organization",
+"name": "Cal Ergonomics",
+"url": "https://cal-ergonomics.com/",
+"logo": {
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"width": 650,
+"height": 140,
+"caption": "Cal Ergonomics"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/"
+}
+}
+]
+}
+},
+"_links": {
+"self": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series/4698",
+"targetHints": {
+"allow": [
+"GET"
+]
+}
+}
+],
+"collection": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series"
+}
+],
+"about": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/types/product-series"
+}
+],
+"wp:featuredmedia": [
+{
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media/4842"
+}
+],
+"wp:attachment": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media?parent=4698"
+}
+],
+"wp:term": [
+{
+"taxonomy": "environment",
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/environment?post=4698"
+}
+],
+"curies": [
+{
+"name": "wp",
+"href": "https://api.w.org/{rel}",
+"templated": true
+}
+]
+}
+},
+{
+"id": 4696,
+"date": "2026-07-09T17:25:05",
+"date_gmt": "2026-07-09T17:25:05",
+"guid": {
+"rendered": "https://cal-ergonomics.com/?post_type=product-series&#038;p=4696"
+},
+"modified": "2026-08-03T18:42:02",
+"modified_gmt": "2026-08-03T18:42:02",
+"slug": "plot-twist",
+"status": "publish",
+"type": "product-series",
+"link": "https://cal-ergonomics.com/product-series/plot-twist/",
+"title": {
+"rendered": "Plot Twist®"
+},
+"content": {
+"rendered": "\n<p class=\"wp-block-paragraph\">A unique swivel-back chair that lets the user face any direction without moving the chair — ideal for presentation rooms, training environments, and collaborative spaces where everyone needs to face the front sometimes.<br><br></p>\n",
+"protected": false
+},
+"excerpt": {
+"rendered": "<p>A unique swivel-back chair that lets the user face any direction without moving the chair — ideal for presentation rooms, training environments, and collaborative spaces where everyone needs to face the front sometimes.</p>\n",
+"protected": false
+},
+"featured_media": 4843,
+"template": "",
+"environment": [
+18,
+20,
+24
+],
+"class_list": [
+"post-4696",
+"product-series",
+"type-product-series",
+"status-publish",
+"has-post-thumbnail",
+"hentry",
+"environment-workspaces",
+"environment-education",
+"environment-guest-stacking"
+],
+"acf": [],
+"post_slider_layout_featured_media_urls": {
+"thumbnail": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PlotTwist-1-150x150.png",
+150,
+150,
+true
+],
+"post_slider_layout_landscape_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PlotTwist-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PlotTwist-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PlotTwist-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_landscape": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PlotTwist-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PlotTwist-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PlotTwist-1.png",
+200,
+300,
+false
+],
+"full": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/PlotTwist-1.png",
+200,
+300,
+false
+]
+},
+"yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Plot Twist® - Cal Ergonomics</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://cal-ergonomics.com/product-series/plot-twist/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"Plot Twist® - Cal Ergonomics\" />\n<meta property=\"og:description\" content=\"A unique swivel-back chair that lets the user face any direction without moving the chair — ideal for presentation rooms, training environments, and collaborative spaces where everyone needs to face the front sometimes.\" />\n<meta property=\"og:url\" content=\"https://cal-ergonomics.com/product-series/plot-twist/\" />\n<meta property=\"og:site_name\" content=\"Cal Ergonomics\" />\n<meta property=\"article:modified_time\" content=\"2026-08-03T18:42:02+00:00\" />\n<meta property=\"og:image\" content=\"https://cal-ergonomics.com/wp-content/uploads/2026/07/PlotTwist-1.png\" />\n\t<meta property=\"og:image:width\" content=\"200\" />\n\t<meta property=\"og:image:height\" content=\"300\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data1\" content=\"1 minute\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/plot-twist\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/plot-twist\\/\",\"name\":\"Plot Twist® - Cal Ergonomics\",\"isPartOf\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/plot-twist\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/plot-twist\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/PlotTwist-1.png\",\"datePublished\":\"2026-07-09T17:25:05+00:00\",\"dateModified\":\"2026-08-03T18:42:02+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/plot-twist\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/cal-ergonomics.com\\/product-series\\/plot-twist\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/plot-twist\\/#primaryimage\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/PlotTwist-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/PlotTwist-1.png\",\"width\":200,\"height\":300},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/plot-twist\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/cal-ergonomics.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Plot Twist®\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"name\":\"Cal Ergonomics\",\"description\":\"\",\"publisher\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/cal-ergonomics.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\",\"name\":\"Cal Ergonomics\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"width\":650,\"height\":140,\"caption\":\"Cal Ergonomics\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+"yoast_head_json": {
+"title": "Plot Twist® - Cal Ergonomics",
+"robots": {
+"index": "index",
+"follow": "follow",
+"max-snippet": "max-snippet:-1",
+"max-image-preview": "max-image-preview:large",
+"max-video-preview": "max-video-preview:-1"
+},
+"canonical": "https://cal-ergonomics.com/product-series/plot-twist/",
+"og_locale": "en_US",
+"og_type": "article",
+"og_title": "Plot Twist® - Cal Ergonomics",
+"og_description": "A unique swivel-back chair that lets the user face any direction without moving the chair — ideal for presentation rooms, training environments, and collaborative spaces where everyone needs to face the front sometimes.",
+"og_url": "https://cal-ergonomics.com/product-series/plot-twist/",
+"og_site_name": "Cal Ergonomics",
+"article_modified_time": "2026-08-03T18:42:02+00:00",
+"og_image": [
+{
+"width": 200,
+"height": 300,
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/PlotTwist-1.png",
+"type": "image/png"
+}
+],
+"twitter_card": "summary_large_image",
+"twitter_misc": {
+"Est. reading time": "1 minute"
+},
+"schema": {
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebPage",
+"@id": "https://cal-ergonomics.com/product-series/plot-twist/",
+"url": "https://cal-ergonomics.com/product-series/plot-twist/",
+"name": "Plot Twist® - Cal Ergonomics",
+"isPartOf": {
+"@id": "https://cal-ergonomics.com/#website"
+},
+"primaryImageOfPage": {
+"@id": "https://cal-ergonomics.com/product-series/plot-twist/#primaryimage"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/product-series/plot-twist/#primaryimage"
+},
+"thumbnailUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/PlotTwist-1.png",
+"datePublished": "2026-07-09T17:25:05+00:00",
+"dateModified": "2026-08-03T18:42:02+00:00",
+"breadcrumb": {
+"@id": "https://cal-ergonomics.com/product-series/plot-twist/#breadcrumb"
+},
+"inLanguage": "en-US",
+"potentialAction": [
+{
+"@type": "ReadAction",
+"target": [
+"https://cal-ergonomics.com/product-series/plot-twist/"
+]
+}
+]
+},
+{
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/product-series/plot-twist/#primaryimage",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/PlotTwist-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/PlotTwist-1.png",
+"width": 200,
+"height": 300
+},
+{
+"@type": "BreadcrumbList",
+"@id": "https://cal-ergonomics.com/product-series/plot-twist/#breadcrumb",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://cal-ergonomics.com/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Plot Twist®"
+}
+]
+},
+{
+"@type": "WebSite",
+"@id": "https://cal-ergonomics.com/#website",
+"url": "https://cal-ergonomics.com/",
+"name": "Cal Ergonomics",
+"description": "",
+"publisher": {
+"@id": "https://cal-ergonomics.com/#organization"
+},
+"potentialAction": [
+{
+"@type": "SearchAction",
+"target": {
+"@type": "EntryPoint",
+"urlTemplate": "https://cal-ergonomics.com/?s={search_term_string}"
+},
+"query-input": {
+"@type": "PropertyValueSpecification",
+"valueRequired": true,
+"valueName": "search_term_string"
+}
+}
+],
+"inLanguage": "en-US"
+},
+{
+"@type": "Organization",
+"@id": "https://cal-ergonomics.com/#organization",
+"name": "Cal Ergonomics",
+"url": "https://cal-ergonomics.com/",
+"logo": {
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"width": 650,
+"height": 140,
+"caption": "Cal Ergonomics"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/"
+}
+}
+]
+}
+},
+"_links": {
+"self": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series/4696",
+"targetHints": {
+"allow": [
+"GET"
+]
+}
+}
+],
+"collection": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series"
+}
+],
+"about": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/types/product-series"
+}
+],
+"wp:featuredmedia": [
+{
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media/4843"
+}
+],
+"wp:attachment": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media?parent=4696"
+}
+],
+"wp:term": [
+{
+"taxonomy": "environment",
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/environment?post=4696"
+}
+],
+"curies": [
+{
+"name": "wp",
+"href": "https://api.w.org/{rel}",
+"templated": true
+}
+]
+}
+},
+{
+"id": 4702,
+"date": "2026-07-09T17:29:39",
+"date_gmt": "2026-07-09T17:29:39",
+"guid": {
+"rendered": "https://cal-ergonomics.com/?post_type=product-series&#038;p=4702"
+},
+"modified": "2026-07-13T17:30:47",
+"modified_gmt": "2026-07-13T17:30:47",
+"slug": "tibidi",
+"status": "publish",
+"type": "product-series",
+"link": "https://cal-ergonomics.com/product-series/tibidi/",
+"title": {
+"rendered": "Tibidi®"
+},
+"content": {
+"rendered": "\n<p class=\"wp-block-paragraph\">A stackable side chair designed for multipurpose rooms — lightweight, durable, and stable at height. Works equally well in a corporate training room, a university lecture hall, or a community event space.<br><br></p>\n",
+"protected": false
+},
+"excerpt": {
+"rendered": "<p>A stackable side chair designed for multipurpose rooms — lightweight, durable, and stable at height. Works equally well in a corporate training room, a university lecture hall, or a community event space.</p>\n",
+"protected": false
+},
+"featured_media": 4840,
+"template": "",
+"environment": [
+20,
+24
+],
+"class_list": [
+"post-4702",
+"product-series",
+"type-product-series",
+"status-publish",
+"has-post-thumbnail",
+"hentry",
+"environment-education",
+"environment-guest-stacking"
+],
+"acf": [],
+"post_slider_layout_featured_media_urls": {
+"thumbnail": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Tibidi-1-150x150.png",
+150,
+150,
+true
+],
+"post_slider_layout_landscape_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Tibidi-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Tibidi-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Tibidi-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_landscape": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Tibidi-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Tibidi-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Tibidi-1.png",
+200,
+300,
+false
+],
+"full": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/Tibidi-1.png",
+200,
+300,
+false
+]
+},
+"yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Tibidi® - Cal Ergonomics</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://cal-ergonomics.com/product-series/tibidi/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"Tibidi® - Cal Ergonomics\" />\n<meta property=\"og:description\" content=\"A stackable side chair designed for multipurpose rooms — lightweight, durable, and stable at height. Works equally well in a corporate training room, a university lecture hall, or a community event space.\" />\n<meta property=\"og:url\" content=\"https://cal-ergonomics.com/product-series/tibidi/\" />\n<meta property=\"og:site_name\" content=\"Cal Ergonomics\" />\n<meta property=\"article:modified_time\" content=\"2026-07-13T17:30:47+00:00\" />\n<meta property=\"og:image\" content=\"https://cal-ergonomics.com/wp-content/uploads/2026/07/Tibidi-1.png\" />\n\t<meta property=\"og:image:width\" content=\"200\" />\n\t<meta property=\"og:image:height\" content=\"300\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/tibidi\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/tibidi\\/\",\"name\":\"Tibidi® - Cal Ergonomics\",\"isPartOf\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/tibidi\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/tibidi\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/Tibidi-1.png\",\"datePublished\":\"2026-07-09T17:29:39+00:00\",\"dateModified\":\"2026-07-13T17:30:47+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/tibidi\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/cal-ergonomics.com\\/product-series\\/tibidi\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/tibidi\\/#primaryimage\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/Tibidi-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/Tibidi-1.png\",\"width\":200,\"height\":300},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/tibidi\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/cal-ergonomics.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Tibidi®\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"name\":\"Cal Ergonomics\",\"description\":\"\",\"publisher\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/cal-ergonomics.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\",\"name\":\"Cal Ergonomics\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"width\":650,\"height\":140,\"caption\":\"Cal Ergonomics\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+"yoast_head_json": {
+"title": "Tibidi® - Cal Ergonomics",
+"robots": {
+"index": "index",
+"follow": "follow",
+"max-snippet": "max-snippet:-1",
+"max-image-preview": "max-image-preview:large",
+"max-video-preview": "max-video-preview:-1"
+},
+"canonical": "https://cal-ergonomics.com/product-series/tibidi/",
+"og_locale": "en_US",
+"og_type": "article",
+"og_title": "Tibidi® - Cal Ergonomics",
+"og_description": "A stackable side chair designed for multipurpose rooms — lightweight, durable, and stable at height. Works equally well in a corporate training room, a university lecture hall, or a community event space.",
+"og_url": "https://cal-ergonomics.com/product-series/tibidi/",
+"og_site_name": "Cal Ergonomics",
+"article_modified_time": "2026-07-13T17:30:47+00:00",
+"og_image": [
+{
+"width": 200,
+"height": 300,
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/Tibidi-1.png",
+"type": "image/png"
+}
+],
+"twitter_card": "summary_large_image",
+"schema": {
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebPage",
+"@id": "https://cal-ergonomics.com/product-series/tibidi/",
+"url": "https://cal-ergonomics.com/product-series/tibidi/",
+"name": "Tibidi® - Cal Ergonomics",
+"isPartOf": {
+"@id": "https://cal-ergonomics.com/#website"
+},
+"primaryImageOfPage": {
+"@id": "https://cal-ergonomics.com/product-series/tibidi/#primaryimage"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/product-series/tibidi/#primaryimage"
+},
+"thumbnailUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/Tibidi-1.png",
+"datePublished": "2026-07-09T17:29:39+00:00",
+"dateModified": "2026-07-13T17:30:47+00:00",
+"breadcrumb": {
+"@id": "https://cal-ergonomics.com/product-series/tibidi/#breadcrumb"
+},
+"inLanguage": "en-US",
+"potentialAction": [
+{
+"@type": "ReadAction",
+"target": [
+"https://cal-ergonomics.com/product-series/tibidi/"
+]
+}
+]
+},
+{
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/product-series/tibidi/#primaryimage",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/Tibidi-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/Tibidi-1.png",
+"width": 200,
+"height": 300
+},
+{
+"@type": "BreadcrumbList",
+"@id": "https://cal-ergonomics.com/product-series/tibidi/#breadcrumb",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://cal-ergonomics.com/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Tibidi®"
+}
+]
+},
+{
+"@type": "WebSite",
+"@id": "https://cal-ergonomics.com/#website",
+"url": "https://cal-ergonomics.com/",
+"name": "Cal Ergonomics",
+"description": "",
+"publisher": {
+"@id": "https://cal-ergonomics.com/#organization"
+},
+"potentialAction": [
+{
+"@type": "SearchAction",
+"target": {
+"@type": "EntryPoint",
+"urlTemplate": "https://cal-ergonomics.com/?s={search_term_string}"
+},
+"query-input": {
+"@type": "PropertyValueSpecification",
+"valueRequired": true,
+"valueName": "search_term_string"
+}
+}
+],
+"inLanguage": "en-US"
+},
+{
+"@type": "Organization",
+"@id": "https://cal-ergonomics.com/#organization",
+"name": "Cal Ergonomics",
+"url": "https://cal-ergonomics.com/",
+"logo": {
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"width": 650,
+"height": 140,
+"caption": "Cal Ergonomics"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/"
+}
+}
+]
+}
+},
+"_links": {
+"self": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series/4702",
+"targetHints": {
+"allow": [
+"GET"
+]
+}
+}
+],
+"collection": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series"
+}
+],
+"about": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/types/product-series"
+}
+],
+"wp:featuredmedia": [
+{
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media/4840"
+}
+],
+"wp:attachment": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media?parent=4702"
+}
+],
+"wp:term": [
+{
+"taxonomy": "environment",
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/environment?post=4702"
+}
+],
+"curies": [
+{
+"name": "wp",
+"href": "https://api.w.org/{rel}",
+"templated": true
+}
+]
+}
+},
+{
+"id": 4750,
+"date": "2026-07-09T21:48:23",
+"date_gmt": "2026-07-09T21:48:23",
+"guid": {
+"rendered": "https://cal-ergonomics.com/?post_type=product-series&#038;p=4750"
+},
+"modified": "2026-07-13T17:29:28",
+"modified_gmt": "2026-07-13T17:29:28",
+"slug": "ginny",
+"status": "publish",
+"type": "product-series",
+"link": "https://cal-ergonomics.com/product-series/ginny/",
+"title": {
+"rendered": "Ginny"
+},
+"content": {
+"rendered": "\n<p class=\"wp-block-paragraph\">A versatile seating collection that pairs inviting design with ergonomic support. Ideal for collaborative spaces, private offices, and anywhere comfort matters as much as style.</p>\n",
+"protected": false
+},
+"excerpt": {
+"rendered": "<p>A versatile seating collection that pairs inviting design with ergonomic support. Ideal for collaborative spaces, private offices, and anywhere comfort matters as much as style.</p>\n",
+"protected": false
+},
+"featured_media": 4836,
+"template": "",
+"environment": [
+18,
+21,
+24
+],
+"class_list": [
+"post-4750",
+"product-series",
+"type-product-series",
+"status-publish",
+"has-post-thumbnail",
+"hentry",
+"environment-workspaces",
+"environment-conference-executive",
+"environment-guest-stacking"
+],
+"acf": [],
+"post_slider_layout_featured_media_urls": {
+"thumbnail": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/ginny-1-150x150.png",
+150,
+150,
+true
+],
+"post_slider_layout_landscape_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/ginny-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/ginny-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square_large": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/ginny-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_landscape": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/ginny-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_portrait": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/ginny-1.png",
+200,
+300,
+false
+],
+"post_slider_layout_square": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/ginny-1.png",
+200,
+300,
+false
+],
+"full": [
+"https://cal-ergonomics.com/wp-content/uploads/2026/07/ginny-1.png",
+200,
+300,
+false
+]
+},
+"yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Ginny - Cal Ergonomics</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://cal-ergonomics.com/product-series/ginny/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"Ginny - Cal Ergonomics\" />\n<meta property=\"og:description\" content=\"A versatile seating collection that pairs inviting design with ergonomic support. Ideal for collaborative spaces, private offices, and anywhere comfort matters as much as style.\" />\n<meta property=\"og:url\" content=\"https://cal-ergonomics.com/product-series/ginny/\" />\n<meta property=\"og:site_name\" content=\"Cal Ergonomics\" />\n<meta property=\"article:modified_time\" content=\"2026-07-13T17:29:28+00:00\" />\n<meta property=\"og:image\" content=\"https://cal-ergonomics.com/wp-content/uploads/2026/07/ginny-1.png\" />\n\t<meta property=\"og:image:width\" content=\"200\" />\n\t<meta property=\"og:image:height\" content=\"300\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/ginny\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/ginny\\/\",\"name\":\"Ginny - Cal Ergonomics\",\"isPartOf\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/ginny\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/ginny\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/ginny-1.png\",\"datePublished\":\"2026-07-09T21:48:23+00:00\",\"dateModified\":\"2026-07-13T17:29:28+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/ginny\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/cal-ergonomics.com\\/product-series\\/ginny\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/ginny\\/#primaryimage\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/ginny-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2026\\/07\\/ginny-1.png\",\"width\":200,\"height\":300},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/product-series\\/ginny\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/cal-ergonomics.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Ginny\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#website\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"name\":\"Cal Ergonomics\",\"description\":\"\",\"publisher\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/cal-ergonomics.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#organization\",\"name\":\"Cal Ergonomics\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"contentUrl\":\"https:\\/\\/cal-ergonomics.com\\/wp-content\\/uploads\\/2024\\/03\\/Cal-Ergonomics-Title-1.png\",\"width\":650,\"height\":140,\"caption\":\"Cal Ergonomics\"},\"image\":{\"@id\":\"https:\\/\\/cal-ergonomics.com\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+"yoast_head_json": {
+"title": "Ginny - Cal Ergonomics",
+"robots": {
+"index": "index",
+"follow": "follow",
+"max-snippet": "max-snippet:-1",
+"max-image-preview": "max-image-preview:large",
+"max-video-preview": "max-video-preview:-1"
+},
+"canonical": "https://cal-ergonomics.com/product-series/ginny/",
+"og_locale": "en_US",
+"og_type": "article",
+"og_title": "Ginny - Cal Ergonomics",
+"og_description": "A versatile seating collection that pairs inviting design with ergonomic support. Ideal for collaborative spaces, private offices, and anywhere comfort matters as much as style.",
+"og_url": "https://cal-ergonomics.com/product-series/ginny/",
+"og_site_name": "Cal Ergonomics",
+"article_modified_time": "2026-07-13T17:29:28+00:00",
+"og_image": [
+{
+"width": 200,
+"height": 300,
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/ginny-1.png",
+"type": "image/png"
+}
+],
+"twitter_card": "summary_large_image",
+"schema": {
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebPage",
+"@id": "https://cal-ergonomics.com/product-series/ginny/",
+"url": "https://cal-ergonomics.com/product-series/ginny/",
+"name": "Ginny - Cal Ergonomics",
+"isPartOf": {
+"@id": "https://cal-ergonomics.com/#website"
+},
+"primaryImageOfPage": {
+"@id": "https://cal-ergonomics.com/product-series/ginny/#primaryimage"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/product-series/ginny/#primaryimage"
+},
+"thumbnailUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/ginny-1.png",
+"datePublished": "2026-07-09T21:48:23+00:00",
+"dateModified": "2026-07-13T17:29:28+00:00",
+"breadcrumb": {
+"@id": "https://cal-ergonomics.com/product-series/ginny/#breadcrumb"
+},
+"inLanguage": "en-US",
+"potentialAction": [
+{
+"@type": "ReadAction",
+"target": [
+"https://cal-ergonomics.com/product-series/ginny/"
+]
+}
+]
+},
+{
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/product-series/ginny/#primaryimage",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2026/07/ginny-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2026/07/ginny-1.png",
+"width": 200,
+"height": 300
+},
+{
+"@type": "BreadcrumbList",
+"@id": "https://cal-ergonomics.com/product-series/ginny/#breadcrumb",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://cal-ergonomics.com/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Ginny"
+}
+]
+},
+{
+"@type": "WebSite",
+"@id": "https://cal-ergonomics.com/#website",
+"url": "https://cal-ergonomics.com/",
+"name": "Cal Ergonomics",
+"description": "",
+"publisher": {
+"@id": "https://cal-ergonomics.com/#organization"
+},
+"potentialAction": [
+{
+"@type": "SearchAction",
+"target": {
+"@type": "EntryPoint",
+"urlTemplate": "https://cal-ergonomics.com/?s={search_term_string}"
+},
+"query-input": {
+"@type": "PropertyValueSpecification",
+"valueRequired": true,
+"valueName": "search_term_string"
+}
+}
+],
+"inLanguage": "en-US"
+},
+{
+"@type": "Organization",
+"@id": "https://cal-ergonomics.com/#organization",
+"name": "Cal Ergonomics",
+"url": "https://cal-ergonomics.com/",
+"logo": {
+"@type": "ImageObject",
+"inLanguage": "en-US",
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/",
+"url": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"contentUrl": "https://cal-ergonomics.com/wp-content/uploads/2024/03/Cal-Ergonomics-Title-1.png",
+"width": 650,
+"height": 140,
+"caption": "Cal Ergonomics"
+},
+"image": {
+"@id": "https://cal-ergonomics.com/#/schema/logo/image/"
+}
+}
+]
+}
+},
+"_links": {
+"self": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series/4750",
+"targetHints": {
+"allow": [
+"GET"
+]
+}
+}
+],
+"collection": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/product-series"
+}
+],
+"about": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/types/product-series"
+}
+],
+"wp:featuredmedia": [
+{
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media/4836"
+}
+],
+"wp:attachment": [
+{
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/media?parent=4750"
+}
+],
+"wp:term": [
+{
+"taxonomy": "environment",
+"embeddable": true,
+"href": "https://cal-ergonomics.com/wp-json/wp/v2/environment?post=4750"
+}
+],
+"curies": [
+{
+"name": "wp",
+"href": "https://api.w.org/{rel}",
+"templated": true
+}
+]
+}
+}
+]
