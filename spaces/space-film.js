@@ -33,7 +33,7 @@
   hero.append(caption, meter);
   const ctx = canvas.getContext('2d');
 
-  let space = null, photo = null, raf = 0, lastBeat = -1;
+  let space = null, photo = null, raf = 0, lastBeat = -1, frameReady = false;
   const clamp = (x, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, x));
   const ease = x => x * x * (3 - 2 * x);
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -62,8 +62,9 @@
     const file = phone() && space.film.phoneVideo ? space.film.phoneVideo : space.film.video;
     if (file) {
       const src = new URL(file, base).href;
-      if (video.src !== src) video.src = src;
+      if (video.src !== src) { frameReady = false; video.src = src; }
       video.onseeked = schedule;
+      video.onloadeddata = () => { frameReady = true; schedule(); };
     } else video.removeAttribute('src');
     schedule();
   }
@@ -110,12 +111,17 @@
     const dpr = Math.min(2, devicePixelRatio || 1);
     const cw = Math.round(box.width * dpr), ch = Math.round(box.height * dpr);
     if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
-    const film = !!space.film.video && video.readyState >= 2;
+    // Once the film has shown a frame it stays on screen: while a seek is
+    // decoding, the last frame is held instead of flashing the still.
+    if (video.readyState >= 2) frameReady = true;
+    const film = !!space.film.video && frameReady;
+    const holding = film && (video.readyState < 2 || video.seeking);
     if (film) {
       const time = p * Math.max(0, (video.duration || 0) - .05);
       if (Math.abs(video.currentTime - time) > .04 && !video.seeking) video.currentTime = time;
     }
-    if (cam) drawCamera(film ? video : photo, cam, beat, cw, ch, dpr);
+    if (holding) schedule();
+    else if (cam) drawCamera(film ? video : photo, cam, beat, cw, ch, dpr);
     else {
       // Full-frame film (or its still until the film loads), cover-fitted.
       // focusX keeps the catalogue pieces in view when a wide frame is
