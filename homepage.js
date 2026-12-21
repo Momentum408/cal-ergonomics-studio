@@ -7,20 +7,20 @@ const rooms = {
   },
   "healthcare": {
     "name": "Healthcare",
-    "url": "spaces/index.html#healthcare",
-    "text": "Explore healthcare spaces",
+    "url": "#space-room",
+    "text": "Explore the clinic",
     "alt": "Guest seating near the entrance of a healthcare reception area."
   },
   "labs": {
     "name": "Laboratories & Technical / ESD",
-    "url": "spaces/index.html#labs",
-    "text": "Explore laboratories",
+    "url": "#space-room",
+    "text": "Explore the lab",
     "alt": "A technical workbench seen from the entrance to a laboratory."
   },
   "education": {
     "name": "Education",
-    "url": "spaces/index.html#education",
-    "text": "Explore learning spaces",
+    "url": "#space-room",
+    "text": "Explore the classroom",
     "alt": "Mobile tables and seating in a contemporary classroom."
   }
 };
@@ -105,3 +105,13 @@ directory.addEventListener('click',event=>{
   const r=directory.getBoundingClientRect();
   if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom) directory.close();
 });
+
+// Deep links: index.html?space=healthcare opens that space (used by the
+// spaces page, the directory and shared links).
+{
+  const requested = new URLSearchParams(location.search).get('space');
+  if (requested && rooms[requested] && requested !== 'corporate') {
+    const pick = () => { choose(requested); if (location.hash) document.querySelector(location.hash)?.scrollIntoView({block:'start'}); };
+    if (document.readyState === 'complete') pick(); else addEventListener('load', pick, {once:true});
+  }
+}

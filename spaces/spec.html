@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f1">
+  <title>Space spec sheet · Cal Ergonomics</title>
+  <link rel="stylesheet" href="../homepage.css">
+  <link rel="stylesheet" href="spaces.css?v=mobile-gallery">
+  <link rel="stylesheet" href="space-room.css?v=space-engine">
+  <style>
+    .spec{max-width:86rem;margin:auto;padding:0 var(--pad) 4rem}
+    .spec-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;margin:clamp(1.6rem,4vw,3rem) 0 1.2rem}
+    .spec-top p.kicker{font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:#5b705f}
+    .spec h1{font:400 clamp(2.8rem,6vw,5.6rem)/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.04em;margin:.3rem 0 .5rem}
+    .spec h1 em{font-weight:400}
+    .spec-lede{max-width:56ch;line-height:1.5;color:#3f5546}
+    .spec-pick{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+    .spec-pick select,.spec-pick button,.spec-pick a{border:1px solid #b9c4b9;background:#fff;border-radius:2rem;min-height:42px;padding:.45rem 1rem;font:inherit;font-size:.9rem;color:#19392d;text-decoration:none;display:inline-flex;align-items:center}
+    .spec-pick .primary{background:#19392d;color:#fff;border-color:#19392d}
+    .spec-hero{display:block;width:100%;aspect-ratio:1920/700;object-fit:cover;border-radius:.6rem;margin:0 0 1rem}
+    .spec-zone{margin-top:2rem}
+    .spec-zone>h2{font:400 clamp(1.8rem,3vw,2.6rem)/1 "Instrument Serif",Georgia,serif;margin:0 0 .2rem}
+    .spec-group{margin:1rem 0 0}
+    .spec-group h3{font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:#5b705f;margin:0 0 .6rem}
+    .spec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:.8rem}
+    .spec-grid .sr-card{grid-template-columns:7rem 1fr}
+    .spec-note{margin-top:2.5rem;padding:1.2rem 1.4rem;border:1px solid #ccd2c7;border-radius:.6rem;background:#fffffa;line-height:1.5;color:#3f5546}
+    @media print{
+      .spaces-header,.spec-pick,.sr-card-actions,.board-fab,.board-toast,.spec-hero{display:none!important}
+      .spec-grid{grid-template-columns:1fr 1fr}
+      .sr-card{break-inside:avoid}
+      body{background:#fff}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#spec">Skip to the spec sheet</a>
+  <header class="spaces-header">
+    <a class="brand" href="../index.html">Cal <strong>Ergonomics</strong></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Business spaces</a>
+      <a href="../catalogue/index.html">Product catalogue</a>
+      <a href="../showroom/index.html">Showroom</a>
+    </nav>
+  </header>
+  <main id="spec" class="spec">
+    <div class="spec-top">
+      <div>
+        <p class="kicker">Space spec sheet</p>
+        <h1 id="spec-title">Space</h1>
+        <p class="spec-lede" id="spec-lede"></p>
+      </div>
+      <div class="spec-pick">
+        <label class="sr-only" for="spec-space">Choose a space</label>
+        <select id="spec-space"></select>
+        <button type="button" id="spec-all" class="primary">Add all to project board</button>
+        <button type="button" id="spec-print">Print / save PDF</button>
+        <a id="spec-room" href="#">Walk through the room</a>
+      </div>
+    </div>
+    <img class="spec-hero" id="spec-hero" alt="" hidden>
+    <div id="spec-zones"></div>
+    <p class="spec-note">Cal Ergonomics represents these manufacturers across Northern California and Nevada. Products and descriptions come from <a id="spec-source" href="https://cal-ergonomics.com/">cal-ergonomics.com</a>. Your rep confirms finishes, quantities, pricing and lead times. <a href="https://cal-ergonomics.com/start-a-project/">Start a project ↗</a></p>
+  </main>
+  <script src="space-data.js?v=space-engine"></script>
+  <script src="project-board.js?v=space-engine"></script>
+  <script>
+  (() => {
+    const spaces = window.calSpaces, products = window.calProducts;
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const params = new URLSearchParams(location.search);
+    let slug = spaces[params.get('space')] ? params.get('space') : 'healthcare';
+    const picker = document.getElementById('spec-space');
+    for (const [key, space] of Object.entries(spaces)) picker.add(new Option(space.name, key));
+    function render() {
+      const space = spaces[slug];
+      picker.value = slug;
+      document.title = `${space.name} spec sheet · Cal Ergonomics`;
+      document.getElementById('spec-title').innerHTML = space.headline;
+      document.getElementById('spec-lede').textContent = `${space.name}. ${space.blurb}`;
+      document.getElementById('spec-source').href = space.source;
+      const sceneSlug = space.hotspots ? slug : space.scene;
+      const room = document.getElementById('spec-room');
+      room.hidden = !sceneSlug;
+      room.href = `../index.html?space=${sceneSlug}#space-room`;
+      const hero = document.getElementById('spec-hero');
+      hero.hidden = !space.image;
+      if (space.image) { hero.src = space.image; hero.alt = space.alt; }
+      const zones = new Map();
+      for (const group of space.groups) {
+        if (!zones.has(group.zone)) zones.set(group.zone, []);
+        zones.get(group.zone).push(group);
+      }
+      document.getElementById('spec-zones').innerHTML = [...zones].map(([zone, groups]) => `
+        <section class="spec-zone"><h2>${esc(zone)}</h2>
+        ${groups.map(group => `<div class="spec-group"><h3>${esc(group.label)} · ${esc(group.maker)}</h3><div class="spec-grid">
+          ${group.products.map(id => { const p = products[id]; return `<article class="sr-card">
+            <div class="sr-card-photo" ${p.cutout ? 'data-cutout' : ''}><img src="${p.img}" alt="${esc(p.name)} by ${esc(p.maker)}" loading="lazy"></div>
+            <div class="sr-card-body"><p>${esc(p.maker)} · ${esc(p.kind)}</p><h4>${esc(p.name)}</h4><p class="sr-card-text">${esc(p.text)}</p>
+            <div class="sr-card-actions"><button type="button" class="sr-add" data-product="${id}" data-zone="${esc(group.zone)}">Add to project board</button>
+            ${p.cat ? `<a href="../${p.cat}">Configure in 3D catalogue →</a>` : ''}<a href="${p.url}" target="_blank" rel="noopener">Details ↗</a></div></div></article>`; }).join('')}
+        </div></div>`).join('')}</section>`).join('');
+    }
+    picker.addEventListener('change', () => {
+      slug = picker.value;
+      const url = new URL(location.href); url.searchParams.set('space', slug); history.replaceState(null, '', url);
+      render();
+    });
+    document.addEventListener('click', event => {
+      const add = event.target.closest('.sr-add');
+      if (add) { calBoard.add(add.dataset.product, slug, add.dataset.zone); add.setAttribute('data-added', ''); add.textContent = 'Added ✓ (add another)'; }
+    });
+    document.getElementById('spec-all').addEventListener('click', () => {
+      for (const group of spaces[slug].groups) for (const id of group.products) if (!calBoard.has(id, slug)) calBoard.add(id, slug, group.zone);
+      calBoard.open();
+    });
+    document.getElementById('spec-print').addEventListener('click', () => print());
+    render();
+  })();
+  </script>
+</body>
+</html>

@@ -7,6 +7,7 @@
   <title>Cal Ergonomics · Explore spaces</title>
   <link rel="stylesheet" href="homepage.css?v=mobile-film">
   <link rel="stylesheet" href="corporate/chapter.css?v=office-fit">
+  <link rel="stylesheet" href="spaces/space-room.css?v=space-engine">
   <link rel="preload" as="image" media="(orientation: landscape), (min-width: 901px)" href="tech-office-film-v19/entrance.webp" imagesrcset="tech-office-film-v19/entrance-small.webp 1080w, tech-office-film-v19/entrance.webp 3840w" imagesizes="100vw">
   <link rel="preload" as="image" media="(max-width: 900px) and (orientation: portrait)" href="tech-office-film-v19/mobile-entrance.webp">
 </head>
@@ -48,7 +49,7 @@
       <div class="intro">
         <h1 id="headline">What space are<br>you <em>furnishing?</em></h1>
         <p>Commercial furniture for designers, dealers and facilities teams.</p>
-        <div class="actions"><a id="explore" href="#office-chapter">Scroll into the office <span aria-hidden="true">↗</span></a><a class="office-surface-link" href="#tech-office">Explore the furniture <span aria-hidden="true">↓</span></a><a id="esd" href="spaces/index.html#esd" hidden>Explore ESD <span aria-hidden="true">↗</span></a></div>
+        <div class="actions"><a id="explore" href="#office-chapter">Scroll into the office <span aria-hidden="true">↗</span></a><a class="office-surface-link" href="#tech-office">Explore the furniture <span aria-hidden="true">↓</span></a><a id="esd" href="spaces/spec.html?space=esd" hidden>Explore ESD <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="film-actions" hidden>
         <button type="button" class="film-restart" aria-controls="sky-film" aria-label="Play from beginning" title="Play from beginning"></button>
@@ -102,6 +103,7 @@
           <a href="spaces/index.html#esd">Electronics / ESD</a> · 
           <a href="spaces/index.html#government">Government</a> · 
           <a href="spaces/index.html#publicspaces">Public spaces &amp; hospitality</a> · <a href="https://cal-ergonomics.com">Cal Ergonomics</a>.</p></noscript>
+    <section id="space-room" aria-labelledby="space-room-title" hidden></section>
     <div id="chapter-products" data-inline></div>
   </main>
   <dialog id="directory" aria-labelledby="directory-title">
@@ -113,9 +115,9 @@
       <li><a href="showroom/index.html">Showroom</a></li>
     </ul></section>
     <section data-list="spaces"><h3>Spaces</h3><ul><li><a href="corporate/index.html">Corporate &amp; Technology</a></li>
-          <li><a href="spaces/index.html#healthcare">Healthcare</a></li>
-          <li><a href="spaces/index.html#labs">Laboratories</a></li>
-          <li><a href="spaces/index.html#education">Education</a></li>
+          <li><a href="index.html?space=healthcare#office-chapter">Healthcare</a></li>
+          <li><a href="index.html?space=labs#office-chapter">Laboratories</a></li>
+          <li><a href="index.html?space=education#office-chapter">Education</a></li>
           <li><a href="spaces/index.html#esd">Electronics / ESD</a></li>
           <li><a href="spaces/index.html#government">Government</a></li>
           <li><a href="spaces/index.html#publicspaces">Public spaces &amp; hospitality</a></li></ul></section>
@@ -135,9 +137,13 @@
           <li><a href="https://cal-ergonomics.com/manufactures/contour-design/">Contour Design</a></li></ul></section>
   </dialog>
   <script src="tech-office-film-v19/film.js?v=mobile-film-2" defer></script>
-  <script src="homepage.js?v=space-menu" defer></script>
+  <script src="spaces/space-data.js?v=space-engine" defer></script>
+  <script src="spaces/project-board.js?v=space-engine" defer></script>
+  <script src="homepage.js?v=space-engine" defer></script>
   <script src="corporate/chapter-view.js?v=film-icons" defer></script>
   <script src="skyline-scroll.js?v=mobile-film-3" defer></script>
+  <script src="spaces/space-film.js?v=space-engine" defer></script>
+  <script src="spaces/space-room.js?v=space-engine" defer></script>
   <script type="module" src="office-surface/room.js?v=mobile-gallery"></script>
 </body>
 </html>
