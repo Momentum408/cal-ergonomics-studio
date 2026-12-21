@@ -1235,6 +1235,21 @@ article > a + .sp-browse{margin-left:1.4rem}
 .mk-cats button:focus-visible{outline:2px solid var(--ink,#1c3a2e);outline-offset:2px}
 @media (max-width:520px){.mk-cats{flex-wrap:nowrap;overflow-x:auto;margin-inline:-1rem;padding:0 1rem .2rem;scrollbar-width:none}.mk-cats button{flex:none}}
 .hero-actions .btn .count{font:inherit;color:inherit;opacity:.7;margin-left:.3rem;line-height:inherit;vertical-align:baseline}
+/* phone hero: product fills the stage (Astra P1.5); controls keep a reserved strip at the bottom */
+@media (max-width:700px){
+ .pp-hero-media:not(.wide) .stage-view{max-height:min(372px,47svh)}
+ .pp-hero-media:not(.wide) .stage-view img{max-height:none!important}
+ .pp-hero-media:not(.wide) .stage-view:not(.photo) .stage-img{padding:3% 3% 3.9rem}
+}
+/* product highlights (Astra P1.11): 3 features open by default, beside an in-use photo */
+.fit.has-photo{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:2rem;align-items:center}
+.hl-photo{margin:0;border-radius:.6rem;overflow:hidden;aspect-ratio:4/3;background:var(--card)}
+.hl-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hl-text h2{margin:0 0 .8rem}
+.feats.hl{list-style:none;padding:0;margin:0 0 .8rem;display:grid;gap:.7rem}
+.feats.hl li{border-left:3px solid var(--sage,#6f8a78);padding:.15rem 0 .15rem .85rem;line-height:1.5;font-size:1rem}
+@media (max-width:860px){.fit.has-photo{grid-template-columns:1fr;gap:1rem}}
+.hl-note{color:var(--sage);font-size:.9rem;margin:.2rem 0 0}
 
 /* spaces/space-room.css: project board only */
 /* Project board */

@@ -852,6 +852,21 @@ SWATCH_URL = re.compile(r'/[0-9a-f]{24}_F-[A-Z0-9-]+\.(avif|jpe?g|png|webp)$', r
 GLB = {}  # family id -> GLB path. Only models checked part by part against the maker's photos belong here.
 
 
+def feat_clean(t):
+    t = clean(t or '')
+    t = re.sub(r'\s+([®™])', r'\1', t)
+    t = re.sub(r'(\d)\s*lbs?\s*\.\s*rated', r'\1 lb rated', t)
+    t = re.sub(r'\s+\.\s+', ' ', t)
+    t = re.sub(r'\s+([,;])', r'\1', t)
+    t = re.sub(r'([,;])(?=\S)', r'\1 ', t)
+    t = re.sub(r'[”“]([^”“]+)[”“]', r'“\1”', t)
+    t = re.sub(r'\s+\|\s+', ': ', t, count=1)
+    if re.search(r'(?i)your partner for|^elneos six innovations$|in our shop|^discover\b', t):
+        return ''
+    t = re.sub(r'([a-z])\s+(Proprietary|Patented)\b', r'\1. \2', t)
+    return t.strip()
+
+
 def media_list(f):
     """Every manufacturer image for the family, product views first, then photos in a setting. No duplicates."""
     out, seen = [], set()
@@ -1078,8 +1093,16 @@ def family_page(f, fams):
     if not overlaps(benefit(f['choose']), LEDES.get(f['id']) or ''):
         facts.insert(1, ('Key benefit', benefit(f['choose']).rstrip('.')))
     facts_html = ''.join(f'<div><dt>{esc(x[0])}</dt><dd>{f"<a href={chr(34)}{x[2]}{chr(34)}>{x[1]}</a>" if len(x) > 2 else esc(x[1])}</dd></div>' for x in facts)
-    feats = ''.join(f'<li>{esc(x)}</li>' for x in [x for x in f.get('features', []) if not NAV_BULLET.match(x.strip())][:8])
-    fit_html = (f'<section class="block fit" id="fit" aria-label="Features"><details class="fit-feats"><summary>Features <span class="count">({len(feats.split("<li>")) - 1})</span></summary><ul class="feats">{feats}</ul></details></section>' if feats else '')
+    _fl = [feat_clean(x) for x in f.get('features', []) if not NAV_BULLET.match(x.strip())][:8]
+    _fl = [x for x in _fl if x]
+    _top = [x for x in _fl if not re.match(r'(?i)designed by', x)][:3]
+    _rest = [x for x in _fl if x not in _top]
+    feats = ''.join(f'<li>{esc(x)}</li>' for x in _fl)
+    _ph = next((m for m in media_list(f)[1] if m.get('w', 0) >= 800), None) if _top else None
+    _phim = (f'<figure class="hl-photo">{img_tag(_ph, f"{f["maker"]} {f["name"]} in use", "hl-img", "(max-width:700px) 92vw, 34rem")}</figure>' if _ph else '')
+    fit_html = (f'<section class="block fit{" has-photo" if _ph else ""}" id="fit" aria-labelledby="fit-title">{_phim}<div class="hl-text"><h2 id="fit-title">Why specify it</h2><ul class="feats hl">' + ''.join(f'<li>{esc(x)}</li>' for x in _top) + '</ul>'
+                + (f'<p class="hl-note">{esc(_rest[0])}</p>' if len(_rest) == 1 else '')
+                + (f'<details class="fit-feats"><summary>More details <span class="count">({len(_rest)})</span></summary><ul class="feats">' + ''.join(f'<li>{esc(x)}</li>' for x in _rest) + '</ul></details>' if len(_rest) > 1 else '') + '</div></section>') if _top else ''
     spaces = ''.join(f'<li><a href="{SPACE_LINKS[s]}">{esc(SPACE_NAMES[s])}</a></li>' for s in f['spaces'])
     truly_cta = ''
     if f['id'] == 'truly':
