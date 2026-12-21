@@ -459,6 +459,7 @@ def foot(depth, scripts=''):
   <script src="{up}products/catalog-data.js?v=1" defer></script>
   <script src="{up}spaces/project-board.js?v=r27" defer></script>
   <script src="{up}products/site-nav.js?v=1" defer></script>
+  <script src="{up}products/nav-fx.js?v=2" defer></script>
 {scripts}</body>
 </html>
 '''
@@ -1636,6 +1637,13 @@ def library_page(fams):
     mixed += later
     cards = ''.join(card(f, '', 'h2') for f in mixed)
     total_models = sum(len(f['models']) for f in fams)
+    import sections as _sec
+    present = {f['cat'] for f in fams}
+    genres = [(sl, nm, [c for c in cats if c in present]) for sl, nm, _d, cats in _sec.SECTIONS]
+    genres = [g for g in genres if g[2]]
+    gcount = {sl: sum(1 for f in fams if f['cat'] in cats) for sl, _n, cats in genres}
+    gchips = ''.join(f'<a href="#g-{sl}" data-gchip="{sl}">{esc(nm)} <span>{gcount[sl]}</span></a>' for sl, nm, _c in genres)
+    gjson = json.dumps([[sl, nm, cats] for sl, nm, cats in genres])
     return head('Products · Cal Ergonomics', f'Every product family Cal Ergonomics represents: {len(fams)} families and {total_models} models from 14 manufacturers, with specs, CAD and pricing sources.', 1) + f'''  <main id="main" class="lib">
     <section class="lib-head" aria-labelledby="lib-title">
       <h1 id="lib-title">Products</h1>
@@ -1652,12 +1660,14 @@ def library_page(fams):
       </div></details>
       <button class="textlink f-clear" type="reset" hidden>Clear filters</button>
     </form>
-    <div class="lib-bar"><p class="count" aria-live="polite" data-count>{len(fams)} families</p><div class="lib-tools"><button type="button" class="cmp-toggle" data-cmp-mode aria-pressed="false">Compare</button><label class="sort"><span class="vh">Sort products</span><select data-sort><option value="">Featured</option><option value="az">A–Z</option><option value="maker">Manufacturer</option></select></label></div></div>
+    <div class="lib-bar"><p class="count" aria-live="polite" data-count>{len(fams)} families</p><div class="lib-tools"><button type="button" class="cmp-toggle" data-cmp-mode aria-pressed="false">Compare</button><label class="sort"><span class="vh">Sort products</span><select data-sort><option value="">By type</option><option value="featured">Featured</option><option value="az">A–Z</option><option value="maker">Manufacturer</option></select></label></div></div>
+    <nav class="lib-genres" aria-label="Jump to a product type" data-genres>{gchips}</nav>
+    <script>window.calGenres={gjson};</script>
     <ul class="grid lib-grid" data-grid>{cards}</ul>
     <div class="compare-bar" data-compare hidden><p><strong data-compare-n>0</strong> selected to compare</p><button class="btn" type="button" data-compare-open>Compare</button><button class="textlink" type="button" data-compare-clear>Clear</button></div>
     <dialog class="compare-dialog" aria-labelledby="cmp-title"><div class="dialog-title"><h2 id="cmp-title">Compare</h2><button class="close" type="button" data-compare-close>Close</button></div><div data-compare-body></div></dialog>
   </main>
-''' + foot(1, '  <script src="library.js?v=8" defer></script>\n')
+''' + foot(1, '  <script src="library.js?v=10" defer></script>\n')
 
 
 MAKER_SHORT = {
@@ -1871,6 +1881,13 @@ MK_COLORS = {
 }
 
 
+MK_FLIP_JS = '''  <script>
+// Touch screens have no hover: the corner button turns a card over, tapping the card still opens the line.
+document.querySelectorAll('.mk-turn').forEach(b => b.addEventListener('click', () => b.closest('.mk-card').classList.toggle('flipped')));
+  </script>
+'''
+
+
 def makers_page(fams):
     lis = []
     for mk, m in sorted(MAKERS.items(), key=lambda kv: kv[1]['name'].lower()):
@@ -1879,7 +1896,11 @@ def makers_page(fams):
         th = next((f['hero'] for f in fs if f.get('hero')), None)
         im = img_tag(th, '', 'mk-img', '(max-width:700px) 40vw, 12rem', prefix='../products/') if th else ''
         c1, c2 = MK_COLORS.get(mk, ('#19392d', '#eef2ee'))
-        lis.append(f'<li class="mk-card" style="--mk:{c1};--mk-bg:{c2}"><a href="{mk}/index.html"><span class="mk-plate"><img class="mk-logo" src="logos/{mk}.webp?v=c1" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><div class="mk-media">{im}</div><div><h2 class="line-name">{esc(m["name"])}</h2><p>{esc(MAKER_SHORT.get(mk, m["kind"]))}</p><p class="card-meta">{plural(len(fs), "family", "families")}</p></div></a></li>')
+        nm_ = esc(m["name"])
+        lis.append(f'<li class="mk-card" style="--mk:{c1};--mk-bg:{c2}"><a class="mk-flip" href="{mk}/index.html">'
+                   f'<div class="mk-face mk-front"><div class="mk-media">{im}</div><div class="mk-text"><h2 class="line-name">{nm_}</h2><p class="mk-desc">{esc(MAKER_SHORT.get(mk, m["kind"]))}</p><p class="card-meta">{plural(len(fs), "family", "families")}</p></div></div>'
+                   f'<div class="mk-face mk-back" aria-hidden="true"><div class="mk-plate"><img class="mk-logo" src="logos/{mk}.webp?v=c1" alt="" loading="lazy" decoding="async"></div><p class="mk-open">Open the {nm_} line <span>→</span></p></div></a>'
+                   f'<button class="mk-turn" type="button" aria-hidden="true" tabindex="-1" title="Flip card">↻</button></li>')
     return head('The lines we represent · Cal Ergonomics', 'The 14 commercial furniture manufacturers Cal Ergonomics represents in Northern California and Nevada.', 1) + f'''  <main id="main">
     <section class="firm" aria-labelledby="mk-title">
       <p class="eyebrow">14 manufacturers, one rep</p>
@@ -1888,7 +1909,7 @@ def makers_page(fams):
       <ul class="lines mk-grid">{''.join(lis)}</ul>
     </section>
   </main>
-''' + foot(1)
+''' + foot(1, MK_FLIP_JS)
 
 
 MK_FILTER_JS = '''  <script>
