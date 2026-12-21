@@ -874,3 +874,49 @@ main.lib,main.sc-ix{padding-bottom:2.5rem!important}
 @media (max-width:700px){.model .dims div{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap}.model .dims dt{min-width:0}}
 .model-files{display:flex;flex-wrap:wrap;gap:0 1rem;margin:.3rem 0 .6rem}
 @media (max-width:700px){html{scroll-padding-bottom:9rem}.model.sel [data-pick]{display:none!important}main.pp{padding-bottom:calc(8rem + env(safe-area-inset-bottom))}}
+
+/* Manufacturer scroll catalogues: same look as the OM Seating 3D catalogue (catalogue/index.html) */
+.sc-pick-l{font-size:.9rem;color:#4c5d52}
+.sc-mk{display:flex;align-items:center;gap:.4rem;margin-left:auto;min-width:0}
+.sc-mk-name{font-weight:700;font-size:.95rem;color:var(--ink);white-space:nowrap;margin-right:.5rem}
+.sc-cats{display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none;min-width:0}
+.sc-cats::-webkit-scrollbar{display:none}
+.sc-cats button{flex:none;font:inherit;font-size:.9rem;color:var(--ink);background:none;border:0;border-radius:999px;padding:.45rem 1rem;min-height:44px;cursor:pointer;white-space:nowrap}
+.sc-cats button[aria-pressed=true]{background:var(--ink);color:#fff}
+.sc-cats button:hover{background:rgba(25,57,45,.08)}
+.sc-cats button[aria-pressed=true]:hover{background:var(--ink)}
+.sc-stage{grid-template-columns:minmax(0,1fr)}
+@media (max-width:900px){.sc-pick-l{display:none}}
+.sc-m .sc-rail>*{min-width:0}
+.sc-m .sc-pick{flex:none}
+.sc-m .sc-pick select{width:15rem}
+.sc-m .sc-mk{flex:1 1 auto;justify-content:flex-end}
+.sc-m .sc-cats{mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.sc-m .sc-grid-link{flex:none}
+.sc-m .sc-scene{isolation:isolate;--sw:calc(100vw - 26rem)}
+@media (max-width:900px){.sc-m .sc-scene{--sw:100vw}}
+.sc-m .sc-backdrop{display:block;z-index:0;top:13%;font:750 min(calc(var(--sw) * .154),calc(var(--sw) * 1.45 / var(--ch,10)))/.95 "DM Sans",Arial,sans-serif;letter-spacing:-.065em;color:#526958;opacity:.52;overflow:visible}
+.sc-m .sc-lineup{z-index:1}
+.sc-m .sc-story .kicker{letter-spacing:.14em!important;text-transform:uppercase!important;font-size:.76rem!important;font-weight:600}
+.sc-m .sc-name{font-size:clamp(2.6rem,6vw,5.6rem)}
+.sc-links{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:1rem 0 0;font-size:.88rem}
+.sc-links .textlink{display:inline-flex;align-items:center;min-height:44px}
+.sc-m .sc-jump{display:none!important}
+.sc-m .sc-names{display:flex!important;flex:1;justify-content:safe center;min-width:0}
+.sc-m .sc-progress .sc-line{display:block!important;width:8rem}
+.sc-m .sc-progress{font-weight:400;min-width:12rem}
+.sc-m .sc-arrows{margin-left:0!important}
+@media (max-width:900px){
+  .sc-m .sc-bar{gap:.5rem;padding:.5rem 1rem}
+  .sc-m .sc-mk-name,.sc-m .sc-grid-link{display:none}
+  .sc-m .sc-pick select{width:auto;max-width:44vw}
+  .sc-m .sc-backdrop{top:5%}
+  .sc-m .sc-progress{min-width:0}
+  .sc-m .sc-progress .sc-line{display:none!important}
+  .sc-m .sc-names{justify-content:flex-start;mask-image:linear-gradient(90deg,#000 90%,transparent)}
+  .sc-m .sc-links{margin-top:.4rem}
+  .sc-m .sc-links .textlink+.textlink{display:none}
+}
+@media (max-width:700px){.sc-m .sc-links{display:none}}
+@media (forced-colors:active){.sc-m .sc-backdrop{color:GrayText;opacity:1}}
+.sc-arrows button[aria-disabled=true]{opacity:.35;cursor:default}

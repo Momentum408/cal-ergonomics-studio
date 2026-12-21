@@ -627,7 +627,7 @@ def build(args):
         with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as fh:
             fh.write(maker_page(mk, fams))
     import sections
-    sec = sections.build(fams, media_list, head, foot, esc, out_p, srcset)
+    sec = sections.build(fams, media_list, head, foot, esc, out_p, srcset, MAKERS)
     print('sections', sec)
     write_data(fams, out_p)
     n = media.copy(out_p)
@@ -1449,7 +1449,7 @@ def maker_page(mk, fams):
       <div class="mk-id"><h1 id="mk-title">{esc(m["name"])}</h1>
       <p class="mk-sub">{esc(MAKER_SHORT.get(mk, m["kind"]))}</p>
       <p class="lib-meta mk-meta">{plural(len(fs), "family", "families")}{f" · {plural(nm, 'model')}" if nm else ""}{" · Northern California &amp; Nevada" if m['cal'] in TERRITORY else ""}</p></div>
-      <p class="hero-actions"><a class="btn" href="mailto:support@omcal.com?subject={esc("Project inquiry: " + m["name"])}" aria-label="Contact a rep about {esc(m["name"])}">Contact a rep</a>{'<a class="btn ghost" href="../../catalogue/index.html">3D catalogue</a>' if mk == 'om-seating' else ''}<a class="textlink" href="{esc(m["site"])}" rel="noopener" target="_blank">Manufacturer website ↗</a></p>
+      <p class="hero-actions"><a class="btn" href="mailto:support@omcal.com?subject={esc("Project inquiry: " + m["name"])}" aria-label="Contact a rep about {esc(m["name"])}">Contact a rep</a><a class="btn ghost" href="../../products/sections/{mk}/index.html">Scroll catalogue</a>{'<a class="btn ghost" href="../../catalogue/index.html">3D catalogue</a>' if mk == 'om-seating' else ''}<a class="textlink" href="{esc(m["site"])}" rel="noopener" target="_blank">Manufacturer website ↗</a></p>
     </section>
     <ul class="grid lib-grid{gcls}">{cards}</ul>
   </main>

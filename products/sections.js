@@ -7,6 +7,8 @@
   const items = [...root.querySelectorAll('.sc-item')];
   const names = [...root.querySelectorAll('[data-go]')];
   const n = items.length;
+  const maker = root.dataset.mode === 'maker';
+  const pills = [...root.querySelectorAll('[data-sc-cat-go]')];
   const q = s => root.querySelector(s);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -43,14 +45,18 @@
     active = i;
     const d = data[i];
     q('[data-sc-name]').innerHTML = d.name.replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c])).replace(/([®™])/g, '<sup class="tm">$1</sup>') + `<span class="vh">, product ${i + 1} of ${n}</span>`;
-    q('[data-sc-cat]').textContent = `${d.maker} · ${d.cat.replace(/ seating$/, '')}`;
+    q('[data-sc-cat]').textContent = maker ? d.cat : `${d.maker} · ${d.cat.replace(/ seating$/, '')}`;
+    pills.forEach(p => p.setAttribute('aria-pressed', String(p.dataset.scCatGo === d.cat)));
+    const src = q('[data-sc-src]');
+    if (src) { src.href = d.src; src.hidden = !d.src; }
     q('[data-sc-text]').textContent = d.text;
     q('[data-sc-facts]').innerHTML = d.facts.map(x => `<li>${esc(x)}</li>`).join('');
     q('[data-sc-link]').href = `../../${d.id}/index.html`;
     const add = q('[data-sc-add]');
     add.dataset.scAdd = d.id;
     add.textContent = window.calBoard?.has?.(d.id) ? 'On your board' : 'Save to board';
-    q('[data-sc-count]').textContent = `${i + 1} of ${n}`;
+    root.querySelectorAll('[data-sc-step]').forEach(b => { const end = +b.dataset.scStep < 0 ? i === 0 : i === n - 1; b.setAttribute('aria-disabled', String(end)); });
+    q('[data-sc-count]').textContent = maker ? `${i + 1} / ${n}` : `${i + 1} of ${n}`;
     const jp = q('[data-sc-jump]'); if (jp && document.activeElement !== jp) jp.value = String(i);
     items.forEach((el, k) => el.setAttribute('aria-hidden', String(k !== i)));
     names.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
@@ -80,6 +86,8 @@
   root.addEventListener('change', e => { const j = e.target.closest('[data-sc-jump]'); if (j) go(+j.value); });
   root.addEventListener('click', e => {
     const g = e.target.closest('[data-go]');
+    const pc = e.target.closest('[data-sc-cat-go]');
+    if (pc) go(data.findIndex(d => d.cat === pc.dataset.scCatGo));
     if (g) go(+g.dataset.go);
     const st = e.target.closest('[data-sc-step]');
     if (st) go(active + +st.dataset.scStep);
