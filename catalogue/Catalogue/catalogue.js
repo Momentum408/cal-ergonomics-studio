@@ -895,7 +895,8 @@ function choosePart(i) {
   $('#group-label').textContent=group.label;
   $('#part-note').textContent=group.note;
   const choices=$('.choices');choices.replaceChildren();
-  choices.classList.toggle('swatches',group.display==='swatches');
+  const tiles=group.display!=='swatches'&&group.options.length>0&&group.options.every(o=>o.image);
+  choices.classList.toggle('swatches',group.display==='swatches');choices.classList.toggle('tiles',tiles);
   const search=$('#option-search');$('#search-row').hidden=group.display!=='swatches';search.value='';$('#clear-search').hidden=true;$('#search-empty').hidden=true;
   search.oninput=()=>{
     const q=search.value.trim().toLowerCase();
@@ -920,6 +921,11 @@ function choosePart(i) {
       const el=button('',()=>chooseOption(n),host);el.dataset.index=n;el.className='swatch';el.title=o.label+priceLabel(o);el.setAttribute('aria-label',o.label+priceLabel(o));
       const img=document.createElement('img');img.loading='lazy';img.alt='';img.src=photo(o.image);el.append(img);
       if(optionPrice(inspected,group,o)==null)el.disabled=true;
+    }else if(tiles){
+      // picture tile: the option drawing or photo, with its name and price under it
+      const el=button('',()=>chooseOption(n),choices);el.dataset.index=n;el.className='tile';el.title=o.label+priceLabel(o);
+      const img=document.createElement('img');img.loading='lazy';img.alt='';img.src=photo(o.image);img.onerror=()=>img.replaceWith(Object.assign(document.createElement('span'),{className:'tile-none',textContent:o.code}));
+      const t=document.createElement('span');t.className='tile-label';t.textContent=o.label+priceLabel(o);el.append(img,t);
     }else{
       const el=button(o.label+priceLabel(o),()=>chooseOption(n),choices);el.dataset.index=n;
     }
