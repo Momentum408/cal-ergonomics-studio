@@ -1345,6 +1345,7 @@ article > a + .sp-browse{margin-left:1.4rem}
 .cmp-scope{font-size:.82rem;color:#44554b;margin:.6rem 0 .2rem}.cmp-else{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;border:2px solid #b8860b;margin:0 .3rem;vertical-align:middle}.cmp-t tr.cmp-else-row th{color:#1f2a24}
 .pp-main table.cdims{display:table;width:100%;font-variant-numeric:tabular-nums}.cdims td{text-align:right}.cdims thead th:not(:first-child){text-align:right}
 .doc-none{border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.2rem;background:#fff;max-width:46rem}.doc-none p{margin:0 0 .7rem}.doc-none-act{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0!important}
+.noimg{background:linear-gradient(160deg,#eef1ea,#e3e8df)!important;color:#4c6352;font-size:.85rem}
 
 /* spaces/space-room.css: project board only */
 /* Project board */

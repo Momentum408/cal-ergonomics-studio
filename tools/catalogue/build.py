@@ -833,7 +833,7 @@ def docs_section(f, tail=''):
     if not f['downloads']:
         _nm = f["name"] if f["name"].startswith(f["maker"]) else f'{f["maker"]} {f["name"]}'
         return f'''<section class="block" id="resources" aria-labelledby="res-title"><h2 id="res-title">Specifications on request</h2>
-        <div class="doc-none"><p>No public downloads for {esc(f["name"])}. Your Cal rep can get current technical information, sizes and planning files from {esc(f["maker"])}.</p>
+        <div class="doc-none"><p>{'Your Cal rep sends Sunline’s current catalog, system comparison guide, finish samples and project specifications.' if f['makerSlug'] == 'sunline' else f'No public downloads for {esc(f["name"])}. Your Cal rep can get current technical information, sizes and planning files from {esc(f["maker"])}.'}</p>
         <p class="doc-none-act"><a class="btn small ghost" href="mailto:support@omcal.com?subject={quote("Specifications request: " + _nm)}">Request specifications</a><a class="btn small ghost" href="mailto:support@omcal.com?subject={quote("CAD request: " + _nm)}&amp;body={quote("Hello Cal Ergonomics," + chr(10) + chr(10) + "Could you ask " + f["maker"] + " whether CAD or Revit files are available for " + _nm + "?" + chr(10) + "Project:" + chr(10))}">Ask about CAD files</a><a class="textlink" href="{esc(f["source"])}" rel="noopener" target="_blank">Manufacturer website ↗<span class="vh"> ({esc(host(f["source"]))})</span></a></p></div>{tail}</section>'''
     order = ['Spec sheet', 'Price list', 'CAD', 'Planning symbols', 'Revit', 'Materials', 'Acoustic test', 'Brochure', 'Assembly', 'Certificate', 'Sustainability', 'Warranty', 'Document']
     groups = {}
@@ -1510,9 +1510,7 @@ def other_models(f):
         body = f'<dl class="dims wide">{sp}</dl>' if sp else ''
         note = ''
         if f['makerSlug'] == 'sunline':
-            _sub = quote(f'Planning information: {f["name"]}')
-            note = (f'<p>{esc(LEDES.get(f["id"]) or "")} Your Cal rep sends Sunline’s current catalog, system comparison guide, finish samples and project specifications.</p>'
-                    f'<p><a class="btn small ghost" href="mailto:support@omcal.com?subject={_sub}">Request planning information</a></p>')
+            note = ''  # Sunline: the 'Specifications on request' card below carries the request
         fx = f.get('facts') or {}
         intro = fx.get('intro') or f.get('page_meta') or ''
         # drop the maker site's own shop instructions (cart, "click add to project", sample ordering)
