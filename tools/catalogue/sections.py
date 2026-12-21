@@ -134,7 +134,7 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset):
           <div class="sc-scene"><div class="sc-lineup">{''.join(figs)}</div></div>
           <div class="sc-story" aria-live="polite">
             <p class="kicker" data-sc-cat>{esc(first['maker'])} · {esc(re.sub(r' seating$', '', first['cat']))}</p>
-            <h1 class="sc-name"><span class="sc-h1-pre">{esc(title)}: </span><span data-sc-name>{esc(first['name'])}</span></h1>
+            <h1 class="sc-name"><span class="sc-h1-pre">{esc(title)}: </span><span data-sc-name>{re.sub(r'([®™])', r'<sup class="tm">\1</sup>', esc(first['name']))}</span></h1>
             <p class="sc-text" data-sc-text>{esc(first['text'])}</p>
             <ul class="sc-facts" data-sc-facts>{''.join(f'<li>{esc(x)}</li>' for x in first['facts'])}</ul>
             <div class="sc-actions">
@@ -164,7 +164,7 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset):
       <ul class="sc-others">{others}<li><a href="../../../catalogue/index.html">OM Seating 3D catalogue</a></li><li><a href="../../index.html">Full product library</a></li></ul>
     </section>
   </main>
-''' + foot(3, '<script src="../../sections.js?v=6" defer></script>')
+''' + foot(3, '<script src="../../sections.js?v=7" defer></script>')
 
 
 def index_page(by, media_list, head, foot, esc, srcset):

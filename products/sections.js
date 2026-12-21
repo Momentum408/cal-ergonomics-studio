@@ -42,7 +42,7 @@
   function show(i) {
     active = i;
     const d = data[i];
-    q('[data-sc-name]').textContent = d.name;
+    q('[data-sc-name]').innerHTML = d.name.replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c])).replace(/([®™])/g, '<sup class="tm">$1</sup>') + `<span class="vh">, product ${i + 1} of ${n}</span>`;
     q('[data-sc-cat]').textContent = `${d.maker} · ${d.cat.replace(/ seating$/, '')}`;
     q('[data-sc-text]').textContent = d.text;
     q('[data-sc-facts]').innerHTML = d.facts.map(x => `<li>${esc(x)}</li>`).join('');

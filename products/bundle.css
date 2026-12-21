@@ -1066,6 +1066,28 @@ html{scroll-padding-top:5rem;scroll-padding-bottom:6rem}
 .f-avail{border:0;padding:0;margin:0;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;align-items:center}
 .f-avail legend{float:left;margin-right:.6rem;font-size:.85rem;color:#44554b;padding:0}
 .facts dd{overflow-wrap:anywhere}
+/* Astra UX round 9 */
+.model.sel .model-name::after{content:none!important}
+.model .model-name{padding-right:0}
+.model .mcode{white-space:nowrap}
+.sel-state{display:none;align-items:center;min-height:2.4rem;font-weight:600;font-size:.9rem;color:var(--ink)}
+.model.sel .sel-state{display:inline-flex}
+.model.sel [data-pick],.model.sel [data-select-model]{display:none!important}
+.model .dims div{margin:0}.model .dims{gap:.15rem 0}
+.model .mcode{margin-bottom:.2rem}
+.fit{margin-top:0!important;padding-top:1.2rem!important}
+.fin-find{display:flex;flex-direction:column;gap:.25rem;max-width:22rem;margin:.4rem 0 .6rem;font-size:.875rem;color:#44554b}
+.fin-find input{font:inherit;font-size:1rem;min-height:44px;padding:.4rem .7rem;border:1px solid #9aa79d;border-radius:.4rem;background:#fff;color:var(--ink)}
+.fin-q .swatches .sw-x.sw-hit{display:block}
+.fin-q .swatches .sw-miss{display:none!important}
+.fin-q .opt-more{display:none}
+.opt-group.fin-none{display:none}
+.noimg span{text-transform:none!important;letter-spacing:0!important}
+.sc-name sup.tm,.card-name sup.tm,h1 sup.tm{font-size:.45em;vertical-align:super;line-height:0}
+@media (max-width:700px){.sticky-buy.sel-vis>div{display:none!important}}
+main.lib,main.sc-ix{padding-bottom:2.5rem!important}
+@media (max-width:700px){.lib .lib-head{gap:.75rem!important}}
+.count,h2 .count,h3 .count,summary .count{color:#44554b!important}
 
 /* spaces/space-room.css: project board only */
 /* Project board */

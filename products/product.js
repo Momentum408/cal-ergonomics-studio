@@ -474,3 +474,32 @@
   if (!sb || !bl || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(([en]) => sb.classList.toggle('in-bld', en.isIntersecting)).observe(bl);
 })();
+// find a finish: filters every finish group by name or code
+(function () {
+  const inp = document.querySelector('[data-fin-find]');
+  if (!inp) return;
+  const sec = inp.closest('section'), msg = sec.querySelector('[data-fin-msg]');
+  inp.addEventListener('input', () => {
+    const q = inp.value.trim().toLowerCase();
+    let hits = 0;
+    sec.querySelectorAll('.opt-group').forEach(g => {
+      let n = 0;
+      g.querySelectorAll('.swatches li').forEach(li => {
+        const ok = !q || li.textContent.toLowerCase().includes(q) || (li.querySelector('[data-swatch]')?.dataset.swatch || '').toLowerCase().includes(q);
+        li.classList.toggle('sw-hit', !!q && ok); li.classList.toggle('sw-miss', !!q && !ok);
+        if (q && ok) n++;
+      });
+      g.classList.toggle('fin-none', !!q && !n);
+      if (q && n) g.open = true;
+      hits += n;
+    });
+    sec.classList.toggle('fin-q', !!q);
+    msg.textContent = q ? (hits ? `${hits} matching finish${hits === 1 ? '' : 'es'}` : 'No finishes match') : '';
+  });
+})();
+// sticky model label only once the hero selector has scrolled away
+(function () {
+  const sel = document.querySelector('[data-model-select]'), sb = document.querySelector('.sticky-buy');
+  if (!sel || !sb || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([en]) => sb.classList.toggle('sel-vis', en.isIntersecting)).observe(sel);
+})();
