@@ -31,12 +31,12 @@
       if (g !== lastG) {
         const [sl, nm, cats] = genres[g] || ['other', 'Other', []];
         const n = cats.reduce((s, x) => s + (counts[x] || 0), 0);
-        const h = document.createElement('li'); h.className = 'grp grp-g'; h.id = 'g-' + sl; h.setAttribute('role', 'presentation');
+        const h = document.createElement('li'); h.className = 'grp grp-g'; h.id = 'g-' + sl;
         h.innerHTML = `<h2>${nm}</h2><span>${n} ${n === 1 ? 'family' : 'families'}</span>`;
         c.before(h); lastG = g; lastT = null; seenG.add(sl);
       }
       if (t !== lastT && (genres[g]?.[2].length || 0) > 1) {
-        const h = document.createElement('li'); h.className = 'grp grp-t'; h.setAttribute('role', 'presentation');
+        const h = document.createElement('li'); h.className = 'grp grp-t';
         h.innerHTML = `<h3>${t}</h3><span>${counts[t]}</span>`; c.before(h);
       }
       lastT = t;
