@@ -590,7 +590,7 @@ function describeSelection(index){
   $('#sample').src=photo(option.image);$('#sample').alt=option.label+' from OM Seating';$('#sample-name').textContent=option.label;
   const facts=[option.grade,option.pattern&&option.pattern!==option.grade?option.pattern:null].filter(Boolean).join(' \u00b7 ');
   const applies=partApplies(part,chosenCodes(selection(inspected)));
-  $('#part-note').textContent=[facts,option.note||part.note,applies?'':part.whenNote].filter(Boolean).join(' ');
+  $('#part-note').textContent=[facts&&facts+'.',option.note||part.note,applies?'':part.whenNote].filter(Boolean).join(' ');
   $('.choices').querySelectorAll('button[data-index]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.index)===index)));
 }
 function chooseOption(index){

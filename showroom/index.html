@@ -27,16 +27,16 @@
     <section id="chair-film" class="chair-study" aria-labelledby="chair-title">
       <div class="screening">
         <video controls playsinline muted preload="metadata" width="1920" height="1080"
-               poster="truly-poster.webp" aria-label="Truly chair showroom film, 20 seconds, silent"
+               poster="truly-poster.webp?v=om1" aria-label="Truly chair showroom film, 20 seconds, silent"
                aria-describedby="chair-description">
-          <source media="(max-width: 900px) and (orientation: portrait)" src="truly-showroom-mobile.mp4?v=steady" type="video/mp4">
-          <source src="truly-showroom.mp4?v=steady" type="video/mp4">
-          <a href="truly-showroom.mp4?v=steady">Watch the chair film</a>
+          <source media="(max-width: 900px) and (orientation: portrait)" src="truly-showroom-mobile.mp4?v=om1" type="video/mp4">
+          <source src="truly-showroom.mp4?v=om1" type="video/mp4">
+          <a href="truly-showroom.mp4?v=om1">Watch the chair film</a>
         </video>
       </div>
       <div class="chair-caption">
         <div><p class="maker">OM Seating · TY64a8</p><h2 id="chair-title">Truly.</h2></div>
-        <p id="chair-description">The camera circles the turquoise shell and polished frame, then returns to a front three-quarter view.</p>
+        <p id="chair-description">One slow orbit of the TY64a8 as OM photographs it: Bay Marine TruFit™ polyback, AR485 loop arms, polished STDP base and 55MSTY casters.</p>
         <a class="catalogue-link" href="../catalogue/index.html#truly/inspect">Explore this chair</a>
       </div>
     </section>
@@ -51,7 +51,7 @@
     const film = document.querySelector('.screening video');
     const format = matchMedia(film.querySelector('source[media]').media);
     function setPoster() {
-      film.poster = format.matches ? 'truly-poster-mobile.webp' : 'truly-poster.webp';
+      film.poster = format.matches ? 'truly-poster-mobile.webp?v=om1' : 'truly-poster.webp?v=om1';
     }
     setPoster();
     format.addEventListener('change', () => {
