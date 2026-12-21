@@ -209,12 +209,14 @@ const spaces = {
     image:'../assets/education-room.webp', occupied:'../assets/education-room-people.webp', width:1920, height:1072,
     alt:'A full-width sunlit classroom with a mobile whiteboard, rows of mobile training tables and sage rocking chairs, a bookshelf, cart, acoustic wall panels, stacked chairs, folded nesting tables, a curved sage and rust lounge, swivel chairs and wood study tables by the windows.',
     film:{
-      video:'../assets/education-film.mp4', poster:'../assets/education-room.webp', focusX:.62,
+      video:'../assets/education-film.mp4?v=2', poster:'../assets/education-room.webp', focusX:.5,
+      focus:[[0,.4],[.3,.62],[.55,.7],[.75,.55],[1,.45]],
+      scroll:860,
       beats:[
-        {title:'Inspire the spaces where minds grow.', text:'A learning space, furnished by Cal Ergonomics.'},
-        {title:'K–12 & university classrooms', text:'OM5 Active® rocking chairs at Simii mobile training tables.'},
-        {title:'Libraries & student commons', text:'Flexxform modular lounge, Plot Twist® chairs, Newton nesting tables, Tibidi® stacking chairs and MergeWorks acoustics.'},
-        {title:'Plan your learning space', text:'Explore the classroom below. Every piece opens its catalogue.'}
+        {at:0, title:'Inspire the spaces where minds grow.', text:'A learning space, furnished by Cal Ergonomics.'},
+        {at:.06, title:'K–12 & university classrooms', text:'OM Seating OM5 Active® chairs at Simii mobile training tables, with SurfaceWorks storage and carts.', cta:'See the classroom seating', spot:'chairs'},
+        {at:.42, title:'Libraries & student commons', text:'Flexxform modular lounge, Plot Twist® chairs, Newton nesting tables, Tibidi® stacking chairs and MergeWorks acoustics.', cta:'See the commons lounge', spot:'lounge'},
+        {at:.8, title:'Plan your learning space', text:'Select a piece to compare products, review details and build your project board.', cta:'Compare products'}
       ]
     },
     hotspots:[
