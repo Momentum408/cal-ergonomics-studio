@@ -989,7 +989,7 @@ def family_page(f, fams):
     if re.search(r'made in (the )?usa', alltext, re.I):
         facts.append(('Made in', 'USA'))
     if f.get('certs'):
-        facts.append(('Certifications', ', '.join(c.replace(' ', '\u00a0') for c in f['certs'])))
+        facts.append(('Certifications', ', '.join(c.replace(' ', '\u00a0') if len(c) < 18 else c for c in f['certs'])))
     if any(x['type'] in ('CAD', 'Revit') for x in f['downloads']):
         pass
     facts.insert(0, ('Best for', f['need'].rstrip('.')))
@@ -1016,7 +1016,11 @@ def family_page(f, fams):
       <ul class="gallery">{items}</ul></section>'''
     related = [x for x in fams if x['id'] != f['id'] and (x['makerSlug'] == f['makerSlug'] or x['cat'] == f['cat'])]
     related.sort(key=lambda x: (x['cat'] != f['cat'], x['makerSlug'] != f['makerSlug']))
-    rel = ''.join(card(x, '../') for x in related[:4])
+    rr = related[:4]
+    same_mk = bool(rr) and all(x['makerSlug'] == f['makerSlug'] for x in rr)
+    same_cat = bool(rr) and all(x['cat'] == f['cat'] for x in rr)
+    rel = ''.join(card(x, '../', maker=not same_mk, cat=not same_cat) for x in rr)
+    rel_title = f'More from {esc(f["maker"])}' if same_mk else 'Related products'
     sources = [f['source'], f['calUrl']]
     src_html = ''.join(f'<li><a href="{esc(u)}" rel="noopener" target="_blank">{esc(u)}</a></li>' for u in dict.fromkeys([s for s in sources if s]))
     jsdata = ''
@@ -1061,13 +1065,13 @@ def family_page(f, fams):
         {faq_html}
       </div>
     </div>
-    <section class="related" aria-labelledby="rel-title"><h2 id="rel-title">Related products</h2><ul class="grid">{rel}</ul></section>
+    <section class="related" aria-labelledby="rel-title"><h2 id="rel-title">{rel_title}</h2><ul class="grid">{rel}</ul></section>
     <section class="related recent" aria-labelledby="recent-title" data-recent hidden><h2 id="recent-title">Recently viewed</h2><ul class="grid" data-recent-list></ul></section>
   </main>
-  <div class="sticky-buy" data-sticky hidden>
+  <div class="sticky-buy{' has-cfg' if om else ''}" data-sticky hidden>
     <div><p>{esc(f["maker"])} · {esc(f["name"])}</p><strong data-sticky-model>{esc(first_model_label(f) or f["name"])}</strong></div>
-    <button class="btn" type="button" data-add="{esc(f["id"])}">Save to board</button>
-    <a class="btn ghost" href="mailto:support@omcal.com?subject={esc('Quote request: ' + f['maker'] + ' ' + f['name'])}" data-quote>Request quote</a>
+    {'<a class="btn sticky-cfg" href="#builder">Configure</a>' if om else ''}<button class="btn{' ghost' if om else ''}" type="button" data-add="{esc(f["id"])}">Save<span class="lg"> to board</span></button>
+    <a class="btn ghost" href="mailto:support@omcal.com?subject={esc('Quote request: ' + f['maker'] + ' ' + f['name'])}" data-quote><span class="lg">Request q</span><span class="sm">Q</span>uote</a>
   </div>
   <dialog class="dimsbox" data-dims-dialog aria-labelledby="dims-title">
     <div class="lb-top"><p id="dims-title" data-dims-title>Dimensions</p><button type="button" class="lb-zoom" data-print-dims>Print</button><button type="button" class="lb-close" data-dims-close>Close</button></div>
@@ -1089,7 +1093,7 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=18" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=19" defer></script>\n')
 
 
 DIM_LABEL = {'com': 'Customer’s own material (COM)', 'travel range (ht.)': 'Seat-height adjustment', 'travel range': 'Seat-height adjustment'}
@@ -1112,11 +1116,12 @@ def first_model_label(f):
     return om_name(ms[0]) if ms[0].get('code') else ms[0].get('name', '')
 
 
-def om_title(m):
+def om_title(m, shared=()):
     n = om_name(m)
     if ' — ' in n:
         code, d = n.split(' — ', 1)
-        return f'{esc(d[:1].upper() + d[1:])}<small class="mcode">{esc(code)}</small>'
+        lab = f'Base model {code}' if code in shared else code
+        return f'{esc(d[:1].upper() + d[1:])}<small class="mcode">{esc(lab)}</small>'
     return esc(n)
 
 
@@ -1133,6 +1138,8 @@ def om_name(m):
 
 
 def om_models(f):
+    _codes = [om_name(m).split(' — ')[0] for m in f['models']]
+    shared = {c for c in _codes if _codes.count(c) > 1}
     ip = os.path.join(ROOT, 'products', f['id'], '3d', 'index.json')
     dp = os.path.join(ROOT, 'products', f['id'], 'dims', 'index.json')
     g3 = load(ip) if os.path.exists(ip) else {}
@@ -1148,7 +1155,7 @@ def om_models(f):
             dd = {a.lower(): b for a, b in dl}
             key = []
             if all(k in dd for k in ('overall width', 'overall depth', 'overall height')):
-                key.append(('Dimensions', f"{dd['overall width']} × {dd['overall depth']} × {dd['overall height']}"))
+                key.append(('W × D × H', f"{dd['overall width']} × {dd['overall depth']} × {dd['overall height']}"))
             for k in ('seat height',):
                 if k in dd:
                     key.append(('Seat height', dd[k]))
@@ -1156,12 +1163,12 @@ def om_models(f):
                 key = dl[:3]
             used = {'overall width', 'overall depth', 'overall height', 'seat height'} if len(key) > 1 or 'overall' in key[0][0].lower() else set()
             rest = [(DIM_LABEL.get(a.lower(), a), b) for a, b in dl if a.lower() not in used]
-            row = lambda a, b: f'<div><dt>{esc(a)}</dt><dd data-dim="{esc(b)}">{esc(b)}</dd></div>'
+            row = lambda a, b: f'<div><dt>{"<span aria-hidden=" + chr(34) + "true" + chr(34) + ">W × D × H</span><span class=" + chr(34) + "vh" + chr(34) + ">Width × depth × height</span>" if a == "W × D × H" else esc(a)}</dt><dd data-dim="{esc(b)}">{esc(b)}</dd></div>'
             dims = ''.join(row(a, b) for a, b in key)
             more_dims = f'<details class="mdesc"><summary>Details</summary><dl class="dims">{"".join(row(a, b) for a, b in rest)}</dl></details>' if rest else ''
             items.append(f'''<li class="model" id="m-{esc(slug(m['code']))}">
           <div class="model-img">{img_tag(m['img'], f"{f['maker']} {f['name']} {m['code']}", 'm-img', '(max-width:700px) 40vw, 14rem')}</div>
-          <div class="model-text"><h4 class="model-name">{om_title(m)}</h4><dl class="dims">{dims}</dl>{more_dims}
+          <div class="model-text"><h4 class="model-name">{om_title(m, shared)}</h4><dl class="dims">{dims}</dl>{more_dims}
           <p class="model-links"><button class="btn small ghost" type="button" data-pick="{esc(m['code'])}" aria-label="Configure {esc(om_name(m))}">Configure →</button>{f'<button class="textlink" type="button" data-dims="dims/{esc(gd[m["code"]]["file"])}" data-code="{esc(m["code"])}">Dimension drawing</button>' if m['code'] in gd else ''}{f'<button class="textlink" type="button" data-3d data-code="{esc(m["code"])}">View in 3D</button>' if m['code'] in g3 else ''}</p></div></li>''')
         tabs.append(f'<h3>{esc(g)} <span class="count">{len(ms)}</span></h3><ul class="models">{"".join(items)}</ul>')
     first = f['models'][0]
@@ -1173,7 +1180,6 @@ def om_models(f):
     return f'''<section class="block" id="models" aria-labelledby="models-title">
       <div class="block-head"><h2 id="models-title">Models &amp; specs <span class="count">({len(f['models'])})</span></h2>
       <div class="units" role="group" aria-label="Units"><button type="button" aria-pressed="true" data-unit="in">in</button><button type="button" aria-pressed="false" data-unit="cm">cm</button></div></div>
-      <p class="fine dims-legend">Dimensions are width × depth × height.</p>
       {''.join(tabs) if len(groups) > 1 and any(len(v) > 1 for v in groups.values()) else '<ul class="models">' + ''.join(t.split('<ul class="models">', 1)[1].rsplit('</ul>', 1)[0] for t in tabs) + '</ul>'}
       {fabrics}
     </section>
@@ -1257,7 +1263,7 @@ def other_models(f):
         more = f'<button type="button" class="opt-more" data-sw-more>Show {len(cols) - 12} more colors</button>' if len(cols) > 12 else ''
         samples = f'<a class="textlink" href="mailto:support@omcal.com?subject={esc("Sample request: " + f["maker"] + " " + f["name"])}">Request samples</a>'
         extra = (f'<h3>{size_h} <span class="count">({len(szs)})</span></h3><ul class="{lst(szs)}">{sizes}</ul>' if sizes else '') + (f'<h3>Colors <span class="count">({len(cols)})</span></h3><p class="fine sample-note">Colors vary by screen. {samples}</p><ul class="{lst(cols)}">{colors}</ul>{more}' if colors else '')
-        return f'''<section class="block" id="models" aria-labelledby="models-title"><h2 id="models-title">{'Shapes &amp; colors' if fx.get('colors') else 'Details'}</h2>{note}{body}
+        return f'''<section class="block" id="models" aria-labelledby="models-title"><h2 id="models-title"{' class="vh"' if fx.get('colors') and fx.get('sizes') else ''}>{'Shapes &amp; colors' if fx.get('colors') else 'Details'}</h2>{note}{body}
         {extra}</section>'''
     items = []
     for m in f['models']:
@@ -1319,7 +1325,7 @@ def library_page(fams):
     sopt = ''.join(f'<option value="{esc(s)}">{esc(n)}</option>' for s, n in SPACE_NAMES.items())
     # Recommended: take turns across manufacturers (lead family of each line first)
     queues = {}
-    for f in fams:
+    for f in sorted(fams, key=lambda x: not x['hero']):
         queues.setdefault(f['makerSlug'], []).append(f)
     mixed = []
     while any(queues.values()):
@@ -1339,12 +1345,12 @@ def library_page(fams):
       <label><span>Space</span><select name="space"><option value="">All spaces</option>{sopt}</select></label>
       <label><span>Type</span><select name="cat"><option value="">All types</option>{copt}</select></label>
       <label><span>Manufacturer</span><select name="maker"><option value="">All manufacturers</option>{mopt}</select></label>
-      <label class="f-check"><input type="checkbox" name="cad"> <span>CAD / Revit available</span></label>
-      <label class="f-check"><input type="checkbox" name="price"> <span>Published pricing</span></label>
+      <fieldset class="f-avail"><legend>Availability</legend><label class="f-check"><input type="checkbox" name="cad"> <span>CAD/Revit</span></label>
+      <label class="f-check"><input type="checkbox" name="price"> <span>Published pricing</span></label></fieldset>
       </div></details>
       <button class="textlink f-clear" type="reset" hidden>Clear filters</button>
     </form>
-    <div class="lib-bar"><p class="count" aria-live="polite" data-count>{len(fams)} families</p><div class="lib-tools"><button type="button" class="cmp-toggle" data-cmp-mode aria-pressed="false">Compare</button><label class="sort"><span class="vh">Sort by</span><select data-sort><option value="">Featured</option><option value="az">A–Z</option><option value="maker">Manufacturer</option></select></label></div></div>
+    <div class="lib-bar"><p class="count" aria-live="polite" data-count>{len(fams)} families</p><div class="lib-tools"><button type="button" class="cmp-toggle" data-cmp-mode aria-pressed="false">Compare</button><label class="sort"><span class="vh">Sort products</span><select data-sort><option value="">Featured</option><option value="az">A–Z</option><option value="maker">Manufacturer</option></select></label></div></div>
     <ul class="grid lib-grid" data-grid>{cards}</ul>
     <div class="compare-bar" data-compare hidden><p><strong data-compare-n>0</strong> selected to compare</p><button class="btn" type="button" data-compare-open>Compare</button><button class="textlink" type="button" data-compare-clear>Clear</button></div>
     <dialog class="compare-dialog" aria-labelledby="cmp-title"><div class="dialog-title"><h2 id="cmp-title">Compare</h2><button class="close" type="button" data-compare-close>Close</button></div><div data-compare-body></div></dialog>

@@ -468,3 +468,9 @@
     const st = document.querySelector('[data-hero-msg]'); if (st) st.textContent = `Selected ${b.dataset.selectModel}`;
   });
 })();
+// sticky bar: Configure leads until the builder is on screen
+(function () {
+  const sb = document.querySelector('.sticky-buy.has-cfg'), bl = document.getElementById('builder');
+  if (!sb || !bl || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([en]) => sb.classList.toggle('in-bld', en.isIntersecting)).observe(bl);
+})();

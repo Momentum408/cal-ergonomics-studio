@@ -1047,6 +1047,25 @@ main.lib,main.sc-ix{padding-bottom:3rem!important}
 .sc-arrows button{font-size:1.5rem!important;line-height:1}
 html{scroll-padding-top:5rem;scroll-padding-bottom:6rem}
 @media (max-width:700px){main.pp{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}}
+/* Astra UX round 8 */
+.sticky-buy .sm{display:none}
+.sticky-buy.has-cfg.in-bld .sticky-cfg{display:none}
+.sticky-buy.has-cfg.in-bld [data-add]{background:var(--ink);color:#fff}
+@media (max-width:700px){
+ .sticky-buy .lg{display:none}.sticky-buy .sm{display:inline}
+ .stage-view{max-height:232px}.stage-view img{max-height:214px!important}
+ .facts>div:last-child:nth-child(odd){grid-column:1/-1}
+ .pp-hero-text>.mchips{margin-top:.2rem}
+}
+.model{position:relative}
+.model.sel .model-name::after{position:absolute;top:.7rem;right:.7rem;margin:0}
+.model .model-name{padding-right:6.5rem}
+.model .model-links{margin-top:auto}
+.model-text{display:flex;flex-direction:column}
+.bld-model{border:0!important;padding:0!important;background:none!important;margin:-.4rem 0 .8rem}
+.f-avail{border:0;padding:0;margin:0;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;align-items:center}
+.f-avail legend{float:left;margin-right:.6rem;font-size:.85rem;color:#44554b;padding:0}
+.facts dd{overflow-wrap:anywhere}
 
 /* spaces/space-room.css: project board only */
 /* Project board */
