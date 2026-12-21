@@ -163,6 +163,7 @@ function showMode(model){
   $('#detail-orbit').hidden=!model;$('.photo-floor').hidden=model;$('#views').hidden=model;
   $('#live-mode').setAttribute('aria-pressed',String(model));$('#photos-mode').setAttribute('aria-pressed',String(!model));
   $('#cad-note').textContent=model?(inspected.slug==='truly'?'Truly. visualization model built from OM\u2019s own 3D CAD. Every option, fabric and price comes from OM\u2019s configurator and 2026 list.':'OM CAD with illustrative finishes and fittings.'):'OM reference photography shows the pictured factory configuration.';if(model&&inspected.slug==='truly'&&chosenCodes(selection(inspected)).seatFabric==='COM')$('#cad-note').textContent+=' Seat shown in a neutral illustrative weave (COM, customer\u2019s own material).';
+  $('#lift-demo').hidden=!(model&&inspected.slug==='truly');
   syncDesignFilm();
   if(model)mountModel($('#detail-orbit'),inspected);
 }
@@ -178,7 +179,7 @@ function renderQuote(){
   function row(what,amount){const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=what;dd.textContent=amount;div.append(dt,dd);lines.append(div);}
   row((inspected.modelCode?inspected.modelCode.split('{')[0]+' frame':inspected.model+' base'),dollar.format(inspected.basePrice));
   selected.forEach((o,i)=>{if(o.applies!==false)row(inspected.parts[i].label+' · '+optLabel(o,selected),o.upcharge?(o.upcharge>0?'+':'\u2212')+dollar.format(Math.abs(o.upcharge)):(o.priceNote||'Included'));});
-  if(spec){row('OM spec string',spec);lines.lastElementChild.classList.add('code-row');}
+  if(spec){row('Spec string (verify on the OM order worksheet)',spec);lines.lastElementChild.classList.add('code-row');}
   const warn=$('#quote-warning');
   warn.textContent=notes.join(' ');warn.hidden=!notes.length;
   $('#quote-total').classList.toggle('void',!!notes.length);
@@ -639,7 +640,8 @@ function resolveConflicts(chair,changed){
         const other=i===changed?key:o.group,part=chair.parts[target];
         const before=part.options[cfg.indices[target]];
         const blocked=(opt)=>target===i?(opt.excludes?.[key]||[]).includes(codes[key]):banned.includes(opt.code);
-        const pick=[chair.defaults[target],...part.options.keys()].find(n=>!blocked(part.options[n]));
+        const altIdx=before.alt?part.options.findIndex(x=>x.code===before.alt):-1;
+        const pick=[...(altIdx>=0?[altIdx]:[]),chair.defaults[target],...part.options.keys()].find(n=>!blocked(part.options[n]));
         cfg.indices[target]=pick;fixed=true;
         notes.push(part.label+' changed from '+before.label+' to '+part.options[pick].label+', because '+(i===changed?o.label:list.find(x=>x.group===key).label)+' can\u2019t be combined with '+before.label+'.');
       }
@@ -660,10 +662,12 @@ function resolveConflicts(chair,changed){
   }
   return notes;
 }
+let undoState=null;
 function chooseOption(index){
-  const cfg=configuration(inspected);cfg.indices[partIndex]=index;
+  const cfg=configuration(inspected);const prev=cfg.indices.slice();cfg.indices[partIndex]=index;
   const changes=resolveConflicts(inspected,partIndex),note=$('#quote-change');
-  note.textContent=changes.join(' ');note.hidden=!changes.length;const near=$('#choice-change');near.textContent=changes.length?'Changed to keep this orderable: '+changes.join(' '):'';near.hidden=!changes.length;
+  note.textContent=changes.join(' ');note.hidden=true;const near=$('#choice-change');near.replaceChildren();near.hidden=!changes.length;undoState=changes.length?prev:null;
+  if(changes.length){near.append('Changed to keep this orderable: '+changes.join(' ')+' ');const u=document.createElement('button');u.type='button';u.className='undo-change';u.textContent='Undo';u.onclick=()=>{if(!undoState)return;cfg.indices.splice(0,cfg.indices.length,...undoState);undoState=null;near.hidden=true;$('#quote-change').hidden=true;persist(inspected);choosePart(partIndex);renderQuote();showMode(true);};near.append(u);}
   matchGuestFeet(inspected,partIndex,index);persist(inspected);
   describeSelection(index);renderQuote();showMode(true);
 }
@@ -738,3 +742,17 @@ dialog.addEventListener('close',()=>{
 });
 route();
 window.addEventListener('pageshow',schedule);
+
+// Seat-height demo: moves the seat, back and arms through the cylinder's stroke on the live model
+$('#lift-demo').onclick=e=>{
+  if(!viewer?.demoLift)return;
+  const btn=e.currentTarget,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,stroke=3.5,t0=performance.now(),dur=reduce?0:3200;
+  btn.disabled=true;btn.textContent='Raising to the top of the range\u2026';
+  const step=now=>{
+    const k=dur?Math.min(1,(now-t0)/dur):1,x=k<.4?k/.4:k<.6?1:1-(k-.6)/.4,ease=x*x*(3-2*x);
+    viewer.demoLift(stroke*ease);
+    if(k>=.6&&btn.textContent.startsWith('Raising'))btn.textContent='Lowering back down\u2026';
+    if(k<1)requestAnimationFrame(step);else{viewer.demoLift(0);btn.disabled=false;btn.textContent='See the seat-height travel';}
+  };
+  requestAnimationFrame(step);
+};
