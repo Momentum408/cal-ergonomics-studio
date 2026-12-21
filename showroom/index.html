@@ -29,11 +29,11 @@
     <section id="chair-film" class="chair-study" aria-labelledby="chair-title">
       <div class="screening">
         <video controls playsinline muted preload="metadata" width="1920" height="1080"
-               poster="truly-poster.webp?v=cad1" aria-label="Truly chair showroom film, 20 seconds, silent"
+               poster="truly-poster.webp?v=cad3" aria-label="Truly chair showroom film, 20 seconds, silent"
                aria-describedby="chair-description">
-          <source media="(max-width: 900px) and (orientation: portrait)" src="truly-showroom-mobile.mp4?v=cad1" type="video/mp4">
-          <source src="truly-showroom.mp4?v=cad1" type="video/mp4">
-          <a href="truly-showroom.mp4?v=cad1">Watch the chair film</a>
+          <source media="(max-width: 900px) and (orientation: portrait)" src="truly-showroom-mobile.mp4?v=cad3" type="video/mp4">
+          <source src="truly-showroom.mp4?v=cad3" type="video/mp4">
+          <a href="truly-showroom.mp4?v=cad3">Watch the chair film</a>
         </video>
       </div>
       <div class="chair-caption">
@@ -63,7 +63,7 @@
     const film = document.querySelector('.screening video');
     const format = matchMedia(film.querySelector('source[media]').media);
     function setPoster() {
-      film.poster = format.matches ? 'truly-poster-mobile.webp?v=cad1' : 'truly-poster.webp?v=cad1';
+      film.poster = format.matches ? 'truly-poster-mobile.webp?v=cad3' : 'truly-poster.webp?v=cad3';
     }
     setPoster();
     format.addEventListener('change', () => {

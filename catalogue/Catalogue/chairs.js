@@ -2440,13 +2440,13 @@ const chairCatalogue = [
           "code": "COM",
           "label": "COM · customer’s own material",
           "grade": "COM",
-          "pattern": "Your approved textile",
-          "note": "Supply your own OM-approved textile; material cost is not in this estimate. Confirm yardage and approval with OM. The 3D model shows the textile from OM’s product photography for reference only.",
+          "pattern": "Illustrative upholstery",
+          "note": "Supply your own OM-approved textile; material cost is not in this estimate. Confirm yardage and approval with OM. The 3D model shows a neutral illustrative weave, not a real textile.",
           "upcharge": 0,
-          "image": "media/truly/fabrics/photo-com.jpg",
-          "texture": "media/truly/fabrics/photo-com.jpg",
-          "tile": 4.2,
-          "color": "#d9e4dd"
+          "image": "media/truly/fabrics/com-illustrative.jpg",
+          "texture": "media/truly/fabrics/com-illustrative.jpg",
+          "tile": 1.6,
+          "color": "#96918a"
         },
         {
           "code": "1031",
