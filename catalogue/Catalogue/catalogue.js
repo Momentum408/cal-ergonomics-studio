@@ -178,7 +178,7 @@ function renderQuote(){
   function row(what,amount){const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=what;dd.textContent=amount;div.append(dt,dd);lines.append(div);}
   row((inspected.modelCode?inspected.modelCode.split('{')[0]+' frame':inspected.model+' base'),dollar.format(inspected.basePrice));
   selected.forEach((o,i)=>{if(o.applies!==false)row(inspected.parts[i].label+' · '+o.label,o.upcharge?(o.upcharge>0?'+':'\u2212')+dollar.format(Math.abs(o.upcharge)):(o.priceNote||'Included'));});
-  if(spec)row('OM spec string',spec);
+  if(spec){row('OM spec string',spec);lines.lastElementChild.classList.add('code-row');}
   const warn=$('#quote-warning');
   warn.textContent=notes.join(' ');warn.hidden=!notes.length;
   $('#quote-total').classList.toggle('void',!!notes.length);
@@ -199,6 +199,9 @@ function specText(chair){
   lines.push('','List each: '+dollar.format(unit),'Quantity: '+qty,'Extended list: '+dollar.format(unit*qty),chair.priceBasis,'Confirm codes on the OM order worksheet before ordering.');
   return lines.join('\n');
 }
+$('#quote-bar').onclick=()=>{
+  $('#quote-details').open=true;const h=$('#quote-heading');h.style.scrollMarginTop=($('.inspect-heading').offsetHeight+16)+'px';h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});h.focus({preventScroll:true});
+};
 $('#print-spec').onclick=()=>{
   const frame=document.createElement('iframe');frame.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';document.body.append(frame);
   const doc=frame.contentDocument,pre=doc.createElement('pre'),h=doc.createElement('h1');
@@ -656,7 +659,7 @@ function resolveConflicts(chair,changed){
 function chooseOption(index){
   const cfg=configuration(inspected);cfg.indices[partIndex]=index;
   const changes=resolveConflicts(inspected,partIndex),note=$('#quote-change');
-  note.textContent=changes.join(' ');note.hidden=!changes.length;
+  note.textContent=changes.join(' ');note.hidden=!changes.length;const near=$('#choice-change');near.textContent=changes.length?'Changed to keep this orderable: '+changes.join(' '):'';near.hidden=!changes.length;
   matchGuestFeet(inspected,partIndex,index);persist(inspected);
   describeSelection(index);renderQuote();showMode(true);
 }
@@ -670,12 +673,14 @@ function choosePart(i) {
   $('#part-note').textContent=group.note;
   const choices=$('.choices');choices.replaceChildren();
   choices.classList.toggle('swatches',group.display==='swatches');
-  const search=$('#option-search');search.hidden=group.display!=='swatches';search.value='';
+  const search=$('#option-search');$('#search-row').hidden=group.display!=='swatches';search.value='';$('#clear-search').hidden=true;$('#search-empty').hidden=true;
   search.oninput=()=>{
     const q=search.value.trim().toLowerCase();
     choices.querySelectorAll('button.swatch').forEach(el=>{const o=group.options[el.dataset.index];el.hidden=!!q&&![o.code,o.label,o.pattern,o.grade].join(' ').toLowerCase().includes(q);});
     choices.querySelectorAll('.swatch-head').forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&!n.classList.contains('swatch-head')){if(!n.hidden)any=true;n=n.nextElementSibling;}h.hidden=!any;});
+    $('#clear-search').hidden=!q;$('#search-empty').hidden=!q||!![...choices.querySelectorAll('button.swatch')].some(e=>!e.hidden);
   };
+  const clear=()=>{search.value='';search.oninput();search.focus();};$('#clear-search').onclick=clear;$('#clear-search-2').onclick=clear;
   let heading='';
   group.options.forEach((o,n)=>{
     if(group.display==='swatches'){
