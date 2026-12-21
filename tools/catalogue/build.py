@@ -717,6 +717,8 @@ SWATCHES = json.load(open(os.path.join(HERE, 'data', 'swatches.json'), encoding=
 
 OM_FAB = json.load(open(os.path.join(HERE, 'data', 'om-fabrics.json'), encoding='utf-8')) if os.path.exists(os.path.join(HERE, 'data', 'om-fabrics.json')) else {'lib': [], 'per': {}}
 
+OPT_IMGS = json.load(open(os.path.join(HERE, 'data', 'option-images.json'), encoding='utf-8')) if os.path.exists(os.path.join(HERE, 'data', 'option-images.json')) else {}
+
 GLB = {}  # family id -> GLB path. Only models checked part by part against the maker's photos belong here.
 
 
@@ -985,7 +987,7 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=9" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=10" defer></script>\n')
 
 
 def om_models(f):
@@ -1028,6 +1030,25 @@ def om_models(f):
     </section>'''
 
 
+def option_images(f):
+    """Option groups with the maker's own images (data/option-images.json), shown as swatch grids."""
+    out = ''
+    for g in OPT_IMGS.get(f['id'], []):
+        lis = ''
+        for it in g['items']:
+            if it.get('img'):
+                ph = f' data-photo="{it["photo"]}"' if it.get('photo') else ''
+                lis += (f'<li><button type="button" class="swatch" data-swatch="{esc(it["label"])}"{ph} aria-label="{esc(it["label"])}, view larger">'
+                        f'<img src="{it["img"]}" alt="" width="120" height="120" loading="lazy" decoding="async"><span>{esc(it["label"])}</span></button></li>')
+            else:
+                lis += f'<li class="swatch-text"><span>{esc(it["label"])}</span></li>'
+        note = f'<p class="muted">{esc(g["note"])}</p>' if g.get('note') else ''
+        out += f'<h3>{esc(g["group"])} <span class="count">{len(g["items"])}</span></h3>{note}<ul class="swatches">{lis}</ul>'
+    if out:
+        out = f'<div class="opt-images">{out}<p class="fine">Images from {esc(host(f["source"]))}. Screens shift color: ask Cal for physical samples before you specify.</p></div>'
+    return out
+
+
 def other_models(f):
     if not f['models']:
         specs = f.get('specs') or []
@@ -1049,7 +1070,7 @@ def other_models(f):
         lst = lambda xs: 'swatches' if any(x in sw for x in xs) else 'chips plain'
         extra = (f'<h3>Sizes</h3><ul class="{lst(fx.get("sizes", []))}">{sizes}</ul>' if sizes else '') + (f'<h3>Colors <span class="count">{len(fx.get("colors", []))}</span></h3><p class="muted">Swatches are {esc(f["maker"])}’s own images. Screens shift color: ask Cal for physical samples before you specify.</p><ul class="{lst(fx.get("colors", []))}">{colors}</ul>' if colors else '')
         return f'''<section class="block" id="models" aria-labelledby="models-title"><h2 id="models-title">Details</h2>{note}{body}
-        {f'<p class="about">{esc(intro)}</p>' if intro else ''}{extra}<p><a class="textlink" href="{esc(f["source"])}" rel="noopener" target="_blank">See {esc(f["name"])} on {esc(host(f["source"]))}</a></p></section>'''
+        {f'<p class="about">{esc(intro)}</p>' if intro else ''}{extra}{option_images(f)}<p><a class="textlink" href="{esc(f["source"])}" rel="noopener" target="_blank">See {esc(f["name"])} on {esc(host(f["source"]))}</a></p></section>'''
     items = []
     for m in f['models']:
         desc = cut_sentences(' '.join(m['desc'][:2]), 300)
@@ -1070,7 +1091,7 @@ def other_models(f):
       <div class="block-head"><h2 id="models-title">{esc(unit(f).split(' ', 1)[1].capitalize())}</h2>
       <div class="units" role="group" aria-label="Units"><button type="button" aria-pressed="true" data-unit="in">in</button><button type="button" aria-pressed="false" data-unit="cm">cm</button></div></div>
       <p class="muted">{esc(unit(f))} from {esc(host(f['source']))}, the page Cal’s {esc(f['maker'])} listing links to.{' These are parts of one system, specified together with your Cal rep, not separate products.' if f['id'] in UNIT else ''}</p>
-      <ul class="models">{''.join(items)}</ul></section>'''
+      <ul class="models">{''.join(items)}</ul>{option_images(f)}</section>'''
 
 
 def card(f, prefix, h='h3'):

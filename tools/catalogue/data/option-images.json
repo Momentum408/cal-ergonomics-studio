@@ -1,0 +1,260 @@
+{
+ "shadowspec-unity": [
+  {
+   "group": "Canopy color",
+   "note": "ShadowSpec’s own canopy fabric swatches.",
+   "items": [
+    {
+     "label": "Oyster",
+     "img": "../media/swatch/ss-col-oyster.webp"
+    },
+    {
+     "label": "Black",
+     "img": "../media/swatch/ss-col-black.webp"
+    },
+    {
+     "label": "Natural",
+     "img": "../media/swatch/ss-col-natural.webp"
+    },
+    {
+     "label": "Storm",
+     "img": "../media/swatch/ss-col-storm.webp"
+    },
+    {
+     "label": "Charcoal",
+     "img": "../media/swatch/ss-col-charcoal.webp"
+    },
+    {
+     "label": "Linen",
+     "img": "../media/swatch/ss-col-linen.webp"
+    },
+    {
+     "label": "Taupe",
+     "img": "../media/swatch/ss-col-taupe.webp"
+    },
+    {
+     "label": "Slate",
+     "img": "../media/swatch/ss-col-slate.webp"
+    },
+    {
+     "label": "Terracotta",
+     "img": "../media/swatch/ss-col-terracotta.webp"
+    },
+    {
+     "label": "Captain Navy",
+     "img": "../media/swatch/ss-col-captain-navy.webp"
+    },
+    {
+     "label": "Fern",
+     "img": "../media/swatch/ss-col-fern.webp"
+    },
+    {
+     "label": "Sunflower Yellow",
+     "img": "../media/swatch/ss-col-sunflower-yellow.webp"
+    },
+    {
+     "label": "Charcoal Tweed",
+     "img": "../media/swatch/ss-col-charcoal-tweed.webp"
+    }
+   ]
+  },
+  {
+   "group": "Canopy size and layout",
+   "items": [
+    {
+     "label": "2.5m Uno",
+     "img": "../media/swatch/ss-size-2-5m-uno.webp"
+    },
+    {
+     "label": "2.5m Duo",
+     "img": "../media/swatch/ss-size-2-5m-duo.webp"
+    },
+    {
+     "label": "2.5m Trio",
+     "img": "../media/swatch/ss-size-2-5m-trio.webp"
+    },
+    {
+     "label": "2.5m Quattro",
+     "img": "../media/swatch/ss-size-2-5m-quattro.webp"
+    },
+    {
+     "label": "3.0m Uno",
+     "img": "../media/swatch/ss-size-3-0m-uno.webp"
+    },
+    {
+     "label": "3.0m Duo",
+     "img": "../media/swatch/ss-size-3-0m-duo.webp"
+    },
+    {
+     "label": "3.0m Trio",
+     "img": "../media/swatch/ss-size-3-0m-trio.webp"
+    },
+    {
+     "label": "3.0. Quattro",
+     "img": "../media/swatch/ss-size-3-0-quattro.webp"
+    },
+    {
+     "label": "3.5m Uno",
+     "img": "../media/swatch/ss-size-3-5m-uno.webp"
+    },
+    {
+     "label": "3.5m Duo",
+     "img": "../media/swatch/ss-size-3-5m-duo.webp"
+    },
+    {
+     "label": "4.0m Uno",
+     "img": "../media/swatch/ss-size-4-0m-uno.webp"
+    },
+    {
+     "label": "4.0m Duo",
+     "img": "../media/swatch/ss-size-4-0m-duo.webp"
+    }
+   ]
+  },
+  {
+   "group": "Mounting",
+   "items": [
+    {
+     "label": "Surface Plate",
+     "img": "../media/swatch/ss-mount-surface-plate.webp"
+    },
+    {
+     "label": "In-Ground Anchor",
+     "img": "../media/swatch/ss-mount-in-ground-anchor.webp"
+    },
+    {
+     "label": "Free Standing Base",
+     "img": "../media/swatch/ss-mount-free-standing-base.webp"
+    },
+    {
+     "label": "Wall Mounted Brackets",
+     "img": "../media/swatch/ss-mount-wall-mounted-brackets.webp"
+    }
+   ]
+  },
+  {
+   "group": "Frame color",
+   "items": [
+    {
+     "label": "Heron Black"
+    },
+    {
+     "label": "Space Grey"
+    }
+   ]
+  }
+ ],
+ "shadowspec-serenity": [
+  {
+   "group": "Canopy color",
+   "note": "ShadowSpec’s own canopy fabric swatches.",
+   "items": [
+    {
+     "label": "Oyster",
+     "img": "../media/swatch/ss-col-oyster.webp"
+    },
+    {
+     "label": "Black",
+     "img": "../media/swatch/ss-col-black.webp"
+    },
+    {
+     "label": "Natural",
+     "img": "../media/swatch/ss-col-natural.webp"
+    },
+    {
+     "label": "Storm",
+     "img": "../media/swatch/ss-col-storm.webp"
+    },
+    {
+     "label": "Charcoal",
+     "img": "../media/swatch/ss-col-charcoal.webp"
+    },
+    {
+     "label": "Linen",
+     "img": "../media/swatch/ss-col-linen.webp"
+    },
+    {
+     "label": "Taupe",
+     "img": "../media/swatch/ss-col-taupe.webp"
+    },
+    {
+     "label": "Slate",
+     "img": "../media/swatch/ss-col-slate.webp"
+    },
+    {
+     "label": "Terracotta",
+     "img": "../media/swatch/ss-col-terracotta.webp"
+    },
+    {
+     "label": "Captain Navy",
+     "img": "../media/swatch/ss-col-captain-navy.webp"
+    },
+    {
+     "label": "Fern",
+     "img": "../media/swatch/ss-col-fern.webp"
+    },
+    {
+     "label": "Sunflower Yellow",
+     "img": "../media/swatch/ss-col-sunflower-yellow.webp"
+    },
+    {
+     "label": "Charcoal Tweed",
+     "img": "../media/swatch/ss-col-charcoal-tweed.webp"
+    }
+   ]
+  },
+  {
+   "group": "Canopy size and layout",
+   "items": [
+    {
+     "label": "Square 2.5m",
+     "img": "../media/swatch/ss-size-square-2-5m.webp"
+    },
+    {
+     "label": "Square 3.0m",
+     "img": "../media/swatch/ss-size-square-3-0m.webp"
+    },
+    {
+     "label": "Octagon 3.5m",
+     "img": "../media/swatch/ss-size-octagon-3-5m.webp"
+    },
+    {
+     "label": "Octagon 4.0m",
+     "img": "../media/swatch/ss-size-octagon-4-0m.webp"
+    }
+   ]
+  },
+  {
+   "group": "Mounting",
+   "items": [
+    {
+     "label": "Surface Plate",
+     "img": "../media/swatch/ss-mount-surface-plate.webp"
+    },
+    {
+     "label": "In-Ground Anchor",
+     "img": "../media/swatch/ss-mount-in-ground-anchor.webp"
+    },
+    {
+     "label": "Free Standing Base",
+     "img": "../media/swatch/ss-mount-free-standing-base.webp"
+    },
+    {
+     "label": "Wall Mounted Brackets",
+     "img": "../media/swatch/ss-mount-wall-mounted-brackets.webp"
+    }
+   ]
+  },
+  {
+   "group": "Frame color",
+   "items": [
+    {
+     "label": "Heron Black"
+    },
+    {
+     "label": "Space Grey"
+    }
+   ]
+  }
+ ]
+}

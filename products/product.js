@@ -153,7 +153,7 @@
       const sw = e.target.closest('[data-swatch]');
       if (sw) {
         const all = [...document.querySelectorAll('[data-swatch]')];
-        all.forEach(b => { b.dataset.group = 'swatch'; b.dataset.full = b.querySelector('img').getAttribute('src'); b.dataset.label = b.dataset.swatch; });
+        all.forEach(b => { b.dataset.group = 'swatch'; b.dataset.full = b.dataset.photo || b.querySelector('img').getAttribute('src'); b.dataset.label = b.dataset.swatch; });
         list = all; idx = all.indexOf(sw); paint(); lb.showModal(); return;
       }
       const g = e.target.closest('[data-open-setting]');

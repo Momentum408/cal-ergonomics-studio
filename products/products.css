@@ -380,3 +380,5 @@ body:has(.sticky-buy[data-on]) .rep{top:8rem}
 }
 @media (prefers-reduced-motion:no-preference){.sc-item{transition:transform .12s linear,opacity .12s linear}}
 @media print{.sc-journey{height:auto}.sc-stage{position:static;height:auto}}
+.swatch-text span{display:grid;place-items:center;min-height:100%;padding:.6rem;border:1px dashed var(--line);border-radius:.35rem;font-size:.78rem;text-align:center;color:#4c5d52}
+.opt-images h3{margin-top:1.4rem}
