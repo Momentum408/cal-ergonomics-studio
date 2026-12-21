@@ -777,3 +777,30 @@ main.lib,main.sc-ix{padding-bottom:3rem!important}
 .lib .crumbs{margin-bottom:.6rem}
 @media (max-width:700px){.pp-hero-text>.mchips{order:1}.pp-hero-text>.hero-tools{order:2}.pp-hero-text>.facts{order:3}.pp-hero-text>.hero-actions,.pp-hero-text>.hero-msg,.pp-hero-text>.truly-cta{order:4}.pp-hero .stage-tabs{margin-top:.3rem}.pp-hero .thumbs{margin-top:.4rem}}
 .facts dd{overflow-wrap:normal;word-break:normal}
+/* Astra UX round 7 */
+.model.sel [data-pick]::before{content:none}
+.model.sel .model-name::after{content:"✓ Selected"!important;display:inline-block;margin-left:.5rem;padding:.1rem .55rem;border-radius:.3rem;background:#e6ece5;color:var(--ink);font:600 .78rem/1.5 "DM Sans",Arial,sans-serif;vertical-align:middle}
+.model [data-select-model][aria-pressed="true"]{display:none}
+.facts dt{text-transform:none!important;letter-spacing:0!important;font-size:.875rem!important;color:#44554b!important}
+.facts dd{font-size:1rem}
+.fit{margin-top:.5rem}.fit .fit-feats{border:1px solid var(--line);border-radius:.6rem;padding:0 1rem;background:#fff}
+.doc-site{margin:.8rem 0 0}
+.sticky-buy p{text-transform:none!important;letter-spacing:0!important;font-size:.8rem!important;color:#44554b!important}
+.sticky-buy strong[data-sticky-model]{font:600 1rem/1.3 "DM Sans",Arial,sans-serif;color:var(--ink)}
+@media (min-width:701px){.sticky-buy .btn{flex:0 0 auto;width:auto;max-width:14rem}}
+@media (max-width:700px){
+ .sticky-buy{flex-wrap:wrap;row-gap:.3rem}
+ .sticky-buy>div{display:block!important;flex:1 0 100%;margin:0}
+ .sticky-buy>div p{display:none}
+ .sticky-buy strong[data-sticky-model]{font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+ .sticky-buy .btn{flex:1 1 0}
+ .lib-head:has(.mk-id){display:block!important}
+ .lib-head .hero-actions{margin-top:.6rem}
+ .lib .filters .f-search>span{position:static!important;width:auto;height:auto;clip:auto;font-size:.85rem;color:#44554b}
+ .stage-tabs{gap:.4rem}.stage-tabs button{min-height:40px;padding:.3rem .8rem}
+}
+.card-name,.mk-card .line-name{font:600 1.08rem/1.25 "DM Sans",Arial,sans-serif!important;letter-spacing:0}
+@media (max-width:700px){.card-name{font-size:1rem!important}}
+.sc-arrows button{font-size:1.5rem!important;line-height:1}
+html{scroll-padding-top:5rem;scroll-padding-bottom:6rem}
+@media (max-width:700px){main.pp{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}}

@@ -123,7 +123,7 @@
     const code = c.dataset.modelChip;
     document.querySelectorAll('.hero-actions [data-add], .sticky-buy [data-add]').forEach(b => { b.dataset.model = code; });
     const sm = document.querySelector('[data-sticky-model]');
-    if (sm) sm.textContent = code;
+    if (sm) { const o = [...(document.querySelector('[data-model-select]')?.options || [])].find(x => x.value === code); sm.textContent = o ? o.textContent : code; }
   });
 
   // model selector drives the (hidden) chips; section jump menu on phones
@@ -344,7 +344,7 @@
   function render() {
     const hs = document.querySelector('[data-model-select]');
     if (hs && [...hs.options].some(o => o.value === model.code) && hs.value !== model.code) { hs.value = model.code; const c = [...document.querySelectorAll('[data-model-chip]')].find(x => x.dataset.modelChip === model.code); if (c) c.click(); }
-    document.querySelectorAll('[data-pick]').forEach(b => b.closest('.model')?.classList.toggle('sel', b.dataset.pick === model.code));
+    document.querySelectorAll('[data-pick]').forEach(b => { const c = b.closest('.model'); if (!c) return; const on = b.dataset.pick === model.code; c.classList.toggle('sel', on); on ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current'); });
     const groupsView = view(model.options);
     if (fam.fabrics && model.fab && model.fab.length) groupsView.push({group: 'Fabric', fabric: true, options: model.fab.map(i => fabOpt(fam.fabrics[i]))});
     // keep only options that exist for this model
@@ -370,7 +370,7 @@
       const body = g.sets
         ? g.sets.map(set => `<p class="opt-set">${esc(set.group)}</p><div class="opt-row">${set.options.map((o, j) => tile(g, o, i, j)).join('')}</div>`).join('')
         : `<div class="opt-row">${g.options.map((o, j) => tile(g, o, i, j)).join('')}</div>`;
-      return `<fieldset class="bld-group"><legend>${esc(g.group.replace(/\b([A-Z])([a-z]+)\b/g, (w, a, b, i) => i ? a.toLowerCase() + b : w))} <span class="opt-picked${sel ? '' : ' none'}">${esc(sel ? sel.label : 'Not specified')}</span></legend>${std}${gf}${body}${clip.has(g.group) ? `<button type="button" class="opt-more" data-more="${esc(g.group)}">Show all ${g.options.length} ${esc(g.group.toLowerCase())} options</button>` : ''}${note}</fieldset>`;
+      return `<fieldset class="bld-group"><legend>${esc(g.group.replace(/\b([A-Z])([a-z]+)\b/g, (w, a, b, i) => i ? a.toLowerCase() + b : w))} ${sel ? `<span class="opt-picked">${esc(sel.label)}</span>` : ''}</legend>${std}${gf}${body}${clip.has(g.group) ? `<button type="button" class="opt-more" data-more="${esc(g.group)}">Show all ${g.options.length} ${esc(g.group.toLowerCase())} options</button>` : ''}${note}</fieldset>`;
     }).join('');
     const modelOpts = models.map(m => `<option value="${esc(m.code)}"${m.code === model.code ? ' selected' : ''}>${esc(m.label || (m.code + ' · ' + m.group))}</option>`).join('');
     const chosen = Object.entries(opts);
@@ -453,7 +453,8 @@
   const mark = v => document.querySelectorAll('[data-select-model]').forEach(b => {
     const on = b.dataset.selectModel === v;
     b.closest('.model')?.classList.toggle('sel', on);
-    b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Selected' : 'Select';
+    b.setAttribute('aria-pressed', on); b.textContent = on ? 'Selected' : 'Select';
+    const c = b.closest('.model'); if (c) on ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current');
   });
   if (!hs || !document.querySelector('[data-select-model]')) return;
   const vals = new Set([...hs.options].map(o => o.value));
