@@ -144,10 +144,34 @@ main:has(#office-chapter:not([data-active-space="corporate"])) #tech-office,
 .space-options .choice { width: 100%; font-size: .95rem; }
 .space-options .choice img { width: 3.6rem; height: 2.6rem; }
 .space-options .text-link { justify-self: start; padding-inline: .2rem; }
-.sky-journey:not([data-active-space="corporate"]) .stage-heading #chapter-title { width: auto; }
-.sky-journey:not([data-active-space="corporate"]) .stage-heading #chapter-title::before { display: none; }
-.sky-journey:not([data-active-space="corporate"]) .stage-heading #chapter-title > span {
-  position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
+/* Space titles in the Rosnoc style of the Corporate & Technology title
+   (masks from tools/titles/make_titles.py, same cap height as Corporate). */
+.sky-journey[data-active-space="healthcare"] { --tm: url("../assets/titles/healthcare.webp?v=1"); --tw: 1579; --tr: 1579/159; --tms: url("../assets/titles/healthcare.webp?v=1"); --tws: 1579; --ths: 159; --trs: 1579/159; }
+.sky-journey[data-active-space="labs"] { --tm: url("../assets/titles/labs.webp?v=1"); --tw: 4234; --tr: 4234/159; --tms: url("../assets/titles/labs-stacked.webp?v=1"); --tws: 2081; --ths: 358; --trs: 2081/358; }
+.sky-journey[data-active-space="education"] { --tm: url("../assets/titles/education.webp?v=1"); --tw: 1360; --tr: 1360/159; --tms: url("../assets/titles/education.webp?v=1"); --tws: 1360; --ths: 159; --trs: 1360/159; }
+.sky-journey[data-active-space="esd"] { --tm: url("../assets/titles/esd.webp?v=1"); --tw: 2308; --tr: 2308/159; --tms: url("../assets/titles/esd-stacked.webp?v=1"); --tws: 1779; --ths: 358; --trs: 1779/358; }
+.sky-journey[data-active-space="government"] { --tm: url("../assets/titles/government.webp?v=1"); --tw: 1701; --tr: 1701/159; --tms: url("../assets/titles/government.webp?v=1"); --tws: 1701; --ths: 159; --trs: 1701/159; }
+.sky-journey[data-active-space="publicspaces"] { --tm: url("../assets/titles/publicspaces.webp?v=1"); --tw: 3690; --tr: 3690/159; --tms: url("../assets/titles/publicspaces-stacked.webp?v=1"); --tws: 2014; --ths: 358; --trs: 2014/358; }
+@supports ((mask-image: url("")) or (-webkit-mask-image: url(""))) {
+  .sky-journey:not([data-active-space="corporate"]) .stage-heading #chapter-title {
+    width: min(calc(clamp(22rem, 50vw, 51rem) * var(--tw) / 3468), 62vw);
+  }
+  .sky-journey:not([data-active-space="corporate"]) .stage-heading #chapter-title::before {
+    aspect-ratio: var(--tr); -webkit-mask-image: var(--tm); mask-image: var(--tm);
+  }
+  @media (max-width: 620px) {
+    .sky-journey:not([data-active-space="corporate"]) .stage-heading #chapter-title {
+      width: min(calc(var(--tws) * .005848rem), 56vw);
+    }
+    .sky-journey:not([data-active-space="corporate"]) .stage-heading #chapter-title::before {
+      aspect-ratio: var(--trs); -webkit-mask-image: var(--tms); mask-image: var(--tms);
+    }
+  }
+}
+@supports not ((mask-image: url("")) or (-webkit-mask-image: url(""))) {
+  .sky-journey:not([data-active-space="corporate"]) .stage-heading #chapter-title > span {
+    position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
+  }
 }
 @media (max-width: 620px) {
   /* One compact row on phones so the film gets the height. */
@@ -163,6 +187,9 @@ main:has(#office-chapter:not([data-active-space="corporate"])) #tech-office,
 .intro h1,.intro>p{position:absolute!important;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 #sky-beat{display:none}
 .shade,.sky-sticky .shade{background:linear-gradient(0deg,rgba(9,18,14,.55) 0%,transparent 26%)!important}
+
+/* Keep "Start a Project" on one line beside the menu */
+header nav a.project{white-space:nowrap}
 
 /* spaces/spaces.css */
 .spaces-header { border-bottom: 1px solid var(--line); }
@@ -267,6 +294,9 @@ header nav[data-navfx]>a,header nav[data-navfx]>button{animation:navIn .6s cubic
 }
 @media (min-width:901px) and (max-width:1240px){header nav[data-navfx] a.wide,header nav[data-navfx] button.wide{padding:.45rem .45rem}header nav[data-navfx]{gap:.15rem!important;font-size:.86rem}}
 @media (min-width:901px) and (max-width:1000px){header nav[data-navfx] a.wide,header nav[data-navfx] button.wide{padding:.4rem .3rem}header nav[data-navfx]{font-size:.8rem}}
+
+/* Menu hover: sliding underline instead of the pill (Artur 2026-12-21) */
+@media (min-width:901px){header nav[data-navfx] .nav-pill{background:#19392d;height:2px;border-radius:2px;box-shadow:none;transition:transform .42s cubic-bezier(.3,.8,.2,1),width .42s cubic-bezier(.3,.8,.2,1),opacity .25s}}
 
 /* products/products.css */
 /* Product library, family pages and manufacturer pages. Built on the site tokens in homepage.css. */
@@ -1506,6 +1536,9 @@ h1 em,h2 em,h3 em,.h1-serif em,.firm h2 em{font-style:normal!important}
 .mk-turn{display:none;position:absolute;top:.8rem;right:.8rem;z-index:5;width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid color-mix(in srgb,var(--mk,#19392d) 30%,transparent);background:#fff;color:var(--ink);font-size:1.1rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.1)}
 @media (hover:none){.mk-turn{display:block}.mk-card a.mk-flip:hover{transform:none!important}.mk-card.flipped a.mk-flip{transform:rotateY(180deg)!important}}
 @media (prefers-reduced-motion:reduce){.mk-card a.mk-flip{transition:none!important}}
+
+/* Menu hover: sliding underline instead of the pill (Artur 2026-12-21) */
+@media (min-width:901px){.nav-pill{background:#19392d;height:2px;border-radius:2px;box-shadow:none;transition:transform .42s cubic-bezier(.3,.8,.2,1),width .42s cubic-bezier(.3,.8,.2,1),opacity .25s}}
 
 /* spaces/space-room.css: project board only */
 /* Project board */

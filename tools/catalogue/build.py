@@ -465,7 +465,7 @@ def foot(depth, scripts=''):
   <script src="{up}products/catalog-data.js?v=1" defer></script>
   <script src="{up}spaces/project-board.js?v=r27" defer></script>
   <script src="{up}products/site-nav.js?v=1" defer></script>
-  <script src="{up}products/nav-fx.js?v=2" defer></script>
+  <script src="{up}products/nav-fx.js?v=3" defer></script>
 {scripts}</body>
 </html>
 '''

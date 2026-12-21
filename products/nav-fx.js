@@ -1,4 +1,4 @@
-// Header menu: a pill slides behind the link under the pointer (or keyboard focus) and rests on the current page.
+// Header menu: an underline slides to the link under the pointer (or keyboard focus) and rests on the current page.
 (() => {
   const nav = document.getElementById('main-nav') || document.querySelector('header nav');
   if (!nav || !matchMedia('(min-width:901px)').matches) return;
@@ -12,8 +12,9 @@
     || items.find(a => a.href && new URL(a.href).pathname.replace(/index\.html$/, '') === here);
   const move = el => {
     if (!el) { pill.classList.remove('on'); return; }
-    pill.style.width = el.offsetWidth + 'px'; pill.style.height = el.offsetHeight + 'px';
-    pill.style.transform = `translate(${el.offsetLeft}px, ${el.offsetTop}px)`; pill.classList.add('on');
+    const cs = getComputedStyle(el), pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0, pb = parseFloat(cs.paddingBottom) || 0;
+    pill.style.width = Math.max(0, el.offsetWidth - pl - pr) + 'px';
+    pill.style.transform = `translate(${el.offsetLeft + pl}px, ${el.offsetTop + el.offsetHeight - pb + 3}px)`; pill.classList.add('on');
   };
   items.forEach(a => { a.addEventListener('pointerenter', () => move(a)); a.addEventListener('focus', () => move(a)); });
   nav.addEventListener('pointerleave', () => move(home));
