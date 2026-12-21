@@ -1,6 +1,14 @@
 // Project board: a shortlist that clients and designers build while browsing
 // the spaces. Stored in this browser (localStorage); can be shared as a link,
 // copied, downloaded as CSV, printed to PDF or emailed to Cal Ergonomics.
+// Analytics hooks, no vendor: window.calTrack records events in window.calEvents and fires a
+// 'cal:track' DOM event. Nothing is sent anywhere until Cal picks a tool and a consent banner.
+// Properties never include project names, notes or personal details (docs/refinement/analytics-events.md).
+window.calTrack = window.calTrack || ((name, props = {}) => {
+  const d = {event: name, ...props, ts: Date.now()};
+  (window.calEvents = window.calEvents || []).push(d);
+  document.dispatchEvent(new CustomEvent('cal:track', {detail: d}));
+});
 (() => {
   const KEY = 'cal-project-board-v1', DEFAULT_PV = 'OM Seating July 2026 list pricing';
   const EMAIL = 'support@omcal.com';
@@ -30,7 +38,8 @@
   const money = n => '$' + Math.round(n).toLocaleString('en-US');
   const headOf = c => c.head || (c.opts || []).slice(0, 4).map(([, v]) => v).join(' · ');
   const unitsWord = (n, kind) => n + ' ' + (/chair|seat|stool/i.test(kind || '') ? (n === 1 ? 'chair' : 'chairs') : (n === 1 ? 'unit' : 'units'));
-  const cfgOk = c => c && typeof c.spec === 'string' && (c.opts === undefined || Array.isArray(c.opts)) && Number.isFinite(+c.unit);
+  const cfgOk = c => c && typeof c.spec === 'string' && (c.opts === undefined || Array.isArray(c.opts)) && (c.unit == null || Number.isFinite(+c.unit));
+  const priced = c => c && c.unit != null && Number.isFinite(+c.unit);
 
   function add(id, space, zone) {
     if (!products[id]) return;
@@ -38,6 +47,7 @@
     if (found) found.qty += 1;
     else items.push({id, space, zone: zone || '', qty: 1, note: ''});
     save();
+    window.calTrack('board_add', {product_id: id, configured: false});
     toast(`${products[id].name} added to your project board`);
   }
 
@@ -47,13 +57,15 @@
     const probe = {id, space, cfg}, found = items.find(item => keyOf(item) === keyOf(probe));
     if (found) found.qty += qty || 1;
     else items.push({id, space, zone: zone || '', qty: qty || 1, note: '', cfg});
+    window.calTrack('board_add', {product_id: id, configured: true, model: cfg.spec});
     save();
+    toast(found ? `${cfg.title || products[id].name}: quantity now ${found.qty}` : `${cfg.title || products[id].name} added to your project board`);
   }
 
   // Shared links carry the board in ?board=… so a designer can hand a list to a client.
   function encode() {
     // links carry codes, not descriptions: [spec, unit, headline, date(, price list)]; the option list, title and reopen link are rebuilt on arrival
-    const lean = c => { const a = [c.spec, c.unit, c.head || '', c.at || '']; if (c.pv && c.pv !== DEFAULT_PV) a.push(c.pv); return a; };
+    const lean = c => { const a = [c.spec, c.unit, c.head || '', c.at || '']; if (c.pv && c.pv !== DEFAULT_PV) a.push(c.pv); if (typeof c.img === 'string' && c.img.includes('/products/media/')) { if (a.length === 4) a.push(''); a.push(c.img.split('/products/media/')[1]); } return a; };
     const trim = a => { while (a.length && (a[a.length - 1] === '' || a[a.length - 1] == null)) a.pop(); return a; };
     const compact = items.map(i => trim(i.cfg ? [i.id, i.space, i.zone, i.qty, i.note, lean(i.cfg)] : [i.id, i.space || '', i.zone || '', i.qty, i.note || '']));
     return btoa(unescape(encodeURIComponent(JSON.stringify(compact)))).replace(/=+$/, '');
@@ -70,8 +82,8 @@
       let added = 0;
       for (let [id, space = '', zone = '', qty, note = '', cfg] of rows) {
         const item = {id, space, zone, qty: Math.max(1, +qty || 1), note: note || ''};
-        if (Array.isArray(cfg)) { const [spec, unit, head, at, pv] = cfg; cfg = {spec: String(spec || ''), unit: +unit, head: head || '', at: at || '', pv: pv || DEFAULT_PV, title: ((products[id] && products[id].name) || '') + ' ' + String(spec || '').split('-')[0]}; }
-        if (cfgOk(cfg)) { item.cfg = cfg; if (!cfg.opts) cfg.opts = []; if (!cfg.link) cfg.link = publicURL(new URL(`catalogue/index.html?ref=${encodeURIComponent(cfg.spec)}&qty=${item.qty}#${id}/inspect`, document.baseURI).href); }
+        if (Array.isArray(cfg)) { const [spec, unit, head, at, pv, img] = cfg; cfg = {...(typeof img === 'string' && /^[\w\/.-]+\.webp$/.test(img) ? {img: new URL('../products/media/' + img, base).pathname} : {}), spec: String(spec || ''), unit: unit == null || unit === '' ? null : +unit, head: head || '', at: at || '', pv: pv || DEFAULT_PV, title: ((products[id] && products[id].name) || '') + ' ' + String(spec || '').split('-')[0]}; }
+        if (cfgOk(cfg)) { item.cfg = cfg; if (!cfg.opts) cfg.opts = []; if (!cfg.link && !priced(cfg) && products[id]) cfg.link = publicURL(new URL((window.calCatalog?.families || []).some(f => f.id === id) ? `../products/${id}/index.html?m=${encodeURIComponent(cfg.spec)}` : products[id].url, base).href); if (!cfg.link) cfg.link = publicURL(new URL(`catalogue/index.html?ref=${encodeURIComponent(cfg.spec)}&qty=${item.qty}#${id}/inspect`, document.baseURI).href); }
         if (!products[id] || items.some(other => keyOf(other) === keyOf(item))) continue;
         items.push(item); added++;
       }
@@ -89,18 +101,24 @@
       zone: item.zone, maker: product.maker, name: item.cfg ? item.cfg.title : product.name, kind: product.kind,
       qty: item.qty, note: item.note, url: item.cfg ? item.cfg.link : product.url,
       ref: item.cfg ? item.cfg.spec : '', head: item.cfg ? headOf(item.cfg) : '', options: item.cfg ? (item.cfg.opts || []).map(([k, v]) => k + ': ' + v).join('; ') : '',
-      unit: item.cfg ? +item.cfg.unit : null, ext: item.cfg ? +item.cfg.unit * item.qty : null,
+      unit: priced(item.cfg) ? +item.cfg.unit : null, ext: priced(item.cfg) ? +item.cfg.unit * item.qty : null,
       source: item.cfg ? item.cfg.pv : '', date: item.cfg ? item.cfg.at : ''
     };
   });
+  // what the rep receives: complete configurations, chosen models without options, families without a model
+  function readiness() {
+    const r = {full: 0, ref: 0, fam: 0};
+    for (const item of items) item.cfg ? (/^Model selected/.test(item.cfg.pv || '') ? r.ref++ : r.full++) : r.fam++;
+    return r;
+  }
   // One set of totals for the screen, text, CSV, email and print, so every handoff agrees.
   function totals() {
-    const all = rows(), priced = all.filter(r => r.ref), open = all.filter(r => !r.ref);
+    const all = rows(), priced = all.filter(r => r.unit != null), open = all.filter(r => r.unit == null);
     return {lines: all.length, units: all.reduce((s, r) => s + r.qty, 0), subtotal: priced.reduce((s, r) => s + r.ext, 0), priced, open};
   }
   function asText() {
     const lines = rows().map(r => `${r.qty} × ${r.name} (${r.maker}, ${r.kind})${r.space ? ` · ${r.space}${r.zone ? ' / ' + r.zone : ''}` : ''}${r.note ? ` · Note: ${r.note}` : ''}` +
-      (r.ref ? `\n    ${r.head}\n    Configuration reference: ${r.ref}\n    ${r.options}\n    List ${money(r.unit)} each, ${money(r.ext)} for ${r.qty} · ${r.source} · configured ${r.date}\n    ${publicURL(r.url)}` : '\n    Not configured: price on request'));
+      (r.ref && /^Model selected/.test(r.source) ? `\n    Model reference: ${r.head} (options not chosen yet; price on request)\n    ${publicURL(r.url)}` : r.ref ? `\n    ${r.head}\n    Configuration reference: ${r.ref}\n    ${r.options}\n    ${r.unit != null ? `List ${money(r.unit)} each, ${money(r.ext)} for ${r.qty} · ` : 'Price on request · '}${r.source} · configured ${r.date}\n    ${publicURL(r.url)}` : '\n    Family only: model not chosen yet (your rep can help; price on request)'));
     const t = totals();
     lines.push('', `${t.lines} product line${t.lines === 1 ? '' : 's'} · ${t.units} unit${t.units === 1 ? '' : 's'}`);
     if (t.priced.length) lines.push(`Configured list subtotal: ${money(t.subtotal)} (public list estimate, not a dealer quote).`);
@@ -111,7 +129,7 @@
     const cell = value => `"${String(value ?? '').replace(/"/g, '""')}"`;
     const head = ['Space', 'Zone', 'Manufacturer', 'Product', 'Type', 'Quantity', 'Configuration reference', 'Options', 'Unit list (USD)', 'Extended list (USD)', 'Price source', 'Configured on', 'Notes', 'Link'];
     const t = totals();
-    const body = rows().map(r => [r.space, r.zone, r.maker, r.name, r.kind, r.qty, r.ref, r.options, r.unit ?? '', r.ext ?? (r.ref ? '' : 'Price on request'), r.source, r.date, r.note, publicURL(r.url)]);
+    const body = rows().map(r => [r.space, r.zone, r.maker, r.name, r.kind, r.qty, r.ref, r.options, r.unit ?? '', r.ext ?? 'Price on request', r.source, r.date, r.note, publicURL(r.url)]);
     const foot = [['', '', '', 'Configured list subtotal', '', t.units, '', '', '', t.subtotal, 'Public list estimate, not a dealer quote', '', t.open.length ? 'Unpriced: ' + t.open.map(r => r.name + ' × ' + r.qty).join(', ') : '', '']];
     return [head, ...body, ...foot].map(line => line.map(cell).join(',')).join('\r\n');
   }
@@ -125,20 +143,38 @@
   dialog.className = 'board';
   dialog.setAttribute('aria-labelledby', 'board-title');
   dialog.innerHTML = `
-    <div class="board-head"><div><p>Your shortlist</p><h2 id="board-title">Project board</h2></div><button type="button" class="board-close">Close</button></div>
+    <div class="board-head"><div><p>Saved in this browser</p><h2 id="board-title">Project board</h2></div><button type="button" class="board-close">Close</button></div>
     <label class="board-project">Project name <input type="text" placeholder="e.g. Valley Clinic, 2nd floor" autocomplete="off"></label>
     <div class="board-list"></div>
     <div class="board-summary" aria-live="polite"></div>
     <p class="board-empty">Nothing here yet. Tap a piece of furniture in any space and choose <b>Add to project board</b>.</p>
     <div class="board-actions">
-      <button type="button" data-act="email" class="board-primary">Send to Cal Ergonomics</button>
+      <button type="button" data-act="review" class="board-primary" aria-describedby="board-mail-note">Review quote request</button>
+      <details class="board-more"><summary>Share &amp; export</summary><div class="board-menu">
       <button type="button" data-act="share">Copy share link</button>
       <button type="button" data-act="copy">Copy as text</button>
       <button type="button" data-act="csv">Download CSV</button>
-      <button type="button" data-act="print">Print / save PDF</button>
-      <button type="button" data-act="clear" class="board-clear">Clear</button>
+      <button type="button" data-act="print">Print / save PDF</button></div></details>
+      <button type="button" data-act="clear" class="board-clear">Clear board</button>
     </div>
-    <p class="board-foot">Saved in this browser. Your Cal Ergonomics rep reviews quantities, finishes and lead times with you. Email app didn't open? Use <b>Copy as text</b> or <b>Download CSV</b> and send it to <a href="mailto:support@omcal.com">support@omcal.com</a>, or call <a href="tel:+14082530985">(408) 253-0985</a>.</p>`;
+    <p class="board-mail-note" id="board-mail-note">Shows the request first. Nothing is sent until you send it.</p>
+    <section class="board-review" aria-labelledby="board-review-h" hidden>
+      <h3 id="board-review-h" tabindex="-1">Review your request</h3>
+      <p class="board-review-to">To Cal Ergonomics · <span data-review-subject></span></p>
+      <p class="board-review-sum" data-review-sum></p>
+      <ol class="board-review-list" data-review-list></ol>
+      <details class="board-email"><summary>View exact email text</summary>
+        <label class="vh" for="board-review-text">Exact email text</label>
+        <textarea id="board-review-text" readonly rows="14"></textarea></details>
+      <div class="board-actions board-review-act">
+        <p class="board-review-long" data-review-long hidden></p>
+        <button type="button" data-act="email" class="board-primary">Open in email app</button>
+        <button type="button" data-act="copyreq">Copy request</button>
+        <button type="button" data-act="txt">Download as text</button>
+        <button type="button" data-act="back" class="board-clear">Back to board</button>
+      </div>
+      <p class="board-foot">Nothing is sent from this site: your email app opens with this text, and you send it from there. No email app? Copy the request into any email to ${EMAIL}, or call <a href="tel:+14082530985">(408) 253-0985</a>.</p>
+    </section>`;
   const live = document.createElement('div');
   live.className = 'board-toast';
   live.setAttribute('role', 'status');
@@ -173,13 +209,15 @@
     list.replaceChildren();
     const t = totals(), summary = dialog.querySelector('.board-summary');
     summary.hidden = !items.length;
-    summary.innerHTML = items.length ? `<p>${t.lines} product line${t.lines === 1 ? '' : 's'} · ${t.units} unit${t.units === 1 ? '' : 's'}</p>` +
+    const st = readiness(), part = (n, one, many) => n ? `${n} ${n === 1 ? one : many}` : '';
+    const ready = [part(st.full, 'full configuration', 'full configurations'), part(st.ref, 'model reference', 'model references'), part(st.fam, 'family needs a model', 'families need a model')].filter(Boolean).join(' · ');
+    summary.innerHTML = items.length ? `<p><b>${t.lines} product line${t.lines === 1 ? '' : 's'} · ${t.units} unit${t.units === 1 ? '' : 's'}</b></p><p class="board-ready">${ready}${st.ref || st.fam ? '. Your rep can help complete the specification.' : '.'}</p>` +
       (t.priced.length ? `<p class="board-subtotal"><span>Configured list subtotal</span><b>${money(t.subtotal)}</b></p>` : '') +
-      (t.open.length ? `<p class="board-open"><span>${t.open.length} unpriced line${t.open.length === 1 ? '' : 's'}, not in the subtotal</span><span>${esc(t.open.map(r => r.name + ' × ' + r.qty).join(', '))}</span></p>` : '') +
+      (t.open.length ? `<p class="board-open"><span>${t.priced.length ? `${t.open.length} more line${t.open.length === 1 ? '' : 's'} need a quote (not in the subtotal)` : 'Pricing from your Cal Ergonomics rep'}</span></p>` : '') +
       (t.priced.length ? '<p class="board-fine">Public list estimate from manufacturer list prices, not a dealer quote.</p>' : '') : '';
     const bySpace = new Map();
     for (const item of items) {
-      const name = spaces[item.space] ? spaces[item.space].name : 'Other';
+      const name = spaces[item.space] ? spaces[item.space].name : 'Unassigned items';
       if (!bySpace.has(name)) bySpace.set(name, []);
       bySpace.get(name).push(item);
     }
@@ -191,13 +229,15 @@
         const row = document.createElement('div');
         row.className = 'board-row';
         const c = item.cfg;
-        const thumb = c && typeof c.thumb === 'string' && c.thumb.startsWith('data:image/') ? c.thumb : '';
-        row.innerHTML = `<figure class="board-thumb"><img src="${thumb || new URL(product.img, base).href}" alt="${thumb ? esc('This configuration: ' + headOf(c)) : ''}" loading="lazy" ${product.cutout || thumb ? 'data-cutout' : ''}>${c && !thumb ? '<figcaption>Reference photo</figcaption>' : ''}</figure>
-          <div class="board-info"><div class="board-title"><div><p>${product.maker} · ${esc(item.zone || product.kind)}</p><h4>${c ? esc(c.title) : product.name}</h4></div><button type="button" class="board-remove" aria-label="Remove ${esc(c ? c.title + ', ' + headOf(c) : product.name)}">✕</button></div>
-          ${c ? `<p class="board-head-line">${esc(headOf(c))}</p>
-          <p class="board-price"><span>${unitsWord(item.qty, product.kind)} · ${money(c.unit)} each</span><b>${money(c.unit * item.qty)}</b></p>
-          <details class="board-cfg"><summary>Configuration reference <code>${esc(c.spec)}</code></summary>${c.opts && c.opts.length ? `<ul>${c.opts.map(([k, v]) => `<li><span>${esc(k)}</span> ${esc(v)}</li>`).join('')}</ul>` : `<p><a href="${esc(c.link)}">Open this configuration</a> to see every option.</p>`}<p>${esc(c.pv)} · configured ${esc(c.at)} · <a href="${esc(c.link)}">Open configuration</a></p></details>` : `<p class="board-price board-unpriced"><span>${unitsWord(item.qty, product.kind)} · not configured</span><b>Price on request</b></p>`}
-          <input type="text" class="board-note" placeholder="Notes: finish, fabric, room…" aria-label="Notes for ${esc(c ? c.title : product.name)}"></div>
+        // a configuration's own picture: a 3D snapshot, or the saved model's photo from this site
+        const thumb = c && typeof c.thumb === 'string' && c.thumb.startsWith('data:image/') ? c.thumb
+          : c && typeof c.img === 'string' && /\/products\/media\/[\w\/.-]+\.webp$/.test(c.img) && new URL(c.img, base).origin === location.origin ? new URL(c.img, base).href : '';
+        row.innerHTML = `<figure class="board-thumb"><img src="${thumb || new URL(product.img, base).href}" alt="${thumb ? esc('This configuration: ' + headOf(c)) : ''}" loading="lazy" ${product.cutout || thumb ? 'data-cutout' : ''}>${c && !thumb ? '<figcaption>Family photo</figcaption>' : ''}</figure>
+          <div class="board-info"><div class="board-title"><div><p>${product.maker} · ${c ? product.name : esc(item.zone || product.kind)}</p><h4>${c ? esc(headOf(c)) : product.name}</h4></div><button type="button" class="board-remove" aria-label="Remove ${esc(c ? c.title + ', ' + headOf(c) : product.name)}">✕</button></div>
+          ${c ? `<p class="board-head-line">${/^Model selected/.test(c.pv || '') ? `<span class="board-kind">Model reference · <a href="${esc(String(c.link || '').split('#')[0])}#builder">Configure options</a></span>` : '<span class="board-kind done">Full configuration</span>'}</p>
+          ${priced(c) ? `<p class="board-price"><span>${unitsWord(item.qty, product.kind)} · ${money(c.unit)} each</span><b>${money(c.unit * item.qty)}</b></p>` : `<p class="board-price board-unpriced"><span>${unitsWord(item.qty, product.kind)}</span><b>Price on request</b></p>`}
+          ${(c.opts || []).filter(([k]) => k !== 'Model').length ? `<details class="board-cfg"><summary>Configuration reference <code>${esc(c.spec)}</code></summary>${c.opts && c.opts.length ? `<ul>${c.opts.map(([k, v]) => `<li><span>${esc(k)}</span> ${esc(v)}</li>`).join('')}</ul>` : `<p><a href="${esc(c.link)}">Open this configuration</a> to see every option.</p>`}<p>${esc(c.pv)} · configured ${esc(c.at)} · <a href="${esc(c.link)}">Open configuration</a></p></details>` : ""}` : `<p class="board-price board-unpriced"><span>${unitsWord(item.qty, product.kind)} · <a href="${esc(new URL(product.url || ('../products/' + item.id + '/index.html'), base).href)}">Choose a model</a></span><b>Price on request</b></p>`}
+          <details class="board-note-d"${item.note ? ' open' : ''}><summary>${item.note ? 'Note' : 'Add note'}</summary><input type="text" class="board-note" placeholder="Finish, fabric, room…" aria-label="Notes for ${esc(c ? c.title : product.name)}"></details></div>
           <div class="board-qty"><button type="button" aria-label="Fewer ${product.name}">−</button><input type="number" min="1" inputmode="numeric" aria-label="Quantity of ${product.name}"><button type="button" aria-label="More ${product.name}">+</button></div>`;
         const qty = row.querySelector('.board-qty input');
         qty.value = item.qty;
@@ -227,19 +267,19 @@
       // long boards: some mail apps cut long links, so the email carries the totals and the board link, and the full list goes to the clipboard
       const t = totals(), short = `Hello Cal Ergonomics,\n\nProject: ${title}\n${t.lines} product line${t.lines === 1 ? '' : 's'} · ${t.units} unit${t.units === 1 ? '' : 's'}${t.priced.length ? `\nConfigured list subtotal: ${money(t.subtotal)}` : ''}${t.open.length ? `\n${t.open.length} additional line${t.open.length === 1 ? '' : 's'} need pricing.` : ''}\n\nPlease review the project board and confirm available options, dealer pricing, freight and lead times.\n\nOpen the complete project board, including configured specifications and available list prices:\n${link}\n`;
       const body = full.length > 1800 ? short : full;
-    return {body, full, short, subject: 'Project board: ' + title};
+    return {body, full, short, subject: title === 'Project board' ? 'Quote request: project board' : 'Quote request: ' + title};
   }
   // Print is a document of its own (Letter, branded, totals, no form controls), not the dialog with buttons hidden.
   function printHTML(title) {
     const t = totals(), today = new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
     const groups = new Map();
-    for (const r of rows()) { const k = r.space || 'No room yet'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
+    for (const r of rows()) { const k = r.space || 'Unassigned items'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
     const hy = t => esc(t).replace(/-/g, '-<wbr>');
     // short board ID from the board's contents, printed on every page with the page number
     let h = 2166136261; for (const ch of JSON.stringify(rows().map(r => [r.name, r.ref, r.qty, r.space]))) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
     const boardId = 'PB-' + h.toString(36).toUpperCase().padStart(7, '0').slice(0, 7);
     const body = [...groups].map(([space, list]) => `<table><thead><tr class="room"><th colspan="5">${esc(space)} <span>· ${list.length} line${list.length === 1 ? '' : 's'}</span></th></tr><tr><th>Qty</th><th>Product</th><th>Configuration</th><th class="n">Unit list</th><th class="n">Extended</th></tr></thead><tbody>` +
-      list.map(r => `<tr><td>${r.qty}</td><td><b>${esc(r.name)}</b><br><small>${esc(r.maker)} · ${esc(r.zone || r.kind)}</small></td><td>${r.ref ? `<b>${esc(r.head)}</b><br><code>${hy(r.ref)}</code><br><small>${esc(r.source)} · configured ${esc(r.date)}</small>` : '<i>Not configured. Your rep confirms options and price.</i>'}${r.note ? `<br><small>Note: ${esc(r.note)}</small>` : ''}</td><td class="n">${r.ref ? money(r.unit) : '—'}</td><td class="n">${r.ref ? money(r.ext) : 'On request'}</td></tr>`).join('') + '</tbody></table>').join('');
+      list.map(r => `<tr><td>${r.qty}</td><td><b>${esc(r.name)}</b><br><small>${esc(r.maker)} · ${esc(r.zone || r.kind)}</small></td><td>${r.ref ? `<b>${esc(r.head)}</b><br><code>${hy(r.ref)}</code><br><small>${esc(r.source)} · configured ${esc(r.date)}</small>` : '<i>Not configured. Your rep confirms options and price.</i>'}${r.note ? `<br><small>Note: ${esc(r.note)}</small>` : ''}</td><td class="n">${r.unit != null ? money(r.unit) : '—'}</td><td class="n">${r.unit != null ? money(r.ext) : 'On request'}</td></tr>`).join('') + '</tbody></table>').join('');
     return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)} · Cal Ergonomics project board</title><style>
 @page{size:letter;margin:.5in .55in .6in;@bottom-left{content:'${esc(title).replace(/'/g, '’')} · ${boardId}';font:7.5pt system-ui,sans-serif;color:#555}@bottom-right{content:'Page ' counter(page) ' of ' counter(pages);font:7.5pt system-ui,sans-serif;color:#555}}body{font:9.5pt/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f2a24;margin:0}
 header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5pt solid #19392d;padding-bottom:6pt;margin-bottom:10pt}
@@ -263,19 +303,65 @@ ${body}
   }
 
   async function copy(text, message) {
-    try { await navigator.clipboard.writeText(text); toast(message); }
-    catch { prompt('Copy this:', text); }
+    try { await navigator.clipboard.writeText(text); toast(message); return; } catch {}
+    // no clipboard permission (older browsers, embedded views): copy through a selected text box inside the dialog
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:absolute;left:-9999px;top:0';
+    (dialog.open ? dialog : document.body).append(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch {}
+    ta.remove();
+    if (ok) return toast(message);
+    const box = dialog.querySelector('#board-review-text');
+    if (dialog.open && !dialog.querySelector('.board-review').hidden) { box.value = text; box.closest('details').open = true; box.focus(); box.select(); toast('Text selected: copy it with your keyboard or long-press'); }
+    else toast('Copy did not work in this browser. Use Download CSV or Print instead.');
+  }
+  function review(on, title) {
+    const panel = dialog.querySelector('.board-review');
+    panel.hidden = !on;
+    dialog.querySelectorAll('.board-list, .board-summary, .board-actions:not(.board-review-act), .board-mail-note, .board-project, .board-empty').forEach(el => el.classList.toggle('board-off', on));
+    if (on) {
+      const {body, subject} = emailDraft(title);
+      panel.querySelector('[data-review-subject]').textContent = subject;
+      panel.querySelector('textarea').value = body;
+      const {short} = emailDraft(title), long = body === short && body !== emailDraft(title).full, n = items.length;
+      const note = panel.querySelector('[data-review-long]');
+      note.hidden = !long;
+      note.textContent = long ? `The email includes a summary and the board link. Copy or download the full request for all ${n} product lines.` : '';
+      panel.querySelector('[data-act=email]').textContent = long ? 'Open summary in email app' : 'Open in email app';
+      panel.querySelector('[data-act=copyreq]').textContent = 'Copy full request';
+      panel.querySelector('[data-act=txt]').textContent = 'Download full request';
+      const t = totals(), st = readiness();
+      panel.querySelector('[data-review-sum]').textContent = `${t.lines} product line${t.lines === 1 ? '' : 's'} · ${t.units} unit${t.units === 1 ? '' : 's'}` + (projectName.value.trim() ? ` · ${projectName.value.trim()}` : '');
+      // the schedule a rep reads: quantity, model, and what is still open, from the same items as the email
+      panel.querySelector('[data-review-list]').innerHTML = items.map(item => {
+        const p = products[item.id], c = item.cfg;
+        const status = !c ? 'Model selection needed' : /^Model selected/.test(c.pv || '') ? 'Options not selected yet' : 'Full configuration' + (c.spec ? ` · ${c.spec}` : '');
+        return `<li><b>${item.qty} ×</b> <span><strong>${esc(c ? headOf(c) : p.name)}</strong><small>${esc(p.maker)} · ${esc(c ? p.name : p.kind)}</small><em class="${c && !/^Model selected/.test(c.pv || '') ? 'ok' : ''}">${esc(status)}</em>${item.note ? `<small>Note: ${esc(item.note)}</small>` : ''}</span></li>`;
+      }).join('');
+      panel.querySelector('h3').focus();
+    } else dialog.querySelector('[data-act=review]').focus();
   }
   dialog.addEventListener('click', event => {
     if (event.target === dialog) return dialog.close();
     const act = event.target.closest('[data-act]');
     if (!act) return;
     const title = projectName.value.trim() || 'Project board';
+    window.calTrack({share: 'board_share', email: 'quote_handoff', review: 'quote_review', copyreq: 'quote_handoff', txt: 'board_export', copy: 'board_export', csv: 'board_export', print: 'board_export'}[act.dataset.act] || 'board_action',
+      {action: act.dataset.act, lines: items.length});
     if (act.dataset.act === 'share') {
       const url = new URL(location.href);
       url.searchParams.set('board', encode()); if (projectName.value.trim()) url.searchParams.set('project', projectName.value.trim()); url.hash = 'project-board';
       copy(publicURL(url.href), 'Share link copied');
     } else if (act.dataset.act === 'copy') copy(`${title}\n\n${asText()}`, 'List copied');
+    else if (act.dataset.act === 'review') review(true, title);
+    else if (act.dataset.act === 'back') review(false);
+    else if (act.dataset.act === 'txt') {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([`To: ${EMAIL}\nSubject: ${emailDraft(title).subject}\n\n${emailDraft(title).full}`], {type: 'text/plain'}));
+      a.download = title.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-').toLowerCase() + '-quote-request.txt'; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+    else if (act.dataset.act === 'copyreq') copy(emailDraft(title).full, 'Request copied. Paste it into an email to ' + EMAIL);
     else if (act.dataset.act === 'csv') {
       const link = document.createElement('a');
       link.href = URL.createObjectURL(new Blob([asCSV()], {type: 'text/csv'}));
@@ -288,15 +374,19 @@ ${body}
       const {body, full, short, subject} = emailDraft(title);
       // the email stays compact; the full detail is one tap away (Copy list, Print, CSV) instead of a manual paste step
       location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      toast(body === short ? 'Opening your email with the project summary and board link. Use Copy list or Print for the full detail.' : 'Opening your email…');
+      toast('Your email app should open with this request. It is not sent until you press Send there.');
     } else if (act.dataset.act === 'clear') {
       if (confirm('Remove everything from your project board?')) { items = []; save(); }
     }
   });
   dialog.querySelector('.board-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => { if (!dialog.querySelector('.board-review').hidden) review(false); });
   button.addEventListener('click', () => dialog.showModal());
 
   if (location.hash === '#project-board') setTimeout(() => dialog.showModal(), 0);
+  // another tab changed the board: reload it here so counts and lines agree everywhere
+  addEventListener('storage', e => { if (e.key === KEY) { items = load(); render(); listeners.forEach(fn => fn(items)); } });
+  dialog.addEventListener('click', e => { if (e.target.closest('.board-menu [data-act]')) dialog.querySelector('.board-more').open = false; });
   window.calBoard = {add, addConfigured, has, printHTML, emailDraft, asText, asCSV, open: () => dialog.showModal(), onChange: fn => listeners.add(fn), get items() { return items; }};
   render();
   importShared();

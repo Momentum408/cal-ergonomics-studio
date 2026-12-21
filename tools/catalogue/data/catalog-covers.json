@@ -1,0 +1,122 @@
+{
+ "s:seating": {
+  "src": "media/om5-evolved/life-0.webp",
+  "w": 1400,
+  "h": 884,
+  "pos": "50% 50%"
+ },
+ "s:lounge": {
+  "src": "media/flexxform-modular/flo-2.webp",
+  "w": 1400,
+  "h": 1050,
+  "pos": "50% 50%"
+ },
+ "s:tables": {
+  "src": "media/sw-training/training-table-tops-y0.webp",
+  "w": 1400,
+  "h": 1120,
+  "pos": "50% 50%"
+ },
+ "s:desks": {
+  "src": "media/sw-height-adjustable/page-5.webp",
+  "w": 1400,
+  "h": 1120,
+  "pos": "50% 50%"
+ },
+ "s:acoustics": {
+  "src": "media/echodeco-beam-baffles/page-4.webp",
+  "w": 1400,
+  "h": 785,
+  "pos": "50% 50%"
+ },
+ "s:privacy": {
+  "src": "media/echowrap-desk-dividers/page-2.webp",
+  "w": 1400,
+  "h": 586,
+  "pos": "50% 50%"
+ },
+ "s:power": {
+  "src": "media/lightcorp-lighting/clique-under-shelf-light-2.webp",
+  "w": 1400,
+  "h": 933,
+  "pos": "50% 50%"
+ },
+ "s:lab": {
+  "src": "media/erfi-elneos-six/the-insert-plate-system-acto-1.webp",
+  "w": 1400,
+  "h": 688,
+  "pos": "50% 50%"
+ },
+ "s:signage": {
+  "src": "media/ps-branding/page-3.webp",
+  "w": 968,
+  "h": 726,
+  "pos": "50% 50%"
+ },
+ "s:outdoor": {
+  "src": "media/shadowspec-unity/shadowspec-unity-2.webp",
+  "w": 1400,
+  "h": 1278,
+  "pos": "50% 50%"
+ },
+ "m:om-seating": {
+  "src": "media/om5-evolved/life-1.webp",
+  "w": 1200,
+  "h": 801,
+  "pos": "50% 50%"
+ },
+ "m:mergeworks": {
+  "src": "media/echodeco-beam-baffles/page-3.webp",
+  "w": 1400,
+  "h": 797,
+  "pos": "50% 50%"
+ },
+ "m:surfaceworks": {
+  "src": "media/sw-cafe/training-table-tops-1.webp",
+  "w": 1200,
+  "h": 960,
+  "pos": "50% 50%"
+ },
+ "m:simii": {
+  "src": "media/simii-training/park-height-adjustable-table-1.webp",
+  "w": 1170,
+  "h": 764,
+  "pos": "50% 50%"
+ },
+ "m:flexxform": {
+  "src": "media/flexxform-modular/everlin-2.webp",
+  "w": 1400,
+  "h": 1050,
+  "pos": "50% 50%"
+ },
+ "m:lightcorp": {
+  "src": "media/lightcorp-accessories/pippa-personal-lamp-1.webp",
+  "w": 1400,
+  "h": 933,
+  "pos": "50% 50%"
+ },
+ "m:august-berres": {
+  "src": "media/ab-c-power/page-1.webp",
+  "w": 1200,
+  "h": 805,
+  "pos": "50% 50%"
+ },
+ "m:erfi": {
+  "src": "media/erfi-elneos-connect/page-2.webp",
+  "w": 1400,
+  "h": 688,
+  "pos": "80% 50%"
+ },
+ "m:people-signs": {
+  "src": "media/ps-branding/page-1.webp",
+  "w": 968,
+  "h": 726,
+  "pos": "50% 50%"
+ },
+ "m:shadowspec": {
+  "src": "media/shadowspec-serenity/shadowspec-serenity-2.webp",
+  "w": 1200,
+  "h": 1095,
+  "pos": "50% 50%"
+ }
+}

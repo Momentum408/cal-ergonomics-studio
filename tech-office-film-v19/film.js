@@ -1,28 +1,15 @@
 const officeFilm = {
   base: new URL('.', document.currentScript.src),
   fps: 24,
-  duration: 769 / 24,
+  duration: 768 / 24,
   frames: [
-    { time: 0 / 24, start: 0 / 24, key: "entrance", title: "Comfort, engineered for performance.", alt: "“Comfort, engineered for performance.” appears over the sunlit glass atrium, then dissolves into particles." },
-    { time: 203 / 24, start: 80 / 24, key: "chair", title: "Truly task chair", alt: "A woman in a red jacket lowers herself into a teal Truly task chair beside a long table." },
-    { time: 268 / 24, start: 214 / 24, key: "details", title: "Truly by OM Seating", alt: "Labels point to the slotted backrest, padded armrests, upholstered seat and five-star caster base." },
-    { time: 384 / 24, start: 290 / 24, key: "desk", title: "At the workstation", alt: "A woman in a turquoise chair faces a monitor displaying a sunlit office building." },
-    { time: 446 / 24, start: 434 / 24, key: "delivery", title: "Office delivery", alt: "A white Cal Ergonomics delivery truck travels along a tree-lined road." },
-    { time: 639 / 24, start: 506 / 24, key: "office", title: "The tech office", alt: "A teal OM Seating Truly task chair in an open office with felt ceiling baffles, an acoustic cloud, felt wall panels, lounge seating, workstations and two phone booths." },
-    { time: 768 / 24, start: 660 / 24, key: "logo", title: "Cal Ergonomics", alt: "The Cal Ergonomics logo fades in over the furnished office." }
+    { time: 0 / 24, start: 0 / 24, key: "entrance", title: "Into the atrium", alt: "The camera glides through a sunlit timber-and-glass atrium toward a woman standing beside a teal Truly task chair." },
+    { time: 230 / 24, start: 150 / 24, key: "chair", title: "Truly task chair", alt: "A woman in a burgundy jacket walks around a teal OM Seating Truly task chair and sits down." },
+    { time: 600 / 24, start: 400 / 24, key: "office", title: "The tech office", alt: "The camera moves past felt partitions into an open office with a teal Truly task chair, felt ceiling baffles, an acoustic cloud, felt wall panels, lounge seating, workstations and two phone booths." },
+    { time: 767 / 24, start: 680 / 24, key: "logo", title: "Cal Ergonomics", alt: "The Cal Ergonomics logo fades in over the furnished office." }
   ],
-  // Match the original camera time used to render the extended standing shot.
-  sourceTime(frame) {
-    if (frame <= 94) return frame / this.fps;
-    if (frame >= 168) return (frame - 48) / this.fps;
-    const elapsed = frame - 94;
-    const rampFrames = 16;
-    const ramp = Math.min(elapsed, rampFrames);
-    const slowRate = 17 / 65;
-    const easedFrames = (ramp + (rampFrames / Math.PI) * Math.sin(Math.PI * ramp / rampFrames)) / 2;
-    return (94 + slowRate * elapsed + (1 - slowRate) * easedFrames) / this.fps;
-  },
-  stillEntranceAlt: 'A woman stands beside a turquoise task chair in the sunlit office.',
+  sourceTime(frame) { return frame / this.fps; },
+  stillEntranceAlt: 'A woman stands beside a teal Truly task chair in a sunlit timber-and-glass atrium.',
   indexAt(seconds) {
     const next = this.frames.findIndex((frame, i, frames) =>
       i > 0 && seconds < (frame.start ?? (frames[i - 1].time + frame.time) / 2));
@@ -30,13 +17,13 @@ const officeFilm = {
   },
   portrait: matchMedia('(max-width: 900px) and (orientation: portrait)'),
   still(key) {
-    return new URL(key + (this.portrait.matches ? '-phone.webp?v=truly2' : '.webp?v=truly2'), this.base).href;
+    return new URL(key + (this.portrait.matches ? '-phone.webp?v=flow1' : '.webp?v=flow1'), this.base).href;
   },
   get mp4() {
-    return new URL(this.portrait.matches ? 'office-phone.mp4?v=truly2' : 'office-4k.mp4?v=truly2', this.base).href;
+    return new URL(this.portrait.matches ? 'office-phone.mp4?v=flow1' : 'office-4k.mp4?v=flow1', this.base).href;
   },
   attach(video, onFailure, {widescreen = false, phone = null} = {}) {
-    const wideMP4 = new URL('office-4k.mp4?v=truly2', this.base).href;
+    const wideMP4 = new URL('office-4k.mp4?v=flow1', this.base).href;
     let generation = 0, timeout, resumeAt = null, resumePlaying = false;
     let fallback = false;
     function recover() {

@@ -6,17 +6,25 @@
   <meta name="theme-color" content="#f8f7f1">
   <meta name="description" content="View the OM Seating Truly chair from the front, side and rear, and plan a visit to the Cal Ergonomics showroom in Cupertino.">
   <title>Cupertino showroom · Cal Ergonomics</title>
-  <link rel="stylesheet" href="../homepage.css">
+  <link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../products/bundle.css?v=c90ece4e">
   <link rel="stylesheet" href="showroom.css?v=film4">
   <link rel="stylesheet" href="../site.css">
 </head>
 <body>
   <a class="skip" href="#showroom">Skip to the showroom</a>
-  <header class="showroom-header">
+  <header class="spaces-header lib-header">
     <a class="brand" href="../index.html">Cal <strong>Ergonomics</strong></a>
-    <nav aria-label="Main navigation">
-      <a href="../spaces/index.html">Business spaces</a>
-      <a href="../catalogue/index.html">Product catalogue</a><a href="../catalogue/index.html#truly/tour">3D model</a>
+    <button class="hdr-menu" type="button" aria-expanded="false" aria-controls="main-nav" data-menu>Menu</button>
+    <button class="hdr-board" type="button" data-open-board aria-label="Open project board, 0 items"><span class="hb-l">Project Board</span><span class="hb-s">Board</span> <b data-board-count>0</b></button>
+    <nav aria-label="Main navigation" id="main-nav">
+      <a href="../spaces/index.html">Spaces</a>
+      <a href="../products/sections/index.html">Product Catalog</a>
+      <a href="../products/index.html">Product Library</a>
+      <a href="../manufacturers/index.html">Manufacturers</a>
+      <a href="../catalogue/index.html#truly/tour">3D Studio</a>
+      <a href="../resources/index.html">Resources</a>
       <a href="index.html" aria-current="page">Showroom</a>
       <a href="../about/index.html">About</a>
     </nav>
@@ -93,5 +101,9 @@
       film.load();
     });
   </script>
+  <script src="../spaces/space-data.js?v=r3" defer></script>
+  <script src="../products/catalog-data.js?v=1" defer></script>
+  <script src="../spaces/project-board.js?v=r27" defer></script>
+  <script src="../products/site-nav.js?v=1" defer></script>
 </body>
 </html>

@@ -256,3 +256,35 @@
 .board-toast button{margin-left:.6rem;border:1px solid currentColor;background:transparent;color:inherit;border-radius:1rem;padding:.2rem .7rem;font:inherit;min-height:32px}
 @media(max-width:560px){.board-cfg ul{columns:1}.board-summary{margin:.4rem 1rem 0}}
 .board-toast[data-show]{pointer-events:auto}
+.board-mail-note{margin:.4rem 0 0;padding:0 1.4rem;font-size:.82rem;color:#3d4a40}
+dialog.board{width:min(60rem,calc(100vw - 2rem))}
+.board .board-head{position:sticky;top:0;z-index:3;background:#f8f7f1;border-bottom:1px solid #e3e6df}
+@media(max-width:600px){dialog.board{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}.board .board-head{padding-top:max(1rem,env(safe-area-inset-top))}}
+/* board: one primary action, exports grouped, actions stay in reach (Astra ref2 P1.5) */
+.board-actions{position:sticky;bottom:0;z-index:2;background:#fbfaf5;border-top:1px solid #dfe4da;align-items:center;padding:.75rem 1.4rem}
+.board-more{position:relative}
+.board-more>summary{list-style:none;cursor:pointer;border:1px solid #b9c4b9;background:#fff;border-radius:2rem;min-height:44px;display:flex;align-items:center;padding:.45rem 1rem;font-size:.88rem;color:#19392d}
+.board-more>summary::-webkit-details-marker{display:none}
+.board-more>summary::after{content:"";width:.45rem;height:.45rem;border:solid #19392d;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-2px);margin-left:.55rem}
+.board-more[open]>summary::after{transform:rotate(-135deg) translateY(-1px)}
+.board-menu{position:absolute;bottom:calc(100% + .4rem);left:0;display:grid;min-width:13rem;background:#fff;border:1px solid #c5cec3;border-radius:.7rem;box-shadow:0 10px 30px #0b18112b;padding:.35rem}
+.board-menu button{border:0!important;border-radius:.45rem!important;text-align:left;min-height:44px!important;justify-content:flex-start}
+.board-menu button:hover,.board-menu button:focus-visible{background:#eef2ec}
+.board-actions .board-clear{margin-left:auto;border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;color:#5b6b60}
+.board-actions .board-primary,.board-actions>button{min-height:44px}
+.board-remove{width:44px;height:44px;border-radius:.5rem}
+.board-remove:hover{background:#eef2ec}
+@media (max-width:600px){ .board-qty button{width:44px;height:44px} .board-qty input{height:44px} .board-actions{padding:.6rem .9rem calc(.6rem + env(safe-area-inset-bottom));gap:.45rem} .board-actions .board-primary{flex:1 1 100%} .board-more{flex:1}.board-more>summary{justify-content:center} }
+.board-kind{display:block;font:400 .8rem/1.4 inherit;font-weight:400;color:#5b6b60;margin-top:.1rem}.board-kind.done{color:#2f6b4f}.board-kind a{color:inherit}
+/* board lines: maker · family, then the model, kind, price; notes on demand (Astra ref4 P1.4) */
+.board-note-d>summary{cursor:pointer;font-size:.82rem;color:#19392d;text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center;list-style:none}
+.board-note-d>summary::-webkit-details-marker{display:none}
+.board-note-d .board-note{margin-top:.3rem;width:100%}
+.board-head-line{margin:0}
+@media (max-width:600px){ .board-row{grid-template-columns:3rem 1fr;row-gap:.3rem} .board-qty{grid-column:2;justify-self:start} .board-info h4{font-size:.95rem} }
+.board .board-off{display:none!important}.board-review{margin-top:.6rem}.board-review h3{font-size:1.15rem;margin:0 0 .3rem}.board-review h3:focus{outline:none}.board-review-to{margin:0 0 .5rem;font-size:.88rem;color:#44554b}.board-review textarea{width:100%;box-sizing:border-box;min-height:14rem;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#1f2a24;background:#fbfbf8;border:1px solid #c5cec3;border-radius:.4rem;padding:.6rem;resize:vertical}.board-review-act{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.board-review-act button{min-height:44px}.board-ready{margin:.15rem 0 .3rem;font-size:.88rem;color:#44554b}
+.board .board-review{padding:0 1.4rem 1rem;margin:0}@media (max-width:640px){.board .board-review{padding:0 1rem 1rem}}
+.board-review-sum{margin:.2rem 0 .4rem;font-weight:600}.board-review-list{list-style:none;padding:0;margin:0 0 .6rem;border-top:1px solid #d8ddd5}.board-review-list li{display:grid;grid-template-columns:2.6rem 1fr;gap:.4rem;padding:.55rem 0;border-bottom:1px solid #d8ddd5}.board-review-list b{font-variant-numeric:tabular-nums}.board-review-list span{display:grid;gap:.1rem}.board-review-list small{color:#4a564d;font-size:.8rem}.board-review-list em{font-style:normal;font-size:.82rem;color:#7a5a00}.board-review-list em.ok{color:#2f6b45}.board-email>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}.board-email textarea{min-height:min(60vh,26rem)}
+.board-review-long{font-size:.85rem;color:#44554b;margin:0 0 .4rem}
+.board .board-review-long{margin:.4rem 0 0;padding:.55rem .7rem;border-left:3px solid #b8860b;background:#fff8e6;font-size:.85rem;color:#3d3a2c}
+.board .board-review-act .board-review-long{flex-basis:100%;margin:0 0 .1rem}

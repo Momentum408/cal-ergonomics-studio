@@ -1,0 +1,4 @@
+# Staging copy: pages carry noindex. At launch, allow crawling and list the production sitemap.
+User-agent: *
+Allow: /
+Sitemap: https://momentum408.github.io/cal-ergonomics-studio/sitemap.xml

@@ -8,7 +8,7 @@ officeTemplate.innerHTML = `<section class="journey" aria-labelledby="chapter-ti
     <div class="stage-heading"><h2 class="scene-title" id="chapter-title"><span>Corporate &amp; Technology</span></h2><a class="skip-film" href="#furniture">View furniture ↓</a></div>
     <div class="screen">
       <canvas class="film-ambient" width="128" height="4" aria-hidden="true"></canvas>
-      <img id="still" src="${officeFilm.still('entrance')}" alt="“Comfort, engineered for performance.” appears over the sunlit glass atrium, then dissolves into particles.">
+      <img id="still" src="${officeFilm.still('entrance')}" alt="The camera glides through a sunlit timber-and-glass atrium toward a woman standing beside a teal Truly task chair.">
       <video id="film" muted playsinline preload="none" aria-hidden="true"></video>
       <div class="film-actions" hidden><button type="button" class="film-restart" aria-controls="film" aria-label="Play from beginning" title="Play from beginning"></button></div>
     </div>
