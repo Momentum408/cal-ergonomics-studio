@@ -123,6 +123,9 @@ class Media:
             os.makedirs(os.path.dirname(d), exist_ok=True)
             if os.path.exists(s) and (not os.path.exists(d) or os.path.getsize(d) != os.path.getsize(s)):
                 shutil.copyfile(s, d)
+            z = os.path.join(os.path.dirname(self.src.rstrip('/')), 'zoom', key + '.webp')
+            if os.path.exists(z) and not os.path.exists(d[:-5] + '-z.webp'):
+                shutil.copyfile(z, d[:-5] + '-z.webp')
             for tw in THUMBS:
                 t = d[:-5] + f'-{tw}.webp'
                 if os.path.exists(d) and not os.path.exists(t):
@@ -580,7 +583,7 @@ def build(args):
             if f.get('_spec'):
                 with open(os.path.join(d, 'spec.json'), 'w', encoding='utf-8') as sj:
                     sj.write(f['_spec'])
-            fh.write(page.replace(' src="media/', ' src="../media/').replace(' srcset="media/', ' srcset="../media/').replace('w, media/', 'w, ../media/').replace(' data-full="media/', ' data-full="../media/'))
+            fh.write(page.replace(' src="media/', ' src="../media/').replace(' srcset="media/', ' srcset="../media/').replace('w, media/', 'w, ../media/').replace(' data-full="media/', ' data-full="../media/').replace(' data-zoom="media/', ' data-zoom="../media/'))
     with open(os.path.join(out_p, 'index.html'), 'w', encoding='utf-8') as fh:
         fh.write(library_page(fams))
     out_m = os.path.join(ROOT, 'manufacturers')
@@ -723,7 +726,9 @@ def media_list(f):
 def thumb_btn(m, i, group, alt_base):
     small = m['src'][:-5] + '-400.webp' if m['w'] > 440 else m['src']
     full = m['src']
-    return (f'<li><button type="button" class="thumb {m["kind"]}" data-i="{i}" data-group="{group}" data-full="{full}" '
+    zf = m['src'][:-5] + '-z.webp'
+    zoom = f' data-zoom="{zf}"' if os.path.exists(os.path.join(ROOT, 'products', zf)) else ''
+    return (f'<li><button type="button" class="thumb {m["kind"]}" data-i="{i}" data-group="{group}" data-full="{full}"{zoom} '
             f'data-w="{m["w"]}" data-h="{m["h"]}" data-kind="{m["kind"]}" data-label="{esc(m["label"])}" aria-label="Show {esc(m["label"])}">'
             f'<img src="{small}" alt="" width="{m["w"]}" height="{m["h"]}" loading="lazy" decoding="async"></button></li>')
 
@@ -962,7 +967,7 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=8" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=9" defer></script>\n')
 
 
 def om_models(f):

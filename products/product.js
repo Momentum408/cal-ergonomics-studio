@@ -91,7 +91,7 @@
       const Z = 2.6;
       mainBtn.addEventListener('pointerenter', () => {
         if (!current) return;
-        pane.style.backgroundImage = `url("${current.dataset.full}")`;
+        pane.style.backgroundImage = `url("${current.dataset.zoom || current.dataset.full}")`;
         stage.dataset.zooming = '';
       });
       mainBtn.addEventListener('pointerleave', () => { delete stage.dataset.zooming; });
@@ -134,7 +134,7 @@
     let list = [], idx = 0, zoom = false, px = 0.5, py = 0.5;
     const paint = () => {
       const t = list[idx];
-      img.src = t.dataset.full; img.alt = t.dataset.label;
+      img.src = t.dataset.zoom || t.dataset.full; img.alt = t.dataset.label;
       count.textContent = `${idx + 1} / ${list.length} · ${{setting: 'In a setting', swatch: 'Swatch'}[t.dataset.group] || 'Product'}`;
       cap.textContent = t.dataset.label;
       setZoom(false);
