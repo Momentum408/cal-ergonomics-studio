@@ -51,3 +51,14 @@ Search check (B6), top result: TY64a8 → Truly · OM5-EX → OM5 evolved · tas
 3. Production domain: switching SITE/STAGING in build.py, redirects from cal-ergonomics.com URLs, and DNS (Namecheap/Cloudflare) need Artur and the client.
 4. Analytics: choice of tool and consent approach (see analytics-events.md).
 5. Brand: orange vs green logo treatment in films is a client decision.
+
+## Astra review history
+| Round | Commit | Score | Verdict |
+|---|---|---|---|
+| 1 | 82cb722 | 76.2 | NOT YET |
+| 2 | deaf24c | 83.3 | NOT YET |
+| 3 | b21fc43 | 86.2 | NOT YET |
+| 4 | 107f39c | 88.0 | NOT YET |
+| 5 | 53a8f0b | 89.1 | NOT YET: approved for controlled client demos; launch blocked on inquiry backend, production domain and photos |
+
+Round 5 is the fifth review without SHIP, so the loop pauses for Artur's review (brief rule). Astra's next code-only list (target 92): comparison layout with 1/3/7 models, truthful resource types, board quote preview with clipboard fallback, structured "Why specify it", image-integrity checks, OM5 LCP under 2.5 s.
