@@ -151,7 +151,9 @@ const spaces = {
     film:{
       // One continuous Kling 4.0 take (lobby → reception → corridor → nurse
       // station, 30 s) plus a Kling 4.5 return to the lobby (15 s).
-      video:'../assets/healthcare-film.mp4?v=2', poster:'../assets/healthcare-room.webp?v=3', focusX:.6,
+      video:'../assets/healthcare-film.mp4?v=2',
+      // Phone portrait: its own 9:16 Kling fly-through (15 s take + 13 s continuation).
+      phoneVideo:'../assets/healthcare-film-phone.mp4?v=p1', phonePoster:'../assets/healthcare-film-phone.webp?v=p1', poster:'../assets/healthcare-room.webp?v=3', focusX:.6,
       // Phone framing follows the furniture: [film progress, focus x].
       focus:[[0,.72],[.18,.72],[.3,.5],[.42,.38],[.55,.36],[.72,.33],[.82,.4],[1,.5]],
       scroll:1000,
@@ -187,7 +189,9 @@ const spaces = {
     image:'../assets/labs-room.webp?v=3', occupied:'../assets/labs-room-people.webp?v=4', width:1920, height:1072,
     alt:'A full-width electronics lab: two rows of grey height-adjustable benches with shelves, test devices and power rails, black and orange lab stools, and blue-pedestal workstations by the windows. An orange lab stool at a grey height-adjustable bench with a monitor arm, overhead shelf with lab devices and LED light, and a row of workstations with blue drawer pedestals by the windows.',
     film:{
-      video:'../assets/labs-film.mp4?v=2', poster:'../assets/labs-room.webp?v=3', focusX:.6,
+      video:'../assets/labs-film.mp4?v=2',
+      // Phone portrait: its own 9:16 Kling fly-through (15 s take + 13 s continuation).
+      phoneVideo:'../assets/labs-film-phone.mp4?v=p1', phonePoster:'../assets/labs-film-phone.webp?v=p1', poster:'../assets/labs-room.webp?v=3', focusX:.6,
       focus:[[0,.66],[.1,.74],[.18,.8],[.28,.72],[.36,.64],[.45,.72],[.55,.78],[.62,.64],[.72,.64],[.85,.58],[1,.6]],
       scroll:860,
       beats:[
@@ -219,7 +223,9 @@ const spaces = {
     image:'../assets/education-room.webp?v=3', occupied:'../assets/education-room-people.webp?v=3', width:1920, height:1072,
     alt:'A full-width sunlit classroom with a mobile whiteboard, rows of mobile training tables and sage rocking chairs, a bookshelf, cart, acoustic wall panels, stacked chairs, folded nesting tables, a curved sage and rust lounge, swivel chairs and wood study tables by the windows.',
     film:{
-      video:'../assets/education-film.mp4?v=2', poster:'../assets/education-room.webp?v=3', focusX:.5,
+      video:'../assets/education-film.mp4?v=2',
+      // Phone portrait: its own 9:16 Kling fly-through (15 s take + 13 s continuation).
+      phoneVideo:'../assets/education-film-phone.mp4?v=p1', phonePoster:'../assets/education-film-phone.webp?v=p1', poster:'../assets/education-room.webp?v=3', focusX:.5,
       focus:[[0,.4],[.15,.35],[.3,.5],[.45,.55],[.55,.45],[.62,.4],[.72,.38],[.8,.4],[.86,.32],[.92,.72],[1,.5]],
       scroll:860,
       beats:[
