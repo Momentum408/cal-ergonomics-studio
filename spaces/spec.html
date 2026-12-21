@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7f1">
-  <title>Space spec sheet · Cal Ergonomics</title>
+  <title>Selection schedule · Cal Ergonomics</title>
   <link rel="stylesheet" href="../homepage.css">
   <link rel="stylesheet" href="spaces.css?v=mobile-gallery">
   <link rel="stylesheet" href="space-room.css?v=r2lite">
@@ -44,23 +44,26 @@
     .spec-status{font-size:.85rem;color:#3f5546;margin:.2rem 0 1rem}
     .nowrap{white-space:nowrap}
     .spec-print-foot{display:none}
+    .spec-only{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;color:#3f5546}
     body[data-board-dock] .board-fab{opacity:0;pointer-events:none;transform:translateY(1rem)}
     @media(max-width:700px){.spec{padding-bottom:5rem}.spec-schedule{display:block;overflow-x:auto}}
     @page{size:letter landscape;margin:12mm 12mm 14mm;@bottom-left{content:"Cal Ergonomics · (408) 253-0985 · support@omcal.com";font:8pt "DM Sans",sans-serif;color:#5b705f}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt "DM Sans",sans-serif;color:#5b705f}}
     @media print{
       .spaces-header,.spec-pick,.sr-card-actions,.board-fab,.board-toast,.spec-zone .sr-card-photo,.skip,.spec-status,#spec-zones{display:none!important}
-      .spec-schedule col.c-ref{width:6%}.spec-schedule col.c-zone{width:12%}.spec-schedule col.c-item{width:12%}.spec-schedule col.c-maker{width:10%}.spec-schedule col.c-opt{width:24%}.spec-schedule col.c-sel{width:14%}.spec-schedule col.c-qty{width:6%}.spec-schedule col.c-note{width:16%}
+      .spec-schedule col.c-ref{width:6%}.spec-schedule col.c-zone{width:10%}.spec-schedule col.c-item{width:12%}.spec-schedule col.c-maker{width:10%}.spec-schedule col.c-opt{width:21%}.spec-schedule col.c-sel{width:13%}.spec-schedule col.c-qty{width:5%}.spec-schedule col.c-note{width:23%}
+      .spec-schedule select.empty{visibility:hidden}
+      body[data-print-selected] .spec-schedule tr[data-ref]:not([data-picked]){display:none}
       .spec-schedule select{border:0;padding:0;background:transparent;appearance:none;-webkit-appearance:none;max-width:none}
       .spec-schedule input::placeholder,.spec-project input::placeholder{color:transparent}
       .spec-project input{border-bottom:1px solid #c5cec3!important;min-height:1.3em}
-      .spec-schedule{font-size:9.5pt;color:#13261d}
+      .spec-schedule{font-size:10.5pt;color:#13261d}
       .spec-schedule td small{color:#3f5546}
       .spec-schedule td.notes input{min-width:0}
       .spec-project{grid-template-columns:repeat(4,1fr)}
       .spec-hero{aspect-ratio:1920/300;max-height:34mm;margin-bottom:4mm}
       .spec-top{margin:0 0 4mm}
       .spec h1{font-size:24pt}
-      .spec-schedule{font-size:9pt;border-radius:0}
+      .spec-schedule{font-size:10.5pt;border-radius:0}
       .spec-schedule thead{display:table-header-group}
       .spec-schedule tr{break-inside:avoid}
       .spec-schedule a{text-decoration:none}
@@ -94,7 +97,7 @@
   <main id="spec" class="spec">
     <div class="spec-top">
       <div>
-        <p class="kicker">Space spec sheet</p>
+        <p class="kicker">Selection schedule</p>
         <h1 id="spec-title">Space</h1>
         <p class="spec-lede" id="spec-lede"></p>
       </div>
@@ -103,6 +106,7 @@
         <select id="spec-space"></select>
         <button type="button" id="spec-all" class="primary" title="Adds your selected product for each item, or the first option where none is selected. Swap or remove options on the board.">Start a board from this room</button>
         <button type="button" id="spec-print">Print / save PDF</button>
+        <label class="spec-only"><input type="checkbox" id="spec-only"> Print selected rows only</label>
         <a id="spec-room" href="#">Walk through the room</a>
       </div>
     </div>
@@ -129,12 +133,17 @@
     let slug = spaces[params.get('space')] ? params.get('space') : 'healthcare';
     const picker = document.getElementById('spec-space');
     for (const [key, space] of Object.entries(spaces)) picker.add(new Option(space.name, key));
+    // Running print header: project name (when entered) and the room's schedule title.
+    function pageStyle() {
+      const project = (document.querySelector('#spec-project [name="project"]').value || '').replace(/["\\]/g, '');
+      const title = `${spaces[slug].name.replace(/"/g, '')} selection schedule`;
+      document.getElementById('spec-page-style').textContent = `@page{@top-left{content:"${project ? project + ' · ' : ''}${title}";font:8pt "DM Sans",sans-serif;color:#5b705f}@top-right{content:"Preliminary · for planning";font:8pt "DM Sans",sans-serif;color:#5b705f}}`;
+    }
     function render() {
       const space = spaces[slug];
       picker.value = slug;
-      document.title = `${space.name} spec sheet · Cal Ergonomics`;
+      document.title = `${space.name} selection schedule · Cal Ergonomics`;
       document.getElementById('spec-title').textContent = `${space.name} furniture selection schedule`;
-      document.getElementById('spec-page-style').textContent = `@page{@top-left{content:"${space.name.replace(/"/g, '')} selection schedule";font:8pt "DM Sans",sans-serif;color:#5b705f}@top-right{content:"Preliminary · for planning";font:8pt "DM Sans",sans-serif;color:#5b705f}}`;
       const revised = space.revised ? new Date(space.revised + 'T12:00:00').toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'}) : '';
       document.getElementById('spec-lede').innerHTML = `Preliminary product schedule for planning purposes. Final specifications are confirmed with your Cal Ergonomics representative.<span class="spec-meta" style="display:block">${revised ? `Content revised ${revised} · ` : ''}Cal Ergonomics, 21730 Stevens Creek Blvd, Cupertino · <span class="nowrap">(408) 253-0985</span></span>`;
       document.getElementById('spec-source').href = space.source;
@@ -154,6 +163,7 @@
         <tbody>${space.groups.map((g, i) => { const ref = `${code}-${String(i + 1).padStart(2, '0')}`, row = saved[ref] || {}; return `<tr data-ref="${ref}"><td class="ref">${ref}</td><td>${esc(g.zone)}</td><td>${esc(g.label)}</td><td>${esc(g.maker)}</td><td>${g.products.map(option).join('')}${g.related ? `<small class="rel">Related: ${g.related.products.map(id => esc(products[id].name)).join(', ')}</small>` : ''}</td><td class="sel"><select data-k="sel" aria-label="Selected product for ${ref}"><option value="">To be selected</option>${g.products.concat(g.related ? g.related.products : []).map(id => `<option value="${id}" ${row.sel === id ? 'selected' : ''}>${esc(products[id].name)}</option>`).join('')}</select></td><td class="qty"><input inputmode="numeric" aria-label="Quantity for ${ref}" placeholder="—" data-k="qty" value="${esc(row.qty || '')}"></td><td class="notes"><input aria-label="Notes for ${ref}" placeholder="—" data-k="note" value="${esc(row.note || '')}"></td></tr>`; }).join('')}</tbody>`;
       const form = document.getElementById('spec-project');
       for (const input of form.elements) input.value = saved._project?.[input.name] || '';
+      pageStyle();
       const zones = new Map();
       for (const group of space.groups) {
         if (!zones.has(group.zone)) zones.set(group.zone, []);
@@ -195,7 +205,19 @@
     };
     document.addEventListener('change', event => { if (event.target.closest('#spec-schedule')) store(); });
     document.addEventListener('input', event => { if (event.target.closest('#spec-project,#spec-schedule')) store(); });
-    document.getElementById('spec-print').addEventListener('click', () => print());
+    // Before printing: hide unselected pickers, and optionally rows with nothing selected or entered.
+    const only = document.getElementById('spec-only');
+    const mark = () => {
+      for (const row of document.querySelectorAll('#spec-schedule tr[data-ref]')) {
+        const sel = row.querySelector('[data-k="sel"]');
+        sel.classList.toggle('empty', !sel.value);
+        row.toggleAttribute('data-picked', !!(sel.value || row.querySelector('[data-k="qty"]').value || row.querySelector('[data-k="note"]').value));
+      }
+      document.body.toggleAttribute('data-print-selected', only.checked && !!document.querySelector('#spec-schedule tr[data-picked]'));
+      pageStyle();
+    };
+    addEventListener('beforeprint', mark);
+    document.getElementById('spec-print').addEventListener('click', () => { mark(); print(); });
     // The floating board button steps aside while the schedule is on screen.
     const dock = new IntersectionObserver(entries => document.body.toggleAttribute('data-board-dock', entries.some(e => e.isIntersecting)));
     dock.observe(document.getElementById('spec-schedule'));
