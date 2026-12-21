@@ -7,7 +7,7 @@
   <title>Selection schedule · Cal Ergonomics</title>
   <link rel="stylesheet" href="../homepage.css">
   <link rel="stylesheet" href="spaces.css?v=mobile-gallery">
-  <link rel="stylesheet" href="space-room.css?v=r9">
+  <link rel="stylesheet" href="space-room.css?v=c2r9">
   <style>
     .spec{max-width:86rem;margin:auto;padding:0 var(--pad) 4rem}
     .spec-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;margin:clamp(1.6rem,4vw,3rem) 0 1.2rem}
@@ -85,6 +85,17 @@
       .spec-note{margin-top:4mm;padding:3mm 4mm;font-size:9pt}
       .spec-print-foot{margin-top:3mm}
       .board,.sr-drawer{display:none!important}
+      /* Short schedules (up to 8 rows) print on a single landscape page. */
+      body[data-short] .spec-hero{display:none}
+      body[data-short] .spec h1{font-size:19pt}
+      body[data-short] .spec-lede{font-size:9pt;margin-top:1mm}
+      body[data-short] .spec-project{padding:2mm 3mm;margin-bottom:2mm}
+      body[data-short] .spec-schedule th,body[data-short] .spec-schedule td{padding:1.1mm 2mm}
+      body[data-short] .spec-note{margin-top:2mm;padding:2mm 3mm;font-size:8pt}
+      body[data-short] .spec-print-foot{display:none}
+      body[data-short] .spec-lede{max-width:none}
+      body[data-short] .spec-schedule caption{padding:0 0 1mm}
+      body[data-short] .spec-schedule th,body[data-short] .spec-schedule td{padding:.9mm 2mm}
     }
   </style>
   <style id="spec-page-style"></style>
@@ -128,7 +139,7 @@
     <p class="spec-note">Cal Ergonomics represents these manufacturers across Northern California and Nevada. Products and descriptions come from <a id="spec-source" href="https://cal-ergonomics.com/">cal-ergonomics.com</a>. Ratings, finishes, quantities, pricing and lead times vary by configuration; your rep confirms them with each manufacturer before you specify. <a href="https://cal-ergonomics.com/start-a-project/">Start a project ↗</a></p>
     <p class="spec-print-foot">Product details and photos for every option are on the online version of this schedule. Cal Ergonomics · 21730 Stevens Creek Blvd, Suite 103, Cupertino CA 95014 · <span class="nowrap">(408) 253-0985</span> · support@omcal.com</p>
   </main>
-  <script src="space-data.js?v=r4"></script>
+  <script src="space-data.js?v=c3"></script>
   <script src="project-board.js?v=r9"></script>
   <script>
   (() => {
@@ -169,6 +180,7 @@
       const form = document.getElementById('spec-project');
       for (const input of form.elements) input.value = saved._project?.[input.name] || '';
       pageStyle();
+      document.body.toggleAttribute('data-short', space.groups.length <= 8);
       const zones = new Map();
       for (const group of space.groups) {
         if (!zones.has(group.zone)) zones.set(group.zone, []);

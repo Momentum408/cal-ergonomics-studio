@@ -21,8 +21,8 @@
     titleEnd: 5,
     frames: [
       { time: 0, start: 0, key: 'entrance', title: officeFilm.frames[0].title, alt: officeFilm.frames[0].alt },
-      { time: 6, start: 6, key: 'chair', title: 'Taking a seat', alt: officeFilm.frames[1].alt },
-      { time: 8.5, start: 6.5, key: 'details', title: 'Chair details', alt: officeFilm.frames[2].alt },
+      { time: 6, start: 6, key: 'chair', title: 'Truly task chair', alt: officeFilm.frames[1].alt },
+      { time: 8.5, start: 6.5, key: 'details', title: 'Truly by OM Seating', alt: officeFilm.frames[2].alt },
       { time: 12.5, start: 265 / 24, key: 'desk', title: 'At the workstation', alt: officeFilm.frames[3].alt },
       { time: 15, start: 338 / 24, key: 'delivery', title: 'Office delivery', alt: officeFilm.frames[4].alt },
       { time: 16.2, start: 386 / 24, key: 'office', title: 'The tech office', alt: officeFilm.frames[5].alt },

@@ -4,8 +4,8 @@ const officeFilm = {
   duration: 769 / 24,
   frames: [
     { time: 0 / 24, start: 0 / 24, key: "entrance", title: "Comfort, engineered for performance.", alt: "“Comfort, engineered for performance.” appears over the sunlit glass atrium, then dissolves into particles." },
-    { time: 203 / 24, start: 80 / 24, key: "chair", title: "Taking a seat", alt: "A woman in a red jacket lowers herself into a teal Truly task chair beside a long table." },
-    { time: 268 / 24, start: 214 / 24, key: "details", title: "Chair details", alt: "Labels point to the slotted backrest, padded armrests, upholstered seat and five-star caster base." },
+    { time: 203 / 24, start: 80 / 24, key: "chair", title: "Truly task chair", alt: "A woman in a red jacket lowers herself into a teal Truly task chair beside a long table." },
+    { time: 268 / 24, start: 214 / 24, key: "details", title: "Truly by OM Seating", alt: "Labels point to the slotted backrest, padded armrests, upholstered seat and five-star caster base." },
     { time: 384 / 24, start: 290 / 24, key: "desk", title: "At the workstation", alt: "A woman in a turquoise chair faces a monitor displaying a sunlit office building." },
     { time: 446 / 24, start: 434 / 24, key: "delivery", title: "Office delivery", alt: "A white Cal Ergonomics delivery truck travels along a tree-lined road." },
     { time: 639 / 24, start: 506 / 24, key: "office", title: "The tech office", alt: "A teal OM Seating Truly task chair in an open office with felt ceiling baffles, an acoustic cloud, felt wall panels, lounge seating, workstations and two phone booths." },
