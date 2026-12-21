@@ -249,8 +249,6 @@ const spaces = {
       {id:'side', zone:'Libraries & student commons', label:'Side chairs', smooth:true, maker:'OM Seating', pm:[1580,950], at:[1440,930], polys:[[1564,667,1554,672,1596,832,1553,1023,1553,1071,1597,894,1683,949,1682,1019,1694,1032,1710,1028,1745,884,1736,814,1701,732,1586,687]], products:['tibidi'], related:{title:'Task & guest alternative', products:['yes']}}
     ]
   },
-  // Spaces below have products and copy but no scene yet. The pipeline
-  // (docs/SPACE-PIPELINE.md, step 2) produces their photo, film and hotspots.
   corporate: {
     name:'Corporate & Technology', short:'office', source:`${SITE}/corporate/`, revised:'2026-12-21', code:'CT',
     image:'../office-surface/office.webp?v=acoustic', alt:'A furnished tech office with lounge seating, a round table, panel cubicles, teal Truly chairs, two privacy booths and a felt acoustic ceiling.',
@@ -268,35 +266,109 @@ const spaces = {
     ]
   },
   esd: {
-    name:'Electronics & ESD', short:'ESD lab', source:`${SITE}/esd/`, scene:'labs',
+    name:'Electronics & ESD', short:'ESD lab', source:`${SITE}/esd/`,
+    guide:'Planning considerations for ESD-safe benches, grounded seating, instrument power and lighting at the bench.',
+    revised:'2026-12-21', code:'ES',
+    drawerNote:'Confirm ESD provisions (worksurface, grounding points, seating), equipment loads and electrical requirements for the selected configuration with your Cal Ergonomics rep.',
     headline:'Protect what you can’t <em>see.</em>',
     blurb:'Workstations and seating that control static around sensitive electronics.',
-    groups:[
-      {zone:'Laboratories & R&D', label:'ESD workstations', maker:'Erfi', products:['erfi-connect','erfi-six','erfi-abz']},
-      {zone:'Electronics manufacturing', label:'Test & analysis', maker:'Erfi', products:['erfi-test']},
-      {zone:'Technical workstations', label:'ESD seating', maker:'OM Seating', products:['pac-lab-stools','werksy']}
+    image:'../assets/esd-room.webp?v=1', occupied:'../assets/esd-room-people.webp?v=1', width:1920, height:1072,
+    alt:'An electronics assembly lab with rows of grey ESD workbenches with black device rails and orange outlets, dual monitors on arms and overhead task lights, grey lab stools with chrome foot rings, a corner workstation and test cabinet by the windows, teal and grey felt ceiling baffles and felt wall panels.',
+    film:{
+      // Kling 4.5 first-frame-only fly-through (15 s take + 13 s continuation), camera-only.
+      video:'../assets/esd-film.mp4?v=1',
+      phoneVideo:'../assets/esd-film-phone.mp4?v=1', phonePoster:'../assets/esd-film-phone.webp?v=1', poster:'../assets/esd-room.webp?v=1', focusX:0.45,
+      focus:[[0,0.45],[1,0.45]],
+      scroll:860,
+      beats:[
+        {at:0, title:'Protect what you can\u2019t see.', text:'An electronics lab, furnished by Cal Ergonomics.'},
+        {at:.08, title:'ESD assembly benches', text:'Erfi elneos benches with device rails, monitor arms and task lighting, sized for each technician.', cta:'Explore ESD benches', spot:'bench'},
+        {at:.28, title:'Grounded seating', text:'OM Seating lab stools with foot rings keep technicians comfortable at bench height.', cta:'Explore lab seating', spot:'stool'},
+        {at:.8, title:'Plan your ESD lab', text:'Explore the benches, compare product options and save selections to your project board.', cta:'Compare lab furniture'}
+      ]
+    },
+    hotspots:[
+      {id:'bench', zone:'ESD assembly benches', label:'ESD workbenches', maker:'Erfi', pm:[300,760], polys:[[100,640,720,640,722,780,470,790,480,940,230,950,105,905]], products:['erfi-connect'], related:{title:'Related workstations', products:['erfi-abz']}},
+      {id:'rail', zone:'ESD assembly benches', label:'Device rails & instruments', maker:'Erfi', pm:[560,560], polys:[[100,585,525,545,525,600,110,700],[535,532,705,520,705,588,535,600],[1612,525,1800,540,1800,606,1612,592]], products:['erfi-six'], related:{title:'Power at the bench', products:['lc-power','ls-power']}},
+      {id:'arms', zone:'ESD assembly benches', label:'Monitor arms', maker:'Lone Star Ergo', pm:[250,470], polys:[[310,345,550,365,550,495,335,555,285,555,240,470,125,415,140,400,235,440,310,420],[545,395,735,395,738,520,545,520]], products:['ls-arms'], related:{title:'Related at the bench', products:['ls-cables','ls-power']}},
+      {id:'lights', zone:'ESD assembly benches', label:'Task lighting', maker:'LightCorp', pm:[380,240], polys:[[305,210,630,295,625,322,300,235],[635,318,852,378,850,394,635,340]], products:['lc-lighting'], related:{title:'Coordinate with', products:['lc-accessories']}},
+      {id:'stool', zone:'ESD assembly benches', label:'ESD lab stools', maker:'OM Seating', pm:[700,900], smooth:true, polys:[[722,598,795,595,796,780,770,815,690,840,690,945,780,960,840,1045,820,1062,690,1030,560,1062,540,1050,600,1005,565,975,665,935,655,840,540,810,540,780,720,770],[850,555,890,552,898,690,925,830,910,860,738,860,735,820,830,800,830,700,790,690,790,660,840,655],[920,535,950,532,955,640,970,750,950,768,890,765,880,700,880,640,912,630]], products:['pac-lab-stools'], related:{title:'Other technical seating', products:['werksy']}},
+      {id:'test', zone:'Test & R&D', label:'Test & analysis systems', maker:'Erfi', pm:[1530,560], polys:[[1435,360,1625,356,1632,780,1440,776]], products:['erfi-test']},
+      {id:'abz', zone:'Test & R&D', label:'R&D workstations', maker:'Erfi', pm:[1720,800], polys:[[1470,450,1800,450,1832,915,1592,915,1470,612],[1180,560,1430,575,1430,700,1185,700]], products:['erfi-abz'], related:{title:'Related benches', products:['erfi-connect']}},
+      {id:'werksy', zone:'Test & R&D', label:'Task stools', maker:'OM Seating', pm:[1300,640], smooth:true, polys:[[1288,561,1276,582,1262,582,1273,618,1312,639,1310,677,1291,699,1288,714,1296,714,1301,697,1315,698,1319,689,1348,700,1349,713,1357,715,1358,688,1319,677,1316,639,1321,634,1345,638,1337,635,1337,629,1353,619,1359,586,1350,561],[1409,604,1420,700,1471,721,1470,792,1414,852,1427,861,1440,832,1466,815,1480,829,1491,817,1525,842,1518,860,1532,867,1535,843,1515,815,1545,819,1552,843,1562,836,1559,819,1484,792,1481,732,1496,737,1492,719,1562,709,1510,683,1522,652,1480,650,1478,632,1453,631,1435,606]], products:['werksy'], related:{title:'ESD alternative', products:['pac-lab-stools']}},
+      {id:'baffles', zone:'Acoustics', label:'Ceiling baffles', maker:'MergeWorks', pm:[700,90], polys:[[175,0,960,0,985,262,640,262,300,100,175,60]], products:['mw-baffles'], related:{title:'Coordinate with', products:['mw-wall']}},
+      {id:'wall', zone:'Acoustics', label:'Acoustic wall panels', maker:'MergeWorks', pm:[1700,250], polys:[[1530,232,1640,190,1840,85,1840,410,1640,420,1640,300,1530,300]], products:['mw-wall']}
     ]
   },
   government: {
     name:'Government', short:'civic office', source:`${SITE}/government/`,
+    guide:'Planning considerations for public counters, durable open-office workstations, conference rooms and ADA wayfinding.',
+    revised:'2026-12-21', code:'GV',
+    drawerNote:'The office is illustrative and shows typical applications. Confirm contract vehicles, finishes, ADA requirements and lead times with your Cal Ergonomics rep.',
     headline:'Functional government <em>spaces.</em>',
     blurb:'Durable, ergonomic furniture for federal, state and municipal facilities.',
-    groups:[
-      {zone:'Open offices', label:'Workstations', maker:'Sunline', products:['sun-signature','sun-glass']},
-      {zone:'Open offices', label:'Task seating', maker:'OM Seating', products:['truly','affirm','pt-247']},
-      {zone:'Conference rooms', label:'Conference tables', maker:'SurfaceWorks', products:['sw-rapport','si-meeting']},
-      {zone:'Lobbies & public counters', label:'Wayfinding & recognition', maker:'People Signs', products:['ps-wayfinding','ps-recognition','ps-branding']}
+    image:'../assets/government-room.webp?v=1', occupied:'../assets/government-room-people.webp?v=1', width:1920, height:1072,
+    alt:'A municipal office with grey lobby benches, a wood public service counter, a recognition wall of framed portraits, panel workstations with glass toppers and black task chairs, a glass-walled conference room, navy and gold felt wall panels and felt ceiling baffles.',
+    film:{
+      // Kling 4.5 first-frame-only fly-through (15 s take + 13 s continuation), camera-only.
+      video:'../assets/government-film.mp4?v=1',
+      phoneVideo:'../assets/government-film-phone.mp4?v=1', phonePoster:'../assets/government-film-phone.webp?v=1', poster:'../assets/government-room.webp?v=1', focusX:0.5,
+      focus:[[0,0.5],[1,0.5]],
+      scroll:860,
+      beats:[
+        {at:0, title:'Functional government spaces.', text:'A civic office, furnished by Cal Ergonomics.'},
+        {at:.06, title:'Lobbies & public counters', text:'Durable benches, recognition walls and ADA wayfinding for the people you serve.', cta:'Explore lobby furniture', spot:'bench'},
+        {at:.26, title:'Open offices', text:'Sunline panel workstations with OM Seating task chairs for long shifts.', cta:'Explore workstations', spot:'panel'},
+        {at:.56, title:'Conference rooms', text:'Sunline glass walls enclose meeting rooms around SurfaceWorks conference tables.', cta:'Explore conference furniture', spot:'conf'},
+        {at:.86, title:'Plan your civic space', text:'Explore the furniture, compare product options and save selections to your project board.', cta:'Compare furniture options'}
+      ]
+    },
+    hotspots:[
+      {id:'bench', zone:'Lobbies & public counters', label:'Lobby benches', maker:'Flexxform', pm:[450,900], polys:[[0,770,300,770,300,900,170,990,0,1000],[400,830,515,775,748,775,748,905,700,930,700,1050,585,1050,585,1072,200,1072,200,1000,400,975]], products:['ff-benches'], related:{title:'Related lobby seating', products:['ff-lounge','ff-modular']}},
+      {id:'recog', zone:'Lobbies & public counters', label:'Recognition wall', maker:'People Signs', pm:[270,480], polys:[[140,255,400,320,400,660,145,730]], products:['ps-recognition'], related:{title:'Coordinate with', products:['ps-branding']}},
+      {id:'signs', zone:'Lobbies & public counters', label:'Wayfinding & ADA signs', maker:'People Signs', pm:[90,640], polys:[[72,438,112,438,112,482,72,482],[460,456,482,456,482,486,460,486]], products:['ps-wayfinding']},
+      {id:'panel', zone:'Open offices', label:'Panel workstations', maker:'Sunline', pm:[870,640], polys:[[505,492,1345,492,1345,590,1235,600,1230,700,960,775,800,750,800,740,615,715,505,700]], products:['sun-signature'], related:{title:'Coordinate with', products:['mw-desk']}},
+      {id:'chair', zone:'Open offices', label:'Task chairs', maker:'OM Seating', pm:[1150,640], smooth:true, polys:[[720,553,780,553,782,630,795,700,690,705,690,630,718,625],[1040,570,1095,570,1098,660,1110,745,995,750,1000,690,985,660,1035,655],[1180,557,1226,557,1228,640,1238,712,1130,712,1130,630,1175,630]], products:['affirm'], related:{title:'Other task seating', products:['pt-247','truly']}},
+      {id:'glass', zone:'Conference rooms', label:'Glass walls', maker:'Sunline', pm:[1480,400], polys:[[1410,205,1555,265,1920,150,1920,560,1760,545,1660,560,1555,640,1410,600]], products:['sun-glass']},
+      {id:'conf', zone:'Conference rooms', label:'Conference table', maker:'SurfaceWorks', pm:[1790,650], polys:[[1660,555,1920,555,1920,760,1660,720]], products:['sw-rapport'], related:{title:'Related tables', products:['si-meeting']}},
+      {id:'baffles', zone:'Acoustics', label:'Ceiling baffles', maker:'MergeWorks', pm:[300,90], polys:[[0,0,745,0,745,80,640,115,410,180,295,215,240,228,0,200]], products:['mw-baffles'], related:{title:'Coordinate with', products:['mw-wall']}},
+      {id:'wall', zone:'Acoustics', label:'Acoustic wall panels', maker:'MergeWorks', pm:[700,430], polys:[[530,375,878,375,878,495,530,495]], products:['mw-wall']}
     ]
   },
   publicspaces: {
     name:'Public spaces & hospitality', short:'lobby', source:`${SITE}/publicspaces/`,
+    guide:'Planning considerations for high-traffic lounge seating, café dining, meeting nooks and acoustics.',
+    revised:'2026-12-21', code:'PS',
+    drawerNote:'The lobby is illustrative and shows typical applications. Confirm upholstery durability, cleanability, finishes and lead times with your Cal Ergonomics rep.',
     headline:'Elevating spaces, exceptional <em>experiences.</em>',
     blurb:'Lobby, dining and meeting furniture built for high-traffic hospitality.',
-    groups:[
-      {zone:'Hotel lobby & lounge', label:'Lounge seating', maker:'Flexxform', products:['ff-lounge','ff-modular','ff-ottomans','ff-benches']},
-      {zone:'Restaurant & dining', label:'Dining tables', maker:'StudioWise', products:['stw-tables','sw-cafe','si-cafe']},
-      {zone:'Conference & meeting rooms', label:'Meeting seating', maker:'OM Seating', products:['lorien','ginny','tibidi']},
-      {zone:'Acoustics', label:'Acoustic panels', maker:'MergeWorks', products:['mw-wall','mw-baffles']}
+    image:'../assets/publicspaces-room.webp?v=1', occupied:'../assets/publicspaces-room-people.webp?v=1', width:1920, height:1072,
+    alt:'A sunlit hotel lobby lounge with a curved sage modular sofa with a coral stripe, rust and coral ottomans, oak drum tables, sage lounge chairs, café tables with sage stacking chairs by tall windows, a meeting nook with black mesh chairs, teal guest chairs, a sweeping run of colourful felt ceiling baffles and felt wall panels.',
+    film:{
+      // Kling 4.5 first-frame-only fly-through (15 s take + 13 s continuation), camera-only.
+      video:'../assets/publicspaces-film.mp4?v=1',
+      phoneVideo:'../assets/publicspaces-film-phone.mp4?v=1', phonePoster:'../assets/publicspaces-film-phone.webp?v=1', poster:'../assets/publicspaces-room.webp?v=1', focusX:0.5,
+      focus:[[0,0.5],[1,0.5]],
+      scroll:860,
+      beats:[
+        {at:0, title:'Elevating spaces, exceptional experiences.', text:'A hotel lobby, furnished by Cal Ergonomics.'},
+        {at:.06, title:'Lobby lounge', text:'Flexxform modular sofas, ottomans and lounge chairs in contract upholstery.', cta:'Explore lounge seating', spot:'sofa'},
+        {at:.38, title:'Lounge chairs & tables', text:'Flexxform lounge chairs and occasional tables for quieter seating areas.', cta:'Explore lounge chairs', spot:'lounge'},
+        {at:.62, title:'Caf\u00e9 & dining', text:'SurfaceWorks café tables with OM Seating stacking chairs by the windows.', cta:'Explore café furniture', spot:'cafe'},
+        {at:.88, title:'Plan your public space', text:'Explore the furniture, compare product options and save selections to your project board.', cta:'Compare furniture options'}
+      ]
+    },
+    hotspots:[
+      {id:'sofa', zone:'Hotel lobby & lounge', label:'Modular lounge', maker:'Flexxform', pm:[800,760], smooth:true, polys:[[1073,688,1046,668,943,659,916,615,716,634,567,698,565,797,619,790,641,809,667,804,677,787,737,796,743,917,840,929,910,801,1070,753]], products:['ff-modular'], related:{title:'Complementary seating', products:['ff-lounge','ff-benches']}},
+      {id:'ottoman', zone:'Hotel lobby & lounge', label:'Ottomans', maker:'Flexxform', pm:[1200,850], smooth:true, polys:[[563,725,544,728,496,754,465,759,422,784,415,804,415,883,427,907,450,913,552,913,552,809,563,801],[1101,779,1091,804,1090,867,1095,896,1107,911,1165,933,1193,935,1270,921,1293,904,1299,883,1299,811,1285,780,1208,761,1138,766],[1262,735,1310,724,1395,728,1422,760,1420,840,1380,868,1300,870,1298,800,1255,770],[1172,705,1200,693,1300,695,1318,712,1318,722,1262,728,1250,770,1172,765],[1155,626,1151,644,1151,669,1158,682,1171,685,1218,685,1227,680,1230,672,1230,638,1223,624,1207,620,1169,620]], products:['ff-ottomans']},
+      {id:'lounge', zone:'Hotel lobby & lounge', label:'Lounge chairs', maker:'Flexxform', pm:[1090,615], smooth:true, polys:[[898,566,995,566,995,610,1000,665,940,662,935,635,898,630],[1052,562,1048,567,1049,583,1035,584,1031,589,1030,665,1059,671,1147,671,1146,591,1142,586,1125,582,1124,564]], products:['ff-lounge']},
+      {id:'tables', zone:'Hotel lobby & lounge', label:'Occasional tables', maker:'Flexxform', pm:[1830,880], polys:[[554,808,554,962,565,978,601,988,654,989,706,980,740,962,738,798,691,788,620,788],[1764,798,1759,802,1759,940,1769,954,1784,962,1852,977,1860,891,1856,845,1864,834,1865,816,1847,812,1829,793],[945,625,1100,625,1100,690,945,690]], products:['ff-tables']},
+      {id:'cafe', zone:'Restaurant & dining', label:'Café tables', maker:'SurfaceWorks', pm:[260,720], polys:[[140,632,328,632,328,650,245,660,245,815,300,830,240,840,150,830,215,815,215,660,140,650],[425,598,520,598,520,612,470,616,470,730,500,742,430,742,455,730,455,616,425,612],[592,574,652,574,652,584,625,588,625,672,598,672,612,588,592,584]], products:['sw-cafe'], related:{title:'Dining alternatives', products:['stw-tables','si-cafe']}},
+      {id:'tibidi', zone:'Restaurant & dining', label:'Stacking chairs', maker:'OM Seating', pm:[70,900], smooth:true, polys:[[49,639,58,681,54,736,122,751,125,840,126,750,168,745,158,869,164,874,173,752,172,680,162,650,153,640],[268,606,355,604,358,690,372,800,355,800,345,700,270,700,265,690],[358,598,428,596,432,668,445,735,430,735,420,670,362,668],[528,572,590,572,592,640,605,690,590,690,580,640,532,640]], products:['tibidi']},
+      {id:'lorien', zone:'Meeting & arrivals', label:'Meeting chairs', maker:'OM Seating', pm:[1420,600], smooth:true, polys:[[1305,554,1319,596,1308,631,1342,645,1341,659,1302,671,1297,680,1310,690,1341,670,1342,681,1362,677,1364,692,1393,687,1401,699,1428,688,1460,688,1471,699,1469,683,1490,697,1496,682,1512,681,1512,646,1535,639,1535,555,1508,594,1478,584,1476,560,1429,559,1414,550,1373,552,1373,583,1334,593,1320,559]], products:['lorien'], related:{title:'Meeting tables', products:['si-meeting']}},
+      {id:'ginny', zone:'Meeting & arrivals', label:'Guest chairs', maker:'OM Seating', pm:[1760,640], smooth:true, polys:[[1668,698,1658,706,1653,749,1645,756,1644,874,1652,876,1659,793,1711,815,1707,918,1717,919,1726,806,1718,777,1722,745,1734,723,1755,722,1734,721,1734,707,1770,706],[1858,770,1920,760,1920,1010,1870,1005,1875,860,1860,840]], products:['ginny']},
+      {id:'baffles', zone:'Acoustics', label:'Ceiling baffles', maker:'MergeWorks', pm:[450,150], polys:[[0,0,610,0,820,270,1530,300,1530,345,820,345,560,300,430,250,100,100,0,95]], products:['mw-baffles'], related:{title:'Coordinate with', products:['mw-wall']}},
+      {id:'wall', zone:'Acoustics', label:'Acoustic wall panels', maker:'MergeWorks', pm:[760,440], polys:[[668,373,860,373,860,529,668,529],[950,373,1145,373,1145,529,950,529],[1233,373,1430,373,1430,529,1233,529]], products:['mw-wall']}
     ]
   }
 };

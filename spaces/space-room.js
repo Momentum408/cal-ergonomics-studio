@@ -115,7 +115,7 @@
     room.style.aspectRatio = `${W} / ${H}`;
     host.querySelector('[data-tool="spec"]').href = asset(`spec.html?space=${slug}`);
     host.querySelector('[data-tool="source"]').href = space.source;
-    host.querySelector('.sr-guide-title').textContent = `${space.name.split(/ [&/]/)[0]} space guide`;
+    host.querySelector('.sr-guide-title').textContent = `${space.name.split(/ [&/]/)[0].replace(/ spaces$/, '')} space guide`;
     if (space.guide) host.querySelector('.sr-guide-text').textContent = space.guide;
     for (const svg of [map, lines]) { svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none'); }
     map.innerHTML = space.hotspots.map(spot => `<a class="sr-hot" href="${catHref(spot) || '#'}" data-id="${spot.id}" aria-label="${esc(spot.label)} by ${esc(spot.maker)}: open in the product catalog"><title>${esc(spot.label)} · ${esc(spot.maker)}</title><path d="${pathAll(spot)}"/></a>`).join('');

@@ -22,6 +22,24 @@ const rooms = {
     "url": "#space-room",
     "text": "Explore the classroom",
     "alt": "Mobile tables and seating in a contemporary classroom."
+  },
+  "esd": {
+    "name": "Electronics & ESD",
+    "url": "#space-room",
+    "text": "Explore the ESD lab",
+    "alt": "ESD workbenches with device rails and lab stools in an electronics lab."
+  },
+  "government": {
+    "name": "Government",
+    "url": "#space-room",
+    "text": "Explore the civic office",
+    "alt": "Lobby benches, a public counter and panel workstations in a municipal office."
+  },
+  "publicspaces": {
+    "name": "Public spaces & hospitality",
+    "url": "#space-room",
+    "text": "Explore the lobby",
+    "alt": "A curved modular sofa, ottomans and café tables in a hotel lobby lounge."
   }
 };
 const hero = document.querySelector('#hero-image');
@@ -34,7 +52,7 @@ function choose(slug) {
   for (const button of roomButtons) button.setAttribute('aria-pressed', String(button.dataset.space === slug));
   hero.alt = room.alt;
   // Spaces with a Kling film open on its first frame (assets/<slug>-room.webp).
-  const filmed=['healthcare','labs','education'].includes(slug);
+  const filmed=slug!=='corporate';
   const base=slug==='corporate'?'tech-office-film-v19/entrance':'assets/'+slug+(filmed?'-room':'');
   hero.srcset = base+'-small.webp '+(slug==='corporate'?'1080w':'800w')+', '+base+'.webp '+(slug==='corporate'?'3840w':'1920w');
   document.querySelector('#phone-cover').srcset = base + (slug === 'corporate' ? '-small.webp' : '.webp');
