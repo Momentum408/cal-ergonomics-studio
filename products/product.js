@@ -138,6 +138,10 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.more-menu[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
 
   document.addEventListener('click', e => {
+    const mm = e.target.closest('[data-models-more]');
+    if (mm) { mm.previousElementSibling.classList.add('all'); mm.remove(); }
+  });
+  document.addEventListener('click', e => {
     const m = e.target.closest('[data-sw-more]');
     if (!m) return;
     m.previousElementSibling.querySelectorAll('.sw-x').forEach(li => li.classList.remove('sw-x'));

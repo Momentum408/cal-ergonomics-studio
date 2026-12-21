@@ -73,9 +73,18 @@
   cmpBtn?.addEventListener('click', () => {
     const on = cmpBtn.getAttribute('aria-pressed') !== 'true';
     cmpBtn.setAttribute('aria-pressed', String(on)); grid.classList.toggle('cmp-on', on);
-    cmpBtn.textContent = on ? 'Done comparing' : 'Compare products';
+    cmpBtn.textContent = on ? 'Done' : 'Compare';
     count.textContent = on ? 'Select up to 3 products to compare' : count.textContent;
     if (!on) setTimeout(() => apply(false), 0);
+  });
+  // sort
+  const sortSel = document.querySelector('[data-sort]');
+  const orig = cards.slice();
+  sortSel?.addEventListener('change', () => {
+    const v = sortSel.value, by = f => byId[f.dataset.id];
+    const list = v === 'az' ? cards.slice().sort((a, b) => by(a).name.localeCompare(by(b).name))
+      : v === 'maker' ? cards.slice().sort((a, b) => by(a).maker.localeCompare(by(b).maker) || by(a).name.localeCompare(by(b).name)) : orig;
+    list.forEach(c => grid.append(c));
   });
   readUrl();
   apply(false);

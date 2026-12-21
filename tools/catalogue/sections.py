@@ -41,7 +41,12 @@ IX_PICK = {'tables': 'sw-conference', 'desks': 'sw-height-adjustable', 'power': 
 
 def short_text(f):
     import re
-    for t in (f.get('summary'), f.get('choose'), f.get('need')):
+    ch = re.sub(r'^Choose\s+.{2,60}?\s+(?:for|when you want|when|if you need|to get|to)\s+(?:its\s+|their\s+)?', '', f.get('choose') or '')
+    ch = ch[:1].upper() + ch[1:] if ch != (f.get('choose') or '') else ''
+    if not ch and (f.get('choose') or '').startswith('Choose '):
+        ch = re.sub(r'^Choose\s+' + re.escape(f['maker']) + r'\s*|^Choose\s+', '', f['choose'])
+        ch = ch[:1].upper() + ch[1:]
+    for t in (ch, f.get('summary'), f.get('need')):
         t = re.sub(r'\s+', ' ', t or '').strip()
         m = re.match(r'(.{20,170}?[.!?])(\s|$)', t)
         if m:
@@ -83,7 +88,7 @@ def picker(current, by, esc):
     opts = ''.join(f'<option value="../{s}/index.html"{" selected" if s == current else ""}>{esc(t)} ({len(by[s])})</option>'
                    for s, t, _, _ in SECTIONS)
     opts3d = ''.join(f'<option value="../../../catalogue/index.html{"" if k == "chairs" else "?category=" + k}">{esc(t)}</option>' for k, t in CATALOGUE_3D)
-    return (f'<label class="sc-pick"><span>Catalogue</span><select data-sc-pick aria-label="Choose a product catalogue">'
+    return (f'<label class="sc-pick"><span class="vh">Catalogue</span><select data-sc-pick aria-label="Choose a product catalogue">'
             f'<optgroup label="Product sections">{opts}</optgroup><optgroup label="OM Seating 3D catalogue">{opts3d}</optgroup></select></label>')
 
 
@@ -123,7 +128,7 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset):
     return head(f'{title} catalogue · Cal Ergonomics', desc, 3) + f'''  <main id="main" class="sc">
     <section class="sc-journey" style="--n:{n}" aria-label="{esc(title)} catalogue" data-sc>
       <div class="sc-stage">
-        <div class="sc-bar">{picker(slug, by, esc)}<a class="sc-grid-link" href="#all">View grid</a></div>
+        <div class="sc-bar">{picker(slug, by, esc)}<a class="sc-grid-link" href="#all"><span aria-hidden="true">▦</span> Grid</a></div>
         <div class="sc-exhibit">
           <div class="sc-scene"><div class="sc-lineup">{''.join(figs)}</div></div>
           <div class="sc-story" aria-live="polite">
@@ -132,7 +137,7 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset):
             <p class="sc-text" data-sc-text>{esc(first['text'])}</p>
             <ul class="sc-facts" data-sc-facts>{''.join(f'<li>{esc(x)}</li>' for x in first['facts'])}</ul>
             <div class="sc-actions">
-              <a class="btn" data-sc-link href="../../{first['id']}/index.html">View product <span aria-hidden="true">↗</span></a>
+              <a class="btn" data-sc-link href="../../{first['id']}/index.html">View product <span aria-hidden="true">→</span></a>
               <button class="btn ghost" type="button" data-sc-add="{first['id']}">Save to board</button>
             </div>
           </div>
@@ -158,7 +163,7 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset):
       <ul class="sc-others">{others}<li><a href="../../../catalogue/index.html">OM Seating 3D catalogue</a></li><li><a href="../../index.html">Full product library</a></li></ul>
     </section>
   </main>
-''' + foot(3, '<script src="../../sections.js?v=3" defer></script>')
+''' + foot(3, '<script src="../../sections.js?v=4" defer></script>')
 
 
 def index_page(by, media_list, head, foot, esc, srcset):
@@ -168,9 +173,10 @@ def index_page(by, media_list, head, foot, esc, srcset):
         m = best_image(f, media_list)
         img = (f'<img src="../{m["src"]}"{srcset(m, "../", "(max-width:700px) 44vw, 22vw")} width="{m["w"]}" height="{m["h"]}" alt="" loading="lazy" decoding="async" class="{m["kind"]}">' if m else '')
         rows.append(f'<li><a href="{s}/index.html"><span class="sc-ix-img">{img}</span><span class="sc-ix-name">{esc(t)}</span>'
-                    f'<span class="sc-ix-n">{len(by[s])} families</span><span class="sc-ix-b">{esc(blurb)}</span></a></li>')
+                    f'<span class="sc-ix-n">{len(by[s])} families</span></a></li>')
     return head('Product catalogues · Cal Ergonomics', 'Scroll catalogues for every product section Cal Ergonomics represents.', 2) + f'''  <main id="main" class="lib sc-ix">
-    <div class="sc-ix-head"><h1>Product catalogues</h1><p class="lib-meta">{sum(len(v) for v in by.values())} families in 10 catalogues · <a href="../index.html">Product library</a></p><a class="btn ghost" href="../../catalogue/index.html">OM Seating 3D catalogue</a></div>
+    <div class="lib-head"><h1>Catalogues</h1><nav class="view-switch" aria-label="View"><a href="../index.html">Grid</a><a aria-current="page" href="index.html">Catalogues</a></nav></div>
     <ul class="sc-ix-grid">{''.join(rows)}</ul>
+    <p class="sc-ix-3d">Seating, tables, lounge, cubicles and booths are also in the <a href="../../catalogue/index.html">OM Seating 3D catalogue</a>.</p>
   </main>
 ''' + foot(2)

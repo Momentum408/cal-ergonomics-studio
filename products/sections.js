@@ -26,9 +26,9 @@
     const phone = innerWidth <= 700;
     items.forEach((el, i) => {
       const o = i - pos, a = Math.abs(o);
-      const x = o * (phone ? 78 : 56), s = 1 - Math.min(a, 1.6) * (phone ? 0.18 : 0.28);
+      const x = o * (phone ? 104 : 56), s = 1 - Math.min(a, 1.6) * (phone ? 0.1 : 0.28);
       el.style.transform = `translate3d(${x}%,0,0) scale(${s})`;
-      el.style.opacity = a > 1.7 ? 0 : String(Math.max(0, 1 - a * 0.6));
+      el.style.opacity = phone ? String(Math.max(0, 1 - a * 1.6)) : (a > 1.7 ? 0 : String(Math.max(0, 1 - a * 0.6)));
       el.style.zIndex = String(100 - Math.round(a * 10));
     });
     q('[data-sc-line]').style.transform = `scaleX(${n > 1 ? pos / (n - 1) : 1})`;
@@ -59,6 +59,18 @@
     scrollTo({top: top + (n > 1 ? i / (n - 1) : 0) * len, behavior: reduce.matches ? 'auto' : 'smooth'});
   }
   const schedule = () => { if (!raf) raf = requestAnimationFrame(layout); };
+  // settle on the nearest product when scrolling stops inside the catalogue, so one product is centered
+  let idle = 0;
+  const settle = () => {
+    clearTimeout(idle);
+    idle = setTimeout(() => {
+      const {top, len} = range();
+      if (scrollY <= top + 2 || scrollY >= top + len - 2) return;
+      const want = Math.round(pos);
+      if (Math.abs(pos - want) > 0.04) go(want);
+    }, 180);
+  };
+  addEventListener('scroll', settle, {passive: true});
   addEventListener('scroll', schedule, {passive: true});
   addEventListener('resize', schedule);
   root.addEventListener('change', e => { const j = e.target.closest('[data-sc-jump]'); if (j) go(+j.value); });

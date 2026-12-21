@@ -9,7 +9,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2319392d'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%23f8f7f1'%3EC%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../products/bundle.css?v=b5d566b8">
+  <link rel="stylesheet" href="../products/bundle.css?v=e4d15252">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -18,9 +18,9 @@
     <button class="hdr-menu" type="button" aria-expanded="false" aria-controls="main-nav" data-menu>Menu</button>
     <button class="hdr-board" type="button" data-open-board aria-label="Open project board, 0 items">Board <b data-board-count>0</b></button>
     <nav aria-label="Main navigation" id="main-nav">
-      <a href="../spaces/index.html">Business spaces</a>
-      <a href="../products/sections/index.html">Catalogue</a>
-      <a href="../products/index.html" aria-current="page">Library</a>
+      <a href="../spaces/index.html">Spaces</a>
+      <a href="../products/sections/index.html">Catalogues</a>
+      <a href="../products/index.html" aria-current="page">Product library</a>
       <a href="../manufacturers/index.html">Manufacturers</a>
       <a href="../showroom/index.html">Showroom</a>
       <a href="../about/index.html">About</a>
@@ -29,10 +29,10 @@
   <main id="main" class="lib">
     <section class="lib-head" aria-labelledby="lib-title">
       <h1 id="lib-title">Product library</h1>
-      <p class="lib-meta">85 families · 365 models · 14 manufacturers · <a href="sections/index.html">Browse as catalogues</a></p>
+      <nav class="view-switch" aria-label="View"><a aria-current="page" href="index.html">Grid</a><a href="sections/index.html">Catalogues</a></nav>
     </section>
     <form class="filters" role="search" aria-label="Filter products" data-filters>
-      <label class="f-search"><span>Search</span><input type="search" name="q" placeholder="Search products or model codes" autocomplete="off"></label>
+      <label class="f-search"><span>Search products</span><input type="search" name="q" placeholder="Name or model code" autocomplete="off"></label>
       <details class="f-more" data-fmore><summary>Filters <span data-fcount></span></summary><div class="f-body">
       <label><span>Space</span><select name="space"><option value="">All spaces</option><option value="corporate">Corporate &amp; technology</option><option value="healthcare">Healthcare</option><option value="education">Education</option><option value="labs">Laboratories</option><option value="esd">Electronics / ESD</option><option value="government">Government</option><option value="publicspaces">Public spaces &amp; hospitality</option></select></label>
       <label><span>Type</span><select name="cat"><option value="">All types</option><option value="Acoustics">Acoustics</option><option value="Booths &amp; pods">Booths &amp; pods</option><option value="Collaborative seating">Collaborative seating</option><option value="Conference seating">Conference seating</option><option value="Desks &amp; height-adjustable">Desks &amp; height-adjustable</option><option value="Display boards">Display boards</option><option value="Ergonomic accessories">Ergonomic accessories</option><option value="Executive seating">Executive seating</option><option value="Guest &amp; multi-purpose seating">Guest &amp; multi-purpose seating</option><option value="Guest &amp; stacking seating">Guest &amp; stacking seating</option><option value="Intensive-use seating">Intensive-use seating</option><option value="Lab &amp; technical">Lab &amp; technical</option><option value="Lighting">Lighting</option><option value="Lounge &amp; soft seating">Lounge &amp; soft seating</option><option value="Outdoor">Outdoor</option><option value="Power &amp; cable">Power &amp; cable</option><option value="Privacy &amp; division">Privacy &amp; division</option><option value="Signage">Signage</option><option value="Stools">Stools</option><option value="Storage">Storage</option><option value="Tables">Tables</option><option value="Task seating">Task seating</option><option value="Workstations &amp; systems">Workstations &amp; systems</option></select></label>
@@ -42,7 +42,7 @@
       </div></details>
       <button class="textlink f-clear" type="reset" hidden>Clear filters</button>
     </form>
-    <div class="lib-bar"><p class="count" aria-live="polite" data-count>85 families</p><button type="button" class="cmp-toggle" data-cmp-mode aria-pressed="false">Compare products</button></div>
+    <div class="lib-bar"><p class="count" aria-live="polite" data-count>85 families</p><label class="sort"><span class="vh">Sort</span><select data-sort><option value="">Sort: Recommended</option><option value="az">Sort: A–Z</option><option value="maker">Sort: Manufacturer</option></select></label><button type="button" class="cmp-toggle" data-cmp-mode aria-pressed="false">Compare</button></div>
     <ul class="grid lib-grid" data-grid><li class="card" data-id="om5-evolved"><a href="om5-evolved/index.html">
       <div class="card-media"><img class="card-img cutout" src="media/om5-evolved/om5.webp" srcset="media/om5-evolved/om5-400.webp 400w, media/om5-evolved/om5.webp 586w" sizes="(max-width:700px) 45vw, 18rem" width="586" height="900" alt="OM Seating OM5® evolved" loading="lazy" decoding="async"></div>
       <p class="card-maker">OM Seating</p><h2 class="card-name">OM5® evolved</h2><p class="card-meta">Task seating · 7 models</p></a></li><li class="card" data-id="yes"><a href="yes/index.html">
@@ -219,11 +219,11 @@
   </main>
   <footer class="site-footer">
     <div class="cols">
-      <section><h2>Cal Ergonomics</h2><p>Commercial furniture manufacturers’ representatives in Cupertino since 1988.</p><a class="project" href="https://cal-ergonomics.com/start-a-project/">Start a project <span aria-hidden="true">↗</span></a></section>
-      <section><h3>Explore</h3><ul class="foot-links"><li><a href="../products/sections/index.html">Catalogues</a></li><li><a href="../products/index.html">Product library</a></li><li><a href="../manufacturers/index.html">Manufacturers</a></li><li><a href="../spaces/index.html">Spaces</a></li><li><a href="../catalogue/index.html">OM 3D catalogue</a></li></ul></section>
-      <section><h3>Contact</h3><p><a href="tel:+14082530985">(408) 253-0985</a><br><a href="mailto:support@omcal.com">support@omcal.com</a></p><p><a href="../showroom/index.html">Showroom: 21730 Stevens Creek Blvd, Suite 103, Cupertino</a><br>Mon–Fri, 9 am–5 pm</p></section>
+      <section><h2>Cal Ergonomics</h2><p>Commercial furniture reps in Cupertino since 1988.</p><a class="project" href="mailto:support@omcal.com?subject=Project%20inquiry">Contact a rep</a></section>
+      <section><h3>Explore</h3><ul class="foot-links"><li><a href="../products/index.html">Product library</a></li><li><a href="../products/sections/index.html">Catalogues</a></li><li><a href="../manufacturers/index.html">Manufacturers</a></li><li><a href="../spaces/index.html">Spaces</a></li></ul></section>
+      <section><h3>Contact</h3><p><a href="tel:+14082530985">(408) 253-0985</a><br><a href="mailto:support@omcal.com">support@omcal.com</a></p><p><a href="../showroom/index.html">Showroom</a><br>21730 Stevens Creek Blvd, Suite 103<br>Cupertino · Mon–Fri, 9 am–5 pm</p></section>
     </div>
-    <p class="legal">© Cal Ergonomics. Product names and images belong to their manufacturers.</p>
+    <p class="legal">© Cal Ergonomics. Product names and images © their respective owners.</p>
   </footer>
   <script src="../spaces/space-data.js?v=c3" defer></script>
   <script src="../products/catalog-data.js?v=1" defer></script>
