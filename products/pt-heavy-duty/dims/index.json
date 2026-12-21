@@ -1,0 +1,26 @@
+{
+ "PT76HD": {
+  "file": "PT76HD.svg",
+  "cad": "IU76HD"
+ },
+ "PT76PD": {
+  "file": "PT76PD.svg",
+  "cad": "IU76PD"
+ },
+ "PT77HD": {
+  "file": "PT77HD.svg",
+  "cad": "IU77HD"
+ },
+ "PT77PD": {
+  "file": "PT77PD.svg",
+  "cad": "IU77PD"
+ },
+ "PT79HD": {
+  "file": "PT79HD.svg",
+  "cad": "IU79HD"
+ },
+ "PT79PD": {
+  "file": "PT79PD.svg",
+  "cad": "IU79PD"
+ }
+}

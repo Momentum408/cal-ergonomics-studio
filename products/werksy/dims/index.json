@@ -1,0 +1,14 @@
+{
+ "WY2-G": {
+  "file": "WY2-G.svg",
+  "cad": "WY2G"
+ },
+ "WY2-T": {
+  "file": "WY2-T.svg",
+  "cad": "WY2T"
+ },
+ "WY2-R": {
+  "file": "WY2-R.svg",
+  "cad": "WY2R"
+ }
+}

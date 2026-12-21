@@ -1,0 +1,100 @@
+{
+"id": "studiowise-conference",
+"maker": "StudioWise",
+"name": "Conference tables",
+"cat": "Tables",
+"src": "https://studiowisedesign.com/products/conference/",
+"find": "studiowisedesign\\.com/product/[a-z-]+-conference/",
+"products": [
+{
+"url": "https://studiowisedesign.com/product/zeplin-conference/",
+"name": "Zeplin Conference",
+"ogtitle": "Zeplin Conference",
+"meta": "",
+"images": [
+"https://studiowisedesign.com/wp-content/uploads/2021/11/Zeplin_Conference_2-e1638203651877-jpg.webp"
+],
+"pdfs": [
+[
+"[PDF] Specs",
+"https://studiowisedesign.com/wp-content/uploads/2023/04/ZEPLIN-CONFERENCE-COLLECTION-2023-PDF-PRODUCT-SPECS.pdf"
+]
+],
+"text": [
+"This geometric, design-forward conference table makes a statement everywhere it goes. Just like you.",
+"[PDF] Specs"
+]
+},
+{
+"url": "https://studiowisedesign.com/product/strut-conference/",
+"name": "Strut Conference",
+"ogtitle": "Strut Conference",
+"meta": "",
+"images": [
+"https://studiowisedesign.com/wp-content/uploads/2021/11/Strut_Conference_2-e1638203683821-jpg.webp"
+],
+"pdfs": [
+[
+"[PDF] Specs",
+"https://studiowisedesign.com/wp-content/uploads/2023/04/STRUT-CONFERENCE-COLLECTION-2023-PDF-PRODUCT-SPECS.pdf"
+]
+],
+"text": [
+"For the innovators. The visionaries. The ones who can’t help but express. Strut Conference brings a subtle confidence to your workspace, so your team can tackle any task together.",
+"[PDF] Specs"
+]
+},
+{
+"url": "https://studiowisedesign.com/product/apex-conference/",
+"name": "Apex Conference",
+"ogtitle": "Apex Conference",
+"meta": "",
+"images": [
+"https://studiowisedesign.com/wp-content/uploads/2021/11/Apex_Conference_2-e1638203613722-jpg.webp"
+],
+"pdfs": [
+[
+"[PDF] Specs",
+"https://studiowisedesign.com/wp-content/uploads/2023/06/APEX-COLLECTION-2023-PDF-PRODUCT-SPECS-conference.pdf"
+]
+],
+"text": [
+"A perfect mix of utility and looks, Apex Conference makes everyone want to bring their best to the table.",
+"[PDF] Specs"
+]
+},
+{
+"url": "https://studiowisedesign.com/product/shorestein-conference/",
+"name": "Stein Conference",
+"ogtitle": "Shorestein Conference",
+"meta": "",
+"images": [
+"https://studiowisedesign.com/wp-content/uploads/2021/11/Shorestein_Conference_2-e1638203630433-jpg.webp"
+],
+"pdfs": [
+[
+"[PDF] Specs",
+"https://studiowisedesign.com/wp-content/uploads/2023/04/STEIN-COLLECTION-2023-PDF-PRODUCT-SPECS-.pdf"
+]
+],
+"text": [
+"Shorestein Conference works as hard as you do with a mix of timeless and time-trusted design features that can support even the most intense collaboration sessions.",
+"[PDF] Specs"
+]
+}
+],
+"page": {
+"url": "https://studiowisedesign.com/products/conference/",
+"name": "",
+"ogtitle": "",
+"meta": "",
+"images": [],
+"pdfs": [],
+"text": [
+"Zeplin Conference",
+"Strut Conference",
+"Apex Conference",
+"Stein Conference"
+]
+}
+}

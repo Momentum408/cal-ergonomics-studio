@@ -1,0 +1,3236 @@
+{
+"key": "om5-evolved",
+"url": "https://www.omseating.com/series/om5/",
+"title": "OM5® Archives - OM | OM Seating",
+"features_raw": "",
+"tagline": "RETHINK. REFINE. RESPOND.",
+"models": [
+{
+"group": "Midback Polyflex",
+"code": "OM5",
+"cid": "8949",
+"thumb": "https://www.omseating.com/wp-content/uploads/2025/04/OM5-GR06-GR06-A-GR04-PF-MAH-STDCG_1-scaled.jpg"
+},
+{
+"group": "Highback Executive Polyflex",
+"code": "OM5-EX",
+"cid": "7757",
+"thumb": "https://www.omseating.com/wp-content/uploads/2025/04/OM5-EX-GR04-GR04-A-GR04-PF-MOM-STDGR_1-scaled.jpg"
+},
+{
+"group": "Highback Mesh",
+"code": "OM5-MH",
+"cid": "8977",
+"thumb": "https://www.omseating.com/wp-content/uploads/2025/04/OM5-MH-BK01-BK04-A-BK01-G3-STDB_1-scaled.jpg"
+},
+{
+"group": "Stools",
+"code": "OM5-TS",
+"cid": "7759",
+"thumb": "https://www.omseating.com/wp-content/uploads/2025/04/OM5-TS-GR06-GR06-A-GR04-PF-MAY-8TLCG_1-scaled.jpg"
+},
+{
+"group": "Stools",
+"code": "OM5-MH-TS",
+"cid": "8978",
+"thumb": "https://www.omseating.com/wp-content/uploads/2025/04/OM5-MH-TS_1-scaled.jpg"
+},
+{
+"group": "Stools",
+"code": "OM5-EX-TS",
+"cid": "7756",
+"thumb": "https://www.omseating.com/wp-content/uploads/2025/04/OM5-EX-TS_1-scaled-e1744746209629.jpg"
+},
+{
+"group": "Gaming",
+"code": "OM5-XP",
+"cid": "8999",
+"thumb": "https://www.omseating.com/wp-content/uploads/2025/04/OM5_Gaming_1-scaled.jpg"
+}
+],
+"downloads": [
+[
+"Brochure",
+"https://www.omseating.com/wp-content/uploads/2025/08/2025_OM5.pdf"
+],
+[
+"OM5 Price List (2026)",
+"https://www.omseating.com/wp-content/uploads/2026/07/9.2026_PRICE-LIST_OM5.pdf"
+],
+[
+"Sales Tutorial",
+"https://www.omseating.com/wp-content/uploads/2025/05/General_OM5_Series_web.pdf"
+],
+[
+"DWG (2D/3D)",
+"https://www.omseating.com/wp-content/uploads/2025/04/CAD_OM5.zip"
+],
+[
+"REVIT",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-REVIT.zip"
+],
+[
+"Assembly Instructions",
+"https://www.omseating.com/wp-content/uploads/2025/09/General_Assembly_OM5.pdf"
+],
+[
+"GREENGUARD_Certificate",
+"https://www.omseating.com/wp-content/uploads/2026/10/GREENGUARD_Certificate_OM5_Series_1.pdf"
+],
+[
+"BIFMA LEVEL® Certificate",
+"https://www.omseating.com/wp-content/uploads/2024/07/OMSeating_2025_SCS-SCF-07218_s.pdf"
+],
+[
+"Disassembly Recycling Instructions",
+"https://www.omseating.com/wp-content/uploads/2023/10/Disassembly_Recycling_Instructions_OM5-1-1.pdf"
+]
+],
+"ext_links": [
+[
+"REVIT",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-REVIT.zip"
+]
+],
+"recommend": [
+"Truly.®",
+"OM5 Active®",
+"Affirm",
+"Yes"
+],
+"chairs": [
+{
+"id": "8949",
+"code": "OM5",
+"dims": [
+[
+"Overall Width",
+"28″"
+],
+[
+"Overall Height",
+"37-42″"
+],
+[
+"Overall Depth",
+"28″"
+],
+[
+"Back",
+"18″w x 21″h"
+],
+[
+"Seat",
+"19.5″w x 17.5-19.75″d"
+],
+[
+"Seat Height",
+"16-21″"
+],
+[
+"COM",
+"Back = 0.75 yds/Seat = 0.75 yds"
+],
+[
+"Carton Weight",
+"64 pounds"
+],
+[
+"FedEx Weight",
+"195 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-GR06-GR06-A-GR04-PF-MAH-STDCG_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-GR06-GR06-A-GR04-PF-MAH-STDCG_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-GR06-GR06-A-GR04-PF-MAH-STDCG_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-GR06-GR06-A-GR04-PF-MAH-STDCG_4-scaled.jpg"
+],
+"options": [
+{
+"group": "Additional Back Upholstery",
+"options": [
+{
+"label": "Scorpio (2300)",
+"code": "2300 Scorpio",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2300-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Gemini (2301)",
+"code": "2301 Gemini",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2301-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Virgo (2302)",
+"code": "2302 Virgo",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2302-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Taurus (2303)",
+"code": "2303 Taurus",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2303-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Capricorn (2304)",
+"code": "2304 Capricorn",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2304-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Pisces (2305)",
+"code": "2305 Pisces",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2305-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Aquarius (2306)",
+"code": "2306 Aquarius",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2306-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Leo (2307)",
+"code": "2307 Leo",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2307-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Aries (2308)",
+"code": "2308 Aries",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2308-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Sagittarius (2309)",
+"code": "2309 Sagittarius",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2309-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Libra (2310)",
+"code": "2310 Libra",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2310-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+}
+]
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Armless_1000X1000.jpg",
+"notes": [
+"No arms"
+]
+},
+{
+"label": "Fixed Arm Plug (F)",
+"code": "F",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-FixedArmLineArt_1000X1000.jpg",
+"notes": [
+"Fixed Arm Plug",
+"Add -F in front of arm codes to fix arm height",
+"Fixed arm height at 8.25'' above the seat"
+]
+},
+{
+"label": "Height adjustable OM5 Arms (A)",
+"code": "A",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-BK01_A-GR04_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable OM5 Arms",
+"A-BK01 Height adjustable OM5 Arms with Black arm pads (Arm frames will match frame finish)",
+"A-GR04 Height adjustable OM5 Arms with Graphite arm pads (Arm frames will match frame finish)"
+]
+},
+{
+"label": "Height&Width Adjustable, Fore/Aft, Inward Pivoting Arm Top (A-RP45)",
+"code": "A-RP45",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP45_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, fore/aft, inward pivoting arm top"
+]
+},
+{
+"label": "Height&Width Adjustable, Fore/Aft, Inward Pivoting Arm Top (A-RP50)",
+"code": "A-RP50",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP50_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, fore/aft, inward pivoting arm top"
+]
+},
+{
+"label": "Height&Width Adjustable, w/ Lockable Fore/Aft, Inward Pivoting Arm Top (A-RP65)",
+"code": "A-RP65",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP65_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, with lockable fore/aft, inward pivoting arm top"
+]
+}
+]
+},
+{
+"group": "Frame Finish",
+"options": [
+{
+"label": "Modern Black (B)",
+"code": "BK01 |",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BK01.jpg",
+"notes": []
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite Polyflex Shell Color",
+"Graphite Polyflex Shell Color"
+]
+},
+{
+"label": "Cool Grey (GR06)",
+"code": "GR06",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/GR06_Cool-Grey.jpg",
+"notes": [
+"Cool Grey",
+"Cool Grey"
+]
+}
+]
+},
+{
+"group": "Polyflex Back Finish",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-OM5.jpg",
+"notes": [
+"Modern Black",
+""
+]
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite (Inner Polyflex Finish)",
+"Graphite (Inner Polyflex Finish)"
+]
+},
+{
+"label": "Cool Grey (GR06)",
+"code": "GR06",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/GR06_Cool-Grey.jpg",
+"notes": [
+"Cool Grey (Inner Polyflex Finish)",
+"Cool Grey (Inner Polyflex Finish)"
+]
+},
+{
+"label": "Arctic White (WT01)",
+"code": "WT01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT01.jpg",
+"notes": [
+"Arctic White"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Standard Seat Height Package - Graphite (STDGR)",
+"code": "STDGR",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Base_STDGR.jpg",
+"notes": [
+"(Seat height: 16\" - 21\")",
+"Cylinder : 5\" Black (5AF)",
+"Base : 28\" Graphite nylon (28GRCE)",
+"Casters : 55mm Black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - Cool Grey (STDCG)",
+"code": "STDCG",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Base_STDCG.jpg",
+"notes": [
+"(Seat height: 16\" - 21\")",
+"Cylinder : 5\" Black (5AF)",
+"Base : 28\" Cool Grey nylon (28CGE)",
+"Casters : 55mm Black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - Polished (STDP)",
+"code": "STDP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Base_STDP.jpg",
+"notes": [
+"(Seat height: 16\" - 21\")",
+"Cylinder : 5\" Chrome (5CAF)",
+"Base : 28\" Polished aluminum (28PCE)",
+"Casters : 55mm Quiet Stem black two-tone multi-surface (55QMSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - Black (STDB)",
+"code": "STDB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Base_STDB.jpg",
+"notes": [
+"(Seat height: 16\" - 21\")",
+"Cylinder : 5\" Black (5AF)",
+"Base : 28\" Black nylon (28NCE)",
+"Casters : 55mm Black two-tone multi-surface (55MSB)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+},
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+}
+]
+},
+{
+"group": "Lumbar",
+"options": [
+{
+"label": "Adjustable Lumbar (LUM)",
+"code": "LUM",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/LUM.jpg",
+"notes": [
+"Adjustable lumbar option add-on"
+]
+}
+]
+},
+{
+"group": "Memory Foam",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort)",
+"Call OM for compatibility"
+]
+}
+]
+},
+{
+"group": "Cylinder",
+"options": [
+{
+"label": "4BCE Cylinder",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/4BCE.jpg",
+"notes": []
+},
+{
+"label": "4CCE Cylinder",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/4CCE.jpg",
+"notes": []
+},
+{
+"label": "6BSHD Cylinder",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/6BSHD.jpg",
+"notes": []
+},
+{
+"label": "6CHD Cylinder",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/6CHD.jpg",
+"notes": []
+}
+]
+},
+{
+"group": "Headrest",
+"options": [
+{
+"label": "Deluxe Headrest (HRD)",
+"code": "HRD",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-HeadrestLineArt.jpg",
+"notes": [
+"Deluxe headrest with black leather-like upholstery"
+]
+}
+]
+},
+{
+"group": "Coat Rack",
+"options": [
+{
+"label": "Coat Rack (CTR)",
+"code": "CTR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CTR-OM5.jpg",
+"notes": [
+"Coat Rack"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Midback Polyflex"
+},
+{
+"id": "7757",
+"code": "OM5-EX",
+"dims": [
+[
+"Overall Width",
+"28″"
+],
+[
+"Overall Height",
+"40.5-45.5″"
+],
+[
+"Overall Depth",
+"28″"
+],
+[
+"Back",
+"18″w x 24.5″h"
+],
+[
+"Seat",
+"19.5″w x 17.5-19.75″d"
+],
+[
+"Seat Height",
+"16-21″"
+],
+[
+"COM",
+"Back = 1 yds/Seat = 0.75 yds"
+],
+[
+"Carton Weight",
+"67 pounds"
+],
+[
+"FedEx Weight",
+"195 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-EX-GR04-GR04-A-GR04-PF-MOM-STDGR_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-EX-GR04-GR04-A-GR04-PF-MOM-STDGR_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-EX-GR04-GR04-A-GR04-PF-MOM-STDGR_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-EX-GR04-GR04-A-GR04-PF-MOM-STDGR_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/09/OM5-EX-BK01-BK01-A-BK01-DTX-DTX-STDP-HRD_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/09/OM5-EX-BK01-BK01-A-BK01-DTX-DTX-STDP-HRD_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/09/OM5-EX-BK01-BK01-A-BK01-DTX-DTX-STDP-HRD_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/09/OM5-EX-BK01-BK01-A-BK01-DTX-DTX-STDP-HRD_3-scaled.jpg"
+],
+"options": [
+{
+"group": "Additional Back Upholstery",
+"options": [
+{
+"label": "Scorpio (2300)",
+"code": "2300 Scorpio",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2300-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Gemini (2301)",
+"code": "2301 Gemini",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2301-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Virgo (2302)",
+"code": "2302 Virgo",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2302-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Taurus (2303)",
+"code": "2303 Taurus",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2303-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Capricorn (2304)",
+"code": "2304 Capricorn",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2304-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Pisces (2305)",
+"code": "2305 Pisces",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2305-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Aquarius (2306)",
+"code": "2306 Aquarius",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2306-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Leo (2307)",
+"code": "2307 Leo",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2307-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Aries (2308)",
+"code": "2308 Aries",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2308-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Sagittarius (2309)",
+"code": "2309 Sagittarius",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2309-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Libra (2310)",
+"code": "2310 Libra",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2310-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+}
+]
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Armless_1000X1000.jpg",
+"notes": [
+"No arms"
+]
+},
+{
+"label": "Fixed Arm Plug (F)",
+"code": "F",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-FixedArmLineArt_1000X1000.jpg",
+"notes": [
+"Fixed Arm Plug",
+"Add -F in front of arm codes to fix arm height",
+"Fixed arm height at 8.25'' above the seat"
+]
+},
+{
+"label": "Height adjustable OM5 Arms (A)",
+"code": "A",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-BK01_A-GR04_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable OM5 Arms",
+"A-BK01 Height adjustable OM5 Arms with Black arm pads (Arm frames will match frame finish)",
+"A-GR04 Height adjustable OM5 Arms with Graphite arm pads (Arm frames will match frame finish)"
+]
+},
+{
+"label": "Height&Width Adjustable, Fore/Aft, Inward Pivoting Arm Top (A-RP45)",
+"code": "A-RP45",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP45_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, fore/aft, inward pivoting arm top"
+]
+},
+{
+"label": "Height&Width Adjustable, Fore/Aft, Inward Pivoting Arm Top (A-RP50)",
+"code": "A-RP50",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP50_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, fore/aft, inward pivoting arm top"
+]
+},
+{
+"label": "Height&Width Adjustable, w/ Lockable Fore/Aft, Inward Pivoting Arm Top (A-RP65)",
+"code": "A-RP65",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP65_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, with lockable fore/aft, inward pivoting arm top"
+]
+}
+]
+},
+{
+"group": "Frame Finish",
+"options": [
+{
+"label": "Modern Black (B)",
+"code": "BK01 |",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BK01.jpg",
+"notes": []
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite Polyflex Shell Color",
+"Graphite Polyflex Shell Color"
+]
+},
+{
+"label": "Cool Grey (GR06)",
+"code": "GR06",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/GR06_Cool-Grey.jpg",
+"notes": [
+"Cool Grey",
+"Cool Grey"
+]
+}
+]
+},
+{
+"group": "Polyflex Back Finish",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-OM5.jpg",
+"notes": [
+"Modern Black",
+""
+]
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite (Inner Polyflex Finish)",
+"Graphite (Inner Polyflex Finish)"
+]
+},
+{
+"label": "Cool Grey (GR06)",
+"code": "GR06",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/GR06_Cool-Grey.jpg",
+"notes": [
+"Cool Grey (Inner Polyflex Finish)",
+"Cool Grey (Inner Polyflex Finish)"
+]
+},
+{
+"label": "Arctic White (WT01)",
+"code": "WT01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT01.jpg",
+"notes": [
+"Arctic White"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Standard Seat Height Package - Black (STDB)",
+"code": "STDB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Base_STDB.jpg",
+"notes": [
+"(Seat height: 16\" - 21\")",
+"Cylinder : 5\" Black (5AF)",
+"Base : 28\" Black nylon (28NCE)",
+"Casters : 55mm Black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - Graphite (STDGR)",
+"code": "STDGR",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Base_STDGR.jpg",
+"notes": [
+"(Seat height: 16\" - 21\")",
+"Cylinder : 5\" Black (5AF)",
+"Base : 28\" Graphite nylon (28GRCE)",
+"Casters : 55mm Black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - Cool Grey (STDCG)",
+"code": "STDCG",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Base_STDCG.jpg",
+"notes": [
+"(Seat height: 16\" - 21\")",
+"Cylinder : 5\" Black (5AF)",
+"Base : 28\" Cool Grey nylon (28CGE)",
+"Casters : 55mm Black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - Polished (STDP)",
+"code": "STDP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Base_STDP.jpg",
+"notes": [
+"(Seat height: 16\" - 21\")",
+"Cylinder : 5\" Chrome (5CAF)",
+"Base : 28\" Polished aluminum (28PCE)",
+"Casters : 55mm Quiet Stem black two-tone multi-surface (55QMSB)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+},
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+}
+]
+},
+{
+"group": "Lumbar",
+"options": [
+{
+"label": "Adjustable Lumbar (LUM)",
+"code": "LUM",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/LUM.jpg",
+"notes": [
+"Adjustable lumbar option add-on"
+]
+}
+]
+},
+{
+"group": "Memory Foam",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort)",
+"Call OM for compatibility"
+]
+}
+]
+},
+{
+"group": "Cylinder",
+"options": [
+{
+"label": "4BCE Cylinder",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/4BCE.jpg",
+"notes": []
+},
+{
+"label": "4CCE Cylinder",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/4CCE.jpg",
+"notes": []
+},
+{
+"label": "6BSHD Cylinder",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/6BSHD.jpg",
+"notes": []
+},
+{
+"label": "6CHD Cylinder",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/6CHD.jpg",
+"notes": []
+}
+]
+},
+{
+"group": "Headrest",
+"options": [
+{
+"label": "Deluxe Headrest (HRD)",
+"code": "HRD",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-HeadrestLineArt.jpg",
+"notes": [
+"Deluxe headrest with black leather-like upholstery"
+]
+}
+]
+},
+{
+"group": "Coat Rack",
+"options": [
+{
+"label": "Coat Rack (CTR)",
+"code": "CTR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CTR-OM5.jpg",
+"notes": [
+"Coat Rack"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Highback Executive Polyflex"
+},
+{
+"id": "8977",
+"code": "OM5-MH",
+"dims": [
+[
+"Overall Width",
+"28″"
+],
+[
+"Overall Height",
+"39″-44”"
+],
+[
+"Overall Depth",
+"28″"
+],
+[
+"Back",
+"18″w x 23″h"
+],
+[
+"Seat",
+"19.5″w x 17.5-19.75″d"
+],
+[
+"Seat Height",
+"16″-21”"
+],
+[
+"COM",
+"Seat = 0.75 yds"
+],
+[
+"Carton Weight",
+"64 pounds"
+],
+[
+"FedEx Weight",
+"195 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-MH-GR04-BL07-A-GR04-MOM-STDGR_1-1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5_Mesh_graphite_Momentum_para_Front_3Qr_ADD-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-MH-GR04-BL07-A-GR04-MOM-STDGR_2-1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-MH-GR04-BL07-A-GR04-MOM-STDGR_3-1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-MH-BK01-BK04-A-BK01-G3-STDB_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-MH-BK01-BK04-A-BK01-G3-STDB_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-MH-BK01-BK04-A-BK01-G3-STDB_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-MH-BK01-BK04-A-BK01-G3-STDB_4-scaled.jpg"
+],
+"options": [
+{
+"group": "Mesh Colors",
+"options": [
+{
+"label": "Midnight Black (BK04)",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2024/06/OM5_Mesh_Midnight_Black.jpg",
+"notes": []
+},
+{
+"label": "Charcoal Grey (GR12)",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2024/06/OM5_Mesh_Charcoal_Grey.jpg",
+"notes": []
+},
+{
+"label": "Steel Grey (GR13)",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2024/06/OM5_Mesh_Steel_Grey.jpg",
+"notes": []
+},
+{
+"label": "Geyser Blue (BL07)",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2024/06/OM5_Mesh_Geyser_Blue.jpg",
+"notes": []
+},
+{
+"label": "Matcha Green (GN07)",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2024/06/OM5_Mesh_Matcha_Green.jpg",
+"notes": []
+},
+{
+"label": "Warm Sand (BR03)",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2024/06/OM5_Mesh_Warm_Sand.jpg",
+"notes": []
+},
+{
+"label": "Berry Pink (RD07)",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2024/06/OM5_Mesh_Berry_Pink.jpg",
+"notes": []
+},
+{
+"label": "Palooza Purple (VT02)",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2024/06/OM5_Mesh_Palooza_Purple.jpg",
+"notes": []
+}
+]
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Armless_1000X1000.jpg",
+"notes": [
+"No arms"
+]
+},
+{
+"label": "Fixed Arm Plug (F)",
+"code": "F",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-FixedArmLineArt_1000X1000.jpg",
+"notes": [
+"Fixed Arm Plug",
+"Add -F in front of arm codes to fix arm height",
+"Fixed arm height at 8.25'' above the seat"
+]
+},
+{
+"label": "Height adjustable OM5 Arms (A)",
+"code": "A",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-BK01_A-GR04_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable OM5 Arms",
+"A-BK01 Height adjustable OM5 Arms with Black arm pads (Arm frames will match frame finish)",
+"A-GR04 Height adjustable OM5 Arms with Graphite arm pads (Arm frames will match frame finish)"
+]
+},
+{
+"label": "Height&Width Adjustable, Fore/Aft, Inward Pivoting Arm Top (A-RP45)",
+"code": "A-RP45",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP45_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, fore/aft, inward pivoting arm top"
+]
+},
+{
+"label": "Height&Width Adjustable, Fore/Aft, Inward Pivoting Arm Top (A-RP50)",
+"code": "A-RP50",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP50_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, fore/aft, inward pivoting arm top"
+]
+},
+{
+"label": "Height&Width Adjustable, w/ Lockable Fore/Aft, Inward Pivoting Arm Top (A-RP65)",
+"code": "A-RP65",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP65_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, with lockable fore/aft, inward pivoting arm top"
+]
+}
+]
+},
+{
+"group": "Frame Finish",
+"options": [
+{
+"label": "Modern Black (B)",
+"code": "BK01 |",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BK01.jpg",
+"notes": []
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite Polyflex Shell Color",
+"Graphite Polyflex Shell Color"
+]
+},
+{
+"label": "Cool Grey (GR06)",
+"code": "GR06",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/GR06_Cool-Grey.jpg",
+"notes": [
+"Cool Grey",
+"Cool Grey"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Standard Seat Height Package - Black (STDB)",
+"code": "STDB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Base_STDB.jpg",
+"notes": [
+"(Seat height: 16\" - 21\")",
+"Cylinder : 5\" Black (5AF)",
+"Base : 28\" Black nylon (28NCE)",
+"Casters : 55mm Black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - Graphite (STDGR)",
+"code": "STDGR",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Base_STDGR.jpg",
+"notes": [
+"(Seat height: 16\" - 21\")",
+"Cylinder : 5\" Black (5AF)",
+"Base : 28\" Graphite nylon (28GRCE)",
+"Casters : 55mm Black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - Cool Grey (STDCG)",
+"code": "STDCG",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Base_STDCG.jpg",
+"notes": [
+"(Seat height: 16\" - 21\")",
+"Cylinder : 5\" Black (5AF)",
+"Base : 28\" Cool Grey nylon (28CGE)",
+"Casters : 55mm Black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - Polished (STDP)",
+"code": "STDP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Base_STDP.jpg",
+"notes": [
+"(Seat height: 16\" - 21\")",
+"Cylinder : 5\" Chrome (5CAF)",
+"Base : 28\" Polished aluminum (28PCE)",
+"Casters : 55mm Quiet Stem black two-tone multi-surface (55QMSB)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+},
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+}
+]
+},
+{
+"group": "Lumbar",
+"options": [
+{
+"label": "Adjustable Lumbar (LUM)",
+"code": "LUM",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/LUM.jpg",
+"notes": [
+"Adjustable lumbar option add-on"
+]
+}
+]
+},
+{
+"group": "Memory Foam",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort)",
+"Call OM for compatibility"
+]
+}
+]
+},
+{
+"group": "Cylinder",
+"options": [
+{
+"label": "8'' Heavy-Duty Chrome Cylinder (8CHD)",
+"code": "8CHD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/8CHD.jpg",
+"notes": [
+"8'' heavy-duty chrome cylinder to accommodate intermediate drafting desk"
+]
+},
+{
+"label": "10'' Chrome Heavy-Duty Cylinder (10CHD)",
+"code": "10CHD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/10CHD.jpg",
+"notes": [
+"10'' chrome heavy-duty cylinder for drafting stools"
+]
+}
+]
+},
+{
+"group": "Headrest",
+"options": [
+{
+"label": "Deluxe Headrest (HRD)",
+"code": "HRD",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-HeadrestLineArt.jpg",
+"notes": [
+"Deluxe headrest with black leather-like upholstery"
+]
+}
+]
+},
+{
+"group": "Coat Rack",
+"options": [
+{
+"label": "Coat Rack (CTR)",
+"code": "CTR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CTR-OM5.jpg",
+"notes": [
+"Coat Rack"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Highback Mesh"
+},
+{
+"id": "7759",
+"code": "OM5-TS",
+"dims": [
+[
+"Overall Width",
+"27″ (w/ GSP) 28″ (w/ Turn-lock)"
+],
+[
+"Overall Height",
+"44″-52” (w/ GSP) 40″-48” (w/ Turn-lock)"
+],
+[
+"Overall Depth",
+"27″ (w/ GSP) 28″ (w/ Turn-lock)"
+],
+[
+"Back",
+"18″w x 21″h"
+],
+[
+"Seat",
+"19.5″w x 17.5-19.75″d"
+],
+[
+"Seat Height",
+"24″-32” (w/ GSP) 20”-28”” (w/ Turn-lock)"
+],
+[
+"COM",
+"Back = 0.75 yds/Seat = 0.75 yds"
+],
+[
+"Carton Weight",
+"64 pounds"
+],
+[
+"FedEx Weight",
+"195 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-TS-GR06-GR06-A-GR04-PF-MAY-8TLCG_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-TS-GR06-GR06-A-GR04-PF-MAY-8TLCG_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-TS-GR06-GR06-A-GR04-PF-MAY-8TLCG_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-TS-GR06-GR06-A-GR04-PF-MAY-8TLCG_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-TS-GR06-GR06-A-GR04-PF-MAY-GSP-scaled.jpg"
+],
+"options": [
+{
+"group": "Additional Back Upholstery",
+"options": [
+{
+"label": "Scorpio (2300)",
+"code": "2300 Scorpio",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2300-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Gemini (2301)",
+"code": "2301 Gemini",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2301-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Virgo (2302)",
+"code": "2302 Virgo",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2302-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Taurus (2303)",
+"code": "2303 Taurus",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2303-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Capricorn (2304)",
+"code": "2304 Capricorn",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2304-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Pisces (2305)",
+"code": "2305 Pisces",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2305-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Aquarius (2306)",
+"code": "2306 Aquarius",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2306-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Leo (2307)",
+"code": "2307 Leo",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2307-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Aries (2308)",
+"code": "2308 Aries",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2308-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Sagittarius (2309)",
+"code": "2309 Sagittarius",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2309-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Libra (2310)",
+"code": "2310 Libra",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2310-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+}
+]
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Armless_1000X1000.jpg",
+"notes": [
+"No arms"
+]
+},
+{
+"label": "Fixed Arm Plug (F)",
+"code": "F",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-FixedArmLineArt_1000X1000.jpg",
+"notes": [
+"Fixed Arm Plug",
+"Add -F in front of arm codes to fix arm height",
+"Fixed arm height at 8.25'' above the seat"
+]
+},
+{
+"label": "Height adjustable OM5 Arms (A)",
+"code": "A",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-BK01_A-GR04_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable OM5 Arms",
+"A-BK01 Height adjustable OM5 Arms with Black arm pads (Arm frames will match frame finish)",
+"A-GR04 Height adjustable OM5 Arms with Graphite arm pads (Arm frames will match frame finish)"
+]
+},
+{
+"label": "Height&Width Adjustable, Fore/Aft, Inward Pivoting Arm Top (A-RP45)",
+"code": "A-RP45",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP45_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, fore/aft, inward pivoting arm top"
+]
+},
+{
+"label": "Height&Width Adjustable, Fore/Aft, Inward Pivoting Arm Top (A-RP50)",
+"code": "A-RP50",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP50_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, fore/aft, inward pivoting arm top"
+]
+},
+{
+"label": "Height&Width Adjustable, w/ Lockable Fore/Aft, Inward Pivoting Arm Top (A-RP65)",
+"code": "A-RP65",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP65_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, with lockable fore/aft, inward pivoting arm top"
+]
+}
+]
+},
+{
+"group": "Frame Finish",
+"options": [
+{
+"label": "Modern Black (B)",
+"code": "BK01 |",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BK01.jpg",
+"notes": []
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite Polyflex Shell Color",
+"Graphite Polyflex Shell Color"
+]
+},
+{
+"label": "Cool Grey (GR06)",
+"code": "GR06",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/GR06_Cool-Grey.jpg",
+"notes": [
+"Cool Grey",
+"Cool Grey"
+]
+}
+]
+},
+{
+"group": "Polyflex Back Finish",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-OM5.jpg",
+"notes": [
+"Modern Black",
+""
+]
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite (Inner Polyflex Finish)",
+"Graphite (Inner Polyflex Finish)"
+]
+},
+{
+"label": "Cool Grey (GR06)",
+"code": "GR06",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/GR06_Cool-Grey.jpg",
+"notes": [
+"Cool Grey (Inner Polyflex Finish)",
+"Cool Grey (Inner Polyflex Finish)"
+]
+},
+{
+"label": "Arctic White (WT01)",
+"code": "WT01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT01.jpg",
+"notes": [
+"Arctic White"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Standard Stool Height Package - Chrome (8GSPC)",
+"code": "8GSPC",
+"img": "https://www.omseating.com/wp-content/uploads/2023/11/8GSPC.jpg",
+"notes": [
+"(Seat height: 24'' - 32'')",
+"Cylinder : 8'' Chrome (8CHD)",
+"Base : Chrome grande spider base with fixed 21'' footring (21GSPC)",
+"Casters : 65mm Grey two-tone multi-surface (65MS)"
+]
+},
+{
+"label": "Turn-lock Base Package-Black (8TLB)",
+"code": "8TLB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-StoolBase_8TLB-e1745518936745.jpg",
+"notes": [
+"(Seat height: 20\" - 28\")",
+"Cylinder : 8\" Black (8BAT)",
+"Base : 28\" Black nylon (28NCE)",
+"Footring : 20\" Black turn-lock footring (20TLB)",
+"Casters : 55mm Black two-tone multi surface (55MSB)"
+]
+},
+{
+"label": "Turn-lock Base Package-Polished (8TLP)",
+"code": "8TLP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-StoolBase_8TLP.jpg",
+"notes": [
+"(Seat height: 20\" - 28\")",
+"Cylinder : 8\" Chrome (8CHD)",
+"Base : 28\" Polished aluminum (28PCE)",
+"Footring : 20\" Chrome turn-lock footring (20TL)",
+"Casters : 55mm Quiet Stem black two-tone multi surface (55QMSB)"
+]
+},
+{
+"label": "Turn-lock Base Package-Graphite (8TLGR)",
+"code": "8TLGR",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-StoolBase_8TLGR-e1745518441666.jpg",
+"notes": [
+"(Seat height: 20\" - 28\")",
+"Cylinder : 8\" Black (8BAT)",
+"Base : 28\" Graphite nylon (28GRCE)",
+"Footring : 20\" Black turn-lock footring (20TLB)",
+"Casters : 55mm Black two-tone multi surface (55MSB)"
+]
+},
+{
+"label": "Turn-lock Base Package-Cool Grey (8TLCG)",
+"code": "8TLCG",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-StoolBase_8TLCG-e1745518507848.jpg",
+"notes": [
+"(Seat height: 20\" - 28\")",
+"Cylinder : 8\" Black (8BAT)",
+"Base : 28\" Cool Grey nylon (28CGCE)",
+"Footring : 20\" Black turn-lock footring (20TLB)",
+"Casters : 55mm Black two-tone multi surface (55MSB)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+},
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+}
+]
+},
+{
+"group": "Lumbar",
+"options": [
+{
+"label": "Adjustable Lumbar (LUM)",
+"code": "LUM",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/LUM.jpg",
+"notes": [
+"Adjustable lumbar option add-on"
+]
+}
+]
+},
+{
+"group": "Memory Foam",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort)",
+"Call OM for compatibility"
+]
+}
+]
+},
+{
+"group": "Cylinder",
+"options": [
+{
+"label": "8'' Heavy-Duty Chrome Cylinder (8CHD)",
+"code": "8CHD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/8CHD.jpg",
+"notes": [
+"8'' heavy-duty chrome cylinder to accommodate intermediate drafting desk"
+]
+},
+{
+"label": "10'' Chrome Heavy-Duty Cylinder (10CHD)",
+"code": "10CHD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/10CHD.jpg",
+"notes": [
+"10'' chrome heavy-duty cylinder for drafting stools"
+]
+}
+]
+},
+{
+"group": "Headrest",
+"options": [
+{
+"label": "Deluxe Headrest (HRD)",
+"code": "HRD",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-HeadrestLineArt.jpg",
+"notes": [
+"Deluxe headrest with black leather-like upholstery"
+]
+}
+]
+},
+{
+"group": "Coat Rack",
+"options": [
+{
+"label": "Coat Rack (CTR)",
+"code": "CTR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CTR-OM5.jpg",
+"notes": [
+"Coat Rack"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Stools"
+},
+{
+"id": "8978",
+"code": "OM5-MH-TS",
+"dims": [
+[
+"Overall Width",
+"27″ (w/ GSP) 28″ (w/ Turn-lock)"
+],
+[
+"Overall Height",
+"46-54″(w/ GSP) 42-50″(w/ Turn-lock)"
+],
+[
+"Overall Depth",
+"27″ (w/ GSP) 28″ (w/ Turn-lock)"
+],
+[
+"Back",
+"18″w x 23″h"
+],
+[
+"Seat",
+"19.5″w x 17.5-19.75″d"
+],
+[
+"Seat Height",
+"24-32″(w/ GSP) 20-28″(w/ Turn-lock)"
+],
+[
+"COM",
+"Seat = 0.75 yds"
+],
+[
+"Carton Weight",
+"64 pounds"
+],
+[
+"FedEx Weight",
+"195 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-MH-TS_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-MH-TS_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-MH-TS_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-MH-TS_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-MH-TS_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-MH-TS_6-scaled.jpg"
+],
+"options": [
+{
+"group": "Mesh Colors",
+"options": [
+{
+"label": "Midnight Black (BK04)",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2024/06/OM5_Mesh_Midnight_Black.jpg",
+"notes": []
+},
+{
+"label": "Charcoal Grey (GR12)",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2024/06/OM5_Mesh_Charcoal_Grey.jpg",
+"notes": []
+},
+{
+"label": "Steel Grey (GR13)",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2024/06/OM5_Mesh_Steel_Grey.jpg",
+"notes": []
+},
+{
+"label": "Geyser Blue (BL07)",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2024/06/OM5_Mesh_Geyser_Blue.jpg",
+"notes": []
+},
+{
+"label": "Matcha Green (GN07)",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2024/06/OM5_Mesh_Matcha_Green.jpg",
+"notes": []
+},
+{
+"label": "Warm Sand (BR03)",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2024/06/OM5_Mesh_Warm_Sand.jpg",
+"notes": []
+},
+{
+"label": "Berry Pink (RD07)",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2024/06/OM5_Mesh_Berry_Pink.jpg",
+"notes": []
+},
+{
+"label": "Palooza Purple (VT02)",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2024/06/OM5_Mesh_Palooza_Purple.jpg",
+"notes": []
+}
+]
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Armless_1000X1000.jpg",
+"notes": [
+"No arms"
+]
+},
+{
+"label": "Fixed Arm Plug (F)",
+"code": "F",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-FixedArmLineArt_1000X1000.jpg",
+"notes": [
+"Fixed Arm Plug",
+"Add -F in front of arm codes to fix arm height",
+"Fixed arm height at 8.25'' above the seat"
+]
+},
+{
+"label": "Height adjustable OM5 Arms (A)",
+"code": "A",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-BK01_A-GR04_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable OM5 Arms",
+"A-BK01 Height adjustable OM5 Arms with Black arm pads (Arm frames will match frame finish)",
+"A-GR04 Height adjustable OM5 Arms with Graphite arm pads (Arm frames will match frame finish)"
+]
+},
+{
+"label": "Height&Width Adjustable, Fore/Aft, Inward Pivoting Arm Top (A-RP45)",
+"code": "A-RP45",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP45_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, fore/aft, inward pivoting arm top"
+]
+},
+{
+"label": "Height&Width Adjustable, Fore/Aft, Inward Pivoting Arm Top (A-RP50)",
+"code": "A-RP50",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP50_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, fore/aft, inward pivoting arm top"
+]
+},
+{
+"label": "Height&Width Adjustable, w/ Lockable Fore/Aft, Inward Pivoting Arm Top (A-RP65)",
+"code": "A-RP65",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP65_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, with lockable fore/aft, inward pivoting arm top"
+]
+}
+]
+},
+{
+"group": "Frame Finish",
+"options": [
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite Polyflex Shell Color",
+"Graphite Polyflex Shell Color"
+]
+},
+{
+"label": "Cool Grey (GR06)",
+"code": "GR06",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/GR06_Cool-Grey.jpg",
+"notes": [
+"Cool Grey",
+"Cool Grey"
+]
+}
+]
+},
+{
+"group": "Polyflex Back Finish",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-OM5.jpg",
+"notes": [
+"Modern Black",
+""
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Standard Stool Height Package - Chrome (8GSPC)",
+"code": "8GSPC",
+"img": "https://www.omseating.com/wp-content/uploads/2023/11/8GSPC.jpg",
+"notes": [
+"(Seat height: 24'' - 32'')",
+"Cylinder : 8'' Chrome (8CHD)",
+"Base : Chrome grande spider base with fixed 21'' footring (21GSPC)",
+"Casters : 65mm Grey two-tone multi-surface (65MS)"
+]
+},
+{
+"label": "Turn-lock Base Package-Black (8TLB)",
+"code": "8TLB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-StoolBase_8TLB-e1745518936745.jpg",
+"notes": [
+"(Seat height: 20\" - 28\")",
+"Cylinder : 8\" Black (8BAT)",
+"Base : 28\" Black nylon (28NCE)",
+"Footring : 20\" Black turn-lock footring (20TLB)",
+"Casters : 55mm Black two-tone multi surface (55MSB)"
+]
+},
+{
+"label": "Turn-lock Base Package-Polished (8TLP)",
+"code": "8TLP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-StoolBase_8TLP.jpg",
+"notes": [
+"(Seat height: 20\" - 28\")",
+"Cylinder : 8\" Chrome (8CHD)",
+"Base : 28\" Polished aluminum (28PCE)",
+"Footring : 20\" Chrome turn-lock footring (20TL)",
+"Casters : 55mm Quiet Stem black two-tone multi surface (55QMSB)"
+]
+},
+{
+"label": "Turn-lock Base Package-Graphite (8TLGR)",
+"code": "8TLGR",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-StoolBase_8TLGR-e1745518441666.jpg",
+"notes": [
+"(Seat height: 20\" - 28\")",
+"Cylinder : 8\" Black (8BAT)",
+"Base : 28\" Graphite nylon (28GRCE)",
+"Footring : 20\" Black turn-lock footring (20TLB)",
+"Casters : 55mm Black two-tone multi surface (55MSB)"
+]
+},
+{
+"label": "Turn-lock Base Package-Cool Grey (8TLCG)",
+"code": "8TLCG",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-StoolBase_8TLCG-e1745518507848.jpg",
+"notes": [
+"(Seat height: 20\" - 28\")",
+"Cylinder : 8\" Black (8BAT)",
+"Base : 28\" Cool Grey nylon (28CGCE)",
+"Footring : 20\" Black turn-lock footring (20TLB)",
+"Casters : 55mm Black two-tone multi surface (55MSB)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+}
+]
+},
+{
+"group": "Lumbar",
+"options": [
+{
+"label": "Adjustable Lumbar (LUM)",
+"code": "LUM",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/LUM.jpg",
+"notes": [
+"Adjustable lumbar option add-on"
+]
+}
+]
+},
+{
+"group": "Memory Foam",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort)",
+"Call OM for compatibility"
+]
+}
+]
+},
+{
+"group": "Cylinder",
+"options": [
+{
+"label": "8'' Heavy-Duty Chrome Cylinder (8CHD)",
+"code": "8CHD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/8CHD.jpg",
+"notes": [
+"8'' heavy-duty chrome cylinder to accommodate intermediate drafting desk"
+]
+},
+{
+"label": "10'' Chrome Heavy-Duty Cylinder (10CHD)",
+"code": "10CHD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/10CHD.jpg",
+"notes": [
+"10'' chrome heavy-duty cylinder for drafting stools"
+]
+}
+]
+},
+{
+"group": "Headrest",
+"options": [
+{
+"label": "Deluxe Headrest (HRD)",
+"code": "HRD",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-HeadrestLineArt.jpg",
+"notes": [
+"Deluxe headrest with black leather-like upholstery"
+]
+}
+]
+},
+{
+"group": "Coat Rack",
+"options": [
+{
+"label": "Coat Rack (CTR)",
+"code": "CTR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CTR-OM5.jpg",
+"notes": [
+"Coat Rack"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Stools"
+},
+{
+"id": "7756",
+"code": "OM5-EX-TS",
+"dims": [
+[
+"Overall Width",
+"27″ (w/ GSP) 28″ (w/ Turn-lock)"
+],
+[
+"Overall Height",
+"44-55.5″(w/ GSP) 40-51.5″(w/ Turn-lock)"
+],
+[
+"Overall Depth",
+"27″ (w/ GSP) 28″ (w/ Turn-lock)"
+],
+[
+"Back",
+"18″w x 21″h"
+],
+[
+"Seat",
+"19.75″w x 17.5-19.75″d"
+],
+[
+"Seat Height",
+"24-32″(w/ GSP) 20-28″(w/ Turn-lock)"
+],
+[
+"COM",
+"Back = 1 yds/Seat = 0.75 yds"
+],
+[
+"Carton Weight",
+"67 pounds"
+],
+[
+"FedEx Weight",
+"195 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-EX-TS_1-scaled-e1744746209629.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-EX-TS_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-EX-TS_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-EX-TS_4-scaled.jpg"
+],
+"options": [
+{
+"group": "Additional Back Upholstery",
+"options": [
+{
+"label": "Scorpio (2300)",
+"code": "2300 Scorpio",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2300-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Gemini (2301)",
+"code": "2301 Gemini",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2301-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Virgo (2302)",
+"code": "2302 Virgo",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2302-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Taurus (2303)",
+"code": "2303 Taurus",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2303-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Capricorn (2304)",
+"code": "2304 Capricorn",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2304-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Pisces (2305)",
+"code": "2305 Pisces",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2305-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Aquarius (2306)",
+"code": "2306 Aquarius",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2306-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Leo (2307)",
+"code": "2307 Leo",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2307-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Aries (2308)",
+"code": "2308 Aries",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2308-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Sagittarius (2309)",
+"code": "2309 Sagittarius",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2309-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+},
+{
+"label": "Libra (2310)",
+"code": "2310 Libra",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/2310-OM5.jpg",
+"notes": [
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)",
+"Zodiac Overlay Backrest Upholstery Option (breathable, slightly cushioned mesh upholstery overlaid onto the slatted, OM5 PolyFlex backrest)"
+]
+}
+]
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Armless_1000X1000.jpg",
+"notes": [
+"No arms"
+]
+},
+{
+"label": "Fixed Arm Plug (F)",
+"code": "F",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-FixedArmLineArt_1000X1000.jpg",
+"notes": [
+"Fixed Arm Plug",
+"Add -F in front of arm codes to fix arm height",
+"Fixed arm height at 8.25'' above the seat"
+]
+},
+{
+"label": "Height adjustable OM5 Arms (A)",
+"code": "A",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-BK01_A-GR04_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable OM5 Arms",
+"A-BK01 Height adjustable OM5 Arms with Black arm pads (Arm frames will match frame finish)",
+"A-GR04 Height adjustable OM5 Arms with Graphite arm pads (Arm frames will match frame finish)"
+]
+},
+{
+"label": "Height&Width Adjustable, Fore/Aft, Inward Pivoting Arm Top (A-RP45)",
+"code": "A-RP45",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP45_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, fore/aft, inward pivoting arm top"
+]
+},
+{
+"label": "Height&Width Adjustable, Fore/Aft, Inward Pivoting Arm Top (A-RP50)",
+"code": "A-RP50",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP50_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, fore/aft, inward pivoting arm top"
+]
+},
+{
+"label": "Height&Width Adjustable, w/ Lockable Fore/Aft, Inward Pivoting Arm Top (A-RP65)",
+"code": "A-RP65",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP65_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, with lockable fore/aft, inward pivoting arm top"
+]
+}
+]
+},
+{
+"group": "Frame Finish",
+"options": [
+{
+"label": "Modern Black (B)",
+"code": "BK01 |",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BK01.jpg",
+"notes": []
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite Polyflex Shell Color",
+"Graphite Polyflex Shell Color"
+]
+},
+{
+"label": "Cool Grey (GR06)",
+"code": "GR06",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/GR06_Cool-Grey.jpg",
+"notes": [
+"Cool Grey",
+"Cool Grey"
+]
+}
+]
+},
+{
+"group": "Polyflex Back Finish",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-OM5.jpg",
+"notes": [
+"Modern Black",
+""
+]
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite (Inner Polyflex Finish)",
+"Graphite (Inner Polyflex Finish)"
+]
+},
+{
+"label": "Cool Grey (GR06)",
+"code": "GR06",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/GR06_Cool-Grey.jpg",
+"notes": [
+"Cool Grey (Inner Polyflex Finish)",
+"Cool Grey (Inner Polyflex Finish)"
+]
+},
+{
+"label": "Arctic White (WT01)",
+"code": "WT01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT01.jpg",
+"notes": [
+"Arctic White"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Standard Stool Height Package - Chrome (8GSPC)",
+"code": "8GSPC",
+"img": "https://www.omseating.com/wp-content/uploads/2023/11/8GSPC.jpg",
+"notes": [
+"(Seat height: 24'' - 32'')",
+"Cylinder : 8'' Chrome (8CHD)",
+"Base : Chrome grande spider base with fixed 21'' footring (21GSPC)",
+"Casters : 65mm Grey two-tone multi-surface (65MS)"
+]
+},
+{
+"label": "Turn-lock Base Package-Black (8TLB)",
+"code": "8TLB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-StoolBase_8TLB-e1745518936745.jpg",
+"notes": [
+"(Seat height: 20\" - 28\")",
+"Cylinder : 8\" Black (8BAT)",
+"Base : 28\" Black nylon (28NCE)",
+"Footring : 20\" Black turn-lock footring (20TLB)",
+"Casters : 55mm Black two-tone multi surface (55MSB)"
+]
+},
+{
+"label": "Turn-lock Base Package-Polished (8TLP)",
+"code": "8TLP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-StoolBase_8TLP.jpg",
+"notes": [
+"(Seat height: 20\" - 28\")",
+"Cylinder : 8\" Chrome (8CHD)",
+"Base : 28\" Polished aluminum (28PCE)",
+"Footring : 20\" Chrome turn-lock footring (20TL)",
+"Casters : 55mm Quiet Stem black two-tone multi surface (55QMSB)"
+]
+},
+{
+"label": "Turn-lock Base Package-Graphite (8TLGR)",
+"code": "8TLGR",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-StoolBase_8TLGR-e1745518441666.jpg",
+"notes": [
+"(Seat height: 20\" - 28\")",
+"Cylinder : 8\" Black (8BAT)",
+"Base : 28\" Graphite nylon (28GRCE)",
+"Footring : 20\" Black turn-lock footring (20TLB)",
+"Casters : 55mm Black two-tone multi surface (55MSB)"
+]
+},
+{
+"label": "Turn-lock Base Package-Cool Grey (8TLCG)",
+"code": "8TLCG",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-StoolBase_8TLCG-e1745518507848.jpg",
+"notes": [
+"(Seat height: 20\" - 28\")",
+"Cylinder : 8\" Black (8BAT)",
+"Base : 28\" Cool Grey nylon (28CGCE)",
+"Footring : 20\" Black turn-lock footring (20TLB)",
+"Casters : 55mm Black two-tone multi surface (55MSB)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+},
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+}
+]
+},
+{
+"group": "Lumbar",
+"options": [
+{
+"label": "Adjustable Lumbar (LUM)",
+"code": "LUM",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/LUM.jpg",
+"notes": [
+"Adjustable lumbar option add-on"
+]
+}
+]
+},
+{
+"group": "Memory Foam",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort)",
+"Call OM for compatibility"
+]
+}
+]
+},
+{
+"group": "Cylinder",
+"options": [
+{
+"label": "8'' Heavy-Duty Chrome Cylinder (8CHD)",
+"code": "8CHD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/8CHD.jpg",
+"notes": [
+"8'' heavy-duty chrome cylinder to accommodate intermediate drafting desk"
+]
+},
+{
+"label": "10'' Chrome Heavy-Duty Cylinder (10CHD)",
+"code": "10CHD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/10CHD.jpg",
+"notes": [
+"10'' chrome heavy-duty cylinder for drafting stools"
+]
+}
+]
+},
+{
+"group": "Headrest",
+"options": [
+{
+"label": "Deluxe Headrest (HRD)",
+"code": "HRD",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-HeadrestLineArt.jpg",
+"notes": [
+"Deluxe headrest with black leather-like upholstery"
+]
+}
+]
+},
+{
+"group": "Coat Rack",
+"options": [
+{
+"label": "Coat Rack (CTR)",
+"code": "CTR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CTR-OM5.jpg",
+"notes": [
+"Coat Rack"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Stools"
+},
+{
+"id": "8999",
+"code": "OM5-XP",
+"dims": [
+[
+"Overall Width",
+"27″"
+],
+[
+"Overall Height",
+"38.5-48.5″"
+],
+[
+"Overall Depth",
+"27″"
+],
+[
+"Back",
+"18″w x 24.5″h"
+],
+[
+"Seat",
+"19.75″w x 17-18.5″d"
+],
+[
+"Seat Height",
+"24-32″"
+],
+[
+"COM",
+"Back = 0.75 yds/Seat = 0.75 yds"
+],
+[
+"Carton Weight",
+"64 pounds"
+],
+[
+"FedEx Weight",
+"101 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5_Gaming_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5_Gaming_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5_Gaming_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5_Gaming_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-EX-A-BK01-3V02-STDB-65QHB-LUM-LOGO-HR-OM5_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-EX-A-BK01-3V02-STDB-65QHB-LUM-LOGO-HR-OM5_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-EX-A-BK01-3V02-STDB-65QHB-LUM-LOGO-HR-OM5_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-EX-A-BK01-3V02-STDB-65QHB-LUM-LOGO-HR-OM5_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-EX-A-BK01-3V02-STDB-65QHB-LUM-LOGO-HR-OM5_5-scaled.jpg"
+],
+"options": [
+{
+"group": "Accent Colors",
+"options": [
+{
+"label": "Dark Matter 3V00",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/Black_Dark-Matter_3V00-e1748641425341.jpg",
+"notes": []
+},
+{
+"label": "Inferno 3V07",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/Red_Inferno_3V07-e1748641220302.jpg",
+"notes": []
+},
+{
+"label": "Mana 3V05",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/Blue_Mana_3V05-e1748641371738.jpg",
+"notes": []
+},
+{
+"label": "Fortitude 3V02",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/Grey_Fortitude_3V02-e1748641143290.jpg",
+"notes": []
+},
+{
+"label": "Elixir 3V09",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/Purple_Elixir_3V09-e1748641328416.jpg",
+"notes": []
+},
+{
+"label": "Rarity 3V06",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/Yellow_Rarity_3V06-e1748641395224.jpg",
+"notes": []
+},
+{
+"label": "Antidote 3V10",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/White_Antidote_3V10-e1748641240482.jpg",
+"notes": []
+}
+]
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Armless_1000X1000.jpg",
+"notes": [
+"No arms"
+]
+},
+{
+"label": "Fixed Arm Plug (F)",
+"code": "F",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-FixedArmLineArt_1000X1000.jpg",
+"notes": [
+"Fixed Arm Plug",
+"Add -F in front of arm codes to fix arm height",
+"Fixed arm height at 8.25'' above the seat"
+]
+},
+{
+"label": "Height adjustable OM5 Arms (A)",
+"code": "A",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-BK01_A-GR04_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable OM5 Arms",
+"A-BK01 Height adjustable OM5 Arms with Black arm pads (Arm frames will match frame finish)",
+"A-GR04 Height adjustable OM5 Arms with Graphite arm pads (Arm frames will match frame finish)"
+]
+},
+{
+"label": "Height&Width Adjustable, Fore/Aft, Inward Pivoting Arm Top (A-RP45)",
+"code": "A-RP45",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP45_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, fore/aft, inward pivoting arm top"
+]
+},
+{
+"label": "Height&Width Adjustable, Fore/Aft, Inward Pivoting Arm Top (A-RP50)",
+"code": "A-RP50",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP50_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, fore/aft, inward pivoting arm top"
+]
+},
+{
+"label": "Height&Width Adjustable, w/ Lockable Fore/Aft, Inward Pivoting Arm Top (A-RP65)",
+"code": "A-RP65",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-A-RP65_LineArt_1000X1000.jpg",
+"notes": [
+"Height adjustable with width adjustable, with lockable fore/aft, inward pivoting arm top"
+]
+}
+]
+},
+{
+"group": "Frame Finish",
+"options": [
+{
+"label": "Modern Black (B)",
+"code": "BK01 |",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BK01.jpg",
+"notes": []
+}
+]
+},
+{
+"group": "Polyflex Back Finish",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-OM5.jpg",
+"notes": [
+"Modern Black",
+""
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Standard Seat Height Package - Black (STDB)",
+"code": "STDB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Base_STDB.jpg",
+"notes": [
+"(Seat height: 16\" - 21\")",
+"Cylinder : 5\" Black (5AF)",
+"Base : 28\" Black nylon (28NCE)",
+"Casters : 55mm Black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - Polished (STDP)",
+"code": "STDP",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-Base_STDP.jpg",
+"notes": [
+"(Seat height: 16\" - 21\")",
+"Cylinder : 5\" Chrome (5CAF)",
+"Base : 28\" Polished aluminum (28PCE)",
+"Casters : 55mm Quiet Stem black two-tone multi-surface (55QMSB)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+},
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+},
+{
+"label": "Hubless",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/Hubless-e1746131777423.jpg",
+"notes": []
+}
+]
+},
+{
+"group": "Lumbar",
+"options": [
+{
+"label": "Adjustable Lumbar (LUM)",
+"code": "LUM",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/LUM.jpg",
+"notes": [
+"Adjustable lumbar option add-on"
+]
+}
+]
+},
+{
+"group": "Memory Foam",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort)",
+"Call OM for compatibility"
+]
+}
+]
+},
+{
+"group": "Headrest",
+"options": [
+{
+"label": "Deluxe Headrest (HRD)",
+"code": "HRD",
+"img": "https://www.omseating.com/wp-content/uploads/2025/04/OM5.2-HeadrestLineArt.jpg",
+"notes": [
+"Deluxe headrest with black leather-like upholstery"
+]
+}
+]
+},
+{
+"group": "Coat Rack",
+"options": [
+{
+"label": "Coat Rack (CTR)",
+"code": "CTR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CTR-OM5.jpg",
+"notes": [
+"Coat Rack"
+]
+}
+]
+}
+],
+"group": "Gaming",
+"fabric_collections": {}
+}
+],
+"features": [
+"350 lbs . rated OM5 ® Series work chairs",
+"The OM5 remains a “modern classic” ideal for working environments from task to executive suites & boardrooms",
+"“Body-Activated Motion” responds to users’ weight without cumbersome tension knob Proprietary features such as Virtual Pause, Variable Back Response, Waterfall Flex, Seat Depth Adjustment and Field Removable Seat.",
+"Designed by: Francisco Romero of Phidesign"
+],
+"lifestyle": [
+"https://www.omseating.com/wp-content/uploads/2026/08/OM5-Evolved_small-conference.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/08/Evolved-OM5_2.jpg",
+"https://www.omseating.com/wp-content/uploads/2024/11/OM5_Reception.jpg",
+"https://www.omseating.com/wp-content/uploads/2024/11/OM5_OpenOffice.jpg",
+"https://www.omseating.com/wp-content/uploads/2024/11/OM5_Executive.jpg",
+"https://www.omseating.com/wp-content/uploads/2024/11/OM5_Healthcare.jpg",
+"https://www.omseating.com/wp-content/uploads/2024/11/OM5_Gaming.jpg"
+],
+"bim": [
+[
+"REVIT",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5-REVIT.zip"
+]
+]
+}

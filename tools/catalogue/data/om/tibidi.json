@@ -1,0 +1,833 @@
+{
+"key": "tibidi",
+"url": "https://www.omseating.com/series/tibidi-stacker/",
+"title": "Tibidi® Archives - OM | OM Seating",
+"features_raw": "",
+"tagline": "High Density stacker with multiple options.",
+"models": [
+{
+"group": "Unupholstered",
+"code": "TD2",
+"cid": "3995",
+"thumb": "https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-GN04-WHT_1-scaled.jpg"
+},
+{
+"group": "Upholstered Seat",
+"code": "TD2-S",
+"cid": "4000",
+"thumb": "https://www.omseating.com/wp-content/uploads/2021/12/TD2-S-A-3109-WHT-WHT_1-scaled.jpg"
+},
+{
+"group": "Fully Upholstered",
+"code": "TD2-F",
+"cid": "3998",
+"thumb": "https://www.omseating.com/wp-content/uploads/2021/12/TD2-F-N-3102-CHM_1-scaled.jpg"
+}
+],
+"downloads": [
+[
+"Brochure",
+"https://www.omseating.com/wp-content/uploads/2025/08/2025-OM_Tibidi-Brochure.pdf"
+],
+[
+"OM Stories 2021-2022",
+"https://www.omseating.com/wp-content/uploads/2023/10/OM-Stories_2021-2022_Product-Introductions-1.pdf"
+],
+[
+"Sales Tutorial",
+"https://www.omseating.com/wp-content/uploads/2023/10/Tibidi-Sales-Tutorial-1.pdf"
+],
+[
+"Tibidi Price List (2026)",
+"https://www.omseating.com/wp-content/uploads/2026/07/18.2026_PRICE-LIST_Tibidi.pdf"
+],
+[
+"DWG (2D/3D)",
+"https://www.omseating.com/wp-content/uploads/2025/07/CAD_Tibidi_Series.zip"
+],
+[
+"REVIT",
+"https://www.omseating.com/wp-content/uploads/2025/05/Tibidi-REVIT.zip"
+],
+[
+"Tibidi Approved Tested Materials",
+"https://www.omseating.com/wp-content/uploads/2025/07/Tibidi-Approved-Tested-Materials-1.pdf"
+],
+[
+"GREENGUARD_Certificate",
+"https://www.omseating.com/wp-content/uploads/2026/10/GREENGUARD_Certificate_Tibidi_Series_1.pdf"
+],
+[
+"BIFMA LEVEL® Certificate",
+"https://www.omseating.com/wp-content/uploads/2024/07/OMSeating_2025_SCS-SCF-07218_s.pdf"
+],
+[
+"Disassembly Recycling Instructions",
+"https://www.omseating.com/wp-content/uploads/2023/10/Disassembly_Recycling_Instructions_Tibidi.pdf"
+]
+],
+"ext_links": [
+[
+"REVIT",
+"https://www.omseating.com/wp-content/uploads/2025/05/Tibidi-REVIT.zip"
+]
+],
+"recommend": [
+"Ginny",
+"OM5 Active®",
+"Werksy®"
+],
+"chairs": [
+{
+"id": "3995",
+"code": "TD2",
+"dims": [
+[
+"Overall Width",
+"23.75″ (w/ arms), 23″ (w/o arms)"
+],
+[
+"Overall Height",
+"32″ (fixed)"
+],
+[
+"Overall Depth",
+"23.75″"
+],
+[
+"Back",
+"17.5″w x 14″h"
+],
+[
+"Seat",
+"17.5″w x 16.75″d"
+],
+[
+"Seat Height",
+"18″ (fixed)"
+],
+[
+"COM",
+"N/A"
+],
+[
+"Carton Weight",
+"14 pounds"
+],
+[
+"FedEx Weight",
+"121 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"10 year limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-GN04-WHT_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-GN04-WHT_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-GN04-WHT_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-GN04-WHT_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-GN04-WHT_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BR01-BLK_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BR01-BLK_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BR01-BLK_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BR01-BLK_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BR01-BLK_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-GR05-CHM_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-GR05-CHM_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-GR05-CHM_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-GR05-CHM_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-GR05-CHM_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BK01-CHM_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BK01-CHM_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BK01-CHM_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BK01-CHM_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BK01-CHM_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BL02-WHT_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BL02-WHT_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BL02-WHT_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BL02-WHT_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BL02-WHT_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BL04-WHT_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BL04-WHT_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BL04-WHT_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BL04-WHT_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BL04-WHT_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BR01-WHT_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BR01-WHT_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BR01-WHT_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BR01-WHT_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-BR01-WHT_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-RD03-WHT_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-RD03-WHT_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-RD03-WHT_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-RD03-WHT_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-A-RD03-WHT_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-N-BK01-BLK_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-N-BK01-BLK_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-N-BK01-BLK_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-N-BK01-BLK_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-N-BK01-BLK_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-N-BR01-BLK_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-N-BR01-BLK_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-N-BR01-BLK_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-N-BR01-BLK_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-N-BR01-BLK_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-N-BR01-CHM_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-N-BR01-CHM_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-N-BR01-CHM_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-N-BR01-CHM_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-N-BR01-CHM_5-scaled.jpg"
+],
+"options": [
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "-N",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/N-TD2.jpg",
+"notes": [
+"No Arms"
+]
+},
+{
+"label": "With Arms (A)",
+"code": "-A",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/A-TD2.jpg",
+"notes": [
+"With Arms"
+]
+}
+]
+},
+{
+"group": "Polycolors",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BK01.jpg",
+"notes": [
+"Modern Black",
+"Modern Black"
+]
+},
+{
+"label": "Moss (GN04)",
+"code": "GN04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GN04-TD2.jpg",
+"notes": [
+"Moss"
+]
+},
+{
+"label": "Sand (BR01)",
+"code": "BR01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BR01-TD2.jpg",
+"notes": [
+"Sand"
+]
+},
+{
+"label": "Snow White (WT03)",
+"code": "WT03",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT03.jpg",
+"notes": [
+"Snow White"
+]
+},
+{
+"label": "Glacier (BL04)",
+"code": "BL04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BL04-TD2.jpg",
+"notes": [
+"Glacier"
+]
+},
+{
+"label": "Fog (GR05)",
+"code": "GR05",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR05-TD2.jpg",
+"notes": [
+"Fog"
+]
+},
+{
+"label": "Navy (BL02)",
+"code": "BL02",
+"img": "https://www.omseating.com/wp-content/uploads/2024/02/BL02.jpg",
+"notes": [
+"Navy",
+"Navy"
+]
+},
+{
+"label": "Brick (RD03)",
+"code": "RD03",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RD03-TD2.jpg",
+"notes": [
+"Brick"
+]
+}
+]
+},
+{
+"group": "Finish Options",
+"options": [
+{
+"label": "Chrome (CHM)",
+"code": "CHM",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CHM-TD2.jpg",
+"notes": [
+"Chrome Frame"
+]
+},
+{
+"label": "Black (BLK)",
+"code": "BLK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BLK-TD2.jpg",
+"notes": [
+"Black Frame"
+]
+},
+{
+"label": "White (WHT)",
+"code": "WHT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WHT.jpg",
+"notes": [
+"White Frame"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Glideless Option",
+"options": [
+{
+"label": "Glideless Option (NGLD)",
+"code": "NGLD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/NGLD.jpg",
+"notes": [
+"Glideless option"
+]
+}
+]
+},
+{
+"group": "Stacking Dolly",
+"options": [
+{
+"label": "Dolly (TD2DLY)",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/TiBiDi-Dolly_1000x1000.jpg",
+"notes": [
+"Dolly",
+""
+]
+}
+]
+}
+],
+"group": "Unupholstered",
+"fabric_collections": {}
+},
+{
+"id": "4000",
+"code": "TD2-S",
+"dims": [
+[
+"Overall Width",
+"23.75″ (w/ arms), 23″ (w/o arms)"
+],
+[
+"Overall Height",
+"32″ (fixed)"
+],
+[
+"Overall Depth",
+"23.75″"
+],
+[
+"Back",
+"17.5″w x 14″h"
+],
+[
+"Seat",
+"17.5″w x 16.75″d"
+],
+[
+"Seat Height",
+"18″ (fixed)"
+],
+[
+"COM",
+"N/A"
+],
+[
+"Carton Weight",
+"14 pounds"
+],
+[
+"FedEx Weight",
+"121 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"10 year limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-S-A-3109-WHT-WHT_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-S-A-3109-WHT-WHT_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-S-A-3109-WHT-WHT_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-S-A-3109-WHT-WHT_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-S-A-3109-WHT-WHT_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-S-N-BL04-CHM_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-S-N-BL04-CHM_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-S-N-BL04-CHM_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-S-N-BL04-CHM_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-S-N-BL04-CHM_5-scaled.jpg"
+],
+"options": [
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "-N",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/N-TD2.jpg",
+"notes": [
+"No Arms"
+]
+},
+{
+"label": "With Arms (A)",
+"code": "-A",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/A-TD2.jpg",
+"notes": [
+"With Arms"
+]
+}
+]
+},
+{
+"group": "Polycolors",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BK01.jpg",
+"notes": [
+"Modern Black",
+"Modern Black"
+]
+},
+{
+"label": "Moss (GN04)",
+"code": "GN04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GN04-TD2.jpg",
+"notes": [
+"Moss"
+]
+},
+{
+"label": "Sand (BR01)",
+"code": "BR01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BR01-TD2.jpg",
+"notes": [
+"Sand"
+]
+},
+{
+"label": "Snow White (WT03)",
+"code": "WT03",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT03.jpg",
+"notes": [
+"Snow White"
+]
+},
+{
+"label": "Glacier (BL04)",
+"code": "BL04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BL04-TD2.jpg",
+"notes": [
+"Glacier"
+]
+},
+{
+"label": "Fog (GR05)",
+"code": "GR05",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR05-TD2.jpg",
+"notes": [
+"Fog"
+]
+},
+{
+"label": "Navy (BL02)",
+"code": "BL02",
+"img": "https://www.omseating.com/wp-content/uploads/2024/02/BL02.jpg",
+"notes": [
+"Navy",
+"Navy"
+]
+},
+{
+"label": "Brick (RD03)",
+"code": "RD03",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RD03-TD2.jpg",
+"notes": [
+"Brick"
+]
+}
+]
+},
+{
+"group": "Finish Options",
+"options": [
+{
+"label": "Chrome (CHM)",
+"code": "CHM",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CHM-TD2.jpg",
+"notes": [
+"Chrome Frame"
+]
+},
+{
+"label": "Black (BLK)",
+"code": "BLK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BLK-TD2.jpg",
+"notes": [
+"Black Frame"
+]
+},
+{
+"label": "White (WHT)",
+"code": "WHT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WHT.jpg",
+"notes": [
+"White Frame"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Glideless Option",
+"options": [
+{
+"label": "Glideless Option (NGLD)",
+"code": "NGLD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/NGLD.jpg",
+"notes": [
+"Glideless option"
+]
+}
+]
+},
+{
+"group": "Stacking Dolly",
+"options": [
+{
+"label": "Dolly (TD2DLY)",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/TiBiDi-Dolly_1000x1000.jpg",
+"notes": [
+"Dolly",
+""
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Cinema": 9,
+"Illusion": 9,
+"SoftSit Fabric": 10
+},
+"fabric_grades": [
+"2",
+"3",
+"4"
+],
+"group": "Upholstered Seat"
+},
+{
+"id": "3998",
+"code": "TD2-F",
+"dims": [
+[
+"Overall Width",
+"23.75″ (w/ arms), 23″ (w/o arms)"
+],
+[
+"Overall Height",
+"32″"
+],
+[
+"Overall Depth",
+"23.75″"
+],
+[
+"Back",
+"17.5″w x 14″h"
+],
+[
+"Seat",
+"17.5″w x 16.75″d"
+],
+[
+"Seat Height",
+"18″ (fixed)"
+],
+[
+"COM",
+"N/A"
+],
+[
+"Carton Weight",
+"14 pounds"
+],
+[
+"FedEx Weight",
+"121 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"10 year limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-F-N-3102-CHM_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-F-N-3102-CHM_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-F-N-3102-CHM_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-F-N-3102-CHM_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-F-N-GN04-CHM_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-F-N-GN04-CHM_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-F-N-GN04-CHM_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-F-N-GN04-CHM_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2021/12/TD2-F-N-GN04-CHM_5-scaled.jpg"
+],
+"options": [
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "-N",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/N-TD2.jpg",
+"notes": [
+"No Arms"
+]
+},
+{
+"label": "With Arms (A)",
+"code": "-A",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/A-TD2.jpg",
+"notes": [
+"With Arms"
+]
+}
+]
+},
+{
+"group": "Polycolors",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BK01.jpg",
+"notes": [
+"Modern Black",
+"Modern Black"
+]
+},
+{
+"label": "Moss (GN04)",
+"code": "GN04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GN04-TD2.jpg",
+"notes": [
+"Moss"
+]
+},
+{
+"label": "Sand (BR01)",
+"code": "BR01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BR01-TD2.jpg",
+"notes": [
+"Sand"
+]
+},
+{
+"label": "Snow White (WT03)",
+"code": "WT03",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT03.jpg",
+"notes": [
+"Snow White"
+]
+},
+{
+"label": "Glacier (BL04)",
+"code": "BL04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BL04-TD2.jpg",
+"notes": [
+"Glacier"
+]
+},
+{
+"label": "Fog (GR05)",
+"code": "GR05",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR05-TD2.jpg",
+"notes": [
+"Fog"
+]
+},
+{
+"label": "Navy (BL02)",
+"code": "BL02",
+"img": "https://www.omseating.com/wp-content/uploads/2024/02/BL02.jpg",
+"notes": [
+"Navy",
+"Navy"
+]
+},
+{
+"label": "Brick (RD03)",
+"code": "RD03",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RD03-TD2.jpg",
+"notes": [
+"Brick"
+]
+}
+]
+},
+{
+"group": "Finish Options",
+"options": [
+{
+"label": "Chrome (CHM)",
+"code": "CHM",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CHM-TD2.jpg",
+"notes": [
+"Chrome Frame"
+]
+},
+{
+"label": "Black (BLK)",
+"code": "BLK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BLK-TD2.jpg",
+"notes": [
+"Black Frame"
+]
+},
+{
+"label": "White (WHT)",
+"code": "WHT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WHT.jpg",
+"notes": [
+"White Frame"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Glideless Option",
+"options": [
+{
+"label": "Glideless Option (NGLD)",
+"code": "NGLD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/NGLD.jpg",
+"notes": [
+"Glideless option"
+]
+}
+]
+},
+{
+"group": "Stacking Dolly",
+"options": [
+{
+"label": "Dolly (TD2DLY)",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/TiBiDi-Dolly_1000x1000.jpg",
+"notes": [
+"Dolly",
+""
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1
+},
+"fabric_grades": [
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Fully Upholstered"
+}
+],
+"features": [
+"Stackability index of 45 chairs with no upholstery , 25 chairs with upholstery",
+"Seat and back available in 8 colors",
+"Optional armpads match the seat-back color palette",
+"Frame available in 3 finishes : Black, White, and Chrome",
+"Fully, upholstered OM In-Stock and proprietary materials available",
+"Designed by Giancarlo Bisaglia of Global Design Studio"
+],
+"lifestyle": [
+"https://www.omseating.com/wp-content/uploads/2023/08/Tibidi-WEB.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/12/Activity-Room.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/12/Conference-Hall.jpg"
+],
+"bim": [
+[
+"REVIT",
+"https://www.omseating.com/wp-content/uploads/2025/05/Tibidi-REVIT.zip"
+]
+]
+}

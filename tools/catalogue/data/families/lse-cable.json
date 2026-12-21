@@ -1,0 +1,102 @@
+{
+"id": "lse-cable",
+"maker": "Lone Star Ergo",
+"name": "Cable management",
+"cat": "Power & cable",
+"src": "https://www.lonestarergo.com/cable-management",
+"find": null,
+"sub": [
+"https://www.lonestarergo.com/spinew",
+"https://www.lonestarergo.com/trough-w"
+],
+"products": [
+{
+"url": "https://www.lonestarergo.com/spinew",
+"name": "SpineW | Lone Star Ergo",
+"ogtitle": "SpineW | Lone Star Ergo",
+"meta": "",
+"images": [
+"https://static.wixstatic.com/media/8f4873_0867f3ed431a425f9bb7d923c4776fa7~mv2.png/v1/fill/w_2500,h_1413,al_c/8f4873_0867f3ed431a425f9bb7d923c4776fa7~mv2.png",
+"https://www.lonestarergo.com/quality_auto/Cable%20management%20WHT.png",
+"https://www.lonestarergo.com/quality_auto/Single%20monitor%20arm%2002_edited.png",
+"https://www.lonestarergo.com/quality_auto/Dual%20monitor%20arm%2003.png",
+"https://www.lonestarergo.com/quality_auto/2%20SOCKET%20PWR%20-%20BLK_edited.png",
+"https://www.lonestarergo.com/quality_auto/Pronto%20P33%20in%20white%20in%20Rendering%203.jpg"
+],
+"pdfs": [
+[
+"CUTSHEET",
+"https://www.lonestarergo.com/_files/ugd/8f4873_5e3054d50ab345bab135a73b270ec38a.pdf"
+]
+],
+"text": [
+"Spine",
+"PRODUCT CODE: LSE-CMS-* * * LIST PRICE: $175",
+"FEATURES",
+"• Conceal and organize wires and cables",
+"beneath a height adjustable table to create",
+"an attractive, functional, and uncluttered",
+"workspace. • Size: 2.7” x 1,.4” • Total Length: 50.4” • Four cable channels inside the cable",
+"manager to separate power and data",
+"cables. • Mounting Plate that attaches to the",
+"underside of the work surface. • Weighted Base that sits on the floor to",
+"provide a stable base to route wires and",
+"cables. • Available Colors: - Silver (SLV) - Black (BLK) - White (WHT) • Warranty: 15 years.",
+"RELATED PRODUCTS",
+"Maverick Single Monitor Arm",
+"Maverick Dual Monitor Arm",
+"2-Outlet Desktop Power"
+]
+},
+{
+"url": "https://www.lonestarergo.com/trough-w",
+"name": "Trough W | Lone Star Ergo",
+"ogtitle": "Trough W | Lone Star Ergo",
+"meta": "",
+"images": [
+"https://static.wixstatic.com/media/8f4873_ab1bbbb30bc54581a7a1caa1c94667c0~mv2.png/v1/fill/w_2500,h_2500,al_c/8f4873_ab1bbbb30bc54581a7a1caa1c94667c0~mv2.png",
+"https://www.lonestarergo.com/quality_auto/AK-XC01-800%20blk.png",
+"https://www.lonestarergo.com/quality_auto/Single%20monitor%20arm%2002_edited.png",
+"https://www.lonestarergo.com/quality_auto/Dual%20monitor%20arm%2003.png",
+"https://www.lonestarergo.com/quality_auto/2%20SOCKET%20PWR%20-%20BLK_edited.png",
+"https://www.lonestarergo.com/quality_auto/Pronto%20P33%20in%20white%20in%20Rendering%203.jpg"
+],
+"pdfs": [
+[
+"CUTSHEET",
+"https://www.lonestarergo.com/_files/ugd/8f4873_4e9f847ec53744078a45615672c80a48.pdf"
+]
+],
+"text": [
+"Trough",
+"PRODUCT CODE: LSE-CMT-* * * LIST PRICE: $175",
+"FEATURES",
+"• Cable Trough constructed of steel to manage all of your wires and cables for",
+"your workspace. • Front and rear access allows for ease of",
+"use for adding or removing wires and",
+"cables. • Dimensions: 31.5”W x 5”D x 3”H • Easy installation with only three screws. • Available Colors: - Silver (SLV) - Black (BLK) - White (WHT) • Warranty: 15 years.",
+"RELATED PRODUCTS",
+"Maverick Single Monitor Arm",
+"Maverick Dual Monitor Arm",
+"2-Outlet Desktop Power"
+]
+}
+],
+"page": {
+"url": "https://www.lonestarergo.com/cable-management",
+"name": "Cable Management",
+"ogtitle": "Cable Management | Lone Star Ergo",
+"meta": "",
+"images": [
+"https://static.wixstatic.com/media/8f4873_ab1bbbb30bc54581a7a1caa1c94667c0~mv2.png/v1/fill/w_2500,h_2500,al_c/8f4873_ab1bbbb30bc54581a7a1caa1c94667c0~mv2.png",
+"https://www.lonestarergo.com/quality_auto/AK-XC01-800%20blk.png",
+"https://www.lonestarergo.com/quality_auto/Cable%20management%20BLK.png"
+],
+"pdfs": [],
+"text": [
+"SELECT A MODEL FOR MORE DETAIL",
+"Trough",
+"Spine"
+]
+}
+}

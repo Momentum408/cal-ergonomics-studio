@@ -1,0 +1,38 @@
+{
+ "PT76HD": [
+  {
+   "file": "IU76HD.glb",
+   "cad": "IU76HD"
+  }
+ ],
+ "PT76PD": [
+  {
+   "file": "IU76PD.glb",
+   "cad": "IU76PD"
+  }
+ ],
+ "PT77HD": [
+  {
+   "file": "IU77HD.glb",
+   "cad": "IU77HD"
+  }
+ ],
+ "PT77PD": [
+  {
+   "file": "IU77PD.glb",
+   "cad": "IU77PD"
+  }
+ ],
+ "PT79HD": [
+  {
+   "file": "IU79HD.glb",
+   "cad": "IU79HD"
+  }
+ ],
+ "PT79PD": [
+  {
+   "file": "IU79PD.glb",
+   "cad": "IU79PD"
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+"id": "studiowise-team",
+"maker": "StudioWise",
+"name": "Team & mobile tables",
+"cat": "Tables",
+"src": "https://studiowisedesign.com/products/team/",
+"find": "studiowisedesign\\.com/product/[a-z-]+-(team|mobile)/",
+"products": [
+{
+"url": "https://studiowisedesign.com/product/strut-mobile/",
+"name": "Strut Mobile",
+"ogtitle": "Strut Mobile",
+"meta": "",
+"images": [
+"https://studiowisedesign.com/wp-content/uploads/2021/09/Strut-Mobile-4-jpg.webp",
+"https://studiowisedesign.com/wp-content/uploads/2021/09/Strut-Mobile-4-480x229.jpg.webp",
+"https://studiowisedesign.com/wp-content/uploads/2021/09/Strut-Mobile-3-480x229.jpg.webp",
+"https://studiowisedesign.com/wp-content/uploads/2021/09/Strut-Mobile-2-480x229.jpg.webp",
+"https://studiowisedesign.com/wp-content/uploads/2021/09/Strut-Mobile-1-480x229.jpg.webp"
+],
+"pdfs": [
+[
+"[PDF] Specs",
+"https://studiowisedesign.com/wp-content/uploads/2023/04/STRUT-MOBILE-COLLECTION-2023-PDF-PRODUCT-SPECS.pdf"
+]
+],
+"text": [
+"For the innovators. The visionaries. The ones who can’t help but express. Strut Mobile rolls anywhere and brings a subtle confidence with it, so everyone can get a taste.",
+"[PDF] Specs"
+]
+},
+{
+"url": "https://studiowisedesign.com/product/apex-mobile/",
+"name": "Apex Mobile",
+"ogtitle": "Apex Mobile",
+"meta": "",
+"images": [
+"https://studiowisedesign.com/wp-content/uploads/2021/09/Apex-Mobile-1-jpg.webp",
+"https://studiowisedesign.com/wp-content/uploads/2021/09/Apex-Mobile-1-480x229.jpg.webp",
+"https://studiowisedesign.com/wp-content/uploads/2021/09/Apex-Mobile-2-480x229.jpg.webp"
+],
+"pdfs": [
+[
+"[PDF] Specs",
+"https://studiowisedesign.com/wp-content/uploads/2023/06/APEX-COLLECTION-2023-PDF-PRODUCT-SPECS-mobile.pdf"
+]
+],
+"text": [
+"A perfect mix of utility and looks, Apex Mobile goes wherever you need it to, and always makes you want to bring your best to the table.",
+"[PDF] Specs"
+]
+},
+{
+"url": "https://studiowisedesign.com/product/geo-mobile/",
+"name": "Geo Mobile",
+"ogtitle": "Geo Mobile",
+"meta": "",
+"images": [
+"https://studiowisedesign.com/wp-content/uploads/2021/10/Geo-Mobile-3-jpg.webp",
+"https://studiowisedesign.com/wp-content/uploads/2021/10/Geo-Mobile-3-480x229.jpg.webp",
+"https://studiowisedesign.com/wp-content/uploads/2021/10/Geo-Mobile-2-480x229.jpg.webp"
+],
+"pdfs": [
+[
+"[PDF] Specs",
+"https://studiowisedesign.com/wp-content/uploads/2023/04/GEO-MOBILE-COLLECTION-2023-PDF-PRODUCT-SPECS.pdf"
+]
+],
+"text": [
+"A textbook execution of geometric design, Geo Mobile’s cool, clean lines and smooth casters add movable, modern beauty to any space.",
+"[PDF] Specs"
+]
+},
+{
+"url": "https://studiowisedesign.com/product/blox-mobile/",
+"name": "Blox Mobile",
+"ogtitle": "Blox Mobile",
+"meta": "",
+"images": [
+"https://studiowisedesign.com/wp-content/uploads/2021/10/Blox-Mobile-1-jpg.webp",
+"https://studiowisedesign.com/wp-content/uploads/2021/10/Blox-Mobile-1-480x229.jpg.webp",
+"https://studiowisedesign.com/wp-content/uploads/2021/10/Blox-Mobile-2-480x229.jpg.webp"
+],
+"pdfs": [
+[
+"[PDF] Specs",
+"https://studiowisedesign.com/wp-content/uploads/2023/04/BLOX-MOBILE-COLLECTION-2023-PDF-PRODUCT-SPECS.pdf"
+]
+],
+"text": [
+"Quiet confidence doesn’t have to try hard to be cool. It’s minimal and unshakeable, like Blox Mobile—a streamlined design with smooth-rolling casters that can handle your busiest workdays.",
+"[PDF] Specs"
+]
+},
+{
+"url": "https://studiowisedesign.com/product/parson-mobile/",
+"name": "Parson Mobile",
+"ogtitle": "Parson Mobile",
+"meta": "",
+"images": [
+"https://studiowisedesign.com/wp-content/uploads/2021/10/Parson-Mobile-2-jpg.webp",
+"https://studiowisedesign.com/wp-content/uploads/2021/10/Parson-Mobile-2-480x229.jpg.webp",
+"https://studiowisedesign.com/wp-content/uploads/2021/10/Parson-Mobile-1-480x229.jpg.webp"
+],
+"pdfs": [
+[
+"[PDF] Specs",
+"https://studiowisedesign.com/wp-content/uploads/2023/04/PARSON-MOBILE-COLLECTION-2023-PDF-PRODUCT-SPECS.pdf"
+]
+],
+"text": [
+"Parson Mobile goes where you go, and blends classic design and timeless style with endless functionality for a table you can use anywhere, any way you like.",
+"[PDF] Specs"
+]
+},
+{
+"url": "https://studiowisedesign.com/product/apex-team/",
+"name": "Apex Team",
+"ogtitle": "Apex Team",
+"meta": "",
+"images": [
+"https://studiowisedesign.com/wp-content/uploads/2021/10/Apex-Conference-jpg.webp",
+"https://studiowisedesign.com/wp-content/uploads/2021/10/Apex-Conference-480x229.jpg.webp"
+],
+"pdfs": [
+[
+"[PDF] Specs",
+"https://studiowisedesign.com/wp-content/uploads/2023/06/APEX-COLLECTION-2023-PDF-PRODUCT-SPECS-team.pdf"
+]
+],
+"text": [
+"A perfect mix of utility and looks, Apex Team makes everyone want to bring their best to the table.",
+"[PDF] Specs"
+]
+},
+{
+"url": "https://studiowisedesign.com/product/geo-team/",
+"name": "Geo Team",
+"ogtitle": "Geo Team",
+"meta": "",
+"images": [
+"https://studiowisedesign.com/wp-content/uploads/2021/10/Geo_Team_2-jpg.webp",
+"https://studiowisedesign.com/wp-content/uploads/2021/10/Geo_Team_2-480x229.jpg.webp",
+"https://studiowisedesign.com/wp-content/uploads/2021/10/Geo_Team_1-480x229.jpg.webp"
+],
+"pdfs": [
+[
+"[PDF] Specs",
+"https://studiowisedesign.com/wp-content/uploads/2023/04/GEO-TEAM-COLLECTION-2023-PDF-PRODUCT-SPECS.pdf"
+]
+],
+"text": [
+"A textbook execution of geometric design, Geo Team’s cool, clean lines add modern beauty to any meeting space.",
+"[PDF] Specs"
+]
+},
+{
+"url": "https://studiowisedesign.com/product/blox-team/",
+"name": "Blox Team",
+"ogtitle": "Blox Team",
+"meta": "",
+"images": [
+"https://studiowisedesign.com/wp-content/uploads/2021/10/Blox_Team_1-jpg.webp",
+"https://studiowisedesign.com/wp-content/uploads/2021/10/Blox_Team_1-480x229.jpg.webp",
+"https://studiowisedesign.com/wp-content/uploads/2021/10/Blox_team_2-480x229.jpg.webp"
+],
+"pdfs": [
+[
+"[PDF] Specs",
+"https://studiowisedesign.com/wp-content/uploads/2023/04/BLOX-TEAM-COLLECTION-2023-PDF-PRODUCT-SPECS.pdf"
+]
+],
+"text": [
+"Quiet confidence doesn’t have to try hard to be cool. It’s minimal and unshakeable, like Blox Team—a streamlined design that can handle the liveliest brainstorming sessions.",
+"[PDF] Specs"
+]
+},
+{
+"url": "https://studiowisedesign.com/product/parson-team/",
+"name": "Parson Team",
+"ogtitle": "Parson Team",
+"meta": "",
+"images": [
+"https://studiowisedesign.com/wp-content/uploads/2021/10/Parson_Team_1-jpg.webp",
+"https://studiowisedesign.com/wp-content/uploads/2021/10/Parson_Team_1-480x229.jpg.webp",
+"https://studiowisedesign.com/wp-content/uploads/2021/10/Parson_Team_2-480x229.jpg.webp"
+],
+"pdfs": [
+[
+"[PDF] Specs",
+"https://studiowisedesign.com/wp-content/uploads/2023/04/PARSON-TEAM-COLLECTION-2023-PDF-PRODUCT-SPECS.pdf"
+]
+],
+"text": [
+"[PDF] Specs"
+]
+}
+],
+"page": {
+"url": "https://studiowisedesign.com/products/team/",
+"name": "",
+"ogtitle": "",
+"meta": "",
+"images": [],
+"pdfs": [],
+"text": [
+"Apex Team",
+"Geo Team",
+"Blox Team",
+"Parson Team"
+]
+}
+}

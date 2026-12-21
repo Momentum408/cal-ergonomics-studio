@@ -1,0 +1,1463 @@
+{
+"key": "werksy",
+"url": "https://www.omseating.com/series/werksy-wy/",
+"title": "Werksy® Archives - OM | OM Seating",
+"features_raw": "",
+"tagline": "Work+Easy! Werksy your way!",
+"models": [
+{
+"group": "Guest",
+"code": "WY2-G",
+"cid": "1490",
+"thumb": "https://www.omseating.com/wp-content/uploads/2022/07/WY2G-BK01-S-COM-BLK_1-scaled.jpg"
+},
+{
+"group": "4-Star",
+"code": "WY2-4S",
+"cid": "1502",
+"thumb": "https://www.omseating.com/wp-content/uploads/2022/07/WY1GL_1-scaled.jpg"
+},
+{
+"group": "Multi-Tasker",
+"code": "WY2-T",
+"cid": "1493",
+"thumb": "https://www.omseating.com/wp-content/uploads/2022/07/WY2T_1-scaled.jpg"
+},
+{
+"group": "Stool",
+"code": "WY2-4S-GS",
+"cid": "10317",
+"thumb": "https://www.omseating.com/wp-content/uploads/2026/07/WY2-4S-GS_1-1-scaled.jpg"
+},
+{
+"group": "Stool",
+"code": "WY2-TS",
+"cid": "1499",
+"thumb": "https://www.omseating.com/wp-content/uploads/2022/07/WY2TS-GSb-BK01-S-Q102-8TLB-8CHD_1-scaled.jpg"
+},
+{
+"group": "Rocker",
+"code": "WY2-R",
+"cid": "1496",
+"thumb": "https://www.omseating.com/wp-content/uploads/2022/07/WY2R-GSb-GR08-S-COM-RKB_1-scaled.jpg"
+}
+],
+"downloads": [
+[
+"Brochure",
+"https://www.omseating.com/wp-content/uploads/2025/08/2025_OM_Werksy-Brochure.pdf"
+],
+[
+"Sales Tutorial",
+"https://www.omseating.com/wp-content/uploads/2022/09/Sales_Tutorial_Werksy_Series-1.pdf"
+],
+[
+"Werksy Price List (2026)",
+"https://www.omseating.com/wp-content/uploads/2026/07/20.2026_PRICE-LIST_Werksy.pdf"
+],
+[
+"DWG (2D/3D)",
+"https://www.omseating.com/wp-content/uploads/2022/09/CAD_Werksy_Series-1.zip"
+],
+[
+"Assembly Instructions",
+"https://www.omseating.com/wp-content/uploads/2022/09/Assembly_Instructions_Werksy-Collection-1.pdf"
+],
+[
+"GREENGUARD_Certificate",
+"https://www.omseating.com/wp-content/uploads/2026/10/GREENGUARD_Certificate_Werksy_Series_1.pdf"
+],
+[
+"BIFMA LEVEL® Certificate",
+"https://www.omseating.com/wp-content/uploads/2024/07/OMSeating_2025_SCS-SCF-07218_s.pdf"
+],
+[
+"Disassembly Recycling Instructions",
+"https://www.omseating.com/wp-content/uploads/2022/09/Disassembly_Recycling_Instructions_Werksy-1.pdf"
+]
+],
+"ext_links": [],
+"recommend": [
+"Ginny",
+"OM5 Active®",
+"Plot Twist®",
+"Tibidi®"
+],
+"chairs": [
+{
+"id": "1490",
+"code": "WY2-G",
+"dims": [
+[
+"Overall Width",
+"25″"
+],
+[
+"Overall Height",
+"30.5″"
+],
+[
+"Overall Depth",
+"25″"
+],
+[
+"Back",
+"14″w x 15″h"
+],
+[
+"Seat",
+"19″w x 18.5″d"
+],
+[
+"Seat Height",
+"18″ (fixed)"
+],
+[
+"COM",
+"0.75 yard (seat), 1.5 yards (full)"
+],
+[
+"Carton Weight",
+"35 pounds"
+],
+[
+"FedEx Weight",
+"195 pounds"
+],
+[
+"Arms",
+"N/A"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2G-BK01-S-COM-BLK_1-1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2G_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2G_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2G_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2G_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2G_6-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2G_7-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2G_8-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2G_9-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2G_10-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2G_11-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2G_12-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2G_13-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2G_14-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2G_15-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2G_16-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2G_17-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/werksy_floor_stack_2.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/werksy_floor_stack_1.jpg"
+],
+"options": [
+{
+"group": "Werksy Shell Color",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-WY.jpg",
+"notes": [
+"Modern Black"
+]
+},
+{
+"label": "Noble Grey (GR08)",
+"code": "GR08",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR08-Noble-Grey.jpg",
+"notes": [
+"Noble Grey"
+]
+},
+{
+"label": "Silk White (WT06)",
+"code": "WT06",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT06.jpg",
+"notes": [
+"Silk White"
+]
+}
+]
+},
+{
+"group": "Finish Options",
+"options": [
+{
+"label": "Black Powdercoat (BLK)",
+"code": "BLK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BLK-WY.jpg",
+"notes": [
+"Black powdercoated frame with glides"
+]
+},
+{
+"label": "Grey Powdercoat (GRY)",
+"code": "GRY",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GRY-WY.jpg",
+"notes": [
+"Grey powdercoated frame with glides"
+]
+},
+{
+"label": "Chrome (CHM)",
+"code": "CHM-G",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CHM-G-WY.jpg",
+"notes": [
+"Chrome frame with glides"
+]
+}
+]
+},
+{
+"group": "Upholstery Options",
+"options": [
+{
+"label": "Seat Upholstery (S)",
+"code": "Werksy Seat Upholstery",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Werksy-Quilt-Seat-Upholstery.jpg",
+"notes": []
+},
+{
+"label": "Full Upholstery (F)",
+"code": "Werksy Full Upholstery",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Werksy-Quilt-Full-Upholstery.jpg",
+"notes": []
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "TB133-1",
+"code": "TB133-1",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet the former CA-TB133 fire code"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2,
+"Werksy® Quilt Collection": 12
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Guest"
+},
+{
+"id": "1502",
+"code": "WY2-4S",
+"dims": [
+[
+"Overall Width",
+"27.25″"
+],
+[
+"Overall Height",
+"29.5-33.5″"
+],
+[
+"Overall Depth",
+"27.25″"
+],
+[
+"Back",
+"14″w x 15″h"
+],
+[
+"Seat",
+"19″w x 18.5″d"
+],
+[
+"Seat Height",
+"16.5-20.5″"
+],
+[
+"COM",
+"0.75 yard (seat), 1.5 yards (full)"
+],
+[
+"Carton Weight",
+"36 pounds"
+],
+[
+"FedEx Weight",
+"101 pounds"
+],
+[
+"Arms",
+"N/A"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2022/07/WY1GL_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY1GL_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY24S-Ta-BK01-S-COM-STDB_1-1-scaled.jpg"
+],
+"options": [
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Guest Swivel (GSb)",
+"code": "GSb",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GSb.jpg",
+"notes": [
+"Height Adjustable"
+]
+},
+{
+"label": "Tilt Mechanism (T1a)",
+"code": "T1a",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/T1a.jpg",
+"notes": [
+"Height Adjustable",
+"Light Tilt Motion"
+]
+}
+]
+},
+{
+"group": "Werksy Shell Color",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-WY.jpg",
+"notes": [
+"Modern Black"
+]
+},
+{
+"label": "Noble Grey (GR08)",
+"code": "GR08",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR08-Noble-Grey.jpg",
+"notes": [
+"Noble Grey"
+]
+},
+{
+"label": "Silk White (WT06)",
+"code": "WT06",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT06.jpg",
+"notes": [
+"Silk White"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Standard Seat Height Package - Black (STDB)",
+"code": "STDB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/STDB_WY2-4S.jpg",
+"notes": [
+"(Seat Height: 16.5'' - 20.5'')",
+"Cylinder : 4'' Black (4BCE)",
+"Base : 4-star Black (27BL4)"
+]
+},
+{
+"label": "Standard Seat Height Package - Polished (STDP)",
+"code": "STDP",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/STDP_WY2-4S.jpg",
+"notes": [
+"(Seat Height: 16.5'' - 20.5'')",
+"Cylinder : 4'' Chrome (4CCE)",
+"Base : 4-star Polished (27PL4)"
+]
+},
+{
+"label": "Fixed Height Package - Black (FHB)",
+"code": "FHB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/FHB_WY2-4S.jpg",
+"notes": [
+"(Seat Height: 18.5'')",
+"Cylinder : 5'' Black (5BCEF)",
+"Base : 4-star Black (27BL4)"
+]
+},
+{
+"label": "Fixed Height Package - Polished (FHP)",
+"code": "FHP",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/FHP_WY2-4S.jpg",
+"notes": [
+"(Seat Height: 18.5'')",
+"Cylinder : 5'' Chrome (5CCEF)",
+"Base : 4-star Polished (27PL4)"
+]
+}
+]
+},
+{
+"group": "Upholstery Options",
+"options": [
+{
+"label": "Seat Upholstery (S)",
+"code": "Werksy Seat Upholstery",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Werksy-Quilt-Seat-Upholstery.jpg",
+"notes": []
+},
+{
+"label": "Full Upholstery (F)",
+"code": "Werksy Full Upholstery",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Werksy-Quilt-Full-Upholstery.jpg",
+"notes": []
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "TB133-1",
+"code": "TB133-1",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet the former CA-TB133 fire code"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2,
+"Werksy® Quilt Collection": 12
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "4-Star"
+},
+{
+"id": "1493",
+"code": "WY2-T",
+"dims": [
+[
+"Overall Width",
+"25″"
+],
+[
+"Overall Height",
+"29.5-34.5″"
+],
+[
+"Overall Depth",
+"25″"
+],
+[
+"Back",
+"14″w x 15″h"
+],
+[
+"Seat",
+"19″w x 18.5″d"
+],
+[
+"Seat Height",
+"16-21″"
+],
+[
+"COM",
+"0.75 yard (seat), 1.5 yards (full)"
+],
+[
+"Carton Weight",
+"36 pounds"
+],
+[
+"FedEx Weight",
+"101 pounds"
+],
+[
+"Arms",
+"N/A"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2T_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2T_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2T_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2T_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2T_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2T_6-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2T_7-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2T_8-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2T_9-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2T_10-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2T_11-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2T_12-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2T_13-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2T_14-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2T_White_Base_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2T_White_Base_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2T_White_Base_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2T_White_Base_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2T_15-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2T_16-scaled.jpg"
+],
+"options": [
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Guest Swivel (GSb)",
+"code": "GSb",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GSb.jpg",
+"notes": [
+"Height Adjustable"
+]
+},
+{
+"label": "Tilt Mechanism (T1a)",
+"code": "T1a",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/T1a.jpg",
+"notes": [
+"Height Adjustable",
+"Light Tilt Motion"
+]
+}
+]
+},
+{
+"group": "Werksy Shell Color",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-WY.jpg",
+"notes": [
+"Modern Black"
+]
+},
+{
+"label": "Noble Grey (GR08)",
+"code": "GR08",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR08-Noble-Grey.jpg",
+"notes": [
+"Noble Grey"
+]
+},
+{
+"label": "Silk White (WT06)",
+"code": "WT06",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT06.jpg",
+"notes": [
+"Silk White"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Standard Seat Height Package - Black (STDB)",
+"code": "STDB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/STDB-WY2-T.jpg",
+"notes": [
+"(Seat Height: 16'' - 21'')",
+"Cylinder : 5'' Black (5BWY)",
+"Base : 25'' Black powdercoat (25BWY)",
+"Casters : 55mm Black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - Polished (STDP)",
+"code": "STDP",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/STDP-WY2-T.jpg",
+"notes": [
+"(Seat Height: 16'' - 21'')",
+"Cylinder : 5'' Black (5BWY)",
+"Base : 25'' Two-tone polished aluminum (25PWY)",
+"Casters : 55mm Black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - White (STDW)",
+"code": "STDW",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/STDW-WY2-T.jpg",
+"notes": [
+"(Seat Height: 16'' - 21'')",
+"Cylinder : 5'' White (5WWY)",
+"Base : 25\" White powdercoat (25WWY)",
+"Casters : 55mm White two-tone multi-surface (55MSW)"
+]
+}
+]
+},
+{
+"group": "Upholstery Options",
+"options": [
+{
+"label": "Seat Upholstery (S)",
+"code": "Werksy Seat Upholstery",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Werksy-Quilt-Seat-Upholstery.jpg",
+"notes": []
+},
+{
+"label": "Full Upholstery (F)",
+"code": "Werksy Full Upholstery",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Werksy-Quilt-Full-Upholstery.jpg",
+"notes": []
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "50mm Reverse Braking Caster (50R)",
+"code": "50R",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50R.jpg",
+"notes": [
+"50mm Reverse Braking Caster",
+"Restricted chair movement when chair IS in use"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "TB133-1",
+"code": "TB133-1",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet the former CA-TB133 fire code"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2,
+"Werksy® Quilt Collection": 12
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Multi-Tasker"
+},
+{
+"id": "10317",
+"code": "WY2-4S-GS",
+"dims": [
+[
+"Overall Width",
+"27.25″"
+],
+[
+"Overall Height",
+"29.5-33.5″"
+],
+[
+"Overall Depth",
+"27.25″"
+],
+[
+"Back",
+"14″w x 15″h"
+],
+[
+"Seat",
+"19″w x 18.5″d"
+],
+[
+"Seat Height",
+"16.5-20.5″"
+],
+[
+"COM",
+"0.75 yard (seat), 1.5 yards (full)"
+],
+[
+"Carton Weight",
+"36 pounds"
+],
+[
+"FedEx Weight",
+"101 pounds"
+],
+[
+"Arms",
+"N/A"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2026/07/WY2-4S-GS_1-1-scaled.jpg"
+],
+"options": [
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Guest Swivel (GSb)",
+"code": "GSb",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GSb.jpg",
+"notes": [
+"Height Adjustable"
+]
+}
+]
+},
+{
+"group": "Werksy Shell Color",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-WY.jpg",
+"notes": [
+"Modern Black"
+]
+},
+{
+"label": "Noble Grey (GR08)",
+"code": "GR08",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR08-Noble-Grey.jpg",
+"notes": [
+"Noble Grey"
+]
+},
+{
+"label": "Silk White (WT06)",
+"code": "WT06",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT06.jpg",
+"notes": [
+"Silk White"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Standard Seat Height Package - Black (STDB)",
+"code": "STDB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/STDB_WY2-4S.jpg",
+"notes": [
+"(Seat Height: 16.5'' - 20.5'')",
+"Cylinder : 4'' Black (4BCE)",
+"Base : 4-star Black (27BL4)"
+]
+},
+{
+"label": "Standard Seat Height Package - Polished (STDP)",
+"code": "STDP",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/STDP_WY2-4S.jpg",
+"notes": [
+"(Seat Height: 16.5'' - 20.5'')",
+"Cylinder : 4'' Chrome (4CCE)",
+"Base : 4-star Polished (27PL4)"
+]
+},
+{
+"label": "Fixed Height Package - Black (FHB)",
+"code": "FHB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/FHB_WY2-4S.jpg",
+"notes": [
+"(Seat Height: 18.5'')",
+"Cylinder : 5'' Black (5BCEF)",
+"Base : 4-star Black (27BL4)"
+]
+},
+{
+"label": "Fixed Height Package - Polished (FHP)",
+"code": "FHP",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/FHP_WY2-4S.jpg",
+"notes": [
+"(Seat Height: 18.5'')",
+"Cylinder : 5'' Chrome (5CCEF)",
+"Base : 4-star Polished (27PL4)"
+]
+}
+]
+},
+{
+"group": "Upholstery Options",
+"options": [
+{
+"label": "Seat Upholstery (S)",
+"code": "Werksy Seat Upholstery",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Werksy-Quilt-Seat-Upholstery.jpg",
+"notes": []
+},
+{
+"label": "Full Upholstery (F)",
+"code": "Werksy Full Upholstery",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Werksy-Quilt-Full-Upholstery.jpg",
+"notes": []
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "TB133-1",
+"code": "TB133-1",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet the former CA-TB133 fire code"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2,
+"Werksy® Quilt Collection": 12
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Stool"
+},
+{
+"id": "1499",
+"code": "WY2-TS",
+"dims": [
+[
+"Overall Width",
+"27″"
+],
+[
+"Overall Height",
+"38.5 – 48.5″"
+],
+[
+"Overall Depth",
+"27″"
+],
+[
+"Back",
+"14″w x 15″h"
+],
+[
+"Seat",
+"19″w x 18.5″d"
+],
+[
+"Seat Height",
+"21-29” (8TL), 25-35″ (10TL)"
+],
+[
+"COM",
+"0.75 yard (seat), 1.5 yards (full)"
+],
+[
+"Carton Weight",
+"36 pounds"
+],
+[
+"FedEx Weight",
+"101 pounds"
+],
+[
+"Arms",
+"N/A"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2TS-GSb-BK01-S-Q102-8TLB-8CHD_1-1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY1T_tl_footring_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY1T_tl_footring_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY1T_tl_footring_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY1T_17-scaled.jpg"
+],
+"options": [
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Guest Swivel (GSb)",
+"code": "GSb",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GSb.jpg",
+"notes": [
+"Height Adjustable"
+]
+}
+]
+},
+{
+"group": "Werksy Shell Color",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-WY.jpg",
+"notes": [
+"Modern Black"
+]
+},
+{
+"label": "Noble Grey (GR08)",
+"code": "GR08",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR08-Noble-Grey.jpg",
+"notes": [
+"Noble Grey"
+]
+},
+{
+"label": "Silk White (WT06)",
+"code": "WT06",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT06.jpg",
+"notes": [
+"Silk White"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Low Stool Height Package - Black (8TLB)",
+"code": "8TLB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/8TLB-WY2TS.jpg",
+"notes": [
+"(Seat Height: 21'' - 29'')",
+"Cylinder : 8'' Black (8BAT)",
+"Footring : 20'' Turn-lock footring (20TLP)",
+"Base : 27'' Black nylon (27BM)",
+"Casters : 65mm Grey two-tone multi-surface soft caster (65MS)"
+]
+},
+{
+"label": "Standard Stool Height Package - Black (10TLB)",
+"code": "10TLB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/10TLB-WY2TS.jpg",
+"notes": [
+"(Seat Height: 25'' - 35'')",
+"Cylinder : 10'' Chrome (10CHD)",
+"Footring : 20'' Turn-lock footring (20TLP)",
+"Base : 27'' Black nylon (27BM)",
+"Casters : 65mm Grey two-tone multi-surface soft caster (65MS)"
+]
+},
+{
+"label": "Low Stool Height Package - Polished (8TLP)",
+"code": "8TLP",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/8TLP-WY2TS.jpg",
+"notes": [
+"(Seat Height: 21'' - 29'')",
+"Cylinder : 8'' Chrome (8CHD)",
+"Footring : 20'' Turn-lock footring (20TLP)",
+"Base : 27'' Polished aluminum (27PM)",
+"Casters : 65mm Grey two-tone multi-surface soft caster (65MS)"
+]
+},
+{
+"label": "Standard Stool Height Package - Polished (10TLP)",
+"code": "10TLP",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/10TLP-WY2TS.jpg",
+"notes": [
+"(Seat Height: 25'' - 35'')",
+"Cylinder : 10'' Chrome (10CHD)",
+"Footring : 20'' Turn-lock footring (20TLP)",
+"Base : 27'' Polished aluminum (27PM)",
+"Casters : 65mm Grey two-tone multi-surface soft caster (65MS)"
+]
+}
+]
+},
+{
+"group": "Upholstery Options",
+"options": [
+{
+"label": "Seat Upholstery (S)",
+"code": "Werksy Seat Upholstery",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Werksy-Quilt-Seat-Upholstery.jpg",
+"notes": []
+},
+{
+"label": "Full Upholstery (F)",
+"code": "Werksy Full Upholstery",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Werksy-Quilt-Full-Upholstery.jpg",
+"notes": []
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "50mm Reverse Braking Caster (50R)",
+"code": "50R",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50R.jpg",
+"notes": [
+"50mm Reverse Braking Caster",
+"Restricted chair movement when chair IS in use"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "TB133-1",
+"code": "TB133-1",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet the former CA-TB133 fire code"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2,
+"Werksy® Quilt Collection": 12
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Stool"
+},
+{
+"id": "1496",
+"code": "WY2-R",
+"dims": [
+[
+"Overall Width",
+"27″"
+],
+[
+"Overall Height",
+"28-33″"
+],
+[
+"Overall Depth",
+"27″"
+],
+[
+"Back",
+"14″w x 15″h"
+],
+[
+"Seat",
+"19″w x 18.5″d"
+],
+[
+"Seat Height",
+"16-21″"
+],
+[
+"COM",
+"0.75 yard (seat), 1.5 yards (full)"
+],
+[
+"Carton Weight",
+"48 pounds"
+],
+[
+"FedEx Weight",
+"195 pounds"
+],
+[
+"Arms",
+"N/A"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2R-GSb-GR08-S-COM-RKB_1-1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2R_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2R_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2R_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2R_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2R_6-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2R_7-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2R_8-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2R_9-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2R_10-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2R_11-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2R_12-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2R_13-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2R_14-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/07/WY2R_15-scaled.jpg"
+],
+"options": [
+{
+"group": "Mechanism",
+"options": [
+{
+"label": "Guest Swivel (GSb)",
+"code": "GSb",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GSb.jpg",
+"notes": [
+"Height Adjustable"
+]
+}
+]
+},
+{
+"group": "Werksy Shell Color",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-WY.jpg",
+"notes": [
+"Modern Black"
+]
+},
+{
+"label": "Noble Grey (GR08)",
+"code": "GR08",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR08-Noble-Grey.jpg",
+"notes": [
+"Noble Grey"
+]
+},
+{
+"label": "Silk White (WT06)",
+"code": "WT06",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT06.jpg",
+"notes": [
+"Silk White"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Rocker Package - Black (RKB)",
+"code": "RKB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RKB-WY2R.jpg",
+"notes": [
+"(Seat Height: 16'' - 21'')",
+"Cylinder : 5'' Black auto-return (5BAR)",
+"Base : 27'' Black powdercoat (27BR)"
+]
+},
+{
+"label": "Rocker Package - Chrome (RKC)",
+"code": "RKC",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RKC-WY2R.jpg",
+"notes": [
+"(Seat Height: 16'' - 21'')",
+"Cylinder : 5'' Black auto-return (5BAR)",
+"Base : 27'' Chrome rocker (27CR)"
+]
+}
+]
+},
+{
+"group": "Upholstery Options",
+"options": [
+{
+"label": "Seat Upholstery (S)",
+"code": "Werksy Seat Upholstery",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Werksy-Quilt-Seat-Upholstery.jpg",
+"notes": []
+},
+{
+"label": "Full Upholstery (F)",
+"code": "Werksy Full Upholstery",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Werksy-Quilt-Full-Upholstery.jpg",
+"notes": []
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2,
+"Werksy® Quilt Collection": 12
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Rocker"
+}
+],
+"features": [
+"Work-Complementary Shell Chair with 3 different Werksy ® modes",
+"Elegant form factor",
+"Unique armrest ledge flowing from backrest",
+"Visitor : Stackable Guest Chair",
+"4-star : Stylish 4-star Guest Chair",
+"Multi-Tasker : Simple action tilting seat",
+"Rocker : Height-Adjustable + Swivel + Rocker with Auto-return cylinder",
+"Designed by: Henner Jahns of Gecco Vision"
+],
+"lifestyle": [
+"https://www.omseating.com/wp-content/uploads/2022/09/240_1-1.jpeg",
+"https://www.omseating.com/wp-content/uploads/2022/09/WY2R-WY2G-1.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/09/WY2R-WY1T-WY2G-1.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/09/Werksy-Display-1.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/09/WY2G-1.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/09/WY2R-1.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/09/240_3-1.jpeg",
+"https://www.omseating.com/wp-content/uploads/2022/09/240_5-1.jpeg",
+"https://www.omseating.com/wp-content/uploads/2022/09/240_2-1.jpeg",
+"https://www.omseating.com/wp-content/uploads/2022/09/240_4-1.jpeg"
+],
+"bim": []
+}

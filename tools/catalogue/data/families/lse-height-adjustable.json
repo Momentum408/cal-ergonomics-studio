@@ -1,0 +1,66 @@
+{
+"id": "lse-height-adjustable",
+"maker": "Lone Star Ergo",
+"name": "Height-adjustable bases",
+"cat": "Desks",
+"src": "https://www.lonestarergo.com/height-adj-tables",
+"find": null,
+"sub": [
+"https://www.lonestarergo.com/alamo-series",
+"https://www.lonestarergo.com/pronto-series"
+],
+"products": [
+{
+"url": "https://www.lonestarergo.com/alamo-series",
+"name": "Alamo Series",
+"ogtitle": "Alamo Series | Lone Star Ergo",
+"meta": "",
+"images": [
+"https://static.wixstatic.com/media/8f4873_61a092daf22d47528554d7a3a0080cc2~mv2.png/v1/fill/w_2500,h_1405,al_c/8f4873_61a092daf22d47528554d7a3a0080cc2~mv2.png",
+"https://www.lonestarergo.com/quality_auto/8f4873_1ae2023ea60a48ec8bcf95ee4502f620~mv2.png",
+"https://www.lonestarergo.com/quality_auto/ALAMO%20A3%20-%20WHT.png"
+],
+"pdfs": [],
+"text": [
+"Alamo A2",
+"Alamo A3"
+]
+},
+{
+"url": "https://www.lonestarergo.com/pronto-series",
+"name": "Pronto Series",
+"ogtitle": "Pronto Series | Lone Star Ergo",
+"meta": "",
+"images": [
+"https://static.wixstatic.com/media/8f4873_72f41d0959cd4f2994bf8b7214cc8fcb~mv2.jpg/v1/fill/w_2500,h_1403,al_c/8f4873_72f41d0959cd4f2994bf8b7214cc8fcb~mv2.jpg",
+"https://www.lonestarergo.com/quality_auto/Pronto%20P2%20%20Sq_edited.png",
+"https://www.lonestarergo.com/quality_auto/Pronto%20P3%20Silver%20C%20Leg%20with%20Ghost%20Top_ed.png",
+"https://www.lonestarergo.com/quality_auto/90_GhostTop_Black_edited.png"
+],
+"pdfs": [],
+"text": [
+"Pronto P2",
+"Pronto P3",
+"Pronto P33"
+]
+}
+],
+"page": {
+"url": "https://www.lonestarergo.com/height-adj-tables",
+"name": "Height Adjustable Tables",
+"ogtitle": "Height Adjustable Tables | Lone Star Ergo",
+"meta": "",
+"images": [
+"https://static.wixstatic.com/media/8f4873_3e9de11a4c73495097f6433d7a2a5f0b~mv2.jpg/v1/fill/w_2500,h_1403,al_c/8f4873_3e9de11a4c73495097f6433d7a2a5f0b~mv2.jpg",
+"https://www.lonestarergo.com/quality_auto/8f4873_b08ae6ba39c042fe8bb0b8eb95aad521~mv2.png",
+"https://www.lonestarergo.com/quality_auto/8f4873_f470c8dd0db14e07b64511ecc0d46f08~mv2.png"
+],
+"pdfs": [],
+"text": [
+"Lone Star Ergo is proud to offer a number of high quality height adjustable tables. Preview offerings from the Pronto and Alamo series' tables below.",
+"SELECT A MODEL FOR MORE DETAIL",
+"Pronto Series",
+"Alamo Series"
+]
+}
+}

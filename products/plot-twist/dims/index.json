@@ -1,0 +1,18 @@
+{
+ "PLT": {
+  "file": "PLT.svg",
+  "cad": "PLT-NR-CAS"
+ },
+ "PLT-T": {
+  "file": "PLT-T.svg",
+  "cad": "PLT-T-REC-CAS"
+ },
+ "PLT-B": {
+  "file": "PLT-B.svg",
+  "cad": "PLT-B-CAS"
+ },
+ "PLT-BT": {
+  "file": "PLT-BT.svg",
+  "cad": "PLT-BT-REC-CAS"
+ }
+}
