@@ -719,6 +719,8 @@ OM_FAB = json.load(open(os.path.join(HERE, 'data', 'om-fabrics.json'), encoding=
 
 OPT_IMGS = json.load(open(os.path.join(HERE, 'data', 'option-images.json'), encoding='utf-8')) if os.path.exists(os.path.join(HERE, 'data', 'option-images.json')) else {}
 
+FINISH_COLORS = json.load(open(os.path.join(HERE, 'data', 'finish-colors.json'), encoding='utf-8')) if os.path.exists(os.path.join(HERE, 'data', 'finish-colors.json')) else {}
+
 GLB = {}  # family id -> GLB path. Only models checked part by part against the maker's photos belong here.
 
 
@@ -1073,7 +1075,9 @@ def other_models(f):
         {f'<p class="about">{esc(intro)}</p>' if intro else ''}{extra}{option_images(f)}<p><a class="textlink" href="{esc(f["source"])}" rel="noopener" target="_blank">See {esc(f["name"])} on {esc(host(f["source"]))}</a></p></section>'''
     items = []
     for m in f['models']:
-        desc = cut_sentences(' '.join(m['desc'][:2]), 300)
+        desc = re.sub(r'^Home\s*/\s*(?:[^/]{1,60}/\s*)*' + re.escape(m['name']) + r'\s*', '', ' '.join(m['desc'][:2]).strip())
+        desc = re.sub(r'^Home\s*/\s*(?:[^/]{1,40}/\s*){1,4}', '', desc)
+        desc = cut_sentences(desc, 300)
         specs = ''.join(f'<div><dt>{esc(a)}</dt><dd data-dim="{esc(b)}">{esc(b)}</dd></div>' for a, b in m['specs'][:6])
         variants = ''
         if m['variants']:
@@ -1082,7 +1086,16 @@ def other_models(f):
             <p class="fine">Public list price on {esc(host(m['url']))}, {SOURCED_LABEL}. Not a quote.</p></details>'''
         fin = ''
         if m['finishes']:
-            fin = f'<p class="finishes"><span>Finishes</span> {esc(", ".join(m["finishes"][:40]))}</p>'
+            fc = FINISH_COLORS.get(f['maker'], {})
+            if any(x in fc for x in m['finishes']):
+                def chip(x):
+                    v = fc.get(x) or {}
+                    dot = (f'<img src="{v["img"]}" alt="" width="28" height="28" loading="lazy">' if v.get('img')
+                           else f'<i style="background:{esc(v["hex"])}"></i>' if v.get('hex') else '')
+                    return f'<li>{dot}<span>{esc(x)}</span></li>'
+                fin = f'<div class="finishes"><span>Finishes <small>({len(m["finishes"])}, colors as {esc(f["maker"])} shows them)</small></span><ul class="fin-chips">{"".join(chip(x) for x in m["finishes"][:40])}</ul></div>'
+            else:
+                fin = f'<p class="finishes"><span>Finishes</span> {esc(", ".join(m["finishes"][:40]))}</p>'
         items.append(f'''<li class="model" id="m-{esc(slug(m['name']))}">
           <div class="model-img">{img_tag(m['img'], f"{f['maker']} {m['name']}", 'm-img', '(max-width:700px) 40vw, 14rem')}</div>
           <div class="model-text"><h3 class="model-name">{esc(m['name'])}</h3>{f'<p>{esc(desc)}</p>' if desc else ''}{f'<dl class="dims">{specs}</dl>' if specs else ''}{fin}{variants}

@@ -1,0 +1,212 @@
+{
+ "LightCorp": {
+  "Deep Space": {
+   "hex": "#565758",
+   "img": ""
+  },
+  "Desert Rose": {
+   "hex": "#c99575",
+   "img": ""
+  },
+  "Fog": {
+   "hex": "#9199a0",
+   "img": ""
+  },
+  "Linen": {
+   "hex": "#d7d5ca",
+   "img": ""
+  },
+  "Moss": {
+   "hex": "#575b4d",
+   "img": ""
+  },
+  "Stone": {
+   "hex": "#7f7974",
+   "img": ""
+  },
+  "Terra Cotta": {
+   "hex": "#d08253",
+   "img": ""
+  },
+  "Black": {
+   "hex": "#404040",
+   "img": ""
+  },
+  "Metallic Silver": {
+   "hex": "#999999",
+   "img": ""
+  },
+  "White": {
+   "hex": "#ffffff",
+   "img": ""
+  },
+  "Ash": {
+   "hex": "",
+   "img": "../media/swatch/lc-ash.webp"
+  },
+  "Silver": {
+   "hex": "#999999",
+   "img": ""
+  },
+  "Gray": {
+   "hex": "#808991",
+   "img": ""
+  },
+  "Cayenne": {
+   "hex": "#b56149",
+   "img": ""
+  },
+  "Clay": {
+   "hex": "#d08253",
+   "img": ""
+  },
+  "Clementine": {
+   "hex": "#d27f45",
+   "img": ""
+  },
+  "Coal": {
+   "hex": "#565758",
+   "img": ""
+  },
+  "Cranberry": {
+   "hex": "#92554f",
+   "img": ""
+  },
+  "Currant": {
+   "hex": "#614543",
+   "img": ""
+  },
+  "Dijon": {
+   "hex": "#dcbc58",
+   "img": ""
+  },
+  "Eggplant": {
+   "hex": "#46454d",
+   "img": ""
+  },
+  "Flax": {
+   "hex": "#d7d5ca",
+   "img": ""
+  },
+  "Goldenrod": {
+   "hex": "#dbae5d",
+   "img": ""
+  },
+  "Grape": {
+   "hex": "#734c74",
+   "img": ""
+  },
+  "Gulf": {
+   "hex": "#577e91",
+   "img": ""
+  },
+  "Juniper": {
+   "hex": "#575b4d",
+   "img": ""
+  },
+  "Kiwi": {
+   "hex": "#949b48",
+   "img": ""
+  },
+  "Marine": {
+   "hex": "#325987",
+   "img": ""
+  },
+  "Merlot": {
+   "hex": "#665166",
+   "img": ""
+  },
+  "Ocean": {
+   "hex": "#95cad5",
+   "img": ""
+  },
+  "Paprika": {
+   "hex": "#985b46",
+   "img": ""
+  },
+  "Pineapple": {
+   "hex": "#ffdf65",
+   "img": ""
+  },
+  "Porcelain": {
+   "hex": "#e2d5d0",
+   "img": ""
+  },
+  "Pumpkin": {
+   "hex": "#ca8243",
+   "img": ""
+  },
+  "Raisin": {
+   "hex": "#524853",
+   "img": ""
+  },
+  "Salmon": {
+   "hex": "#c99575",
+   "img": ""
+  },
+  "Silver Sage": {
+   "hex": "#929164",
+   "img": ""
+  },
+  "Sky": {
+   "hex": "#4183b3",
+   "img": ""
+  },
+  "Spruce": {
+   "hex": "#485664",
+   "img": ""
+  },
+  "Storm": {
+   "hex": "#9199a0",
+   "img": ""
+  },
+  "Teal": {
+   "hex": "#567475",
+   "img": ""
+  },
+  "Tranquil": {
+   "hex": "#adbac3",
+   "img": ""
+  },
+  "Graphite": {
+   "hex": "",
+   "img": "../media/swatch/lc-graphite.webp"
+  },
+  "Indigo": {
+   "hex": "",
+   "img": "../media/swatch/lc-indigo.webp"
+  },
+  "Ivory": {
+   "hex": "",
+   "img": "../media/swatch/lc-ivory.webp"
+  },
+  "Yellow": {
+   "hex": "",
+   "img": "../media/swatch/lc-yellow.webp"
+  },
+  "Black PVC": {
+   "hex": "#000000",
+   "img": ""
+  },
+  "White PVC": {
+   "hex": "#ffffff",
+   "img": ""
+  },
+  "Light Gray": {
+   "hex": "",
+   "img": "../media/swatch/lc-light-gray.webp"
+  },
+  "Medium Gray": {
+   "hex": "",
+   "img": "../media/swatch/lc-medium-gray.webp"
+  },
+  "Dark Gray": {
+   "hex": "",
+   "img": "../media/swatch/lc-dark-gray.webp"
+  },
+  "Dark Champagne": {
+   "hex": "#857f73",
+   "img": ""
+  }
+ }
+}
