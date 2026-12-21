@@ -39,18 +39,15 @@
     active = i;
     const d = data[i];
     q('[data-sc-name]').textContent = d.name;
-    q('[data-sc-cat]').textContent = d.cat;
-    q('[data-sc-by]').textContent = d.maker;
-    q('[data-sc-maker]').textContent = d.maker;
-    q('[data-sc-backdrop]').textContent = d.maker;
+    q('[data-sc-cat]').textContent = `${d.maker} · ${d.cat}`;
     q('[data-sc-text]').textContent = d.text;
     q('[data-sc-facts]').innerHTML = d.facts.map(x => `<li>${esc(x)}</li>`).join('');
     q('[data-sc-link]').href = `../../${d.id}/index.html`;
-    q('[data-sc-quote]').href = `../../${d.id}/index.html#rep-title`;
     const add = q('[data-sc-add]');
     add.dataset.scAdd = d.id;
-    add.textContent = window.calBoard?.has?.(d.id) ? 'On your board' : 'Add to board';
-    q('[data-sc-count]').textContent = `${i + 1} / ${n}`;
+    add.textContent = window.calBoard?.has?.(d.id) ? 'On your board' : 'Save to board';
+    q('[data-sc-count]').textContent = `${i + 1} of ${n}`;
+    const jp = q('[data-sc-jump]'); if (jp && document.activeElement !== jp) jp.value = String(i);
     items.forEach((el, k) => el.setAttribute('aria-hidden', String(k !== i)));
     names.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
     const b = names[i], nav = b?.parentElement;
@@ -64,6 +61,7 @@
   const schedule = () => { if (!raf) raf = requestAnimationFrame(layout); };
   addEventListener('scroll', schedule, {passive: true});
   addEventListener('resize', schedule);
+  root.addEventListener('change', e => { const j = e.target.closest('[data-sc-jump]'); if (j) go(+j.value); });
   root.addEventListener('click', e => {
     const g = e.target.closest('[data-go]');
     if (g) go(+g.dataset.go);

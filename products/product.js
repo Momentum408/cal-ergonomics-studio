@@ -126,6 +126,17 @@
     if (sm) sm.textContent = code;
   });
 
+  // model selector drives the (hidden) chips; section jump menu on phones
+  document.addEventListener('change', e => {
+    const sel = e.target.closest('[data-model-select]');
+    if (sel) { const c = [...document.querySelectorAll('[data-model-chip]')].find(x => x.dataset.modelChip === sel.value); if (c) c.click(); }
+    const j = e.target.closest('[data-jump]');
+    if (j) { const t = document.querySelector(j.value); if (t) { t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); t.setAttribute('tabindex', '-1'); t.focus({preventScroll: true}); } }
+  });
+  // close the More menu on outside click or Escape
+  document.addEventListener('click', e => { document.querySelectorAll('.more-menu[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.more-menu[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
+
   document.addEventListener('click', e => {
     const m = e.target.closest('[data-sw-more]');
     if (!m) return;

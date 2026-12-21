@@ -15,7 +15,7 @@
   cards.forEach(c => {
     const label = document.createElement('label');
     label.className = 'pick';
-    label.innerHTML = `<input type="checkbox" aria-label="Compare ${byId[c.dataset.id].name}"> Compare`;
+    label.innerHTML = `<input type="checkbox">Select<span class="vh"> ${byId[c.dataset.id].name}</span>`;
     c.append(label);
     label.querySelector('input').addEventListener('change', e => {
       if (e.target.checked) {
@@ -57,8 +57,29 @@
     const url = location.pathname + (p.size ? '?' + p : '');
     if (push) history.replaceState(null, '', url);
   }
+  // filters: open on desktop, a collapsible sheet on phones; count active filters; Clear only when needed
+  const fmore = form.querySelector('[data-fmore]'), fclear = form.querySelector('.f-clear'), fcount = form.querySelector('[data-fcount]');
+  if (fmore && matchMedia('(min-width:701px)').matches) fmore.open = true;
+  function filterState() {
+    const fd = new FormData(form); let n = 0;
+    for (const [k, v] of fd) if (k !== 'q' && v) n++;
+    if (fcount) fcount.textContent = n ? `(${n})` : '';
+    if (fclear) fclear.hidden = !(n || fd.get('q'));
+  }
+  form.addEventListener('input', filterState);
+  form.addEventListener('reset', () => setTimeout(filterState));
+  // compare mode: selection controls only appear after "Compare products"
+  const cmpBtn = document.querySelector('[data-cmp-mode]');
+  cmpBtn?.addEventListener('click', () => {
+    const on = cmpBtn.getAttribute('aria-pressed') !== 'true';
+    cmpBtn.setAttribute('aria-pressed', String(on)); grid.classList.toggle('cmp-on', on);
+    cmpBtn.textContent = on ? 'Done comparing' : 'Compare products';
+    count.textContent = on ? 'Select up to 3 products to compare' : count.textContent;
+    if (!on) setTimeout(() => apply(false), 0);
+  });
   readUrl();
   apply(false);
+  filterState();
   form.addEventListener('input', () => apply(true));
   form.addEventListener('submit', e => e.preventDefault());
   form.addEventListener('reset', () => setTimeout(() => apply(true)));
@@ -108,5 +129,6 @@
     if (i) i.checked = true;
   });
   save(); updateBar();
+  if (picked.size && cmpBtn) cmpBtn.click();
   if (fromUrl && picked.size) bar.querySelector('[data-compare-open]').click();
 })();
