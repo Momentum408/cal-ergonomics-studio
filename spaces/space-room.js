@@ -39,7 +39,6 @@
       <div class="sr-handle" tabindex="0" role="slider" aria-label="Reveal the product labels" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><svg width="30" height="20" viewBox="0 0 30 20" fill="none" aria-hidden="true"><path d="M10 4 4 10l6 6M20 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-handle-tip" aria-hidden="true">Drag</span></div>
     </div>
     <p class="sr-note">Illustrated room showing typical applications. Exact models, finishes and ratings are confirmed with your Cal Ergonomics rep.</p>
-    <div class="sr-categories" role="navigation" aria-label="Browse this room's products"></div>
     <div class="sr-tools">
       <a class="sr-tool" data-tool="spec" href="#"><b>Selection schedule</b><span>Review furniture options by zone and manufacturer. Print or save a preliminary schedule.</span><em>View selection schedule →</em></a>
       <button type="button" class="sr-tool" data-tool="board"><b>Project board</b><span>Shortlist products, add quantities and notes, and share your selection with your rep.</span><em>Open project board →</em></button>
@@ -57,7 +56,6 @@
   const labelLayer = host.querySelector('.sr-labels');
   const handle = host.querySelector('.sr-handle');
   const allButton = host.querySelector('.sr-all');
-  const chips = host.querySelector('.sr-categories');
   let space = null, slug = '', reveal = 60;
 
   function centroid(poly) {
@@ -122,13 +120,6 @@
     lines.innerHTML = space.hotspots.map(spot => `<path data-id="${spot.id}" d="${pathAll(spot)}"/>`).join('');
     labelLayer.innerHTML = space.hotspots.map((spot, i) =>
       `<button type="button" class="sr-label" data-id="${spot.id}" tabindex="-1"><i>${i + 1}</i><strong>${esc(spot.maker)}</strong><span>${esc(spot.label)}</span></button>`).join('');
-    // Product links under the photo, grouped by zone, numbered to match the
-    // phone markers, then the full spec sheet.
-    const zones = new Map();
-    space.groups.forEach((spot, i) => { if (!zones.has(spot.zone)) zones.set(spot.zone, []); zones.get(spot.zone).push([spot, i]); });
-    chips.innerHTML = `<p class="sr-cat-title">Browse products in this ${esc(space.short)}</p><div class="sr-cat-zones">${[...zones].map(([zone, list]) =>
-      `<div class="sr-cat-zone"><h3>${esc(zone)}</h3>${list.map(([spot, i]) => `<a href="${catHref(spot) || '#'}" data-id="${spot.id}"><i${spot.polys ? '' : ' data-none'}>${spot.polys ? i + 1 : '·'}</i>${esc(spot.label)}<small>${esc(spot.maker)}</small></a>`).join('')}</div>`).join('')}</div>`
-      + `<a class="sr-all-link" href="${asset(`spec.html?space=${slug}`)}">All ${esc(space.name)} products →</a>`;
     setAll(false);
     setReveal(space.occupied ? 35 : 60);
     requestAnimationFrame(spreadLabels);
@@ -272,7 +263,6 @@
   host.addEventListener('pointerout', event => { const t = event.target.closest('[data-id]'); if (t) light(t.dataset.id, false); });
   host.addEventListener('focusin', event => { const t = event.target.closest('[data-id]'); if (t) light(t.dataset.id, true); });
   host.addEventListener('focusout', event => { const t = event.target.closest('[data-id]'); if (t) light(t.dataset.id, false); });
-  chips.addEventListener('click', event => { const t = event.target.closest('[data-id]'); if (t) { event.preventDefault(); open(t.dataset.id, t); } });
   allButton.addEventListener('click', () => { touched(); setAll(!showingAll()); });
   host.querySelector('[data-tool="board"]').addEventListener('click', () => window.calBoard && window.calBoard.open());
   // Phones: the floating board button docks into the Project board card while
@@ -287,7 +277,7 @@
     for (const e of entries) e.isIntersecting ? docked.add(e.target) : docked.delete(e.target);
     document.body.toggleAttribute('data-board-dock', docked.size > 0);
   });
-  host.querySelectorAll('.sr-categories,.sr-tools,.sr-proof,.sr-note').forEach(el => dock.observe(el));
+  host.querySelectorAll('.sr-tools,.sr-proof,.sr-note').forEach(el => dock.observe(el));
   addEventListener('resize', spreadLabels);
   compact.addEventListener('change', () => { hint(); requestAnimationFrame(spreadLabels); });
 
