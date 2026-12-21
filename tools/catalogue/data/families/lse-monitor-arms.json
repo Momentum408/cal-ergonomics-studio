@@ -1,0 +1,96 @@
+{
+"id": "lse-monitor-arms",
+"maker": "Lone Star Ergo",
+"name": "Monitor arms",
+"cat": "Ergonomic accessories",
+"src": "https://www.lonestarergo.com/monitor-arms",
+"find": null,
+"sub": [
+"https://www.lonestarergo.com/single-monitor-arm",
+"https://www.lonestarergo.com/dual-monitor-arm"
+],
+"products": [
+{
+"url": "https://www.lonestarergo.com/single-monitor-arm",
+"name": "Single Monitor Arm | Lone Star Ergo",
+"ogtitle": "Single Monitor Arm | Lone Star Ergo",
+"meta": "",
+"images": [
+"https://static.wixstatic.com/media/8f4873_36f39ac576494abfbed290abe6e0e4c5~mv2.png/v1/fill/w_2500,h_1562,al_c/8f4873_36f39ac576494abfbed290abe6e0e4c5~mv2.png",
+"https://www.lonestarergo.com/quality_auto/Single%20monitor%20arm%2002_edited.png",
+"https://www.lonestarergo.com/quality_auto/Pronto%20P2%20%20Sq_edited.png",
+"https://www.lonestarergo.com/quality_auto/2%20SOCKET%20PWR%20-%20BLK_edited.png",
+"https://www.lonestarergo.com/quality_auto/8f4873_d4fde1a6703448c0b990bdfdb7b4b105~mv2.png",
+"https://www.lonestarergo.com/quality_auto/Dual%20Monitors%20Pic.png"
+],
+"pdfs": [
+[
+"CUTSHEET",
+"https://www.lonestarergo.com/_files/ugd/8f4873_5f1566f6c75b4d119374e0d6482fa37b.pdf"
+]
+],
+"text": [
+"Maverick Single",
+"PRODUCT CODE:",
+"LSE-MA-S-C-* *Available colors - Silver (S) - Graphite (G)",
+"LIST PRICE: $425",
+"FEATURES",
+"• Clamps on to any surface • Quick release VESA mount • Universal monitor hardware • Aluminum Construction • Accommodates 14” – 32” monitor • Height Range: 9” – 44” • Rotates 360° • Weight Capacity: 4.4 – 19.7 lbs. • Lift Range: 10.2” – 19.8” • Tilt: +90° -50° • Limited lifetime warranty",
+"OPTIONS",
+"Available Colors - Silver (S) - Graphite (G)",
+"RELATED PRODUCTS",
+"Height Adjustable Tables",
+"2-Outlet Desktop Power",
+"Cable Management"
+]
+},
+{
+"url": "https://www.lonestarergo.com/dual-monitor-arm",
+"name": "Dual Monitor Arm | Lone Star Ergo",
+"ogtitle": "Dual Monitor Arm | Lone Star Ergo",
+"meta": "",
+"images": [
+"https://static.wixstatic.com/media/8f4873_ef64d76cad7746c2b13d07f4807413f5~mv2.png/v1/fill/w_2500,h_1681,al_c/8f4873_ef64d76cad7746c2b13d07f4807413f5~mv2.png",
+"https://www.lonestarergo.com/quality_auto/Dual%20monitor%20arm%2003.png",
+"https://www.lonestarergo.com/quality_auto/Pronto%20P2%20%20Sq_edited.png",
+"https://www.lonestarergo.com/quality_auto/2%20SOCKET%20PWR%20-%20BLK_edited.png",
+"https://www.lonestarergo.com/quality_auto/8f4873_d4fde1a6703448c0b990bdfdb7b4b105~mv2.png",
+"https://www.lonestarergo.com/quality_auto/Dual%20Monitors%20Pic.png"
+],
+"pdfs": [
+[
+"CUTSHEET",
+"https://www.lonestarergo.com/_files/ugd/8f4873_6d4ddf29f14244d68cd4d3eef80c362c.pdf"
+]
+],
+"text": [
+"Maverick Dual",
+"PRODUCT CODE: LSE-MA-D-C-* *Available colors - Silver (S) - Graphite (G)",
+"LIST PRICE: $615",
+"FEATURES",
+"• Clamps on to any surface • Quick release VESA mount • Universal monitor hardware • Aluminum Construction • Accommodates 14” – 32” monitors • Height Range: 9” – 44” • Rotates 360° • Weight Capacity: 4.4 – 19.8 lbs. • Lift Range: 10.2” – 19.8” • Tilt: +90° -50° • Limited lifetime warranty",
+"OPTIONS Available Colors - Silver (S) - Graphite (G)",
+"RELATED PRODUCTS",
+"Height Adjustable Tables",
+"2-Outlet Desktop Power",
+"Cable Management"
+]
+}
+],
+"page": {
+"url": "https://www.lonestarergo.com/monitor-arms",
+"name": "Monitor Arms",
+"ogtitle": "Monitor Arms | Lone Star Ergo",
+"meta": "",
+"images": [
+"https://static.wixstatic.com/media/8f4873_bc1c0a3215f849ca95e211512708ad97~mv2.jpg/v1/fill/w_612,h_432,al_c/8f4873_bc1c0a3215f849ca95e211512708ad97~mv2.jpg",
+"https://www.lonestarergo.com/quality_auto/Single%20monitor%20arm%2002.png",
+"https://www.lonestarergo.com/quality_auto/Dual%20monitor%20arm%2003.png"
+],
+"pdfs": [],
+"text": [
+"Single Monitor Arm",
+"Du al Monitor Arms"
+]
+}
+}

@@ -1,0 +1,3099 @@
+{
+"key": "om5-active",
+"url": "https://www.omseating.com/series/om5-active/",
+"title": "OM5 Active® Archives - OM | OM Seating",
+"features_raw": "",
+"tagline": "Unique articulating chair top allows for subtle comfort.",
+"models": [
+{
+"group": "Nest",
+"code": "OM5-AN",
+"cid": "3669",
+"thumb": "https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-A-GN03-PF-PF-GRCM_2-scaled.jpg"
+},
+{
+"group": "Sled",
+"code": "OM5-AS",
+"cid": "3543",
+"thumb": "https://www.omseating.com/wp-content/uploads/2019/06/OM5-AS-Stacked-scaled.jpg"
+},
+{
+"group": "Café",
+"code": "OM5-ACG-24",
+"cid": "10245",
+"thumb": "https://www.omseating.com/wp-content/uploads/2026/07/OM5-ACG-24_3-scaled.jpg"
+},
+{
+"group": "Café",
+"code": "OM5-ACG-30",
+"cid": "10309",
+"thumb": "https://www.omseating.com/wp-content/uploads/2026/07/OM5-ACG_4-scaled.jpg"
+},
+{
+"group": "Café",
+"code": "OM5-ACS-24",
+"cid": "3657",
+"thumb": "https://www.omseating.com/wp-content/uploads/2023/08/OM5-AC-OM5-Cafe-Stool_6.jpg"
+},
+{
+"group": "Café",
+"code": "OM5-ACS-30",
+"cid": "10242",
+"thumb": "https://www.omseating.com/wp-content/uploads/2023/08/OM5-AC-OM5-Cafe-Stool_10.jpg"
+},
+{
+"group": "Guest",
+"code": "OM5-AG",
+"cid": "3564",
+"thumb": "https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-A-GR01-GRCM_1-scaled.jpg"
+},
+{
+"group": "Multi-Tasker",
+"code": "OM5-AT",
+"cid": "3621",
+"thumb": "https://www.omseating.com/wp-content/uploads/2025/04/OM5_AT-N-GR01_PalladiumGray__01-scaled.png"
+},
+{
+"group": "Multi-Tasker Stool",
+"code": "OM5-ATS",
+"cid": "6658",
+"thumb": "https://www.omseating.com/wp-content/uploads/2023/08/OM5-AT-N-BL02-PF-CYL-5CR-GSP-CAS0065-S_4.jpg"
+}
+],
+"downloads": [
+[
+"Brochure",
+"https://www.omseating.com/wp-content/uploads/2025/08/2025_OM_Active-Brochure.pdf"
+],
+[
+"Sales Tutorial",
+"https://www.omseating.com/wp-content/uploads/2023/10/OM5-Active-Sales-Tutorial-5.pdf"
+],
+[
+"OM5 Active Price List (2026)",
+"https://www.omseating.com/wp-content/uploads/2026/07/10.2026_PRICE-LIST_OM5.Active.pdf"
+],
+[
+"DWG (2D/3D)",
+"https://www.omseating.com/wp-content/uploads/2026/06/OM5Active.zip"
+],
+[
+"REVIT",
+"https://www.omseating.com/wp-content/uploads/2024/04/OM5-Active_REVIT.zip"
+],
+[
+"Assembly Instructions",
+"https://www.omseating.com/wp-content/uploads/2023/10/Assembly_Instructions_OM5-Active-Series.pdf"
+],
+[
+"GREENGUARD_Certificate",
+"https://www.omseating.com/wp-content/uploads/2026/10/GREENGUARD_Certificate_OM5Active_Series_1.pdf"
+],
+[
+"BIFMA LEVEL® Certificate",
+"https://www.omseating.com/wp-content/uploads/2024/07/OMSeating_2025_SCS-SCF-07218_s.pdf"
+],
+[
+"Disassembly Recycling Instructions",
+"https://www.omseating.com/wp-content/uploads/2023/10/Disassembly_Recycling_Instructions_OM5-Active.pdf"
+]
+],
+"ext_links": [
+[
+"REVIT",
+"https://www.omseating.com/wp-content/uploads/2024/04/OM5-Active_REVIT.zip"
+]
+],
+"recommend": [
+"Ginny",
+"Tibidi®",
+"Werksy®"
+],
+"chairs": [
+{
+"id": "3669",
+"code": "OM5-AN",
+"dims": [
+[
+"Overall Width",
+"24″"
+],
+[
+"Overall Height",
+"32.75″"
+],
+[
+"Overall Depth",
+"24″"
+],
+[
+"Back",
+"17.5″w x 16″h"
+],
+[
+"Seat",
+"17″w x 17.5″d"
+],
+[
+"Seat Height",
+"18″"
+],
+[
+"COM",
+"0.75 yards (back), 0.75 yards (seat), N/A (backshell)"
+],
+[
+"Carton Weight",
+"35 pounds"
+],
+[
+"FedEx Weight",
+"121 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-A-GN03-PF-PF-GRCM_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-A-GN03-PF-PF-GRCM_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-A-GN03-PF-PF-GRCM_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-A-GN03-PF-PF-GRCM_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-A-GN03-PF-PF-GRCM_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-A-GN03-PF-PF-GRCM_6-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-A-GN03-PF-PF-GRCM_7-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-N-WT01-PF-COM-GRCM_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-N-WT01-PF-COM-GRCM_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-N-WT01-PF-COM-GRCM_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-N-WT01-PF-COM-GRCM_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-N-WT01-PF-COM-GRCM_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-N-WT01-PF-COM-GRCM_6-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-N-WT01-PF-COM-GRCM_7-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-A-GR01-COM-COM-GRCM_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-A-GR01-COM-COM-GRCM_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-A-GR01-COM-COM-GRCM_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-A-GR01-COM-COM-GRCM_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-A-GR01-COM-COM-GRCM_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-A-GR01-COM-COM-GRCM_6-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-A-GR01-COM-COM-GRCM_7-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AN_Ganged.jpeg",
+"https://www.omseating.com/wp-content/uploads/2023/08/resize-for-web_active-nest_0000s_0001_ACTIVE_NEST_GANG_TopView.jpg.jpeg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN_Side-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-N-stacked_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2022/12/OM5-AN-N-stacked_2-scaled.jpg"
+],
+"options": [
+{
+"group": "Additional Back Upholstery",
+"options": []
+},
+{
+"group": "Zodiac Mesh",
+"options": []
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/No-Arms_Nest.jpg",
+"notes": [
+"No arms"
+]
+},
+{
+"label": "With Arms (A)",
+"code": "A",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/With-Arms_Nest.jpg",
+"notes": [
+"With arms"
+]
+}
+]
+},
+{
+"group": "Polyflex Shell Colors",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-OM5A.jpg",
+"notes": [
+"Modern Black Polyflex Shell Color",
+"Modern Black Polyflex Shell Color"
+]
+},
+{
+"label": "Palladium Grey (GR01)",
+"code": "GR01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR01-OM5A.jpg",
+"notes": [
+"Palladium Grey Polyflex Shell Color",
+"Palladium Grey Polyflex Shell Color"
+]
+},
+{
+"label": "Arctic White (WT01)",
+"code": "WT01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT01.jpg",
+"notes": [
+"Arctic White Polyflex Shell Color",
+"Arctic White Polyflex Shell Color"
+]
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite Polyflex Shell Color",
+"Graphite Polyflex Shell Color"
+]
+},
+{
+"label": "Crimson Red (RD02)",
+"code": "RD02",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RD02-OM5A.jpg",
+"notes": [
+"Crimson Red Polyflex Shell Color",
+"Crimson Red Polyflex Shell Color"
+]
+},
+{
+"label": "Seafoam Green (GN03)",
+"code": "GN03",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GN03-OM5A.jpg",
+"notes": [
+"Seafoam Green Polyflex Shell Color",
+"Seafoam Green Polyflex Shell Color"
+]
+},
+{
+"label": "Canary Yellow (YL01)",
+"code": "YL01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/YL01-OM5A.jpg",
+"notes": [
+"Canary Yellow Polyflex Shell Color",
+"Canary Yellow Polyflex Shell Color"
+]
+},
+{
+"label": "Navy Blue (BL02)",
+"code": "BL02",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BL02-OM5A.jpg",
+"notes": [
+"Navy Blue Polyflex Shell Color",
+"Navy Blue Polyflex Shell Color"
+]
+}
+]
+},
+{
+"group": "Finish Options",
+"options": [
+{
+"label": "Modern Black Color Match (BKCM)",
+"code": "BKCM",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BKCM.jpg",
+"notes": [
+"Frame Finish : Modern Black (BK01)",
+"Armless/Arms Finish : Modern Black (BK01)",
+"Casters : 55mm Black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Palladium Grey Color Match (GRCM)",
+"code": "GRCM",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GRCM.jpg",
+"notes": [
+"Frame Finish : Palladium Grey (GR01)",
+"Armless/Arms Finish : Palladium Grey (GR01)",
+"Casters : 55mm Grey two-tone multi-surface (55MSG)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "55mm Black Two-Tone Multi-Surface Caster (55MSB)",
+"code": "55MSB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/55MSB.jpg",
+"notes": [
+"55mm black two-tone multi-surface caster"
+]
+},
+{
+"label": "55mm Grey Two-Tone Multi-Surface Caster (55MSG)",
+"code": "55MSG",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/55MSG-OM5AN.jpg",
+"notes": [
+"55mm Grey Two-Tone Multi-Surface Caster"
+]
+},
+{
+"label": "Modern Black Glides (BKSG)",
+"code": "BKSG",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BKSG-OM5AN.jpg",
+"notes": [
+"Modern Black Glides"
+]
+},
+{
+"label": "Palladium Grey Glides (GRSG)",
+"code": "GRSG",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GRSG-OM5AN.jpg",
+"notes": [
+"Palladium Grey Glides"
+]
+},
+{
+"label": "50mm Reverse Braking Caster (50R)",
+"code": "50R",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50R.jpg",
+"notes": [
+"50mm Reverse Braking Caster",
+"Restricted chair movement when chair IS in use"
+]
+},
+{
+"label": "Modern Black Caster (front) and Glide (back) Combo (WBB)",
+"code": "WBB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/OM5-AN-WBB.jpg",
+"notes": [
+"Wheelbarrow - Modern Black, Caster (front) and Glide (back) combo",
+"Note: matches BKCM Finish"
+]
+},
+{
+"label": "Palladium Grey Caster (front) and Glide (back) Combo (WBG)",
+"code": "WBG",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/OM5-AN-WBG.jpg",
+"notes": [
+"Wheelbarrow - Palladium Grey, Caster (front) and Glide (back) combo",
+"Note: matches GRCM Finish"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "TB133-1",
+"code": "TB133-1",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet the former CA-TB133 fire code"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Nest"
+},
+{
+"id": "3543",
+"code": "OM5-AS",
+"dims": [
+[
+"Overall Width",
+"20.5″ (w/o arms), 22.75″ (w/ arms)"
+],
+[
+"Overall Height",
+"32.5″"
+],
+[
+"Overall Depth",
+"24″"
+],
+[
+"Back",
+"17.5″w x 16″h"
+],
+[
+"Seat",
+"18″w x 18″d"
+],
+[
+"Seat Height",
+"18″"
+],
+[
+"COM",
+"0.75 yards (back), 0.75 yards (seat), N/A (backshell)"
+],
+[
+"Carton Weight",
+"25 pounds"
+],
+[
+"FedEx Weight",
+"121 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AS-Stacked-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AS-A-GR01-PF-PF-GRCM_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AS-A-GR01-PF-PF-GRCM_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AS-A-GR01-PF-PF-GRCM_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AS-A-GR01-PF-PF-GRCM_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AS-A-RD02-GRBK_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AS-A-RD02-GRBK_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AS-A-RD02-GRBK_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AS-A-RD02-GRBK_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AS-Dolly-Stack_1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AS-Stacked_2.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AS-OM5-Active-Stacker_6.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AS-OM5-Active-Stacker_7.jpg"
+],
+"options": [
+{
+"group": "Additional Back Upholstery",
+"options": []
+},
+{
+"group": "Zodiac Mesh",
+"options": []
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2024/04/No-Arms_Guest-Sled-Cafe.jpg",
+"notes": [
+"No arms"
+]
+},
+{
+"label": "With Arms (A)",
+"code": "A",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/With-Arms_Guest-Sled-Cafe.jpg",
+"notes": [
+"With arms"
+]
+}
+]
+},
+{
+"group": "Polyflex Shell Colors",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-OM5A.jpg",
+"notes": [
+"Modern Black Polyflex Shell Color",
+"Modern Black Polyflex Shell Color"
+]
+},
+{
+"label": "Palladium Grey (GR01)",
+"code": "GR01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR01-OM5A.jpg",
+"notes": [
+"Palladium Grey Polyflex Shell Color",
+"Palladium Grey Polyflex Shell Color"
+]
+},
+{
+"label": "Arctic White (WT01)",
+"code": "WT01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT01.jpg",
+"notes": [
+"Arctic White Polyflex Shell Color",
+"Arctic White Polyflex Shell Color"
+]
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite Polyflex Shell Color",
+"Graphite Polyflex Shell Color"
+]
+},
+{
+"label": "Navy Blue (BL02)",
+"code": "BL02",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BL02-OM5A.jpg",
+"notes": [
+"Navy Blue Polyflex Shell Color",
+"Navy Blue Polyflex Shell Color"
+]
+},
+{
+"label": "Crimson Red (RD02)",
+"code": "RD02",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RD02-OM5A.jpg",
+"notes": [
+"Crimson Red Polyflex Shell Color",
+"Crimson Red Polyflex Shell Color"
+]
+},
+{
+"label": "Seafoam Green (GN03)",
+"code": "GN03",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GN03-OM5A.jpg",
+"notes": [
+"Seafoam Green Polyflex Shell Color",
+"Seafoam Green Polyflex Shell Color"
+]
+},
+{
+"label": "Canary Yellow (YL01)",
+"code": "YL01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/YL01-OM5A.jpg",
+"notes": [
+"Canary Yellow Polyflex Shell Color",
+"Canary Yellow Polyflex Shell Color"
+]
+}
+]
+},
+{
+"group": "Finish Options",
+"options": [
+{
+"label": "Modern Black Color Match (BKCM)",
+"code": "BKCM",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BKCM.jpg",
+"notes": [
+"Frame Finish : Modern Black",
+"Armless/Arms Finish : Modern Black"
+]
+},
+{
+"label": "Palladium Grey Color Match (GRCM)",
+"code": "GRCM",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GRCM.jpg",
+"notes": [
+"Frame Finish : Palladium Grey",
+"Armless/Arms Finish : Palladium Grey"
+]
+},
+{
+"label": "Chrome and Modern Black (CHBK)",
+"code": "CHBK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CHBK-OM5A.jpg",
+"notes": [
+"Frame Finish : Chrome",
+"Armless/Arms Finish : Modern Black"
+]
+},
+{
+"label": "Chrome and Palladium Grey (CHGR)",
+"code": "CHGR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CHGR-OM5A.jpg",
+"notes": [
+"Frame Finish : Chrome",
+"Armless/Arms Finish : Palladium Grey"
+]
+},
+{
+"label": "Palladium Grey and Modern Black (GRBK)",
+"code": "GRBK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GRBK.jpg",
+"notes": [
+"Frame Finish : Palladium Grey",
+"Armless/Arms Finish : Modern Black"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "OM5 Active Book Tray",
+"options": [
+{
+"label": "Book Tray (BKTY)",
+"code": "BKTY",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Booktray-BKTY.jpg",
+"notes": [
+"Book Tray, black only"
+]
+}
+]
+},
+{
+"group": "Memory Foam",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort)",
+"Call OM for compatibility"
+]
+}
+]
+},
+{
+"group": "Stacking Dolly",
+"options": [
+{
+"label": "Dolly (STDLY5N)",
+"code": "STDLY5N",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/STDLY5N.jpg",
+"notes": [
+"Storage & Transport dolly designed for use with OM5 Active Series Note : OM5-AT/FT, OM5-AC/FC, OM5-AN/FN are NOT compatible)",
+"Storage & Transport dolly designed for use with OM5 Active Series",
+"Note : OM5-AT/FT, OM5-AC/FC, OM5-AN/FN are NOT compatible)"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "TB133-1",
+"code": "TB133-1",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet the former CA-TB133 fire code"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Sled"
+},
+{
+"id": "10245",
+"code": "OM5-ACG-24",
+"dims": [
+[
+"Overall Width",
+"22.75″ (w/ arms) 20.5″ (w/o arms)"
+],
+[
+"Overall Height",
+"38.5″ (OM5-AC 24″)"
+],
+[
+"Overall Depth",
+"25″"
+],
+[
+"Back",
+"17.5″w x 16″h"
+],
+[
+"Seat",
+"18″w x 18″d"
+],
+[
+"Seat Height",
+"24″ (OM5-AC 24″)"
+],
+[
+"COM",
+"Back = 0.75 yards (back), 0.75 yards (seat), N/A (backshell)"
+],
+[
+"Carton Weight",
+"27 pounds (OM5-AC 24″)"
+],
+[
+"FedEx Weight",
+"165 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2026/06/OM5-ACG-24_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/06/OM5-ACG-24_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/07/OM5-ACG-24_3-scaled.jpg"
+],
+"options": [
+{
+"group": "Additional Back Upholstery",
+"options": []
+},
+{
+"group": "Zodiac Mesh",
+"options": []
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2024/04/No-Arms_Guest-Sled-Cafe.jpg",
+"notes": [
+"No arms"
+]
+},
+{
+"label": "With Arms (A)",
+"code": "A",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/With-Arms_Guest-Sled-Cafe.jpg",
+"notes": [
+"With arms"
+]
+}
+]
+},
+{
+"group": "Polyflex Shell Colors",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-OM5A.jpg",
+"notes": [
+"Modern Black Polyflex Shell Color",
+"Modern Black Polyflex Shell Color"
+]
+},
+{
+"label": "Palladium Grey (GR01)",
+"code": "GR01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR01-OM5A.jpg",
+"notes": [
+"Palladium Grey Polyflex Shell Color",
+"Palladium Grey Polyflex Shell Color"
+]
+},
+{
+"label": "Arctic White (WT01)",
+"code": "WT01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT01.jpg",
+"notes": [
+"Arctic White Polyflex Shell Color",
+"Arctic White Polyflex Shell Color"
+]
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite Polyflex Shell Color",
+"Graphite Polyflex Shell Color"
+]
+},
+{
+"label": "Navy Blue (BL02)",
+"code": "BL02",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BL02-OM5A.jpg",
+"notes": [
+"Navy Blue Polyflex Shell Color",
+"Navy Blue Polyflex Shell Color"
+]
+},
+{
+"label": "Crimson Red (RD02)",
+"code": "RD02",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RD02-OM5A.jpg",
+"notes": [
+"Crimson Red Polyflex Shell Color",
+"Crimson Red Polyflex Shell Color"
+]
+},
+{
+"label": "Seafoam Green (GN03)",
+"code": "GN03",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GN03-OM5A.jpg",
+"notes": [
+"Seafoam Green Polyflex Shell Color",
+"Seafoam Green Polyflex Shell Color"
+]
+},
+{
+"label": "Canary Yellow (YL01)",
+"code": "YL01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/YL01-OM5A.jpg",
+"notes": [
+"Canary Yellow Polyflex Shell Color",
+"Canary Yellow Polyflex Shell Color"
+]
+}
+]
+},
+{
+"group": "Finish Options",
+"options": [
+{
+"label": "Modern Black Color Match (BKCM)",
+"code": "BKCM",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BKCM.jpg",
+"notes": [
+"Frame Finish : Modern Black",
+"Armless/Arms Finish : Modern Black"
+]
+},
+{
+"label": "Chrome and Modern Black (CHBK)",
+"code": "CHBK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CHBK-OM5A.jpg",
+"notes": [
+"Frame Finish : Chrome",
+"Armless/Arms Finish : Modern Black"
+]
+},
+{
+"label": "Chrome and Palladium Grey (CHGR)",
+"code": "CHGR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CHGR-OM5A.jpg",
+"notes": [
+"Frame Finish : Chrome",
+"Armless/Arms Finish : Palladium Grey"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "OM5 Active Book Tray",
+"options": [
+{
+"label": "Book Tray (BKTY)",
+"code": "BKTY",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Booktray-BKTY.jpg",
+"notes": [
+"Book Tray, black only"
+]
+}
+]
+},
+{
+"group": "Memory Foam",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort)",
+"Call OM for compatibility"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "Fire Barrier (CA133)",
+"code": "CA133",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet CA-TB 133 fire code (check with factory for application. Will vary depending on model)"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Café"
+},
+{
+"id": "10309",
+"code": "OM5-ACG-30",
+"dims": [
+[
+"Overall Width",
+"22.75″ (w/ arms) 20.5″ (w/o arms)"
+],
+[
+"Overall Height",
+"44.5″ (OM5-AC 30″)"
+],
+[
+"Overall Depth",
+"25″"
+],
+[
+"Back",
+"17.5″w x 16″h"
+],
+[
+"Seat",
+"18″w x 18″d"
+],
+[
+"Seat Height",
+"30″ (OM5-AC 30″)"
+],
+[
+"COM",
+"Back = 0.75 yards (back), 0.75 yards (seat), N/A (backshell)"
+],
+[
+"Carton Weight",
+"30 pounds (OM5-AC 30″)"
+],
+[
+"FedEx Weight",
+"165 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2026/07/OM5-ACG_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/07/OM5-ACG_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/07/OM5-ACG_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/07/OM5-ACG_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/07/OM5-ACG_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2026/07/OM5-ACG_6-scaled.jpg"
+],
+"options": [
+{
+"group": "Additional Back Upholstery",
+"options": []
+},
+{
+"group": "Zodiac Mesh",
+"options": []
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2024/04/No-Arms_Guest-Sled-Cafe.jpg",
+"notes": [
+"No arms"
+]
+},
+{
+"label": "With Arms (A)",
+"code": "A",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/With-Arms_Guest-Sled-Cafe.jpg",
+"notes": [
+"With arms"
+]
+}
+]
+},
+{
+"group": "Polyflex Shell Colors",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-OM5A.jpg",
+"notes": [
+"Modern Black Polyflex Shell Color",
+"Modern Black Polyflex Shell Color"
+]
+},
+{
+"label": "Palladium Grey (GR01)",
+"code": "GR01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR01-OM5A.jpg",
+"notes": [
+"Palladium Grey Polyflex Shell Color",
+"Palladium Grey Polyflex Shell Color"
+]
+},
+{
+"label": "Arctic White (WT01)",
+"code": "WT01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT01.jpg",
+"notes": [
+"Arctic White Polyflex Shell Color",
+"Arctic White Polyflex Shell Color"
+]
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite Polyflex Shell Color",
+"Graphite Polyflex Shell Color"
+]
+},
+{
+"label": "Navy Blue (BL02)",
+"code": "BL02",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BL02-OM5A.jpg",
+"notes": [
+"Navy Blue Polyflex Shell Color",
+"Navy Blue Polyflex Shell Color"
+]
+},
+{
+"label": "Crimson Red (RD02)",
+"code": "RD02",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RD02-OM5A.jpg",
+"notes": [
+"Crimson Red Polyflex Shell Color",
+"Crimson Red Polyflex Shell Color"
+]
+},
+{
+"label": "Seafoam Green (GN03)",
+"code": "GN03",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GN03-OM5A.jpg",
+"notes": [
+"Seafoam Green Polyflex Shell Color",
+"Seafoam Green Polyflex Shell Color"
+]
+},
+{
+"label": "Canary Yellow (YL01)",
+"code": "YL01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/YL01-OM5A.jpg",
+"notes": [
+"Canary Yellow Polyflex Shell Color",
+"Canary Yellow Polyflex Shell Color"
+]
+}
+]
+},
+{
+"group": "Finish Options",
+"options": [
+{
+"label": "Modern Black Color Match (BKCM)",
+"code": "BKCM",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BKCM.jpg",
+"notes": [
+"Frame Finish : Modern Black",
+"Armless/Arms Finish : Modern Black"
+]
+},
+{
+"label": "Chrome and Modern Black (CHBK)",
+"code": "CHBK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CHBK-OM5A.jpg",
+"notes": [
+"Frame Finish : Chrome",
+"Armless/Arms Finish : Modern Black"
+]
+},
+{
+"label": "Chrome and Palladium Grey (CHGR)",
+"code": "CHGR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CHGR-OM5A.jpg",
+"notes": [
+"Frame Finish : Chrome",
+"Armless/Arms Finish : Palladium Grey"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "OM5 Active Book Tray",
+"options": [
+{
+"label": "Book Tray (BKTY)",
+"code": "BKTY",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Booktray-BKTY.jpg",
+"notes": [
+"Book Tray, black only"
+]
+}
+]
+},
+{
+"group": "Memory Foam",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort)",
+"Call OM for compatibility"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "Fire Barrier (CA133)",
+"code": "CA133",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet CA-TB 133 fire code (check with factory for application. Will vary depending on model)"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Café"
+},
+{
+"id": "3657",
+"code": "OM5-ACS-24",
+"dims": [
+[
+"Overall Width",
+"22.75″ (w/ arms) 20.5″ (w/o arms)"
+],
+[
+"Overall Height",
+"38.5″ (OM5-AC 24″)"
+],
+[
+"Overall Depth",
+"25″"
+],
+[
+"Back",
+"17.5″w x 16″h"
+],
+[
+"Seat",
+"18″w x 18″d"
+],
+[
+"Seat Height",
+"24″ (OM5-AC 24″)"
+],
+[
+"COM",
+"Back = 0.75 yards (back), 0.75 yards (seat), N/A (backshell)"
+],
+[
+"Carton Weight",
+"27 pounds (OM5-AC 24″)"
+],
+[
+"FedEx Weight",
+"165 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AC-OM5-Cafe-Stool_6.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AC-OM5-Cafe-Stool_7.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AC-OM5-Cafe-Stool_8.jpg"
+],
+"options": [
+{
+"group": "Additional Back Upholstery",
+"options": []
+},
+{
+"group": "Zodiac Mesh",
+"options": []
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2024/04/No-Arms_Guest-Sled-Cafe.jpg",
+"notes": [
+"No arms"
+]
+},
+{
+"label": "With Arms (A)",
+"code": "A",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/With-Arms_Guest-Sled-Cafe.jpg",
+"notes": [
+"With arms"
+]
+}
+]
+},
+{
+"group": "Polyflex Shell Colors",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-OM5A.jpg",
+"notes": [
+"Modern Black Polyflex Shell Color",
+"Modern Black Polyflex Shell Color"
+]
+},
+{
+"label": "Palladium Grey (GR01)",
+"code": "GR01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR01-OM5A.jpg",
+"notes": [
+"Palladium Grey Polyflex Shell Color",
+"Palladium Grey Polyflex Shell Color"
+]
+},
+{
+"label": "Arctic White (WT01)",
+"code": "WT01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT01.jpg",
+"notes": [
+"Arctic White Polyflex Shell Color",
+"Arctic White Polyflex Shell Color"
+]
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite Polyflex Shell Color",
+"Graphite Polyflex Shell Color"
+]
+},
+{
+"label": "Navy Blue (BL02)",
+"code": "BL02",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BL02-OM5A.jpg",
+"notes": [
+"Navy Blue Polyflex Shell Color",
+"Navy Blue Polyflex Shell Color"
+]
+},
+{
+"label": "Crimson Red (RD02)",
+"code": "RD02",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RD02-OM5A.jpg",
+"notes": [
+"Crimson Red Polyflex Shell Color",
+"Crimson Red Polyflex Shell Color"
+]
+},
+{
+"label": "Seafoam Green (GN03)",
+"code": "GN03",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GN03-OM5A.jpg",
+"notes": [
+"Seafoam Green Polyflex Shell Color",
+"Seafoam Green Polyflex Shell Color"
+]
+},
+{
+"label": "Canary Yellow (YL01)",
+"code": "YL01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/YL01-OM5A.jpg",
+"notes": [
+"Canary Yellow Polyflex Shell Color",
+"Canary Yellow Polyflex Shell Color"
+]
+}
+]
+},
+{
+"group": "Finish Options",
+"options": [
+{
+"label": "Modern Black Color Match (BKCM)",
+"code": "BKCM",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BKCM.jpg",
+"notes": [
+"Frame Finish : Modern Black",
+"Armless/Arms Finish : Modern Black"
+]
+},
+{
+"label": "Chrome and Modern Black (CHBK)",
+"code": "CHBK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CHBK-OM5A.jpg",
+"notes": [
+"Frame Finish : Chrome",
+"Armless/Arms Finish : Modern Black"
+]
+},
+{
+"label": "Chrome and Palladium Grey (CHGR)",
+"code": "CHGR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CHGR-OM5A.jpg",
+"notes": [
+"Frame Finish : Chrome",
+"Armless/Arms Finish : Palladium Grey"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "OM5 Active Book Tray",
+"options": [
+{
+"label": "Book Tray (BKTY)",
+"code": "BKTY",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Booktray-BKTY.jpg",
+"notes": [
+"Book Tray, black only"
+]
+}
+]
+},
+{
+"group": "Memory Foam",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort)",
+"Call OM for compatibility"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "Fire Barrier (CA133)",
+"code": "CA133",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet CA-TB 133 fire code (check with factory for application. Will vary depending on model)"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Café"
+},
+{
+"id": "10242",
+"code": "OM5-ACS-30",
+"dims": [
+[
+"Overall Width",
+"22.75″ (w/ arms) 20.5″ (w/o arms)"
+],
+[
+"Overall Height",
+"44.5″ (OM5-AC 30″)"
+],
+[
+"Overall Depth",
+"25″"
+],
+[
+"Back",
+"17.5″w x 16″h"
+],
+[
+"Seat",
+"18″w x 18″d"
+],
+[
+"Seat Height",
+"30″ (OM5-AC 30″)"
+],
+[
+"COM",
+"Back = 0.75 yards (back), 0.75 yards (seat), N/A (backshell)"
+],
+[
+"Carton Weight",
+"30 pounds (OM5-AC 30″)"
+],
+[
+"FedEx Weight",
+"165 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AC-OM5-Cafe-Stool_9.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AC-OM5-Cafe-Stool_10.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AC-OM5-Cafe-Stool_1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AC-OM5-Cafe-Stool_5.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AC-OM5-Cafe-Stool_4.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AC-OM5-Cafe-Stool_3.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AC-OM5-Cafe-Stool_2.jpg"
+],
+"options": [
+{
+"group": "Additional Back Upholstery",
+"options": []
+},
+{
+"group": "Zodiac Mesh",
+"options": []
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2024/04/No-Arms_Guest-Sled-Cafe.jpg",
+"notes": [
+"No arms"
+]
+},
+{
+"label": "With Arms (A)",
+"code": "A",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/With-Arms_Guest-Sled-Cafe.jpg",
+"notes": [
+"With arms"
+]
+}
+]
+},
+{
+"group": "Polyflex Shell Colors",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-OM5A.jpg",
+"notes": [
+"Modern Black Polyflex Shell Color",
+"Modern Black Polyflex Shell Color"
+]
+},
+{
+"label": "Palladium Grey (GR01)",
+"code": "GR01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR01-OM5A.jpg",
+"notes": [
+"Palladium Grey Polyflex Shell Color",
+"Palladium Grey Polyflex Shell Color"
+]
+},
+{
+"label": "Arctic White (WT01)",
+"code": "WT01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT01.jpg",
+"notes": [
+"Arctic White Polyflex Shell Color",
+"Arctic White Polyflex Shell Color"
+]
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite Polyflex Shell Color",
+"Graphite Polyflex Shell Color"
+]
+},
+{
+"label": "Navy Blue (BL02)",
+"code": "BL02",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BL02-OM5A.jpg",
+"notes": [
+"Navy Blue Polyflex Shell Color",
+"Navy Blue Polyflex Shell Color"
+]
+},
+{
+"label": "Crimson Red (RD02)",
+"code": "RD02",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RD02-OM5A.jpg",
+"notes": [
+"Crimson Red Polyflex Shell Color",
+"Crimson Red Polyflex Shell Color"
+]
+},
+{
+"label": "Seafoam Green (GN03)",
+"code": "GN03",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GN03-OM5A.jpg",
+"notes": [
+"Seafoam Green Polyflex Shell Color",
+"Seafoam Green Polyflex Shell Color"
+]
+},
+{
+"label": "Canary Yellow (YL01)",
+"code": "YL01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/YL01-OM5A.jpg",
+"notes": [
+"Canary Yellow Polyflex Shell Color",
+"Canary Yellow Polyflex Shell Color"
+]
+}
+]
+},
+{
+"group": "Finish Options",
+"options": [
+{
+"label": "Modern Black Color Match (BKCM)",
+"code": "BKCM",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BKCM.jpg",
+"notes": [
+"Frame Finish : Modern Black",
+"Armless/Arms Finish : Modern Black"
+]
+},
+{
+"label": "Chrome and Modern Black (CHBK)",
+"code": "CHBK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CHBK-OM5A.jpg",
+"notes": [
+"Frame Finish : Chrome",
+"Armless/Arms Finish : Modern Black"
+]
+},
+{
+"label": "Chrome and Palladium Grey (CHGR)",
+"code": "CHGR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CHGR-OM5A.jpg",
+"notes": [
+"Frame Finish : Chrome",
+"Armless/Arms Finish : Palladium Grey"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "OM5 Active Book Tray",
+"options": [
+{
+"label": "Book Tray (BKTY)",
+"code": "BKTY",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Booktray-BKTY.jpg",
+"notes": [
+"Book Tray, black only"
+]
+}
+]
+},
+{
+"group": "Memory Foam",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort)",
+"Call OM for compatibility"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "Fire Barrier (CA133)",
+"code": "CA133",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet CA-TB 133 fire code (check with factory for application. Will vary depending on model)"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Café"
+},
+{
+"id": "3564",
+"code": "OM5-AG",
+"dims": [
+[
+"Overall Width",
+"20.5″ (w/o arms), 22.75″ (w/ arms)"
+],
+[
+"Overall Height",
+"33″"
+],
+[
+"Overall Depth",
+"24″"
+],
+[
+"Back",
+"17.5″w x 16″h"
+],
+[
+"Seat",
+"18″w x 18″d"
+],
+[
+"Seat Height",
+"18″"
+],
+[
+"COM",
+"0.75 yards (back), 0.75 yards (seat), N/A (backshell)"
+],
+[
+"Carton Weight",
+"28 pounds"
+],
+[
+"FedEx Weight",
+"121 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG_Palladium_grey__frame_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG_Palladium_grey__frame_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG_Palladium_grey__frame_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG_Palladium_grey__frame_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-GR01-Armless_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-A-GN03-PF-GRCM-GRSG_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-GN03-Armless_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-GN03-Armless_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-GN03-Armless_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-GN03-Armless_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-A-WT01-PF-GRCM-GRSG-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-A-WT01-PF-GRCM-GRSG_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-A-GR04-PF-GRCM-GRSG-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-A-GR04-PF-GRCM-GRSG_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-A-YL01-PF-GRCM-GRSG-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-A-YL01-PF-GRCM-GRSG_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-Armless-YL01_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-Armless-YL01_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-Armless-YL01_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-Armless-YL01_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-A-BL02-PF-GRCM-GRSG-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-A-BL02-PF-GRCM-GRSG_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-A-RD02-PF-GRCM-GRSG-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-A-RD02-PF-GRCM-GRSG_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-A-BK01-PF-GRCM-GRSG-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-A-BK01-PF-GRCM-GRSG_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-BK01-GRCM_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-BK01-GRCM_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-BK01-GRCM_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-BK01-GRCM_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-A-GR01-GRCM_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-A-GR01-GRCM_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-A-GR01-GRCM_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-A-GR01-GRCM_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AG_Palladium_grey__frame_w_Casters.jpeg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-TABR-GR01_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-TABR-GR01_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-TABR-GR01_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-TABL-GR01_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-TABL-GR01_2-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-TABL-GR01_3-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-TABL-GR01_4-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-TABL-GR01_5-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-TABL-GR01_6-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-A-GR01-GRCM_Caster_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2019/06/OM5-AG-Dolly-Stack-scaled.jpg"
+],
+"options": [
+{
+"group": "Additional Back Upholstery",
+"options": []
+},
+{
+"group": "Zodiac Mesh",
+"options": []
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2024/04/No-Arms_Guest-Sled-Cafe.jpg",
+"notes": [
+"No arms"
+]
+},
+{
+"label": "With Arms (A)",
+"code": "A",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/With-Arms_Guest-Sled-Cafe.jpg",
+"notes": [
+"With arms"
+]
+},
+{
+"label": "Right Handed Tablet Arm (TABR)",
+"code": "TABR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/TABR-OM5A.jpg",
+"notes": [
+"Right handed tablet arm",
+"Includes arm pads and available in black only"
+]
+},
+{
+"label": "Left Handed Tablet Arm (TABL)",
+"code": "TABL",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/TABL-OM5A.jpg",
+"notes": [
+"Left handed tablet arm",
+"Includes arm pads and available in black only"
+]
+}
+]
+},
+{
+"group": "Polyflex Shell Colors",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-OM5A.jpg",
+"notes": [
+"Modern Black Polyflex Shell Color",
+"Modern Black Polyflex Shell Color"
+]
+},
+{
+"label": "Palladium Grey (GR01)",
+"code": "GR01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR01-OM5A.jpg",
+"notes": [
+"Palladium Grey Polyflex Shell Color",
+"Palladium Grey Polyflex Shell Color"
+]
+},
+{
+"label": "Arctic White (WT01)",
+"code": "WT01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT01.jpg",
+"notes": [
+"Arctic White Polyflex Shell Color",
+"Arctic White Polyflex Shell Color"
+]
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite Polyflex Shell Color",
+"Graphite Polyflex Shell Color"
+]
+},
+{
+"label": "Navy Blue (BL02)",
+"code": "BL02",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BL02-OM5A.jpg",
+"notes": [
+"Navy Blue Polyflex Shell Color",
+"Navy Blue Polyflex Shell Color"
+]
+},
+{
+"label": "Crimson Red (RD02)",
+"code": "RD02",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RD02-OM5A.jpg",
+"notes": [
+"Crimson Red Polyflex Shell Color",
+"Crimson Red Polyflex Shell Color"
+]
+},
+{
+"label": "Seafoam Green (GN03)",
+"code": "GN03",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GN03-OM5A.jpg",
+"notes": [
+"Seafoam Green Polyflex Shell Color",
+"Seafoam Green Polyflex Shell Color"
+]
+},
+{
+"label": "Canary Yellow (YL01)",
+"code": "YL01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/YL01-OM5A.jpg",
+"notes": [
+"Canary Yellow Polyflex Shell Color",
+"Canary Yellow Polyflex Shell Color"
+]
+}
+]
+},
+{
+"group": "Finish Options",
+"options": [
+{
+"label": "Modern Black Color Match (BKCM)",
+"code": "BKCM",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/BKCM.jpg",
+"notes": [
+"Frame Finish : Modern Black",
+"Armless/Arms Finish : Modern Black"
+]
+},
+{
+"label": "Palladium Grey Color Match (GRCM)",
+"code": "GRCM",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GRCM.jpg",
+"notes": [
+"Frame Finish : Palladium Grey",
+"Armless/Arms Finish : Palladium Grey"
+]
+},
+{
+"label": "Palladium Grey and Modern Black (GRBK)",
+"code": "GRBK",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GRBK.jpg",
+"notes": [
+"Frame Finish : Palladium Grey",
+"Armless/Arms Finish : Modern Black"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "Modern Black Glides (BKSG)",
+"code": "BKSG",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BKSG.jpg",
+"notes": [
+"Modern Black Glides (STD on BKCM)"
+]
+},
+{
+"label": "Palladium Grey Glides (GRSG)",
+"code": "GRSG",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GRSG-OM5-AG.jpg",
+"notes": [
+"(STD with GRCM and GRBK )"
+]
+},
+{
+"label": "Soft Caster (50S)",
+"code": "50S",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50S.jpg",
+"notes": [
+"OM5 Active Soft Caster"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "55mm Black Two-Tone Multi-Surface (55MSB)",
+"code": "55MSB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/55MSB-OM5-AG.jpg",
+"notes": [
+"55mm black two-tone multi-surface",
+"Note: matches BKCM Finish"
+]
+},
+{
+"label": "55mm Grey Two-Tone Multi-Surface (55MSG)",
+"code": "55MSG",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/55MSG.jpg",
+"notes": [
+"55mm Grey two-tone multi-surface",
+"Note: matches GRCM Finish"
+]
+},
+{
+"label": "Modern Black Caster (front) and Glide (back) Combo (WBB)",
+"code": "WBB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WBB-OM5-AG.jpg",
+"notes": [
+"Wheelbarrow - Modern Black, Caster (front) and Glide (back) combo",
+"Note: matches BKCM Finish"
+]
+},
+{
+"label": "Palladium Grey Caster (front) and Glide (back) Combo (WBG)",
+"code": "WBG",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/WBG-OM5-AG.jpg",
+"notes": [
+"Wheelbarrow - Palladium Grey, Caster (front) and Glide (back) combo",
+"Note: matches GRCM Finish"
+]
+}
+]
+},
+{
+"group": "OM5 Active Book Tray",
+"options": [
+{
+"label": "Book Tray (BKTY)",
+"code": "BKTY",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/Booktray-BKTY.jpg",
+"notes": [
+"Book Tray, black only"
+]
+}
+]
+},
+{
+"group": "Memory Foam",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort)",
+"Call OM for compatibility"
+]
+}
+]
+},
+{
+"group": "Stacking Dolly",
+"options": [
+{
+"label": "Dolly (STDLY5N)",
+"code": "STDLY5N",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/STDLY5N.jpg",
+"notes": [
+"Storage & Transport dolly designed for use with OM5 Active Series Note : OM5-AT/FT, OM5-AC/FC, OM5-AN/FN are NOT compatible)",
+"Storage & Transport dolly designed for use with OM5 Active Series",
+"Note : OM5-AT/FT, OM5-AC/FC, OM5-AN/FN are NOT compatible)"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "TB133-1",
+"code": "TB133-1",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet the former CA-TB133 fire code"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Guest"
+},
+{
+"id": "3621",
+"code": "OM5-AT",
+"dims": [
+[
+"Overall Width",
+"25″"
+],
+[
+"Overall Height",
+"32-36.5″"
+],
+[
+"Overall Depth",
+"25″"
+],
+[
+"Back",
+"17.5″w x 16″h"
+],
+[
+"Seat",
+"18″w x 18″d"
+],
+[
+"Seat Height",
+"16.5-21″"
+],
+[
+"COM",
+"0.75 yards (back), 0.75 yards (seat), N/A (backshell)"
+],
+[
+"Carton Weight",
+"35 pounds"
+],
+[
+"FedEx Weight",
+"65 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5_AT-N-GR01_PalladiumGray__01-scaled.png",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5_AT_-N-GR01-PalladiumGray__02-scaled.png",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5_AT-N-GR01_PalladiumGray_03-scaled.png",
+"https://www.omseating.com/wp-content/uploads/2025/04/OM5_AT-N-GR013-PalladiumGray_04-scaled.png",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AT-White-Base_1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AT-White-Base_2.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AT-White-Base_3.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5_AT_White-base_Front-1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5_AT_White-base_3QTR-1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5_AT_White_Base_Front.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5_AT_White-base_Back_3QTR.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AT-OM5-Active-Tasker_4.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AT-OM5-Active-Tasker_5.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AT-OM5-Active-Tasker_6.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5_AT_White-base_Front.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5_AT_White-base_3Qtr.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5_AT_Polished-base_Sideview.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5_AT_Polished-base_3Qtr_back.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5_AT_Polished-base_Front-1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5_AT_Polished-base_Side.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5_AT_Polished-base_3Qtr-1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AT-OM5-Active-Tasker_1.jpg"
+],
+"options": [
+{
+"group": "Additional Back Upholstery",
+"options": []
+},
+{
+"group": "Zodiac Mesh",
+"options": []
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2024/04/No-Arms_Tasker_Tasker-Stool.jpg",
+"notes": [
+"No arms"
+]
+},
+{
+"label": "With Arms (A)",
+"code": "A",
+"img": "https://www.omseating.com/wp-content/uploads/2024/04/With-Arms_Tasker_Tasker-Stool.jpg",
+"notes": [
+"With arms"
+]
+}
+]
+},
+{
+"group": "Polyflex Shell Colors",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-OM5A.jpg",
+"notes": [
+"Modern Black Polyflex Shell Color",
+"Modern Black Polyflex Shell Color"
+]
+},
+{
+"label": "Palladium Grey (GR01)",
+"code": "GR01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR01-OM5A.jpg",
+"notes": [
+"Palladium Grey Polyflex Shell Color",
+"Palladium Grey Polyflex Shell Color"
+]
+},
+{
+"label": "Arctic White (WT01)",
+"code": "WT01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT01.jpg",
+"notes": [
+"Arctic White Polyflex Shell Color",
+"Arctic White Polyflex Shell Color"
+]
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite Polyflex Shell Color",
+"Graphite Polyflex Shell Color"
+]
+},
+{
+"label": "Navy Blue (BL02)",
+"code": "BL02",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BL02-OM5A.jpg",
+"notes": [
+"Navy Blue Polyflex Shell Color",
+"Navy Blue Polyflex Shell Color"
+]
+},
+{
+"label": "Crimson Red (RD02)",
+"code": "RD02",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RD02-OM5A.jpg",
+"notes": [
+"Crimson Red Polyflex Shell Color",
+"Crimson Red Polyflex Shell Color"
+]
+},
+{
+"label": "Seafoam Green (GN03)",
+"code": "GN03",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GN03-OM5A.jpg",
+"notes": [
+"Seafoam Green Polyflex Shell Color",
+"Seafoam Green Polyflex Shell Color"
+]
+},
+{
+"label": "Canary Yellow (YL01)",
+"code": "YL01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/YL01-OM5A.jpg",
+"notes": [
+"Canary Yellow Polyflex Shell Color",
+"Canary Yellow Polyflex Shell Color"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Standard Seat Height Package - Black (STDB)",
+"code": "STDB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/OM5-AT-STDB.jpg",
+"notes": [
+"(Seat height: 16.5'' - 21'')",
+"Cylinder : 5'' black (5AF)",
+"Base : 25'' black nylon (25BAT)",
+"Casters : 50mm Black carpet casters (50BC)"
+]
+},
+{
+"label": "Standard Seat Height Package - Polished (STDP)",
+"code": "STDP",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/STDP-OM5-AT.jpg",
+"notes": [
+"(Seat Height: 16.5'' - 21'')",
+"Cylinder : 5'' Black (5BWY)",
+"Base : 25'' Two-tone polished aluminum (25PWY)",
+"Casters : 55mm black two-tone multi-surface (55MSB)"
+]
+},
+{
+"label": "Standard Seat Height Package - Grey (STDG)",
+"code": "STDB",
+"img": "https://www.omseating.com/wp-content/uploads/2025/05/OM5Active.TaskBase.STDG_-1.jpg",
+"notes": [
+"(Seat height: 16.5'' - 21'')",
+"Cylinder : 5\" Grey (5GWY)",
+"Base : 25\" Grey powdercoat (25GWY)",
+"Casters : 55mm Grey two-tone multi-surface (55MSG)"
+]
+},
+{
+"label": "Standard Seat Height Package - White (STDW)",
+"code": "STDW",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/STDW-OM5-AT.jpg",
+"notes": [
+"(Seat Height: 16.5'' - 21'')",
+"Cylinder : 5'' white (5WWY)",
+"Base : 25'' white powdercoat (25WWY)",
+"Casters : 55mm White two-tone multi-surface (55MSW)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "50mm Carpet Casters (50BC)",
+"code": "",
+"img": "https://www.omseating.com/wp-content/uploads/2024/01/50BC.jpg",
+"notes": [
+"50mm Carpet Casters (Standard on Base Package STDB)"
+]
+},
+{
+"label": "55mm Black Two Tone Multi- Surface Soft Caster (55MSB)",
+"code": "55MSB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/55MSB.jpg",
+"notes": [
+"55mm black two tone multi-surface soft caster Standard on STDP Base Package Option on STDW Base Package",
+"Standard on STDP Base Package",
+"Option on STDW Base Package"
+]
+},
+{
+"label": "55mm White Two-Tone Multi-Surface Soft Caster (55MSW)",
+"code": "55MSW",
+"img": "https://www.omseating.com/wp-content/uploads/2024/01/55MSW.jpg",
+"notes": [
+"55mm white two-tone multi-surface soft caster Standard on STDW Base Package Option on STDP Base Package",
+"Standard on STDW Base Package",
+"Option on STDP Base Package"
+]
+},
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+},
+{
+"label": "Soft Caster (50S)",
+"code": "50S",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50S.jpg",
+"notes": [
+"OM5 Active Soft Caster"
+]
+},
+{
+"label": "65mm Grey Two-Tone Multi-Surface Soft Caster (65MS)",
+"code": "65MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/65MS.jpg",
+"notes": [
+"65mm Grey Two-Tone Multi-Surface Soft Caster",
+"Dual-tone; designed for wood, tile, and smooth surfaces"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "50mm Reverse Braking Caster (50R)",
+"code": "50R",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50R.jpg",
+"notes": [
+"50mm Reverse Braking Caster",
+"Restricted chair movement when chair IS in use"
+]
+},
+{
+"label": "Rubber Caster (RUB)",
+"code": "RUB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RUB.jpg",
+"notes": [
+"Rubber Caster",
+"Designed for concrete and other hard surfaces"
+]
+}
+]
+},
+{
+"group": "Cylinder",
+"options": [
+{
+"label": "5'' Black Cylinder (5AF)",
+"code": "5AF",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/5AF.jpg",
+"notes": [
+"5'' black cylinder for most task and executive chairs"
+]
+},
+{
+"label": "5'' Chrome Housing w/ Black Piston Cylinder (5CR)",
+"code": "5CR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/5CR.jpg",
+"notes": [
+"5'' cylinder for most task and executive chairs",
+"Chrome housing with black colored piston"
+]
+},
+{
+"label": "5\" White Cylinder (5WWY)",
+"code": "5WWY",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/5WWY.jpg",
+"notes": [
+"5'' white cylinder for most OM5 Active Task and Wersky"
+]
+},
+{
+"label": "5''Black Cylinder (5BWY)",
+"code": "5BWY",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/5BWY.jpg",
+"notes": [
+"5'' black cylinder for most OM5 Active Task and Wersky (formerly WB5)"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "TB133-1",
+"code": "TB133-1",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet the former CA-TB133 fire code"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Multi-Tasker"
+},
+{
+"id": "6658",
+"code": "OM5-ATS",
+"dims": [
+[
+"Overall Width",
+"27″"
+],
+[
+"Overall Height",
+"36.5-44.5″(8TL), 40.5-50.5″(10TL), 39-47″(GSP)"
+],
+[
+"Overall Depth",
+"27″"
+],
+[
+"Back",
+"17.5″w x 16″h"
+],
+[
+"Seat",
+"18″w x 18″d"
+],
+[
+"Seat Height",
+"21-29″(8TL), 25-35″(10TL), 23.5-31.5″(GSP)"
+],
+[
+"COM",
+"0.75 yards (back), 0.75 yards (seat), N/A (backshell)"
+],
+[
+"Carton Weight",
+"35 pounds"
+],
+[
+"FedEx Weight",
+"65 pounds"
+],
+[
+"Arms",
+"Optional"
+],
+[
+"Warranty",
+"Lifetime limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AT-N-BL02-PF-CYL-5CR-GSP-CAS0065-S_4.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AT-N-BL02-PF-CYL-5CR-GSP-CAS0065-S_1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AT-N-BL02-PF-CYL-5CR-GSP-CAS0065-S_2.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-AT-N-BL02-PF-CYL-5CR-GSP-CAS0065-S_3.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-GAT-OM5-Active-Tasker_1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-GAT-OM5-Active-Tasker_2.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-GAT-OM5-Active-Tasker_3.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/OM5-GAT-OM5-Active-Tasker_4.jpg"
+],
+"options": [
+{
+"group": "Additional Back Upholstery",
+"options": []
+},
+{
+"group": "Zodiac Mesh",
+"options": []
+},
+{
+"group": "Arm Options",
+"options": [
+{
+"label": "No Arms (N)",
+"code": "N",
+"img": "https://www.omseating.com/wp-content/uploads/2024/04/No-Arms_Tasker_Tasker-Stool.jpg",
+"notes": [
+"No arms"
+]
+},
+{
+"label": "With Arms (A)",
+"code": "A",
+"img": "https://www.omseating.com/wp-content/uploads/2024/04/With-Arms_Tasker_Tasker-Stool.jpg",
+"notes": [
+"With arms"
+]
+}
+]
+},
+{
+"group": "Polyflex Shell Colors",
+"options": [
+{
+"label": "Modern Black (BK01)",
+"code": "BK01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK01-OM5A.jpg",
+"notes": [
+"Modern Black Polyflex Shell Color",
+"Modern Black Polyflex Shell Color"
+]
+},
+{
+"label": "Palladium Grey (GR01)",
+"code": "GR01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR01-OM5A.jpg",
+"notes": [
+"Palladium Grey Polyflex Shell Color",
+"Palladium Grey Polyflex Shell Color"
+]
+},
+{
+"label": "Arctic White (WT01)",
+"code": "WT01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/WT01.jpg",
+"notes": [
+"Arctic White Polyflex Shell Color",
+"Arctic White Polyflex Shell Color"
+]
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite Polyflex Shell Color",
+"Graphite Polyflex Shell Color"
+]
+},
+{
+"label": "Navy Blue (BL02)",
+"code": "BL02",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BL02-OM5A.jpg",
+"notes": [
+"Navy Blue Polyflex Shell Color",
+"Navy Blue Polyflex Shell Color"
+]
+},
+{
+"label": "Crimson Red (RD02)",
+"code": "RD02",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RD02-OM5A.jpg",
+"notes": [
+"Crimson Red Polyflex Shell Color",
+"Crimson Red Polyflex Shell Color"
+]
+},
+{
+"label": "Seafoam Green (GN03)",
+"code": "GN03",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GN03-OM5A.jpg",
+"notes": [
+"Seafoam Green Polyflex Shell Color",
+"Seafoam Green Polyflex Shell Color"
+]
+},
+{
+"label": "Canary Yellow (YL01)",
+"code": "YL01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/YL01-OM5A.jpg",
+"notes": [
+"Canary Yellow Polyflex Shell Color",
+"Canary Yellow Polyflex Shell Color"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Standard Height Package with Adjustable Footring - Black (8TLB)",
+"code": "8TLB",
+"img": "https://www.omseating.com/wp-content/uploads/2024/01/8TLB-OM5-ATS.jpg",
+"notes": [
+"(Seat height: 21\" - 29\")",
+"Cylinder : 8\" Black (8BAT)",
+"Footring : 20\" Turn-lock footring",
+"Base : 27\" Black nylon (27BM)",
+"Casters : 65mm Grey two-tone multi-surface soft caster (65MS)"
+]
+},
+{
+"label": "Standard Height Package with Adjustable Footring - Polished (8TLP)",
+"code": "8TLP",
+"img": "https://www.omseating.com/wp-content/uploads/2024/01/8TLP-OM5-ATS.jpg",
+"notes": [
+"(Seat height: 21\" - 29\")",
+"Cylinder: 8\" Chrome (8CHD)",
+"Footring: 20\" Turn-lock footing",
+"Base: 27\" Polished aluminum (27PM)",
+"Casters: 65mm Grey two-tone multi-surface soft caster (65MS)"
+]
+},
+{
+"label": "High Seat Height Package with Adjustable Footring - Black (10TLB)",
+"code": "10TLB",
+"img": "https://www.omseating.com/wp-content/uploads/2024/01/10TLB-OM5-ATS.jpg",
+"notes": [
+"(Seat height: 25\" - 35\")",
+"Cylinder: 10\" Chrome (10CHD)",
+"Footring: 20\" Turn-lock footing",
+"Base: 27\" Black nylon (27BM)",
+"Casters: 65mm Grey two-tone multi-surface soft caster (65MS)"
+]
+},
+{
+"label": "High Seat Height Package with Adjustable Footring - Polished (10TLP)",
+"code": "10TLP",
+"img": "https://www.omseating.com/wp-content/uploads/2024/01/10TLP-OM5-ATS.jpg",
+"notes": [
+"(Seat height: 25\" - 35\")",
+"Cylinder: 10\" Chrome (10CHD)",
+"Footring: 20\" Turn-lock footing",
+"Base: 27\" Polished aluminum (27PM)",
+"Casters: 65mm Grey two-tone multi-surface soft caster (65MS)"
+]
+},
+{
+"label": "Standard Height Package with Fixed Footring - Chrome (8GSPC)",
+"code": "8GSPC",
+"img": "https://www.omseating.com/wp-content/uploads/2023/11/8GSPC.jpg",
+"notes": [
+"(Seat height: 23.5\" - 31.5\")",
+"Cylinder : 8\" Chrome (8CHD)",
+"Base : Chrome Grande Spider Base with fixed 21\" footring (21GSPC)",
+"Casters : 65mm Grey two-tone multi-surface soft caster(65MS)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "Glide (GLDR)",
+"code": "GLDR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GLDR.jpg",
+"notes": [
+"Glide",
+"Keeps the chair stationary at all times"
+]
+},
+{
+"label": "Soft Caster (50S)",
+"code": "50S",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50S.jpg",
+"notes": [
+"OM5 Active Soft Caster"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "50mm Reverse Braking Caster (50R)",
+"code": "50R",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50R.jpg",
+"notes": [
+"50mm Reverse Braking Caster",
+"Restricted chair movement when chair IS in use"
+]
+},
+{
+"label": "Rubber Caster (RUB)",
+"code": "RUB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RUB.jpg",
+"notes": [
+"Rubber Caster",
+"Designed for concrete and other hard surfaces"
+]
+}
+]
+},
+{
+"group": "Memory Foam",
+"options": [
+{
+"label": "Memory Foam Sub-Layer (CFT)",
+"code": "CFT",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CFT-Memory-Foam-Sub-Later.jpg",
+"notes": [
+"Memory foam sub-layer (i.e., viscoelastic foam located underneath HR foam to preserve aesthetics while still enhancing sitting comfort)",
+"Call OM for compatibility"
+]
+}
+]
+},
+{
+"group": "Cylinder",
+"options": [
+{
+"label": "8\" Black Cylinder (8BAT)",
+"code": "8BAT",
+"img": "https://www.omseating.com/wp-content/uploads/2024/01/8BAT.jpg",
+"notes": [
+"8\" Black Cylinder"
+]
+},
+{
+"label": "8'' Heavy-Duty Chrome Cylinder (8CHD)",
+"code": "8CHD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/8CHD.jpg",
+"notes": [
+"8'' heavy-duty chrome cylinder to accommodate intermediate drafting desk"
+]
+}
+]
+},
+{
+"group": "Fire Barrier",
+"options": [
+{
+"label": "Fire Barrier (CA133)",
+"code": "CA133",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/CA-TB133.jpg",
+"notes": [
+"Upholstery with fire barrier to meet CA-TB 133 fire code (check with factory for application. Will vary depending on model)"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Multi-Tasker Stool"
+}
+],
+"features": [
+"300 lbs. rated OM5 Active stacking, guest/visitor , and simple task chairs",
+"Unique articulating chair top allows for subtle comfort during collaborative work",
+"OM5-AN | 4-Leg stackable nesting chair , space saver, offering the efficiency and convenience of storability, stack-ability , and move-ability",
+"OM5-AS | Sled-base mid-density stacking chair for occasional use environments",
+"OM5-AG | 4-Leg stackable guest chair with options for casters or glides (same ht. casters/glides allows for even mixed use)",
+"OM5-AT | 5-Star base simple ”multi-tasker” for training rooms, computer labs, or any basic task environments",
+"OM5-AC | Sled-base, stackable cafe stools with bar height (30” seat) and counter height (24” seat) options",
+"Designed by: Francisco Romero of Phidesign"
+],
+"lifestyle": [
+"https://www.omseating.com/wp-content/uploads/2023/12/OM5-Active-Collaborative-Space.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/12/OM5-AT-YL01-Meeting-Room-1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/12/OM5-Active_Nest_1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/12/Active_Training.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/12/OM5-Active_Nest_2.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/12/OM5-AG-Breakroom.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/12/OM5-AG-AC-AS-Classroom.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/12/OM5-Active_Nest_3.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/12/OM5-Active.jpg",
+"https://www.omseating.com/wp-content/uploads/2024/07/OM5-AS.jpg",
+"https://www.omseating.com/wp-content/uploads/2024/07/Active-Breakroom.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/12/OM5-Books.jpg"
+],
+"bim": [
+[
+"REVIT",
+"https://www.omseating.com/wp-content/uploads/2024/04/OM5-Active_REVIT.zip"
+]
+]
+}

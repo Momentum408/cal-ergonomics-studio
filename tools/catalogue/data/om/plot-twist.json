@@ -1,0 +1,1023 @@
+{
+"key": "plot-twist",
+"url": "https://www.omseating.com/series/plot-twist/",
+"title": "Plot Twist® Archives - OM | OM Seating",
+"features_raw": "",
+"tagline": "Guest pouf with an attached tablet that smoothly height-adjusts from sitting to standing.",
+"models": [
+{
+"group": "Pouf",
+"code": "PLT",
+"cid": "3926",
+"thumb": "https://www.omseating.com/wp-content/uploads/2023/08/PLT_1-1.jpg"
+},
+{
+"group": "Pouf w/ Tablet",
+"code": "PLT-T",
+"cid": "3939",
+"thumb": "https://www.omseating.com/wp-content/uploads/2023/05/PLT-T_1-scaled.jpg"
+},
+{
+"group": "Pouf w/ Backrest",
+"code": "PLT-B",
+"cid": "3942",
+"thumb": "https://www.omseating.com/wp-content/uploads/2023/08/PLT-B_1-1.jpg"
+},
+{
+"group": "Pouf w/ Backrest and Tablet",
+"code": "PLT-BT",
+"cid": "3947",
+"thumb": "https://www.omseating.com/wp-content/uploads/2023/08/plot_twist_pouf_backrest_tablet_1134-lower-table-scaled-1.jpg"
+}
+],
+"downloads": [
+[
+"Brochure",
+"https://www.omseating.com/wp-content/uploads/2025/08/2025_OM_PlotTwist.Brochure.pdf"
+],
+[
+"Sales Tutorial",
+"https://www.omseating.com/wp-content/uploads/2023/10/Sales_Tutorial_Plot-Twist.pdf"
+],
+[
+"Plot Twist Price List (2026)",
+"https://www.omseating.com/wp-content/uploads/2026/07/14.2026_PRICE-LIST_PlotTwist.pdf"
+],
+[
+"Plot Twist Approved Tested Materials",
+"https://www.omseating.com/wp-content/uploads/2026/01/Plot-Twist-Approved-Tested-Materials.pdf"
+],
+[
+"DWG (2D/3D)",
+"https://www.omseating.com/wp-content/uploads/2023/10/CAD_Plot_Twist.zip"
+],
+[
+"REVIT",
+"https://www.omseating.com/wp-content/uploads/2024/04/Plot-Twist_REVIT.zip"
+],
+[
+"GREENGUARD_Certificate",
+"https://www.omseating.com/wp-content/uploads/2026/10/GREENGUARD_Certificate_PLT_Series_1.pdf"
+],
+[
+"BIFMA LEVEL® Certificate",
+"https://www.omseating.com/wp-content/uploads/2024/07/OMSeating_2025_SCS-SCF-07218_s.pdf"
+]
+],
+"ext_links": [
+[
+"REVIT",
+"https://www.omseating.com/wp-content/uploads/2024/04/Plot-Twist_REVIT.zip"
+]
+],
+"recommend": [
+"OM5 Active®",
+"Tibidi®",
+"Werksy®"
+],
+"chairs": [
+{
+"id": "3926",
+"code": "PLT",
+"dims": [
+[
+"Overall Width",
+"22″"
+],
+[
+"Overall Height",
+"19.5″ Caster / 18.5″ Glide"
+],
+[
+"Overall Depth",
+"22″"
+],
+[
+"Seat",
+"18.25″w x 18.25″d"
+],
+[
+"Seat Height",
+"19.5″ Caster / 18.5″ Glide"
+],
+[
+"COM",
+"1.5 yards (pouf), N/A (back)"
+],
+[
+"Carton Weight",
+"48 pounds"
+],
+[
+"FedEx Weight",
+"101 pounds"
+],
+[
+"Warranty",
+"12-year limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2023/08/PLT_1-1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/05/PLT_2-scaled.jpg"
+],
+"options": [
+{
+"group": "Additional Seat Top Upholstery",
+"options": []
+},
+{
+"group": "Werksy Quilt",
+"options": []
+},
+{
+"group": "Retractable Rope Pull Handle",
+"options": [
+{
+"label": "No Rope (NR)",
+"code": "NR",
+"img": "https://www.omseating.com/wp-content/uploads/2023/12/Image-Unavailable.jpg",
+"notes": [
+"No Rope"
+]
+},
+{
+"label": "Stone Grey (GR09)",
+"code": "GR09",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR09.jpg",
+"notes": [
+"Stone Grey (matches GR01 Finish)"
+]
+},
+{
+"label": "Space Grey (GR10)",
+"code": "GR10",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR10.jpg",
+"notes": [
+"Space Grey (matches GR04 Finish)"
+]
+},
+{
+"label": "Onyx Black (BK03)",
+"code": "BK03",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BK03.jpg",
+"notes": [
+"Onyx Black"
+]
+},
+{
+"label": "Silver (GR11)",
+"code": "GR11",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GR11.jpg",
+"notes": [
+"Silver"
+]
+},
+{
+"label": "Khaki (BR02)",
+"code": "BR02",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BR02.jpg",
+"notes": [
+"Khaki"
+]
+},
+{
+"label": "Bright Orange (OR02)",
+"code": "OR02",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/OR02.jpg",
+"notes": [
+"Bright Orange"
+]
+},
+{
+"label": "Bright Red (RD05)",
+"code": "RD05",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RD05.jpg",
+"notes": [
+"Bright Red"
+]
+},
+{
+"label": "Burnt Cherry (RD06)",
+"code": "RD06",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RD06.jpg",
+"notes": [
+"Burnt Cherry"
+]
+},
+{
+"label": "Violet (VT01)",
+"code": "VT01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/VT01.jpg",
+"notes": [
+"Violet"
+]
+},
+{
+"label": "Ash Blue (BL05)",
+"code": "BL05",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BL05.jpg",
+"notes": [
+"Ash Blue"
+]
+},
+{
+"label": "Regal Blue (BL06)",
+"code": "BL06",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BL06.jpg",
+"notes": [
+"Regal Blue"
+]
+},
+{
+"label": "Hunter Green (GN05)",
+"code": "GN05",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GN05.jpg",
+"notes": [
+"Hunter Green"
+]
+},
+{
+"label": "Kelly Green (GN06)",
+"code": "GN06",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/GN06.jpg",
+"notes": [
+"Kelly Green"
+]
+}
+]
+},
+{
+"group": "Base Finishes",
+"options": [
+{
+"label": "Palladium Grey (GR01)",
+"code": "GR01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR01.jpg",
+"notes": [
+"Palladium Grey",
+""
+]
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite",
+"Graphite"
+]
+}
+]
+},
+{
+"group": "Base",
+"options": [
+{
+"label": "55mm Multi-Surface Casters (55MS)",
+"code": "55MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/PLT-55MS.jpg",
+"notes": [
+"Caster Base (55mm Multi-Surface Casters)"
+]
+},
+{
+"label": "Glide Base (GLD)",
+"code": "GLD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/PLT-GLD.jpg",
+"notes": [
+"Glide Base"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "Carpet Caster (55C)",
+"code": "55C",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/55C.jpg",
+"notes": [
+"55mm Carpet Caster"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "50mm Reverse Braking Caster (50R)",
+"code": "50R",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50R.jpg",
+"notes": [
+"50mm Reverse Braking Caster",
+"Restricted chair movement when chair IS in use"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Pouf"
+},
+{
+"id": "3939",
+"code": "PLT-T",
+"dims": [
+[
+"Overall Width",
+"31″"
+],
+[
+"Overall Height",
+"29-39″"
+],
+[
+"Overall Depth",
+"22″"
+],
+[
+"Seat",
+"18.25″w x 18.25″d"
+],
+[
+"Seat Height",
+"19.5″ Caster / 18.5″ Glide"
+],
+[
+"COM",
+"1.5 yards (pouf), N/A (back)"
+],
+[
+"Carton Weight",
+"67 pounds"
+],
+[
+"FedEx Weight",
+"101 pounds"
+],
+[
+"Warranty",
+"12 year limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2023/05/PLT-T_1-scaled.jpg"
+],
+"options": [
+{
+"group": "Additional Seat Top Upholstery",
+"options": []
+},
+{
+"group": "Werksy Quilt",
+"options": []
+},
+{
+"group": "Tablet",
+"options": [
+{
+"label": "Round 18\" Diameter (RND)",
+"code": "RND",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RND.jpg",
+"notes": [
+"Round 18\" diameter"
+]
+},
+{
+"label": "Rectangle 22\" x 14\" (REC)",
+"code": "REC",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/REC.jpg",
+"notes": [
+"Rectangle 22\" x 14\""
+]
+}
+]
+},
+{
+"group": "Tablet Finishes",
+"options": [
+{
+"label": "FENIX® Bianco Alaska (J0030)",
+"code": "J0030",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/J0030.jpg",
+"notes": [
+"FENIX® Bianco Alaska with natural finish polished edge MDF*"
+]
+},
+{
+"label": "FENIX® Grigio Bromo Natural Finish MDF (J0724)",
+"code": "J0724",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/J0724.jpg",
+"notes": [
+"FENIX® Grigio Bromo with natural finish polished edge MDF"
+]
+},
+{
+"label": "Solid Bamboo Wood (BAMB)",
+"code": "BAMB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BAMB.jpg",
+"notes": [
+"Solid bamboo wood"
+]
+}
+]
+},
+{
+"group": "Base",
+"options": [
+{
+"label": "55mm Multi-Surface Casters (55MS)",
+"code": "55MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/PLT-55MS.jpg",
+"notes": [
+"Caster Base (55mm Multi-Surface Casters)"
+]
+},
+{
+"label": "Glide Base (GLD)",
+"code": "GLD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/PLT-GLD.jpg",
+"notes": [
+"Glide Base"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Palladium Grey (GR01)",
+"code": "GR01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR01.jpg",
+"notes": [
+"Palladium Grey",
+"(includes height adjustable button, column and base)",
+""
+]
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite (includes height adjustable button, column and base)",
+"Graphite",
+"(includes height adjustable button, column and base)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "Carpet Caster (55C)",
+"code": "55C",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/55C.jpg",
+"notes": [
+"55mm Carpet Caster"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "50mm Reverse Braking Caster (50R)",
+"code": "50R",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50R.jpg",
+"notes": [
+"50mm Reverse Braking Caster",
+"Restricted chair movement when chair IS in use"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Pouf w/ Tablet"
+},
+{
+"id": "3942",
+"code": "PLT-B",
+"dims": [
+[
+"Overall Width",
+"22″"
+],
+[
+"Overall Height",
+"27.5″ Caster / 26.5″ Glide"
+],
+[
+"Overall Depth",
+"24″"
+],
+[
+"Back",
+"18.25″w x 8″h"
+],
+[
+"Seat",
+"18.25″w x 18.25″d"
+],
+[
+"Seat Height",
+"19.5″ Caster / 18.5″ Glide"
+],
+[
+"COM",
+"1.5 yards (pouf), 1 yard (back)"
+],
+[
+"Carton Weight",
+"53 pounds"
+],
+[
+"FedEx Weight",
+"101 pounds"
+],
+[
+"Warranty",
+"12 year limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2023/08/PLT-B_1-1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/PLT-B_2-1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/05/PLT-B_Glide-Base_3-Quarter.png"
+],
+"options": [
+{
+"group": "Additional Seat Top Upholstery",
+"options": []
+},
+{
+"group": "Werksy Quilt",
+"options": []
+},
+{
+"group": "Base Finishes",
+"options": [
+{
+"label": "Palladium Grey (GR01)",
+"code": "GR01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR01.jpg",
+"notes": [
+"Palladium Grey",
+""
+]
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite",
+"Graphite"
+]
+}
+]
+},
+{
+"group": "Base",
+"options": [
+{
+"label": "55mm Multi-Surface Casters (55MS)",
+"code": "55MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/PLT-55MS.jpg",
+"notes": [
+"Caster Base (55mm Multi-Surface Casters)"
+]
+},
+{
+"label": "Glide Base (GLD)",
+"code": "GLD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/PLT-GLD.jpg",
+"notes": [
+"Glide Base"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "Carpet Caster (55C)",
+"code": "55C",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/55C.jpg",
+"notes": [
+"55mm Carpet Caster"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "50mm Reverse Braking Caster (50R)",
+"code": "50R",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50R.jpg",
+"notes": [
+"50mm Reverse Braking Caster",
+"Restricted chair movement when chair IS in use"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Pouf w/ Backrest"
+},
+{
+"id": "3947",
+"code": "PLT-BT",
+"dims": [
+[
+"Overall Width",
+"31″"
+],
+[
+"Overall Height",
+"29-39″"
+],
+[
+"Overall Depth",
+"24″"
+],
+[
+"Back",
+"18.25″w x 8″h"
+],
+[
+"Seat",
+"18.25″w x 18.25″d"
+],
+[
+"Seat Height",
+"19.5″ Caster / 18.5″ Glide"
+],
+[
+"COM",
+"1.5 yards (pouf), 1 yard (back)"
+],
+[
+"Carton Weight",
+"74 pounds"
+],
+[
+"FedEx Weight",
+"101 pounds"
+],
+[
+"Warranty",
+"12 year limited"
+]
+],
+"gallery": [
+"https://www.omseating.com/wp-content/uploads/2023/05/PLT-BT_1-scaled.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/PLT-BTF_1-1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/PLT-BTF_2-1.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/08/PLT-BTF_3-1.jpg"
+],
+"options": [
+{
+"group": "Additional Seat Top Upholstery",
+"options": []
+},
+{
+"group": "Werksy Quilt",
+"options": []
+},
+{
+"group": "Tablet",
+"options": [
+{
+"label": "Round 18\" Diameter (RND)",
+"code": "RND",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/RND.jpg",
+"notes": [
+"Round 18\" diameter"
+]
+},
+{
+"label": "Rectangle 22\" x 14\" (REC)",
+"code": "REC",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/REC.jpg",
+"notes": [
+"Rectangle 22\" x 14\""
+]
+}
+]
+},
+{
+"group": "Tablet Finishes",
+"options": [
+{
+"label": "FENIX® Bianco Alaska (J0030)",
+"code": "J0030",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/J0030.jpg",
+"notes": [
+"FENIX® Bianco Alaska with natural finish polished edge MDF*"
+]
+},
+{
+"label": "FENIX® Grigio Bromo Natural Finish MDF (J0724)",
+"code": "J0724",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/J0724.jpg",
+"notes": [
+"FENIX® Grigio Bromo with natural finish polished edge MDF"
+]
+},
+{
+"label": "Solid Bamboo Wood (BAMB)",
+"code": "BAMB",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/BAMB.jpg",
+"notes": [
+"Solid bamboo wood"
+]
+}
+]
+},
+{
+"group": "Base",
+"options": [
+{
+"label": "55mm Multi-Surface Casters (55MS)",
+"code": "55MS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/PLT-55MS.jpg",
+"notes": [
+"Caster Base (55mm Multi-Surface Casters)"
+]
+},
+{
+"label": "Glide Base (GLD)",
+"code": "GLD",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/PLT-GLD.jpg",
+"notes": [
+"Glide Base"
+]
+}
+]
+},
+{
+"group": "Base Package",
+"options": [
+{
+"label": "Palladium Grey (GR01)",
+"code": "GR01",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR01.jpg",
+"notes": [
+"Palladium Grey",
+"(includes height adjustable button, column and base)",
+""
+]
+},
+{
+"label": "Graphite (GR04)",
+"code": "GR04",
+"img": "https://www.omseating.com/wp-content/uploads/2023/10/GR04-Graphite.jpg",
+"notes": [
+"Graphite (includes height adjustable button, column and base)",
+"Graphite",
+"(includes height adjustable button, column and base)"
+]
+}
+]
+},
+{
+"group": "Other Options",
+"options": []
+},
+{
+"group": "Caster",
+"options": [
+{
+"label": "Carpet Caster (55C)",
+"code": "55C",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/55C.jpg",
+"notes": [
+"55mm Carpet Caster"
+]
+},
+{
+"label": "50mm Safety Soft Caster (50SS)",
+"code": "50SS",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50SS.jpg",
+"notes": [
+"50mm Safety Soft Caster",
+"Minimizes chair movement when NOT in use"
+]
+},
+{
+"label": "50mm Reverse Braking Caster (50R)",
+"code": "50R",
+"img": "https://www.omseating.com/wp-content/uploads/2023/08/50R.jpg",
+"notes": [
+"50mm Reverse Braking Caster",
+"Restricted chair movement when chair IS in use"
+]
+}
+]
+}
+],
+"fabric_collections": {
+"Myth": 9,
+"Comfortknit Solids": 7,
+"Architect": 8,
+"Cascade Knit Cover": 5,
+"Rocket": 4,
+"Cover Cloth": 9,
+"Hopsack": 9,
+"Free (phasing out)": 4,
+"Line Up (phasing out)": 4,
+"XOX": 7,
+"Beau (Phasing Out)": 8,
+"Bliss": 7,
+"Cinema": 9,
+"Stage": 9,
+"Illusion": 9,
+"Clue": 9,
+"SoftSit Fabric": 10,
+"Drift": 8,
+"Track (phasing out)": 1,
+"Basic (Phasing Out)": 2,
+"Basic 2.0": 6,
+"Spice (Phasing Out)": 2,
+"Celestial": 3,
+"Evita Leather": 4,
+"Lena": 3,
+"Vulcano": 2
+},
+"fabric_grades": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"group": "Pouf w/ Backrest and Tablet"
+}
+],
+"features": [
+"3 primary configurations – upholstered swivel seat (i.e., pouf form); upholstered swivel seat with low back support ; either form… but with an attached, ambidextrous tablet",
+"Attached tablet smoothly height-adjusts from sitting to standing/presentation mode",
+"Skid base for stability or Caster base for mobility",
+"Skid base & tablet support post available in 2 finishes: Palladium Gray or Graphite",
+"Round/Rectangular tablet offered in white or gray laminate color, or in solid bamboo wood",
+"Upholstered skid base equipped with self-retracting pull-handle",
+"Designed by Achella Design"
+],
+"lifestyle": [
+"https://www.omseating.com/wp-content/uploads/2023/09/Plot-Twist-edu.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/09/Plot-Twist-overhead.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/09/Plot-Twist-detail.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/09/Plot-Twist-Exam-Conference.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/09/Plot-Twist-exam-room.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/09/Plot-Twist-handel.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/09/Plot-Twist-Office.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/09/Plot-Twist-Rally.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/09/Plot-Twist-small-meeting.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/09/Plot-Twist-waiting.jpg",
+"https://www.omseating.com/wp-content/uploads/2023/09/PlotTwist-meeting.jpg"
+],
+"bim": [
+[
+"REVIT",
+"https://www.omseating.com/wp-content/uploads/2024/04/Plot-Twist_REVIT.zip"
+]
+]
+}
