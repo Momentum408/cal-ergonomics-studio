@@ -1,0 +1,121 @@
+{
+ "_note": "Resource type/title overrides keyed by source URL. Each entry was checked against the file's own first page (2026-12-21) unless 'unverified' is true.",
+ "https://cdn.prod.website-files.com/68bad4196ea4422858dc1574/6a045bd32d26463e6c7b66a1_2026_Q1_RollerMouse%20Go.pdf": {
+  "type": "Sustainability",
+  "title": "RollerMouse Go: Product environmental report",
+  "meta": [
+   "April 2026"
+  ]
+ },
+ "https://cdn.prod.website-files.com/68bad4196ea4422858dc1574/6a045c252001cd14a6bb603a_2026_Q1_RollerMouse%20Pro.pdf": {
+  "type": "Sustainability",
+  "title": "RollerMouse Pro: Product environmental report",
+  "meta": [
+   "April 2026"
+  ]
+ },
+ "https://cdn.prod.website-files.com/68bad4196ea4422858dc1574/6a045c5fd1b02ed803b83584_2026_Q1_RollerMouse%20Pro%203.pdf": {
+  "type": "Sustainability",
+  "title": "RollerMouse Pro3: Product environmental report",
+  "meta": [
+   "April 2026"
+  ]
+ },
+ "https://cdn.prod.website-files.com/68bad4196ea4422858dc1574/6a045c42262a041224d74279_2026_Q1_RollerMouse%20Red.pdf": {
+  "type": "Sustainability",
+  "title": "RollerMouse Red: Product environmental report",
+  "meta": [
+   "April 2026"
+  ]
+ },
+ "https://www.erfi.de/wp-content/uploads/2025/06/elneos-six-kurzreferenz-D-med.pdf": {
+  "type": "Brochure",
+  "title": "elneos® six: Short reference",
+  "meta": [
+   "German"
+  ]
+ },
+ "https://www.erfi.de/wp-content/uploads/2025/06/el6-BA-englisch-300dpi3-2.pdf": {
+  "type": "Brochure",
+  "title": "elneos® six: Device system overview",
+  "meta": [
+   "English"
+  ]
+ },
+ "https://www.erfi.de/wp-content/uploads/2025/06/acto-Energie-und-Hilfsgeraete2.pdf": {
+  "type": "Spec sheet",
+  "title": "acto: Power and auxiliary devices",
+  "meta": [
+   "German"
+  ]
+ },
+ "https://www.lightcorp.com/wp-content/uploads/2026/01/Reed-Premier-Sensor-Option.pdf": {
+  "type": "Spec sheet",
+  "title": "Reed Premier: Sensor option"
+ },
+ "https://www.lightcorp.com/wp-content/uploads/2026/01/Interlinking-Reed-Premier-1.pdf": {
+  "type": "Guide",
+  "title": "Reed Premier: Interlinking fixtures"
+ },
+ "https://peoplesigns.com/wp-content/uploads/2024/06/2019-PS-California-Restrooms-1.pdf": {
+  "type": "Guide",
+  "title": "California Title 24 restroom signage"
+ },
+ "https://peoplesigns.com/wp-content/uploads/2024/06/2019-NYC-Photoluminescent-Exit-1.pdf": {
+  "type": "Guide",
+  "title": "NYC Local Law 26 photoluminescent signage"
+ },
+ "https://peoplesigns.com/wp-content/uploads/2024/06/2019-NFPA-Stairwell-Signage-1.pdf": {
+  "type": "Guide",
+  "title": "NFPA stairwell signage"
+ },
+ "https://cdn.shopify.com/s/files/1/0555/9910/4289/files/Equals_SOL_new_CMF.pdf?v=1721748777": {
+  "type": "Materials",
+  "title": "Equals Tables + Desks: Colors, materials and finishes"
+ },
+ "https://cdn.shopify.com/s/files/1/0555/9910/4289/files/SOL-SIMII-Equals-Bench-Pack_Rev.02.pdf?v=1721748924": {
+  "type": "Brochure",
+  "title": "Equals Shared Spaces: Bench pack",
+  "unverified": true
+ },
+ "https://peoplesigns.com/wp-content/uploads/2024/06/2019PS1100Spread.pdf": {
+  "type": "Brochure",
+  "title": "1100 Design Series"
+ },
+ "https://peoplesigns.com/wp-content/uploads/2024/06/2019PS1200Spread.pdf": {
+  "type": "Brochure",
+  "title": "1200 Design Series"
+ },
+ "https://peoplesigns.com/wp-content/uploads/2024/06/2019PS1300Spread.pdf": {
+  "type": "Brochure",
+  "title": "1300 Design Series"
+ },
+ "https://peoplesigns.com/wp-content/uploads/2024/06/2019PS1400Spreads.pdf": {
+  "type": "Brochure",
+  "title": "1400 Design Series"
+ },
+ "https://peoplesigns.com/wp-content/uploads/2024/06/2019PS1500Spreads.pdf": {
+  "type": "Brochure",
+  "title": "1500 Design Series"
+ },
+ "https://peoplesigns.com/wp-content/uploads/2024/06/2019PS1600Spreads.pdf": {
+  "type": "Brochure",
+  "title": "1600 Design Series"
+ },
+ "https://peoplesigns.com/wp-content/uploads/2024/06/2019PS1700Spreads.pdf": {
+  "type": "Brochure",
+  "title": "1700 Design Series"
+ },
+ "https://peoplesigns.com/wp-content/uploads/2024/06/2019PS1800Spreads.pdf": {
+  "type": "Brochure",
+  "title": "1800 Design Series"
+ },
+ "https://peoplesigns.com/wp-content/uploads/2024/06/2019PS1900Spreads.pdf": {
+  "type": "Brochure",
+  "title": "1900 Design Series"
+ },
+ "https://peoplesigns.com/wp-content/uploads/2024/06/2019PS2000Spreads.pdf": {
+  "type": "Brochure",
+  "title": "2000 Design Series"
+ }
+}

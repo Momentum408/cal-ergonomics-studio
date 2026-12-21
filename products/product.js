@@ -616,9 +616,12 @@ document.addEventListener('click', e => {
     if (hl) ps.forEach(r => diffCols.forEach(i => { r.cells[i].classList.add('cmp-diff'); r.cells[i].insertAdjacentHTML('beforeend', '<span class="vh cmp-dmark"> (differs)</span>'); }));
     // transposed phone table: codes as columns, dimensions as rows
     const code = r => nameOf(r).split(' — ')[0];
-    mob.querySelector('.cmp-t-wrap').innerHTML = ps.length ? `<table class="cmp-t"><caption class="vh">Selected models by dimension</caption><thead><tr><th scope="col"><span class="vh">Dimension</span></th>${ps.map(r => `<th scope="col" title="${esc(nameOf(r))}">${esc(code(r))}</th>`).join('')}</tr></thead><tbody>${
-      dimHead.map((d, k) => `<tr class="${hl && diffCols.has(k + 2) ? 'cmp-diff-row' : ''}"><th scope="row">${esc(d)}${hl && diffCols.has(k + 2) ? '<span class="vh"> (differs)</span>' : ''}</th>${ps.map(r => `<td>${[...r.cells[k + 2].childNodes].filter(x => !x.classList?.contains('cmp-dmark')).map(x => x.nodeType === 3 ? esc(x.textContent) : x.outerHTML).join('')}</td>`).join('')}</tr>`).join('')
-    }</tbody></table><p class="cmp-names">${ps.map(r => `<span><b>${esc(code(r))}</b> ${esc(nameOf(r).split(' — ')[1] || '')}</span>`).join('')}</p>` : '<p class="cmp-names">Pick at least one model.</p>';
+    // groups of three models per table keep every value readable at 320-430 px
+    const cell = (r, k) => [...r.cells[k + 2].childNodes].filter(x => !x.classList?.contains('cmp-dmark')).map(x => x.nodeType === 3 ? esc(x.textContent) : x.outerHTML).join('');
+    const groups = []; for (let i = 0; i < ps.length; i += 3) groups.push(ps.slice(i, i + 3));
+    mob.querySelector('.cmp-t-wrap').innerHTML = ps.length ? groups.map((g, gi) => `${groups.length > 1 ? `<p class="cmp-grp">Models ${gi * 3 + 1}–${gi * 3 + g.length} of ${ps.length}</p>` : ''}<table class="cmp-t"><caption class="vh">Selected models ${gi * 3 + 1} to ${gi * 3 + g.length} by dimension</caption><thead><tr><th scope="col"><span class="vh">Dimension</span></th>${g.map(r => `<th scope="col" title="${esc(nameOf(r))}">${esc(code(r))}</th>`).join('')}${'<td></td>'.repeat(3 - g.length)}</tr></thead><tbody>${
+      dimHead.map((d, k) => `<tr class="${hl && diffCols.has(k + 2) ? 'cmp-diff-row' : ''}"><th scope="row">${esc(d)}${hl && diffCols.has(k + 2) ? '<span class="vh"> (differs)</span>' : ''}</th>${g.map(r => `<td>${cell(r, k)}</td>`).join('')}${'<td></td>'.repeat(3 - g.length)}</tr>`).join('')
+    }</tbody></table>`).join('') + `<p class="cmp-names">${ps.map(r => `<span><b>${esc(code(r))}</b> ${esc(nameOf(r).split(' — ')[1] || '')}</span>`).join('')}</p>` : '<p class="cmp-names">Pick at least one model.</p>';
   }
   table.addEventListener('change', render);
   mob.addEventListener('change', e => { const x = e.target.closest('[data-cmp-i]'); if (x) { boxOf(rows[+x.dataset.cmpI]).checked = x.checked; render(); } });

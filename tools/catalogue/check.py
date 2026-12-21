@@ -80,5 +80,28 @@ rs = open(os.path.join(ROOT, 'resources', 'index.html'), encoding='utf-8').read(
 titles = re.findall(r'class="rs-title"[^>]*>(.*?)<span class="vh">', rs)
 badt = [t for t in titles if re.search(r'%[0-9A-Fa-f]{2}|\b[0-9a-f]{16,}\b|\b[0-9a-f]{6} [0-9a-f]{6,}|\bMB\)|\.(pdf|zip|dwg)\b', t, re.I)]
 check('resource titles are clean', not badt and len(titles) > 500, f'{len(titles)} titles; ' + '; '.join(badt[:3]))
+# image integrity: two different families must not show the same primary photo (allowlist for real shared imagery)
+SHARED_OK = set()  # e.g. {('family-a', 'family-b')} when a maker really uses one photo for both
+try:
+    from PIL import Image
+    heroes = {}
+    for fdir in sorted(os.listdir(os.path.join(ROOT, 'products'))):
+        pg = os.path.join(ROOT, 'products', fdir, 'index.html')
+        if not os.path.exists(pg):
+            continue
+        m = re.search(r'<meta property="og:image" content="[^"]*/products/([^"]+)"', open(pg, encoding='utf-8').read())
+        ip = m and os.path.join(ROOT, 'products', m.group(1))
+        if ip and os.path.exists(ip):
+            px = list(Image.open(ip).convert('L').resize((16, 16)).getdata())
+            avg = sum(px) / 256
+            heroes[fdir] = [p > avg for p in px]
+    ks, dup = sorted(heroes), []
+    for i, a in enumerate(ks):
+        for b in ks[i + 1:]:
+            if (a, b) not in SHARED_OK and sum(x != y for x, y in zip(heroes[a], heroes[b])) <= 12:
+                dup.append(f'{a} = {b}')
+    check('no duplicate family hero images', not dup and len(heroes) > 60, f'{len(heroes)} heroes; ' + '; '.join(dup))
+except ImportError:
+    pass
 print('FAILS', fails)
 sys.exit(1 if fails else 0)

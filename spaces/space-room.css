@@ -282,3 +282,5 @@ dialog.board{width:min(60rem,calc(100vw - 2rem))}
 .board-note-d .board-note{margin-top:.3rem;width:100%}
 .board-head-line{margin:0}
 @media (max-width:600px){ .board-row{grid-template-columns:3rem 1fr;row-gap:.3rem} .board-qty{grid-column:2;justify-self:start} .board-info h4{font-size:.95rem} }
+.board .board-off{display:none!important}.board-review{margin-top:.6rem}.board-review h3{font-size:1.15rem;margin:0 0 .3rem}.board-review h3:focus{outline:none}.board-review-to{margin:0 0 .5rem;font-size:.88rem;color:#44554b}.board-review textarea{width:100%;box-sizing:border-box;min-height:14rem;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#1f2a24;background:#fbfbf8;border:1px solid #c5cec3;border-radius:.4rem;padding:.6rem;resize:vertical}.board-review-act{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.board-review-act button{min-height:44px}.board-ready{margin:.15rem 0 .3rem;font-size:.88rem;color:#44554b}
+.board .board-review{padding:0 1.4rem 1rem;margin:0}@media (max-width:640px){.board .board-review{padding:0 1rem 1rem}}

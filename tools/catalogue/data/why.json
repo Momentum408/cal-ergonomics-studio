@@ -1,0 +1,8 @@
+{
+ "_note": "Structured 'Why specify it' reasons per family. Only facts stated by the manufacturer (source given per item); links pick the family's own files by type.",
+ "om5-evolved": [
+  {"h": "Shared workstations", "p": "Body-Activated Motion sets the recline from each sitter's own weight, so there is no tension knob to reset when the next person sits down.", "src": "OM5 brochure, “Body-Activated Motion”", "links": ["Brochure"]},
+  {"h": "Fit and posture", "p": "Variable Back Resistance gives firm lower-back support when upright and lets the sitter recline and pause by leaning fully back. OM lists seat depth adjustment among the series features; confirm it per model in the price list.", "src": "OM5 brochure, “Variable Back Resistance”; OM5 series page", "links": ["Price list"]},
+  {"h": "Specification confidence", "p": "OM rates OM5 series work chairs to 350 lb and publishes GREENGUARD and BIFMA LEVEL® certificates, plus CAD and Revit files for planning.", "src": "OM5 series page; OM certificate files", "links": ["Certificate", "CAD", "Revit"]}
+ ]
+}

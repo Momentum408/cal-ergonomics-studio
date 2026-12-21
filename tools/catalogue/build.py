@@ -220,7 +220,13 @@ def om_family(fid, media, series_excerpt):
     }
 
 
+WHY = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'why.json')))
+RES_FIX = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'resource-types.json')))
+
+
 def doc_type(label, url):
+    if url in RES_FIX:
+        return RES_FIX[url]['type']
     path = urlparse(url).path.lower()
     base = re.sub(r'[^a-z0-9]+', ' ', os.path.basename(path))
     s = ' ' + re.sub(r'[^a-z0-9]+', ' ', label.lower()) + ' ' + (base if len(base) < 80 else '') + ' '
@@ -233,7 +239,8 @@ def doc_type(label, url):
     if ' revit ' in s or ' rfa ' in s or path.endswith('.rfa'):
         return 'Revit'
     if path.endswith(('.dwg', '.dxf', '.skp', '.3ds', '.sif')) or re.search(r' (dwg|cad|2d|3d|symbols?|sketchup|autocad) ', s):
-        return 'CAD'
+        # a PDF of plan symbols is a reference drawing, not a CAD file a designer can drop into a plan
+        return 'Planning symbols' if path.endswith('.pdf') else 'CAD'
     if 'price' in s or 'pricing' in s:
         return 'Price list'
     if re.search(r' (greenguard|level|certif\w*|scs|epd|bifma) ', s):
@@ -252,6 +259,8 @@ def doc_type(label, url):
 
 
 def doc_label(label, url):
+    if RES_FIX.get(url, {}).get('title'):
+        return RES_FIX[url]['title']
     label = clean(label).replace('_', ' ')
     if not label or label.lower() in ('download', 'here', 'click here', 'view'):
         label = os.path.basename(urlparse(url).path)
@@ -448,7 +457,7 @@ def foot(depth, scripts=''):
   </footer>
   <script src="{up}spaces/space-data.js?v=p2" defer></script>
   <script src="{up}products/catalog-data.js?v=1" defer></script>
-  <script src="{up}spaces/project-board.js?v=r24" defer></script>
+  <script src="{up}spaces/project-board.js?v=r25" defer></script>
   <script src="{up}products/site-nav.js?v=1" defer></script>
 {scripts}</body>
 </html>
@@ -460,7 +469,7 @@ THUMBS = (160, 400, 800)
 
 def img_tag(m, alt, cls='', sizes='(max-width: 700px) 90vw, 30vw', lazy=True, prefix=''):
     if not m:
-        return f'<div class="noimg {cls}" role="img" aria-label="{esc(alt)}: no manufacturer photo published"><span>Photo on request</span></div>'
+        return f'<div class="noimg {cls}" role="img" aria-label="{esc(alt)}: photos not on this site yet"><span>Photo on request</span></div>'
     return (f'<img class="{cls} {m["kind"]}" src="{prefix}{m["src"]}"{srcset(m, prefix, sizes)} width="{m["w"]}" height="{m["h"]}" alt="{esc(alt)}"'
             f'{" loading=\"lazy\" decoding=\"async\"" if lazy else " fetchpriority=\"high\""}>')
 
@@ -795,7 +804,7 @@ def rep_panel(f, depth):
 
 DOC_GROUP = {'Spec sheet': 'Product documents', 'Price list': 'Pricing', 'CAD': 'CAD', 'Revit': 'Revit', 'Materials': 'Materials & finishes',
              'Acoustic test': 'Acoustic performance', 'Brochure': 'Brochures', 'Assembly': 'Assembly', 'Certificate': 'Certifications',
-             'Sustainability': 'Sustainability', 'Warranty': 'Warranty', 'Document': 'Other documents'}
+             'Sustainability': 'Sustainability', 'Warranty': 'Warranty', 'Planning symbols': 'CAD', 'Guide': 'Guides', 'Document': 'Other documents'}
 
 
 def fix_case(t):
@@ -824,7 +833,7 @@ def docs_section(f, tail=''):
     if not f['downloads']:
         return f'''<section class="block" id="resources" aria-labelledby="res-title"><h2 id="res-title">Files</h2>
         <div class="doc-groups"><div class="doc-group"><h3>Files</h3><ul class="docs2"><li><a href="mailto:support@omcal.com?subject={esc("Files: " + f["maker"] + " " + f["name"])}">Request spec sheets / CAD<span class="doc-ext" aria-hidden="true">→</span></a></li><li><a href="{esc(f["source"])}" rel="noopener" target="_blank">Manufacturer website<span class="doc-ext" aria-hidden="true">↗</span></a></li></ul></div></div>{tail}</section>'''
-    order = ['Spec sheet', 'Price list', 'CAD', 'Revit', 'Materials', 'Acoustic test', 'Brochure', 'Assembly', 'Certificate', 'Sustainability', 'Warranty', 'Document']
+    order = ['Spec sheet', 'Price list', 'CAD', 'Planning symbols', 'Revit', 'Materials', 'Acoustic test', 'Brochure', 'Assembly', 'Certificate', 'Sustainability', 'Warranty', 'Document']
     groups = {}
     for x in f['downloads']:
         groups.setdefault(x['type'], []).append(x)
@@ -942,6 +951,14 @@ def thumb_btn(m, i, group, alt_base):
             f'<img src="{small}" alt="" width="{m["w"]}" height="{m["h"]}" loading="lazy" decoding="async"></button></li>')
 
 
+def _hero_sizes(m):
+    # phones cap the stage at about 372 px tall, so a portrait cut-out is drawn far narrower than the screen:
+    # say so in sizes, and phones fetch the 400 px file instead of the full one (largest paint comes sooner)
+    w, h = m.get('w') or 1, m.get('h') or 1
+    pw = round(372 * w / h * 0.94)
+    return f'(max-width:900px) min(92vw, {pw}px), 52vw' if pw < 340 else '(max-width:900px) 92vw, 52vw'
+
+
 def stage_html(f):
     prod, setting = media_list(f)
     main = (prod or setting or [None])[0]
@@ -950,7 +967,12 @@ def stage_html(f):
     if os.path.exists(ip):
         glb = load(ip)
     if not main:
-        return f'<div class="stage empty">{img_tag(None, f["maker"] + " " + f["name"])}</div>', 0, 0, glb
+        # no published photo: a deliberate panel (maker, family, category) with a way to get the factory images
+        _sub = quote(f'Photo request: {f["name"]}' if f["name"].startswith(f["maker"]) else f'Photo request: {f["maker"]} {f["name"]}')
+        return (f'<div class="stage empty"><div class="nophoto">'
+                f'<p class="np-maker">{esc(f["maker"])}</p><p class="np-name">{esc(f["name"])}</p><p class="np-cat">{esc(f["cat"])}</p>'
+                f'<p class="np-note">{esc(f["maker"])} photos are not on this site yet. Your Cal rep can send factory images and finish samples.</p>'
+                f'<a class="btn small ghost" href="mailto:support@omcal.com?subject={_sub}">Request photos</a></div></div>'), 0, 0, glb
     alt = f'{f["maker"]} {f["name"]}'
     thumbs_p = ''.join(thumb_btn(m, i, 'product', alt) for i, m in enumerate(prod))
     thumbs_s = ''.join(thumb_btn(m, i, 'setting', alt) for i, m in enumerate(setting))
@@ -968,7 +990,7 @@ def stage_html(f):
     return f'''<div class="stage" data-stage data-group="{first_group}">
         <div class="stage-main">
           <button type="button" class="stage-view {main['kind']}" data-lightbox aria-label="Open full-screen photo viewer">
-            {img_tag(main, alt, 'stage-img', '(max-width:900px) 92vw, 52vw', lazy=False)}
+            {img_tag(main, alt, 'stage-img', _hero_sizes(main), lazy=False)}
             <span class="zoom-lens" aria-hidden="true"></span>
           </button>
           <div class="zoom-pane" aria-hidden="true"></div>
@@ -1153,6 +1175,22 @@ def family_page(f, fams):
                 + ''.join(f'<li>{"<h3>" + esc(h) + "</h3>" if h else ""}{esc(b)}</li>' for h, b in _hl) + '</ul>'
                 + (f'<p class="hl-note">{esc(_rest[0])}</p>' if len(_rest) == 1 else '')
                 + (f'<details class="fit-feats"><summary>More details <span class="count">({len(_rest)})</span></summary><ul class="feats">' + ''.join(f'<li>{esc(x)}</li>' for x in _rest) + '</ul></details>' if len(_rest) > 1 else '') + '</div></section>') if _top else ''
+    if f['id'] in WHY:
+        # structured reasons: benefit heading, one sentence, the manufacturer source, and the family's own supporting files
+        def _why_links(types):
+            out = []
+            for t in types:
+                for d in [d for d in f['downloads'] if d['type'] == t][:2]:
+                    nm = {'Certificate': re.sub(r'(?i)[_\s]*certificate.*$', '', d['label']).replace('_', ' ').strip() + ' certificate', 'Price list': 'Price list', 'Brochure': 'Brochure', 'CAD': 'CAD (DWG)', 'Revit': 'Revit'}.get(t, t)
+                    out.append(f'<a class="textlink" href="{esc(d["url"])}" rel="noopener" target="_blank">{esc(nm)}<span class="vh"> ({file_fmt(d["url"])}, opens {esc(host(d["url"]))})</span></a>')
+            return out
+        _w = WHY[f['id']]
+        _raw = [x for x in _fl if not re.match(r'(?i)designed by', x)]
+        _ph = _ph or next((m for m in media_list(f)[1] if m.get('w', 0) >= 800), None)
+        _phim = (f'<figure class="hl-photo">{img_tag(_ph, f"{f["maker"]} {f["name"]} in use", "hl-img", "(max-width:700px) 92vw, 34rem")}</figure>' if _ph else '')
+        fit_html = (f'<section class="block fit{" has-photo" if _ph else ""}" id="fit" aria-labelledby="fit-title">{_phim}<div class="hl-text"><h2 id="fit-title">Why specify it</h2><ol class="feats hl why">'
+                    + ''.join(f'<li><h3>{esc(w["h"])}</h3><p>{esc(w["p"])}</p>{f'<p class="why-files"><span>Files</span> ' + ' '.join(_why_links(w.get("links", []))) + '</p>' if _why_links(w.get("links", [])) else ""}<p class="why-src">Source: {esc(w["src"])}</p></li>' for w in _w) + '</ol>'
+                    + (f'<details class="fit-feats"><summary>Manufacturer wording <span class="count">({len(_raw)})</span></summary><ul class="feats">' + ''.join(f'<li>{esc(x)}</li>' for x in _raw) + '</ul></details>' if _raw else '') + '</div></section>')
     spaces = ''.join(f'<li><a href="{SPACE_LINKS[s]}">{esc(SPACE_NAMES[s])}</a></li>' for s in f['spaces'])
     truly_cta = ''
     if f['id'] == 'truly':
@@ -1247,14 +1285,14 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=30" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=31" defer></script>\n')
 
 
 DIM_LABEL = {'com': 'Customer’s own material (COM)', 'travel range (ht.)': 'Seat-height adjustment', 'travel range': 'Seat-height adjustment'}
 
 
 # library cover photos that identify the product better than the first scraped image
-HERO_OVERRIDE = {'erfi-connect': 'erfi-elneos-connect/page-0.webp', 'erfi-six': 'erfi-elneos-six/page-2.webp'}
+HERO_OVERRIDE = {'erfi-connect': 'erfi-elneos-connect/page-0.webp', 'erfi-six': 'erfi-elneos-six/page-2.webp', 'glass-boards': 'glass-boards/page-0.webp', 'ab-respond': 'ab-respond/page-1.webp', 'ab-juce': 'ab-juce/page-1.webp'}
 
 
 def tidy_dim(v):
@@ -1607,8 +1645,8 @@ MAKER_SHORT = {
 }
 
 
-RES_PLURAL = {'Spec sheet': 'Spec sheets', 'Price list': 'Price lists', 'Acoustic test': 'Acoustic tests', 'Certificate': 'Certificates', 'Guide': 'Guides'}
-RES_ORDER = ['CAD', 'Revit', 'Spec sheet', 'Price list', 'Materials', 'Acoustic test', 'Assembly', 'Certificate', 'Warranty', 'Sustainability', 'Brochure', 'Guide', 'Document']
+RES_PLURAL = {'Document': 'Other files', 'Spec sheet': 'Spec sheets', 'Price list': 'Price lists', 'Acoustic test': 'Acoustic tests', 'Certificate': 'Certificates', 'Guide': 'Guides'}
+RES_ORDER = ['CAD', 'Planning symbols', 'Revit', 'Spec sheet', 'Price list', 'Materials', 'Acoustic test', 'Assembly', 'Certificate', 'Warranty', 'Sustainability', 'Brochure', 'Guide', 'Document']
 
 
 def res_title(label, t, fam_name):
@@ -1672,7 +1710,7 @@ def res_meta(title, t):
         title = ' '.join(w.capitalize() if w.isupper() and len(w) > 3 and w not in ('BIFMA', 'LEVEL®') else w for w in words)
     low = title.lower()
     if t == 'Document':
-        for k, nt in (('product sheet', 'Spec sheet'), ('cutsheet', 'Spec sheet'), ('photometric', 'Spec sheet'), ('certificate', 'Certificate'),
+        for k, nt in (('product sheet', 'Spec sheet'), ('cutsheet', 'Spec sheet'), ('cut sheet', 'Spec sheet'), ('photometric', 'Spec sheet'), ('certificate', 'Certificate'),
                       ('katalog', 'Brochure'), ('catalog', 'Brochure'), ('stories', 'Brochure'), ('tutorial', 'Guide'), ('guide', 'Guide'), ('general information', 'Guide')):
             if k in low:
                 t = nt
@@ -1692,7 +1730,7 @@ def file_fmt(url):
 
 
 def resources_page(fams):
-    rows, types, n_fam = [], {}, 0
+    rows, types, n_fam, warn_res = [], {}, 0, []
     for f in fams:
         ds = [d for d in f['downloads'] if d.get('url', '').startswith('http')]
         if ds:
@@ -1701,6 +1739,16 @@ def resources_page(fams):
         for d in ds:
             t = d['type'] if d['type'] in RES_ORDER else 'Document'
             ti, t, meta = res_meta(res_title(d['label'], t, f['name']), t)
+            fx = RES_FIX.get(d['url'])
+            if fx:
+                ti, t = fx.get('title', ti), fx['type']
+                meta = [m for m in meta if m not in fx.get('meta', [])] + fx.get('meta', [])
+            if t == 'Document' and re.search(r': Document$', ti):
+                ti = ti[:-len('Document')] + ('Download package' if file_fmt(d['url']) == 'ZIP' else 'Manufacturer file')
+            if t == 'Document':
+                warn_res.append(f"unknown type: {f['name']}: {ti} <{d['url']}>")
+            if t == 'CAD' and file_fmt(d['url']) == 'PDF':
+                warn_res.append(f"CAD labelled PDF: {f['name']}: {ti}")
             kk = (ti, tuple(meta))
             seen[kk] = seen.get(kk, 0) + 1
             types[t] = types.get(t, 0) + 1
@@ -1717,11 +1765,13 @@ def resources_page(fams):
     for f, d, t, ti, meta in rows:
         fmt = file_fmt(d['url'])
         lis.append(f'<li data-m="{f["makerSlug"]}" data-t="{esc(t)}" data-c="{esc(f["cat"])}" data-q="{esc((f["name"] + " " + f["maker"] + " " + d["label"] + " " + t).lower())}">'
-                   f'<span class="rs-type">{esc(t)}</span>'
+                   f'<span class="rs-type">{esc("Other file" if t == "Document" else t)}</span>'
                    f'<span class="rs-main"><a class="rs-title" href="{esc(d["url"])}" rel="noopener" target="_blank">{esc(ti)}<span class="vh"> ({esc(fmt)}, opens {esc(host(d["url"]))})</span></a>'
                    f'<span class="rs-for"><a href="../products/{f["id"]}/index.html">{esc(f["name"])}</a> · {esc(f["maker"])}{"".join(f" · {esc(x)}" for x in meta)}</span></span>'
                    f'<span class="rs-fmt">{esc(fmt)} <span aria-hidden="true">↗</span></span></li>')
-    t_opts = ''.join(f'<option value="{esc(t)}">{esc(t)} ({types[t]})</option>' for t in RES_ORDER if t in types)
+    for w in warn_res:
+        print('resources warning:', w, file=sys.stderr)
+    t_opts = ''.join(f'<option value="{esc(t)}">{esc("Other files" if t == "Document" else t)} ({types[t]})</option>' for t in RES_ORDER if t in types)
     m_opts = ''.join(f'<option value="{k}">{esc(n)}</option>' for n, k in makers)
     c_opts = ''.join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in cats)
     no_cad = [f for f in fams if not any(d['type'] in ('CAD', 'Revit') for d in f['downloads'])]
@@ -1738,7 +1788,8 @@ def resources_page(fams):
       <p class="rs-count" data-rs-count aria-live="polite">{len(rows)} files</p>
     </form>
     <ul class="rs-list" data-rs-list>{''.join(lis)}</ul>
-    <p class="rs-empty" data-rs-empty hidden>No files match. <a href="mailto:support@omcal.com?subject=CAD%20%2F%20spec%20request">Ask your Cal rep</a>: many files are shared on request.</p>
+    <div class="rs-empty" data-rs-empty hidden><p>No public files match. Many files are shared on request.</p><ul data-rs-ask></ul><p><a class="textlink" href="mailto:support@omcal.com?subject=CAD%20%2F%20spec%20request">Ask your Cal rep</a> · <a class="textlink" href="tel:+14082530985">(408) 253-0985</a></p></div>
+    <script type="application/json" id="rs-fams">{json.dumps([[f['name'], f['maker'], f['makerSlug'], f['cat']] for f in fams], ensure_ascii=False).replace('</', '<\\/')}</script>
     <section class="rs-note" aria-labelledby="rs-note-h"><h2 id="rs-note-h">On request</h2>
       <p>{len(no_cad)} families have no public CAD or Revit download. Your Cal rep can request them from the manufacturer.</p>
       <details class="rs-req"><summary>Request files for a family</summary><ul>{''.join(f'<li><a href="mailto:support@omcal.com?subject={quote("CAD / spec request: " + f["maker"] + " " + f["name"])}&amp;body={quote("Hello Cal Ergonomics," + chr(10) + chr(10) + "Please send CAD, Revit or spec files for " + f["maker"] + " " + f["name"] + "." + chr(10) + "File types needed:" + chr(10) + "Project:" + chr(10))}">{esc(f["name"])}</a> <span>{esc(f["maker"])}</span></li>' for f in sorted(no_cad, key=lambda x: (x['maker'], x['name'])))}</ul></details></section>
@@ -1747,6 +1798,7 @@ def resources_page(fams):
 (() => {
   const form = document.querySelector('[data-rs]'), items = [...document.querySelectorAll('[data-rs-list] li')];
   const count = document.querySelector('[data-rs-count]'), empty = document.querySelector('[data-rs-empty]');
+  const ask = document.querySelector('[data-rs-ask]'), fams = JSON.parse(document.getElementById('rs-fams').textContent);
   const p = new URLSearchParams(location.search);
   for (const el of form.elements) if (el.name && p.has(el.name)) el.value = p.get(el.name);
   function apply() {
@@ -1758,6 +1810,12 @@ def resources_page(fams):
     }
     count.textContent = n === items.length ? `${n} files` : `${n} of ${items.length} files`;
     empty.hidden = n > 0;
+    if (!n) {
+      // name the families the visitor was looking for, each with a pre-filled request (nothing is sent automatically)
+      const t = fd.get('t'), want = t ? (t === 'Document' ? 'files' : t + ' files') : 'CAD, Revit or spec files';
+      const hits = fams.filter(([nm, mk, ms, ct]) => (!fd.get('m') || ms === fd.get('m')) && (!fd.get('c') || ct === fd.get('c')) && q.every(w => (nm + ' ' + mk).toLowerCase().includes(w))).slice(0, 4);
+      ask.innerHTML = hits.map(([nm, mk]) => (mk = nm.startsWith(mk) ? '' : mk + ' ', `<li><a class="btn small ghost" href="mailto:support@omcal.com?subject=${encodeURIComponent('File request: ' + mk + nm)}&body=${encodeURIComponent('Hello Cal Ergonomics,\\n\\nPlease send ' + want + ' for ' + mk + nm + '.\\nProject:\\n')}">Request ${want.replace(/&/g, '&amp;').replace(/</g, '&lt;')} for ${nm.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</a></li>`)).join('');
+    }
     const u = new URLSearchParams(); for (const [k, v] of fd) if (v) u.set(k, v);
     history.replaceState(null, '', location.pathname + (u.size ? '?' + u : ''));
   }
