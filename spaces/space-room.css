@@ -178,3 +178,44 @@
 
 .sr-note{margin:.5rem 0 0;font-size:.8rem;color:#5b6b62}
 .sr-label[data-lit]{border-color:#78dfcb;box-shadow:0 0 0 2px #78dfcbaa,0 3px 9px #12342528}
+
+/* Round 5: leaders, handle clearance, structured drawer cards, related options */
+.sr-lines line.sr-leader{stroke:#f2fffbd9;stroke-width:1.2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1.5px #173e3899)}
+.sr-room[data-all] .sr-lines line.sr-leader,.sr-lines line.sr-leader[data-lit]{stroke:#fff}
+.sr-label[data-under-handle]{opacity:0!important;pointer-events:none}
+.sr-facts{display:grid;gap:.35rem;margin:.1rem 0 0;font-size:.86rem;line-height:1.35}
+.sr-facts div{display:grid;grid-template-columns:6.6rem 1fr;gap:.5rem}
+.sr-facts dt{color:#5b705f;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;padding-top:.1rem}
+.sr-facts dd{margin:0;color:#24402f}
+.sr-drawer-note{padding:.9rem 1.4rem 0}
+.sr-related>p{margin:.4rem 1.4rem 0;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:#5b705f}
+.sr-related .sr-card{background:#fbfbf7}
+.sr-cat-zone a{position:relative;padding-right:1.1rem;transition:background .15s}
+.sr-cat-zone a::after{content:"›";position:absolute;right:.2rem;top:50%;transform:translateY(-55%);color:#7a8b7d;font-size:1.1rem;opacity:.55;transition:opacity .15s,transform .15s}
+.sr-cat-zone a:hover,.sr-cat-zone a[data-lit]{background:#eef2ea}
+.sr-cat-zone a:hover::after,.sr-cat-zone a[data-lit]::after,.sr-cat-zone a:focus-visible::after{opacity:1;transform:translate(2px,-55%)}
+.sr-cat-zone a:focus-visible{outline:2px solid #19392d;outline-offset:2px;background:#eef2ea}
+@media(max-width:700px){
+  .sr-guide{min-height:2.9rem}
+  .sr-guide p{font-size:.9rem}
+  .sr-card{grid-template-columns:4.6rem 1fr;gap:.7rem;padding:.6rem}
+  .sr-card h4{font-size:1.02rem;margin:.1rem 0 .25rem}
+  .sr-facts{font-size:.82rem}
+  .sr-facts div{grid-template-columns:1fr;gap:0}
+  .sr-card-actions{margin-top:.5rem;gap:.35rem .7rem}
+  .sr-card-actions .sr-maker-link{font-size:.8rem}
+  .sr-cards{gap:.55rem;padding:.8rem 1rem}
+  .sr-drawer-note{padding:.7rem 1rem 0;font-size:.78rem}
+  .sr-drawer-foot{padding:.75rem 1rem}
+  .sr-long{display:none}
+  /* The floating board steps aside where the catalogue and tools are on screen;
+     the Project board tool card is right there instead. */
+  body[data-board-dock] .board-fab{opacity:0;pointer-events:none;transform:translateY(1rem);transition:opacity .2s,transform .2s}
+}
+.board-fab{transition:opacity .2s,transform .2s}
+@media(max-width:700px){
+  .sr-facts div+div{display:none}
+  .sr-add{padding:.4rem .75rem;font-size:.82rem;min-height:36px}
+  .sr-card-body>p:first-child{font-size:.68rem}
+}
+.sr-cat-zone a i[data-none]{background:transparent!important;color:#7a8b7d!important}

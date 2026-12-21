@@ -35,9 +35,9 @@
     <p class="sr-note">Illustrated room showing typical applications. Exact models, finishes and ratings are confirmed with your Cal Ergonomics rep.</p>
     <div class="sr-categories" role="navigation" aria-label="Browse this room's products"></div>
     <div class="sr-tools">
-      <a class="sr-tool" data-tool="spec" href="#"><b>Specification sheet</b><span>Every product in this space by zone, ready to print or save as a PDF.</span><em>View spec sheet →</em></a>
-      <button type="button" class="sr-tool" data-tool="board"><b>Project board</b><span>Shortlist pieces, set quantities and notes, then share or send to your rep.</span><em>Open project board →</em></button>
-      <a class="sr-tool" data-tool="source" href="#" target="_blank" rel="noopener"><b>Space guide</b><span>Planning notes and product applications for this kind of space.</span><em>Read the guide ↗</em></a>
+      <a class="sr-tool" data-tool="spec" href="#"><b>Specification sheet</b><span>Review furniture options by zone and manufacturer. Print or save a preliminary schedule.</span><em>View spec sheet →</em></a>
+      <button type="button" class="sr-tool" data-tool="board"><b>Project board</b><span>Shortlist products, add quantities and notes, and share your selection with your rep.</span><em>Open project board →</em></button>
+      <a class="sr-tool" data-tool="source" href="#" target="_blank" rel="noopener"><b class="sr-guide-title">Space guide</b><span class="sr-guide-text">Planning notes and product applications for this kind of space.</span><em>Read the guide ↗</em></a>
     </div>
     <p class="sr-proof"><b>Supporting furniture projects since 1988.</b> From our Cupertino showroom, we help dealers and designers compare products, coordinate finishes and confirm specifications with each manufacturer. <a href="https://cal-ergonomics.com/start-a-project/">Request pricing &amp; specification help ↗</a></p>`;
   const drawer = document.createElement('dialog');
@@ -70,7 +70,7 @@
 
   function hint() {
     host.querySelector('#sr-hint').textContent = compact.matches
-      ? (space?.occupied ? 'Swipe right to clear the room, then tap a number to see its products.' : 'Tap a number to see its products, or swipe the photo to reveal them.')
+      ? (space?.occupied ? 'Drag right to reveal products. Tap a number for details.' : 'Tap a number for details, or swipe the photo to reveal them.')
       : `${coarse.matches ? 'Swipe' : 'Drag the handle'} to ${space?.occupied ? 'clear the room and ' : ''}reveal product labels. Select any piece to compare options and save it to your project board.`;
   }
 
@@ -92,6 +92,8 @@
     room.style.aspectRatio = `${W} / ${H}`;
     host.querySelector('[data-tool="spec"]').href = asset(`spec.html?space=${slug}`);
     host.querySelector('[data-tool="source"]').href = space.source;
+    host.querySelector('.sr-guide-title').textContent = `${space.name.split(/ [&/]/)[0]} space guide`;
+    if (space.guide) host.querySelector('.sr-guide-text').textContent = space.guide;
     for (const svg of [map, lines]) { svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none'); }
     map.innerHTML = space.hotspots.map(spot => `<a class="sr-hot" href="#" data-id="${spot.id}" aria-label="${esc(spot.label)} by ${esc(spot.maker)}: compare products"><title>${esc(spot.label)} · ${esc(spot.maker)}</title><path d="${pathAll(spot)}"/></a>`).join('');
     lines.innerHTML = space.hotspots.map(spot => `<path data-id="${spot.id}" d="${pathAll(spot)}"/>`).join('');
@@ -100,9 +102,9 @@
     // Product links under the photo, grouped by zone, numbered to match the
     // phone markers, then the full spec sheet.
     const zones = new Map();
-    space.hotspots.forEach((spot, i) => { if (!zones.has(spot.zone)) zones.set(spot.zone, []); zones.get(spot.zone).push([spot, i]); });
+    space.groups.forEach((spot, i) => { if (!zones.has(spot.zone)) zones.set(spot.zone, []); zones.get(spot.zone).push([spot, i]); });
     chips.innerHTML = `<p class="sr-cat-title">Browse by product category</p><div class="sr-cat-zones">${[...zones].map(([zone, list]) =>
-      `<div class="sr-cat-zone"><h3>${esc(zone)}</h3>${list.map(([spot, i]) => `<a href="#" data-id="${spot.id}"><i>${i + 1}</i>${esc(spot.label)}<small>${esc(spot.maker)}</small></a>`).join('')}</div>`).join('')}</div>`
+      `<div class="sr-cat-zone"><h3>${esc(zone)}</h3>${list.map(([spot, i]) => `<a href="#" data-id="${spot.id}"><i${spot.polys ? '' : ' data-none'}>${spot.polys ? i + 1 : '·'}</i>${esc(spot.label)}<small>${esc(spot.maker)}</small></a>`).join('')}</div>`).join('')}</div>`
       + `<a class="sr-all-link" href="${asset(`spec.html?space=${slug}`)}">All ${esc(space.name)} products →</a>`;
     setAll(false);
     setReveal(space.occupied ? 35 : 60);
@@ -121,9 +123,11 @@
       const spot = space.hotspots.find(s => s.id === label.dataset.id);
       const poly = mainPoly(spot);
       const [x, y] = centroid(poly), [, top] = bounds(poly);
-      const w = label.offsetWidth, h = label.offsetHeight;
-      const cy = compact.matches ? y * sy : top * sy - h / 2 - 6;
-      return {label, cx: x * sx, cy, w, h};
+      const tap = compact.matches ? 40 : 0;
+      const w = Math.max(label.offsetWidth, tap), h = Math.max(label.offsetHeight, tap);
+      const cy = compact.matches ? y * sy : top * sy - label.offsetHeight / 2 - (spot.leader ? 30 : 6);
+      const lx = compact.matches ? 0 : (spot.lx || 0) * sx;
+      return {label, spot, cx: x * sx + lx, cy, w, h, hx: x * sx, hy: cy, ax: x * sx, ay: compact.matches ? y * sy : top * sy, lh: label.offsetHeight};
     }).sort((a, b) => a.cy - b.cy);
     const placed = [];
     const clash = item => placed.find(o => Math.abs(o.cx - item.cx) < (o.w + item.w) / 2 + 4 && Math.abs(o.cy - item.cy) < (o.h + item.h) / 2 + 3);
@@ -147,6 +151,19 @@
       item.label.style.setProperty('--y', (item.cy / box.height * 100).toFixed(2) + '%');
       placed.push(item);
     }
+    // A short leader joins a label to its piece when it had to move, or when
+    // the piece is small and far back (spot.leader).
+    lines.querySelectorAll('.sr-leader').forEach(el => el.remove());
+    for (const item of placed) {
+      const moved = Math.hypot(item.cx - item.hx, item.cy - item.hy) > (compact.matches ? 14 : 10);
+      if (!moved && !item.spot.leader) continue;
+      const ey = compact.matches ? item.cy : item.cy + item.lh / 2;
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('class', 'sr-leader'); line.dataset.id = item.spot.id;
+      line.setAttribute('x1', (item.cx / sx).toFixed(1)); line.setAttribute('y1', (ey / sy).toFixed(1));
+      line.setAttribute('x2', (item.ax / sx).toFixed(1)); line.setAttribute('y2', (item.ay / sy).toFixed(1));
+      lines.append(line);
+    }
     updateLabels();
   }
 
@@ -160,7 +177,7 @@
   const showingAll = () => allButton.getAttribute('aria-pressed') === 'true';
   function setAll(on) {
     allButton.setAttribute('aria-pressed', String(on));
-    allButton.textContent = on ? (compact.matches ? 'Hide numbers' : 'Hide labels') : (compact.matches ? 'Show all numbers' : 'Show all labels');
+    allButton.textContent = on ? 'Back to slider' : (compact.matches ? `Show all ${space ? space.hotspots.length : ''}`.trim() : 'Show all labels');
     room.toggleAttribute('data-all', on);
     updateLabels();
   }
@@ -171,6 +188,7 @@
       const r = label.getBoundingClientRect();
       const x = box.width ? (r.left + r.width / 2 - box.left) / box.width * 100 : 0;
       label.toggleAttribute('data-shown', showingAll() || x < reveal);
+      label.toggleAttribute('data-under-handle', compact.matches && !showingAll() && Math.abs(x - reveal) * box.width / 100 < 26);
     }
   }
 
@@ -220,6 +238,19 @@
   chips.addEventListener('click', event => { const t = event.target.closest('[data-id]'); if (t) { event.preventDefault(); open(t.dataset.id, t); } });
   allButton.addEventListener('click', () => { touched(); setAll(!showingAll()); });
   host.querySelector('[data-tool="board"]').addEventListener('click', () => window.calBoard && window.calBoard.open());
+  // Phones: the floating board button docks into the Project board card while
+  // the catalogue and tools are on screen, so it never covers a product row.
+  const boardCount = () => {
+    const n = window.calBoard ? window.calBoard.items.reduce((sum, item) => sum + (+item.qty || 1), 0) : 0;
+    host.querySelector('[data-tool="board"] em').textContent = n ? `Open project board · ${n} →` : 'Open project board →';
+  };
+  if (window.calBoard) { window.calBoard.onChange(boardCount); boardCount(); }
+  const docked = new Set();
+  const dock = new IntersectionObserver(entries => {
+    for (const e of entries) e.isIntersecting ? docked.add(e.target) : docked.delete(e.target);
+    document.body.toggleAttribute('data-board-dock', docked.size > 0);
+  });
+  host.querySelectorAll('.sr-categories,.sr-tools,.sr-proof,.sr-note').forEach(el => dock.observe(el));
   addEventListener('resize', spreadLabels);
   compact.addEventListener('change', () => { hint(); requestAnimationFrame(spreadLabels); });
 
@@ -240,23 +271,24 @@
     const inBoard = window.calBoard && window.calBoard.has(id, slug);
     return `<article class="sr-card">
       <div class="sr-card-photo" ${p.cutout ? 'data-cutout' : ''}><img src="${asset(p.img)}" alt="${esc(p.name)} by ${esc(p.maker)}" loading="lazy"></div>
-      <div class="sr-card-body"><p>${esc(p.maker)} · ${esc(p.kind)}</p><h4>${esc(p.name)}</h4><p class="sr-card-text">${esc(p.text)}</p>
+      <div class="sr-card-body"><p>${esc(p.maker)} · ${esc(p.kind)}</p><h4>${esc(p.name)}</h4>${p.use ? `<dl class="sr-facts"><div><dt>Application</dt><dd>${esc(p.use)}</dd></div><div><dt>Consider when</dt><dd>${esc(p.when)}</dd></div></dl>` : `<p class="sr-card-text">${esc(p.text)}</p>`}
       <div class="sr-card-actions"><button type="button" class="sr-add" data-product="${id}" data-zone="${esc(spot.zone)}" ${inBoard ? 'data-added' : ''}>${inBoard ? 'Added ✓ (add another)' : 'Add to project board'}</button>
-      ${p.cat ? `<a href="${site(p.cat)}">Configure in 3D →</a>` : ''}<a href="${p.url}" target="_blank" rel="noopener">Manufacturer details ↗</a></div></div>
+      ${p.cat ? `<a href="${site(p.cat)}">Configure in 3D →</a>` : ''}<a class="sr-maker-link" href="${p.url}" target="_blank" rel="noopener">Manufacturer details ↗</a></div></div>
     </article>`;
   }
   function open(id, from) {
-    const spot = space.hotspots.find(item => item.id === id);
+    const spot = space.groups.find(item => item.id === id);
     if (!spot) return;
     opener = from;
     const makers = [...new Set(spot.products.map(pid => products[pid].maker))];
-    const others = space.hotspots.filter(item => item.zone === spot.zone && item.id !== spot.id);
+    const others = space.groups.filter(item => item.zone === spot.zone && item.id !== spot.id);
     drawer.innerHTML = `
       <div class="sr-drawer-head"><div><p>${esc(space.name)} · ${esc(spot.zone)}</p><h3 id="sr-drawer-title">${esc(spot.label)}</h3><p class="sr-drawer-maker">${esc(makers.join(' · '))} · ${spot.products.length} ${spot.products.length > 1 ? 'options to compare' : 'option'}</p></div><button type="button" class="sr-drawer-close">Close</button></div>
+      <p class="sr-drawer-note">Confirm duty rating, weight capacity, upholstery compatibility, warranty and lead time for the selected configuration with your Cal Ergonomics rep.</p>
       <div class="sr-cards">${spot.products.map(pid => card(pid, spot)).join('')}</div>
-      <p class="sr-drawer-note">Ratings, finishes and lead times vary by configuration. Your Cal Ergonomics rep confirms them with the manufacturer.</p>
+      ${spot.related ? `<div class="sr-related"><p>${esc(spot.related.title)}</p><div class="sr-cards">${spot.related.products.map(pid => card(pid, spot)).join('')}</div></div>` : ''}
       ${others.length ? `<div class="sr-drawer-more"><p>Also in ${esc(spot.zone)}</p>${others.map(o => `<button type="button" data-open="${o.id}">${esc(o.label)} · ${esc(o.maker)}</button>`).join('')}</div>` : ''}
-      <div class="sr-drawer-foot"><a href="${asset(`spec.html?space=${slug}`)}">${esc(space.name)} spec sheet</a><a class="sr-drawer-cta" href="https://cal-ergonomics.com/start-a-project/">Request pricing &amp; spec help ↗</a></div>`;
+      <div class="sr-drawer-foot"><a href="${asset(`spec.html?space=${slug}`)}" aria-label="${esc(space.name)} spec sheet"><span class="sr-long">${esc(space.name)} </span>Spec sheet</a><a class="sr-drawer-cta" href="https://cal-ergonomics.com/start-a-project/" aria-label="Request pricing and specification help">Request pricing<span class="sr-long"> &amp; spec help</span> ↗</a></div>`;
     if (!drawer.open) drawer.showModal();
     drawer.querySelector('.sr-drawer-close').focus();
   }
