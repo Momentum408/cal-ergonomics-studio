@@ -29,16 +29,21 @@
     <section id="chair-film" class="chair-study" aria-labelledby="chair-title">
       <div class="screening">
         <video controls playsinline muted preload="metadata" width="1920" height="1080"
-               poster="truly-poster.webp?v=cad4" aria-label="Truly chair showroom film, 20 seconds, silent"
+               poster="truly-poster.webp?v=film2" aria-label="Truly chair showroom film, 24 seconds, silent"
                aria-describedby="chair-description">
-          <source media="(max-width: 900px) and (orientation: portrait)" src="truly-showroom-mobile.mp4?v=cad4" type="video/mp4">
-          <source src="truly-showroom.mp4?v=cad4" type="video/mp4">
-          <a href="truly-showroom.mp4?v=cad4">Watch the chair film</a>
+          <source media="(max-width: 900px) and (orientation: portrait)" src="truly-showroom-mobile.mp4?v=film2" type="video/mp4">
+          <source src="truly-showroom.mp4?v=film2" type="video/mp4">
+          <a href="truly-showroom.mp4?v=film2">Watch the chair film</a>
         </video>
+        <p class="film-note" aria-live="polite" hidden></p>
+        <div class="end-card" hidden>
+          <p class="maker">OM Seating</p><p class="end-title">Truly.</p>
+          <div class="end-actions"><a href="../catalogue/index.html#truly/inspect">Configure this chair</a><a href="../catalogue/index.html#truly/tour">Explore adjustments</a><button type="button" class="replay">Watch again</button></div>
+        </div>
       </div>
       <div class="chair-caption">
         <div><p class="maker">OM Seating · TY64a8</p><h2 id="chair-title">Truly.</h2></div>
-        <p id="chair-description">One slow orbit of the TY64a8 as OM photographs it: Bay Marine TruFit™ polyback, AR485 loop arms, polished STDP base and 55MSTY casters.</p>
+        <p id="chair-description">The TY64a8 as OM photographs it, in motion: the slotted Bay Marine TruFit™ polyback, seat height, AR485 pad travel, synchro recline, the -4a control and the polished STDP base. Movements are illustrative.</p>
         <a class="catalogue-link" href="../catalogue/index.html#truly/inspect">Explore this chair</a>
       </div>
     </section>
@@ -63,9 +68,18 @@
     const film = document.querySelector('.screening video');
     const format = matchMedia(film.querySelector('source[media]').media);
     function setPoster() {
-      film.poster = format.matches ? 'truly-poster-mobile.webp?v=cad4' : 'truly-poster.webp?v=cad4';
+      film.poster = format.matches ? 'truly-poster-mobile.webp?v=film2' : 'truly-poster.webp?v=film2';
     }
     setPoster();
+    const note = document.querySelector('.film-note'), card = document.querySelector('.end-card');
+    const beats = [[6.3, 8.9, 'Seat height · illustrative 3.5″ of travel'], [9.3, 11.1, 'AR485 pad slides fore and aft'], [12.4, 15.8, 'Synchro recline · illustrative, seat follows the back'], [16, 19, 'Quick-Adjust Synchro control (-4a)']];
+    film.addEventListener('timeupdate', () => {
+      const b = beats.find(([a, z]) => film.currentTime >= a && film.currentTime < z);
+      note.hidden = !b; if (b && note.textContent !== b[2]) note.textContent = b[2];
+    });
+    film.addEventListener('ended', () => { card.hidden = false; note.hidden = true; card.querySelector('a').focus({ preventScroll: true }); });
+    film.addEventListener('play', () => { card.hidden = true; });
+    card.querySelector('.replay').addEventListener('click', () => { card.hidden = true; film.currentTime = 0; film.play().catch(() => {}); });
     format.addEventListener('change', () => {
       const time = film.currentTime;
       const playing = !film.paused;
