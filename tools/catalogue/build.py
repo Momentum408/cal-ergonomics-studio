@@ -179,13 +179,20 @@ def om_family(fid, media, series_excerpt):
             if not opts:
                 continue
             groups.append({'group': g['group'], 'options': [
-                {'label': clean(o['label']), 'code': clean(o['code']), 'notes': [clean(n) for n in o['notes']][:4]}
+                dict({'label': clean(o['label']), 'code': clean(o['code']), 'notes': [clean(n) for n in o['notes']][:4]},
+                     **({'img': opt_img(o.get('img'))} if opt_img(o.get('img')) else {}))
                 for o in opts]})
-        models.append({'code': m['code'], 'group': m['group'], 'img': img,
+        fab_ix = OM_FAB['per'].get(str(m['cid']), [])
+        models.append({'code': m['code'], 'group': m['group'], 'img': img, 'fab': fab_ix,
                        'dims': [[clean(a), clean(b)] for a, b in c.get('dims', [])],
                        'options': groups,
                        'fabrics': c.get('fabric_collections', {}), 'grades': c.get('fabric_grades', []),
                        'url': f"{d['url']}#spread=&option=&chair={m['cid']}"})
+    used = sorted({i for mm in models for i in mm['fab']})
+    remap = {i: j for j, i in enumerate(used)}
+    for mm in models:
+        mm['fab'] = [remap[i] for i in mm['fab']]
+    fabrics = [{k: OM_FAB['lib'][i][k] for k in ('coll', 'code', 'name', 'grade', 'file', 'specs') if k in OM_FAB['lib'][i]} for i in used]
     downloads = []
     for label, url in d['downloads'] + d.get('bim', []):
         if url in [x['url'] for x in downloads]:
@@ -203,7 +210,7 @@ def om_family(fid, media, series_excerpt):
         'tagline': clean(d.get('tagline')),
         'summary': series_excerpt,
         'features': [clean(x) for x in d.get('features', [])],
-        'models': models, 'downloads': downloads, 'gallery': gallery, 'views': views,
+        'models': models, 'fabrics': fabrics, 'downloads': downloads, 'gallery': gallery, 'views': views,
         'certs': certs, 'warranty': warranty,
         'source': d['url'], 'configurator': 'https://www.omseating.com/chair-figure/' if fid != 'truly' else None,
         'recommend': d.get('recommend', []),
@@ -674,6 +681,21 @@ def docs_section(f):
       <ul class="docs">{''.join(rows)}</ul>{miss}</section>'''
 
 
+OPT_DIR = os.path.join(ROOT, 'products', 'media', 'om-opt')
+
+
+def opt_img(url):
+    """OM's own option drawing or swatch, converted to products/media/om-opt/<name>.webp (placeholders were skipped)."""
+    if not url:
+        return ''
+    stem = os.path.splitext(os.path.basename(url.split('?')[0]))[0]
+    return f'../media/om-opt/{stem}.webp' if os.path.exists(os.path.join(OPT_DIR, stem + '.webp')) else ''
+
+
+SWATCHES = json.load(open(os.path.join(HERE, 'data', 'swatches.json'), encoding='utf-8')) if os.path.exists(os.path.join(HERE, 'data', 'swatches.json')) else {}
+
+OM_FAB = json.load(open(os.path.join(HERE, 'data', 'om-fabrics.json'), encoding='utf-8')) if os.path.exists(os.path.join(HERE, 'data', 'om-fabrics.json')) else {'lib': [], 'per': {}}
+
 GLB = {}  # family id -> GLB path. Only models checked part by part against the maker's photos belong here.
 
 
@@ -858,7 +880,8 @@ def family_page(f, fams):
     jsdata = ''
     if om:
         f['_spec'] = json.dumps({'id': f['id'], 'name': f['name'], 'maker': f['maker'], 'source': f['source'], 'models': [
-            {'code': m['code'], 'group': m['group'], 'dims': m['dims'], 'options': m['options'], 'url': m['url']} for m in models]}, ensure_ascii=False, separators=(',', ':'))
+            {'code': m['code'], 'group': m['group'], 'dims': m['dims'], 'options': m['options'], 'url': m['url'], 'fab': m.get('fab', [])} for m in models],
+            'fabrics': f.get('fabrics', [])}, ensure_ascii=False, separators=(',', ':'))
         jsdata = f'<script type="application/json" id="family-data" data-src="spec.json?v={hashlib.md5(f["_spec"].encode()).hexdigest()[:8]}"></script>'
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'ProductGroup', 'name': f['name'], 'brand': {'@type': 'Brand', 'name': f['maker']},
                      'description': desc, 'url': f'https://momentum408.github.io/cal-ergonomics-studio/products/{f["id"]}/',
@@ -939,7 +962,7 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=5" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=8" defer></script>\n')
 
 
 def om_models(f):
@@ -992,9 +1015,16 @@ def other_models(f):
             note = '<p class="muted">Sunline’s site does not allow automated reading, so this page uses the product details Cal publishes for Sunline. Your Cal rep sends Sunline’s catalog, comparison guide and spec sheets.</p>'
         fx = f.get('facts') or {}
         intro = fx.get('intro') or f.get('page_meta') or ''
-        sizes = ''.join(f'<li>{esc(x)}</li>' for x in fx.get('sizes', []))
-        colors = ''.join(f'<li>{esc(x)}</li>' for x in fx.get('colors', []))
-        extra = (f'<h3>Sizes</h3><ul class="chips plain">{sizes}</ul>' if sizes else '') + (f'<h3>Colors <span class="count">{len(fx.get("colors", []))}</span></h3><ul class="chips plain">{colors}</ul>' if colors else '')
+        sw = SWATCHES.get(f['id'], {})
+
+        def chip(x):
+            if x in sw:
+                return f'<li><button type="button" class="swatch" data-swatch="{esc(x)}" aria-label="{esc(x)}, view larger"><img src="{sw[x]}" alt="" width="120" height="98" loading="lazy" decoding="async"><span>{esc(x)}</span></button></li>'
+            return f'<li>{esc(x)}</li>'
+        sizes = ''.join(chip(x) for x in fx.get('sizes', []))
+        colors = ''.join(chip(x) for x in fx.get('colors', []))
+        lst = lambda xs: 'swatches' if any(x in sw for x in xs) else 'chips plain'
+        extra = (f'<h3>Sizes</h3><ul class="{lst(fx.get("sizes", []))}">{sizes}</ul>' if sizes else '') + (f'<h3>Colors <span class="count">{len(fx.get("colors", []))}</span></h3><p class="muted">Swatches are {esc(f["maker"])}’s own images. Screens shift color: ask Cal for physical samples before you specify.</p><ul class="{lst(fx.get("colors", []))}">{colors}</ul>' if colors else '')
         return f'''<section class="block" id="models" aria-labelledby="models-title"><h2 id="models-title">Details</h2>{note}{body}
         {f'<p class="about">{esc(intro)}</p>' if intro else ''}{extra}<p><a class="textlink" href="{esc(f["source"])}" rel="noopener" target="_blank">See {esc(f["name"])} on {esc(host(f["source"]))}</a></p></section>'''
     items = []

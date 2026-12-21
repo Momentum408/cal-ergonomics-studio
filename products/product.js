@@ -135,7 +135,7 @@
     const paint = () => {
       const t = list[idx];
       img.src = t.dataset.full; img.alt = t.dataset.label;
-      count.textContent = `${idx + 1} / ${list.length} · ${t.dataset.group === 'setting' ? 'In a setting' : 'Product'}`;
+      count.textContent = `${idx + 1} / ${list.length} · ${{setting: 'In a setting', swatch: 'Swatch'}[t.dataset.group] || 'Product'}`;
       cap.textContent = t.dataset.label;
       setZoom(false);
     };
@@ -150,6 +150,12 @@
     const step = d => { idx = (idx + d + list.length) % list.length; paint(); };
     document.addEventListener('click', e => {
       if (e.target.closest('[data-lightbox]')) { e.preventDefault(); open(current || thumbs[0]); }
+      const sw = e.target.closest('[data-swatch]');
+      if (sw) {
+        const all = [...document.querySelectorAll('[data-swatch]')];
+        all.forEach(b => { b.dataset.group = 'swatch'; b.dataset.full = b.querySelector('img').getAttribute('src'); b.dataset.label = b.dataset.swatch; });
+        list = all; idx = all.indexOf(sw); paint(); lb.showModal(); return;
+      }
       const g = e.target.closest('[data-open-setting]');
       if (g) { const t = inGroup('setting')[+g.dataset.openSetting]; if (t) open(t); }
     });
@@ -298,6 +304,11 @@
   let qty = Math.max(1, +state.qty || 1);
 
   const optKey = o => o.code || o.label;
+  const clip = new Set(), open = new Set();
+  let fgrade = '';
+  const spec = (f, k) => (f.specs || []).find(x => x[0] === k)?.[1];
+  const fabOpt = f => ({label: `${f.coll} ${f.code} ${f.name}`, code: `${f.code}`, img: f.file, grade: f.grade,
+    notes: [f.grade, spec(f, 'Content'), spec(f, 'Abrasion'), spec(f, 'Cleaning Code') && 'Cleaning code ' + spec(f, 'Cleaning Code')].filter(Boolean)});
   // OM lists arms as several 'Arm Group N' lists; show them as one Arms choice.
   function view(groups) {
     const out = [], arms = {group: 'Arms', options: [], sets: []};
@@ -310,6 +321,7 @@
   }
   function render() {
     const groupsView = view(model.options);
+    if (fam.fabrics && model.fab && model.fab.length) groupsView.push({group: 'Fabric', fabric: true, options: model.fab.map(i => fabOpt(fam.fabrics[i]))});
     // keep only options that exist for this model
     const valid = {};
     groupsView.forEach(g => {
@@ -317,16 +329,27 @@
       if (chosen && g.options.some(o => optKey(o) === chosen)) valid[g.group] = chosen;
     });
     opts = valid;
+    const tile = (g, o, i, j) => {
+      const v = optKey(o), on = opts[g.group] === v;
+      const pic = o.img ? `<img src="${esc(o.img)}" alt="" loading="lazy" decoding="async" width="160" height="160">` : '<span class="opt-noimg" aria-hidden="true">No drawing</span>';
+      const x = !on && ((g.fabric && fgrade && o.grade !== fgrade) || (clip.has(g.group) && g.options.indexOf(o) >= 8));
+      return `<label class="opt${on ? ' on' : ''}${x ? ' opt-x' : ''}"><input type="radio" name="bld-${i}" value="${esc(v)}" data-group="${esc(g.group)}"${on ? ' checked' : ''}>${pic}<span class="opt-name">${esc(o.label)}</span>${o.code && !o.label.includes(o.code) ? `<span class="opt-code">${esc(o.code)}</span>` : ''}</label>`;
+    };
     const groups = groupsView.map((g, i) => {
-      const id = `bld-${i}`;
-      const one = o => `<option value="${esc(optKey(o))}"${opts[g.group] === optKey(o) ? ' selected' : ''}>${esc(o.label)}</option>`;
-      const choices = g.sets ? g.sets.map(set => `<optgroup label="${esc(set.group)}">${set.options.map(one).join('')}</optgroup>`).join('') : g.options.map(one).join('');
+      if (g.options.length > 10 && !open.has(g.group) && !(g.fabric && fgrade)) clip.add(g.group); else clip.delete(g.group);
+      const grades = g.fabric ? [...new Set(g.options.map(o => o.grade))] : [];
+      const gf = grades.length > 1 ? `<div class="opt-filter" role="group" aria-label="Filter fabrics by grade"><button type="button" data-fgrade="" aria-pressed="${!fgrade}">All ${g.options.length}</button>${grades.map(x => `<button type="button" data-fgrade="${esc(x)}" aria-pressed="${fgrade === x}">${esc(x)}</button>`).join('')}</div>` : '';
       const sel = g.options.find(o => optKey(o) === opts[g.group]);
-      const note = sel && sel.notes && sel.notes.length ? `<span class="bld-note">${esc(sel.notes.slice(0, 2).join(' · '))}</span>` : '';
-      return `<label for="${id}">${esc(g.group)}<select id="${id}" data-group="${esc(g.group)}"><option value="">Standard / decide later</option>${choices}</select>${note}</label>`;
+      const note = sel && sel.notes && sel.notes.length ? `<p class="bld-note">${esc(sel.notes.slice(0, 2).join(' · '))}</p>` : '';
+      const std = `<label class="opt opt-std${sel ? '' : ' on'}"><input type="radio" name="bld-${i}" value="" data-group="${esc(g.group)}"${sel ? '' : ' checked'}><span class="opt-noimg" aria-hidden="true">Std</span><span class="opt-name">Standard / decide later</span></label>`;
+      const body = g.sets
+        ? g.sets.map(set => `<p class="opt-set">${esc(set.group)}</p><div class="opt-row">${set.options.map((o, j) => tile(g, o, i, j)).join('')}</div>`).join('')
+        : `<div class="opt-row">${g.options.map((o, j) => tile(g, o, i, j)).join('')}</div>`;
+      return `<fieldset class="bld-group"><legend>${esc(g.group)} <span class="opt-picked">${esc(sel ? sel.label : 'Standard')}</span></legend><div class="opt-row opt-row-std">${std}</div>${gf}${body}${clip.has(g.group) ? `<button type="button" class="opt-more" data-more="${esc(g.group)}">Show all ${g.options.length} ${esc(g.group.toLowerCase())} options</button>` : ''}${note}</fieldset>`;
     }).join('');
     const modelOpts = models.map(m => `<option value="${esc(m.code)}"${m.code === model.code ? ' selected' : ''}>${esc(m.code)} · ${esc(m.group)}</option>`).join('');
     const chosen = Object.entries(opts);
+    const picks = groupsView.map(g => g.options.find(o => optKey(o) === opts[g.group])).filter(o => o && o.img);
     const spec = [model.code, ...chosen.map(([, v]) => v)].join(' · ');
     const dims = model.dims.filter(([k]) => /height|width|seat|back|depth/i.test(k)).slice(0, 5);
     host.innerHTML = `
@@ -337,6 +360,7 @@
       <div class="bld-out" aria-live="polite">
         <h3>Your spec</h3>
         <p class="bld-code">${esc(spec)}</p>
+        ${picks.length ? `<ul class="bld-picks">${picks.map(o => `<li><img src="${esc(o.img)}" alt="" width="64" height="64" loading="lazy"><span>${esc(o.label)}</span></li>`).join('')}</ul>` : ''}
         <ul>${chosen.map(([g, v]) => `<li>${esc(g)}: ${esc(v)}</li>`).join('') || '<li>Standard options</li>'}
         ${dims.map(([k, v]) => `<li>${esc(k)}: <span data-dim="${esc(v)}">${esc(v)}</span></li>`).join('')}</ul>
         <label class="bld-qty" for="bld-qty">Quantity <input id="bld-qty" type="number" min="1" max="999" value="${qty}"></label>
@@ -362,9 +386,13 @@
     if (e.target.id === 'bld-model') { model = find(e.target.value); render(); return; }
     if (e.target.id === 'bld-qty') { qty = Math.max(1, Math.min(999, +e.target.value || 1)); save(); return; }
     const g = e.target.dataset.group;
-    if (g) { if (e.target.value) opts[g] = e.target.value; else delete opts[g]; render(); document.querySelector(`[data-group="${CSS.escape(g)}"]`)?.focus(); }
+    if (g) { if (e.target.value) opts[g] = e.target.value; else delete opts[g]; render(); host.querySelector(`[data-group="${CSS.escape(g)}"]:checked`)?.focus({preventScroll: true}); }
   });
   host.addEventListener('click', e => {
+    const fg = e.target.closest('[data-fgrade]');
+    if (fg) { fgrade = fg.dataset.fgrade; render(); host.querySelector(`[data-fgrade="${CSS.escape(fgrade)}"]`)?.focus({preventScroll: true}); return; }
+    const more = e.target.closest('[data-more]');
+    if (more) { open.add(more.dataset.more); render(); host.querySelector(`[data-group="${CSS.escape(more.dataset.more)}"]:checked`)?.focus({preventScroll: true}); return; }
     const msg = host.querySelector('[data-bld-msg]');
     const spec = [model.code, ...Object.values(opts)].join(' · ');
     if (e.target.closest('[data-bld-add]')) {
