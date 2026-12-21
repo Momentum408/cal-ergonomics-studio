@@ -7,7 +7,7 @@
   <title>Selection schedule · Cal Ergonomics</title>
   <link rel="stylesheet" href="../homepage.css">
   <link rel="stylesheet" href="spaces.css?v=mobile-gallery">
-  <link rel="stylesheet" href="space-room.css?v=r3">
+  <link rel="stylesheet" href="space-room.css?v=r4">
   <style>
     .spec{max-width:86rem;margin:auto;padding:0 var(--pad) 4rem}
     .spec-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;margin:clamp(1.6rem,4vw,3rem) 0 1.2rem}
@@ -44,6 +44,7 @@
     .spec-status{font-size:.85rem;color:#3f5546;margin:.2rem 0 1rem}
     .nowrap{white-space:nowrap}
     .spec-print-foot{display:none}
+    .pv{display:none}
     .spec-only{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;color:#3f5546}
     body[data-board-dock] .board-fab{opacity:0;pointer-events:none;transform:translateY(1rem)}
     @media(max-width:700px){.spec{padding-bottom:5rem}.spec-schedule{display:block;overflow-x:auto}}
@@ -53,6 +54,9 @@
       .spec-schedule{table-layout:fixed;width:100%}.spec-schedule col.c-ref{width:6%}.spec-schedule col.c-zone{width:13%}.spec-schedule col.c-item{width:12%}.spec-schedule col.c-maker{width:11.5%}.spec-schedule col.c-opt{width:22.5%}.spec-schedule col.c-sel{width:11%}.spec-schedule col.c-qty{width:5%}.spec-schedule col.c-note{width:19%}
       .spec-schedule th{font-size:7.5pt;letter-spacing:.02em}.spec-schedule small.rel{margin-top:.6mm}.spec-schedule td small{line-height:1.25}
       .spec-schedule select.empty{visibility:hidden}
+      .spec-schedule select,.spec-schedule input,.spec-project input{display:none!important}
+      .pv{display:block;white-space:normal;overflow-wrap:anywhere;min-height:1.2em}
+      .spec-project .pv{text-transform:none;letter-spacing:normal;border-bottom:1px solid #c5cec3;font-size:10.5pt;color:#13261d;padding-top:1mm}
       body[data-print-selected] .spec-schedule tr[data-ref]:not([data-picked]){display:none}
       .spec-schedule select{border:0;padding:0;background:transparent;appearance:none;-webkit-appearance:none;max-width:none}
       .spec-schedule input::placeholder,.spec-project input::placeholder{color:transparent}
@@ -124,7 +128,7 @@
     <p class="spec-note">Cal Ergonomics represents these manufacturers across Northern California and Nevada. Products and descriptions come from <a id="spec-source" href="https://cal-ergonomics.com/">cal-ergonomics.com</a>. Ratings, finishes, quantities, pricing and lead times vary by configuration; your rep confirms them with each manufacturer before you specify. <a href="https://cal-ergonomics.com/start-a-project/">Start a project ↗</a></p>
     <p class="spec-print-foot">Product details and photos for every option are on the online version of this schedule. Cal Ergonomics · 21730 Stevens Creek Blvd, Suite 103, Cupertino CA 95014 · <span class="nowrap">(408) 253-0985</span> · support@omcal.com</p>
   </main>
-  <script src="space-data.js?v=r3"></script>
+  <script src="space-data.js?v=r4"></script>
   <script src="project-board.js?v=r2"></script>
   <script>
   (() => {
@@ -213,6 +217,12 @@
         const sel = row.querySelector('[data-k="sel"]');
         sel.classList.toggle('empty', !sel.value);
         row.toggleAttribute('data-picked', !!(sel.value || row.querySelector('[data-k="qty"]').value || row.querySelector('[data-k="note"]').value));
+      }
+      // Printed values wrap as text; form fields can't.
+      for (const field of document.querySelectorAll('#spec-schedule select, #spec-schedule input, #spec-project input')) {
+        let out = field.nextElementSibling;
+        if (!out || !out.classList.contains('pv')) { out = document.createElement('span'); out.className = 'pv'; field.after(out); }
+        out.textContent = field.tagName === 'SELECT' ? (field.value ? field.selectedOptions[0].text : '') : field.value;
       }
       document.body.toggleAttribute('data-print-selected', only.checked && !!document.querySelector('#spec-schedule tr[data-picked]'));
       pageStyle();

@@ -109,7 +109,7 @@
 .sr-card-photo{display:grid;place-items:center;aspect-ratio:1;border-radius:.4rem;overflow:hidden;background:#eef0ea}
 .sr-card-photo img{width:100%;height:100%;object-fit:contain;padding:.3rem}
 .sr-card-photo[data-cutout]{background:radial-gradient(circle at 50% 60%,#fff,#eceee7)}
-.sr-card-photo[data-cutout] img{object-fit:contain;padding:.3rem}
+.sr-card-photo[data-cutout] img{object-fit:contain;padding:12%;mix-blend-mode:multiply}
 .sr-card-body>p:first-child{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:#5b705f}
 .sr-card h4{margin:.2rem 0 .3rem;font-size:1.15rem}
 .sr-card-text{font-size:.9rem;line-height:1.45;color:#3f5546}
