@@ -117,3 +117,10 @@ directory.addEventListener('click',event=>{
     if (document.readyState === 'complete') pick(); else addEventListener('load', pick, {once:true});
   }
 }
+// Phones: the floating board button stays out of the scroll film, where it
+// would sit on top of the film's own buttons and captions.
+(() => {
+  const film = document.getElementById('office-chapter');
+  if (!film || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([entry]) => document.body.toggleAttribute('data-board-film', entry.isIntersecting), {rootMargin: '0px 0px -25% 0px'}).observe(film);
+})();

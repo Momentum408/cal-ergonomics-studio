@@ -32,13 +32,17 @@ officeTemplate.innerHTML = `<section class="journey" aria-labelledby="chapter-ti
       <div><p>OM Seating · Task seating</p><h3>Truly. <small>TY64a8</small></h3><a href="../catalogue/index.html#truly/inspect">Explore the chair →</a><p class="chair-details">Slotted polyback, padded armrests, upholstered seat and five-star base. Designed by Phidesign for OM Seating.</p></div>
     </article>
 ${productHost ? `    <article>
-      <a class="product-photo" href="https://www.flexxform.co/products/sol"><picture><source media="(max-width: 900px) and (orientation: portrait)" srcset="${new URL('sol-reference-mobile.webp', officeAssetBase).href}"><img loading="lazy" src="sol-reference.webp" width="272" height="320" alt="Flexxform Sol armless two-seat lounge module."></picture></a>
-      <div><p>Flexxform · Lounge seating</p><h3>Sol <small>SOL248</small></h3><a href="https://www.flexxform.co/products/sol">Explore the lounge seating →</a></div>
+      <a class="product-photo" href="https://www.flexxform.co/products/sol"><picture><source media="(max-width: 900px) and (orientation: portrait)" srcset="${new URL('sol-reference-mobile.webp?v=c2', officeAssetBase).href}"><img loading="lazy" src="sol-reference.webp?v=c2" width="272" height="320" alt="Flexxform Sol armless two-seat lounge module."></picture></a>
+      <div><p>Flexxform · Lounge seating</p><h3>Sol <small>SOL248</small></h3><a href="https://www.flexxform.co/products/sol">Explore the lounge seating →</a><p class="chair-details">Armless two-seat lounge module in the office's reception and breakout areas. Combines with corner and ottoman modules from the same family.</p></div>
     </article>` : `    <article>
       <a class="product-photo" href="../catalogue/index.html#yes/inspect"><picture><source media="(max-width: 900px) and (orientation: portrait)" srcset="${new URL('yes-reference-mobile.webp', officeAssetBase).href}"><img loading="lazy" src="yes-reference.webp" width="272" height="320" alt="OM Seating’s Yes YS78 with a black mesh back and ochre upholstered seat."></picture></a>
       <div><p>OM Seating · Project seating</p><h3>Yes <small>YS78</small></h3><a href="../catalogue/index.html#yes/inspect">Explore the chair →</a></div>
     </article>`}
   </div>
+${productHost ? `  <div class="plan-tools" aria-label="Plan this office">
+    <a href="${new URL('../spaces/spec.html?space=corporate', officeAssetBase).href}"><strong>Selection schedule</strong><span>Every piece in this office by zone and manufacturer, with options to compare. Print or save a preliminary schedule.</span></a>
+    <button type="button" data-open-board><strong>Project board</strong><span>Shortlist products, add quantities and notes, and share the list with your rep.</span></button>
+  </div>` : ''}
   <nav class="collection-links" aria-label="Browse corporate furniture"><a class="directory-link" href="../catalogue/index.html">Explore the five-chair catalogue →</a>
 <a class="directory-link" href="https://cal-ergonomics.com/corporate/">Explore the Corporate &amp; Technology directory ↗</a></nav>
 </section>`;
@@ -58,3 +62,5 @@ if (!officeHost.hasAttribute('data-inline')) {
   heading.replaceWith(title);
 }
 officeHost.append(officeTemplate.content);
+// "Project board" opens the shared board when the page has one.
+officeHost.querySelector('[data-open-board]')?.addEventListener('click', () => window.calBoard?.open());

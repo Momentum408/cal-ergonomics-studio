@@ -147,7 +147,8 @@ main:has(#office-chapter:not([data-active-space="corporate"])) #tech-office,
   position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
 }
 @media (max-width: 620px) {
-  .stage-heading.office-title { gap: .6rem; }
+  /* One compact row on phones so the film gets the height. */
+  .stage-heading.office-title { gap: .6rem; flex-wrap: nowrap; align-items: center; }
   .space-toggle { font-size: .82rem; padding: .45rem .8rem; }
 }
 
