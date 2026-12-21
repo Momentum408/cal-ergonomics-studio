@@ -415,3 +415,5 @@ dialog{width:min(1170px,95vw);padding:0;max-height:92svh;background:var(--paper)
 @media (max-width:760px){.components{min-width:0;max-width:100%}.part-tabs.grouped{max-width:calc(100vw - 32px)}}
 
 .part-tabs button.inactive{opacity:.45;cursor:not-allowed;text-decoration:line-through;text-decoration-thickness:1px}
+/* Full site menu (8 links): wrap onto two rows on phones instead of clipping */
+@media (max-width: 760px) { .site-destinations { flex-wrap: wrap; justify-content: flex-start; column-gap: .9rem; row-gap: .3rem; font-size: .8rem; } }

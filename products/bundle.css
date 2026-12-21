@@ -16,7 +16,8 @@ nav{display:flex;align-items:center;gap:clamp(.8rem,2.5vw,2.5rem);font-size:.87r
 .picker{padding:1rem var(--pad) 1.25rem}.picker-top{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-bottom:.7rem}.picker h2{font-weight:550;font-size:1rem}.text-link{font-size:.8rem}
 .choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}.choice{min-width:0;border:1px solid var(--line);border-radius:.22rem;background:transparent;padding:.48rem;display:flex;align-items:center;gap:.8rem;text-align:left;font-size:clamp(.78rem,1.1vw,1.1rem);font-weight:500;line-height:1.2}.choice img{width:clamp(2.8rem,5.3vw,6rem);height:clamp(2.55rem,4vw,4.3rem);object-fit:cover;border-radius:.1rem}.choice[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 -2px var(--ink);background:#e7ebe2}.choice:hover{background:#edf0e8}
 dialog{width:min(41rem,92vw);max-height:80svh;padding:clamp(1.4rem,3vw,2.6rem);border:1px solid var(--line);border-radius:.35rem;color:var(--ink);background:var(--paper)}dialog::backdrop{background:#101f19ad}.dialog-title{display:flex;align-items:center;justify-content:space-between;gap:1rem}.dialog-title h2{font:400 2.25rem/1.05 "Instrument Serif",Georgia,serif}.close{background:transparent;border:1px solid var(--line);border-radius:2rem;padding:.4rem .85rem}dialog section{margin-top:1.25rem}dialog h3{font-size:.85rem}dialog ul{padding:0;list-style:none;margin:.45rem 0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 1.4rem}dialog li{border-top:1px solid var(--line)}dialog li a{display:block;padding:.55rem 0;text-decoration:none;font-size:.94rem}dialog li a:hover{text-decoration:underline}.narrow{display:none}
-@media(max-width:760px){.wide{display:none}.narrow{display:inline}.hero{min-height:21rem;height:clamp(21rem,calc(100svh - 15.5rem),41rem)}.hero-image{object-position:57% 50%}.shade{background:linear-gradient(0deg,rgba(9,18,14,.9) 0%,rgba(9,18,14,.50) 43%,transparent 90%),linear-gradient(90deg,rgba(9,18,14,.2),transparent 75%)}.intro{padding:1.25rem var(--pad) 1.45rem}.intro p{max-width:29ch;margin:.7rem 0}.picker{padding:.75rem var(--pad) 1rem}.picker-top{margin-bottom:.45rem}.choices{grid-template-columns:1fr 1fr;gap:.4rem}.choice{font-size:.83rem;gap:.48rem;padding:.34rem}.choice img{width:2.5rem;height:2.4rem}.picker h2{font-size:.93rem}.text-link{font-size:.76rem}.project{padding:.55rem .72rem}.project span{margin-left:.2rem}nav{font-size:.78rem}.intro h1{font-size:clamp(3.2rem,12.5vw,4.8rem)}}
+@media(max-width:900px){.wide{display:none}.narrow{display:inline}}
+@media(max-width:760px){.hero{min-height:21rem;height:clamp(21rem,calc(100svh - 15.5rem),41rem)}.hero-image{object-position:57% 50%}.shade{background:linear-gradient(0deg,rgba(9,18,14,.9) 0%,rgba(9,18,14,.50) 43%,transparent 90%),linear-gradient(90deg,rgba(9,18,14,.2),transparent 75%)}.intro{padding:1.25rem var(--pad) 1.45rem}.intro p{max-width:29ch;margin:.7rem 0}.picker{padding:.75rem var(--pad) 1rem}.picker-top{margin-bottom:.45rem}.choices{grid-template-columns:1fr 1fr;gap:.4rem}.choice{font-size:.83rem;gap:.48rem;padding:.34rem}.choice img{width:2.5rem;height:2.4rem}.picker h2{font-size:.93rem}.text-link{font-size:.76rem}.project{padding:.55rem .72rem}.project span{margin-left:.2rem}nav{font-size:.78rem}.intro h1{font-size:clamp(3.2rem,12.5vw,4.8rem)}}
 @media(max-height:540px) and (min-width:761px){.hero{height:19rem;min-height:0}.intro{padding-block:1.2rem}h1{font-size:3.8rem}}
 @media(prefers-reduced-motion:no-preference){.choice{transition:background .16s,border-color .16s}.project{transition:background .16s}.project:hover{background:#335746}}
 
@@ -158,6 +159,10 @@ main:has(#office-chapter:not([data-active-space="corporate"])) #tech-office,
 @media (max-width: 900px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
   .sky-journey[data-active-space="corporate"][data-scroll-ready] { height: calc(620svh - var(--mast)); }
 }
+/* Film runs without overlay copy (Artur 2026-12-21): headline and lede stay for screen readers and search only */
+.intro h1,.intro>p{position:absolute!important;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+#sky-beat{display:none}
+.shade,.sky-sticky .shade{background:linear-gradient(0deg,rgba(9,18,14,.55) 0%,transparent 26%)!important}
 
 /* spaces/spaces.css */
 .spaces-header { border-bottom: 1px solid var(--line); }
@@ -1348,6 +1353,35 @@ article > a + .sp-browse{margin-left:1.4rem}
 .noimg{background:linear-gradient(160deg,#eef1ea,#e3e8df)!important;color:#4c6352;font-size:.85rem}
 .nophoto{aspect-ratio:auto!important;padding:1.6rem 1.8rem!important}.np-fact{font:400 clamp(1.4rem,2.4vw,1.9rem)/1.2 "Instrument Serif",Georgia,serif;color:var(--ink);max-width:28rem}.card-fact{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:.6rem;padding:1rem;background:linear-gradient(160deg,#eef1ea,#e3e8df);box-sizing:border-box}.card-fact p{margin:0;font:400 1.15rem/1.25 "Instrument Serif",Georgia,serif;color:var(--ink)}.card-fact span{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#4c6352}
 .cmp-lab{white-space:nowrap}
+/* Phones: give the product the screen (Artur 2026-12-21: large format on mobile) */
+@media (max-width:700px){
+.sc-lineup{inset:1% 0 0}
+.sc-item{display:flex!important;align-items:center;justify-content:center}
+.sc-item img{width:96%!important;height:96%!important;max-width:96%!important;max-height:96%!important;object-fit:contain}
+.sc-story{padding:.35rem 1rem .55rem}
+.sc-story .sc-name{font-size:clamp(1.7rem,8vw,2.2rem)!important;margin:.1rem 0 .15rem}
+.sc-story .sc-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 .35rem;font-size:.9rem}
+.sc-story .sc-facts,.sc-story .sc-links{display:none!important}
+.sc-backdrop{opacity:.55}
+}
+/* Short phones (320x568 and similar): drop the blurb so the product keeps the height */
+@media (max-width:700px) and (max-height:700px){
+.sc-story .sc-text{display:none!important}
+.sc-story .kicker{margin-bottom:.15rem}
+}
+/* Phones in landscape: product on the right at full height, name and buttons on the left */
+@media (max-height:500px) and (orientation:landscape){
+.sc-stage{min-height:0}
+.sc-exhibit{grid-template-columns:minmax(0,17rem) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;grid-template-areas:"story scene"!important}
+.sc-story{align-self:center!important;background:none!important}
+.sc-lineup{inset:2% 0}
+.sc-item{display:flex!important;align-items:center;justify-content:center}
+.sc-item img{max-height:94%!important;max-width:92%!important}
+.sc-story{padding:.4rem 1rem}
+.sc-name{font-size:clamp(1.6rem,4vw,2.2rem)!important}
+.sc-story .sc-text,.sc-story .sc-facts,.sc-backdrop{display:none!important}
+.sc-bar,.sc-rail{padding-top:.2rem;padding-bottom:.2rem}
+}
 
 /* spaces/space-room.css: project board only */
 /* Project board */

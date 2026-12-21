@@ -2,13 +2,19 @@
 // Each hosted piece contains consecutive sample bytes from the same master.
 const filmBase = new URL('tech-office-film-v19/', self.registration.scope);
 const master = new URL('office-master.mp4', filmBase).href;
-const parts = [["office-part-v00.bin",0,819200],
-  ["office-part-v01.bin",0,3145728],
-  ["office-part-v02.bin",0,3145728],
-  ["office-part-v03.bin",0,3145728],
-  ["office-part-v04.bin",0,3145728],
-  ["office-part-v05.bin",0,3145728],
-  ["office-part-v06.bin",0,1241171]];
+const parts = [["office-part-w00.bin",0,819200],
+  ["office-part-w01.bin",0,3145728],
+  ["office-part-w02.bin",0,3145728],
+  ["office-part-w03.bin",0,3145728],
+  ["office-part-w04.bin",0,3145728],
+  ["office-part-w05.bin",0,3145728],
+  ["office-part-w06.bin",0,3145728],
+  ["office-part-w07.bin",0,3145728],
+  ["office-part-w08.bin",0,3145728],
+  ["office-part-w09.bin",0,3145728],
+  ["office-part-w10.bin",0,3145728],
+  ["office-part-w11.bin",0,3145728],
+  ["office-part-w12.bin",0,868060]];
 const fileSize = parts.reduce((size, [, , length]) => size + length, 0);
 // Adjacent forward and reverse seeks often request bytes from the same piece.
 const recentParts = new Map();
