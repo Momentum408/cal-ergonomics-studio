@@ -60,6 +60,9 @@
     const params = new URLSearchParams(location.search);
     const shared = params.get('board');
     if (!shared) return;
+    // the project name travels with the board link; a name already typed here is kept
+    const pn = (params.get('project') || '').slice(0, 80);
+    if (pn && !projectName.value.trim()) { projectName.value = pn; try { localStorage.setItem(KEY + '-name', pn); } catch {} }
     try {
       const rows = JSON.parse(decodeURIComponent(escape(atob(shared))));
       let added = 0;
@@ -69,7 +72,7 @@
         if (!products[id] || items.some(other => keyOf(other) === keyOf(item))) continue;
         items.push(item); added++;
       }
-      params.delete('board');
+      params.delete('board'); params.delete('project');
       history.replaceState(null, '', location.pathname + (params.size ? '?' + params : '') + location.hash);
       save();
       if (added) toast(`${added} shared item${added > 1 ? 's' : ''} added to your project board`);
@@ -213,6 +216,16 @@
     }
   }
 
+  // the email handoff: full text when it fits, otherwise totals + board link with the full list on the clipboard
+  function emailDraft(title) {
+      const url = new URL(location.href);
+      url.searchParams.set('board', encode()); if (projectName.value.trim()) url.searchParams.set('project', projectName.value.trim()); url.hash = 'project-board';
+      const link = publicURL(url.href), full = `Hello Cal Ergonomics,\n\nI'd like to talk about this project.\n\n${title}\n\n${asText()}\n\nOpen the board: ${link}\n`;
+      // long boards: some mail apps cut long links, so the email carries the totals and the board link, and the full list goes to the clipboard
+      const t = totals(), short = `Hello Cal Ergonomics,\n\nI'd like to talk about this project.\n\n${title}: ${t.lines} product lines, ${t.units} units${t.priced.length ? `, configured list subtotal ${money(t.subtotal)}` : ''}.\n\nOpen the full board (every line, option and price): ${link}\n\n(The full list is on my clipboard; I'll paste it below.)\n\n`;
+      const body = full.length > 1800 ? short : full;
+    return {body, full, short, subject: 'Project board: ' + title};
+  }
   // Print is a document of its own (Letter, branded, totals, no form controls), not the dialog with buttons hidden.
   function printHTML(title) {
     const t = totals(), today = new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
@@ -223,7 +236,7 @@
     let h = 2166136261; for (const ch of JSON.stringify(rows().map(r => [r.name, r.ref, r.qty, r.space]))) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
     const boardId = 'PB-' + h.toString(36).toUpperCase().padStart(7, '0').slice(0, 7);
     const body = [...groups].map(([space, list]) => `<table><thead><tr class="room"><th colspan="5">${esc(space)} <span>· ${list.length} line${list.length === 1 ? '' : 's'}</span></th></tr><tr><th>Qty</th><th>Product</th><th>Configuration</th><th class="n">Unit list</th><th class="n">Extended</th></tr></thead><tbody>` +
-      list.map(r => `<tr><td>${r.qty}</td><td><b>${esc(r.name)}</b><br><small>${esc(r.maker)} · ${esc(r.zone || r.kind)}</small></td><td>${r.ref ? `<b>${esc(r.head)}</b><br><code>${hy(r.ref)}</code><br><small>${esc(r.options)}</small><br><small>${esc(r.source)} · configured ${esc(r.date)}</small>` : '<i>Not configured. Your rep confirms options and price.</i>'}${r.note ? `<br><small>Note: ${esc(r.note)}</small>` : ''}</td><td class="n">${r.ref ? money(r.unit) : '—'}</td><td class="n">${r.ref ? money(r.ext) : 'On request'}</td></tr>`).join('') + '</tbody></table>').join('');
+      list.map(r => `<tr><td>${r.qty}</td><td><b>${esc(r.name)}</b><br><small>${esc(r.maker)} · ${esc(r.zone || r.kind)}</small></td><td>${r.ref ? `<b>${esc(r.head)}</b><br><code>${hy(r.ref)}</code><br><small>${esc(r.source)} · configured ${esc(r.date)}</small>` : '<i>Not configured. Your rep confirms options and price.</i>'}${r.note ? `<br><small>Note: ${esc(r.note)}</small>` : ''}</td><td class="n">${r.ref ? money(r.unit) : '—'}</td><td class="n">${r.ref ? money(r.ext) : 'On request'}</td></tr>`).join('') + '</tbody></table>').join('');
     return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)} · Cal Ergonomics project board</title><style>
 @page{size:letter;margin:.5in .55in .6in;@bottom-left{content:'${esc(title).replace(/'/g, '’')} · ${boardId}';font:7.5pt system-ui,sans-serif;color:#555}@bottom-right{content:'Page ' counter(page) ' of ' counter(pages);font:7.5pt system-ui,sans-serif;color:#555}}body{font:9.5pt/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f2a24;margin:0}
 header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5pt solid #19392d;padding-bottom:6pt;margin-bottom:10pt}
@@ -257,7 +270,7 @@ ${body}
     const title = projectName.value.trim() || 'Project board';
     if (act.dataset.act === 'share') {
       const url = new URL(location.href);
-      url.searchParams.set('board', encode()); url.hash = 'project-board';
+      url.searchParams.set('board', encode()); if (projectName.value.trim()) url.searchParams.set('project', projectName.value.trim()); url.hash = 'project-board';
       copy(publicURL(url.href), 'Share link copied');
     } else if (act.dataset.act === 'copy') copy(`${title}\n\n${asText()}`, 'List copied');
     else if (act.dataset.act === 'csv') {
@@ -269,14 +282,9 @@ ${body}
     } else if (act.dataset.act === 'print') {
       printBoard(title);
     } else if (act.dataset.act === 'email') {
-      const url = new URL(location.href);
-      url.searchParams.set('board', encode()); url.hash = 'project-board';
-      const link = publicURL(url.href), full = `Hello Cal Ergonomics,\n\nI'd like to talk about this project.\n\n${title}\n\n${asText()}\n\nOpen the board: ${link}\n`;
-      // long boards: some mail apps cut long links, so the email carries the totals and the board link, and the full list goes to the clipboard
-      const t = totals(), short = `Hello Cal Ergonomics,\n\nI'd like to talk about this project.\n\n${title}: ${t.lines} product lines, ${t.units} units${t.priced.length ? `, configured list subtotal ${money(t.subtotal)}` : ''}.\n\nOpen the full board (every line, option and price): ${link}\n\n(The full list is on my clipboard; I'll paste it below.)\n\n`;
-      const body = full.length > 1800 ? short : full;
+      const {body, full, short, subject} = emailDraft(title);
       if (body === short) navigator.clipboard?.writeText(full).catch(() => {});
-      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Project board: ' + title)}&body=${encodeURIComponent(body)}`;
+      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       toast(body === short ? 'Opening your email. The full list is copied: paste it into the message.' : 'Opening your email…');
     } else if (act.dataset.act === 'clear') {
       if (confirm('Remove everything from your project board?')) { items = []; save(); }
@@ -286,7 +294,7 @@ ${body}
   button.addEventListener('click', () => dialog.showModal());
 
   if (location.hash === '#project-board') setTimeout(() => dialog.showModal(), 0);
-  window.calBoard = {add, addConfigured, has, printHTML, asText, asCSV, open: () => dialog.showModal(), onChange: fn => listeners.add(fn), get items() { return items; }};
+  window.calBoard = {add, addConfigured, has, printHTML, emailDraft, asText, asCSV, open: () => dialog.showModal(), onChange: fn => listeners.add(fn), get items() { return items; }};
   render();
   importShared();
 })();
