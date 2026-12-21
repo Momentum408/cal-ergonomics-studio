@@ -86,7 +86,7 @@ def build(fams, media_list, head, foot, esc, out_root, srcset):
 
 
 def picker(current, by, esc):
-    opts = ''.join(f'<option value="../{s}/index.html"{" selected" if s == current else ""}>{esc(t)} ({len(by[s])})</option>'
+    opts = ''.join(f'<option value="../{s}/index.html"{" selected" if s == current else ""}>{esc(t)}{"" if s == current else f" ({len(by[s])})"}</option>'
                    for s, t, _, _ in SECTIONS)
     opts3d = ''.join(f'<option value="../../../catalogue/index.html{"" if k == "chairs" else "?category=" + k}">{esc(t)}</option>' for k, t in CATALOGUE_3D)
     return (f'<label class="sc-pick"><span class="vh">Catalogue</span><select data-sc-pick aria-label="Choose a product catalogue">'
@@ -113,7 +113,7 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset):
         if f['models']:
             facts.append(f'{len(f["models"])} {"models" if f["maker"] == "OM Seating" else "items"}')
         if any(x['type'] in ('CAD', 'Revit') for x in f['downloads']):
-            facts.append('CAD / Revit')
+            facts.append('CAD/Revit')
         if os.path.exists(os.path.join(os.path.dirname(__file__), '..', '..', 'products', f['id'], '3d', 'index.json')):
             facts.append('3D view')
 
@@ -176,7 +176,7 @@ def index_page(by, media_list, head, foot, esc, srcset):
         rows.append(f'<li><a href="{s}/index.html"><span class="sc-ix-img">{img}</span><span class="sc-ix-name">{esc(t)}</span>'
                     f'<span class="sc-ix-n">{len(by[s])} families</span></a></li>')
     return head('Product catalogues · Cal Ergonomics', 'Scroll catalogues for every product section Cal Ergonomics represents.', 2) + f'''  <main id="main" class="lib sc-ix">
-    <div class="lib-head"><h1>Catalogues</h1><nav class="view-switch" aria-label="View"><a href="../index.html">All products</a><a aria-current="page" href="index.html">Catalogues</a></nav></div>
+    <div class="lib-head"><h1>Catalogues</h1><a class="view-link" href="../index.html">View all products <span aria-hidden="true">→</span></a></div>
     <ul class="sc-ix-grid">{''.join(rows)}</ul>
 
   </main>

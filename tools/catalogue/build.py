@@ -1037,7 +1037,6 @@ def family_page(f, fams):
     <section class="pp-hero" aria-labelledby="pp-title" data-hero>
       <div class="pp-hero-media{hero_shape(f)}">{stage}</div>
       <div class="pp-hero-text">
-        {'' if cat_in_name(f) else f'<p class="eyebrow">{esc(f["cat"])}</p>'}
         <h1 id="pp-title">{tm(f["name"])}</h1>
         <p class="lede">{esc(LEDES.get(f["id"]) or first_sentence(f.get("summary") or f["choose"]))}</p>
         {f'<dl class="facts">{facts_html}</dl>' if facts_html else ''}
@@ -1070,7 +1069,7 @@ def family_page(f, fams):
   </main>
   <aside aria-label="Quick actions" class="sticky-buy{' has-cfg' if om else ''}" data-sticky hidden>
     <div><p>{esc(f["maker"])} · {esc(f["name"])}</p><strong data-sticky-model>{esc(first_model_label(f) or f["name"])}</strong></div>
-    {'<a class="btn sticky-cfg" href="#builder">Configure</a>' if om else ''}<button class="btn{' ghost' if om else ''}" type="button" data-add="{esc(f["id"])}"><span class="lg">Save to board</span><span class="sm">Save</span></button>
+    {'<a class="btn sticky-cfg" href="#builder" data-cfg-name>Configure</a>' if om else ''}<button class="btn{' ghost' if om else ''}" type="button" data-add="{esc(f["id"])}"><span class="lg">Save to board</span><span class="sm">Save</span></button>
     <a class="btn ghost" href="mailto:support@omcal.com?subject={esc('Quote request: ' + f['maker'] + ' ' + f['name'])}" data-quote><span class="lg">Request quote</span><span class="sm">Quote</span></a>
   </aside>
   <dialog class="dimsbox" data-dims-dialog aria-labelledby="dims-title">
@@ -1093,7 +1092,7 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=20" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=21" defer></script>\n')
 
 
 DIM_LABEL = {'com': 'Customer’s own material (COM)', 'travel range (ht.)': 'Seat-height adjustment', 'travel range': 'Seat-height adjustment'}
@@ -1120,7 +1119,7 @@ def om_title(m, shared=()):
     n = om_name(m)
     if ' — ' in n:
         code, d = n.split(' — ', 1)
-        lab = f'Base model {code}' if code in shared else code
+        lab = code
         return f'{esc(d[:1].upper() + d[1:])}<small class="mcode">{esc(lab)}</small>'
     return esc(n)
 
@@ -1265,8 +1264,8 @@ def other_models(f):
         size_h = 'Sizes' if any(re.search(r'\d', short(x)) for x in szs) else 'Shapes'
         more = f'<button type="button" class="opt-more" data-sw-more>Show {len(cols) - 12} more colors</button>' if len(cols) > 12 else ''
         samples = f'<a class="textlink" href="mailto:support@omcal.com?subject={esc("Sample request: " + f["maker"] + " " + f["name"])}">Request samples</a>'
-        extra = (f'<h3>{size_h} <span class="count">({len(szs)})</span></h3><ul class="{lst(szs)}">{sizes}</ul>' if sizes else '') + (f'<h3>Colors <span class="count">({len(cols)})</span></h3><p class="fine sample-note">Colors vary by screen. {samples}</p><ul class="{lst(cols)}">{colors}</ul>{more}' if colors else '')
-        return f'''<section class="block" id="models" aria-labelledby="models-title"><h2 id="models-title"{' class="vh"' if fx.get('colors') and fx.get('sizes') else ''}>{'Shapes &amp; colors' if fx.get('colors') else 'Details'}</h2>{note}{body}
+        extra = (f'<h3>{size_h} <span class="count">({len(szs)})</span></h3><ul class="{lst(szs)}">{sizes}</ul>' if sizes else '') + (f'<h3>Colors <span class="count">({len(cols)})</span></h3>{'<label class="fin-find"><span>Find a color</span><input type="search" data-fin-find placeholder="Name or code" autocomplete="off"></label><p class="fine" data-fin-msg aria-live="polite"></p>' if len(cols) > 30 else ''}<p class="fine sample-note">Colors vary by screen. {samples}</p><ul class="{lst(cols)}">{colors}</ul>{more}' if colors else '')
+        return f'''<section class="block" id="models" aria-labelledby="models-title"><h2 id="models-title">{'Shapes &amp; colors' if fx.get('colors') else 'Details'}</h2>{note}{body}
         {extra}</section>'''
     items = []
     for m in f['models']:
@@ -1330,17 +1329,20 @@ def library_page(fams):
     queues = {}
     for f in sorted(fams, key=lambda x: 'noimg' in img_tag(x['hero'], '', prefix='')):
         queues.setdefault(f['makerSlug'], []).append(f)
-    mixed = []
+    mixed, later = [], []
+    noimg = lambda x: 'noimg' in img_tag(x['hero'], '', prefix='')
     while any(queues.values()):
         for k in list(queues):
             if queues[k]:
-                mixed.append(queues[k].pop(0))
+                x = queues[k].pop(0)
+                (later if noimg(x) else mixed).append(x)
+    mixed += later
     cards = ''.join(card(f, '', 'h2') for f in mixed)
     total_models = sum(len(f['models']) for f in fams)
     return head('Product library · Cal Ergonomics', f'Every product family Cal Ergonomics represents: {len(fams)} families and {total_models} models from 14 manufacturers, with specs, CAD and pricing sources.', 1) + f'''  <main id="main" class="lib">
     <section class="lib-head" aria-labelledby="lib-title">
       <h1 id="lib-title">Product library</h1>
-      <nav class="view-switch" aria-label="View"><a aria-current="page" href="index.html">All products</a><a href="sections/index.html">Catalogues</a></nav>
+      <a class="view-link" href="sections/index.html">View catalogues <span aria-hidden="true">→</span></a>
     </section>
     <form class="filters" role="search" aria-label="Filter products" data-filters>
       <label class="f-search"><span>Search</span><input type="search" name="q" placeholder="Name or model code" autocomplete="off"></label>

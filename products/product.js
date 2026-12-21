@@ -123,7 +123,8 @@
     const code = c.dataset.modelChip;
     document.querySelectorAll('.hero-actions [data-add], .sticky-buy [data-add]').forEach(b => { b.dataset.model = code; });
     const sm = document.querySelector('[data-sticky-model]');
-    if (sm) { const o = [...(document.querySelector('[data-model-select]')?.options || [])].find(x => x.value === code); sm.textContent = o ? o.textContent : code; }
+    const cn = document.querySelector('[data-cfg-name]');
+    if (sm) { const o = [...(document.querySelector('[data-model-select]')?.options || [])].find(x => x.value === code); sm.textContent = o ? o.textContent : code; if (cn) cn.setAttribute('aria-label', 'Configure ' + sm.textContent); }
   });
 
   // model selector drives the (hidden) chips; section jump menu on phones
@@ -474,27 +475,27 @@
   if (!sb || !bl || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(([en]) => sb.classList.toggle('in-bld', en.isIntersecting)).observe(bl);
 })();
-// find a finish: filters every finish group by name or code
+// find a finish / colour: filters every swatch list in the section by name or code
 (function () {
   const inp = document.querySelector('[data-fin-find]');
   if (!inp) return;
   const sec = inp.closest('section'), msg = sec.querySelector('[data-fin-msg]');
+  const noun = /color/i.test(inp.closest('label').textContent) ? ['color', 'colors'] : ['finish', 'finishes'];
   inp.addEventListener('input', () => {
     const q = inp.value.trim().toLowerCase();
     let hits = 0;
+    sec.querySelectorAll('.swatches li').forEach(li => {
+      const ok = !q || li.textContent.toLowerCase().includes(q) || (li.querySelector('[data-swatch]')?.dataset.swatch || '').toLowerCase().includes(q);
+      li.classList.toggle('sw-hit', !!q && ok); li.classList.toggle('sw-miss', !!q && !ok);
+      if (q && ok) hits++;
+    });
     sec.querySelectorAll('.opt-group').forEach(g => {
-      let n = 0;
-      g.querySelectorAll('.swatches li').forEach(li => {
-        const ok = !q || li.textContent.toLowerCase().includes(q) || (li.querySelector('[data-swatch]')?.dataset.swatch || '').toLowerCase().includes(q);
-        li.classList.toggle('sw-hit', !!q && ok); li.classList.toggle('sw-miss', !!q && !ok);
-        if (q && ok) n++;
-      });
+      const n = g.querySelectorAll('.sw-hit').length;
       g.classList.toggle('fin-none', !!q && !n);
       if (q && n) g.open = true;
-      hits += n;
     });
     sec.classList.toggle('fin-q', !!q);
-    msg.textContent = q ? (hits ? `${hits} matching finish${hits === 1 ? '' : 'es'}` : 'No finishes match') : '';
+    msg.textContent = q ? (hits ? `${hits} matching ${hits === 1 ? noun[0] : noun[1]}` : `No ${noun[1]} match`) : '';
   });
 })();
 // sticky model label only once the hero selector has scrolled away
