@@ -256,3 +256,7 @@
 .board-toast button{margin-left:.6rem;border:1px solid currentColor;background:transparent;color:inherit;border-radius:1rem;padding:.2rem .7rem;font:inherit;min-height:32px}
 @media(max-width:560px){.board-cfg ul{columns:1}.board-summary{margin:.4rem 1rem 0}}
 .board-toast[data-show]{pointer-events:auto}
+.board-mail-note{margin:.4rem 0 0;padding:0 1.4rem;font-size:.82rem;color:#3d4a40}
+dialog.board{width:min(60rem,calc(100vw - 2rem))}
+.board .board-head{position:sticky;top:0;z-index:3;background:#f8f7f1;border-bottom:1px solid #e3e6df}
+@media(max-width:600px){dialog.board{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}.board .board-head{padding-top:max(1rem,env(safe-area-inset-top))}}

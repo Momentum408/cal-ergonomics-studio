@@ -51,7 +51,9 @@
     if (model && board().addConfigured) {
       const name = document.querySelector('#pp-title')?.textContent.trim() || '';
       const label = [...(document.querySelector('[data-model-select]')?.options || [])].find(o => o.value === model)?.textContent || model;
-      board().addConfigured(b.dataset.add, '', '', 1, {spec: model, title: `${name} ${model}`.trim(), head: label, opts: [['Model', label]], unit: null,
+      const chip = [...document.querySelectorAll('[data-model-chip]')].find(x => x.dataset.modelChip === model);
+      const img = chip?.dataset.full ? new URL(chip.dataset.full, location.href).pathname : undefined;
+      board().addConfigured(b.dataset.add, '', '', 1, {spec: model, title: `${name} ${model}`.trim(), head: label, opts: [['Model', label]], unit: null, img,
         pv: 'Model selected on the product page; your Cal rep confirms options and price', at: window.calCatalog?.sourced, link: location.href.split('#')[0].split('?')[0] + '?m=' + encodeURIComponent(model)});
     } else {
       board().add(b.dataset.add, '', model || '');
@@ -451,7 +453,8 @@
     if (e.target.closest('[data-bld-add]')) {
       if (!board()) return;
       if (board().addConfigured) {
-        board().addConfigured(fam.id, '', '', qty, {spec, title: `${fam.name} ${model.code}`, opts: [['Model', model.code], ...Object.entries(opts)],
+        const chip = [...document.querySelectorAll('[data-model-chip]')].find(x => x.dataset.modelChip === model.code);
+        board().addConfigured(fam.id, '', '', qty, {spec, title: `${fam.name} ${model.code}`, opts: [['Model', model.code], ...Object.entries(opts)], img: chip?.dataset.full ? new URL(chip.dataset.full, location.href).pathname : undefined,
           unit: null, pv: 'OM published options, ' + (window.calCatalog?.sourced || ''), at: window.calCatalog?.sourced, link: link()});
       } else {
         for (let i = 0; i < qty; i++) board().add(fam.id, '', spec);

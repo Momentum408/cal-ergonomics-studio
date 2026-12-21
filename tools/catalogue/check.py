@@ -75,5 +75,10 @@ for top in ('products', 'manufacturers', 'resources'):
                 if not os.path.exists(t):
                     bad.append(f'{os.path.relpath(p, ROOT)} -> {href}')
 check('internal links resolve', not bad, '; '.join(bad[:5]) + (f' (+{len(bad) - 5})' if len(bad) > 5 else ''))
+# public resource titles: no URL encoding, storage hashes or file-size tails
+rs = open(os.path.join(ROOT, 'resources', 'index.html'), encoding='utf-8').read()
+titles = re.findall(r'class="rs-title"[^>]*>(.*?)<span class="vh">', rs)
+badt = [t for t in titles if re.search(r'%[0-9A-Fa-f]{2}|\b[0-9a-f]{16,}\b|\b[0-9a-f]{6} [0-9a-f]{6,}|\bMB\)|\.(pdf|zip|dwg)\b', t, re.I)]
+check('resource titles are clean', not badt and len(titles) > 500, f'{len(titles)} titles; ' + '; '.join(badt[:3]))
 print('FAILS', fails)
 sys.exit(1 if fails else 0)

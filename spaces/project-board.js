@@ -55,7 +55,7 @@
   // Shared links carry the board in ?board=… so a designer can hand a list to a client.
   function encode() {
     // links carry codes, not descriptions: [spec, unit, headline, date(, price list)]; the option list, title and reopen link are rebuilt on arrival
-    const lean = c => { const a = [c.spec, c.unit, c.head || '', c.at || '']; if (c.pv && c.pv !== DEFAULT_PV) a.push(c.pv); return a; };
+    const lean = c => { const a = [c.spec, c.unit, c.head || '', c.at || '']; if (c.pv && c.pv !== DEFAULT_PV) a.push(c.pv); if (typeof c.img === 'string' && c.img.includes('/products/media/')) { if (a.length === 4) a.push(''); a.push(c.img.split('/products/media/')[1]); } return a; };
     const trim = a => { while (a.length && (a[a.length - 1] === '' || a[a.length - 1] == null)) a.pop(); return a; };
     const compact = items.map(i => trim(i.cfg ? [i.id, i.space, i.zone, i.qty, i.note, lean(i.cfg)] : [i.id, i.space || '', i.zone || '', i.qty, i.note || '']));
     return btoa(unescape(encodeURIComponent(JSON.stringify(compact)))).replace(/=+$/, '');
@@ -72,7 +72,7 @@
       let added = 0;
       for (let [id, space = '', zone = '', qty, note = '', cfg] of rows) {
         const item = {id, space, zone, qty: Math.max(1, +qty || 1), note: note || ''};
-        if (Array.isArray(cfg)) { const [spec, unit, head, at, pv] = cfg; cfg = {spec: String(spec || ''), unit: unit == null || unit === '' ? null : +unit, head: head || '', at: at || '', pv: pv || DEFAULT_PV, title: ((products[id] && products[id].name) || '') + ' ' + String(spec || '').split('-')[0]}; }
+        if (Array.isArray(cfg)) { const [spec, unit, head, at, pv, img] = cfg; cfg = {...(typeof img === 'string' && /^[\w\/.-]+\.webp$/.test(img) ? {img: new URL('../products/media/' + img, base).pathname} : {}), spec: String(spec || ''), unit: unit == null || unit === '' ? null : +unit, head: head || '', at: at || '', pv: pv || DEFAULT_PV, title: ((products[id] && products[id].name) || '') + ' ' + String(spec || '').split('-')[0]}; }
         if (cfgOk(cfg)) { item.cfg = cfg; if (!cfg.opts) cfg.opts = []; if (!cfg.link && !priced(cfg) && products[id]) cfg.link = publicURL(new URL((window.calCatalog?.families || []).some(f => f.id === id) ? `../products/${id}/index.html?m=${encodeURIComponent(cfg.spec)}` : products[id].url, base).href); if (!cfg.link) cfg.link = publicURL(new URL(`catalogue/index.html?ref=${encodeURIComponent(cfg.spec)}&qty=${item.qty}#${id}/inspect`, document.baseURI).href); }
         if (!products[id] || items.some(other => keyOf(other) === keyOf(item))) continue;
         items.push(item); added++;
@@ -127,19 +127,20 @@
   dialog.className = 'board';
   dialog.setAttribute('aria-labelledby', 'board-title');
   dialog.innerHTML = `
-    <div class="board-head"><div><p>Saved in this browser · share it with a link</p><h2 id="board-title">Project board</h2></div><button type="button" class="board-close">Close</button></div>
+    <div class="board-head"><div><p>Saved in this browser</p><h2 id="board-title">Project board</h2></div><button type="button" class="board-close">Close</button></div>
     <label class="board-project">Project name <input type="text" placeholder="e.g. Valley Clinic, 2nd floor" autocomplete="off"></label>
     <div class="board-list"></div>
     <div class="board-summary" aria-live="polite"></div>
     <p class="board-empty">Nothing here yet. Tap a piece of furniture in any space and choose <b>Add to project board</b>.</p>
     <div class="board-actions">
-      <button type="button" data-act="email" class="board-primary">Send to Cal Ergonomics</button>
+      <button type="button" data-act="email" class="board-primary" aria-describedby="board-mail-note">Request a quote</button>
       <button type="button" data-act="share">Copy share link</button>
       <button type="button" data-act="copy">Copy as text</button>
       <button type="button" data-act="csv">Download CSV</button>
       <button type="button" data-act="print">Print / save PDF</button>
       <button type="button" data-act="clear" class="board-clear">Clear</button>
     </div>
+    <p class="board-mail-note" id="board-mail-note">Opens your email app with this project and a link to the full board.</p>
     <p class="board-foot">Saved in this browser. Your Cal Ergonomics rep reviews quantities, finishes and lead times with you. Email app didn't open? Use <b>Copy as text</b> or <b>Download CSV</b> and send it to <a href="mailto:support@omcal.com">support@omcal.com</a>, or call <a href="tel:+14082530985">(408) 253-0985</a>.</p>`;
   const live = document.createElement('div');
   live.className = 'board-toast';
@@ -177,7 +178,7 @@
     summary.hidden = !items.length;
     summary.innerHTML = items.length ? `<p>${t.lines} product line${t.lines === 1 ? '' : 's'} · ${t.units} unit${t.units === 1 ? '' : 's'}</p>` +
       (t.priced.length ? `<p class="board-subtotal"><span>Configured list subtotal</span><b>${money(t.subtotal)}</b></p>` : '') +
-      (t.open.length ? `<p class="board-open"><span>${t.open.length} unpriced line${t.open.length === 1 ? '' : 's'}, not in the subtotal</span><span>${esc(t.open.map(r => r.name + ' × ' + r.qty).join(', '))}</span></p>` : '') +
+      (t.open.length ? `<p class="board-open"><span>${t.priced.length ? `${t.open.length} more line${t.open.length === 1 ? '' : 's'} need a quote (not in the subtotal)` : 'Pricing from your Cal Ergonomics rep'}</span></p>` : '') +
       (t.priced.length ? '<p class="board-fine">Public list estimate from manufacturer list prices, not a dealer quote.</p>' : '') : '';
     const bySpace = new Map();
     for (const item of items) {
@@ -193,8 +194,10 @@
         const row = document.createElement('div');
         row.className = 'board-row';
         const c = item.cfg;
-        const thumb = c && typeof c.thumb === 'string' && c.thumb.startsWith('data:image/') ? c.thumb : '';
-        row.innerHTML = `<figure class="board-thumb"><img src="${thumb || new URL(product.img, base).href}" alt="${thumb ? esc('This configuration: ' + headOf(c)) : ''}" loading="lazy" ${product.cutout || thumb ? 'data-cutout' : ''}>${c && !thumb ? '<figcaption>Reference photo</figcaption>' : ''}</figure>
+        // a configuration's own picture: a 3D snapshot, or the saved model's photo from this site
+        const thumb = c && typeof c.thumb === 'string' && c.thumb.startsWith('data:image/') ? c.thumb
+          : c && typeof c.img === 'string' && /\/products\/media\/[\w\/.-]+\.webp$/.test(c.img) && new URL(c.img, base).origin === location.origin ? new URL(c.img, base).href : '';
+        row.innerHTML = `<figure class="board-thumb"><img src="${thumb || new URL(product.img, base).href}" alt="${thumb ? esc('This configuration: ' + headOf(c)) : ''}" loading="lazy" ${product.cutout || thumb ? 'data-cutout' : ''}>${c && !thumb ? '<figcaption>Family photo</figcaption>' : ''}</figure>
           <div class="board-info"><div class="board-title"><div><p>${product.maker} · ${esc(item.zone || product.kind)}</p><h4>${c ? esc(c.title) : product.name}</h4></div><button type="button" class="board-remove" aria-label="Remove ${esc(c ? c.title + ', ' + headOf(c) : product.name)}">✕</button></div>
           ${c ? `<p class="board-head-line">${esc(headOf(c))}</p>
           ${priced(c) ? `<p class="board-price"><span>${unitsWord(item.qty, product.kind)} · ${money(c.unit)} each</span><b>${money(c.unit * item.qty)}</b></p>` : `<p class="board-price board-unpriced"><span>${unitsWord(item.qty, product.kind)}</span><b>Price on request</b></p>`}
