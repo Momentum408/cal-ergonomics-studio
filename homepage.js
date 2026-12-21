@@ -33,7 +33,9 @@ function choose(slug) {
   if (!room) return;
   for (const button of roomButtons) button.setAttribute('aria-pressed', String(button.dataset.space === slug));
   hero.alt = room.alt;
-  const base=slug==='corporate'?'tech-office-film-v19/entrance':'assets/'+slug;
+  // Spaces with a Kling film open on its first frame (assets/<slug>-room.webp).
+  const filmed=['healthcare','labs','education'].includes(slug);
+  const base=slug==='corporate'?'tech-office-film-v19/entrance':'assets/'+slug+(filmed?'-room':'');
   hero.srcset = base+'-small.webp '+(slug==='corporate'?'1080w':'800w')+', '+base+'.webp '+(slug==='corporate'?'3840w':'1920w');
   document.querySelector('#phone-cover').srcset = base + (slug === 'corporate' ? '-small.webp' : '.webp');
   hero.src = base+'.webp';

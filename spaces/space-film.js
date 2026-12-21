@@ -1,7 +1,8 @@
 // Scroll film for every non-corporate space on the homepage.
-// Scrolling through the chapter moves a camera between the beats in
-// space-data.js (film.beats). If a space has a rendered film (film.video),
-// the same scroll scrubs that video instead of the still.
+// If a space has a rendered Kling film (film.video), scrolling through the
+// chapter scrubs that film full frame, like the Corporate film; portrait
+// phones get film.phoneVideo (a 9:16 cut) when there is one. Spaces without
+// a film fall back to a camera moving over the still between beats[].cam.
 (() => {
   const spaces = window.calSpaces;
   const chapter = document.getElementById('office-chapter');
@@ -55,12 +56,16 @@
     photo.decoding = 'async';
     photo.src = new URL(space.image, base).href;
     photo.onload = schedule;
-    if (space.film.video) {
-      video.src = new URL(space.film.video, base).href;
+    const file = phone() && space.film.phoneVideo ? space.film.phoneVideo : space.film.video;
+    if (file) {
+      const src = new URL(file, base).href;
+      if (video.src !== src) video.src = src;
       video.onseeked = schedule;
     } else video.removeAttribute('src');
     schedule();
   }
+
+  const phone = () => matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
 
   function progress() {
     if (!chapter.hasAttribute('data-space-film')) return 0;
@@ -72,6 +77,7 @@
   // Each beat holds for the first part of its segment, then the camera eases on.
   function camera(p) {
     const beats = space.film.beats;
+    if (!beats[0].cam) return {cam: null, beat: Math.min(beats.length - 1, Math.floor(p * beats.length))};
     const t = p * (beats.length - 1);
     const i = Math.min(beats.length - 2, Math.floor(t));
     const f = ease(clamp((t - i - .4) / .6));
@@ -88,11 +94,39 @@
     const dpr = Math.min(2, devicePixelRatio || 1);
     const cw = Math.round(box.width * dpr), ch = Math.round(box.height * dpr);
     if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
-    const source = space.film.video && video.readyState >= 2 ? video : photo;
-    if (source === video) {
-      const time = p * (video.duration || 0);
+    const film = !!space.film.video && video.readyState >= 2;
+    if (film) {
+      const time = p * Math.max(0, (video.duration || 0) - .05);
       if (Math.abs(video.currentTime - time) > .04 && !video.seeking) video.currentTime = time;
     }
+    if (cam) drawCamera(film ? video : photo, cam, beat, cw, ch, dpr);
+    else {
+      // Full-frame film (or its still until the film loads), cover-fitted.
+      // focusX keeps the catalogue pieces in view when a wide frame is
+      // cropped narrow; the phone cut is already framed.
+      const source = film ? video : photo;
+      const sw = source.videoWidth || source.naturalWidth, sh = source.videoHeight || source.naturalHeight;
+      if (sw && sh) {
+        const fx = film && sw < sh ? .5 : (space.film.focusX ?? .5);
+        let w = sw, h = sw * ch / cw;
+        if (h > sh) { h = sh; w = sh * cw / ch; }
+        const sx = clamp(fx * sw - w / 2, 0, sw - w), sy = (sh - h) / 2;
+        ctx.drawImage(source, sx, sy, w, h, 0, 0, cw, ch);
+      }
+    }
+    intro.style.opacity = String(clamp(1 - p * 9));
+    meter.firstElementChild.style.transform = `scaleX(${p})`;
+    if (beat !== lastBeat) {
+      lastBeat = beat;
+      const item = space.film.beats[beat];
+      caption.querySelector('.space-beat-step').textContent = `${space.name} · ${beat + 1} of ${space.film.beats.length}`;
+      caption.querySelector('h3').textContent = item.title;
+      caption.querySelector('.space-beat-text').textContent = item.text;
+      caption.toggleAttribute('data-first', beat === 0);
+    }
+  }
+  // Camera move over a still (spaces with beats[].cam but no film).
+  function drawCamera(source, cam, beat, cw, ch, dpr) {
     const W = space.width, H = space.height;
     // Camera rectangle in photo pixels, widened or cropped to the canvas shape.
     let w = cam[2] * W, h = w * H / W;
@@ -124,21 +158,15 @@
       }
       ctx.restore();
     }
-    intro.style.opacity = String(clamp(1 - p * 9));
-    meter.firstElementChild.style.transform = `scaleX(${p})`;
-    if (beat !== lastBeat) {
-      lastBeat = beat;
-      const item = space.film.beats[beat];
-      caption.querySelector('.space-beat-step').textContent = `${space.name} · ${beat + 1} of ${space.film.beats.length}`;
-      caption.querySelector('h3').textContent = item.title;
-      caption.querySelector('.space-beat-text').textContent = item.text;
-      caption.toggleAttribute('data-first', beat === 0);
-    }
   }
   function schedule() { if (!raf) raf = requestAnimationFrame(draw); }
 
   addEventListener('scroll', schedule, {passive: true});
-  addEventListener('resize', schedule);
+  let wasPhone = phone();
+  addEventListener('resize', () => {
+    // Swap between the wide film and the phone cut on rotation.
+    if (phone() !== wasPhone) { wasPhone = phone(); activate(); } else schedule();
+  });
   reduced.addEventListener('change', activate);
   chapter.addEventListener('spacechange', activate);
   activate();
