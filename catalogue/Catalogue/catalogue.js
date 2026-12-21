@@ -923,7 +923,9 @@ function chooseOption(index){
      const info=quiet.map((n,i)=>n!==base[i]?chair.parts[i].label+': '+chair.parts[i].options[n].label+', OM\u2019s standard textile for '+shortLabel(picked)+'. You can change it under '+chair.parts[i].label+'.':null).filter(Boolean);
      near.replaceChildren();near.hidden=false;near.dataset.state='info';const t=document.createElement('p');codeText(t,info.join(' '));near.append(t);return;}}
   // reasons, from the rules the plain pick breaks
-  cfg.indices.splice(0,cfg.indices.length,...base);const reasons=[...new Set(conflicts(chair,selection(chair)))];cfg.indices.splice(0,cfg.indices.length,...prev);
+  cfg.indices.splice(0,cfg.indices.length,...base);let reasons=[...new Set(conflicts(chair,selection(chair)))];cfg.indices.splice(0,cfg.indices.length,...prev);
+  {const was=selection(chair),dormant=chair.parts.map((p,i)=>p.priceBy&&was[i].applies===false?p.options[base[i]].label:null).filter(Boolean);
+   const real=reasons.filter(r=>!dormant.some(l=>r.startsWith(l+' ')));if(real.length)reasons=real;}
   const choices=[];const push=(ind,kind)=>{if(ind&&!choices.some(c=>c.ind.join()===ind.join()))choices.push({ind,kind});};
   // every materially distinct orderable route, for the pick and for its own alternative (e.g. Jacket -> Wrap keeps THR).
   // Routes that remove something already specified (a fire barrier) come after routes that keep it; routes that only differ
@@ -935,6 +937,9 @@ function chooseOption(index){
   rank(ways,'keep');
   const altIdx=picked.alt?part.options.findIndex(x=>x.code===picked.alt):-1;
   if(altIdx>=0&&altIdx!==prev[pi])rank(waysToOrder(chair,prev,pi,altIdx),'alt');
+  // everything that keeps what was specified comes first; routes that reduce, then remove, a specified barrier come last, in their own group
+  {const loss=c=>drops(c.ind)?2:reduces(c.ind)?1:0;const kept=choices.filter(c=>!loss(c)),lost=choices.filter(c=>loss(c)).sort((x,y)=>loss(x)-loss(y)||unitWith(chair,x.ind)-unitWith(chair,y.ind));
+   if(kept.length&&lost.length){lost.forEach(c=>c.kind='loses');choices.splice(0,choices.length,...kept,...lost);}}
   // say what each route keeps and what it replaces among the components the routes disagree on (e.g. "keeps THR" / "replaces THR")
   const touched=new Set();choices.forEach(c=>c.ind.forEach((n,i)=>{if(n!==prev[i]&&i!==pi&&!chair.parts[i].priceBy)touched.add(i);}));
   choices.forEach(c=>{const lab=i=>shortLabel(chair.parts[i].options[prev[i]]);c.keeps=[...touched].filter(i=>c.ind[i]===prev[i]&&chair.parts[i].options[prev[i]].code!=='NONE').map(lab);
@@ -952,10 +957,10 @@ function chooseOption(index){
   if(!choices.length){const t=document.createElement('p');t.textContent='No orderable combination includes this option. Your chair is unchanged.';near.append(t);}
   let group='';
   choices.forEach(c=>{
-    if(c.kind!==group){group=c.kind;const h=document.createElement('span');h.className='cc-group';codeText(h,c.kind==='alt'?'Or use '+shortLabel(part.options[altIdx])+' instead':'Use '+shortLabel(picked));box.append(h);}
+    if(c.kind!==group){group=c.kind;const h=document.createElement('span');h.className='cc-group';codeText(h,c.kind==='loses'?'Or give up coverage you specified':c.kind==='alt'?'Or use '+shortLabel(part.options[altIdx])+' instead':'Use '+shortLabel(picked));box.append(h);}
     const b=document.createElement('button');b.type='button';b.className='change-choice'+(c.flags.length?' reduces':'');
     const d=describeDiff(chair,prev,c.ind).sort((x,y)=>(y.part===part.label)-(x.part===part.label)),u=unitWith(chair,c.ind);c.text=d.map(x=>x.part+' \u2192 '+x.text).join('; ');
-    const l1=document.createElement('span');l1.className='cc-what';codeText(l1,(c.kind==='alt'?'Use instead: ':'Apply: ')+c.text+'.');
+    const l1=document.createElement('span');l1.className='cc-what';codeText(l1,(c.kind==='alt'||(c.kind==='loses'&&c.ind[pi]!==index)?'Use instead: ':'Apply: ')+c.text+'.');
     const l3=document.createElement('span');l3.className='cc-keeps';codeText(l3,[c.keeps.length?'Keeps '+c.keeps.join(', '):'',c.replaces.length?'Replaces '+c.replaces.join(', '):''].filter(Boolean).join('. ')+(c.keeps.length||c.replaces.length?'.':''));
     const l2=document.createElement('span');l2.className='cc-price';l2.textContent=priceDelta(u,was,q);b.append(l1);if(l3.textContent)b.append(l3);
     c.flags.forEach(f=>{const t=document.createElement('span');t.className='cc-flag';t.textContent='\u26a0 '+f;b.append(t);});b.append(l2);
