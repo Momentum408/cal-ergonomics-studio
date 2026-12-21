@@ -1,8 +1,139 @@
 {
  "_note": "Structured 'Why specify it' reasons per family. Only facts stated by the manufacturer (source given per item); links pick the family's own files by type.",
  "om5-evolved": [
-  {"h": "Shared workstations", "p": "Body-Activated Motion sets the recline from each sitter's own weight, so there is no tension knob to reset when the next person sits down.", "src": "OM5 brochure, “Body-Activated Motion”", "links": ["Brochure"]},
-  {"h": "Fit and posture", "p": "Variable Back Resistance gives firm lower-back support when upright and lets the sitter recline and pause by leaning fully back. OM lists seat depth adjustment among the series features; confirm it per model in the price list.", "src": "OM5 brochure, “Variable Back Resistance”; OM5 series page", "links": ["Price list"]},
-  {"h": "Specification confidence", "p": "OM rates OM5 series work chairs to 350 lb and publishes GREENGUARD and BIFMA LEVEL® certificates, plus CAD and Revit files for planning.", "src": "OM5 series page; OM certificate files", "links": ["Certificate", "CAD", "Revit"]}
+  {
+   "h": "Shared workstations",
+   "p": "Body-Activated Motion sets the recline from each sitter's own weight, so there is no tension knob to reset when the next person sits down.",
+   "src": "OM5 brochure, “Body-Activated Motion”",
+   "links": [
+    "Brochure"
+   ]
+  },
+  {
+   "h": "Fit and posture",
+   "p": "Variable Back Resistance gives firm lower-back support when upright and lets the sitter recline and pause by leaning fully back. OM lists seat depth adjustment among the series features; confirm it per model in the price list.",
+   "src": "OM5 brochure, “Variable Back Resistance”; OM5 series page",
+   "links": [
+    "Price list"
+   ]
+  },
+  {
+   "h": "Specification confidence",
+   "p": "OM rates OM5 series work chairs to 350 lb and publishes GREENGUARD and BIFMA LEVEL® certificates, plus CAD and Revit files for planning.",
+   "src": "OM5 series page; OM certificate files",
+   "links": [
+    "Certificate",
+    "CAD",
+    "Revit"
+   ]
+  }
+ ],
+ "om5-active": [
+  {
+   "h": "One look across rooms",
+   "p": "Five models share the OM5 Active top: a 4-leg nesting chair, a sled-base stacker, a 4-leg guest chair, a 5-star multi-tasker and bar or counter height cafe stools.",
+   "src": "OM5 Active series page (OM5-AN, -AS, -AG, -AT, -AC)",
+   "links": [
+    "Brochure"
+   ]
+  },
+  {
+   "h": "Comfort without controls",
+   "p": "An articulating chair top gives subtle movement during collaborative work, so guest and training seating stays simple to use.",
+   "src": "OM5 Active series page, “Unique articulating chair top”",
+   "links": [
+    "Price list"
+   ]
+  },
+  {
+   "h": "Specification confidence",
+   "p": "OM rates OM5 Active stacking, guest and simple task chairs to 300 lb and publishes GREENGUARD and BIFMA LEVEL® certificates, plus CAD and Revit files.",
+   "src": "OM5 Active series page; OM certificate files",
+   "links": [
+    "Certificate",
+    "CAD",
+    "Revit"
+   ]
+  }
+ ],
+ "werksy": [
+  {
+   "h": "One shell, several uses",
+   "p": "The Werksy shell comes as a stackable Visitor, a 4-star guest chair, a Multi-Tasker with a simple tilting seat and a Rocker that is height-adjustable and swivels with an auto-return cylinder.",
+   "src": "Werksy series page (Visitor, 4-star, Multi-Tasker, Rocker)",
+   "links": [
+    "Brochure"
+   ]
+  },
+  {
+   "h": "Recognizable form",
+   "p": "An armrest ledge flows from the backrest, so the same profile reads consistently from meeting rooms to touchdown areas.",
+   "src": "Werksy series page, “Unique armrest ledge flowing from backrest”",
+   "links": [
+    "Price list"
+   ]
+  },
+  {
+   "h": "Specification confidence",
+   "p": "OM publishes GREENGUARD and BIFMA LEVEL® certificates for Werksy, plus CAD files and assembly instructions.",
+   "src": "OM Werksy certificate and CAD files",
+   "links": [
+    "Certificate",
+    "CAD"
+   ]
+  }
+ ],
+ "truly": [
+  {
+   "h": "Fit for more people",
+   "p": "Truly offers synchronized, multi-function, self-weighing and quick-adjust controls with a wide range of cylinders, armrests and three seat sizes.",
+   "src": "Truly series page, “Multiple Controls” and “Wide Range of Ergonomic Options”",
+   "links": [
+    "Price list"
+   ]
+  },
+  {
+   "h": "Finish to the brand",
+   "p": "An exposed polyback in six colors with a matching nameplate cover, or an upholstered back, on black powder-coated or polished aluminum.",
+   "src": "Truly series page",
+   "links": [
+    "Brochure",
+    "Materials"
+   ]
+  },
+  {
+   "h": "Specification confidence",
+   "p": "OM publishes GREENGUARD and BIFMA LEVEL® certificates and approved tested materials for Truly, plus CAD and Revit files.",
+   "src": "OM Truly certificate, materials and CAD files",
+   "links": [
+    "Certificate",
+    "CAD",
+    "Revit"
+   ]
+  }
+ ],
+ "echodeco-clouds": [
+  {
+   "h": "Acoustics without floor space",
+   "p": "Ceiling-hung clouds cut echo and noise in a room while leaving the floor free.",
+   "src": "MergeWorks EchoDeco Clouds page",
+   "links": [
+    "Spec sheet"
+   ]
+  },
+  {
+   "h": "Measured performance",
+   "p": "EchoScape™ material is 3/8 in (9 mm) thick with an NRC rating of 0.85, per MergeWorks' published test results.",
+   "src": "MergeWorks EchoDeco Clouds page; EchoScape NRC test results",
+   "links": [
+    "Acoustic test"
+   ]
+  },
+  {
+   "h": "Shape and color to suit",
+   "p": "Triangle, hexagon, square, circle, rectangle and puff shapes in 39 EchoScape™ colors and 5 woodgrain patterns.",
+   "src": "MergeWorks EchoDeco Clouds page",
+   "links": []
+  }
  ]
 }

@@ -103,5 +103,20 @@ try:
     check('no duplicate family hero images', not dup and len(heroes) > 60, f'{len(heroes)} heroes; ' + '; '.join(dup))
 except ImportError:
     pass
+# customer-facing copy must not expose how the data was gathered
+INTERNAL = re.compile(r'automated reading|\bscrap(e|ed|ing)\b|\bcrawl(ed|er|ing)?\b|\bmanifest\b|\brembg\b|\bwp-json\b|does not allow automated', re.I)
+leak = []
+for top in ('products', 'manufacturers', 'resources', 'spaces', 'about', 'showroom'):
+    for dp, _, fs in os.walk(os.path.join(ROOT, top)):
+        for fn in fs:
+            if fn.endswith('.html'):
+                txt = open(os.path.join(dp, fn), encoding='utf-8').read()
+                txt = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', txt, flags=re.S)
+                txt = re.sub(r'<meta name="robots"[^>]*>', ' ', txt)
+                vis = re.sub(r'<[^>]+>', ' ', txt)
+                m = INTERNAL.search(vis)
+                if m:
+                    leak.append(f'{os.path.relpath(os.path.join(dp, fn), ROOT)}: {m.group(0)}')
+check('no internal data-gathering terms in page copy', not leak, '; '.join(leak[:5]))
 print('FAILS', fails)
 sys.exit(1 if fails else 0)

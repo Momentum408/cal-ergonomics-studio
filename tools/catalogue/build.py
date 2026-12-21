@@ -457,7 +457,7 @@ def foot(depth, scripts=''):
   </footer>
   <script src="{up}spaces/space-data.js?v=p2" defer></script>
   <script src="{up}products/catalog-data.js?v=1" defer></script>
-  <script src="{up}spaces/project-board.js?v=r25" defer></script>
+  <script src="{up}spaces/project-board.js?v=r26" defer></script>
   <script src="{up}products/site-nav.js?v=1" defer></script>
 {scripts}</body>
 </html>
@@ -831,8 +831,10 @@ def pretty_doc(label):
 
 def docs_section(f, tail=''):
     if not f['downloads']:
-        return f'''<section class="block" id="resources" aria-labelledby="res-title"><h2 id="res-title">Files</h2>
-        <div class="doc-groups"><div class="doc-group"><h3>Files</h3><ul class="docs2"><li><a href="mailto:support@omcal.com?subject={esc("Files: " + f["maker"] + " " + f["name"])}">Request spec sheets / CAD<span class="doc-ext" aria-hidden="true">→</span></a></li><li><a href="{esc(f["source"])}" rel="noopener" target="_blank">Manufacturer website<span class="doc-ext" aria-hidden="true">↗</span></a></li></ul></div></div>{tail}</section>'''
+        _nm = f["name"] if f["name"].startswith(f["maker"]) else f'{f["maker"]} {f["name"]}'
+        return f'''<section class="block" id="resources" aria-labelledby="res-title"><h2 id="res-title">Specifications on request</h2>
+        <div class="doc-none"><p>No public downloads for {esc(f["name"])}. Your Cal rep can get current technical information, sizes and planning files from {esc(f["maker"])}.</p>
+        <p class="doc-none-act"><a class="btn small ghost" href="mailto:support@omcal.com?subject={quote("Specifications request: " + _nm)}">Request specifications</a><a class="btn small ghost" href="mailto:support@omcal.com?subject={quote("CAD request: " + _nm)}&amp;body={quote("Hello Cal Ergonomics," + chr(10) + chr(10) + "Could you ask " + f["maker"] + " whether CAD or Revit files are available for " + _nm + "?" + chr(10) + "Project:" + chr(10))}">Ask about CAD files</a><a class="textlink" href="{esc(f["source"])}" rel="noopener" target="_blank">Manufacturer website ↗<span class="vh"> ({esc(host(f["source"]))})</span></a></p></div>{tail}</section>'''
     order = ['Spec sheet', 'Price list', 'CAD', 'Planning symbols', 'Revit', 'Materials', 'Acoustic test', 'Brochure', 'Assembly', 'Certificate', 'Sustainability', 'Warranty', 'Document']
     groups = {}
     for x in f['downloads']:
@@ -856,9 +858,9 @@ def docs_section(f, tail=''):
         blocks.append(f'<div class="doc-group"><h3>{esc(DOC_GROUP.get(t, t))}{f" <small>· {esc(pre)} material</small>" if pre else ""}</h3><ul class="docs2">{lis}</ul></div>')
     have = set(groups)
     missing = [n for t, n in (('CAD', 'CAD'), ('Revit', 'Revit')) if t not in have]
-    req = f'<li><a href="mailto:support@omcal.com?subject={esc("CAD/Revit request: " + f["maker"] + " " + f["name"])}">Request {" / ".join(missing)}<span class="doc-ext" aria-hidden="true">→</span></a></li>' if missing else ''
+    req = f'<li><a href="mailto:support@omcal.com?subject={esc("CAD/Revit request: " + f["maker"] + " " + f["name"])}">Ask about {" / ".join(missing)} files<span class="doc-ext" aria-hidden="true">→</span></a></li>' if missing else ''
     miss = (f'<p class="doc-site"><a class="textlink" href="{esc(f["source"])}" rel="noopener" target="_blank">Manufacturer website ↗<span class="vh"> ({esc(host(f["source"]))})</span></a></p>' if not req else None) or f'<div class="doc-group doc-more"><h3>Additional resources</h3><ul class="docs2">{req}<li><a href="{esc(f["source"])}" rel="noopener" target="_blank">Manufacturer website<span class="doc-ext" aria-hidden="true">↗</span><span class="vh"> ({esc(host(f["source"]))})</span></a></li></ul></div>'
-    return f'''<section class="block" id="resources" aria-labelledby="res-title"><h2 id="res-title">Files</h2>
+    return f'''<section class="block" id="resources" aria-labelledby="res-title"><h2 id="res-title">Downloads &amp; specifications <span class="count">({len(f["downloads"])})</span></h2>
       <div class="doc-groups">{''.join(blocks)}{miss if miss.startswith('<div') else ''}</div>{'' if miss.startswith('<div') else miss}{tail}</section>'''
 
 
@@ -1115,7 +1117,7 @@ def jump_nav(f, om, nm):
     if not nm and ((f.get('facts') or {}).get('colors') or (f.get('facts') or {}).get('sizes')):
         items.append(('models', 'Shapes &amp; colors' if (f.get('facts') or {}).get('colors') else 'Details'))
     have = {x['type'] for x in f['downloads']}
-    items += [('resources', 'Files')]
+    items += [('resources', 'Files' if f['downloads'] else 'Specifications')]
     items = [x for x in items if x[0] not in ('fit', 'faq')]
     links = ''.join(f'<a href="#{a}">{b}</a>' for a, b in items)
     return f'<nav class="pp-short" aria-label="Jump to">{links}</nav>'
@@ -1181,7 +1183,7 @@ def family_page(f, fams):
             out = []
             for t in types:
                 for d in [d for d in f['downloads'] if d['type'] == t][:2]:
-                    nm = {'Certificate': re.sub(r'(?i)[_\s]*certificate.*$', '', d['label']).replace('_', ' ').strip() + ' certificate', 'Price list': 'Price list', 'Brochure': 'Brochure', 'CAD': 'CAD (DWG)', 'Revit': 'Revit'}.get(t, t)
+                    nm = {'Certificate': re.sub(r'(?i)[_\s]*certificate.*$', '', d['label']).replace('_', ' ').strip() + ' certificate', 'Price list': 'Price list', 'Brochure': 'Brochure', 'CAD': 'CAD (DWG)', 'Revit': 'Revit', 'Spec sheet': pretty_doc(d['label']) if len(d['label']) < 40 else 'Spec sheet', 'Acoustic test': 'NRC chart' if 'chart' in d['url'].lower() else 'NRC test results', 'Materials': 'Approved materials'}.get(t, t)
                     out.append(f'<a class="textlink" href="{esc(d["url"])}" rel="noopener" target="_blank">{esc(nm)}<span class="vh"> ({file_fmt(d["url"])}, opens {esc(host(d["url"]))})</span></a>')
             return out
         _w = WHY[f['id']]
@@ -1285,7 +1287,7 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=31" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=32" defer></script>\n')
 
 
 DIM_LABEL = {'com': 'Customer’s own material (COM)', 'travel range (ht.)': 'Seat-height adjustment', 'travel range': 'Seat-height adjustment'}
@@ -1508,7 +1510,9 @@ def other_models(f):
         body = f'<dl class="dims wide">{sp}</dl>' if sp else ''
         note = ''
         if f['makerSlug'] == 'sunline':
-            note = '<p class="muted">Sunline’s site does not allow automated reading, so this page uses the product details Cal publishes for Sunline. Your Cal rep sends Sunline’s catalog, comparison guide and spec sheets.</p>'
+            _sub = quote(f'Planning information: {f["name"]}')
+            note = (f'<p>{esc(LEDES.get(f["id"]) or "")} Your Cal rep sends Sunline’s current catalog, system comparison guide, finish samples and project specifications.</p>'
+                    f'<p><a class="btn small ghost" href="mailto:support@omcal.com?subject={_sub}">Request planning information</a></p>')
         fx = f.get('facts') or {}
         intro = fx.get('intro') or f.get('page_meta') or ''
         # drop the maker site's own shop instructions (cart, "click add to project", sample ordering)
@@ -1537,7 +1541,7 @@ def other_models(f):
         extra = (f'<h3>{size_h} <span class="count">({len(szs)})</span></h3><ul class="{lst(szs)}">{sizes}</ul>' if sizes else '') + (f'<h3>Colors <span class="count">({len(cols)})</span></h3>{'<label class="fin-find"><span>Find a color</span><input type="search" data-fin-find placeholder="Name or code" autocomplete="off"></label><p class="fine" data-fin-msg aria-live="polite"></p>' if len(cols) > 30 else ''}<p class="fine sample-note">Colors vary by screen. {samples}</p><ul class="{lst(cols)}">{colors}</ul>{more}' if colors else '')
         if not (note or body or extra):
             return ''  # nothing to show: no empty "Details" heading
-        return f'''<section class="block" id="models" aria-labelledby="models-title"><h2 id="models-title">{'Shapes &amp; colors' if fx.get('colors') else 'Details'}</h2>{note}{body}
+        return f'''<section class="block" id="models" aria-labelledby="models-title"><h2 id="models-title">{'Shapes &amp; colors' if fx.get('colors') else 'Planning information' if f['makerSlug'] == 'sunline' else 'Details'}</h2>{note}{body}
         {extra}</section>'''
     sfx = common_suffix([m['name'] for m in f['models']])
     items = []
@@ -1812,6 +1816,7 @@ def resources_page(fams):
     }
     count.textContent = n === items.length ? `${n} files` : `${n} of ${items.length} files`;
     empty.hidden = n > 0;
+    document.querySelector('.rs-note').hidden = !n; // one request path at a time: the empty state already offers it
     if (!n) {
       // name the families the visitor was looking for, each with a pre-filled request (nothing is sent automatically)
       const t = fd.get('t'), want = t ? (t === 'Document' ? 'files' : t + ' files') : 'CAD, Revit or spec files';

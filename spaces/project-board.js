@@ -161,11 +161,16 @@ window.calTrack = window.calTrack || ((name, props = {}) => {
     <section class="board-review" aria-labelledby="board-review-h" hidden>
       <h3 id="board-review-h" tabindex="-1">Review your request</h3>
       <p class="board-review-to">To Cal Ergonomics · <span data-review-subject></span></p>
-      <label class="vh" for="board-review-text">Request text</label>
-      <textarea id="board-review-text" readonly rows="10"></textarea>
+      <p class="board-review-sum" data-review-sum></p>
+      <ol class="board-review-list" data-review-list></ol>
+      <p class="board-review-long" data-review-long hidden>Long project: the email carries this summary and a link to the full board. Copy request and Download as text include every line.</p>
+      <details class="board-email"><summary>View exact email text</summary>
+        <label class="vh" for="board-review-text">Exact email text</label>
+        <textarea id="board-review-text" readonly rows="14"></textarea></details>
       <div class="board-actions board-review-act">
         <button type="button" data-act="email" class="board-primary">Open in email app</button>
         <button type="button" data-act="copyreq">Copy request</button>
+        <button type="button" data-act="txt">Download as text</button>
         <button type="button" data-act="back" class="board-clear">Back to board</button>
       </div>
       <p class="board-foot">Nothing is sent from this site: your email app opens with this text, and you send it from there. No email app? Copy the request into any email to ${EMAIL}, or call <a href="tel:+14082530985">(408) 253-0985</a>.</p>
@@ -307,17 +312,27 @@ ${body}
     ta.remove();
     if (ok) return toast(message);
     const box = dialog.querySelector('#board-review-text');
-    if (dialog.open && !dialog.querySelector('.board-review').hidden) { box.focus(); box.select(); toast('Text selected: copy it with your keyboard or long-press'); }
+    if (dialog.open && !dialog.querySelector('.board-review').hidden) { box.value = text; box.closest('details').open = true; box.focus(); box.select(); toast('Text selected: copy it with your keyboard or long-press'); }
     else toast('Copy did not work in this browser. Use Download CSV or Print instead.');
   }
   function review(on, title) {
     const panel = dialog.querySelector('.board-review');
     panel.hidden = !on;
-    dialog.querySelectorAll('.board-list, .board-actions:not(.board-review-act), .board-mail-note, .board-project, .board-empty').forEach(el => el.classList.toggle('board-off', on));
+    dialog.querySelectorAll('.board-list, .board-summary, .board-actions:not(.board-review-act), .board-mail-note, .board-project, .board-empty').forEach(el => el.classList.toggle('board-off', on));
     if (on) {
       const {body, subject} = emailDraft(title);
       panel.querySelector('[data-review-subject]').textContent = subject;
       panel.querySelector('textarea').value = body;
+      const {short} = emailDraft(title);
+      panel.querySelector('[data-review-long]').hidden = body !== short;
+      const t = totals(), st = readiness();
+      panel.querySelector('[data-review-sum]').textContent = `${t.lines} product line${t.lines === 1 ? '' : 's'} · ${t.units} unit${t.units === 1 ? '' : 's'}` + (projectName.value.trim() ? ` · ${projectName.value.trim()}` : '');
+      // the schedule a rep reads: quantity, model, and what is still open, from the same items as the email
+      panel.querySelector('[data-review-list]').innerHTML = items.map(item => {
+        const p = products[item.id], c = item.cfg;
+        const status = !c ? 'Model selection needed' : /^Model selected/.test(c.pv || '') ? 'Options not selected yet' : 'Full configuration' + (c.spec ? ` · ${c.spec}` : '');
+        return `<li><b>${item.qty} ×</b> <span><strong>${esc(c ? headOf(c) : p.name)}</strong><small>${esc(p.maker)} · ${esc(c ? p.name : p.kind)}</small><em class="${c && !/^Model selected/.test(c.pv || '') ? 'ok' : ''}">${esc(status)}</em>${item.note ? `<small>Note: ${esc(item.note)}</small>` : ''}</span></li>`;
+      }).join('');
       panel.querySelector('h3').focus();
     } else dialog.querySelector('[data-act=review]').focus();
   }
@@ -326,7 +341,7 @@ ${body}
     const act = event.target.closest('[data-act]');
     if (!act) return;
     const title = projectName.value.trim() || 'Project board';
-    window.calTrack({share: 'board_share', email: 'quote_handoff', review: 'quote_review', copyreq: 'quote_handoff', copy: 'board_export', csv: 'board_export', print: 'board_export'}[act.dataset.act] || 'board_action',
+    window.calTrack({share: 'board_share', email: 'quote_handoff', review: 'quote_review', copyreq: 'quote_handoff', txt: 'board_export', copy: 'board_export', csv: 'board_export', print: 'board_export'}[act.dataset.act] || 'board_action',
       {action: act.dataset.act, lines: items.length});
     if (act.dataset.act === 'share') {
       const url = new URL(location.href);
@@ -335,7 +350,13 @@ ${body}
     } else if (act.dataset.act === 'copy') copy(`${title}\n\n${asText()}`, 'List copied');
     else if (act.dataset.act === 'review') review(true, title);
     else if (act.dataset.act === 'back') review(false);
-    else if (act.dataset.act === 'copyreq') copy(dialog.querySelector('#board-review-text').value, 'Request copied. Paste it into an email to ' + EMAIL);
+    else if (act.dataset.act === 'txt') {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([`To: ${EMAIL}\nSubject: ${emailDraft(title).subject}\n\n${emailDraft(title).full}`], {type: 'text/plain'}));
+      a.download = title.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-').toLowerCase() + '-quote-request.txt'; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+    else if (act.dataset.act === 'copyreq') copy(emailDraft(title).full, 'Request copied. Paste it into an email to ' + EMAIL);
     else if (act.dataset.act === 'csv') {
       const link = document.createElement('a');
       link.href = URL.createObjectURL(new Blob([asCSV()], {type: 'text/csv'}));
