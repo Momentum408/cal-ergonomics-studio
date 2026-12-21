@@ -26,3 +26,6 @@ Artur: "keep the truck, the woman working at the desk, create a better fly throu
 | Logo | 1.5 s hold, white wash 0.6, logo4k.png fades in | 1.5 s hold, white wash 0.655, logo keyed from old mobile-logo |
 
 Rule learned again: Kling 4.5 takes of 10 s or more often hide a dissolve or a scene reset after about 7 s. Check a 4-12 fps contact sheet of every take and cut before it. Encodes as v2 (office-part-w*.bin for the HEVC stream). Kling spend for v3: about 1,160 credits (2 takes for most desktop shots).
+
+## v4 ("flow3", 2026-12-21): no truck
+Artur: "remove the truck from the beginning of the video, keep the rest of the shots". The film now opens on the oak (desktop t1a from frame 84, phone pt1 from frame 86, the first frames with no truck in view) and drops the old truck frames. Desktop 924 frames, phone 737. Scripts: /tmp/corp/build_v4.sh and build_v4m.sh (v3 scripts minus the [tr] segment). HEVC parts office-part-x*.bin. 0 new credits.
