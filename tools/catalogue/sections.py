@@ -230,18 +230,33 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset, mak
 ''' + foot(3, '<script src="../../sections.js?v=10" defer></script>')
 
 
+def cover(key, m, srcset):
+    """Catalog covers are art-directed in data/catalog-covers.json (one in-use photo per cover, its own
+    focal point); covers without a suitable manufacturer photo fall back to the family's full cut-out."""
+    c = COVERS.get(key)
+    if c:
+        m = dict(c, kind='photo')
+    if not m:
+        return '<span class="sc-ix-ph">Factory photos on request</span>'
+    pos = f' style="object-position:{c["pos"]}"' if c and c.get('pos', '50% 50%') != '50% 50%' else ''
+    return f'<img src="../{m["src"]}"{srcset(m, "../", "(max-width:700px) 44vw, 22vw")} width="{m["w"]}" height="{m["h"]}" alt="" loading="lazy" decoding="async" class="{m["kind"]}"{pos}>'
+
+
+COVERS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'catalog-covers.json')))
+
+
 def index_page(by, media_list, head, foot, esc, srcset, mk_by=None):
     rows, mrows = [], []
     for mk, nm, k in MAKER_LIST:
         f = next((x for x in mk_by[mk] if best_image(x, media_list)), mk_by[mk][0])
         m = best_image(f, media_list)
-        img = (f'<img src="../{m["src"]}"{srcset(m, "../", "(max-width:700px) 44vw, 22vw")} width="{m["w"]}" height="{m["h"]}" alt="" loading="lazy" decoding="async" class="{m["kind"]}">' if m else '')
+        img = cover('m:' + mk, m, srcset)
         mrows.append(f'<li><a href="{mk}/index.html"><span class="sc-ix-img">{img}</span><span class="sc-ix-name">{esc(nm)}</span>'
                      f'<span class="sc-ix-n">{k} {"family" if k == 1 else "families"}</span></a></li>')
     for s, t, blurb, _ in SECTIONS:
         f = next((x for x in by[s] if x['id'] == IX_PICK.get(s)), by[s][0])
         m = best_image(f, media_list)
-        img = (f'<img src="../{m["src"]}"{srcset(m, "../", "(max-width:700px) 44vw, 22vw")} width="{m["w"]}" height="{m["h"]}" alt="" loading="lazy" decoding="async" class="{m["kind"]}">' if m else '')
+        img = cover('s:' + s, m, srcset)
         rows.append(f'<li><a href="{s}/index.html"><span class="sc-ix-img">{img}</span><span class="sc-ix-name">{esc(t)}</span>'
                     f'<span class="sc-ix-n">{len(by[s])} families</span></a></li>')
     return head('Catalogs · Cal Ergonomics', 'Scroll catalogs for every product section and each of the 14 manufacturers Cal Ergonomics represents.', 2) + f'''  <main id="main" class="lib sc-ix">

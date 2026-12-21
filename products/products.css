@@ -1027,3 +1027,4 @@ article > a + .sp-browse{margin-left:1.4rem}
 .sticky-buy>div p{flex-basis:100%}
 .sticky-chg{font:500 .85rem/1 inherit;font-family:inherit;background:none;border:0;padding:.35rem 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
 @media (max-width:700px){.sticky-buy>div{flex-wrap:nowrap}.sticky-buy strong[data-sticky-model]{min-width:0;flex:0 1 auto}.sticky-chg{flex:none;min-height:32px}}
+.sc-ix-ph{font:400 1.25rem/1.15 "Instrument Serif",Georgia,serif;color:#5b6b60;text-align:center;padding:1rem;max-width:12rem}
