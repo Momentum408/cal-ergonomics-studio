@@ -1535,6 +1535,8 @@ def other_models(f):
         more = f'<button type="button" class="opt-more" data-sw-more>Show {len(cols) - 12} more colors</button>' if len(cols) > 12 else ''
         samples = f'<a class="textlink" href="mailto:support@omcal.com?subject={esc("Sample request: " + f["maker"] + " " + f["name"])}">Request samples</a>'
         extra = (f'<h3>{size_h} <span class="count">({len(szs)})</span></h3><ul class="{lst(szs)}">{sizes}</ul>' if sizes else '') + (f'<h3>Colors <span class="count">({len(cols)})</span></h3>{'<label class="fin-find"><span>Find a color</span><input type="search" data-fin-find placeholder="Name or code" autocomplete="off"></label><p class="fine" data-fin-msg aria-live="polite"></p>' if len(cols) > 30 else ''}<p class="fine sample-note">Colors vary by screen. {samples}</p><ul class="{lst(cols)}">{colors}</ul>{more}' if colors else '')
+        if not (note or body or extra):
+            return ''  # nothing to show: no empty "Details" heading
         return f'''<section class="block" id="models" aria-labelledby="models-title"><h2 id="models-title">{'Shapes &amp; colors' if fx.get('colors') else 'Details'}</h2>{note}{body}
         {extra}</section>'''
     sfx = common_suffix([m['name'] for m in f['models']])
