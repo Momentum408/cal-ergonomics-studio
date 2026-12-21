@@ -284,7 +284,7 @@
     const others = space.groups.filter(item => item.zone === spot.zone && item.id !== spot.id);
     drawer.innerHTML = `
       <div class="sr-drawer-head"><div><p>${esc(space.name)} · ${esc(spot.zone)}</p><h3 id="sr-drawer-title">${esc(spot.label)}</h3><p class="sr-drawer-maker">${esc(makers.join(' · '))} · ${spot.products.length} ${spot.products.length > 1 ? 'options to compare' : 'option'}</p></div><button type="button" class="sr-drawer-close">Close</button></div>
-      <p class="sr-drawer-note">Confirm duty rating, weight capacity, upholstery compatibility, warranty and lead time for the selected configuration with your Cal Ergonomics rep.</p>
+      <p class="sr-drawer-note">${esc(space.drawerNote || 'Confirm configuration, finishes, warranty and lead time for your selection with your Cal Ergonomics rep.')}</p>
       <div class="sr-cards">${spot.products.map(pid => card(pid, spot)).join('')}</div>
       ${spot.related ? `<div class="sr-related"><p>${esc(spot.related.title)}</p><div class="sr-cards">${spot.related.products.map(pid => card(pid, spot)).join('')}</div></div>` : ''}
       ${others.length ? `<div class="sr-drawer-more"><p>Also in ${esc(spot.zone)}</p>${others.map(o => `<button type="button" data-open="${o.id}">${esc(o.label)} · ${esc(o.maker)}</button>`).join('')}</div>` : ''}

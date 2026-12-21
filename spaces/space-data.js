@@ -141,6 +141,7 @@ const spaces = {
   healthcare: {
     name:'Healthcare', short:'clinic', source:`${SITE}/healthcare/`, revised:'2026-12-21', code:'HC',
     guide:'Planning considerations for patient seating, clinical workstations, upholstery and privacy.',
+    drawerNote:'Confirm duty rating, weight capacity, upholstery compatibility, warranty and lead time for the selected configuration with your Cal Ergonomics rep.',
     headline:'Support the people who <em>care.</em>',
     blurb:'Furniture for patient comfort, clinical work and around-the-clock care.',
     image:'../assets/healthcare-room.webp', occupied:'../assets/healthcare-room-people.webp', width:1920, height:1072,
@@ -177,6 +178,7 @@ const spaces = {
   labs: {
     name:'Laboratories & Technical / ESD', short:'lab', source:`${SITE}/labs/`,
     guide:'Planning considerations for ESD benches, lab seating, task lighting and power at the bench.',
+    drawerNote:'Confirm ESD rating, worktop, load capacity, power and lead time for the selected configuration with your Cal Ergonomics rep.',
     headline:'Engineered for precision and <em>discovery.</em>',
     blurb:'Erfi technical benching and lab seating for R&D, biotech, testing and ESD work.',
     image:'../assets/labs-room.webp', occupied:'../assets/labs-room-people.webp', width:1920, height:1072,
