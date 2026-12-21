@@ -4523,7 +4523,7 @@ const chairCatalogue = [
           "plain": "no fire barrier",
           "label": "None specified",
           "upcharge": 0,
-          "image": "media/truly/options/Fire_Barrier.webp",
+          "image": "media/truly/options/Fire_Barrier_none.webp",
           "order": "",
           "priceNote": "Standard",
           "note": "No TB133 barrier specified. A barrier does not by itself certify project code compliance; check your state’s rules."
@@ -4533,7 +4533,7 @@ const chairCatalogue = [
           "plain": "the barrier covers the seat only, not the back",
           "label": "TB133 barrier, seat only (TB133-1)",
           "upcharge": 80,
-          "image": "media/truly/options/Fire_Barrier.webp",
+          "image": "media/truly/options/Fire_Barrier_seat.webp",
           "order": "TB133-1",
           "excludes": {
             "back": [
@@ -4549,7 +4549,7 @@ const chairCatalogue = [
           "plain": "the barrier covers the seat and the back",
           "label": "TB133 barrier, seat and back cover (TB133-3)",
           "upcharge": 158,
-          "image": "media/truly/options/Fire_Barrier.webp",
+          "image": "media/truly/options/Fire_Barrier_seat_back.webp",
           "order": "TB133-3",
           "excludes": {
             "back": [

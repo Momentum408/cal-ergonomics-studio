@@ -2,7 +2,7 @@
 // the spaces. Stored in this browser (localStorage); can be shared as a link,
 // copied, downloaded as CSV, printed to PDF or emailed to Cal Ergonomics.
 (() => {
-  const KEY = 'cal-project-board-v1';
+  const KEY = 'cal-project-board-v1', DEFAULT_PV = 'OM Seating July 2026 list pricing';
   const EMAIL = 'support@omcal.com';
   const products = window.calProducts || {};
   const spaces = window.calSpaces || {};
@@ -28,9 +28,9 @@
   const keyOf = item => item.id + '|' + (item.space || '') + '|' + (item.cfg ? item.cfg.spec : '');
   const has = (id, space) => items.some(item => item.id === id && item.space === space && !item.cfg);
   const money = n => '$' + Math.round(n).toLocaleString('en-US');
-  const headOf = c => c.head || c.opts.slice(0, 4).map(([, v]) => v).join(' · ');
+  const headOf = c => c.head || (c.opts || []).slice(0, 4).map(([, v]) => v).join(' · ');
   const unitsWord = (n, kind) => n + ' ' + (/chair|seat|stool/i.test(kind || '') ? (n === 1 ? 'chair' : 'chairs') : (n === 1 ? 'unit' : 'units'));
-  const cfgOk = c => c && typeof c.spec === 'string' && Array.isArray(c.opts) && Number.isFinite(+c.unit);
+  const cfgOk = c => c && typeof c.spec === 'string' && (c.opts === undefined || Array.isArray(c.opts)) && Number.isFinite(+c.unit);
 
   function add(id, space, zone) {
     if (!products[id]) return;
@@ -52,8 +52,10 @@
 
   // Shared links carry the board in ?board=… so a designer can hand a list to a client.
   function encode() {
-    const lean = c => { const {thumb, ...rest} = c; return rest; }; // thumbnails stay in this browser, links stay short
-    const compact = items.map(i => i.cfg ? [i.id, i.space, i.zone, i.qty, i.note, lean(i.cfg)] : [i.id, i.space, i.zone, i.qty, i.note]);
+    // links carry codes, not descriptions: [spec, unit, headline, date(, price list)]; the option list, title and reopen link are rebuilt on arrival
+    const lean = c => { const a = [c.spec, c.unit, c.head || '', c.at || '']; if (c.pv && c.pv !== DEFAULT_PV) a.push(c.pv); return a; };
+    const trim = a => { while (a.length && (a[a.length - 1] === '' || a[a.length - 1] == null)) a.pop(); return a; };
+    const compact = items.map(i => trim(i.cfg ? [i.id, i.space, i.zone, i.qty, i.note, lean(i.cfg)] : [i.id, i.space || '', i.zone || '', i.qty, i.note || '']));
     return btoa(unescape(encodeURIComponent(JSON.stringify(compact)))).replace(/=+$/, '');
   }
   function importShared() {
@@ -66,9 +68,10 @@
     try {
       const rows = JSON.parse(decodeURIComponent(escape(atob(shared))));
       let added = 0;
-      for (const [id, space, zone, qty, note, cfg] of rows) {
+      for (let [id, space = '', zone = '', qty, note = '', cfg] of rows) {
         const item = {id, space, zone, qty: Math.max(1, +qty || 1), note: note || ''};
-        if (cfgOk(cfg)) item.cfg = cfg;
+        if (Array.isArray(cfg)) { const [spec, unit, head, at, pv] = cfg; cfg = {spec: String(spec || ''), unit: +unit, head: head || '', at: at || '', pv: pv || DEFAULT_PV, title: ((products[id] && products[id].name) || '') + ' ' + String(spec || '').split('-')[0]}; }
+        if (cfgOk(cfg)) { item.cfg = cfg; if (!cfg.opts) cfg.opts = []; if (!cfg.link) cfg.link = publicURL(new URL(`catalogue/index.html?ref=${encodeURIComponent(cfg.spec)}&qty=${item.qty}#${id}/inspect`, document.baseURI).href); }
         if (!products[id] || items.some(other => keyOf(other) === keyOf(item))) continue;
         items.push(item); added++;
       }
@@ -85,7 +88,7 @@
       space: spaces[item.space] ? spaces[item.space].name : '',
       zone: item.zone, maker: product.maker, name: item.cfg ? item.cfg.title : product.name, kind: product.kind,
       qty: item.qty, note: item.note, url: item.cfg ? item.cfg.link : product.url,
-      ref: item.cfg ? item.cfg.spec : '', head: item.cfg ? headOf(item.cfg) : '', options: item.cfg ? item.cfg.opts.map(([k, v]) => k + ': ' + v).join('; ') : '',
+      ref: item.cfg ? item.cfg.spec : '', head: item.cfg ? headOf(item.cfg) : '', options: item.cfg ? (item.cfg.opts || []).map(([k, v]) => k + ': ' + v).join('; ') : '',
       unit: item.cfg ? +item.cfg.unit : null, ext: item.cfg ? +item.cfg.unit * item.qty : null,
       source: item.cfg ? item.cfg.pv : '', date: item.cfg ? item.cfg.at : ''
     };
@@ -193,7 +196,7 @@
           <div class="board-info"><div class="board-title"><div><p>${product.maker} · ${esc(item.zone || product.kind)}</p><h4>${c ? esc(c.title) : product.name}</h4></div><button type="button" class="board-remove" aria-label="Remove ${esc(c ? c.title + ', ' + headOf(c) : product.name)}">✕</button></div>
           ${c ? `<p class="board-head-line">${esc(headOf(c))}</p>
           <p class="board-price"><span>${unitsWord(item.qty, product.kind)} · ${money(c.unit)} each</span><b>${money(c.unit * item.qty)}</b></p>
-          <details class="board-cfg"><summary>Configuration reference <code>${esc(c.spec)}</code></summary><ul>${c.opts.map(([k, v]) => `<li><span>${esc(k)}</span> ${esc(v)}</li>`).join('')}</ul><p>${esc(c.pv)} · configured ${esc(c.at)} · <a href="${esc(c.link)}">Open configuration</a></p></details>` : `<p class="board-price board-unpriced"><span>${unitsWord(item.qty, product.kind)} · not configured</span><b>Price on request</b></p>`}
+          <details class="board-cfg"><summary>Configuration reference <code>${esc(c.spec)}</code></summary>${c.opts && c.opts.length ? `<ul>${c.opts.map(([k, v]) => `<li><span>${esc(k)}</span> ${esc(v)}</li>`).join('')}</ul>` : `<p><a href="${esc(c.link)}">Open this configuration</a> to see every option.</p>`}<p>${esc(c.pv)} · configured ${esc(c.at)} · <a href="${esc(c.link)}">Open configuration</a></p></details>` : `<p class="board-price board-unpriced"><span>${unitsWord(item.qty, product.kind)} · not configured</span><b>Price on request</b></p>`}
           <input type="text" class="board-note" placeholder="Notes: finish, fabric, room…" aria-label="Notes for ${esc(c ? c.title : product.name)}"></div>
           <div class="board-qty"><button type="button" aria-label="Fewer ${product.name}">−</button><input type="number" min="1" inputmode="numeric" aria-label="Quantity of ${product.name}"><button type="button" aria-label="More ${product.name}">+</button></div>`;
         const qty = row.querySelector('.board-qty input');
@@ -222,7 +225,7 @@
       url.searchParams.set('board', encode()); if (projectName.value.trim()) url.searchParams.set('project', projectName.value.trim()); url.hash = 'project-board';
       const link = publicURL(url.href), full = `Hello Cal Ergonomics,\n\nI'd like to talk about this project.\n\n${title}\n\n${asText()}\n\nOpen the board: ${link}\n`;
       // long boards: some mail apps cut long links, so the email carries the totals and the board link, and the full list goes to the clipboard
-      const t = totals(), short = `Hello Cal Ergonomics,\n\nI'd like to talk about this project.\n\n${title}: ${t.lines} product lines, ${t.units} units${t.priced.length ? `, configured list subtotal ${money(t.subtotal)}` : ''}.\n\nOpen the full board (every line, option and price): ${link}\n\n(The full list is on my clipboard; I'll paste it below.)\n\n`;
+      const t = totals(), short = `Hello Cal Ergonomics,\n\nProject: ${title}\n${t.lines} product line${t.lines === 1 ? '' : 's'} · ${t.units} unit${t.units === 1 ? '' : 's'}${t.priced.length ? `\nConfigured list subtotal: ${money(t.subtotal)}` : ''}${t.open.length ? `\n${t.open.length} additional line${t.open.length === 1 ? '' : 's'} need pricing.` : ''}\n\nPlease review the project board and confirm available options, dealer pricing, freight and lead times.\n\nOpen the complete project board, including configured specifications and available list prices:\n${link}\n`;
       const body = full.length > 1800 ? short : full;
     return {body, full, short, subject: 'Project board: ' + title};
   }
@@ -283,9 +286,9 @@ ${body}
       printBoard(title);
     } else if (act.dataset.act === 'email') {
       const {body, full, short, subject} = emailDraft(title);
-      if (body === short) navigator.clipboard?.writeText(full).catch(() => {});
+      // the email stays compact; the full detail is one tap away (Copy list, Print, CSV) instead of a manual paste step
       location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      toast(body === short ? 'Opening your email. The full list is copied: paste it into the message.' : 'Opening your email…');
+      toast(body === short ? 'Opening your email with the project summary and board link. Use Copy list or Print for the full detail.' : 'Opening your email…');
     } else if (act.dataset.act === 'clear') {
       if (confirm('Remove everything from your project board?')) { items = []; save(); }
     }
