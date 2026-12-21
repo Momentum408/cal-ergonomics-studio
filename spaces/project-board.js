@@ -60,6 +60,9 @@
     const params = new URLSearchParams(location.search);
     const shared = params.get('board');
     if (!shared) return;
+    // the project name travels with the board link; a name already typed here is kept
+    const pn = (params.get('project') || '').slice(0, 80);
+    if (pn && !projectName.value.trim()) { projectName.value = pn; try { localStorage.setItem(KEY + '-name', pn); } catch {} }
     try {
       const rows = JSON.parse(decodeURIComponent(escape(atob(shared))));
       let added = 0;
@@ -69,7 +72,7 @@
         if (!products[id] || items.some(other => keyOf(other) === keyOf(item))) continue;
         items.push(item); added++;
       }
-      params.delete('board');
+      params.delete('board'); params.delete('project');
       history.replaceState(null, '', location.pathname + (params.size ? '?' + params : '') + location.hash);
       save();
       if (added) toast(`${added} shared item${added > 1 ? 's' : ''} added to your project board`);
@@ -257,7 +260,7 @@ ${body}
     const title = projectName.value.trim() || 'Project board';
     if (act.dataset.act === 'share') {
       const url = new URL(location.href);
-      url.searchParams.set('board', encode()); url.hash = 'project-board';
+      url.searchParams.set('board', encode()); if (projectName.value.trim()) url.searchParams.set('project', projectName.value.trim()); url.hash = 'project-board';
       copy(publicURL(url.href), 'Share link copied');
     } else if (act.dataset.act === 'copy') copy(`${title}\n\n${asText()}`, 'List copied');
     else if (act.dataset.act === 'csv') {
@@ -270,7 +273,7 @@ ${body}
       printBoard(title);
     } else if (act.dataset.act === 'email') {
       const url = new URL(location.href);
-      url.searchParams.set('board', encode()); url.hash = 'project-board';
+      url.searchParams.set('board', encode()); if (projectName.value.trim()) url.searchParams.set('project', projectName.value.trim()); url.hash = 'project-board';
       const link = publicURL(url.href), full = `Hello Cal Ergonomics,\n\nI'd like to talk about this project.\n\n${title}\n\n${asText()}\n\nOpen the board: ${link}\n`;
       // long boards: some mail apps cut long links, so the email carries the totals and the board link, and the full list goes to the clipboard
       const t = totals(), short = `Hello Cal Ergonomics,\n\nI'd like to talk about this project.\n\n${title}: ${t.lines} product lines, ${t.units} units${t.priced.length ? `, configured list subtotal ${money(t.subtotal)}` : ''}.\n\nOpen the full board (every line, option and price): ${link}\n\n(The full list is on my clipboard; I'll paste it below.)\n\n`;

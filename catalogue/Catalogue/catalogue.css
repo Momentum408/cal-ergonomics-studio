@@ -388,3 +388,7 @@ dialog{width:min(1170px,95vw);padding:0;max-height:92svh;background:var(--paper)
 /* sticky price: an edge-to-edge opaque band with a soft edge, so tabs scrolling beneath it never show as a clipped strip */
 #sticky-price{margin:0 calc(-1 * clamp(16px,2.5vw,38px)) .6rem;padding:.55rem clamp(16px,2.5vw,38px);border:0;border-bottom:1px solid #d6ddd3;border-radius:0;background:#f4f6f1;box-shadow:0 8px 10px -8px rgba(25,57,45,.25)}
 .nowrap{white-space:nowrap}
+#share-help{margin:.6rem 0 0;font-size:.82rem}#share-help summary{cursor:pointer;min-height:32px;display:flex;align-items:center}#share-help dt{font-weight:600;margin-top:.45rem}#share-help dd{margin:.1rem 0 0;color:var(--muted)}
+/* R13: the option tiles already show each picture, so the selected-option panel is a compact summary; on short laptop screens the first options sit above the fold */
+.component-output{grid-template-columns:72px minmax(0,1fr);gap:.8rem;padding:.6rem 0}
+@media (min-width:761px) and (max-height:820px){.part-tabs .tab-group-label{flex:0 0 7.2rem;margin:0}.part-tabs.grouped{gap:.3rem}.components h3{font-size:30px}.part-tabs{margin:.5rem 0}.tab-group{margin-bottom:.15rem}.part-tabs button{padding:.26rem .6rem}.component-output{grid-template-columns:56px minmax(0,1fr)}}
