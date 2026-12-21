@@ -162,9 +162,10 @@ const chairCatalogue = [
         {
           "code": "J",
           "label": "Jacket (J)",
+          "alt": "W",
           "upcharge": 0,
           "image": "media/truly/options/J.webp",
-          "note": "An upholstered cover over the rear backshell. Price depends on the back fabric grade.",
+          "note": "A removable upholstered cover over the front of the polyback that wraps over the top of the backshell; the slotted polyback stays visible lower on the rear. Price depends on the back fabric grade.",
           "priceNote": "Priced with back fabric"
         },
         {
@@ -189,7 +190,7 @@ const chairCatalogue = [
         ]
       },
       "whenNote": "Applies only with a Jacket or Wrap back.",
-      "note": "Fabric for the Jacket or Wrap. The upcharge is the back upholstery price at that grade.",
+      "note": "Fabric for the Jacket or Wrap. The upcharge is the back upholstery price at that grade. Grade 6 is priced by OM (Jacket +$246, Wrap +$209) but OM’s configurator lists no Grade 6 patterns: ask Cal Ergonomics for one.",
       "options": [
         {
           "code": "1031",
@@ -2434,7 +2435,7 @@ const chairCatalogue = [
         0.6,
         0.5
       ],
-      "note": "Seat textiles from OM’s Truly. Figure Tool, grouped by grade. Search by code, pattern or color.",
+      "note": "Seat textiles from OM’s Truly. Figure Tool, grouped by grade. Search by code, pattern or color. Grade 6 seats are priced by OM (+$100) but no Grade 6 patterns are listed: ask Cal Ergonomics for one.",
       "options": [
         {
           "code": "COM",
@@ -4567,7 +4568,7 @@ const chairCatalogue = [
     "Rear"
   ],
   "basePrice": 937,
-  "priceBasis": "OM 2026 list pricing (TY6 frame $937 plus options, July 2026 price list). Dealer net pricing, freight, installation and tax are not included.",
+  "priceBasis": "OM July 2026 list pricing: model and mechanism as priced by OM (TY608 $937 to TY628 $1,095; TY64a8 $1,040), plus options. Dealer net pricing, freight, installation and tax are not included.",
   "defaults": [
     3,
     3,

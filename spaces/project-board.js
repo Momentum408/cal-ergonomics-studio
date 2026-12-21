@@ -52,7 +52,8 @@
 
   // Shared links carry the board in ?board=… so a designer can hand a list to a client.
   function encode() {
-    const compact = items.map(i => i.cfg ? [i.id, i.space, i.zone, i.qty, i.note, i.cfg] : [i.id, i.space, i.zone, i.qty, i.note]);
+    const lean = c => { const {thumb, ...rest} = c; return rest; }; // thumbnails stay in this browser, links stay short
+    const compact = items.map(i => i.cfg ? [i.id, i.space, i.zone, i.qty, i.note, lean(i.cfg)] : [i.id, i.space, i.zone, i.qty, i.note]);
     return btoa(unescape(encodeURIComponent(JSON.stringify(compact)))).replace(/=+$/, '');
   }
   function importShared() {
@@ -131,7 +132,7 @@
       <button type="button" data-act="print">Print / save PDF</button>
       <button type="button" data-act="clear" class="board-clear">Clear</button>
     </div>
-    <p class="board-foot">Saved in this browser. Your Cal Ergonomics rep reviews quantities, finishes and lead times with you.</p>`;
+    <p class="board-foot">Saved in this browser. Your Cal Ergonomics rep reviews quantities, finishes and lead times with you. Email app didn't open? Use <b>Copy as text</b> or <b>Download CSV</b> and send it to <a href="mailto:support@omcal.com">support@omcal.com</a>, or call <a href="tel:+14082530985">(408) 253-0985</a>.</p>`;
   const live = document.createElement('div');
   live.className = 'board-toast';
   live.setAttribute('role', 'status');
@@ -184,7 +185,8 @@
         const row = document.createElement('div');
         row.className = 'board-row';
         const c = item.cfg;
-        row.innerHTML = `<img src="${new URL(product.img, base).href}" alt="" loading="lazy" ${product.cutout ? 'data-cutout' : ''}>
+        const thumb = c && typeof c.thumb === 'string' && c.thumb.startsWith('data:image/') ? c.thumb : '';
+        row.innerHTML = `<figure class="board-thumb"><img src="${thumb || new URL(product.img, base).href}" alt="${thumb ? esc('This configuration: ' + headOf(c)) : ''}" loading="lazy" ${product.cutout || thumb ? 'data-cutout' : ''}>${c && !thumb ? '<figcaption>Reference photo</figcaption>' : ''}</figure>
           <div class="board-info"><div class="board-title"><div><p>${product.maker} · ${esc(item.zone || product.kind)}</p><h4>${c ? esc(c.title) : product.name}</h4></div><button type="button" class="board-remove" aria-label="Remove ${esc(c ? c.title + ', ' + headOf(c) : product.name)}">✕</button></div>
           ${c ? `<p class="board-head-line">${esc(headOf(c))}</p>
           <p class="board-price"><span>${unitsWord(item.qty, product.kind)} · ${money(c.unit)} each</span><b>${money(c.unit * item.qty)}</b></p>
@@ -265,8 +267,13 @@ ${body}
     } else if (act.dataset.act === 'email') {
       const url = new URL(location.href);
       url.searchParams.set('board', encode()); url.hash = 'project-board';
-      const body = `Hello Cal Ergonomics,\n\nI'd like to talk about this project.\n\n${title}\n\n${asText()}\n\nOpen the board: ${publicURL(url.href)}\n`;
+      const link = publicURL(url.href), full = `Hello Cal Ergonomics,\n\nI'd like to talk about this project.\n\n${title}\n\n${asText()}\n\nOpen the board: ${link}\n`;
+      // long boards: some mail apps cut long links, so the email carries the totals and the board link, and the full list goes to the clipboard
+      const t = totals(), short = `Hello Cal Ergonomics,\n\nI'd like to talk about this project.\n\n${title}: ${t.lines} product lines, ${t.units} units${t.priced.length ? `, configured list subtotal ${money(t.subtotal)}` : ''}.\n\nOpen the full board (every line, option and price): ${link}\n\n(The full list is on my clipboard; I'll paste it below.)\n\n`;
+      const body = full.length > 1800 ? short : full;
+      if (body === short) navigator.clipboard?.writeText(full).catch(() => {});
       location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Project board: ' + title)}&body=${encodeURIComponent(body)}`;
+      toast(body === short ? 'Opening your email. The full list is copied: paste it into the message.' : 'Opening your email…');
     } else if (act.dataset.act === 'clear') {
       if (confirm('Remove everything from your project board?')) { items = []; save(); }
     }

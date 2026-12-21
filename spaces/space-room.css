@@ -141,6 +141,7 @@
 .board-list{padding:0 1.4rem}
 .board-list h3{margin:1rem 0 .4rem;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#5b705f}
 .board-row{display:grid;grid-template-columns:3.5rem 1fr auto;align-items:center;gap:.8rem;padding:.6rem 0;border-top:1px solid #dde2d8}
+.board-thumb{margin:0;position:relative}.board-thumb figcaption{position:absolute;left:0;right:0;bottom:-.1rem;font-size:.55rem;line-height:1.2;text-align:center;color:#5b705f;background:rgba(255,255,255,.85)}
 .board-row img{width:3.5rem;height:3.5rem;object-fit:cover;border-radius:.35rem;background:#eef0ea}
 .board-row img[data-cutout]{object-fit:contain;background:#fff}
 .board-info p{font-size:.75rem;color:#5b705f}
