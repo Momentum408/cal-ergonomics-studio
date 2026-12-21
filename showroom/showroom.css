@@ -70,3 +70,10 @@
   .end-card .end-actions .end-primary { flex-basis: 100%; justify-content: center; max-width: 16rem; margin: 0 auto; }
   .end-card .end-title { font-size: 2.6rem; margin-bottom: .3rem; }
 }
+@media (max-width: 900px) and (orientation: portrait) {
+  .end-card { background: linear-gradient(180deg, rgba(96, 74, 57, 0) 60%, rgba(96, 74, 57, .9) 74%); padding-bottom: .6rem; gap: .1rem; }
+  .end-card .maker { display: none; }
+  .end-card .end-title { font-size: 2rem; margin: 0; }
+  .end-card .end-actions .end-primary { padding: .55rem 1.2rem; min-height: 44px; }
+}
+@media (max-width: 900px) and (orientation: portrait) { .end-card .end-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
