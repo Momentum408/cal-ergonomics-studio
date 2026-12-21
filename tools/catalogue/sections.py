@@ -202,7 +202,7 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset, mak
             <ul class="sc-facts" data-sc-facts>{''.join(f'<li>{esc(x)}</li>' for x in first['facts'])}</ul>
             <div class="sc-actions">
               <a class="btn" data-sc-link href="../../{first['id']}/index.html">View product <span aria-hidden="true">→</span></a>
-              <button class="btn ghost" type="button" data-sc-add="{first['id']}">Save to project board</button>
+              <button class="btn ghost" type="button" data-sc-add="{first['id']}">Save to board</button>
             </div>{f'<p class="sc-links">{src_link}{extra3d}</p>' if src_link or extra3d else ''}
           </div>
         </div>
@@ -227,7 +227,7 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset, mak
       <ul class="sc-others">{others}<li><a href="../../../catalogue/index.html">OM Seating 3D Studio</a></li><li><a href="../../index.html">Full product library</a></li></ul>{f'<p class="sc-mk-more"><a class="textlink" href="../../../manufacturers/{slug}/index.html">About {esc(title)} at Cal Ergonomics →</a></p>' if maker else ''}
     </section>
   </main>
-''' + foot(3, '<script src="../../sections.js?v=9" defer></script>')
+''' + foot(3, '<script src="../../sections.js?v=10" defer></script>')
 
 
 def index_page(by, media_list, head, foot, esc, srcset, mk_by=None):

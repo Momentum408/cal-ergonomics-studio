@@ -55,7 +55,7 @@
     q('[data-sc-link]').href = `../../${d.id}/index.html`;
     const add = q('[data-sc-add]');
     add.dataset.scAdd = d.id;
-    add.textContent = window.calBoard?.has?.(d.id) ? 'On your project board' : 'Save to project board';
+    add.textContent = window.calBoard?.has?.(d.id) ? 'On your board' : 'Save to board';
     root.querySelectorAll('[data-sc-step]').forEach(b => { const end = +b.dataset.scStep < 0 ? i === 0 : i === n - 1; b.setAttribute('aria-disabled', String(end)); });
     q('[data-sc-count]').textContent = maker ? `${i + 1} / ${n}` : `${i + 1} of ${n}`;
     const jp = q('[data-sc-jump]'); if (jp && document.activeElement !== jp) jp.value = String(i);
