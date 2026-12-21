@@ -20,7 +20,7 @@ const products = {
   'lorien': {maker:'OM Seating', name:'Lórien®', kind:'Conference seating', img:img('lorien'), url:om('lorien'), cat:'catalogue/index.html#lorien/inspect', cutout:true,
     text:'A refined mesh task chair with an airy profile. Polished aluminum base option for boardroom installs.'},
   'truly': {maker:'OM Seating', name:'Truly.®', kind:'Task seating', img:img('truly'), url:om('truly'), cat:'catalogue/index.html#truly/inspect', cutout:true,
-    text:'The flagship task chair: six polyback colors, four controls, three seat sizes.'},
+    text:'The flagship task chair: six polyback colors, four controls, three seat sizes.', use:'Open-plan and private-office workstations', when:'People sit for long stretches and need full adjustment'},
   'om5-active': {maker:'OM Seating', name:'OM5 Active®', kind:'Active-learning seating', img:img('om5-active'), url:om('om5-active'), cat:'catalogue/index.html#om5active/inspect', cutout:true,
     text:'Active-learning seating for rooms that change layout often. Confirm nesting and stacking options for your configuration with your rep.', use:'Active-learning classrooms', when:'Rooms change between lecture and group work'},
   'affirm': {maker:'OM Seating', name:'Affirm', kind:'General task seating', img:img('affirm'), url:om('affirm'), cutout:true,
@@ -128,7 +128,7 @@ const products = {
     text:'Donor and honoree displays in wood, metal and glass.'},
   // Sunline
   'sun-signature': {maker:'Sunline', name:'Sunline Signature', kind:'Panel systems', img:img('sun-signature'), url:maker('sunline'),
-    text:'Tool-free sliding panel workstations, 41″ to 82.5″, with a lifetime parts-and-labor warranty.'},
+    text:'Tool-free sliding panel workstations, 41″ to 82.5″, with a lifetime parts-and-labor warranty.', use:'Open-plan workstations and cubicles', when:'Teams need panel privacy that can be reconfigured'},
   'sun-booth': {maker:'Sunline', name:'Sunline Serenity', kind:'Privacy booths', img:img('sun-booth'), url:maker('sunline'), cat:'catalogue/index.html?category=booths',
     text:'Soundproof single and multi-person booths, including a lactation station configuration.', use:'Private calls, consults and lactation rooms', when:'A quiet room without construction'},
   'sun-glass': {maker:'Sunline', name:'Sunline Synergy', kind:'Glass walls', img:img('sun-glass'), url:maker('sunline'),
@@ -243,6 +243,21 @@ const spaces = {
   },
   // Spaces below have products and copy but no scene yet. The pipeline
   // (docs/SPACE-PIPELINE.md, step 2) produces their photo, film and hotspots.
+  corporate: {
+    name:'Corporate & Technology', short:'office', source:`${SITE}/corporate/`, revised:'2026-12-21', code:'CT',
+    image:'../office-surface/office.webp?v=acoustic', alt:'A furnished tech office with lounge seating, a round table, panel cubicles, teal Truly chairs, two privacy booths and a felt acoustic ceiling.',
+    headline:'Comfort, engineered for <em>performance.</em>',
+    blurb:'Task seating, workstations, booths, lounge and acoustics for technology offices.',
+    drawerNote:'The office is illustrative and shows typical applications. The products listed are real options; confirm models, finishes and lead times with your Cal Ergonomics rep.',
+    groups:[
+      {zone:'Open office', label:'Task chairs', maker:'OM Seating', products:['truly'], related:{title:'Other task seating', products:['om5-evolved']}},
+      {zone:'Open office', label:'Cubicles & workstations', maker:'Sunline', products:['sun-signature'], related:{title:'Coordinate with', products:['mw-desk']}},
+      {zone:'Focus & meeting', label:'Privacy booths', maker:'Sunline', products:['sun-booth'], related:{title:'Glass enclosures', products:['sun-glass']}},
+      {zone:'Lounge & social', label:'Lounge seating', maker:'Flexxform', products:['ff-lounge'], related:{title:'Related lounge pieces', products:['ff-modular','ff-ottomans']}},
+      {zone:'Lounge & social', label:'Tables', maker:'Simii', products:['si-cafe'], related:{title:'Lounge tables', products:['ff-tables']}},
+      {zone:'Acoustics', label:'Ceiling baffles, cloud & wall panels', maker:'MergeWorks', products:['mw-baffles','mw-wall']}
+    ]
+  },
   esd: {
     name:'Electronics & ESD', short:'ESD lab', source:`${SITE}/esd/`, scene:'labs',
     headline:'Protect what you can’t <em>see.</em>',

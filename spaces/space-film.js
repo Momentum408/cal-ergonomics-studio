@@ -39,6 +39,7 @@
   const lerp = (a, b, t) => a + (b - a) * t;
 
   function activate() {
+    shown = null;
     const slug = chapter.dataset.activeSpace;
     space = slug !== 'corporate' && spaces[slug] && spaces[slug].film ? spaces[slug] : null;
     chapter.toggleAttribute('data-space-film', !!space && !reduced.matches);
@@ -94,7 +95,15 @@
   function draw() {
     raf = 0;
     if (!space) return;
-    const p = progress();
+    // Ease toward the scroll position so a wheel notch or a fast flick
+    // becomes a short glide through the film instead of a jump cut.
+    const target = progress(), now = performance.now();
+    const dt = Math.min(.1, (now - (lastDraw || now)) / 1000);
+    lastDraw = now;
+    if (shown === null || Math.abs(target - shown) < .0006 || reduced.matches) shown = target;
+    else shown += (target - shown) * (1 - Math.exp(-dt / .12));
+    if (shown !== target) schedule();
+    const p = shown;
     const {cam, beat} = camera(p);
     const box = hero.getBoundingClientRect();
     const dpr = Math.min(2, devicePixelRatio || 1);
@@ -178,6 +187,7 @@
       ctx.restore();
     }
   }
+  let shown = null, lastDraw = 0;
   function schedule() { if (!raf) raf = requestAnimationFrame(draw); }
 
   // A caption's link jumps to the room below and lights the piece it names.
