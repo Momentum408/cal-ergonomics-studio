@@ -1190,8 +1190,18 @@ def tidy_dim(v):
     if re.fullmatch(r'(?i)n/?a|-|—', v):
         return ''
     v = re.sub(r'(?i)\s*\((seat)\)$', '', v) if v.count('(') == 1 else v
-    v = re.sub(r'(\d+(?:\.\d+)?)″\s*[–-]\s*(\d+(?:\.\d+)?)″', r'\1–\2″', v)
+    v = re.sub(r'(\d)\s*(?:”|"|″)+', r'\1″', v)
+    v = re.sub(r'(\d+(?:\.\d+)?)″?\s*[–-]\s*(\d+(?:\.\d+)?)″', r'\1–\2″', v)
+    v = re.sub(r'″\(', '″ (', v)
     return v
+
+
+def cond_dim(v):
+    """'27″ (w/ GSP) 28″ (w/ Turn-lock)' -> [('GSP', '27″'), ('Turn-lock', '28″')], else None."""
+    parts = re.findall(r'\s*([^()]+?)\s*\(w/\s*([^)]+?)\s*\)', v or '')
+    if len(parts) < 2 or re.sub(r'\s', '', ''.join(f'{x}(w/{o})' for x, o in parts)) != re.sub(r'\s', '', v):
+        return None
+    return [(o, x) for x, o in parts]
 
 
 def first_model_label(f):
@@ -1199,6 +1209,13 @@ def first_model_label(f):
     if len(ms) < 2:
         return ''
     return om_name(ms[0]) if ms[0].get('code') else ms[0].get('name', '')
+
+
+def cmp_cell(v):
+    c = cond_dim(v)
+    if c:
+        return '<td>' + '<br>'.join(f'<span data-dim="{esc(x)}">{esc(x)}</span> <small>{esc(o)}</small>' for o, x in c) + '</td>'
+    return f'<td data-dim="{esc(v)}">{esc(v or "–")}</td>'
 
 
 def om_title(m, shared=(), grouped=False):
@@ -1232,7 +1249,7 @@ def om_models(f):
     _g = {}
     for m in f['models']:
         _g.setdefault(m['group'], []).append(m)
-    grouped = len(_g) > 1 and any(len(v) > 1 for v in _g.values()) and len(set(_codes)) == len(_codes)
+    grouped = len(_g) > 1 and all(len(v) > 1 for v in _g.values()) and len(set(_codes)) == len(_codes)
     shared = {c for c in _codes if _codes.count(c) > 1}
     ip = os.path.join(ROOT, 'products', f['id'], '3d', 'index.json')
     dp = os.path.join(ROOT, 'products', f['id'], 'dims', 'index.json')
@@ -1249,7 +1266,7 @@ def om_models(f):
             _dl = [(a, tidy_dim(b)) for a, b in m['dims'] if tidy_dim(b)]
             _dd = {a.lower(): b for a, b in _dl}
             if any(k in _dd for k in ('overall width', 'overall height', 'seat height')):
-                cmp_rows.append(f'<tr><th scope="row">{esc(om_name(m))}</th>' + ''.join(f'<td data-dim="{esc(_dd.get(k, ""))}">{esc(_dd.get(k, "–"))}</td>' for k in ('overall width', 'overall depth', 'overall height', 'seat height')) + '</tr>')
+                cmp_rows.append(f'<tr><th scope="row">{esc(om_name(m))}</th>' + ''.join(cmp_cell(_dd.get(k, '')) for k in ('overall width', 'overall depth', 'overall height', 'seat height')) + '</tr>')
             dl = [(a, tidy_dim(b)) for a, b in m['dims'] if a.lower() not in ('carton weight', 'fedex weight', 'warranty') and tidy_dim(b)]
             dd = {a.lower(): b for a, b in dl}
             key = []
@@ -1264,12 +1281,30 @@ def om_models(f):
             rest = [(DIM_LABEL.get(a.lower(), a), b) for a, b in dl if a.lower() not in used]
             row = lambda a, b: f'<div><dt>{"<span aria-hidden=" + chr(34) + "true" + chr(34) + ">W × D × H</span><span class=" + chr(34) + "vh" + chr(34) + ">Width × depth × height</span>" if a == "W × D × H" else esc(a)}</dt><dd data-dim="{esc(b)}">{esc(b)}</dd></div>'
             dims = ''.join(row(a, b) for a, b in key)
+            _cd = [(lab, cond_dim(dd.get(k, ''))) for lab, k in (('Width', 'overall width'), ('Depth', 'overall depth'), ('Height', 'overall height'), ('Seat height', 'seat height'))]
+            if any(c for _, c in _cd):
+                _opts = []
+                for _, c in _cd:
+                    for o, _x in (c or []):
+                        if o not in _opts:
+                            _opts.append(o)
+                _rows = ''
+                for lab, c in _cd:
+                    if not c and not dd.get(dict(Width='overall width', Depth='overall depth', Height='overall height').get(lab, 'seat height')):
+                        continue
+                    cm = dict(c) if c else {}
+                    plain = dd.get(dict(Width='overall width', Depth='overall depth', Height='overall height').get(lab, 'seat height'), '')
+                    _rows += f'<tr><th scope="row">{lab}</th>' + ''.join(f'<td data-dim="{esc(cm.get(o, plain))}">{esc(cm.get(o, plain))}</td>' for o in _opts) + '</tr>'
+                dims = ''
+                key_tbl = f'<table class="cdims"><caption class="vh">{esc(m["code"])} dimensions by base option</caption><thead><tr><th scope="col"><span class="vh">Dimension</span></th>' + ''.join(f'<th scope="col">With {esc(o)}</th>' for o in _opts) + f'</tr></thead><tbody>{_rows}</tbody></table>'
+            else:
+                key_tbl = ''
             _files = (f'<button class="textlink" type="button" data-dims="dims/{esc(gd[m["code"]]["file"])}" data-code="{esc(m["code"])}">Dimension drawing<span class="vh"> for {esc(m["code"])}</span></button>' if m['code'] in gd else '') + (f'<button class="textlink" type="button" data-3d data-code="{esc(m["code"])}">View in 3D<span class="vh">: {esc(m["code"])}</span></button>' if m['code'] in g3 else '')
             _lab = 'Specs &amp; files' if _files and rest else ('Files' if _files else 'Specs')
             more_dims = f'<details class="mdesc"><summary>{_lab}<span class="vh"> for {esc(m["code"])}</span></summary>{f"<dl class={chr(34)}dims{chr(34)}>" + "".join(row(a, b) for a, b in rest) + "</dl>" if rest else ""}{f"<p class={chr(34)}model-files{chr(34)}>{_files}</p>" if _files else ""}</details>' if (rest or _files) else ''
             items.append(f'''<li class="model" id="m-{esc(slug(m['code']))}">
           <div class="model-img">{img_tag(m['img'], f"{f['maker']} {f['name']} {m['code']}", 'm-img', '(max-width:700px) 40vw, 14rem')}</div>
-          <div class="model-text"><h3 class="model-name">{om_title(m, shared, grouped)}</h3><dl class="dims">{dims}</dl>{more_dims}
+          <div class="model-text"><h3 class="model-name">{om_title(m, shared, grouped)}</h3>{f'<dl class="dims">{dims}</dl>' if dims else key_tbl}{more_dims}
           <p class="model-links"><button class="btn small ghost" type="button" data-pick="{esc(m['code'])}" aria-label="Select &amp; configure {esc(om_name(m))}">Select &amp; configure</button><span class="sel-state" aria-hidden="true">✓ Selected</span></p></div></li>''')
         tabs.append(f'<h3>{esc(re.sub(r"(?i)\b(mid|high|low)back\b", lambda x: x.group(1).capitalize() + "-back", g))} <span class="count">({len(ms)})</span></h3><ul class="models">{"".join(items)}</ul>')
     first = f['models'][0]
@@ -1282,7 +1317,7 @@ def om_models(f):
       <div class="block-head"><h2 id="models-title">Models &amp; specs <span class="count">({len(f['models'])})</span></h2>
       <div class="units" role="group" aria-label="Units"><button type="button" aria-pressed="true" data-unit="in">in</button><button type="button" aria-pressed="false" data-unit="cm">cm</button></div></div>
       {f'<details class="fold cmp-specs"><summary>Compare specs</summary><div class="cmp-wrap"><table class="cmp-table"><caption class="vh">{esc(f["name"])} model dimensions</caption><thead><tr><th scope="col">Model</th><th scope="col">Width</th><th scope="col">Depth</th><th scope="col">Height</th><th scope="col">Seat height</th></tr></thead><tbody>{"".join(cmp_rows)}</tbody></table></div></details>' if len(cmp_rows) > 2 else ''}
-      {''.join(tabs) if len(groups) > 1 and any(len(v) > 1 for v in groups.values()) else '<ul class="models">' + ''.join(t.split('<ul class="models">', 1)[1].rsplit('</ul>', 1)[0] for t in tabs) + '</ul>'}
+      {''.join(tabs) if grouped else '<ul class="models">' + ''.join(t.split('<ul class="models">', 1)[1].rsplit('</ul>', 1)[0] for t in tabs) + '</ul>'}
       {fabrics}
     </section>
     <section class="block builder" id="builder" aria-labelledby="builder-title">
@@ -1436,7 +1471,7 @@ def card(f, prefix, h='h3', maker=True, cat=True):
     if cat and cat.lower() in f['name'].lower():
         cat = ''
     meta = ' · '.join(x.replace(' models', '\u00a0models').replace(' colors', '\u00a0colors') for x in (cat, meta) if x)
-    return f'''<li class="card" data-id="{esc(f['id'])}"><a href="{prefix}{esc(f['id'])}/index.html">
+    return f'''<li class="card" data-id="{esc(f['id'])}" data-cat="{esc(f['cat'])}"><a href="{prefix}{esc(f['id'])}/index.html">
       <div class="card-media">{im}</div>
       {f'<p class="card-maker">{esc(f["maker"])}</p>' if maker else ''}<{h} class="card-name">{tm(f['name'])}</{h}>{f'<p class="card-meta">{esc(meta)}</p>' if meta else ''}</a></li>'''
 
@@ -1619,6 +1654,18 @@ def makers_page(fams):
 ''' + foot(1)
 
 
+MK_FILTER_JS = '''  <script>
+(() => {
+  const pills = [...document.querySelectorAll('[data-mk-cat]')], cards = [...document.querySelectorAll('[data-mk-grid] > li')];
+  const set = c => { pills.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mkCat === c))); cards.forEach(li => { li.hidden = !!c && li.dataset.cat !== c; });
+    const u = new URL(location.href); c ? u.searchParams.set('c', c) : u.searchParams.delete('c'); history.replaceState(null, '', u); };
+  pills.forEach(b => b.addEventListener('click', () => set(b.dataset.mkCat)));
+  const c0 = new URLSearchParams(location.search).get('c'); if (c0 && pills.some(b => b.dataset.mkCat === c0)) set(c0);
+})();
+  </script>
+'''
+
+
 def maker_page(mk, fams):
     m = MAKERS[mk]
     fs = [f for f in fams if f['makerSlug'] == mk]
@@ -1626,17 +1673,25 @@ def maker_page(mk, fams):
     gcls = ' g3' if len(fs) in (3, 5, 6, 9) else ''
     nm = sum(len(f['models']) for f in fs)
     docs = sum(len(f['downloads']) for f in fs)
+    cats = {}
+    for f in fs:
+        cats[f['cat']] = cats.get(f['cat'], 0) + 1
+    pills = ''
+    if len(cats) > 1 and len(fs) >= 5:
+        pills = ('<nav class="mk-cats" aria-label="Filter by category"><button type="button" data-mk-cat="" aria-pressed="true">All <span>' + str(len(fs)) + '</span></button>'
+                 + ''.join(f'<button type="button" data-mk-cat="{esc(c)}" aria-pressed="false">{esc(c)} <span>{n}</span></button>' for c, n in cats.items()) + '</nav>')
     return head(f'{m["name"]} · Manufacturers · Cal Ergonomics', m['blurb'], 2) + f'''  <main id="main" class="lib">
     {crumbs([("Manufacturers", "../index.html"), (m["name"], None)])}
     <section class="lib-head" aria-labelledby="mk-title">
       <div class="mk-id"><h1 id="mk-title">{esc(m["name"])}</h1>
       <p class="mk-sub">{esc(MAKER_SHORT.get(mk, m["kind"]))}</p>
       <p class="lib-meta mk-meta">{plural(len(fs), "family", "families")}{f" · {plural(nm, 'model')}" if nm else ""}{" · Northern California &amp; Nevada" if m['cal'] in TERRITORY else ""}</p></div>
-      <p class="hero-actions"><a class="btn" href="mailto:support@omcal.com?subject={esc("Project inquiry: " + m["name"])}" aria-label="Contact a rep about {esc(m["name"])}">Contact a rep</a><a class="btn ghost" href="../../products/sections/{mk}/index.html">Scroll catalog</a>{'<a class="btn ghost" href="../../catalogue/index.html">3D Studio</a>' if mk == 'om-seating' else ''}<a class="textlink" href="{esc(m["site"])}" rel="noopener" target="_blank">Manufacturer website ↗</a></p>
+      <p class="hero-actions"><a class="btn" href="mailto:support@omcal.com?subject={esc("Project inquiry: " + m["name"])}" aria-label="Contact a rep about {esc(m["name"])}">Contact a rep</a><a class="btn ghost" href="../../products/sections/{mk}/index.html">Scroll catalog</a>{'<a class="btn ghost" href="../../catalogue/index.html">3D Studio</a>' if mk == 'om-seating' else ''}{f'<a class="btn ghost" href="../../resources/index.html?m={mk}">Files &amp; specs · {docs}</a>' if docs else ''}<a class="textlink" href="{esc(m["site"])}" rel="noopener" target="_blank">Manufacturer website ↗</a></p>
     </section>
-    <ul class="grid lib-grid{gcls}">{cards}</ul>
+    {pills}
+    <ul class="grid lib-grid{gcls}" data-mk-grid>{cards}</ul>
   </main>
-''' + foot(2)
+''' + foot(2, MK_FILTER_JS if pills else '')
 
 
 if __name__ == '__main__':

@@ -965,3 +965,23 @@ main.lib,main.sc-ix{padding-bottom:2.5rem!important}
 .rs-quick button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .rs-quick button[aria-pressed=true] span{color:#e4e9e2}
 @media (max-width:520px){.rs-filters{grid-template-columns:1fr}.rs-quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-1rem;padding-inline:1rem}.rs-quick button{flex:none}}
+/* conditional dimensions (e.g. stool base options) */
+.cdims{border-collapse:collapse;width:100%;font-size:.86rem;margin:.2rem 0 .5rem}
+.cdims th,.cdims td{padding:.28rem .4rem;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.cdims thead th{font-size:.74rem;color:var(--sage);font-weight:600}
+.cdims tbody th{color:var(--muted,#5b6660)}
+.cmp-table small{color:var(--sage);font-size:.75em}
+.cdims td{white-space:nowrap}.cdims tbody th{line-height:1.2}
+/* spaces index: browse links */
+.sector-list article{grid-template-columns:1.1fr 1.4fr auto auto}
+article > a + .sp-browse{margin-left:1.4rem}
+@media (max-width:760px){article > a + .sp-browse,.sector-list .sp-browse{display:table;margin:.6rem auto 0 0;justify-self:start}.sector-list article > a:not(.sp-browse){display:table;margin:.6rem auto 0 0}}
+/* manufacturer page category filter */
+.mk-cats{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.2rem}
+.mk-cats button{font:500 .86rem/1 inherit;font-family:inherit;padding:.55rem .85rem;border:1px solid var(--line);border-radius:99px;background:#fff;color:inherit;cursor:pointer;min-height:2.4rem}
+.mk-cats button span{color:var(--sage);margin-left:.2rem}
+.mk-cats button[aria-pressed="true"]{background:var(--ink,#1c3a2e);border-color:var(--ink,#1c3a2e);color:#fff}
+.mk-cats button[aria-pressed="true"] span{color:#cfe0d6}
+.mk-cats button:focus-visible{outline:2px solid var(--ink,#1c3a2e);outline-offset:2px}
+@media (max-width:520px){.mk-cats{flex-wrap:nowrap;overflow-x:auto;margin-inline:-1rem;padding:0 1rem .2rem;scrollbar-width:none}.mk-cats button{flex:none}}
+.hero-actions .btn .count{font:inherit;color:inherit;opacity:.7;margin-left:.3rem;line-height:inherit;vertical-align:baseline}
