@@ -9,7 +9,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2319392d'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%23f8f7f1'%3EC%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="../../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../products/bundle.css?v=566e5526">
+  <link rel="stylesheet" href="../../products/bundle.css?v=b5dabb79">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -129,6 +129,11 @@
     <button class="btn" type="button" data-add="erfi-connect">Add to board</button>
     <a class="btn ghost" href="mailto:support@omcal.com?subject=Quote request: Erfi elneos connect" data-quote>Quote</a>
   </div>
+  <dialog class="dimsbox" data-dims-dialog aria-labelledby="dims-title">
+    <div class="lb-top"><p id="dims-title" data-dims-title>Dimensions</p><button type="button" class="lb-zoom" data-print-dims>Print</button><button type="button" class="lb-close" data-dims-close>Close</button></div>
+    <div class="dims-frame" data-dims-frame></div>
+    <p class="lb-caption">Outline drawn from OM’s CAD file for the base model; the numbers are OM’s published dimensions. Arms and options change the width.</p>
+  </dialog>
   <dialog class="lightbox" data-lightbox-dialog aria-label="elneos connect photos">
     <div class="lb-top"><p data-lb-count></p><button type="button" class="lb-zoom" data-lb-zoom aria-pressed="false">Zoom</button><button type="button" class="lb-close" data-lb-close>Close</button></div>
     <div class="lb-frame" data-lb-frame><img data-lb-img alt=""></div>
@@ -137,8 +142,9 @@
   </dialog>
   <dialog class="viewer3d" data-3d-dialog aria-label="elneos connect in 3D">
     <div class="lb-top"><p>elneos connect in 3D · drag to turn, scroll or pinch to zoom</p><button type="button" class="lb-close" data-3d-close>Close</button></div>
+    <div class="v3d-bar"><label>Model <select data-3d-select></select></label><p class="fine" data-3d-note></p></div>
     <div class="v3d-frame" data-3d-frame></div>
-    <p class="lb-caption">Cal’s 3D model, built from Erfi’s product photos and dimensions. On a phone, use “View in your space” to place it in the room.</p>
+    <p class="lb-caption">Geometry from Erfi’s own 3D CAD file for each model. Upholstery is shown in a neutral dark finish and some files show the model without arms; colors, fabrics and arms are chosen in the spec. On a phone, “View in your space” places it in the room at full size.</p>
   </dialog>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProductGroup", "name": "elneos connect", "brand": {"@type": "Brand", "name": "Erfi"}, "description": "Height-adjustable, ESD-capable, IoT-ready — the most specified erfi system for electronics labs, industrial environments, and advanced R&D applications.", "url": "https://momentum408.github.io/cal-ergonomics-studio/products/erfi-connect/", "image": "https://momentum408.github.io/cal-ergonomics-studio/products/media/erfi-elneos-connect/seamless-as-one-piece-the-zero-joint-1.webp"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I buy elneos connect?", "acceptedAnswer": {"@type": "Answer", "text": "Cal Ergonomics is Erfi’s manufacturer’s representative. Add it to your project board or send a quote request, and Cal prices it through your dealer with project discounts, freight and installation."}}, {"@type": "Question", "name": "Where are the CAD and spec files?", "acceptedAnswer": {"@type": "Answer", "text": "They were not found on Erfi’s public pages for this family. Ask Cal and we request them from the factory."}}, {"@type": "Question", "name": "Can I see finishes and samples?", "acceptedAnswer": {"@type": "Answer", "text": "Ask Cal for samples. Published finishes and colors are listed on this page where the manufacturer shows them."}}, {"@type": "Question", "name": "Can I see it in person?", "acceptedAnswer": {"@type": "Answer", "text": "Visit the Cal showroom in Cupertino, Monday to Friday, 9 am to 5 pm. Ask before you come and we tell you which pieces are on the floor or arrange a sample."}}, {"@type": "Question", "name": "How long is the lead time?", "acceptedAnswer": {"@type": "Answer", "text": "Lead times change with Erfi’s production schedule, finish and quantity. Cal confirms the current lead time with the factory when we quote."}}]}</script>
@@ -155,6 +161,6 @@
   <script src="../../spaces/space-data.js?v=c3" defer></script>
   <script src="../../products/catalog-data.js?v=1" defer></script>
   <script src="../../spaces/project-board.js?v=r8" defer></script>
-  <script src="../product.js?v=3" defer></script>
+  <script src="../product.js?v=5" defer></script>
 </body>
 </html>

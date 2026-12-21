@@ -1,0 +1,18 @@
+{
+ "OM5": {
+  "file": "OM5.svg",
+  "cad": "OM5-No-Uph"
+ },
+ "OM5-EX": {
+  "file": "OM5-EX.svg",
+  "cad": "OM5-EX"
+ },
+ "OM5-MH": {
+  "file": "OM5-MH.svg",
+  "cad": "OM5-MH"
+ },
+ "OM5-TS": {
+  "file": "OM5-TS.svg",
+  "cad": "OM5-TS-GSP"
+ }
+}

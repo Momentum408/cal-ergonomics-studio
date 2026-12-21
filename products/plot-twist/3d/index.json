@@ -1,0 +1,66 @@
+{
+ "PLT": [
+  {
+   "file": "PLT-NR-CAS.glb",
+   "cad": "PLT-NR-CAS"
+  },
+  {
+   "file": "PLT-NR-GLD.glb",
+   "cad": "PLT-NR-GLD"
+  },
+  {
+   "file": "PLT-ROPE-CAS.glb",
+   "cad": "PLT-ROPE-CAS"
+  },
+  {
+   "file": "PLT-ROPE-GLD.glb",
+   "cad": "PLT-ROPE-GLD"
+  }
+ ],
+ "PLT-T": [
+  {
+   "file": "PLT-T-REC-CAS.glb",
+   "cad": "PLT-T-REC-CAS"
+  },
+  {
+   "file": "PLT-T-REC-GLD.glb",
+   "cad": "PLT-T-REC-GLD"
+  },
+  {
+   "file": "PLT-T-RND-CAS.glb",
+   "cad": "PLT-T-RND-CAS"
+  },
+  {
+   "file": "PLT-T-RND-GLD.glb",
+   "cad": "PLT-T-RND-GLD"
+  }
+ ],
+ "PLT-B": [
+  {
+   "file": "PLT-B-CAS.glb",
+   "cad": "PLT-B-CAS"
+  },
+  {
+   "file": "PLT-B-GLD.glb",
+   "cad": "PLT-B-GLD"
+  }
+ ],
+ "PLT-BT": [
+  {
+   "file": "PLT-BT-REC-CAS.glb",
+   "cad": "PLT-BT-REC-CAS"
+  },
+  {
+   "file": "PLT-BT-REC-GLD.glb",
+   "cad": "PLT-BT-REC-GLD"
+  },
+  {
+   "file": "PLT-BT-RND-CAS.glb",
+   "cad": "PLT-BT-RND-CAS"
+  },
+  {
+   "file": "PLT-BT-RND-GLD.glb",
+   "cad": "PLT-BT-RND-GLD"
+  }
+ ]
+}

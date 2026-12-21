@@ -182,22 +182,50 @@
     });
   }
 
-  // 3D: model-viewer is loaded only when someone asks for it
+  // 3D: model-viewer is loaded only when someone asks for it; geometry comes from the maker's CAD per model
   const v3d = document.querySelector('[data-3d-dialog]');
+  const sel3d = v3d?.querySelector('[data-3d-select]');
   let mvLoading = null;
+  function load3d(src) {
+    const frame = v3d.querySelector('[data-3d-frame]');
+    let mv = frame.querySelector('model-viewer');
+    if (!mv) {
+      frame.innerHTML = `<model-viewer alt="${document.querySelector('h1')?.textContent || ''} 3D model" camera-controls touch-action="pan-y" shadow-intensity="0.9" shadow-softness="0.8" exposure="1.05" environment-image="neutral" camera-orbit="-30deg 78deg auto" interaction-prompt="auto" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed"${reduce ? '' : ' auto-rotate auto-rotate-delay="2500" rotation-per-second="18deg"'}><button slot="ar-button" class="btn ar-btn">View in your space</button><div slot="progress-bar" class="v3d-progress"></div></model-viewer><p class="v3d-loading">Loading the 3D model…</p>`;
+      mv = frame.querySelector('model-viewer');
+      mv.addEventListener('load', () => frame.querySelector('.v3d-loading')?.setAttribute('hidden', ''));
+      mv.addEventListener('error', () => { const l = frame.querySelector('.v3d-loading'); if (l) { l.hidden = false; l.textContent = 'This 3D model could not load.'; } });
+      self.ModelViewerElement = Object.assign(self.ModelViewerElement || {}, {meshoptDecoderLocation: '../vendor/meshopt-ready.js'});
+      mvLoading = mvLoading || new Promise((res, rej) => { const sc = document.createElement('script'); sc.type = 'module'; sc.src = '../vendor/model-viewer.min.js'; sc.onload = res; sc.onerror = rej; document.head.append(sc); });
+      mvLoading.catch(() => { frame.innerHTML = '<p class="v3d-loading">The 3D viewer could not load on this connection.</p>'; });
+    }
+    frame.querySelector('.v3d-loading')?.removeAttribute('hidden');
+    mv.src = src;
+  }
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-3d]');
-    if (!b || !v3d) return;
-    const frame = v3d.querySelector('[data-3d-frame]');
-    if (!frame.firstElementChild) {
-      frame.innerHTML = `<model-viewer src="${b.dataset['3d']}" alt="${b.dataset.name} 3D model" camera-controls touch-action="pan-y" shadow-intensity="0.8" exposure="1" environment-image="neutral" interaction-prompt="auto" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed"${reduce ? '' : ' auto-rotate auto-rotate-delay="1500"'}><button slot="ar-button" class="btn ar-btn">View in your space</button><div slot="progress-bar" class="v3d-progress"></div></model-viewer><p class="v3d-loading">Loading the 3D model…</p>`;
-      mvLoading = mvLoading || new Promise((res, rej) => { const s = document.createElement('script'); s.type = 'module'; s.src = '../vendor/model-viewer.min.js'; s.onload = res; s.onerror = rej; document.head.append(s); });
-      mvLoading.then(() => frame.querySelector('model-viewer').addEventListener('load', () => frame.querySelector('.v3d-loading')?.remove(), {once: true}),
-        () => { frame.innerHTML = '<p class="v3d-loading">The 3D viewer could not load on this connection.</p>'; });
-    }
+    if (!b || !v3d || !sel3d) return;
+    const chip = b.dataset.code || document.querySelector('[data-model-chip][aria-pressed=true]')?.dataset.modelChip;
+    const opt = [...sel3d.options].find(o => o.dataset.code === chip) || sel3d.options[0];
+    sel3d.value = opt.value;
     v3d.showModal();
+    load3d(opt.value);
   });
+  sel3d?.addEventListener('change', () => load3d(sel3d.value));
   v3d?.querySelector('[data-3d-close]').addEventListener('click', () => v3d.close());
+
+  // dimension drawings (inline SVG so the page fonts apply)
+  const dd = document.querySelector('[data-dims-dialog]');
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-dims]');
+    if (!b || !dd) return;
+    const frame = dd.querySelector('[data-dims-frame]');
+    dd.querySelector('[data-dims-title]').textContent = `${b.dataset.code} dimensions`;
+    frame.innerHTML = '<p class="v3d-loading">Loading the drawing…</p>';
+    dd.showModal();
+    fetch(b.dataset.dims).then(r => r.ok ? r.text() : Promise.reject()).then(t => { frame.innerHTML = t; }, () => { frame.innerHTML = '<p class="v3d-loading">The drawing could not load.</p>'; });
+  });
+  dd?.querySelector('[data-dims-close]').addEventListener('click', () => dd.close());
+  dd?.querySelector('[data-print-dims]').addEventListener('click', () => { document.body.dataset.printingDims = ''; window.print(); delete document.body.dataset.printingDims; });
 
   // sticky bar once the hero is out of view
   const sticky = document.querySelector('[data-sticky]'), hero = document.querySelector('[data-hero]');

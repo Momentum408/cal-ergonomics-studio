@@ -706,7 +706,10 @@ def thumb_btn(m, i, group, alt_base):
 def stage_html(f):
     prod, setting = media_list(f)
     main = (prod or setting or [None])[0]
-    glb = GLB.get(f['id'])
+    glb = None
+    ip = os.path.join(ROOT, 'products', f['id'], '3d', 'index.json')
+    if os.path.exists(ip):
+        glb = load(ip)
     if not main:
         return f'<div class="stage empty">{img_tag(None, f["maker"] + " " + f["name"])}</div>', 0, 0, glb
     alt = f'{f["maker"]} {f["name"]}'
@@ -720,7 +723,7 @@ def stage_html(f):
     first_group = 'product' if prod else 'setting'
     three = ''
     if glb:
-        three = f'<button type="button" class="stage-3d" data-3d="../../catalogue/Catalogue/tours/{glb}" data-name="{esc(alt)}"><span aria-hidden="true">⟲</span> View in 3D</button>'
+        three = f'<button type="button" class="stage-3d" data-3d data-name="{esc(alt)}"><span aria-hidden="true">⟲</span> View in 3D</button>'
     elif f['id'] == 'truly':
         three = '<a class="stage-3d" href="../../catalogue/index.html#truly/inspect"><span aria-hidden="true">⟲</span> Configure in 3D</a>'
     return f'''<div class="stage" data-stage data-group="{first_group}">
@@ -736,6 +739,17 @@ def stage_html(f):
         {f'<div class="stage-tabs" role="tablist" aria-label="Photo sets">{"".join(tabs)}</div>' if len(tabs) > 1 else ''}
         <ul class="thumbs" data-thumbs aria-label="Photos">{thumbs_p}{thumbs_s}</ul>
       </div>''', len(prod), len(setting), glb
+
+
+def v3d_options(glb):
+    if not glb:
+        return ''
+    out = []
+    for code, items in glb.items():
+        for it in items:
+            lab = code if it['cad'].replace('_', '-').upper() == code.upper().replace('_', '-') else f'{code} · OM CAD {it["cad"]}'
+            out.append(f'<option value="3d/{esc(it["file"])}" data-code="{esc(code)}">{esc(lab)}</option>')
+    return ''.join(out)
 
 
 def model_chips(f):
@@ -902,24 +916,34 @@ def family_page(f, fams):
     <button class="btn" type="button" data-add="{esc(f["id"])}">Add to board</button>
     <a class="btn ghost" href="mailto:support@omcal.com?subject={esc('Quote request: ' + f['maker'] + ' ' + f['name'])}" data-quote>Quote</a>
   </div>
+  <dialog class="dimsbox" data-dims-dialog aria-labelledby="dims-title">
+    <div class="lb-top"><p id="dims-title" data-dims-title>Dimensions</p><button type="button" class="lb-zoom" data-print-dims>Print</button><button type="button" class="lb-close" data-dims-close>Close</button></div>
+    <div class="dims-frame" data-dims-frame></div>
+    <p class="lb-caption">Outline drawn from OM’s CAD file for the base model; the numbers are OM’s published dimensions. Arms and options change the width.</p>
+  </dialog>
   <dialog class="lightbox" data-lightbox-dialog aria-label="{esc(f['name'])} photos">
     <div class="lb-top"><p data-lb-count></p><button type="button" class="lb-zoom" data-lb-zoom aria-pressed="false">Zoom</button><button type="button" class="lb-close" data-lb-close>Close</button></div>
     <div class="lb-frame" data-lb-frame><img data-lb-img alt=""></div>
     <p class="lb-caption" data-lb-caption></p>
     <button type="button" class="lb-nav prev" data-lb-prev aria-label="Previous photo">‹</button><button type="button" class="lb-nav next" data-lb-next aria-label="Next photo">›</button>
   </dialog>
-  <dialog class="viewer3d" data-3d-dialog aria-label="{esc(f['name'])} in 3D">
+  {'' if not glb else ''}<dialog class="viewer3d" data-3d-dialog aria-label="{esc(f['name'])} in 3D">
     <div class="lb-top"><p>{esc(f['name'])} in 3D · drag to turn, scroll or pinch to zoom</p><button type="button" class="lb-close" data-3d-close>Close</button></div>
+    <div class="v3d-bar"><label>Model <select data-3d-select>{v3d_options(glb)}</select></label><p class="fine" data-3d-note></p></div>
     <div class="v3d-frame" data-3d-frame></div>
-    <p class="lb-caption">Cal’s 3D model, built from {esc(f['maker'])}’s product photos and dimensions. On a phone, use “View in your space” to place it in the room.</p>
+    <p class="lb-caption">Geometry from {esc(f['maker'])}’s own 3D CAD file for each model. Upholstery is shown in a neutral dark finish and some files show the model without arms; colors, fabrics and arms are chosen in the spec. On a phone, “View in your space” places it in the room at full size.</p>
   </dialog>
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=3" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=5" defer></script>\n')
 
 
 def om_models(f):
+    ip = os.path.join(ROOT, 'products', f['id'], '3d', 'index.json')
+    dp = os.path.join(ROOT, 'products', f['id'], 'dims', 'index.json')
+    g3 = load(ip) if os.path.exists(ip) else {}
+    gd = load(dp) if os.path.exists(dp) else {}
     groups = {}
     for m in f['models']:
         groups.setdefault(m['group'], []).append(m)
@@ -931,7 +955,7 @@ def om_models(f):
             items.append(f'''<li class="model" id="m-{esc(slug(m['code']))}">
           <div class="model-img">{img_tag(m['img'], f"{f['maker']} {f['name']} {m['code']}", 'm-img', '(max-width:700px) 40vw, 14rem')}</div>
           <div class="model-text"><h4>{esc(m['code'])}</h4><dl class="dims">{dims}</dl>
-          <p class="model-links"><button class="textlink" type="button" data-pick="{esc(m['code'])}">Build this spec</button><a class="textlink" href="{esc(m['url'])}" rel="noopener" target="_blank">On omseating.com</a></p></div></li>''')
+          <p class="model-links"><button class="textlink" type="button" data-pick="{esc(m['code'])}">Build this spec</button>{f'<button class="textlink" type="button" data-dims="dims/{esc(gd[m["code"]]["file"])}" data-code="{esc(m["code"])}">Dimension drawing</button>' if m['code'] in gd else ''}{f'<button class="textlink" type="button" data-3d data-code="{esc(m["code"])}">View in 3D</button>' if m['code'] in g3 else ''}<a class="textlink" href="{esc(m['url'])}" rel="noopener" target="_blank">On omseating.com</a></p></div></li>''')
         tabs.append(f'<h3>{esc(g)} <span class="count">{len(ms)}</span></h3><ul class="models">{"".join(items)}</ul>')
     first = f['models'][0]
     fabrics = ''
@@ -942,7 +966,7 @@ def om_models(f):
     return f'''<section class="block" id="models" aria-labelledby="models-title">
       <div class="block-head"><h2 id="models-title">Models &amp; dimensions</h2>
       <div class="units" role="group" aria-label="Units"><button type="button" aria-pressed="true" data-unit="in">in</button><button type="button" aria-pressed="false" data-unit="cm">cm</button></div></div>
-      <p class="muted">{len(f['models'])} models, each with OM’s published dimensions. Photos are OM’s own, cut out on a clean background.</p>
+      <p class="muted">{len(f['models'])} models, each with OM’s published dimensions. Photos are OM’s own, cut out on a clean background.{f' {len(g3)} models have a 3D view and {len(gd)} a dimension drawing, both made from OM’s own CAD files.' if g3 else ''}</p>
       {''.join(tabs)}
       {fabrics}
     </section>

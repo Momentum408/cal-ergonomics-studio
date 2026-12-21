@@ -477,6 +477,19 @@ body:has(.sticky-buy[data-on]) .pp-jump{top:3.6rem}
 }
 @media print{.stage-tools,.thumbs,.stage-tabs,.sticky-buy,.hero-links,.mchips,.lightbox,.viewer3d,.recent,.related{display:none!important}.stage-view{border:0}}
 .pp-hero>*{min-width:0}
+.v3d-bar{position:absolute;top:3.6rem;left:1rem;right:1rem;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem}
+.v3d-bar label{display:flex;align-items:center;gap:.5rem;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sage)}
+.v3d-bar select{font:inherit;font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--ink);min-height:2.6rem;padding:.3rem .6rem;border:1px solid var(--line);border-radius:.3rem;background:#fff;max-width:70vw}
+.v3d-frame{inset:6.6rem 0 3.6rem}
+.v3d-loading[hidden]{display:none}
+@media (max-width:700px){.viewer3d .lb-caption{font-size:.72rem;padding:0 .6rem;bottom:.4rem}.v3d-frame{inset:6.6rem 0 4.6rem}}
+.dimsbox{width:min(62rem,96vw);max-height:94dvh;padding:0;border:0;border-radius:.6rem;background:#fbfaf5;color:var(--ink)}
+.dimsbox::backdrop{background:#0d1a13aa}
+.dimsbox .lb-top{position:static}
+.dims-frame{padding:0 1.2rem;overflow:auto;max-height:calc(94dvh - 8rem)}
+.dims-frame svg{width:100%;height:auto;display:block}
+.dimsbox .lb-caption{position:static;padding:.6rem 1.2rem 1rem;text-align:left}
+@media print{body[data-printing-dims]>*:not(.dimsbox){display:none!important}body[data-printing-dims] .dimsbox{position:static;display:block;width:auto;max-height:none}body[data-printing-dims] .lb-top button{display:none}}
 
 /* spaces/space-room.css: project board only */
 /* Project board */

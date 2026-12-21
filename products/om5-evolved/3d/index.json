@@ -1,0 +1,50 @@
+{
+ "OM5": [
+  {
+   "file": "OM5-No-Uph.glb",
+   "cad": "OM5-No-Uph"
+  },
+  {
+   "file": "OM5-Uph.glb",
+   "cad": "OM5-Uph"
+  }
+ ],
+ "OM5-EX": [
+  {
+   "file": "OM5-EX.glb",
+   "cad": "OM5-EX"
+  },
+  {
+   "file": "OM5-EX-GSP.glb",
+   "cad": "OM5-EX-GSP"
+  },
+  {
+   "file": "OM5-EX-TLB.glb",
+   "cad": "OM5-EX-TLB"
+  }
+ ],
+ "OM5-MH": [
+  {
+   "file": "OM5-MH.glb",
+   "cad": "OM5-MH"
+  },
+  {
+   "file": "OM5-MH-GSP.glb",
+   "cad": "OM5-MH-GSP"
+  },
+  {
+   "file": "OM5-MH-TLB.glb",
+   "cad": "OM5-MH-TLB"
+  }
+ ],
+ "OM5-TS": [
+  {
+   "file": "OM5-TS-GSP.glb",
+   "cad": "OM5-TS-GSP"
+  },
+  {
+   "file": "OM5-TS-TLB.glb",
+   "cad": "OM5-TS-TLB"
+  }
+ ]
+}
