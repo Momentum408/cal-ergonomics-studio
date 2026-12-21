@@ -276,6 +276,8 @@ def doc_label(label, url):
 
 
 SKIP_NAMES = {'not found', 'start a project'}
+_mp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'model-photos.json')
+MODEL_PHOTOS = json.load(open(_mp)) if os.path.exists(_mp) else {}
 SW_NAV = {'Panel System Worksurfaces', 'General Table Tops', 'Training Table Tops'}
 
 
@@ -305,6 +307,10 @@ def other_family(fid, cid, media):
         seen.add(name)
         cand = [u for u in pr.get('images', []) if u not in SHARED_IMGS and not SWATCH_URL.search(u)]
         imgs = [i for i in (media.for_url(u) for u in cand) if i][:3]
+        if not imgs:
+            # manufacturer photo chosen by hand where the page only reuses shared or logo images
+            fill = MODEL_PHOTOS.get(f'{cid}|{name}')
+            imgs = [i for i in [media.for_url(fill)] if i] if fill else []
         desc = pr.get('desc') or []
         if not desc:
             desc = [t for t in text if 40 < len(t) < 400 and not re.search(r'cookie|newsletter|©|copyright|privacy', t, re.I)][:3]
