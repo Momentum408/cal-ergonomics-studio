@@ -32,6 +32,7 @@
       </div>
       <div class="sr-handle" tabindex="0" role="slider" aria-label="Reveal the product labels" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><svg width="30" height="20" viewBox="0 0 30 20" fill="none" aria-hidden="true"><path d="M10 4 4 10l6 6M20 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-handle-tip" aria-hidden="true">Drag</span></div>
     </div>
+    <p class="sr-note">Illustrated room showing typical applications. Exact models, finishes and ratings are confirmed with your Cal Ergonomics rep.</p>
     <div class="sr-categories" role="navigation" aria-label="Browse this room's products"></div>
     <div class="sr-tools">
       <a class="sr-tool" data-tool="spec" href="#"><b>Specification sheet</b><span>Every product in this space by zone, ready to print or save as a PDF.</span><em>View spec sheet →</em></a>

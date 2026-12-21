@@ -173,3 +173,5 @@
   .board-fab:not([data-filled]) b{display:flex;gap:.15rem;white-space:nowrap;min-width:2.6rem;justify-content:center}
   .board-fab:not([data-filled]) b::before{content:"☰\00a0";font-weight:400}
 }
+
+.sr-note{margin:.5rem 0 0;font-size:.8rem;color:#5b6b62}

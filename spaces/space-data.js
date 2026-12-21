@@ -147,15 +147,15 @@ const spaces = {
     film:{
       // One continuous Kling 4.0 take (lobby → reception → corridor → nurse
       // station, 30 s) plus a Kling 4.5 return to the lobby (15 s).
-      video:'../assets/healthcare-film.mp4', poster:'../assets/healthcare-room.webp', focusX:.6,
+      video:'../assets/healthcare-film.mp4?v=2', poster:'../assets/healthcare-room.webp', focusX:.6,
       // Phone framing follows the furniture: [film progress, focus x].
-      focus:[[0,.74],[.12,.72],[.22,.45],[.33,.3],[.5,.32],[.66,.34],[.8,.4],[.92,.66],[1,.74]],
+      focus:[[0,.72],[.15,.66],[.3,.5],[.45,.42],[.75,.45],[1,.5]],
       scroll:900,
       beats:[
         {at:0, title:'Support the people who care.', text:'A healthcare floor, furnished by Cal Ergonomics.'},
-        {at:.09, title:'Patient waiting & reception', text:'Flexxform seating with bleach-cleanable upholstery options, with benches and occasional tables.', cta:'See the waiting-area seating', spot:'lounge'},
-        {at:.4, title:'Nurse stations & exam rooms', text:'OM Seating task chairs for multi-shift work, mobile exam stools and a Sunline privacy booth for calls.', cta:'See the clinical seating', spot:'nurse'},
-        {at:.72, title:'Plan your healthcare space', text:'Select a piece to compare products, review details and build your project board.', cta:'Explore the clinic'}
+        {at:.08, title:'Patient waiting & reception', text:'Flexxform waiting chairs, benches and occasional tables, with upholstery chosen to suit your cleaning protocol.', cta:'See the waiting-area seating', spot:'lounge'},
+        {at:.42, title:'Nurse stations & exam rooms', text:'OM Seating task chairs for multi-shift work, mobile exam stools and a Sunline privacy booth for calls.', cta:'See the clinical seating', spot:'nurse'},
+        {at:.78, title:'Plan your healthcare space', text:'Select a piece to compare products, review details and build your project board.', cta:'Explore the clinic'}
       ]
     },
     hotspots:[
