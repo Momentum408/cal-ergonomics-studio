@@ -142,7 +142,7 @@ const spaces = {
     name:'Healthcare', short:'clinic', source:`${SITE}/healthcare/`,
     headline:'Support the people who <em>care.</em>',
     blurb:'Furniture for patient comfort, clinical work and around-the-clock care.',
-    image:'../assets/healthcare-room.webp', width:1920, height:1072,
+    image:'../assets/healthcare-room.webp', occupied:'../assets/healthcare-room-people.webp', width:1920, height:1072,
     alt:'A sunlit clinic lobby with sage-green guest chairs, grey upholstered benches and oak drum tables, a freestanding glass-door privacy booth, a corridor with a nurse station, task chairs and an exam stool, and a white reception desk with monitors on arms in front of an oak slat wall.',
     film:{
       // One continuous Kling 4.0 take (lobby → reception → corridor → nurse

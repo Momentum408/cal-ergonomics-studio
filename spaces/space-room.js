@@ -25,6 +25,7 @@
     <div class="sr-room" style="--reveal:60%">
       <div class="sr-camera">
         <img class="sr-photo" alt="" draggable="false" decoding="async">
+        <img class="sr-occupied" alt="" draggable="false" decoding="async" hidden>
         <svg class="sr-lines" aria-hidden="true"></svg>
         <svg class="sr-map" role="group" aria-label="Furniture in this room" aria-describedby="sr-hint"></svg>
         <div class="sr-labels"></div>
@@ -68,8 +69,8 @@
 
   function hint() {
     host.querySelector('#sr-hint').textContent = compact.matches
-      ? 'Tap a number to see its products, or swipe the photo to reveal them.'
-      : `${coarse.matches ? 'Swipe' : 'Drag the handle'} to reveal product labels. Select any piece to compare options and save it to your project board.`;
+      ? (space?.occupied ? 'Swipe right to clear the room, then tap a number to see its products.' : 'Tap a number to see its products, or swipe the photo to reveal them.')
+      : `${coarse.matches ? 'Swipe' : 'Drag the handle'} to ${space?.occupied ? 'clear the room and ' : ''}reveal product labels. Select any piece to compare options and save it to your project board.`;
   }
 
   function build() {
@@ -82,6 +83,11 @@
     hint();
     const photo = host.querySelector('.sr-photo');
     photo.src = asset(space.image); photo.width = W; photo.height = H; photo.alt = space.alt;
+    // Like Corporate: the right of the handle shows the room in use; dragging
+    // reveals the same room empty, with every piece labelled and clickable.
+    const occupied = host.querySelector('.sr-occupied');
+    occupied.hidden = !space.occupied;
+    if (space.occupied) { occupied.src = asset(space.occupied); occupied.width = W; occupied.height = H; }
     room.style.aspectRatio = `${W} / ${H}`;
     host.querySelector('[data-tool="spec"]').href = asset(`spec.html?space=${slug}`);
     host.querySelector('[data-tool="source"]').href = space.source;
@@ -98,7 +104,7 @@
       `<div class="sr-cat-zone"><h3>${esc(zone)}</h3>${list.map(([spot, i]) => `<a href="#" data-id="${spot.id}"><i>${i + 1}</i>${esc(spot.label)}<small>${esc(spot.maker)}</small></a>`).join('')}</div>`).join('')}</div>`
       + `<a class="sr-all-link" href="${asset(`spec.html?space=${slug}`)}">All ${esc(space.name)} products →</a>`;
     setAll(false);
-    setReveal(60);
+    setReveal(space.occupied ? 35 : 60);
     requestAnimationFrame(spreadLabels);
   }
 
