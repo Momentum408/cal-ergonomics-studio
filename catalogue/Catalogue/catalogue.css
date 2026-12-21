@@ -368,3 +368,11 @@ dialog{width:min(1170px,95vw);padding:0;max-height:92svh;background:var(--paper)
 #spec-fields{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px}
 #spec-fields label{display:flex;flex-direction:column;gap:3px;font-size:.78rem;letter-spacing:.04em;color:#4a564d;flex:1 1 150px;min-width:0}
 #spec-fields input{font:inherit;font-size:.95rem;letter-spacing:0;color:#1f2a24;padding:8px 10px;border:1px solid #c9d0c4;border-radius:8px;background:#fff;min-height:44px;box-sizing:border-box;width:100%}
+
+/* every option shows its picture: drawing or photo tile with the name and price under it */
+.choices.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+.choices.tiles>button.tile{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:5px;border-radius:6px;min-height:44px}
+.choices button.tile img{width:100%;aspect-ratio:1;object-fit:contain;background:#eceee6;border-radius:3px;mix-blend-mode:multiply;display:block}
+.choices button.tile .tile-none{display:grid;place-items:center;aspect-ratio:1;background:#eceee6;border-radius:3px;font-size:.72rem;color:var(--muted)}
+.choices button.tile .tile-label{font-size:.72rem;line-height:1.25;overflow-wrap:anywhere}
+@media (max-width:420px){.choices.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
