@@ -128,7 +128,7 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset):
     return head(f'{title} catalogue · Cal Ergonomics', desc, 3) + f'''  <main id="main" class="sc">
     <section class="sc-journey" style="--n:{n}" aria-label="{esc(title)} catalogue" data-sc>
       <div class="sc-stage">
-        <div class="sc-bar">{picker(slug, by, esc)}<a class="sc-grid-link" href="#all"><span aria-hidden="true">▦</span> Grid</a></div>
+        <div class="sc-bar">{picker(slug, by, esc)}<a class="sc-grid-link" href="#all"><span aria-hidden="true">▦</span> View grid</a></div>
         <div class="sc-exhibit">
           <div class="sc-scene"><div class="sc-lineup">{''.join(figs)}</div></div>
           <div class="sc-story" aria-live="polite">
@@ -175,7 +175,7 @@ def index_page(by, media_list, head, foot, esc, srcset):
         rows.append(f'<li><a href="{s}/index.html"><span class="sc-ix-img">{img}</span><span class="sc-ix-name">{esc(t)}</span>'
                     f'<span class="sc-ix-n">{len(by[s])} families</span></a></li>')
     return head('Product catalogues · Cal Ergonomics', 'Scroll catalogues for every product section Cal Ergonomics represents.', 2) + f'''  <main id="main" class="lib sc-ix">
-    <div class="lib-head"><h1>Catalogues</h1><nav class="view-switch" aria-label="View"><a href="../index.html">Grid</a><a aria-current="page" href="index.html">Catalogues</a></nav></div>
+    <div class="lib-head"><h1>Catalogues</h1><nav class="view-switch" aria-label="View"><a href="../index.html">All products</a><a aria-current="page" href="index.html">Catalogues</a></nav></div>
     <ul class="sc-ix-grid">{''.join(rows)}</ul>
     <p class="sc-ix-3d"><a class="res-link" href="../../catalogue/index.html">OM Seating 3D catalogue <span aria-hidden="true">→</span></a></p>
   </main>

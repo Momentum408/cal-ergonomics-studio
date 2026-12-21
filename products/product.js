@@ -342,6 +342,7 @@
     return out;
   }
   function render() {
+    document.querySelectorAll('[data-pick]').forEach(b => b.closest('.model')?.classList.toggle('sel', b.dataset.pick === model.code));
     const groupsView = view(model.options);
     if (fam.fabrics && model.fab && model.fab.length) groupsView.push({group: 'Fabric', fabric: true, options: model.fab.map(i => fabOpt(fam.fabrics[i]))});
     // keep only options that exist for this model
@@ -363,13 +364,13 @@
       const gf = grades.length > 1 ? `<div class="opt-filter" role="group" aria-label="Filter fabrics by grade"><button type="button" data-fgrade="" aria-pressed="${!fgrade}">All ${g.options.length}</button>${grades.map(x => `<button type="button" data-fgrade="${esc(x)}" aria-pressed="${fgrade === x}">${esc(x)}</button>`).join('')}</div>` : '';
       const sel = g.options.find(o => optKey(o) === opts[g.group]);
       const note = sel && sel.notes && sel.notes.length ? `<p class="bld-note">${esc(sel.notes.slice(0, 2).join(' · '))}</p>` : '';
-      const std = `<label class="opt opt-std${sel ? '' : ' on'}"><input type="radio" name="bld-${i}" value="" data-group="${esc(g.group)}"${sel ? '' : ' checked'}><span class="opt-noimg" aria-hidden="true">–</span><span class="opt-name">Not specified</span></label>`;
+      const std = `<label class="opt opt-std${sel ? '' : ' on'}"><input type="radio" name="bld-${i}" value="" data-group="${esc(g.group)}"${sel ? '' : ' checked'}><span class="opt-name">Not specified</span></label>`;
       const body = g.sets
         ? g.sets.map(set => `<p class="opt-set">${esc(set.group)}</p><div class="opt-row">${set.options.map((o, j) => tile(g, o, i, j)).join('')}</div>`).join('')
         : `<div class="opt-row">${g.options.map((o, j) => tile(g, o, i, j)).join('')}</div>`;
-      return `<fieldset class="bld-group"><legend>${esc(g.group)} <span class="opt-picked">${esc(sel ? sel.label : 'Not specified')}</span></legend><div class="opt-row opt-row-std">${std}</div>${gf}${body}${clip.has(g.group) ? `<button type="button" class="opt-more" data-more="${esc(g.group)}">Show all ${g.options.length} ${esc(g.group.toLowerCase())} options</button>` : ''}${note}</fieldset>`;
+      return `<fieldset class="bld-group"><legend>${esc(g.group)} ${sel ? `<span class="opt-picked">${esc(sel.label)}</span>` : ''}</legend><div class="opt-row opt-row-std">${std}</div>${gf}${body}${clip.has(g.group) ? `<button type="button" class="opt-more" data-more="${esc(g.group)}">Show all ${g.options.length} ${esc(g.group.toLowerCase())} options</button>` : ''}${note}</fieldset>`;
     }).join('');
-    const modelOpts = models.map(m => `<option value="${esc(m.code)}"${m.code === model.code ? ' selected' : ''}>${esc(m.code)} · ${esc(m.group)}</option>`).join('');
+    const modelOpts = models.map(m => `<option value="${esc(m.code)}"${m.code === model.code ? ' selected' : ''}>${esc(m.label || (m.code + ' · ' + m.group))}</option>`).join('');
     const chosen = Object.entries(opts);
     const picks = groupsView.map(g => g.options.find(o => optKey(o) === opts[g.group])).filter(o => o && o.img);
     const spec = [model.code, ...chosen.map(([, v]) => v)].join(' · ');
