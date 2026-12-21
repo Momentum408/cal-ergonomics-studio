@@ -303,3 +303,4 @@ dialog{width:min(1170px,95vw);padding:0;max-height:92svh;background:var(--paper)
 #quote-lines>div:not(.code-row) dd{flex:none;max-width:46%;overflow-wrap:break-word}#quote-lines .code-row{display:grid;grid-template-columns:minmax(0,1fr)}#quote-lines .code-row dd{text-align:left}
 #lift-demo{margin:.5rem auto 0;display:block;border:1px solid var(--ink);background:none;border-radius:20px;padding:.3rem .9rem;font-size:.8rem}#lift-demo[hidden]{display:none}
 .undo-change{margin-left:.4rem;border:1px solid var(--ink);background:white;border-radius:20px;padding:.15rem .7rem;font-size:.8rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

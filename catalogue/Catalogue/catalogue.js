@@ -743,16 +743,22 @@ dialog.addEventListener('close',()=>{
 route();
 window.addEventListener('pageshow',schedule);
 
-// Seat-height demo: moves the seat, back and arms through the cylinder's stroke on the live model
+// Seat-height demo: raises seat, back and arms on the live model by an illustrative 3.5in stroke (not OM's full range)
+let liftRaised=false;
 $('#lift-demo').onclick=e=>{
   if(!viewer?.demoLift)return;
-  const btn=e.currentTarget,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,stroke=3.5,t0=performance.now(),dur=reduce?0:3200;
-  btn.disabled=true;btn.textContent='Raising to the top of the range\u2026';
+  const btn=e.currentTarget,stroke=3.5,label='Show seat height raised (illustrative)';
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+    liftRaised=!liftRaised;viewer.demoLift(liftRaised?stroke:0);
+    btn.textContent=liftRaised?'Reset seat height':label;btn.setAttribute('aria-pressed',String(liftRaised));return;
+  }
+  const t0=performance.now(),dur=3200;
+  btn.disabled=true;btn.textContent='Raising the seat\u2026';
   const step=now=>{
-    const k=dur?Math.min(1,(now-t0)/dur):1,x=k<.4?k/.4:k<.6?1:1-(k-.6)/.4,ease=x*x*(3-2*x);
+    const k=Math.min(1,(now-t0)/dur),x=k<.4?k/.4:k<.6?1:1-(k-.6)/.4,ease=x*x*(3-2*x);
     viewer.demoLift(stroke*ease);
-    if(k>=.6&&btn.textContent.startsWith('Raising'))btn.textContent='Lowering back down\u2026';
-    if(k<1)requestAnimationFrame(step);else{viewer.demoLift(0);btn.disabled=false;btn.textContent='See the seat-height travel';}
+    if(k>=.6&&btn.textContent.startsWith('Raising'))btn.textContent='Lowering the seat\u2026';
+    if(k<1)requestAnimationFrame(step);else{viewer.demoLift(0);btn.disabled=false;btn.textContent=label;}
   };
   requestAnimationFrame(step);
 };
