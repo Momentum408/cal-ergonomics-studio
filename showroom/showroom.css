@@ -58,3 +58,15 @@
 .end-card .end-actions .replay { color: rgba(248, 247, 241, .78); font-size: .85rem; min-height: 44px; display: inline-flex; align-items: center; gap: .3rem; }
 .end-card a:focus-visible, .end-card button:focus-visible { outline: 2px solid #f8f7f1; outline-offset: 3px; }
 @media (max-width: 600px) { .end-card .end-actions { flex-direction: column; gap: .2rem; } .end-card .end-title { margin-bottom: .4rem; } }
+/* film v4: captions sit at the top, clear of the native controls; the closing chair sits in the right 55-60% (desktop)
+   or the upper frame (phone portrait), and the title and actions use the free space instead of covering the product */
+.film-note { top: 1rem; bottom: auto; max-width: min(28rem, calc(100% - 2rem)); border-radius: .9rem; line-height: 1.35; }
+.end-card { inset: 0 0 3.4rem; background: linear-gradient(90deg, rgba(96, 74, 57, .86) 0%, rgba(96, 74, 57, .62) 30%, rgba(96, 74, 57, 0) 46%); align-items: flex-start; justify-content: center; text-align: left; padding: 0 0 0 7%; }
+.end-card .end-actions { justify-content: flex-start; flex-direction: column; align-items: flex-start; gap: .4rem; }
+.end-card .end-actions .replay { margin-top: .6rem; }
+@media (max-width: 900px) and (orientation: portrait) {
+  .end-card { background: linear-gradient(180deg, rgba(96, 74, 57, 0) 52%, rgba(96, 74, 57, .88) 70%); justify-content: flex-end; align-items: center; text-align: center; padding: 0 1rem 1.2rem; }
+  .end-card .end-actions { align-items: center; flex-direction: row; justify-content: center; gap: .2rem 1.2rem; }
+  .end-card .end-actions .end-primary { flex-basis: 100%; justify-content: center; max-width: 16rem; margin: 0 auto; }
+  .end-card .end-title { font-size: 2.6rem; margin-bottom: .3rem; }
+}
