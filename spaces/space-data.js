@@ -346,8 +346,8 @@ const spaces = {
     alt:'A sunlit hotel lobby lounge with a curved sage modular sofa with a coral stripe, rust and coral ottomans, oak drum tables, sage lounge chairs, café tables with sage stacking chairs by tall windows, a meeting nook with black mesh chairs, teal guest chairs, a sweeping run of colourful felt ceiling baffles and felt wall panels.',
     film:{
       // Kling 4.5 first-frame-only fly-through (15 s take + 13 s continuation), camera-only.
-      video:'../assets/publicspaces-film.mp4?v=1',
-      phoneVideo:'../assets/publicspaces-film-phone.mp4?v=1', phonePoster:'../assets/publicspaces-film-phone.webp?v=1', poster:'../assets/publicspaces-room.webp?v=1', focusX:0.5,
+      video:'../assets/publicspaces-film.mp4?v=2',
+      phoneVideo:'../assets/publicspaces-film-phone.mp4?v=2', phonePoster:'../assets/publicspaces-film-phone.webp?v=2', poster:'../assets/publicspaces-room.webp?v=1', focusX:0.5,
       focus:[[0,0.5],[1,0.5]],
       scroll:860,
       beats:[
