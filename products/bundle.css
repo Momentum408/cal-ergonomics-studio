@@ -1213,7 +1213,7 @@ main.lib,main.sc-ix{padding-bottom:2.5rem!important}
 .rs-quick button span{color:#45574c;margin-left:.2rem}
 .rs-quick button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .rs-quick button[aria-pressed=true] span{color:#e4e9e2}
-@media (max-width:520px){.rs-filters{grid-template-columns:1fr}.rs-quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-1rem;padding-inline:1rem}.rs-quick button{flex:none}}
+@media (max-width:520px){.rs-filters{grid-template-columns:1fr}.rs-quick{flex-wrap:wrap;gap:.4rem}.rs-quick button{flex:none;padding-inline:.7rem}}
 /* conditional dimensions (e.g. stool base options) */
 .cdims{border-collapse:collapse;width:100%;font-size:.86rem;margin:.2rem 0 .5rem}
 .cdims th,.cdims td{padding:.28rem .4rem;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
@@ -1232,7 +1232,7 @@ article > a + .sp-browse{margin-left:1.4rem}
 .mk-cats button[aria-pressed="true"]{background:var(--ink,#1c3a2e);border-color:var(--ink,#1c3a2e);color:#fff}
 .mk-cats button[aria-pressed="true"] span{color:#cfe0d6}
 .mk-cats button:focus-visible{outline:2px solid var(--ink,#1c3a2e);outline-offset:2px}
-@media (max-width:520px){.mk-cats{flex-wrap:nowrap;overflow-x:auto;margin-inline:-1rem;padding:0 1rem .2rem;scrollbar-width:none}.mk-cats button{flex:none}}
+@media (max-width:520px){.mk-cats{gap:.4rem}.mk-cats button{padding-inline:.7rem}}
 .hero-actions .btn .count{font:inherit;color:inherit;opacity:.7;margin-left:.3rem;line-height:inherit;vertical-align:baseline}
 /* phone hero: product fills the stage (Astra P1.5); controls keep a reserved strip at the bottom */
 @media (max-width:700px){
@@ -1278,6 +1278,7 @@ article > a + .sp-browse{margin-left:1.4rem}
 .sticky-chg{font:500 .85rem/1 inherit;font-family:inherit;background:none;border:0;padding:.35rem 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
 @media (max-width:700px){.sticky-buy>div{flex-wrap:nowrap}.sticky-buy strong[data-sticky-model]{min-width:0;flex:0 1 auto}.sticky-chg{flex:none;min-height:32px}}
 .sc-ix-ph{font:400 1.25rem/1.15 "Instrument Serif",Georgia,serif;color:#5b6b60;text-align:center;padding:1rem;max-width:12rem}
+@media (max-width:700px){.sc-m .sc-cats{display:none}}
 
 /* spaces/space-room.css: project board only */
 /* Project board */

@@ -448,7 +448,7 @@ def foot(depth, scripts=''):
   </footer>
   <script src="{up}spaces/space-data.js?v=p2" defer></script>
   <script src="{up}products/catalog-data.js?v=1" defer></script>
-  <script src="{up}spaces/project-board.js?v=r21" defer></script>
+  <script src="{up}spaces/project-board.js?v=r22" defer></script>
   <script src="{up}products/site-nav.js?v=1" defer></script>
 {scripts}</body>
 </html>
@@ -1224,7 +1224,7 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=27" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=28" defer></script>\n')
 
 
 DIM_LABEL = {'com': 'Customer’s own material (COM)', 'travel range (ht.)': 'Seat-height adjustment', 'travel range': 'Seat-height adjustment'}
@@ -1569,7 +1569,7 @@ def library_page(fams):
     <div class="compare-bar" data-compare hidden><p><strong data-compare-n>0</strong> selected to compare</p><button class="btn" type="button" data-compare-open>Compare</button><button class="textlink" type="button" data-compare-clear>Clear</button></div>
     <dialog class="compare-dialog" aria-labelledby="cmp-title"><div class="dialog-title"><h2 id="cmp-title">Compare</h2><button class="close" type="button" data-compare-close>Close</button></div><div data-compare-body></div></dialog>
   </main>
-''' + foot(1, '  <script src="library.js?v=7" defer></script>\n')
+''' + foot(1, '  <script src="library.js?v=8" defer></script>\n')
 
 
 MAKER_SHORT = {
@@ -1583,8 +1583,8 @@ MAKER_SHORT = {
 }
 
 
-RES_PLURAL = {'Spec sheet': 'Spec sheets', 'Price list': 'Price lists', 'Acoustic test': 'Acoustic tests'}
-RES_ORDER = ['CAD', 'Revit', 'Spec sheet', 'Price list', 'Materials', 'Acoustic test', 'Assembly', 'Warranty', 'Sustainability', 'Brochure', 'Document']
+RES_PLURAL = {'Spec sheet': 'Spec sheets', 'Price list': 'Price lists', 'Acoustic test': 'Acoustic tests', 'Certificate': 'Certificates', 'Guide': 'Guides'}
+RES_ORDER = ['CAD', 'Revit', 'Spec sheet', 'Price list', 'Materials', 'Acoustic test', 'Assembly', 'Certificate', 'Warranty', 'Sustainability', 'Brochure', 'Guide', 'Document']
 
 
 def res_title(label, t, fam_name):
@@ -1616,6 +1616,52 @@ def res_title(label, t, fam_name):
     return x[:1].upper() + x[1:]
 
 
+def res_meta(title, t):
+    """Split language, quarter/year and repeated names out of a file title into labels, and give
+    generic 'Document' files the type their own title states (Product sheet, Certificate...)."""
+    meta = []
+    lang = re.search(r'(?i)\b(english|german|deutsch|french|spanish)\b', title)
+    if lang:
+        meta.append({'deutsch': 'German'}.get(lang.group(1).lower(), lang.group(1).capitalize()))
+        title = re.sub(r'(?i)\s*\b(english|german|deutsch|french|spanish)\b', '', title)
+    q = re.search(r'\b(20\d\d)\s*(Q[1-4])\b', title)
+    if q:
+        meta.append(f'{q.group(2)} {q.group(1)}')
+        title = title.replace(q.group(0), '')
+    y = re.search(r'\s*\((20\d\d)\)', title)
+    if y:
+        meta.append(y.group(1))
+        title = title.replace(y.group(0), '')
+    title = re.sub(r'(?i):\s*view pdf\b', '', title)
+    cur = re.search(r'(?i)\s*(\(canadian dollars\)|-\s*USD\b)', title)
+    if cur:
+        meta.append('Canadian dollars' if 'canad' in cur.group(1).lower() else 'US dollars')
+        title = title.replace(cur.group(0), '')
+    title = re.sub(r'\bCUTSHEET\b|\bCutsheet\b', 'Cut sheet', title)
+    title = re.sub(r'\bPrice List\b', 'Price list', title)
+    title = re.sub(r'\s+', ' ', title).strip(' :-–')
+    head, sep, tail = title.partition(': ')
+    if sep and re.sub(r'[^a-z0-9]', '', tail.lower()) == re.sub(r'[^a-z0-9]', '', head.lower()):
+        title = head
+    words = title.split()
+    if sum(w.isupper() and len(w) > 3 for w in words) >= max(1, len(words) // 2):
+        title = ' '.join(w.capitalize() if w.isupper() and len(w) > 3 and w not in ('BIFMA', 'LEVEL®') else w for w in words)
+    low = title.lower()
+    if t == 'Document':
+        for k, nt in (('product sheet', 'Spec sheet'), ('cutsheet', 'Spec sheet'), ('photometric', 'Spec sheet'), ('certificate', 'Certificate'),
+                      ('katalog', 'Brochure'), ('catalog', 'Brochure'), ('stories', 'Brochure'), ('tutorial', 'Guide'), ('guide', 'Guide'), ('general information', 'Guide')):
+            if k in low:
+                t = nt
+                break
+    if ': ' not in title and t != 'Document' and not any(w in low for w in ('certificate', 'price list', 'sheet', 'guide', 'tutorial', 'stories', 'catalog', 'katalog')):
+        title = f'{title}: {t}'
+    if 'katalog' in low:
+        title = re.sub(r'(?i)katalog', 'Catalog', title)
+        if 'German' not in meta:
+            meta.append('German')
+    return title[:1].upper() + title[1:], t, meta
+
+
 def file_fmt(url):
     ext = os.path.splitext(urlparse(url).path)[1].lower().lstrip('.')
     return {'pdf': 'PDF', 'zip': 'ZIP', 'dwg': 'DWG', 'dxf': 'DXF', 'rfa': 'RFA', 'rvt': 'RVT', 'skp': 'SKP', 'xlsx': 'XLSX', 'xls': 'XLS', 'glb': 'GLB'}.get(ext, 'Web page')
@@ -1627,20 +1673,29 @@ def resources_page(fams):
         ds = [d for d in f['downloads'] if d.get('url', '').startswith('http')]
         if ds:
             n_fam += 1
+        seen = {}
         for d in ds:
             t = d['type'] if d['type'] in RES_ORDER else 'Document'
+            ti, t, meta = res_meta(res_title(d['label'], t, f['name']), t)
+            kk = (ti, tuple(meta))
+            seen[kk] = seen.get(kk, 0) + 1
             types[t] = types.get(t, 0) + 1
-            rows.append((f, d, t))
-    rows.sort(key=lambda r: (r[0]['maker'].lower(), r[0]['name'].lower(), RES_ORDER.index(r[2]), r[1]['label'].lower()))
+            rows.append((f, d, t, ti, meta, seen[kk]))
+    # the same title twice in one family: number them, so each line is distinguishable
+    dup = {}
+    for r in rows:
+        dup[(r[0]['id'], r[3], tuple(r[4]))] = max(dup.get((r[0]['id'], r[3], tuple(r[4])), 0), r[5])
+    rows = [(f, d, t, (ti + f' ({k})' if dup[(f['id'], ti, tuple(meta))] > 1 else ti), meta) for f, d, t, ti, meta, k in rows]
+    rows.sort(key=lambda r: (r[0]['maker'].lower(), r[0]['name'].lower(), RES_ORDER.index(r[2]), re.sub(r'\d+', lambda m: m.group(0).zfill(4), r[3].lower())))
     makers = sorted({f['maker']: f['makerSlug'] for f in fams}.items(), key=lambda kv: kv[0].lower())
     cats = sorted({f['cat'] for f in fams})
     lis = []
-    for f, d, t in rows:
+    for f, d, t, ti, meta in rows:
         fmt = file_fmt(d['url'])
         lis.append(f'<li data-m="{f["makerSlug"]}" data-t="{esc(t)}" data-c="{esc(f["cat"])}" data-q="{esc((f["name"] + " " + f["maker"] + " " + d["label"] + " " + t).lower())}">'
                    f'<span class="rs-type">{esc(t)}</span>'
-                   f'<span class="rs-main"><a class="rs-title" href="{esc(d["url"])}" rel="noopener" target="_blank">{esc(res_title(d["label"], t, f["name"]))}<span class="vh"> ({esc(fmt)}, opens {esc(host(d["url"]))})</span></a>'
-                   f'<span class="rs-for"><a href="../products/{f["id"]}/index.html">{esc(f["name"])}</a> · {esc(f["maker"])}</span></span>'
+                   f'<span class="rs-main"><a class="rs-title" href="{esc(d["url"])}" rel="noopener" target="_blank">{esc(ti)}<span class="vh"> ({esc(fmt)}, opens {esc(host(d["url"]))})</span></a>'
+                   f'<span class="rs-for"><a href="../products/{f["id"]}/index.html">{esc(f["name"])}</a> · {esc(f["maker"])}{"".join(f" · {esc(x)}" for x in meta)}</span></span>'
                    f'<span class="rs-fmt">{esc(fmt)} <span aria-hidden="true">↗</span></span></li>')
     t_opts = ''.join(f'<option value="{esc(t)}">{esc(t)} ({types[t]})</option>' for t in RES_ORDER if t in types)
     m_opts = ''.join(f'<option value="{k}">{esc(n)}</option>' for n, k in makers)

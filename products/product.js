@@ -141,6 +141,7 @@
     const t = thumbs.find(x => x.dataset.full === c.dataset.full);
     if (t) { setGroup(t.dataset.group); show(t); }
     const code = c.dataset.modelChip;
+    window.calTrack?.('model_select', {product_id: location.pathname.split('/').slice(-2, -1)[0], model: code});
     document.querySelectorAll('.hero-actions [data-add], .sticky-buy [data-add]').forEach(b => { b.dataset.model = code; });
     setQuote(code);
     const sm = document.querySelector('[data-sticky-model]');
@@ -550,3 +551,16 @@ document.addEventListener('click', e => {
   const st = document.querySelector('[data-stage]');
   if (st) { st.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'}); st.setAttribute('tabindex', '-1'); st.focus({preventScroll: true}); }
 });
+
+// analytics hooks (no vendor): product views, file opens and the quote email handoff
+(function () {
+  const id = location.pathname.split('/').slice(-2, -1)[0];
+  window.calTrack?.('product_view', {product_id: id});
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    if (a.closest('#resources')) window.calTrack?.('resource_open', {product_id: id, host: a.hostname});
+    else if (a.matches('[data-quote]')) window.calTrack?.('quote_handoff', {product_id: id, source: 'product'});
+    else if (a.matches('[href="#builder"]')) window.calTrack?.('configurator_open', {product_id: id});
+  });
+})();

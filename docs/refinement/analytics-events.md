@@ -1,4 +1,9 @@
-# Analytics event dictionary (proposed, not installed)
+# Analytics event dictionary
+
+**Hooks installed, nothing sent.** `window.calTrack(name, props)` (defined in spaces/project-board.js, loaded on every page) appends to `window.calEvents` and fires a `cal:track` DOM event. No vendor, no network request, no cookies. To connect a tool after Cal chooses one and a consent banner exists, listen for `cal:track` and forward `event.detail`.
+
+Wired today: product_view, model_select, configurator_open, resource_open, quote_handoff (mailto opened, never "submitted"), search_exact_model, board_add, board_share, board_export.
+
 
 No analytics runs on the site today. When Artur and Cal pick a tool and a consent approach, these events are pushed to `window.dataLayer` (works with GA4, Plausible custom events or PostHog). Properties never include project names, notes, contact details or anything a visitor typed.
 

@@ -1,6 +1,14 @@
 // Project board: a shortlist that clients and designers build while browsing
 // the spaces. Stored in this browser (localStorage); can be shared as a link,
 // copied, downloaded as CSV, printed to PDF or emailed to Cal Ergonomics.
+// Analytics hooks, no vendor: window.calTrack records events in window.calEvents and fires a
+// 'cal:track' DOM event. Nothing is sent anywhere until Cal picks a tool and a consent banner.
+// Properties never include project names, notes or personal details (docs/refinement/analytics-events.md).
+window.calTrack = window.calTrack || ((name, props = {}) => {
+  const d = {event: name, ...props, ts: Date.now()};
+  (window.calEvents = window.calEvents || []).push(d);
+  document.dispatchEvent(new CustomEvent('cal:track', {detail: d}));
+});
 (() => {
   const KEY = 'cal-project-board-v1', DEFAULT_PV = 'OM Seating July 2026 list pricing';
   const EMAIL = 'support@omcal.com';
@@ -39,6 +47,7 @@
     if (found) found.qty += 1;
     else items.push({id, space, zone: zone || '', qty: 1, note: ''});
     save();
+    window.calTrack('board_add', {product_id: id, configured: false});
     toast(`${products[id].name} added to your project board`);
   }
 
@@ -48,6 +57,7 @@
     const probe = {id, space, cfg}, found = items.find(item => keyOf(item) === keyOf(probe));
     if (found) found.qty += qty || 1;
     else items.push({id, space, zone: zone || '', qty: qty || 1, note: '', cfg});
+    window.calTrack('board_add', {product_id: id, configured: true, model: cfg.spec});
     save();
     toast(found ? `${cfg.title || products[id].name}: quantity now ${found.qty}` : `${cfg.title || products[id].name} added to your project board`);
   }
@@ -277,6 +287,8 @@ ${body}
     const act = event.target.closest('[data-act]');
     if (!act) return;
     const title = projectName.value.trim() || 'Project board';
+    window.calTrack({share: 'board_share', email: 'quote_handoff', copy: 'board_export', csv: 'board_export', print: 'board_export'}[act.dataset.act] || 'board_action',
+      {action: act.dataset.act, lines: items.length});
     if (act.dataset.act === 'share') {
       const url = new URL(location.href);
       url.searchParams.set('board', encode()); if (projectName.value.trim()) url.searchParams.set('project', projectName.value.trim()); url.hash = 'project-board';

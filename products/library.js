@@ -105,6 +105,8 @@
     box.hidden = !ex;
     grid.classList.toggle('has-exact', !!ex && n === 1);
     document.querySelector('.lib-tools')?.classList.toggle('lone', n <= 1);
+    if (ex && box.dataset.code !== ex.f.modelNames[ex.i]) window.calTrack?.('search_exact_model', {product_id: ex.f.id, model: ex.f.modelNames[ex.i]});
+    box.dataset.code = ex ? ex.f.modelNames[ex.i] : '';
     if (ex) {
       const {f, i} = ex, code = f.modelNames[i], [desc, im] = (f.mi && f.mi[i]) || ['', ''];
       const e = s => String(s).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));

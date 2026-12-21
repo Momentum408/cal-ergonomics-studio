@@ -48,6 +48,8 @@
     q('[data-sc-name]').innerHTML = d.name.replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c])).replace(/([®™])/g, '<sup class="tm">$1</sup>') + `<span class="vh">, product ${i + 1} of ${n}</span>`;
     q('[data-sc-cat]').textContent = maker ? d.cat : `${d.maker} · ${d.cat.replace(/ seating$/, '')}`;
     pills.forEach(p => p.setAttribute('aria-pressed', String(p.dataset.scCatGo === d.cat)));
+    const ap = pills.find(p => p.dataset.scCatGo === d.cat), rail = ap?.parentElement;
+    if (ap && rail && rail.scrollWidth > rail.clientWidth) rail.scrollTo({left: rail.scrollLeft + ap.getBoundingClientRect().left - rail.getBoundingClientRect().left - (rail.clientWidth - ap.offsetWidth) / 2, behavior: 'smooth'});
     const src = q('[data-sc-src]');
     if (src) { src.href = d.src; src.hidden = !d.src; }
     q('[data-sc-text]').textContent = d.text;
