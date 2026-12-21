@@ -84,11 +84,12 @@ function sharedConfig(){
   history.replaceState(history.state,'',location.pathname+location.hash);
   return sharedCache;
 }
+const PUBLIC_BASE=/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname)?'https://momentum408.github.io/cal-ergonomics-studio':location.origin;
 function shareURL(chair){
   const list=selection(chair),qty=configuration(chair).quantity,unit=list.reduce((s,o)=>s+o.upcharge,chair.basePrice);
   const j={v:1,s:chair.slug,c:list.map(o=>o.code),q:qty,u:unit,p:chair.priceVersion||'OM 2026 list'};
   const b=btoa(unescape(encodeURIComponent(JSON.stringify(j)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  return location.origin+location.pathname+'?cfg='+b+'#'+chair.slug+'/inspect';
+  return PUBLIC_BASE+location.pathname+'?cfg='+b+'#'+chair.slug+'/inspect';
 }
 function unitWith(chair,indices){
   const cfg=configuration(chair),keep=cfg.indices.slice();cfg.indices.splice(0,cfg.indices.length,...indices);
@@ -186,7 +187,20 @@ function showMode(model){
   syncDesignFilm();
   if(model)mountModel($('#detail-orbit'),inspected);
 }
+// Specifications and OM's own files (CAD, Revit, certificates), each fact tagged with the OM document it comes from.
+function renderResources(chair){
+  const sec=$('#resources');if(sec.dataset.slug===chair.slug)return;sec.dataset.slug=chair.slug;sec.hidden=!chair.specs&&!chair.resources;if(sec.hidden)return;
+  const dl=$('#spec-facts');dl.replaceChildren();
+  (chair.specs||[]).forEach(([k,v,src])=>{const d=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd'),s=document.createElement('small');dt.textContent=k;dd.textContent=v;s.textContent=src;dd.append(s);d.append(dt,dd);dl.append(d);});
+  const box=$('#resource-links');box.replaceChildren();const groups=new Map();
+  (chair.resources||[]).forEach(r=>{if(!groups.has(r[0]))groups.set(r[0],[]);groups.get(r[0]).push(r);});
+  for(const [g,list] of groups){const d=document.createElement('div'),h=document.createElement('h4'),ul=document.createElement('ul');h.textContent=g;
+    list.forEach(([,label,url,kind])=>{const li=document.createElement('li'),a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=label;const k=document.createElement('span');k.textContent=kind;a.append(' ',k);li.append(a);ul.append(li);});d.append(h,ul);box.append(d);}
+  const note=$('#resources-note');note.replaceChildren('Files open from OM Seating\u2019s site; links checked '+(chair.resourcesChecked||'')+'. ');
+  if(chair.resourcesPage){const a=document.createElement('a');a.href=chair.resourcesPage;a.target='_blank';a.rel='noopener';a.textContent='All '+chair.name+' resources at OM \u2197';note.append(a);}
+}
 function renderQuote(){
+  renderResources(inspected);
   const selected=selection(inspected),qty=configuration(inspected).quantity;
   const unit=selected.reduce((sum,o)=>sum+o.upcharge,inspected.basePrice);
   const code=modelCode(inspected,selected),spec=nomenclature(inspected,selected),notes=conflicts(inspected,selected);
@@ -199,7 +213,7 @@ function renderQuote(){
   function row(what,amount,part){const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=what;dd.textContent=amount;div.append(dt,dd);if(part!=null){const ed=document.createElement('button');ed.type='button';ed.className='edit-line';ed.textContent='Edit';ed.setAttribute('aria-label','Edit '+inspected.parts[part].label);ed.onclick=()=>{choosePart(part);const t=$('.part-tabs [data-part="'+part+'"]');$('.components').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});t?.focus({preventScroll:true});};dt.append(' ',ed);}lines.append(div);}
   row((inspected.modelCode?inspected.modelCode.split('{')[0]+' frame':inspected.model+' base'),dollar.format(inspected.basePrice));
   selected.forEach((o,i)=>{if(o.applies!==false)row(inspected.parts[i].label+' · '+optLabel(o,selected),o.upcharge?(o.upcharge>0?'+':'\u2212')+dollar.format(Math.abs(o.upcharge)):(o.priceNote||'Included'),i);});
-  if(spec){row('Spec string (verify on the OM order worksheet)',spec);lines.lastElementChild.classList.add('code-row');}
+  if(spec){row('Configuration reference (verify on OM\u2019s order worksheet)',spec);lines.lastElementChild.classList.add('code-row');}
   const sn=$('#shared-note');
   if(sharedOpened&&sharedOpened.slug===inspected.slug){const now=unit;sn.hidden=false;sn.textContent='Shared configuration \u00b7 '+inspected.manufacturer+' '+inspected.name+' '+code+' \u00b7 '+qty+(qty>1?' chairs':' chair')+' \u00b7 Estimated list '+dollar.format(now*qty)+' \u00b7 Based on '+(inspected.priceVersion||'OM 2026 list pricing')+'.'+(sharedOpened.unit&&sharedOpened.unit!==now?' List price changed since it was shared: was '+dollar.format(sharedOpened.unit)+' each, now '+dollar.format(now)+'.':'');}else sn.hidden=true;
   const warn=$('#quote-warning');
@@ -245,7 +259,7 @@ $('#quote-bar').onclick=()=>{
 function printHTML(chair){
   const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
   const today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
-  return '<!doctype html><html><head><meta charset="utf-8"><title>'+esc(chair.name+' '+modelCode(chair,selection(chair))+' specification')+'</title><style>@page{size:letter;margin:.6in}body{font:10.5pt/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f2a24;margin:0}header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5pt solid #1f2a24;padding-bottom:6pt;margin-bottom:12pt}header b{font-size:14pt}header span{font-size:9pt;color:#555}pre{font:9.5pt/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;margin:0}footer{margin-top:14pt;padding-top:6pt;border-top:.75pt solid #999;font-size:8.5pt;color:#555}</style></head><body><header><b>Cal Ergonomics \u00b7 Specification &amp; list estimate</b><span>'+esc(today)+'</span></header><pre>'+esc(specText(chair))+'</pre><footer>Cal Ergonomics \u00b7 21730 Stevens Creek Blvd, Suite 103, Cupertino, CA 95014 \u00b7 (408) 253-0985 \u00b7 support@omcal.com. List estimate only, not a quotation.</footer></body></html>';
+  return '<!doctype html><html><head><meta charset="utf-8"><title>'+esc(chair.name+' '+modelCode(chair,selection(chair))+' specification')+'</title><style>@page{size:letter;margin:.5in .55in}body{font:10pt/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f2a24;margin:0}header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5pt solid #1f2a24;padding-bottom:6pt;margin-bottom:12pt}header b{font-size:14pt}header span{font-size:9pt;color:#555}pre{font:8.8pt/1.34 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;margin:0}footer{break-inside:avoid;page-break-inside:avoid;margin-top:8pt;padding-top:5pt;border-top:.75pt solid #999;font-size:8.5pt;color:#555}</style></head><body><header><b>Cal Ergonomics \u00b7 Specification &amp; list estimate</b><span>'+esc(today)+'</span></header><pre>'+esc(specText(chair))+'</pre><footer>Cal Ergonomics \u00b7 21730 Stevens Creek Blvd, Suite 103, Cupertino, CA 95014 \u00b7 (408) 253-0985 \u00b7 support@omcal.com. List estimate only, not a quotation.</footer></body></html>';
 }
 function quoteMail(chair){
   const list=selection(chair),code=modelCode(chair,list),qty=configuration(chair).quantity;
@@ -262,7 +276,11 @@ function boardRooms(){
 }
 function boardCfg(chair){
   const list=selection(chair),unit=list.reduce((s,o)=>s+o.upcharge,chair.basePrice);
-  return {spec:nomenclature(chair,list),title:chair.name+' '+modelCode(chair,list),opts:list.map((o,i)=>o.applies===false?null:[chair.parts[i].label,optLabel(o,list)]).filter(Boolean),unit,pv:chair.priceVersion||'OM 2026 list pricing',at:new Date().toISOString().slice(0,10),link:shareURL(chair)};
+  // headline: back and its finish first, then every other choice that differs from the standard chair
+  const idx=configuration(chair).indices,lead=chair.boardLead||['back','polyback','backFabric','seatFabric'],at=k=>chair.parts.findIndex(p=>p.key===k);
+  const head=lead.map(at).filter(i=>i>=0&&list[i].applies!==false).map(i=>shortLabel(list[i]).split(',')[0].split(' \u00b7 ')[0]);
+  list.forEach((o,i)=>{if(!lead.includes(chair.parts[i].key)&&o.applies!==false&&idx[i]!==chair.defaults[i])head.push(shortLabel(o));});
+  return {spec:nomenclature(chair,list),title:chair.name+' '+modelCode(chair,list),head:head.join(' \u00b7 '),opts:list.map((o,i)=>o.applies===false?null:[chair.parts[i].label,optLabel(o,list)]).filter(Boolean),unit,pv:chair.priceVersion||'OM 2026 list pricing',at:new Date().toISOString().slice(0,10),link:shareURL(chair)};
 }
 function boardAdd(){
   const id=BOARD_IDS[inspected.slug];if(!id)return;
@@ -704,6 +722,8 @@ function describeSelection(index){
   $('#part-note').textContent=[facts&&facts+'.',option.note||part.note,applies?'':part.whenNote].filter(Boolean).join(' ');
   $('.choices').querySelectorAll('button[data-index]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.index)===index)));
 }
+// short name for the second mention of a long option label: 'TB133 barrier, seat only (TB133-1)' -> 'TB133-1'
+const shortLabel=o=>{const m=o.label.match(/\(([^()]+)\)$/);return m&&o.label.length>24?m[1]:o.label;};
 function resolveConflicts(chair,changed){
   const cfg=configuration(chair),notes=[];
   for(let pass=0;pass<3;pass++){
@@ -720,7 +740,7 @@ function resolveConflicts(chair,changed){
         const altIdx=before.alt?part.options.findIndex(x=>x.code===before.alt):-1;
         const pick=[...(altIdx>=0?[altIdx]:[]),chair.defaults[target],...part.options.keys()].find(n=>!blocked(part.options[n]));
         cfg.indices[target]=pick;fixed=true;
-        notes.push(part.label+' changed from '+before.label+' to '+part.options[pick].label+', because '+(i===changed?o.label:list.find(x=>x.group===key).label)+' can\u2019t be combined with '+before.label+'.');
+        notes.push(part.label+' is now '+part.options[pick].label+': '+shortLabel(i===changed?o:list.find(x=>x.group===key))+' can\u2019t be combined with '+shortLabel(before)+'.');
       }
     });
     // a fabric priced by another choice (Wrap/Jacket) must be offered for it: keep the pattern if possible
@@ -733,7 +753,7 @@ function resolveConflicts(chair,changed){
       if(pick==null)return;
       const byLabel=selection(chair).find(x=>x.group===part.priceBy).label;
       cfg.indices[i]=pick;fixed=true;
-      notes.push(part.label+' changed from '+o.label+' to '+part.options[pick].label+', because '+o.label+' isn\u2019t offered for '+byLabel+'.');
+      notes.push(part.label+' is now '+part.options[pick].label+': '+shortLabel(o)+' isn\u2019t offered for '+byLabel+'.');
     });
     if(!fixed)break;
   }
@@ -751,16 +771,16 @@ function chooseOption(index){
     const bNotes=resolveConflicts(inspected,partIndex),B=cfg.indices.slice();
     if(!bNotes.length){
       const key=Object.keys(picked.excludes||{})[0],ki=inspected.parts.findIndex(p=>p.key===key),keepLabel=ki>=0?inspected.parts[ki].options[prev[ki]].label:'';
-      const diff=(st,skip)=>st.map((n,i)=>n!==prev[i]&&i!==skip?inspected.parts[i].options[n].label:null).filter(Boolean).join(' + ');
-      choices=[{indices:B,text:'Keep '+keepLabel+' and use '+diff(B)},{indices:A,text:'Remove '+keepLabel+' and use '+picked.label+(diff(A,partIndex)?' with '+diff(A,partIndex):'')}];
-      changes=[part.label+' set to '+part.options[altIdx].label+' instead of '+picked.label+', because '+picked.label+' can\u2019t be combined with '+keepLabel+'.'];
+      const sh=o=>shortLabel(o).split(',')[0],diff=(st,skip)=>st.map((n,i)=>n!==prev[i]&&i!==skip?sh(inspected.parts[i].options[n]):null).filter(Boolean).join(' \u00b7 ');
+      choices=[{indices:B,text:'Keep '+sh(inspected.parts[ki].options[prev[ki]])+' \u00b7 '+diff(B)},{indices:A,text:'Switch to '+[diff(A,partIndex),sh(picked)].filter(Boolean).join(' \u00b7 ')}];
+      changes=[part.label+' is now '+part.options[altIdx].label+': '+shortLabel(picked)+' can\u2019t be combined with '+keepLabel+'.'];
     }else cfg.indices.splice(0,cfg.indices.length,...A);
   }
   const note=$('#quote-change');
   note.textContent=changes.join(' ');note.hidden=true;const near=$('#choice-change');near.replaceChildren();near.hidden=!changes.length;undoState=changes.length?prev:null;
   near.dataset.prevUnit=changes.length?unitWith(inspected,prev):'';
-  if(changes.length){near.append('Changed to keep this orderable: '+changes.join(' ')+' ');
-    const was=unitWith(inspected,prev),fmt=u=>(u-was===0?'no change':(u>was?'+':'\u2212')+dollar.format(Math.abs(u-was)))+' \u00b7 '+dollar.format(u)+' each';
+  if(changes.length){const head=document.createElement('b');head.textContent=changes.length>1?changes.length+' changes to keep this orderable':'Changed to keep this orderable';near.append(head);const ul=document.createElement('ul');ul.className='change-list';changes.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.append(li);});near.append(ul);
+    const was=unitWith(inspected,prev),fmt=u=>dollar.format(u)+' each, '+(u-was===0?'no change':(u>was?'+':'\u2212')+dollar.format(Math.abs(u-was)));
     if(choices){const box=document.createElement('span');box.className='change-choices';box.setAttribute('role','group');box.setAttribute('aria-label','Choose how to resolve');
       choices.forEach((c,k)=>{const b=document.createElement('button');b.type='button';b.className='change-choice';b.textContent=c.text+' ('+fmt(unitWith(inspected,c.indices))+')';b.setAttribute('aria-pressed',String(k===0));
         b.onclick=()=>{cfg.indices.splice(0,cfg.indices.length,...c.indices);box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));persist(inspected);describeSelection(cfg.indices[partIndex]);renderQuote();showMode(true);};box.append(b);});

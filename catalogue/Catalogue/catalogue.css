@@ -334,3 +334,21 @@ dialog{width:min(1170px,95vw);padding:0;max-height:92svh;background:var(--paper)
 #compare tr.current{background:#eef6f2}
 #compare td button{margin-top:.2rem;border:1px solid var(--ink);background:none;border-radius:14px;padding:.1rem .55rem;font-size:.72rem}
 @media(max-width:760px){#compare tbody th{width:auto}#compare table,#compare tbody,#compare tr,#compare th,#compare td{display:block}#compare thead{display:none}#compare tr{border-top:1px solid #e3e8e0;padding:.3rem 0}#compare th,#compare td{border:0;padding:.15rem 0}}
+#choice-change>b{display:block;margin-bottom:.15rem}
+#choice-change .change-list{margin:.1rem 0 .4rem 1.1rem;padding:0}
+#choice-change .change-list li{margin:.1rem 0}
+/* R9: specifications and OM product resources */
+#resources{margin:1.6rem 0 .5rem;padding-top:1.2rem;border-top:1px solid #dde2d8}
+#resources h3{margin:0 0 .8rem}
+#spec-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.2rem 1.4rem;margin:0 0 1.1rem}
+#spec-facts>div{padding:.45rem 0;border-bottom:1px solid #e6e9e2}
+#spec-facts dt{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#5b705f}
+#spec-facts dd{margin:.1rem 0 0;font-size:.9rem;line-height:1.4}
+#spec-facts dd small{display:block;font-size:.7rem;color:#7a8a7d;margin-top:.1rem}
+#resource-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem 1.4rem}
+#resource-links h4{margin:0 0 .3rem;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#5b705f}
+#resource-links ul{list-style:none;margin:0;padding:0}
+#resource-links li{margin:.15rem 0}
+#resource-links a{display:inline-flex;align-items:center;gap:.4rem;min-height:32px;color:#19392d}
+#resource-links a span{font-size:.65rem;border:1px solid #b9c4b9;border-radius:.3rem;padding:0 .3rem;color:#5b705f}
+#resources-note{font-size:.78rem;color:#5b705f;margin-top:.9rem}

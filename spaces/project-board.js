@@ -7,6 +7,12 @@
   const products = window.calProducts || {};
   const spaces = window.calSpaces || {};
   const base = new URL('.', document.currentScript.src);
+  // Links handed to clients always point at the deployed site, also from a local preview.
+  const publicURL = href => {
+    const url = new URL(href);
+    if (/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(url.hostname)) return 'https://momentum408.github.io/cal-ergonomics-studio' + url.pathname + url.search + url.hash;
+    return url.href;
+  };
   let items = load();
   const listeners = new Set();
 
@@ -22,6 +28,8 @@
   const keyOf = item => item.id + '|' + (item.space || '') + '|' + (item.cfg ? item.cfg.spec : '');
   const has = (id, space) => items.some(item => item.id === id && item.space === space && !item.cfg);
   const money = n => '$' + Math.round(n).toLocaleString('en-US');
+  const headOf = c => c.head || c.opts.slice(0, 4).map(([, v]) => v).join(' · ');
+  const unitsWord = (n, kind) => n + ' ' + (/chair|seat|stool/i.test(kind || '') ? (n === 1 ? 'chair' : 'chairs') : (n === 1 ? 'unit' : 'units'));
   const cfgOk = c => c && typeof c.spec === 'string' && Array.isArray(c.opts) && Number.isFinite(+c.unit);
 
   function add(id, space, zone) {
@@ -73,22 +81,32 @@
       space: spaces[item.space] ? spaces[item.space].name : '',
       zone: item.zone, maker: product.maker, name: item.cfg ? item.cfg.title : product.name, kind: product.kind,
       qty: item.qty, note: item.note, url: item.cfg ? item.cfg.link : product.url,
-      ref: item.cfg ? item.cfg.spec : '', options: item.cfg ? item.cfg.opts.map(([k, v]) => k + ': ' + v).join('; ') : '',
+      ref: item.cfg ? item.cfg.spec : '', head: item.cfg ? headOf(item.cfg) : '', options: item.cfg ? item.cfg.opts.map(([k, v]) => k + ': ' + v).join('; ') : '',
       unit: item.cfg ? +item.cfg.unit : null, ext: item.cfg ? +item.cfg.unit * item.qty : null,
       source: item.cfg ? item.cfg.pv : '', date: item.cfg ? item.cfg.at : ''
     };
   });
+  // One set of totals for the screen, text, CSV, email and print, so every handoff agrees.
+  function totals() {
+    const all = rows(), priced = all.filter(r => r.ref), open = all.filter(r => !r.ref);
+    return {lines: all.length, units: all.reduce((s, r) => s + r.qty, 0), subtotal: priced.reduce((s, r) => s + r.ext, 0), priced, open};
+  }
   function asText() {
     const lines = rows().map(r => `${r.qty} × ${r.name} (${r.maker}, ${r.kind})${r.space ? ` · ${r.space}${r.zone ? ' / ' + r.zone : ''}` : ''}${r.note ? ` · Note: ${r.note}` : ''}` +
-      (r.ref ? `\n    Configuration reference: ${r.ref}\n    ${r.options}\n    List ${money(r.unit)} each, ${money(r.ext)} for ${r.qty} · ${r.source} · configured ${r.date}\n    ${r.url}` : ''));
-    const priced = rows().filter(r => r.ref);
-    if (priced.length) lines.push('', `Estimated list for configured items: ${money(priced.reduce((s, r) => s + r.ext, 0))} (public list estimate, not a dealer quote).`);
+      (r.ref ? `\n    ${r.head}\n    Configuration reference: ${r.ref}\n    ${r.options}\n    List ${money(r.unit)} each, ${money(r.ext)} for ${r.qty} · ${r.source} · configured ${r.date}\n    ${publicURL(r.url)}` : '\n    Not configured: price on request'));
+    const t = totals();
+    lines.push('', `${t.lines} product line${t.lines === 1 ? '' : 's'} · ${t.units} unit${t.units === 1 ? '' : 's'}`);
+    if (t.priced.length) lines.push(`Configured list subtotal: ${money(t.subtotal)} (public list estimate, not a dealer quote).`);
+    if (t.open.length) lines.push(`Not in the subtotal (${t.open.length} unpriced line${t.open.length === 1 ? '' : 's'}): ${t.open.map(r => r.name + ' × ' + r.qty).join(', ')}.`);
     return lines.join('\n');
   }
   function asCSV() {
     const cell = value => `"${String(value ?? '').replace(/"/g, '""')}"`;
     const head = ['Space', 'Zone', 'Manufacturer', 'Product', 'Type', 'Quantity', 'Configuration reference', 'Options', 'Unit list (USD)', 'Extended list (USD)', 'Price source', 'Configured on', 'Notes', 'Link'];
-    return [head, ...rows().map(r => [r.space, r.zone, r.maker, r.name, r.kind, r.qty, r.ref, r.options, r.unit ?? '', r.ext ?? '', r.source, r.date, r.note, r.url])].map(line => line.map(cell).join(',')).join('\r\n');
+    const t = totals();
+    const body = rows().map(r => [r.space, r.zone, r.maker, r.name, r.kind, r.qty, r.ref, r.options, r.unit ?? '', r.ext ?? (r.ref ? '' : 'Price on request'), r.source, r.date, r.note, publicURL(r.url)]);
+    const foot = [['', '', '', 'Configured list subtotal', '', t.units, '', '', '', t.subtotal, 'Public list estimate, not a dealer quote', '', t.open.length ? 'Unpriced: ' + t.open.map(r => r.name + ' × ' + r.qty).join(', ') : '', '']];
+    return [head, ...body, ...foot].map(line => line.map(cell).join(',')).join('\r\n');
   }
 
   // Interface: a floating button and a dialog.
@@ -103,6 +121,7 @@
     <div class="board-head"><div><p>Your shortlist</p><h2 id="board-title">Project board</h2></div><button type="button" class="board-close">Close</button></div>
     <label class="board-project">Project name <input type="text" placeholder="e.g. Valley Clinic, 2nd floor" autocomplete="off"></label>
     <div class="board-list"></div>
+    <div class="board-summary" aria-live="polite"></div>
     <p class="board-empty">Nothing here yet. Tap a piece of furniture in any space and choose <b>Add to project board</b>.</p>
     <div class="board-actions">
       <button type="button" data-act="email" class="board-primary">Send to Cal Ergonomics</button>
@@ -123,11 +142,18 @@
   projectName.addEventListener('input', () => { try { localStorage.setItem(KEY + '-name', projectName.value); } catch {} });
 
   let toastTimer = 0;
-  function toast(message) {
-    live.textContent = message;
+  function toast(message, undo) {
+    (dialog.open ? dialog : document.body).append(live); // a modal dialog makes the page inert, so the toast lives inside it while open
+    live.replaceChildren(message);
+    if (undo) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = 'Undo';
+      b.addEventListener('click', () => { undo(); live.removeAttribute('data-show'); });
+      live.append(' ', b);
+    }
     live.toggleAttribute('data-show', true);
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => live.removeAttribute('data-show'), 2600);
+    toastTimer = setTimeout(() => live.removeAttribute('data-show'), undo ? 6000 : 2600);
   }
 
   const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
@@ -138,6 +164,12 @@
     dialog.querySelector('.board-empty').hidden = items.length > 0;
     dialog.querySelectorAll('[data-act]').forEach(el => { if (el.dataset.act !== 'print') el.disabled = !items.length; });
     list.replaceChildren();
+    const t = totals(), summary = dialog.querySelector('.board-summary');
+    summary.hidden = !items.length;
+    summary.innerHTML = items.length ? `<p>${t.lines} product line${t.lines === 1 ? '' : 's'} · ${t.units} unit${t.units === 1 ? '' : 's'}</p>` +
+      (t.priced.length ? `<p class="board-subtotal"><span>Configured list subtotal</span><b>${money(t.subtotal)}</b></p>` : '') +
+      (t.open.length ? `<p class="board-open"><span>${t.open.length} unpriced line${t.open.length === 1 ? '' : 's'}, not in the subtotal</span><span>${esc(t.open.map(r => r.name + ' × ' + r.qty).join(', '))}</span></p>` : '') +
+      (t.priced.length ? '<p class="board-fine">Public list estimate from manufacturer list prices, not a dealer quote.</p>' : '') : '';
     const bySpace = new Map();
     for (const item of items) {
       const name = spaces[item.space] ? spaces[item.space].name : 'Other';
@@ -151,11 +183,14 @@
         const product = products[item.id];
         const row = document.createElement('div');
         row.className = 'board-row';
+        const c = item.cfg;
         row.innerHTML = `<img src="${new URL(product.img, base).href}" alt="" loading="lazy" ${product.cutout ? 'data-cutout' : ''}>
-          <div class="board-info"><p>${product.maker} · ${item.zone || product.kind}</p><h4>${item.cfg ? esc(item.cfg.title) : product.name}</h4>${item.cfg ? `<p class="board-cfg"><code>${esc(item.cfg.spec)}</code><br>${esc(item.cfg.opts.slice(0, 6).map(([k, v]) => v).join(' · '))}<br>List ${money(item.cfg.unit)} each · <b>${money(item.cfg.unit * item.qty)}</b> · ${esc(item.cfg.pv)} · configured ${esc(item.cfg.at)} · <a href="${esc(item.cfg.link)}">Open configuration</a></p>` : ''}
-          <input type="text" class="board-note" placeholder="Notes: finish, fabric, room…" aria-label="Notes for ${product.name}"></div>
-          <div class="board-qty"><button type="button" aria-label="Fewer ${product.name}">−</button><input type="number" min="1" inputmode="numeric" aria-label="Quantity of ${product.name}"><button type="button" aria-label="More ${product.name}">+</button></div>
-          <button type="button" class="board-remove" aria-label="Remove ${product.name}">✕</button>`;
+          <div class="board-info"><div class="board-title"><div><p>${product.maker} · ${esc(item.zone || product.kind)}</p><h4>${c ? esc(c.title) : product.name}</h4></div><button type="button" class="board-remove" aria-label="Remove ${esc(c ? c.title + ', ' + headOf(c) : product.name)}">✕</button></div>
+          ${c ? `<p class="board-head-line">${esc(headOf(c))}</p>
+          <p class="board-price"><span>${unitsWord(item.qty, product.kind)} · ${money(c.unit)} each</span><b>${money(c.unit * item.qty)}</b></p>
+          <details class="board-cfg"><summary>Configuration reference <code>${esc(c.spec)}</code></summary><ul>${c.opts.map(([k, v]) => `<li><span>${esc(k)}</span> ${esc(v)}</li>`).join('')}</ul><p>${esc(c.pv)} · configured ${esc(c.at)} · <a href="${esc(c.link)}">Open configuration</a></p></details>` : `<p class="board-price board-unpriced"><span>${unitsWord(item.qty, product.kind)} · not configured</span><b>Price on request</b></p>`}
+          <input type="text" class="board-note" placeholder="Notes: finish, fabric, room…" aria-label="Notes for ${esc(c ? c.title : product.name)}"></div>
+          <div class="board-qty"><button type="button" aria-label="Fewer ${product.name}">−</button><input type="number" min="1" inputmode="numeric" aria-label="Quantity of ${product.name}"><button type="button" aria-label="More ${product.name}">+</button></div>`;
         const qty = row.querySelector('.board-qty input');
         qty.value = item.qty;
         const note = row.querySelector('.board-note');
@@ -165,11 +200,44 @@
         const [less, more] = row.querySelectorAll('.board-qty button');
         less.addEventListener('click', () => { item.qty = Math.max(1, item.qty - 1); save(); });
         more.addEventListener('click', () => { item.qty += 1; save(); });
-        row.querySelector('.board-remove').addEventListener('click', () => { items = items.filter(other => keyOf(other) !== keyOf(item)); save(); });
+        row.querySelector('.board-remove').addEventListener('click', () => {
+          const at = items.indexOf(item);
+          items = items.filter(other => keyOf(other) !== keyOf(item)); save();
+          toast(`Removed ${c ? c.title : product.name}`, () => { items.splice(Math.min(at, items.length), 0, item); save(); });
+        });
         section.append(row);
       }
       list.append(section);
     }
+  }
+
+  // Print is a document of its own (Letter, branded, totals, no form controls), not the dialog with buttons hidden.
+  function printHTML(title) {
+    const t = totals(), today = new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
+    const groups = new Map();
+    for (const r of rows()) { const k = r.space || 'No room yet'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
+    const body = [...groups].map(([space, list]) => `<h2>${esc(space)}</h2><table><thead><tr><th>Qty</th><th>Product</th><th>Configuration</th><th class="n">Unit list</th><th class="n">Extended</th></tr></thead><tbody>` +
+      list.map(r => `<tr><td>${r.qty}</td><td><b>${esc(r.name)}</b><br><small>${esc(r.maker)} · ${esc(r.zone || r.kind)}</small></td><td>${r.ref ? `<b>${esc(r.head)}</b><br><code>${esc(r.ref)}</code><br><small>${esc(r.options)}</small><br><small>${esc(r.source)} · configured ${esc(r.date)}</small>` : '<i>Not configured. Your rep confirms options and price.</i>'}${r.note ? `<br><small>Note: ${esc(r.note)}</small>` : ''}</td><td class="n">${r.ref ? money(r.unit) : '—'}</td><td class="n">${r.ref ? money(r.ext) : 'On request'}</td></tr>`).join('') + '</tbody></table>').join('');
+    return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)} · Cal Ergonomics project board</title><style>
+@page{size:letter;margin:.5in .55in}body{font:9.5pt/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f2a24;margin:0}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5pt solid #19392d;padding-bottom:6pt;margin-bottom:10pt}
+header p{margin:0;font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:#4c6a55}header h1{margin:1pt 0 0;font-size:15pt}header span{font-size:8.5pt;color:#555;text-align:right}
+.sum{display:grid;grid-template-columns:1fr auto;gap:2pt 12pt;border:.75pt solid #c9d1c6;border-radius:4pt;padding:6pt 9pt;margin-bottom:10pt;break-inside:avoid}.sum b{font-size:12pt}.sum .r{text-align:right}
+h2{font-size:10.5pt;margin:10pt 0 4pt;color:#19392d}table{width:100%;border-collapse:collapse}th{font-size:7.5pt;text-transform:uppercase;letter-spacing:.05em;text-align:left;color:#555;border-bottom:.75pt solid #999;padding:3pt 4pt}
+td{vertical-align:top;padding:5pt 4pt;border-bottom:.5pt solid #d8ddd5}tr{break-inside:avoid}.n{text-align:right;white-space:nowrap}code{font:8pt ui-monospace,Menlo,Consolas,monospace;word-break:break-all}small{color:#4a564d;font-size:8pt}
+footer{margin-top:10pt;padding-top:5pt;border-top:.75pt solid #999;font-size:8pt;color:#555;break-inside:avoid}</style></head><body>
+<header><div><p>Cal Ergonomics · Project board</p><h1>${esc(title)}</h1></div><span>${today}<br>${t.lines} line${t.lines === 1 ? '' : 's'} · ${t.units} unit${t.units === 1 ? '' : 's'}</span></header>
+<div class="sum">${t.priced.length ? `<span>Configured list subtotal (${t.priced.length} line${t.priced.length === 1 ? '' : 's'})</span><b class="r">${money(t.subtotal)}</b>` : ''}${t.open.length ? `<span>Not in the subtotal: ${esc(t.open.map(r => r.name + ' × ' + r.qty).join(', '))}</span><span class="r">Price on request</span>` : ''}</div>
+${body}
+<footer>Public list estimate from manufacturer list prices, not a dealer quote. Dealer net pricing, freight, installation and tax are not included. Verify configuration references with your Cal Ergonomics rep before ordering.<br>Cal Ergonomics · 21730 Stevens Creek Blvd, Suite 103, Cupertino, CA 95014 · (408) 253-0985 · ${EMAIL}</footer></body></html>`;
+  }
+  function printBoard(title) {
+    const frame = document.createElement('iframe');
+    frame.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0';
+    document.body.append(frame);
+    const doc = frame.contentDocument; doc.open(); doc.write(printHTML(title)); doc.close();
+    frame.contentWindow.focus(); frame.contentWindow.print();
+    setTimeout(() => frame.remove(), 1000);
   }
 
   async function copy(text, message) {
@@ -183,8 +251,8 @@
     const title = projectName.value.trim() || 'Project board';
     if (act.dataset.act === 'share') {
       const url = new URL(location.href);
-      url.searchParams.set('board', encode());
-      copy(url.href, 'Share link copied');
+      url.searchParams.set('board', encode()); url.hash = 'project-board';
+      copy(publicURL(url.href), 'Share link copied');
     } else if (act.dataset.act === 'copy') copy(`${title}\n\n${asText()}`, 'List copied');
     else if (act.dataset.act === 'csv') {
       const link = document.createElement('a');
@@ -193,13 +261,11 @@
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 2000);
     } else if (act.dataset.act === 'print') {
-      document.body.toggleAttribute('data-printing-board', true);
-      window.print();
-      document.body.removeAttribute('data-printing-board');
+      printBoard(title);
     } else if (act.dataset.act === 'email') {
       const url = new URL(location.href);
-      url.searchParams.set('board', encode());
-      const body = `Hello Cal Ergonomics,\n\nI'd like to talk about this project.\n\n${title}\n\n${asText()}\n\nOpen the board: ${url.href}\n`;
+      url.searchParams.set('board', encode()); url.hash = 'project-board';
+      const body = `Hello Cal Ergonomics,\n\nI'd like to talk about this project.\n\n${title}\n\n${asText()}\n\nOpen the board: ${publicURL(url.href)}\n`;
       location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Project board: ' + title)}&body=${encodeURIComponent(body)}`;
     } else if (act.dataset.act === 'clear') {
       if (confirm('Remove everything from your project board?')) { items = []; save(); }
@@ -209,7 +275,7 @@
   button.addEventListener('click', () => dialog.showModal());
 
   if (location.hash === '#project-board') setTimeout(() => dialog.showModal(), 0);
-  window.calBoard = {add, addConfigured, has, open: () => dialog.showModal(), onChange: fn => listeners.add(fn), get items() { return items; }};
+  window.calBoard = {add, addConfigured, has, printHTML, asText, asCSV, open: () => dialog.showModal(), onChange: fn => listeners.add(fn), get items() { return items; }};
   render();
   importShared();
 })();
