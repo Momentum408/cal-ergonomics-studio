@@ -30,7 +30,8 @@
   const money = n => '$' + Math.round(n).toLocaleString('en-US');
   const headOf = c => c.head || (c.opts || []).slice(0, 4).map(([, v]) => v).join(' · ');
   const unitsWord = (n, kind) => n + ' ' + (/chair|seat|stool/i.test(kind || '') ? (n === 1 ? 'chair' : 'chairs') : (n === 1 ? 'unit' : 'units'));
-  const cfgOk = c => c && typeof c.spec === 'string' && (c.opts === undefined || Array.isArray(c.opts)) && Number.isFinite(+c.unit);
+  const cfgOk = c => c && typeof c.spec === 'string' && (c.opts === undefined || Array.isArray(c.opts)) && (c.unit == null || Number.isFinite(+c.unit));
+  const priced = c => c && c.unit != null && Number.isFinite(+c.unit);
 
   function add(id, space, zone) {
     if (!products[id]) return;
@@ -48,6 +49,7 @@
     if (found) found.qty += qty || 1;
     else items.push({id, space, zone: zone || '', qty: qty || 1, note: '', cfg});
     save();
+    toast(found ? `${cfg.title || products[id].name}: quantity now ${found.qty}` : `${cfg.title || products[id].name} added to your project board`);
   }
 
   // Shared links carry the board in ?board=… so a designer can hand a list to a client.
@@ -70,8 +72,8 @@
       let added = 0;
       for (let [id, space = '', zone = '', qty, note = '', cfg] of rows) {
         const item = {id, space, zone, qty: Math.max(1, +qty || 1), note: note || ''};
-        if (Array.isArray(cfg)) { const [spec, unit, head, at, pv] = cfg; cfg = {spec: String(spec || ''), unit: +unit, head: head || '', at: at || '', pv: pv || DEFAULT_PV, title: ((products[id] && products[id].name) || '') + ' ' + String(spec || '').split('-')[0]}; }
-        if (cfgOk(cfg)) { item.cfg = cfg; if (!cfg.opts) cfg.opts = []; if (!cfg.link) cfg.link = publicURL(new URL(`catalogue/index.html?ref=${encodeURIComponent(cfg.spec)}&qty=${item.qty}#${id}/inspect`, document.baseURI).href); }
+        if (Array.isArray(cfg)) { const [spec, unit, head, at, pv] = cfg; cfg = {spec: String(spec || ''), unit: unit == null || unit === '' ? null : +unit, head: head || '', at: at || '', pv: pv || DEFAULT_PV, title: ((products[id] && products[id].name) || '') + ' ' + String(spec || '').split('-')[0]}; }
+        if (cfgOk(cfg)) { item.cfg = cfg; if (!cfg.opts) cfg.opts = []; if (!cfg.link && !priced(cfg) && products[id]) cfg.link = publicURL(new URL((window.calCatalog?.families || []).some(f => f.id === id) ? `../products/${id}/index.html?m=${encodeURIComponent(cfg.spec)}` : products[id].url, base).href); if (!cfg.link) cfg.link = publicURL(new URL(`catalogue/index.html?ref=${encodeURIComponent(cfg.spec)}&qty=${item.qty}#${id}/inspect`, document.baseURI).href); }
         if (!products[id] || items.some(other => keyOf(other) === keyOf(item))) continue;
         items.push(item); added++;
       }
@@ -89,18 +91,18 @@
       zone: item.zone, maker: product.maker, name: item.cfg ? item.cfg.title : product.name, kind: product.kind,
       qty: item.qty, note: item.note, url: item.cfg ? item.cfg.link : product.url,
       ref: item.cfg ? item.cfg.spec : '', head: item.cfg ? headOf(item.cfg) : '', options: item.cfg ? (item.cfg.opts || []).map(([k, v]) => k + ': ' + v).join('; ') : '',
-      unit: item.cfg ? +item.cfg.unit : null, ext: item.cfg ? +item.cfg.unit * item.qty : null,
+      unit: priced(item.cfg) ? +item.cfg.unit : null, ext: priced(item.cfg) ? +item.cfg.unit * item.qty : null,
       source: item.cfg ? item.cfg.pv : '', date: item.cfg ? item.cfg.at : ''
     };
   });
   // One set of totals for the screen, text, CSV, email and print, so every handoff agrees.
   function totals() {
-    const all = rows(), priced = all.filter(r => r.ref), open = all.filter(r => !r.ref);
+    const all = rows(), priced = all.filter(r => r.unit != null), open = all.filter(r => r.unit == null);
     return {lines: all.length, units: all.reduce((s, r) => s + r.qty, 0), subtotal: priced.reduce((s, r) => s + r.ext, 0), priced, open};
   }
   function asText() {
     const lines = rows().map(r => `${r.qty} × ${r.name} (${r.maker}, ${r.kind})${r.space ? ` · ${r.space}${r.zone ? ' / ' + r.zone : ''}` : ''}${r.note ? ` · Note: ${r.note}` : ''}` +
-      (r.ref ? `\n    ${r.head}\n    Configuration reference: ${r.ref}\n    ${r.options}\n    List ${money(r.unit)} each, ${money(r.ext)} for ${r.qty} · ${r.source} · configured ${r.date}\n    ${publicURL(r.url)}` : '\n    Not configured: price on request'));
+      (r.ref ? `\n    ${r.head}\n    Configuration reference: ${r.ref}\n    ${r.options}\n    ${r.unit != null ? `List ${money(r.unit)} each, ${money(r.ext)} for ${r.qty} · ` : 'Price on request · '}${r.source} · configured ${r.date}\n    ${publicURL(r.url)}` : '\n    Not configured: price on request'));
     const t = totals();
     lines.push('', `${t.lines} product line${t.lines === 1 ? '' : 's'} · ${t.units} unit${t.units === 1 ? '' : 's'}`);
     if (t.priced.length) lines.push(`Configured list subtotal: ${money(t.subtotal)} (public list estimate, not a dealer quote).`);
@@ -111,7 +113,7 @@
     const cell = value => `"${String(value ?? '').replace(/"/g, '""')}"`;
     const head = ['Space', 'Zone', 'Manufacturer', 'Product', 'Type', 'Quantity', 'Configuration reference', 'Options', 'Unit list (USD)', 'Extended list (USD)', 'Price source', 'Configured on', 'Notes', 'Link'];
     const t = totals();
-    const body = rows().map(r => [r.space, r.zone, r.maker, r.name, r.kind, r.qty, r.ref, r.options, r.unit ?? '', r.ext ?? (r.ref ? '' : 'Price on request'), r.source, r.date, r.note, publicURL(r.url)]);
+    const body = rows().map(r => [r.space, r.zone, r.maker, r.name, r.kind, r.qty, r.ref, r.options, r.unit ?? '', r.ext ?? 'Price on request', r.source, r.date, r.note, publicURL(r.url)]);
     const foot = [['', '', '', 'Configured list subtotal', '', t.units, '', '', '', t.subtotal, 'Public list estimate, not a dealer quote', '', t.open.length ? 'Unpriced: ' + t.open.map(r => r.name + ' × ' + r.qty).join(', ') : '', '']];
     return [head, ...body, ...foot].map(line => line.map(cell).join(',')).join('\r\n');
   }
@@ -195,7 +197,7 @@
         row.innerHTML = `<figure class="board-thumb"><img src="${thumb || new URL(product.img, base).href}" alt="${thumb ? esc('This configuration: ' + headOf(c)) : ''}" loading="lazy" ${product.cutout || thumb ? 'data-cutout' : ''}>${c && !thumb ? '<figcaption>Reference photo</figcaption>' : ''}</figure>
           <div class="board-info"><div class="board-title"><div><p>${product.maker} · ${esc(item.zone || product.kind)}</p><h4>${c ? esc(c.title) : product.name}</h4></div><button type="button" class="board-remove" aria-label="Remove ${esc(c ? c.title + ', ' + headOf(c) : product.name)}">✕</button></div>
           ${c ? `<p class="board-head-line">${esc(headOf(c))}</p>
-          <p class="board-price"><span>${unitsWord(item.qty, product.kind)} · ${money(c.unit)} each</span><b>${money(c.unit * item.qty)}</b></p>
+          ${priced(c) ? `<p class="board-price"><span>${unitsWord(item.qty, product.kind)} · ${money(c.unit)} each</span><b>${money(c.unit * item.qty)}</b></p>` : `<p class="board-price board-unpriced"><span>${unitsWord(item.qty, product.kind)}</span><b>Price on request</b></p>`}
           <details class="board-cfg"><summary>Configuration reference <code>${esc(c.spec)}</code></summary>${c.opts && c.opts.length ? `<ul>${c.opts.map(([k, v]) => `<li><span>${esc(k)}</span> ${esc(v)}</li>`).join('')}</ul>` : `<p><a href="${esc(c.link)}">Open this configuration</a> to see every option.</p>`}<p>${esc(c.pv)} · configured ${esc(c.at)} · <a href="${esc(c.link)}">Open configuration</a></p></details>` : `<p class="board-price board-unpriced"><span>${unitsWord(item.qty, product.kind)} · not configured</span><b>Price on request</b></p>`}
           <input type="text" class="board-note" placeholder="Notes: finish, fabric, room…" aria-label="Notes for ${esc(c ? c.title : product.name)}"></div>
           <div class="board-qty"><button type="button" aria-label="Fewer ${product.name}">−</button><input type="number" min="1" inputmode="numeric" aria-label="Quantity of ${product.name}"><button type="button" aria-label="More ${product.name}">+</button></div>`;
@@ -239,7 +241,7 @@
     let h = 2166136261; for (const ch of JSON.stringify(rows().map(r => [r.name, r.ref, r.qty, r.space]))) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
     const boardId = 'PB-' + h.toString(36).toUpperCase().padStart(7, '0').slice(0, 7);
     const body = [...groups].map(([space, list]) => `<table><thead><tr class="room"><th colspan="5">${esc(space)} <span>· ${list.length} line${list.length === 1 ? '' : 's'}</span></th></tr><tr><th>Qty</th><th>Product</th><th>Configuration</th><th class="n">Unit list</th><th class="n">Extended</th></tr></thead><tbody>` +
-      list.map(r => `<tr><td>${r.qty}</td><td><b>${esc(r.name)}</b><br><small>${esc(r.maker)} · ${esc(r.zone || r.kind)}</small></td><td>${r.ref ? `<b>${esc(r.head)}</b><br><code>${hy(r.ref)}</code><br><small>${esc(r.source)} · configured ${esc(r.date)}</small>` : '<i>Not configured. Your rep confirms options and price.</i>'}${r.note ? `<br><small>Note: ${esc(r.note)}</small>` : ''}</td><td class="n">${r.ref ? money(r.unit) : '—'}</td><td class="n">${r.ref ? money(r.ext) : 'On request'}</td></tr>`).join('') + '</tbody></table>').join('');
+      list.map(r => `<tr><td>${r.qty}</td><td><b>${esc(r.name)}</b><br><small>${esc(r.maker)} · ${esc(r.zone || r.kind)}</small></td><td>${r.ref ? `<b>${esc(r.head)}</b><br><code>${hy(r.ref)}</code><br><small>${esc(r.source)} · configured ${esc(r.date)}</small>` : '<i>Not configured. Your rep confirms options and price.</i>'}${r.note ? `<br><small>Note: ${esc(r.note)}</small>` : ''}</td><td class="n">${r.unit != null ? money(r.unit) : '—'}</td><td class="n">${r.unit != null ? money(r.ext) : 'On request'}</td></tr>`).join('') + '</tbody></table>').join('');
     return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)} · Cal Ergonomics project board</title><style>
 @page{size:letter;margin:.5in .55in .6in;@bottom-left{content:'${esc(title).replace(/'/g, '’')} · ${boardId}';font:7.5pt system-ui,sans-serif;color:#555}@bottom-right{content:'Page ' counter(page) ' of ' counter(pages);font:7.5pt system-ui,sans-serif;color:#555}}body{font:9.5pt/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f2a24;margin:0}
 header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5pt solid #19392d;padding-bottom:6pt;margin-bottom:10pt}
@@ -297,6 +299,8 @@ ${body}
   button.addEventListener('click', () => dialog.showModal());
 
   if (location.hash === '#project-board') setTimeout(() => dialog.showModal(), 0);
+  // another tab changed the board: reload it here so counts and lines agree everywhere
+  addEventListener('storage', e => { if (e.key === KEY) { items = load(); render(); listeners.forEach(fn => fn(items)); } });
   window.calBoard = {add, addConfigured, has, printHTML, emailDraft, asText, asCSV, open: () => dialog.showModal(), onChange: fn => listeners.add(fn), get items() { return items; }};
   render();
   importShared();

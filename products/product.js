@@ -28,13 +28,31 @@
   });
   try { if (localStorage.getItem('cal-units') === 'cm') setUnit('cm'); } catch {}
 
+  // ---- quote requests carry the exact model (and builder spec) the visitor picked
+  const quoteBase = document.querySelector('[data-quote]')?.getAttribute('href') || '';
+  function setQuote(code, spec, qty) {
+    if (!quoteBase) return;
+    const subj = decodeURIComponent((quoteBase.match(/subject=([^&]*)/) || [, ''])[1]);
+    const label = [...(document.querySelector('[data-model-select]')?.options || [])].find(o => o.value === code)?.textContent || code || '';
+    const page = location.href.split('#')[0].split('?')[0] + (code ? '?m=' + encodeURIComponent(code) : '');
+    const body = ['Hello Cal Ergonomics,', '', 'Please send a quote for:', subj.replace(/^Quote request: /, '') + (label ? ` · model ${label}` : ''),
+      spec ? `Specification: ${spec}` : '', `Quantity: ${qty || 1}`, `Product page: ${page}`, '', 'Project / location:', 'Timeline:', '', 'Thank you'].filter((l, i, a) => l || a[i - 1] !== '').join('\n');
+    const href = `mailto:support@omcal.com?subject=${encodeURIComponent(subj + (code ? ' ' + code : ''))}&body=${encodeURIComponent(body)}`;
+    document.querySelectorAll('[data-quote]').forEach(a => a.setAttribute('href', href));
+  }
+  window.calSetQuote = setQuote;
+
   // ---- add to board (plain family or a named model)
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-add]');
     if (!b || !board()) return;
-    const model = b.dataset.model;
+    // the model picked on the page (select, chip or card) travels with the line, so OM5 and OM5-EX stay separate lines
+    const model = b.dataset.model || document.querySelector('[data-model-select]')?.value;
     if (model && board().addConfigured) {
-      board().addConfigured(b.dataset.add, '', '', 1, {spec: model, title: model, opts: [['Model', model]], at: window.calCatalog?.sourced, link: location.pathname});
+      const name = document.querySelector('#pp-title')?.textContent.trim() || '';
+      const label = [...(document.querySelector('[data-model-select]')?.options || [])].find(o => o.value === model)?.textContent || model;
+      board().addConfigured(b.dataset.add, '', '', 1, {spec: model, title: `${name} ${model}`.trim(), head: label, opts: [['Model', label]], unit: null,
+        pv: 'Model selected on the product page; your Cal rep confirms options and price', at: window.calCatalog?.sourced, link: location.href.split('#')[0].split('?')[0] + '?m=' + encodeURIComponent(model)});
     } else {
       board().add(b.dataset.add, '', model || '');
     }
@@ -122,6 +140,7 @@
     if (t) { setGroup(t.dataset.group); show(t); }
     const code = c.dataset.modelChip;
     document.querySelectorAll('.hero-actions [data-add], .sticky-buy [data-add]').forEach(b => { b.dataset.model = code; });
+    setQuote(code);
     const sm = document.querySelector('[data-sticky-model]');
     const cn = document.querySelector('[data-cfg-name]');
     if (sm) { const o = [...(document.querySelector('[data-model-select]')?.options || [])].find(x => x.value === code); sm.textContent = 'Selected: ' + (o ? o.textContent : code); if (cn) cn.setAttribute('aria-label', 'Configure ' + sm.textContent.replace(/^Selected: /, '')); }
@@ -343,6 +362,7 @@
     return out;
   }
   function render() {
+    queueMicrotask(() => window.calSetQuote?.(model.code, Object.keys(opts).length ? [model.code, ...Object.values(opts)].join(' · ') : '', qty));
     const hs = document.querySelector('[data-model-select]');
     if (hs && [...hs.options].some(o => o.value === model.code) && hs.value !== model.code) { hs.value = model.code; const c = [...document.querySelectorAll('[data-model-chip]')].find(x => x.dataset.modelChip === model.code); if (c) c.click(); }
     document.querySelectorAll('[data-pick]').forEach(b => { const c = b.closest('.model'); if (!c) return; const on = b.dataset.pick === model.code; c.classList.toggle('sel', on); on ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current'); b.textContent = on ? 'Configure' : 'Select & configure'; });
