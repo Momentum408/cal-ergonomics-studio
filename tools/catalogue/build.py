@@ -1096,7 +1096,7 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=21" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=22" defer></script>\n')
 
 
 DIM_LABEL = {'com': 'Customer’s own material (COM)', 'travel range (ht.)': 'Seat-height adjustment', 'travel range': 'Seat-height adjustment'}
@@ -1155,9 +1155,14 @@ def om_models(f):
     for m in f['models']:
         groups.setdefault(m['group'], []).append(m)
     tabs = []
+    cmp_rows = []
     for g, ms in groups.items():
         items = []
         for m in ms:
+            _dl = [(a, tidy_dim(b)) for a, b in m['dims'] if tidy_dim(b)]
+            _dd = {a.lower(): b for a, b in _dl}
+            if any(k in _dd for k in ('overall width', 'overall height', 'seat height')):
+                cmp_rows.append(f'<tr><th scope="row">{esc(om_name(m))}</th>' + ''.join(f'<td data-dim="{esc(_dd.get(k, ""))}">{esc(_dd.get(k, "–"))}</td>' for k in ('overall width', 'overall depth', 'overall height', 'seat height')) + '</tr>')
             dl = [(a, tidy_dim(b)) for a, b in m['dims'] if a.lower() not in ('carton weight', 'fedex weight', 'warranty') and tidy_dim(b)]
             dd = {a.lower(): b for a, b in dl}
             key = []
@@ -1188,6 +1193,7 @@ def om_models(f):
       <div class="block-head"><h2 id="models-title">Models &amp; specs <span class="count">({len(f['models'])})</span></h2>
       <div class="units" role="group" aria-label="Units"><button type="button" aria-pressed="true" data-unit="in">in</button><button type="button" aria-pressed="false" data-unit="cm">cm</button></div></div>
       {''.join(tabs) if len(groups) > 1 and any(len(v) > 1 for v in groups.values()) else '<ul class="models">' + ''.join(t.split('<ul class="models">', 1)[1].rsplit('</ul>', 1)[0] for t in tabs) + '</ul>'}
+      {f'<details class="fold cmp-specs"><summary>Compare specs <span class="count">({len(cmp_rows)})</span></summary><div class="cmp-wrap"><table class="cmp-table"><caption class="vh">{esc(f["name"])} model dimensions</caption><thead><tr><th scope="col">Model</th><th scope="col">Width</th><th scope="col">Depth</th><th scope="col">Height</th><th scope="col">Seat height</th></tr></thead><tbody>{"".join(cmp_rows)}</tbody></table></div></details>' if len(cmp_rows) > 2 else ''}
       {fabrics}
     </section>
     <section class="block builder" id="builder" aria-labelledby="builder-title">
@@ -1239,6 +1245,24 @@ def option_images(f):
     return out
 
 
+def common_suffix(names):
+    # e.g. "Conference Table" shared by most model names in a conference-table family
+    from collections import Counter
+    if len(names) < 4:
+        return ''
+    c = Counter(' '.join(re.sub(r'[®™]', '', n).split()[-2:]) for n in names if len(n.split()) > 2)
+    sfx, k = c.most_common(1)[0] if c else ('', 0)
+    return sfx if k >= 3 else ''
+
+
+def short_title(name, sfx):
+    plain = re.sub(r'[®™]', '', name)
+    if sfx and plain.endswith(' ' + sfx) and len(plain.split()) > len(sfx.split()) + 1 - 1:
+        head = name[:len(name) - len(sfx)].rstrip()
+        return f'{tm(head)}<span class="vh"> {esc(sfx)}</span>'
+    return tm(name)
+
+
 def other_models(f):
     if not f['models']:
         specs = f.get('specs') or []
@@ -1275,6 +1299,7 @@ def other_models(f):
         extra = (f'<h3>{size_h} <span class="count">({len(szs)})</span></h3><ul class="{lst(szs)}">{sizes}</ul>' if sizes else '') + (f'<h3>Colors <span class="count">({len(cols)})</span></h3>{'<label class="fin-find"><span>Find a color</span><input type="search" data-fin-find placeholder="Name or code" autocomplete="off"></label><p class="fine" data-fin-msg aria-live="polite"></p>' if len(cols) > 30 else ''}<p class="fine sample-note">Colors vary by screen. {samples}</p><ul class="{lst(cols)}">{colors}</ul>{more}' if colors else '')
         return f'''<section class="block" id="models" aria-labelledby="models-title"><h2 id="models-title">{'Shapes &amp; colors' if fx.get('colors') else 'Details'}</h2>{note}{body}
         {extra}</section>'''
+    sfx = common_suffix([m['name'] for m in f['models']])
     items = []
     for m in f['models']:
         desc = re.sub(r'^Home\s*/\s*(?:[^/]{1,60}/\s*)*' + re.escape(m['name']) + r'\s*', '', ' '.join(m['desc'][:2]).strip())
@@ -1300,7 +1325,7 @@ def other_models(f):
                 fin = f'<p class="finishes"><span>Finishes</span> {esc(", ".join(m["finishes"][:40]))}</p>'
         items.append(f'''<li class="model" id="m-{esc(slug(m['name']))}">
           <div class="model-img">{img_tag(m['img'], f"{f['maker']} {m['name']}", 'm-img', '(max-width:700px) 40vw, 14rem')}</div>
-          <div class="model-text"><h3 class="model-name">{tm(m['name'])}</h3>{f'<dl class="dims key">{"".join(chr(60) + "div>" + chr(60) + "dt>" + esc(a) + chr(60) + "/dt>" + chr(60) + "dd data-dim=" + chr(34) + esc(b) + chr(34) + ">" + esc(b) + chr(60) + "/dd>" + chr(60) + "/div>" for a, b in m["specs"][:2])}</dl>' if m['specs'] else ''}
+          <div class="model-text"><h3 class="model-name">{short_title(m['name'], sfx)}</h3>{f'<dl class="dims key">{"".join(chr(60) + "div>" + chr(60) + "dt>" + esc(a) + chr(60) + "/dt>" + chr(60) + "dd data-dim=" + chr(34) + esc(b) + chr(34) + ">" + esc(b) + chr(60) + "/dd>" + chr(60) + "/div>" for a, b in m["specs"][:2])}</dl>' if m['specs'] else ''}
           <details class="mrow"><summary>Details</summary>
           {f'<p>{esc(desc)}</p>' if desc else ''}{f'<dl class="dims">{specs}</dl>' if specs else ''}{fin}{variants}
           <p class="model-links">{'' if f['id'] in UNIT else f'<button class="textlink" type="button" data-add="{esc(f["id"])}" data-model="{esc(m["name"])}">Save {esc(m["name"])} to board</button>'}<a class="textlink" href="{esc(m['url'])}" rel="noopener" target="_blank">Manufacturer specs<span class="vh"> for {esc(m['name'])} (opens on {esc(host(m['url']))})</span> ↗</a></p></details>{f'<button class="btn small ghost mpick" type="button" data-select-model="{esc(m["name"])}" aria-label="Select model: {esc(m["name"])}">Select model</button><span class="sel-state" aria-hidden="true">✓ Selected</span>' if len(f['models']) > 1 and f['id'] not in UNIT else ''}</div></li>''')
