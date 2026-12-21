@@ -29,3 +29,10 @@ Rule learned again: Kling 4.5 takes of 10 s or more often hide a dissolve or a s
 
 ## v4 ("flow3", 2026-12-21): no truck
 Artur: "remove the truck from the beginning of the video, keep the rest of the shots". The film now opens on the oak (desktop t1a from frame 84, phone pt1 from frame 86, the first frames with no truck in view) and drops the old truck frames. Desktop 924 frames, phone 737. Scripts: /tmp/corp/build_v4.sh and build_v4m.sh (v3 scripts minus the [tr] segment). HEVC parts office-part-x*.bin. 0 new credits.
+
+## v5 ("flow4", 2026-12-21): aerial fly-in with the parked truck
+Artur: "the first frame of the corporate page should fly in from above the tech office, it has a cal ergonomics truck parked in front and then into the building". New opening, 8 s, before the v4 film:
+- Aerial key: Nano Banana Pro (gemini-3-pro-image) from `keys/aerial/truck434.jpg` (old truck frame, real livery) + `keys/aerial/t1a84.jpg` (the oak and glass doors) -> `keys/aerial/aerial1.jpg`; 9:16 recomposition of it for phones.
+- Kling 4.5 first = aerial key, tail = the v4 first frame (`t1a84.jpg` desktop, `pt186.jpg` phone), 8 s 1080p. The camera drops through the oak canopy, a natural wipe, and the last frame matches the v4 opening (mean difference 1.7/255), so frames 0-191 are prepended with no blend.
+- Desktop 1116 frames, phone 929; every beat shifted by 192 frames. HEVC parts office-part-y*.bin. Cache version flow4. Entrance stills = aerial frame 0.
+- Kling spend: 200 credits (2 stills, 2 takes, first takes used). Scripts and raw takes in project files corporate-review/film-v5/.
