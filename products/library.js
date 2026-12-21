@@ -22,7 +22,7 @@
         if (picked.size >= 3) { e.target.checked = false; announce('You can compare up to 3 at a time'); return; }
         picked.add(c.dataset.id);
       } else picked.delete(c.dataset.id);
-      updateBar();
+      save(); updateBar();
     });
   });
 
@@ -50,7 +50,7 @@
       c.hidden = !ok;
       if (ok) n++;
     });
-    count.textContent = n === data.families.length ? `${n} families` : `${n} of ${data.families.length} families`;
+    count.textContent = n === data.families.length ? `${n} families` : `${n} of ${data.families.length} ${data.families.length === 1 ? 'family' : 'families'}`;
     if (!n) count.textContent += '. Try fewer filters, or ask Cal: support@omcal.com';
     const p = new URLSearchParams();
     for (const [k, v] of fd) if (v && v !== 'on') p.set(k, v); else if (v === 'on') p.set(k, '1');
@@ -71,8 +71,9 @@
     bar.querySelector('[data-compare-n]').textContent = picked.size;
   }
   function announce(msg) { count.textContent = msg; setTimeout(() => apply(false), 2500); }
+  function save() { try { localStorage.setItem('cal-compare', JSON.stringify([...picked])); } catch {} }
   bar.querySelector('[data-compare-clear]').addEventListener('click', () => {
-    picked.clear(); grid.querySelectorAll('.pick input').forEach(i => (i.checked = false)); updateBar();
+    picked.clear(); grid.querySelectorAll('.pick input').forEach(i => (i.checked = false)); save(); updateBar();
   });
   bar.querySelector('[data-compare-open]').addEventListener('click', () => {
     const fs = [...picked].map(id => byId[id]);
@@ -97,4 +98,15 @@
     const a = e.target.closest('[data-add-cmp]');
     if (a && window.calBoard) window.calBoard.add(a.dataset.addCmp, '', '');
   });
+  // picks made on family pages (or a shared ?compare= link) carry over
+  const fromUrl = new URLSearchParams(location.search).get('compare');
+  let start = [];
+  try { start = fromUrl ? fromUrl.split(',') : (JSON.parse(localStorage.getItem('cal-compare')) || []); } catch {}
+  start.filter(id => byId[id]).slice(0, 3).forEach(id => {
+    picked.add(id);
+    const i = grid.querySelector(`.card[data-id="${CSS.escape(id)}"] .pick input`);
+    if (i) i.checked = true;
+  });
+  save(); updateBar();
+  if (fromUrl && picked.size) bar.querySelector('[data-compare-open]').click();
 })();

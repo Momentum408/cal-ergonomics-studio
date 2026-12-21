@@ -39,7 +39,7 @@ sunline-accessories          Sunline        models=  0 docs=  0 gallery= 0 hero=
 erfi-connect                 Erfi           models=  4 docs=  0 gallery= 8 hero=Y
 erfi-six                     Erfi           models=  3 docs=  3 gallery= 7 hero=Y
 erfi-test                    Erfi           models=  2 docs=  1 gallery= 8 hero=Y
-erfi-abz                     Erfi           models=  0 docs=  0 gallery= 8 hero=Y
+erfi-abz                     Erfi           models=  0 docs=  0 gallery= 7 hero=Y
 erfi-didactic                Erfi           models=  2 docs=  0 gallery= 7 hero=Y
 erfi-orgatower               Erfi           models=  0 docs=  0 gallery= 8 hero=Y
 sw-training                  SurfaceWorks   models= 13 docs=  9 gallery= 7 hero=Y
@@ -69,9 +69,9 @@ ls-bases                     Lone Star Ergo models=  2 docs=  0 gallery= 1 hero=
 ls-arms                      Lone Star Ergo models=  2 docs=  2 gallery= 1 hero=Y
 ls-cables                    Lone Star Ergo models=  2 docs=  2 gallery= 0 hero=Y
 ls-power                     Lone Star Ergo models=  2 docs=  2 gallery= 1 hero=Y
-lc-lighting                  LightCorp      models= 14 docs= 40 gallery= 1 hero=Y
+lc-lighting                  LightCorp      models= 14 docs= 40 gallery= 0 hero=Y
 lc-power                     LightCorp      models= 13 docs= 40 gallery= 1 hero=Y
-lc-accessories               LightCorp      models= 16 docs= 40 gallery= 3 hero=Y
+lc-accessories               LightCorp      models= 16 docs= 40 gallery= 2 hero=Y
 ps-wayfinding                People Signs   models=  2 docs= 13 gallery= 4 hero=Y
 ps-branding                  People Signs   models=  0 docs=  0 gallery= 8 hero=Y
 ps-recognition               People Signs   models=  0 docs=  0 gallery= 0 hero=-
@@ -82,4 +82,4 @@ ab-campfire                  August Berres  models=  0 docs=  0 gallery= 8 hero=
 ab-juce                      August Berres  models=  0 docs=  0 gallery= 4 hero=Y
 shadowspec-unity             ShadowSpec     models=  1 docs=  2 gallery= 6 hero=Y
 shadowspec-serenity          ShadowSpec     models=  1 docs=  3 gallery= 6 hero=Y
-contour-rollermouse          Contour Design models=  6 docs=  8 gallery= 7 hero=Y
+contour-rollermouse          Contour Design models=  6 docs=  8 gallery= 6 hero=Y
