@@ -566,6 +566,10 @@ def build(args):
                 hero = cands[0] if cands else None
         if not hero and fid in space_products:
             hero = None
+        ov = HERO_OVERRIDE.get(fid)
+        if ov:
+            pick = next((im for im in [im for m in f['models'] for im in m.get('imgs', [])] + f['gallery'] if im and im.get('src', '').endswith(ov)), None)
+            hero = pick or hero
         f['hero'] = hero
         f['spaceText'] = space_products.get(fid, {}).get('text', '')
         fams.append(f)
@@ -1096,6 +1100,10 @@ def family_page(f, fams):
 
 
 DIM_LABEL = {'com': 'Customer’s own material (COM)', 'travel range (ht.)': 'Seat-height adjustment', 'travel range': 'Seat-height adjustment'}
+
+
+# library cover photos that identify the product better than the first scraped image
+HERO_OVERRIDE = {'erfi-connect': 'erfi-elneos-connect/page-0.webp', 'erfi-six': 'erfi-elneos-six/page-2.webp'}
 
 
 def tidy_dim(v):
