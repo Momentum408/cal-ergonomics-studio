@@ -21,7 +21,7 @@ entry has all of this:
 | `name`, `short` | Dropdown name, and the word used in "View our interactive ___." | `Healthcare`, `healthcare clinic` |
 | `headline`, `blurb` | Hero copy. Headline is the original site's tagline; `<em>` on the last word. | `Support the people who <em>care.</em>` |
 | `source` | The original page on cal-ergonomics.com | `https://cal-ergonomics.com/healthcare/` |
-| `image`, `width`, `height`, `alt` | The scene photo (1920×1086 webp) | `../assets/healthcare.webp` |
+| `image`, `width`, `height`, `alt` | The scene photo, keyframe 1 (1920×1072 webp) | `../assets/healthcare-room.webp` |
 | `film.video` | Optional rendered film. `null` = the engine films the still. | `../assets/healthcare-film.mp4` |
 | `film.beats[]` | 5–7 stops: `cam:[left, top, width]` (fractions of the photo), `title`, `text`, `hotspot` | see file |
 | `views[]` | Camera presets for the room's View menu. First is always `overview`. | `{id:'waiting', name:'Waiting area', cam:[.55,.38,.45]}` |
@@ -87,7 +87,7 @@ twice in the same group; every group names a lead manufacturer.
 Generate or shoot one empty, finished room per space.
 
 House style (match `assets/healthcare.webp`, `labs.webp`, `education.webp`):
-- 16:9, 1920×1086 final, eye-level camera, looking in from a doorway with a
+- 16:9, 1920×1072 final, eye-level camera, looking in from a doorway with a
   dark wall edge filling the left 25–30% (this is where the hero headline sits).
 - Late-afternoon daylight from windows on the far or right wall. Warm wood,
   sage and teal accents, polished concrete or vinyl floor.
@@ -116,7 +116,7 @@ Ready prompts for the three missing spaces:
   in sage and rust, round ottomans, drum side tables, wood dining tables with
   stacking chairs near the windows, acoustic felt baffles on the ceiling…"
 
-Output: `assets/<slug>.webp` (1920×1086), `assets/<slug>-small.webp` (800 w),
+Output: `assets/<slug>-room.webp` (1920×1072), `assets/<slug>-room-small.webp` (800 w),
 `assets/<slug>-thumb.webp` (96×64).
 Pass: Step 1 groups are all visible; the left third is calm enough for white
 headline text.
@@ -126,21 +126,27 @@ headline text.
 Without a film the engine already "films" the still by moving the camera
 between beats. A real film makes it feel like Corporate.
 
-1. Kling image-to-video from the scene photo, 16:9 and a 9:16 phone cut.
-   Prompt: "Slow steady dolly forward into the room, gentle parallax, light
-   shifts softly, no people, no new objects, camera ends close on
-   {the hero piece}." 10 s each; chain 2–3 clips for 20–30 s.
-2. Kling exports HEVC 10-bit HLG. Tone-map and encode for scrubbing:
-   `ffmpeg -i in.mp4 -vf "zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,scale=1920:-2" -c:v libx264 -crf 27 -g 12 -an out.mp4`
-3. Save as `assets/<slug>-film.mp4` and set `film.video`. When a video is set,
-   scroll scrubs the video and the beats only drive the captions and outlines,
-   so retime `beats` so each one lands when the camera shows that piece.
+Full recipe, prompts, keyframes and costs: `docs/space-films/README.md`.
+
+1. Make a master still (the slider photo) with more catalogue products, then
+   two more keyframes of the same room from new camera positions (Kling
+   Nano Banana Pro, image-to-image with the product sheet as input 2).
+2. Render three 8 s Kling 4.5 clips keyframe to keyframe: 1→2, 2→3, 3→1,
+   so the 24 s film loops cleanly.
+3. Join, crop to 1920×1072 and encode with `-g 12` for scrubbing, plus a
+   9:16 phone cut centred on `film.focusX`. Save as
+   `assets/<slug>-film.mp4` and `assets/<slug>-film-phone.mp4`, set
+   `film.video`, `film.phoneVideo` and `film.focusX`.
+4. With a film set, scroll scrubs it full frame like Corporate's, and the
+   four `beats` (no `cam`) only drive the captions, spread evenly over the
+   scroll. Spaces without a film keep the camera-over-still fallback
+   (`beats[].cam`).
 
 Pass: under 12 MB; seeking anywhere shows a frame within 0.2 s on a laptop.
 
 ## Step 4. Hotspots
 
-Trace each group's furniture on the 1920×1086 photo as polygons in pixels
+Trace each group's furniture on the 1920×1072 photo (key1) as polygons in pixels
 (`polys: [[x1,y1,x2,y2,…], …]`). One hotspot can have several polygons (for
 example, two guest chairs).
 
