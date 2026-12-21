@@ -404,9 +404,11 @@ def head(title, desc, depth, extra_css='', canonical=''):
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="spaces-header">
+  <header class="spaces-header lib-header">
     <a class="brand" href="{up}index.html">Cal <strong>Ergonomics</strong></a>
-    <nav aria-label="Main navigation">
+    <button class="hdr-menu" type="button" aria-expanded="false" aria-controls="main-nav" data-menu>Menu</button>
+    <button class="hdr-board" type="button" data-open-board aria-label="Open project board, 0 items">Board <b data-board-count>0</b></button>
+    <nav aria-label="Main navigation" id="main-nav">
       <a href="{up}spaces/index.html">Business spaces</a>
       <a href="{up}products/index.html"{' aria-current="page"' if 'Product library' in title else ''}>Products</a>
       <a href="{up}manufacturers/index.html"{' aria-current="page"' if title.startswith('Manufacturers') else ''}>Manufacturers</a>
@@ -431,6 +433,7 @@ def foot(depth, scripts=''):
   <script src="{up}spaces/space-data.js?v=c3" defer></script>
   <script src="{up}products/catalog-data.js?v=1" defer></script>
   <script src="{up}spaces/project-board.js?v=r8" defer></script>
+  <script src="{up}products/site-nav.js?v=1" defer></script>
 {scripts}</body>
 </html>
 '''
