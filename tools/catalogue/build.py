@@ -1187,11 +1187,13 @@ def om_models(f):
             rest = [(DIM_LABEL.get(a.lower(), a), b) for a, b in dl if a.lower() not in used]
             row = lambda a, b: f'<div><dt>{"<span aria-hidden=" + chr(34) + "true" + chr(34) + ">W × D × H</span><span class=" + chr(34) + "vh" + chr(34) + ">Width × depth × height</span>" if a == "W × D × H" else esc(a)}</dt><dd data-dim="{esc(b)}">{esc(b)}</dd></div>'
             dims = ''.join(row(a, b) for a, b in key)
-            more_dims = f'<details class="mdesc"><summary>Details</summary><dl class="dims">{"".join(row(a, b) for a, b in rest)}</dl></details>' if rest else ''
+            _files = (f'<button class="textlink" type="button" data-dims="dims/{esc(gd[m["code"]]["file"])}" data-code="{esc(m["code"])}">Dimension drawing<span class="vh"> for {esc(m["code"])}</span></button>' if m['code'] in gd else '') + (f'<button class="textlink" type="button" data-3d data-code="{esc(m["code"])}">View in 3D<span class="vh">: {esc(m["code"])}</span></button>' if m['code'] in g3 else '')
+            _lab = 'Specs &amp; files' if _files and rest else ('Files' if _files else 'Specs')
+            more_dims = f'<details class="mdesc"><summary>{_lab}<span class="vh"> for {esc(m["code"])}</span></summary>{f"<dl class={chr(34)}dims{chr(34)}>" + "".join(row(a, b) for a, b in rest) + "</dl>" if rest else ""}{f"<p class={chr(34)}model-files{chr(34)}>{_files}</p>" if _files else ""}</details>' if (rest or _files) else ''
             items.append(f'''<li class="model" id="m-{esc(slug(m['code']))}">
           <div class="model-img">{img_tag(m['img'], f"{f['maker']} {f['name']} {m['code']}", 'm-img', '(max-width:700px) 40vw, 14rem')}</div>
           <div class="model-text"><h3 class="model-name">{om_title(m, shared, grouped)}</h3><dl class="dims">{dims}</dl>{more_dims}
-          <p class="model-links"><button class="btn small ghost" type="button" data-pick="{esc(m['code'])}" aria-label="Select &amp; configure {esc(om_name(m))}">Select &amp; configure</button><span class="sel-state" aria-hidden="true">✓ Selected</span>{f'<button class="textlink" type="button" data-dims="dims/{esc(gd[m["code"]]["file"])}" data-code="{esc(m["code"])}">Dimension drawing</button>' if m['code'] in gd else ''}{f'<button class="textlink" type="button" data-3d data-code="{esc(m["code"])}">View in 3D</button>' if m['code'] in g3 else ''}</p></div></li>''')
+          <p class="model-links"><button class="btn small ghost" type="button" data-pick="{esc(m['code'])}" aria-label="Select &amp; configure {esc(om_name(m))}">Select &amp; configure</button><span class="sel-state" aria-hidden="true">✓ Selected</span></p></div></li>''')
         tabs.append(f'<h3>{esc(re.sub(r"(?i)\b(mid|high|low)back\b", lambda x: x.group(1).capitalize() + "-back", g))} <span class="count">({len(ms)})</span></h3><ul class="models">{"".join(items)}</ul>')
     first = f['models'][0]
     fabrics = ''
@@ -1202,7 +1204,7 @@ def om_models(f):
     return f'''<section class="block" id="models" aria-labelledby="models-title">
       <div class="block-head"><h2 id="models-title">Models &amp; specs <span class="count">({len(f['models'])})</span></h2>
       <div class="units" role="group" aria-label="Units"><button type="button" aria-pressed="true" data-unit="in">in</button><button type="button" aria-pressed="false" data-unit="cm">cm</button></div></div>
-      {f'<details class="fold cmp-specs"><summary>Compare specs <span class="count">({len(cmp_rows)})</span></summary><div class="cmp-wrap"><table class="cmp-table"><caption class="vh">{esc(f["name"])} model dimensions</caption><thead><tr><th scope="col">Model</th><th scope="col">Width</th><th scope="col">Depth</th><th scope="col">Height</th><th scope="col">Seat height</th></tr></thead><tbody>{"".join(cmp_rows)}</tbody></table></div></details>' if len(cmp_rows) > 2 else ''}
+      {f'<details class="fold cmp-specs"><summary>Compare specs</summary><div class="cmp-wrap"><table class="cmp-table"><caption class="vh">{esc(f["name"])} model dimensions</caption><thead><tr><th scope="col">Model</th><th scope="col">Width</th><th scope="col">Depth</th><th scope="col">Height</th><th scope="col">Seat height</th></tr></thead><tbody>{"".join(cmp_rows)}</tbody></table></div></details>' if len(cmp_rows) > 2 else ''}
       {''.join(tabs) if len(groups) > 1 and any(len(v) > 1 for v in groups.values()) else '<ul class="models">' + ''.join(t.split('<ul class="models">', 1)[1].rsplit('</ul>', 1)[0] for t in tabs) + '</ul>'}
       {fabrics}
     </section>

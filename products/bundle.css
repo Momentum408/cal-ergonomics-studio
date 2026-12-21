@@ -1115,6 +1115,8 @@ main.lib,main.sc-ix{padding-bottom:2.5rem!important}
 .sel-state [data-view-photo]{min-height:44px}
 .model-links .textlink{padding:.4rem .2rem;margin-right:.6rem}
 @media (max-width:700px){.model .dims div{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap}.model .dims dt{min-width:0}}
+.model-files{display:flex;flex-wrap:wrap;gap:0 1rem;margin:.3rem 0 .6rem}
+@media (max-width:700px){html{scroll-padding-bottom:9rem}.model.sel [data-pick]{display:none!important}main.pp{padding-bottom:calc(8rem + env(safe-area-inset-bottom))}}
 
 /* spaces/space-room.css: project board only */
 /* Project board */
