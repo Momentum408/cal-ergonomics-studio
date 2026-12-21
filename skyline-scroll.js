@@ -22,7 +22,7 @@
     frames: [
       { time: 0, start: 0, key: 'entrance', title: officeFilm.frames[0].title, alt: officeFilm.frames[0].alt },
       { time: 6, start: 6, key: 'chair', title: 'Truly task chair', alt: officeFilm.frames[1].alt },
-      { time: 8.5, start: 6.5, key: 'details', title: 'Truly by OM Seating', alt: officeFilm.frames[2].alt },
+      { time: 10.6, start: 9.4, key: 'details', title: 'Truly by OM Seating', alt: officeFilm.frames[2].alt },
       { time: 12.5, start: 265 / 24, key: 'desk', title: 'At the workstation', alt: officeFilm.frames[3].alt },
       { time: 15, start: 338 / 24, key: 'delivery', title: 'Office delivery', alt: officeFilm.frames[4].alt },
       { time: 16.2, start: 386 / 24, key: 'office', title: 'The tech office', alt: officeFilm.frames[5].alt },
@@ -32,7 +32,7 @@
     indexAt: officeFilm.indexAt,
     stillEntranceAlt: officeFilm.frames[0].alt
   };
-  const phoneMP4 = new URL('office-mobile.mp4?v=truly', officeFilm.base).href;
+  const phoneMP4 = new URL('office-mobile.mp4?v=truly2', officeFilm.base).href;
   const film = () => officeFilm.portrait.matches ? phoneFilm : officeFilm;
   const fps = officeFilm.fps;
   const lastFrame = () => Math.round(film().duration * fps) - 1;
@@ -94,7 +94,7 @@
       return;
     }
     const key=f===phoneFilm ? 'mobile-' + shot : shot==='entrance' ? 'entrance-still' : shot;
-    const url = new URL(key + '.webp?v=truly', officeFilm.base).href;
+    const url = new URL(key + '.webp?v=truly2', officeFilm.base).href;
     let image=stills.get(url);
     if (!image) {
       image=new Image();image.decoding='async';image.onload=schedule;
