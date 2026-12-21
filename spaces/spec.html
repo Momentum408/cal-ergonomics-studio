@@ -50,7 +50,8 @@
     @page{size:letter landscape;margin:12mm 12mm 14mm;@bottom-left{content:"Cal Ergonomics · (408) 253-0985 · support@omcal.com";font:8pt "DM Sans",sans-serif;color:#5b705f}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt "DM Sans",sans-serif;color:#5b705f}}
     @media print{
       .spaces-header,.spec-pick,.sr-card-actions,.board-fab,.board-toast,.spec-zone .sr-card-photo,.skip,.spec-status,#spec-zones{display:none!important}
-      .spec-schedule col.c-ref{width:6%}.spec-schedule col.c-zone{width:10%}.spec-schedule col.c-item{width:12%}.spec-schedule col.c-maker{width:10%}.spec-schedule col.c-opt{width:21%}.spec-schedule col.c-sel{width:13%}.spec-schedule col.c-qty{width:5%}.spec-schedule col.c-note{width:23%}
+      .spec-schedule{table-layout:fixed;width:100%}.spec-schedule col.c-ref{width:6%}.spec-schedule col.c-zone{width:13%}.spec-schedule col.c-item{width:12%}.spec-schedule col.c-maker{width:11.5%}.spec-schedule col.c-opt{width:22.5%}.spec-schedule col.c-sel{width:11%}.spec-schedule col.c-qty{width:5%}.spec-schedule col.c-note{width:19%}
+      .spec-schedule th{font-size:7.5pt;letter-spacing:.02em}.spec-schedule small.rel{margin-top:.6mm}.spec-schedule td small{line-height:1.25}
       .spec-schedule select.empty{visibility:hidden}
       body[data-print-selected] .spec-schedule tr[data-ref]:not([data-picked]){display:none}
       .spec-schedule select{border:0;padding:0;background:transparent;appearance:none;-webkit-appearance:none;max-width:none}
@@ -75,8 +76,8 @@
       .spec-print-foot{display:block;margin-top:6mm;font-size:8pt;color:#5b705f}
       html,body,main,.spec{background:#fff!important;min-height:0!important}
       .spec{padding-bottom:0}
-      .spec-hero{max-height:24mm}
-      .spec-schedule th,.spec-schedule td{padding:2mm 2.5mm}
+      .spec-hero{max-height:18mm}
+      .spec-schedule th,.spec-schedule td{padding:1.4mm 2.2mm;line-height:1.25}
       .spec-note{margin-top:4mm;padding:3mm 4mm;font-size:9pt}
       .spec-print-foot{margin-top:3mm}
       .board,.sr-drawer{display:none!important}
