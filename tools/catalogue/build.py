@@ -1859,6 +1859,18 @@ def resources_page(fams):
 ''')
 
 
+# Brand accent and soft card tint per line, taken from each manufacturer's own logo colours.
+MK_COLORS = {
+    'august-berres': ('#6d6e71', '#f1f1ef'), 'contour-design': ('#1b1b1b', '#eef0f2'),
+    'erfi': ('#8ab833', '#f2f7e7'), 'flexxform': ('#3a4750', '#ecf0f2'),
+    'lightcorp': ('#2b3a55', '#edf0f6'), 'lone-star-ergo': ('#d71920', '#fdeceb'),
+    'mergeworks': ('#1a8fb0', '#e7f4f8'), 'om-seating': ('#6db33f', '#eff7e8'),
+    'people-signs': ('#1c2a4a', '#eceff6'), 'shadowspec': ('#8e3fa0', '#f5ecf7'),
+    'simii': ('#f26a21', '#fff0e6'), 'studiowise': ('#1b1b1b', '#f1f1ee'),
+    'sunline': ('#ec9b2e', '#fdf3e4'), 'surfaceworks': ('#c8203a', '#f9eaed'),
+}
+
+
 def makers_page(fams):
     lis = []
     for mk, m in sorted(MAKERS.items(), key=lambda kv: kv[1]['name'].lower()):
@@ -1866,7 +1878,8 @@ def makers_page(fams):
         nm = sum(len(f['models']) for f in fs)
         th = next((f['hero'] for f in fs if f.get('hero')), None)
         im = img_tag(th, '', 'mk-img', '(max-width:700px) 40vw, 12rem', prefix='../products/') if th else ''
-        lis.append(f'<li class="mk-card"><a href="{mk}/index.html"><img class="mk-logo" src="logos/{mk}.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="mk-media">{im}</div><div><h2 class="line-name">{esc(m["name"])}</h2><p>{esc(MAKER_SHORT.get(mk, m["kind"]))}</p><p class="card-meta">{plural(len(fs), "family", "families")}</p></div></a></li>')
+        c1, c2 = MK_COLORS.get(mk, ('#19392d', '#eef2ee'))
+        lis.append(f'<li class="mk-card" style="--mk:{c1};--mk-bg:{c2}"><a href="{mk}/index.html"><span class="mk-plate"><img class="mk-logo" src="logos/{mk}.webp?v=c1" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><div class="mk-media">{im}</div><div><h2 class="line-name">{esc(m["name"])}</h2><p>{esc(MAKER_SHORT.get(mk, m["kind"]))}</p><p class="card-meta">{plural(len(fs), "family", "families")}</p></div></a></li>')
     return head('The lines we represent · Cal Ergonomics', 'The 14 commercial furniture manufacturers Cal Ergonomics represents in Northern California and Nevada.', 1) + f'''  <main id="main">
     <section class="firm" aria-labelledby="mk-title">
       <p class="eyebrow">14 manufacturers, one rep</p>

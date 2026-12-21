@@ -1134,3 +1134,48 @@ article > a + .sp-browse{margin-left:1.4rem}
 .mk-card a:hover .mk-logo,.mk-card a:focus-visible .mk-logo{opacity:.24}
 .mk-card .mk-media{background:#f4f3eecc}
 @media (forced-colors:active){.mk-card .mk-logo{display:none}}
+/* About page: grouped boxes with dropdowns (Artur 2026-12-21) */
+#about .ab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));gap:1rem;margin:2.4rem 0 0;align-items:start}
+#about .ab-box{background:#fff;border:1px solid rgba(25,57,45,.14);border-radius:1rem;padding:1.15rem 1.25rem;overflow:hidden;transition:border-color .2s,box-shadow .25s,transform .25s}
+#about .ab-box:hover{border-color:rgba(25,57,45,.4);box-shadow:0 14px 34px rgba(25,57,45,.09);transform:translateY(-2px)}
+#about .ab-box[open]{border-color:var(--ink);box-shadow:0 14px 34px rgba(25,57,45,.09)}
+#about .ab-box summary{display:flex;align-items:center;gap:.9rem;cursor:pointer;list-style:none;min-height:2.75rem}
+#about .ab-box summary::-webkit-details-marker{display:none}
+#about .ab-box summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:.4rem}
+#about .ab-t{flex:1;min-width:0;display:grid;gap:.2rem}
+#about .ab-box h3{font:400 1.65rem/1.05 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:0}
+#about .ab-sub{font-size:.9rem;color:#4c5d52}
+#about .ab-role{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:#4c5d52}
+#about .ab-chev{flex:none;width:2.1rem;height:2.1rem;border-radius:50%;border:1px solid rgba(25,57,45,.25);position:relative;transition:transform .3s,background .2s}
+#about .ab-chev::before,#about .ab-chev::after{content:"";position:absolute;left:50%;top:50%;width:.7rem;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+#about .ab-chev::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+#about .ab-box[open]:not(.closing) .ab-chev{background:var(--ink)}
+#about .ab-box[open]:not(.closing) .ab-chev::before{background:#fff}
+#about .ab-box[open]:not(.closing) .ab-chev::after{transform:translate(-50%,-50%) rotate(0);background:#fff}
+#about .ab-box ul{margin:.9rem 0 .2rem;padding:0;list-style:none;display:grid;gap:.5rem;border-top:1px solid rgba(25,57,45,.12);padding-top:.9rem}
+#about .ab-box li{position:relative;padding-left:1.1rem;line-height:1.45}
+#about .ab-box li::before{content:"";position:absolute;left:0;top:.6em;width:.4rem;height:.4rem;border-radius:50%;background:#2f8f83}
+#about .ab-ini{flex:none;width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;background:#19392d;color:#f8f7f1;font:400 1.3rem/1 "Instrument Serif",Georgia,serif;letter-spacing:.02em}
+#about .ab-body{border-top:1px solid rgba(25,57,45,.12);margin-top:.9rem;padding-top:.9rem}
+#about .ab-body p{margin:0 0 .7rem;line-height:1.55}
+#about .ab-team{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+#about .lines-link{display:inline-flex;align-items:center;gap:.5rem;min-height:2.9rem;padding:.4rem 1.3rem;border:1px solid var(--ink);border-radius:2rem;text-decoration:none;color:var(--ink);transition:background .2s,color .2s}
+#about .lines-link:hover{background:var(--ink);color:#f8f7f1}
+/* Fade-ins (only when motion is allowed; about.js adds .ab-anim) */
+#about.ab-anim [data-reveal]:not(h2){opacity:0;transform:translateY(18px);transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+#about.ab-anim [data-reveal].in:not(h2){opacity:1;transform:none}
+#about.ab-anim .ab-box[data-reveal].in{transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),border-color .2s,box-shadow .25s}
+#about.ab-anim .ab-box[data-reveal].in:hover{transform:translateY(-2px)}
+#about.ab-anim h2 .ab-w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(4px);transition:opacity .6s ease calc(var(--i)*55ms),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--i)*55ms),filter .6s ease calc(var(--i)*55ms)}
+#about.ab-anim h2.in .ab-w{opacity:1;transform:none;filter:none}
+#about.ab-anim .ab-box[open] ul,#about.ab-anim .ab-box[open] .ab-body{animation:abFade .45s ease both}
+@keyframes abFade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* Lines page: colour per manufacturer, full-colour logos, drop shadows (Artur 2026-12-21) */
+.mk-grid{gap:1.25rem}
+.mk-card a{display:grid!important;grid-template-columns:6rem minmax(0,1fr);grid-template-rows:auto 1fr;gap:1rem;background:var(--mk-bg,#fff)!important;border:1px solid color-mix(in srgb,var(--mk,#19392d) 22%,transparent)!important;border-top:4px solid var(--mk,#19392d)!important;border-radius:1rem!important;padding:1rem!important;box-shadow:0 1px 2px rgba(25,57,45,.06),0 10px 26px color-mix(in srgb,var(--mk,#19392d) 16%,transparent);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.mk-card a:hover,.mk-card a:focus-visible{transform:translateY(-3px);box-shadow:0 2px 4px rgba(25,57,45,.08),0 18px 40px color-mix(in srgb,var(--mk,#19392d) 28%,transparent)}
+.mk-card .mk-plate{grid-column:1/-1;display:flex;align-items:center;justify-content:center;height:4.6rem;background:#fff;border-radius:.65rem;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mk,#19392d) 14%,transparent)}
+.mk-card .mk-logo{position:static!important;opacity:1!important;z-index:auto!important;max-width:72%!important;max-height:2.9rem!important;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.08))}
+.mk-card .mk-media{background:#fff!important;border-radius:.6rem;box-shadow:0 4px 12px color-mix(in srgb,var(--mk,#19392d) 14%,transparent)}
+.mk-card .card-meta{color:color-mix(in srgb,var(--mk,#19392d) 55%,#000)!important;font-weight:600}
+@media (max-width:700px){.mk-card .mk-plate{height:3.8rem}.mk-card .mk-logo{max-height:2.2rem!important;max-width:60%!important}}
