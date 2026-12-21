@@ -69,7 +69,9 @@
   const pathAll = spot => spot.polys.map(pathOf).join('');
 
   function hint() {
-    host.querySelector('#sr-hint').textContent = compact.matches
+    host.querySelector('#sr-hint').textContent = showingAll()
+      ? (compact.matches ? 'Tap a number to compare products.' : 'Select a labelled piece to compare products and save options to your project board.')
+      : compact.matches
       ? (space?.occupied ? 'Drag right to reveal products. Tap a number for details.' : 'Tap a number for details, or swipe the photo to reveal them.')
       : `${coarse.matches ? 'Swipe' : 'Drag the handle'} to ${space?.occupied ? 'clear the room and ' : ''}reveal product labels. Select any piece to compare options and save it to your project board.`;
   }
@@ -179,6 +181,7 @@
     allButton.setAttribute('aria-pressed', String(on));
     allButton.textContent = on ? 'Back to slider' : (compact.matches ? `Show all ${space ? space.hotspots.length : ''}`.trim() : 'Show all labels');
     room.toggleAttribute('data-all', on);
+    hint();
     updateLabels();
   }
   // A label shows left of the handle, or everywhere with "Show all labels".

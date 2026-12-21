@@ -7,7 +7,7 @@
   <title>Space spec sheet · Cal Ergonomics</title>
   <link rel="stylesheet" href="../homepage.css">
   <link rel="stylesheet" href="spaces.css?v=mobile-gallery">
-  <link rel="stylesheet" href="space-room.css?v=hc13">
+  <link rel="stylesheet" href="space-room.css?v=hc14">
   <style>
     .spec{max-width:86rem;margin:auto;padding:0 var(--pad) 4rem}
     .spec-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;margin:clamp(1.6rem,4vw,3rem) 0 1.2rem}
@@ -43,6 +43,7 @@
     .spec-status{font-size:.85rem;color:#3f5546;margin:.2rem 0 1rem}
     .nowrap{white-space:nowrap}
     .spec-print-foot{display:none}
+    body[data-board-dock] .board-fab{opacity:0;pointer-events:none;transform:translateY(1rem)}
     @media(max-width:700px){.spec{padding-bottom:5rem}.spec-schedule{display:block;overflow-x:auto}}
     @page{size:letter landscape;margin:12mm 12mm 14mm;@bottom-left{content:"Cal Ergonomics · (408) 253-0985 · support@omcal.com";font:8pt "DM Sans",sans-serif;color:#5b705f}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt "DM Sans",sans-serif;color:#5b705f}}
     @media print{
@@ -93,7 +94,7 @@
       <div class="spec-pick">
         <label class="sr-only" for="spec-space">Choose a space</label>
         <select id="spec-space"></select>
-        <button type="button" id="spec-all" class="primary" title="Adds the first option for every item in this room. Swap or remove options on the board.">Start a board from this room</button>
+        <button type="button" id="spec-all" class="primary" title="Adds the first option for every item as a starting point. Swap or remove options on the board.">Start a board from this room</button>
         <button type="button" id="spec-print">Print / save PDF</button>
         <a id="spec-room" href="#">Walk through the room</a>
       </div>
@@ -111,8 +112,8 @@
     <p class="spec-note">Cal Ergonomics represents these manufacturers across Northern California and Nevada. Products and descriptions come from <a id="spec-source" href="https://cal-ergonomics.com/">cal-ergonomics.com</a>. Ratings, finishes, quantities, pricing and lead times vary by configuration; your rep confirms them with each manufacturer before you specify. <a href="https://cal-ergonomics.com/start-a-project/">Start a project ↗</a></p>
     <p class="spec-print-foot">Product details and photos for every option are on the online version of this schedule. Cal Ergonomics · 21730 Stevens Creek Blvd, Suite 103, Cupertino CA 95014 · <span class="nowrap">(408) 253-0985</span> · support@omcal.com</p>
   </main>
-  <script src="space-data.js?v=hc13"></script>
-  <script src="project-board.js?v=hc13"></script>
+  <script src="space-data.js?v=hc14"></script>
+  <script src="project-board.js?v=hc14"></script>
   <script>
   (() => {
     const spaces = window.calSpaces, products = window.calProducts;
@@ -171,6 +172,7 @@
     });
     document.getElementById('spec-all').addEventListener('click', () => {
       for (const group of spaces[slug].groups) { const id = group.products[0]; if (!calBoard.has(id, slug)) calBoard.add(id, slug, group.zone); }
+      document.getElementById('spec-status').textContent = 'Board started with the first option for each item. These are starting options: swap or remove them on the board.';
       calBoard.open();
     });
     // Quantities, notes and project details stay in this browser.
@@ -184,6 +186,9 @@
     };
     document.addEventListener('input', event => { if (event.target.closest('#spec-project,#spec-schedule')) store(); });
     document.getElementById('spec-print').addEventListener('click', () => print());
+    // The floating board button steps aside while the schedule is on screen.
+    const dock = new IntersectionObserver(entries => document.body.toggleAttribute('data-board-dock', entries.some(e => e.isIntersecting)));
+    dock.observe(document.getElementById('spec-schedule'));
     render();
   })();
   </script>

@@ -151,7 +151,7 @@ const spaces = {
       // station, 30 s) plus a Kling 4.5 return to the lobby (15 s).
       video:'../assets/healthcare-film.mp4?v=2', poster:'../assets/healthcare-room.webp', focusX:.6,
       // Phone framing follows the furniture: [film progress, focus x].
-      focus:[[0,.72],[.15,.66],[.3,.5],[.42,.38],[.55,.36],[.72,.33],[.82,.4],[1,.5]],
+      focus:[[0,.72],[.18,.72],[.3,.5],[.42,.38],[.55,.36],[.72,.33],[.82,.4],[1,.5]],
       scroll:1000,
       beats:[
         {at:0, title:'Support the people who care.', text:'A healthcare floor, furnished by Cal Ergonomics.'},
