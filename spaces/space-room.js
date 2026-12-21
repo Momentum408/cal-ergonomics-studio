@@ -65,8 +65,23 @@
   }
   // The label sits over the biggest outline of a piece.
   const mainPoly = spot => spot.polys.reduce((a, b) => { const A = bounds(a), B = bounds(b); return (B[2] - B[0]) * (B[3] - B[1]) > (A[2] - A[0]) * (A[3] - A[1]) ? b : a; });
-  const pathOf = poly => 'M' + poly.join(' ').replace(/(\d+) (\d+)/g, '$1,$2') + 'Z';
-  const pathAll = spot => spot.polys.map(pathOf).join('');
+  const straight = poly => 'M' + poly.join(' ').replace(/(\d+) (\d+)/g, '$1,$2') + 'Z';
+  // Closed Catmull-Rom curve through the traced points, for chairs and other
+  // rounded pieces; boxes (8 numbers or fewer) stay straight.
+  function curved(poly) {
+    const pts = [];
+    for (let i = 0; i < poly.length; i += 2) pts.push([poly[i], poly[i + 1]]);
+    const n = pts.length, k = 0.13, f = v => v.toFixed(1);
+    let d = `M${f(pts[0][0])},${f(pts[0][1])}`;
+    for (let i = 0; i < n; i++) {
+      const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      d += `C${f(p1[0] + (p2[0] - p0[0]) * k)},${f(p1[1] + (p2[1] - p0[1]) * k)} ${f(p2[0] - (p3[0] - p1[0]) * k)},${f(p2[1] - (p3[1] - p1[1]) * k)} ${f(p2[0])},${f(p2[1])}`;
+    }
+    return d + 'Z';
+  }
+  let curve = false;
+  const pathOf = poly => curve && poly.length > 8 ? curved(poly) : straight(poly);
+  const pathAll = spot => { curve = !!spot.smooth; return spot.polys.map(pathOf).join(''); };
 
   function hint() {
     host.querySelector('#sr-hint').textContent = showingAll()
@@ -129,6 +144,7 @@
       const w = Math.max(label.offsetWidth, tap), h = Math.max(label.offsetHeight, tap);
       const cy = compact.matches ? y * sy : top * sy - label.offsetHeight / 2 - (spot.leader ? 30 : 6);
       const lx = compact.matches ? 0 : (spot.lx || 0) * sx;
+      if (spot.at && !compact.matches) return {label, spot, cx: spot.at[0] * sx, cy: spot.at[1] * sy, w, h, hx: x * sx, hy: y * sy, ax: x * sx, ay: y * sy, lh: label.offsetHeight};
       return {label, spot, cx: x * sx + lx, cy, w, h, hx: x * sx, hy: cy, ax: x * sx, ay: compact.matches ? y * sy : top * sy, lh: label.offsetHeight};
     }).sort((a, b) => a.cy - b.cy);
     const placed = [];
@@ -159,12 +175,23 @@
     for (const item of placed) {
       const moved = Math.hypot(item.cx - item.hx, item.cy - item.hy) > (compact.matches ? 14 : 10);
       if (!moved && !item.spot.leader) continue;
-      const ey = compact.matches ? item.cy : item.cy + item.lh / 2;
+      const below = item.ay > item.cy;
+      const ey = compact.matches ? item.cy : item.cy + (below ? 1 : -1) * item.lh / 2;
       const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       line.setAttribute('class', 'sr-leader'); line.dataset.id = item.spot.id;
       line.setAttribute('x1', (item.cx / sx).toFixed(1)); line.setAttribute('y1', (ey / sy).toFixed(1));
       line.setAttribute('x2', (item.ax / sx).toFixed(1)); line.setAttribute('y2', (item.ay / sy).toFixed(1));
       lines.append(line);
+      if (!compact.matches) {
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('class', 'sr-leader'); dot.dataset.id = item.spot.id;
+        dot.setAttribute('cx', (item.ax / sx).toFixed(1)); dot.setAttribute('cy', (item.ay / sy).toFixed(1)); dot.setAttribute('r', (2.5 / sx).toFixed(1));
+        lines.append(dot);
+      }
+    }
+    if (compact.matches && space.occupied && !room.hasAttribute('data-touched')) {
+      const xs = placed.map(item => item.cx / box.width * 100).sort((a, b) => a - b);
+      if (xs.length > 1) setReveal(Math.min(72, Math.max(35, xs[1] + 12)));
     }
     updateLabels();
   }

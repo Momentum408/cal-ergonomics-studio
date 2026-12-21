@@ -219,3 +219,7 @@
   .sr-card-body>p:first-child{font-size:.68rem}
 }
 .sr-cat-zone a i[data-none]{background:transparent!important;color:#7a8b7d!important}
+.sr-lines circle.sr-leader{fill:#fff;stroke:#173e38;stroke-width:.6;vector-effect:non-scaling-stroke}
+/* All-labels view: quieter outlines, the hovered piece stands out */
+.sr-room[data-all] .sr-lines path{stroke:#f2fffb99;fill:transparent;filter:none}
+.sr-room[data-all] .sr-lines path[data-lit]{stroke:#fff;stroke-width:2.4;fill:#c9fff026;filter:drop-shadow(0 0 3px #78dfcbcc)}
