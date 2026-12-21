@@ -325,7 +325,14 @@
   const dataEl = document.getElementById('family-data');
   const host = document.querySelector('[data-builder]');
   if (!dataEl || !host) return;
-  (dataEl.dataset.src ? fetch(dataEl.dataset.src).then(r => r.json()) : Promise.resolve(JSON.parse(dataEl.textContent)))
+  // the builder's data (up to ~150 KB) loads after the page has painted, or at once when a visitor heads for it
+  const loadSpec = () => (dataEl.dataset.src ? fetch(dataEl.dataset.src).then(r => r.json()) : Promise.resolve(JSON.parse(dataEl.textContent)));
+  const want = new URLSearchParams(location.search).has('m') || location.hash === '#builder';
+  const whenIdle = () => new Promise(res => {
+    const go = () => (window.requestIdleCallback ? requestIdleCallback(res, {timeout: 1500}) : setTimeout(res, 200));
+    if (want) res(); else if (document.readyState === 'complete') go(); else addEventListener('load', go, {once: true});
+  });
+  whenIdle().then(loadSpec)
     .then(builder, () => { host.innerHTML = '<p class="note">The spec builder could not load. Every model and option is listed above, and your Cal rep can build the spec with you.</p>'; });
   function builder(fam) {
   const KEY = 'cal-spec-' + fam.id;

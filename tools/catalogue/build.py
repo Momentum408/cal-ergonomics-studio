@@ -455,7 +455,7 @@ def foot(depth, scripts=''):
 '''
 
 
-THUMBS = (400, 800)
+THUMBS = (160, 400, 800)
 
 
 def img_tag(m, alt, cls='', sizes='(max-width: 700px) 90vw, 30vw', lazy=True, prefix=''):
@@ -864,7 +864,7 @@ def media_list(f):
 
 
 def thumb_btn(m, i, group, alt_base):
-    small = m['src'][:-5] + '-400.webp' if m['w'] > 440 else m['src']
+    small = m['src'][:-5] + '-160.webp' if m['w'] > 200 else m['src']
     full = m['src']
     zf = m['src'][:-5] + '-z.webp'
     zoom = f' data-zoom="{zf}"' if os.path.exists(os.path.join(ROOT, 'products', zf)) else ''
@@ -1164,7 +1164,7 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=24" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=25" defer></script>\n')
 
 
 DIM_LABEL = {'com': 'Customer’s own material (COM)', 'travel range (ht.)': 'Seat-height adjustment', 'travel range': 'Seat-height adjustment'}

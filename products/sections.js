@@ -36,6 +36,7 @@
       el.style.transform = `translate3d(${x}%,0,0) scale(${s})`;
       el.style.opacity = String(Math.max(0, 1 - a * (phone ? 1.6 : 1.3)));
       el.style.zIndex = String(100 - Math.round(a * 10));
+      if (a < 2.5) { const im = el.querySelector('img[data-src]'); if (im) { if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src; im.removeAttribute('data-src'); im.removeAttribute('data-srcset'); } }
     });
     q('[data-sc-line]').style.transform = `scaleX(${n > 1 ? pos / (n - 1) : 1})`;
     const i = Math.round(pos);

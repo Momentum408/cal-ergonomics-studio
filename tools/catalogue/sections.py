@@ -138,8 +138,13 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset, mak
         if m:
             src = '../../' + m['src']
             ss = srcset(m, '../../', '(max-width:700px) 86vw, 46vw')
-            img = (f'<img src="{src}"{ss} width="{m["w"]}" height="{m["h"]}" alt="{esc(alt)}"'
-                   f'{" loading=\"lazy\"" if i > 1 else " fetchpriority=\"high\""} decoding="async">')
+            # every stop sits in the viewport (stacked, moved by transform), so only the first ones load now;
+            # sections.js fills in src/srcset as the lineup nears each product
+            if i <= 1:
+                img = (f'<img src="{src}"{ss} width="{m["w"]}" height="{m["h"]}" alt="{esc(alt)}"'
+                       f'{" fetchpriority=\"high\"" if i == 0 else ""} decoding="async">')
+            else:
+                img = (f'<img data-src="{src}"{ss.replace(" srcset=", " data-srcset=")} width="{m["w"]}" height="{m["h"]}" alt="{esc(alt)}" decoding="async">')
         else:
             img = f'<span class="sc-noimg">{esc(f["name"])}<small>Photos on request from {esc(f["maker"])}</small></span>'
         figs.append(f'<figure class="sc-item {kind}" data-i="{i}" aria-hidden="{"false" if i == 0 else "true"}">{img}</figure>')
@@ -222,7 +227,7 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset, mak
       <ul class="sc-others">{others}<li><a href="../../../catalogue/index.html">OM Seating 3D Studio</a></li><li><a href="../../index.html">Full product library</a></li></ul>{f'<p class="sc-mk-more"><a class="textlink" href="../../../manufacturers/{slug}/index.html">About {esc(title)} at Cal Ergonomics →</a></p>' if maker else ''}
     </section>
   </main>
-''' + foot(3, '<script src="../../sections.js?v=8" defer></script>')
+''' + foot(3, '<script src="../../sections.js?v=9" defer></script>')
 
 
 def index_page(by, media_list, head, foot, esc, srcset, mk_by=None):
