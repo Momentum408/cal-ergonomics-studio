@@ -1035,7 +1035,11 @@ def om_models(f):
 def option_images(f):
     """Option groups with the maker's own images (data/option-images.json), shown as swatch grids."""
     out = ''
-    for g in OPT_IMGS.get(f['id'], []):
+    mk = OPT_IMGS.get('_maker:' + f['makerSlug'])
+    groups = list(OPT_IMGS.get(f['id'], []))
+    if mk:
+        groups += [dict(g, sub=True) for g in mk['groups']]
+    for g in groups:
         lis = ''
         for it in g['items']:
             if it.get('img'):
@@ -1045,7 +1049,10 @@ def option_images(f):
             else:
                 lis += f'<li class="swatch-text"><span>{esc(it["label"])}</span></li>'
         note = f'<p class="muted">{esc(g["note"])}</p>' if g.get('note') else ''
-        out += f'<h3>{esc(g["group"])} <span class="count">{len(g["items"])}</span></h3>{note}<ul class="swatches">{lis}</ul>'
+        if g.get('sub') and g is groups[len(groups) - len(mk['groups'])]:
+            out += f'<h3 class="opt-lib">{esc(mk["title"])}</h3><p class="muted">{esc(mk["note"])}</p>'
+        hx = 'h4' if g.get('sub') else 'h3'
+        out += f'<{hx}>{esc(g["group"])} <span class="count">{len(g["items"])}</span></{hx}>{note}<ul class="swatches">{lis}</ul>'
     if out:
         out = f'<div class="opt-images">{out}<p class="fine">Images from {esc(host(f["source"]))}. Screens shift color: ask Cal for physical samples before you specify.</p></div>'
     return out
@@ -1061,6 +1068,9 @@ def other_models(f):
             note = '<p class="muted">Sunline’s site does not allow automated reading, so this page uses the product details Cal publishes for Sunline. Your Cal rep sends Sunline’s catalog, comparison guide and spec sheets.</p>'
         fx = f.get('facts') or {}
         intro = fx.get('intro') or f.get('page_meta') or ''
+        # drop the maker site's own shop instructions (cart, "click add to project", sample ordering)
+        intro = ' '.join(x for x in re.split(r'(?<=[.!?])\s+', intro)
+                         if not re.search(r'\b(click|add to (project|cart)|your cart|checkout|shipped out free|sign up|subscribe)\b', x, re.I))
         sw = SWATCHES.get(f['id'], {})
 
         def chip(x):

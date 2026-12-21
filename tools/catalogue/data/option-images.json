@@ -256,5 +256,359 @@
     }
    ]
   }
- ]
+ ],
+ "_maker:simii": {
+  "title": "Finishes Simii offers",
+  "note": "Simii’s finish library across its tables. Which finishes each table takes is confirmed with your Cal rep.",
+  "groups": [
+   {
+    "group": "Laminate surfaces",
+    "items": [
+     {
+      "label": "Winter",
+      "img": "../media/swatch/simii-laminate-surfaces-winter.webp"
+     },
+     {
+      "label": "Pale Brushstroke",
+      "img": "../media/swatch/simii-laminate-surfaces-pale-brushstroke.webp"
+     },
+     {
+      "label": "Wood Brushstroke",
+      "img": "../media/swatch/simii-laminate-surfaces-wood-brushstroke.webp"
+     },
+     {
+      "label": "Natural Cerise",
+      "img": "../media/swatch/simii-laminate-surfaces-natural-cerise.webp"
+     },
+     {
+      "label": "Bleached Legno",
+      "img": "../media/swatch/simii-laminate-surfaces-bleached-legno.webp"
+     },
+     {
+      "label": "Gallery Teak",
+      "img": "../media/swatch/simii-laminate-surfaces-gallery-teak.webp"
+     },
+     {
+      "label": "Chestnut Woodline",
+      "img": "../media/swatch/simii-laminate-surfaces-chestnut-woodline.webp"
+     },
+     {
+      "label": "Charcoal Cerise",
+      "img": "../media/swatch/simii-laminate-surfaces-charcoal-cerise.webp"
+     }
+    ]
+   },
+   {
+    "group": "Man made marble surfaces",
+    "items": [
+     {
+      "label": "Calacatta Oro Venato",
+      "img": "../media/swatch/simii-man-made-marble-surf-calacatta-oro-venato.webp"
+     },
+     {
+      "label": "Noir Desir",
+      "img": "../media/swatch/simii-man-made-marble-surf-noir-desir.webp"
+     }
+    ]
+   },
+   {
+    "group": "Powdercoat surfaces",
+    "items": [
+     {
+      "label": "Signal",
+      "img": "../media/swatch/simii-powdercoat-surfaces-signal.webp"
+     },
+     {
+      "label": "Black",
+      "img": "../media/swatch/simii-powdercoat-surfaces-black.webp"
+     }
+    ]
+   },
+   {
+    "group": "Diamante with FENIX overlay surfaces",
+    "items": [
+     {
+      "label": "Dune",
+      "img": "../media/swatch/simii-diamante-with-fenix--dune.webp"
+     },
+     {
+      "label": "Fog",
+      "img": "../media/swatch/simii-diamante-with-fenix--fog.webp"
+     },
+     {
+      "label": "Cattail",
+      "img": "../media/swatch/simii-diamante-with-fenix--cattail.webp"
+     },
+     {
+      "label": "Onyx",
+      "img": "../media/swatch/simii-diamante-with-fenix--onyx.webp"
+     }
+    ]
+   },
+   {
+    "group": "Wood surfaces",
+    "items": [
+     {
+      "label": "Teak",
+      "img": "../media/swatch/simii-wood-surfaces-teak.webp"
+     },
+     {
+      "label": "Black Stained Oak",
+      "img": "../media/swatch/simii-wood-surfaces-black-stained-oak.webp"
+     }
+    ]
+   },
+   {
+    "group": "Concrete surfaces",
+    "items": [
+     {
+      "label": "White",
+      "img": "../media/swatch/simii-concrete-surfaces-white.webp"
+     },
+     {
+      "label": "Natural",
+      "img": "../media/swatch/simii-concrete-surfaces-natural.webp"
+     }
+    ]
+   },
+   {
+    "group": "PET",
+    "items": [
+     {
+      "label": "Cloud",
+      "img": "../media/swatch/simii-pet-cloud.webp"
+     },
+     {
+      "label": "Slate",
+      "img": "../media/swatch/simii-pet-slate.webp"
+     }
+    ]
+   },
+   {
+    "group": "Powdercoat",
+    "items": [
+     {
+      "label": "Frost",
+      "img": "../media/swatch/simii-powdercoat-frost.webp"
+     },
+     {
+      "label": "Beige",
+      "img": "../media/swatch/simii-powdercoat-beige.webp"
+     },
+     {
+      "label": "Silver",
+      "img": "../media/swatch/simii-powdercoat-silver.webp"
+     },
+     {
+      "label": "Charcoal",
+      "img": "../media/swatch/simii-powdercoat-charcoal.webp"
+     },
+     {
+      "label": "Black",
+      "img": "../media/swatch/simii-powdercoat-black.webp"
+     }
+    ]
+   }
+  ],
+  "source": "https://simiidesign.com/pages/finishes"
+ },
+ "_maker:studiowise": {
+  "title": "Finishes StudioWise offers",
+  "note": "StudioWise’s finish library. Which finishes each collection takes is confirmed with your Cal rep.",
+  "groups": [
+   {
+    "group": "Studio Quartz",
+    "items": [
+     {
+      "label": "Calacatta",
+      "img": "../media/swatch/stw-calacatta.webp"
+     },
+     {
+      "label": "Aurora",
+      "img": "../media/swatch/stw-aurora.webp"
+     },
+     {
+      "label": "Temple",
+      "img": "../media/swatch/stw-temple.webp"
+     },
+     {
+      "label": "Carrara",
+      "img": "../media/swatch/stw-carrara.webp"
+     },
+     {
+      "label": "Roma",
+      "img": "../media/swatch/stw-roma.webp"
+     },
+     {
+      "label": "Tiffany Gold",
+      "img": "../media/swatch/stw-gold.webp"
+     },
+     {
+      "label": "Dark Smoke",
+      "img": "../media/swatch/stw-smoke.webp"
+     },
+     {
+      "label": "Metro Slate",
+      "img": "../media/swatch/stw-slate.webp"
+     }
+    ]
+   },
+   {
+    "group": "Exterior",
+    "items": [
+     {
+      "label": "Teak (ETK)",
+      "img": "../media/swatch/stw-teak.webp"
+     },
+     {
+      "label": "Cypress (ECP)",
+      "img": "../media/swatch/stw-cypress.webp"
+     }
+    ]
+   },
+   {
+    "group": "Fuse Butcher Block",
+    "items": [
+     {
+      "label": "Ash (NA)",
+      "img": "../media/swatch/stw-ash-birch.webp"
+     },
+     {
+      "label": "Cherry (NC)",
+      "img": "../media/swatch/stw-cherry-birch.webp"
+     },
+     {
+      "label": "Maple (NM)",
+      "img": "../media/swatch/stw-maple-birch.webp"
+     },
+     {
+      "label": "Walnut (NW)",
+      "img": "../media/swatch/stw-walnut-birch.webp"
+     },
+     {
+      "label": "Byre (BY)",
+      "img": "../media/swatch/stw-byre-birch.webp"
+     },
+     {
+      "label": "Dawn (DW)",
+      "img": "../media/swatch/stw-dawn-birch.webp"
+     },
+     {
+      "label": "Denim (DM)",
+      "img": "../media/swatch/stw-denim-birch.webp"
+     },
+     {
+      "label": "Ghost (GH)",
+      "img": "../media/swatch/stw-ghost-birch.webp"
+     },
+     {
+      "label": "Nut (NT)",
+      "img": "../media/swatch/stw-nut-birch.webp"
+     },
+     {
+      "label": "Smokehouse (SH)",
+      "img": "../media/swatch/stw-smokehouse-birch.webp"
+     },
+     {
+      "label": "Urban Steel (US)",
+      "img": "../media/swatch/stw-urbansteel-birch.webp"
+     },
+     {
+      "label": "Vellum (VM)",
+      "img": "../media/swatch/stw-vellum-birch.webp"
+     }
+    ]
+   },
+   {
+    "group": "Metal finishes",
+    "items": [
+     {
+      "label": "Aged Brass (MAG)",
+      "img": "../media/swatch/stw-aged-brass.webp"
+     },
+     {
+      "label": "Aloe (MAL)",
+      "img": "../media/swatch/stw-aloe.webp"
+     },
+     {
+      "label": "Brick (MBK)",
+      "img": "../media/swatch/stw-brick.webp"
+     },
+     {
+      "label": "Champagne (MCH)",
+      "img": "../media/swatch/stw-champagne.webp"
+     },
+     {
+      "label": "Clay (MCY)",
+      "img": "../media/swatch/stw-clay.webp"
+     },
+     {
+      "label": "Fog (MFG)",
+      "img": "../media/swatch/stw-fog.webp"
+     },
+     {
+      "label": "Home (MHM)",
+      "img": "../media/swatch/stw-home.webp"
+     },
+     {
+      "label": "Ink (MIK)",
+      "img": "../media/swatch/stw-ink.webp"
+     },
+     {
+      "label": "Jet (MJT)",
+      "img": "../media/swatch/stw-jet.webp"
+     },
+     {
+      "label": "Milk (MMK)",
+      "img": "../media/swatch/stw-milk.webp"
+     },
+     {
+      "label": "Mud (MMD)",
+      "img": "../media/swatch/stw-mud.webp"
+     },
+     {
+      "label": "Natural (MNM)",
+      "img": "../media/swatch/stw-natural.webp"
+     },
+     {
+      "label": "Platinum (MPL)",
+      "img": "../media/swatch/stw-platinum.webp"
+     },
+     {
+      "label": "Spice (MSP)",
+      "img": "../media/swatch/stw-spice.webp"
+     },
+     {
+      "label": "Tang (MTG)",
+      "img": "../media/swatch/stw-tang.webp"
+     },
+     {
+      "label": "Terra (MTR)",
+      "img": "../media/swatch/stw-terra.webp"
+     },
+     {
+      "label": "Zest (MZS)",
+      "img": "../media/swatch/stw-zest.webp"
+     },
+     {
+      "label": "Saratoga (MSB)",
+      "img": "../media/swatch/stw-saratoga.webp"
+     },
+     {
+      "label": "Alexandrite (MAX)",
+      "img": "../media/swatch/stw-alexandrite.webp"
+     },
+     {
+      "label": "Chrome Illusion (MCI)",
+      "img": "../media/swatch/stw-chrome-illustion.webp"
+     },
+     {
+      "label": "Reflective Copper (MRC)",
+      "img": "../media/swatch/stw-reflective-copper.webp"
+     }
+    ]
+   }
+  ],
+  "source": "https://studiowisedesign.com/finishes"
+ }
 }

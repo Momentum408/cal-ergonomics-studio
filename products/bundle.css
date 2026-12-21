@@ -630,6 +630,8 @@ body:has(.sticky-buy[data-on]) .rep{top:8rem}
 .fin-chips i,.fin-chips img{display:block;width:1.5rem;height:1.5rem;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);object-fit:cover}
 div.finishes>span small{font-weight:400;color:#4c5d52}
 .fin-chips li span{text-transform:none;letter-spacing:0;font-size:.78rem;color:var(--ink)}
+.opt-images h4{margin:1.1rem 0 .3rem;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sage)}
+.opt-lib{font:400 1.6rem/1.1 'Instrument Serif',Georgia,serif;margin-top:1.6rem}
 
 /* spaces/space-room.css: project board only */
 /* Project board */
