@@ -43,7 +43,7 @@
     active = i;
     const d = data[i];
     q('[data-sc-name]').textContent = d.name;
-    q('[data-sc-cat]').textContent = `${d.maker} · ${d.cat}`;
+    q('[data-sc-cat]').textContent = `${d.maker} · ${d.cat.replace(/ seating$/, '')}`;
     q('[data-sc-text]').textContent = d.text;
     q('[data-sc-facts]').innerHTML = d.facts.map(x => `<li>${esc(x)}</li>`).join('');
     q('[data-sc-link]').href = `../../${d.id}/index.html`;

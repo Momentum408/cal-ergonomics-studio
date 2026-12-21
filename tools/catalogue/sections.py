@@ -1,3 +1,4 @@
+import re
 """Scroll catalogues, one per product section (products/sections/<slug>/index.html).
 
 Same idea as the Chairs/Booths catalogue in catalogue/index.html: a sticky stage, one product family
@@ -117,7 +118,7 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset):
             facts.append('3D view')
 
         data.append({'id': f['id'], 'name': f['name'], 'maker': f['maker'], 'cat': f['cat'],
-                     'text': short_text(f), 'facts': facts[:3]})
+                     'text': re.sub(r'(\d) (lb|lbs|in|mm|cm|ft|year)\b', '\\1\u00a0\\2', short_text(f)), 'facts': facts[:3]})
         cimg = (f'<img src="{src}" alt="" width="{m["w"]}" height="{m["h"]}" loading="lazy" decoding="async">' if m else '')
         cards.append(f'<li><a href="../../{f["id"]}/index.html"><span class="sc-c-img">{cimg}</span><span class="sc-c-maker">{esc(f["maker"])}</span>'
                      f'<span class="sc-c-name">{esc(f["name"])}</span></a></li>')
@@ -132,7 +133,7 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset):
         <div class="sc-exhibit">
           <div class="sc-scene"><div class="sc-lineup">{''.join(figs)}</div></div>
           <div class="sc-story" aria-live="polite">
-            <p class="kicker" data-sc-cat>{esc(first['maker'])} · {esc(first['cat'])}</p>
+            <p class="kicker" data-sc-cat>{esc(first['maker'])} · {esc(re.sub(r' seating$', '', first['cat']))}</p>
             <h1 class="sc-name"><span class="sc-h1-pre">{esc(title)}: </span><span data-sc-name>{esc(first['name'])}</span></h1>
             <p class="sc-text" data-sc-text>{esc(first['text'])}</p>
             <ul class="sc-facts" data-sc-facts>{''.join(f'<li>{esc(x)}</li>' for x in first['facts'])}</ul>
@@ -163,7 +164,7 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset):
       <ul class="sc-others">{others}<li><a href="../../../catalogue/index.html">OM Seating 3D catalogue</a></li><li><a href="../../index.html">Full product library</a></li></ul>
     </section>
   </main>
-''' + foot(3, '<script src="../../sections.js?v=5" defer></script>')
+''' + foot(3, '<script src="../../sections.js?v=6" defer></script>')
 
 
 def index_page(by, media_list, head, foot, esc, srcset):

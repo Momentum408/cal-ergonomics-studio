@@ -976,6 +976,48 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,
 .sc-item img{padding:3%}
 @media (max-width:700px){.stage-tools .stage-full{display:inline-flex!important;font-size:0;width:44px;height:44px;padding:0;justify-content:center}.stage-tools .stage-full span{font-size:1.2rem}}
 summary>.count{margin-right:auto;margin-left:-.4rem}
+/* Astra UX round 6 */
+.model .model-name small.mcode{display:block;font:500 .85rem/1.3 "DM Sans",Arial,sans-serif;color:var(--muted);letter-spacing:.02em;margin-top:.1rem}
+.model.sel .model-name::after,.model.sel h4::after{content:none}
+.model.sel{box-shadow:inset 4px 0 0 var(--ink);border-color:var(--ink)}
+.model.sel [data-pick]::before{content:"✓ Selected · ";font-weight:600}
+.model [data-select-model][aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mpick{margin-top:.5rem}
+.dims-legend{margin:-.2rem 0 .6rem}
+.dims dd{font-size:1rem;font-variant-numeric:tabular-nums}
+.dims dt{font-size:.875rem!important;color:var(--muted)}
+.opt-picked{font-weight:500;font-size:.9rem;color:var(--ink);margin-left:.4rem}
+.opt-picked.none{color:var(--muted)}
+.opt-clear{display:inline-flex;align-items:center;min-height:44px;margin:-.3rem 0 .3rem;cursor:pointer;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
+.opt-clear input{position:absolute;opacity:0;width:1px;height:1px}
+.opt-clear:focus-within{outline:3px solid #2f6fd6;outline-offset:2px;border-radius:.2rem}
+.opt .opt-code{display:block;font-size:.78rem;color:var(--muted)}
+.bld-model{padding:.4rem .9rem}
+.rel-note{margin:-.4rem 0 1rem;font-size:.95rem}
+.more-menu>summary svg{vertical-align:-3px;margin-right:.2rem}
+.card-maker{opacity:1!important;color:var(--muted)}
+.card-meta{color:#44554b}
+.doc-ext{color:var(--ink)!important;opacity:1!important;font-weight:600}
+h1 .count,.h1-serif .count{font:600 1.1rem/1 "DM Sans",Arial,sans-serif!important;color:#44554b!important}
+@media (min-width:901px){.lib .view-switch,.sc-ix .view-switch{display:none}}
+@media (max-width:700px){
+ .hero-tools .more-menu>summary{border:0;background:transparent;text-decoration:underline;text-underline-offset:3px}
+ .hero-tools.odd .more-menu{grid-column:1/-1}
+ .hero-tools.odd .more-menu>summary{justify-content:center}
+ .stage-view{max-height:270px}
+ .stage-view img{max-height:250px!important}
+ .card-name{font-size:1.3rem!important}
+ .card-meta,.card-maker{font-size:.875rem!important}
+ .lib .lib-head,.sc-ix .lib-head{display:flex!important;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:nowrap}
+ .lib .lib-head h1,.sc-ix .lib-head h1{font-size:1.9rem!important;margin:0}
+ .lib .view-switch a{padding:.45rem .7rem;font-size:.85rem;min-height:40px}
+ .site-footer{padding-top:1.6rem!important;padding-bottom:1.2rem!important}
+ .site-footer .cols{gap:1rem!important}
+ .site-footer .legal{margin-top:.8rem!important;padding-top:.8rem!important}
+ .lib-head{margin-top:1rem}
+}
+main.lib,main.sc-ix{padding-bottom:3rem!important}
+.lib .crumbs{margin-bottom:.6rem}
 
 /* spaces/space-room.css: project board only */
 /* Project board */
