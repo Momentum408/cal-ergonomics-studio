@@ -36,7 +36,7 @@ def section_of(cat):
     return None
 
 
-IX_PICK = {'tables': 'sw-conference', 'desks': 'sw-height-adjustable', 'power': 'lc-lighting', 'privacy': 'enclave-desk-dividers'}
+IX_PICK = {'tables': 'sw-conference', 'desks': 'ls-bases', 'power': 'ls-power', 'privacy': 'enclave-desk-dividers', 'signage': 'ps-wayfinding', 'lounge': 'ff-lounge'}
 
 
 def short_text(f):
@@ -163,7 +163,7 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset):
       <ul class="sc-others">{others}<li><a href="../../../catalogue/index.html">OM Seating 3D catalogue</a></li><li><a href="../../index.html">Full product library</a></li></ul>
     </section>
   </main>
-''' + foot(3, '<script src="../../sections.js?v=4" defer></script>')
+''' + foot(3, '<script src="../../sections.js?v=5" defer></script>')
 
 
 def index_page(by, media_list, head, foot, esc, srcset):
@@ -177,6 +177,6 @@ def index_page(by, media_list, head, foot, esc, srcset):
     return head('Product catalogues · Cal Ergonomics', 'Scroll catalogues for every product section Cal Ergonomics represents.', 2) + f'''  <main id="main" class="lib sc-ix">
     <div class="lib-head"><h1>Catalogues</h1><nav class="view-switch" aria-label="View"><a href="../index.html">Grid</a><a aria-current="page" href="index.html">Catalogues</a></nav></div>
     <ul class="sc-ix-grid">{''.join(rows)}</ul>
-    <p class="sc-ix-3d">Seating, tables, lounge, cubicles and booths are also in the <a href="../../catalogue/index.html">OM Seating 3D catalogue</a>.</p>
+    <p class="sc-ix-3d"><a class="res-link" href="../../catalogue/index.html">OM Seating 3D catalogue <span aria-hidden="true">→</span></a></p>
   </main>
 ''' + foot(2)

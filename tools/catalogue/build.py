@@ -549,10 +549,15 @@ def build(args):
                     hero = m['img']
                     break
         else:
-            for m in f['models']:
-                for im in m.get('imgs', []):
-                    if im['kind'] == 'cutout' and (im.get('w', 0) >= 300):
-                        hero = im
+            used = {x['heroModel'] for x in fams if x.get('heroModel') and x['makerSlug'] == mk}
+            for pass_ in (0, 1):
+                for m in f['models']:
+                    for im in m.get('imgs', []):
+                        if im['kind'] == 'cutout' and (im.get('w', 0) >= 300) and (pass_ or m['name'] not in used):
+                            hero = im
+                            f['heroModel'] = m['name']
+                            break
+                    if hero:
                         break
                 if hero:
                     break
@@ -680,7 +685,7 @@ def rep_panel(f, depth):
       </aside>'''
 
 
-DOC_GROUP = {'Spec sheet': 'Spec sheets', 'Price list': 'Pricing', 'CAD': 'CAD', 'Revit': 'Revit', 'Materials': 'Materials & finishes',
+DOC_GROUP = {'Spec sheet': 'Product documents', 'Price list': 'Pricing', 'CAD': 'CAD', 'Revit': 'Revit', 'Materials': 'Materials & finishes',
              'Acoustic test': 'Acoustic testing', 'Brochure': 'Brochures', 'Assembly': 'Assembly', 'Certificate': 'Certifications',
              'Sustainability': 'Sustainability', 'Warranty': 'Warranty', 'Document': 'Other documents'}
 
@@ -700,7 +705,7 @@ def pretty_doc(label):
 def docs_section(f):
     if not f['downloads']:
         return f'''<section class="block" id="resources" aria-labelledby="res-title"><h2 id="res-title">Files &amp; downloads</h2>
-        <p class="files-ask">Need spec sheets, pricing, CAD or Revit files? <a class="textlink" href="mailto:support@omcal.com?subject={esc("Files: " + f["maker"] + " " + f["name"])}">Contact your rep</a></p></section>'''
+        <p class="files-ask">Need spec sheets, CAD or Revit files? <a class="textlink" href="mailto:support@omcal.com?subject={esc("Files: " + f["maker"] + " " + f["name"])}">Contact a rep</a> · <a class="textlink" href="tel:+14082530985">(408) 253-0985</a></p></section>'''
     order = ['Spec sheet', 'Price list', 'CAD', 'Revit', 'Materials', 'Acoustic test', 'Brochure', 'Assembly', 'Certificate', 'Sustainability', 'Warranty', 'Document']
     groups = {}
     for x in f['downloads']:
@@ -716,8 +721,8 @@ def docs_section(f):
             lis += f'<li><a href="{esc(x["url"])}" rel="noopener" target="_blank">{esc(pretty_doc(x["label"]))}<span class="doc-ext">{esc(ext)} <span aria-hidden="true">↗</span><span class="vh"> (opens on {esc(host(x["url"]))})</span></span></a></li>'
         blocks.append(f'<div class="doc-group"><h3>{esc(DOC_GROUP.get(t, t))}</h3><ul class="docs2">{lis}</ul></div>')
     have = set(groups)
-    missing = [n for t, n in (('Price list', 'pricing'), ('CAD', 'CAD'), ('Revit', 'Revit')) if t not in have]
-    miss = f'<p class="files-ask">Need {esc(", ".join(missing[:-1]) + (" or " if len(missing) > 1 else "") + missing[-1])} files? <a class="textlink" href="mailto:support@omcal.com?subject={esc("Files: " + f["maker"] + " " + f["name"])}">Contact your rep</a></p>' if missing else ''
+    missing = [n for t, n in (('CAD', 'CAD'), ('Revit', 'Revit')) if t not in have]
+    miss = f'<p class="files-ask">{"Need " + " or ".join(missing) + " files? " if missing else "Specification help: "}<a class="textlink" href="mailto:support@omcal.com?subject={esc("Files: " + f["maker"] + " " + f["name"])}">Contact a rep</a> · <a class="textlink" href="tel:+14082530985">(408) 253-0985</a></p>'
     return f'''<section class="block" id="resources" aria-labelledby="res-title"><h2 id="res-title">Files &amp; downloads</h2>
       <p class="fine">From {esc(host(f["downloads"][0]["url"]))}.</p>
       <div class="doc-groups">{''.join(blocks)}</div>{miss}</section>'''
@@ -835,7 +840,7 @@ def model_chips(f):
         return ''
     chips = ''.join(f'<li><button type="button" class="mchip" data-model-chip="{esc(m.get("code") or m.get("name"))}" data-full="{m["img"]["src"]}" aria-pressed="{"true" if i == 0 else "false"}">{esc(m.get("code") or m.get("name"))}</button></li>' for i, m in enumerate(ms))
     opts = ''.join(f'<option value="{esc(m.get("code") or m.get("name"))}">{esc(om_name(m) if m.get("code") else m.get("name"))}</option>' for m in ms)
-    return (f'<div class="mchips"><label class="msel"><span>Select model ({len(f["models"])})</span><select data-model-select>{opts}</select></label>'
+    return (f'<div class="mchips"><label class="msel"><span>Select model</span><select data-model-select>{opts}</select></label>'
             f'<ul hidden>{chips}</ul></div>')
 
 
@@ -849,8 +854,7 @@ def faq(f):
     ratings = sorted({int(x) for x in re.findall(r'(\d{3})\s*lbs?\b', ' '.join(f.get('features', [])))})
     if ratings:
         qa.append(('What weight rating does it have?', f'{mk} lists ' + (f'{ratings[0]} lb' if len(ratings) == 1 else ' and '.join(f'{r} lb' for r in ratings) + ' ratings, depending on the model') + '. Check the model you specify.'))
-    qa.append(('Can I see it in person?', 'Visit the Cal showroom in Cupertino, Monday to Friday, 9 am to 5 pm. Ask before you come and we tell you which pieces are on the floor or arrange a sample.'))
-    qa.append(('How long is the lead time?', f'Lead times change with {mk}’s production schedule, finish and quantity. Cal confirms the current lead time with the factory when we quote.'))
+    qa.append(('Can I see it in person?', 'Many lines are on the floor at the Cal showroom in Cupertino, Monday to Friday, 9 am to 5 pm. Call (408) 253-0985 to check this product before you visit.'))
     items = ''.join(f'<details class="qa"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in qa)
     ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]}
     return (f'<section class="block" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">FAQ</h2>{items}</section>',
@@ -877,6 +881,19 @@ def benefit(t):
     return t
 
 
+def hero_shape(f):
+    prod, setting = media_list(f)
+    m = (prod or setting or [None])[0]
+    if m and m.get('w') and m.get('h') and m['w'] / m['h'] > 1.25:
+        return ' wide'
+    return ''
+
+
+def tm(s):
+    """Escape and shrink trademark marks in product names."""
+    return re.sub(r'([®™])', r'<sup class="tm">\1</sup>', esc(s))
+
+
 def first_sentence(t):
     t = clean(t or '')
     m = re.match(r'(.{25,220}?[.!?])(\s|$)', t)
@@ -888,16 +905,16 @@ def jump_nav(f, om, nm):
     if nm:
         items.append(('models', 'Models &amp; specs'))
     if om:
-        items.append(('builder', 'Configure'))
+        items.insert(0, ('builder', 'Configure'))
     if option_images(f):
         items.append(('finishes', 'Finishes'))
     if not nm and ((f.get('facts') or {}).get('colors') or (f.get('facts') or {}).get('sizes')):
         items.append(('models', 'Shapes &amp; colors' if (f.get('facts') or {}).get('colors') else 'Details'))
-    items += [('resources', 'Files &amp; downloads'), ('faq', 'FAQ')]
+    have = {x['type'] for x in f['downloads']}
+    items += [('resources', 'CAD &amp; Revit' if {'CAD', 'Revit'} & have else 'Files')]
+    items = [x for x in items if x[0] not in ('fit', 'faq')]
     links = ''.join(f'<a href="#{a}">{b}</a>' for a, b in items)
-    opts = ''.join(f'<option value="#{a}">{b}</option>' for a, b in items)
-    return (f'<nav class="pp-jump" aria-label="On this page">{links}</nav>'
-            f'<label class="pp-jump-m"><span class="vh">Jump to a section</span><select data-jump><option value="" selected disabled>On this page</option>{opts}</select></label>')
+    return f'<nav class="pp-short" aria-label="Jump to">{links}</nav>'
 
 
 def family_page(f, fams):
@@ -914,7 +931,7 @@ def family_page(f, fams):
     if nm and not model_chips(f):
         facts.append((unit(f).split(' ', 1)[1].capitalize(), str(nm)))
     if om and f.get('warranty'):
-        facts.append(('Warranty', f['warranty']))
+        facts.append(('Warranty', re.sub(r'^(\d+)\s+year', r'\1-year', f['warranty'])))
     ratings = [int(x) for x in re.findall(r'(\d{3})\s*lbs?\b', ' '.join(f.get('features', [])))]
     if ratings:
         lo, hi = min(ratings), max(ratings)
@@ -924,15 +941,16 @@ def family_page(f, fams):
     if nrc:
         facts.append(('Acoustic rating', f'NRC {nrc.group(1)}, per {f["maker"]}’s test data'))
     ncol = len((f.get('facts') or {}).get('colors', []))
+    nsz = len((f.get('facts') or {}).get('sizes', []))
     if ncol:
-        facts.append(('Colors', str(ncol)))
+        facts.append(('Options', (f'{nsz} {"sizes" if any(re.search(r"\d", x) for x in f["facts"]["sizes"]) else "shapes"} · ' if nsz else '') + f'{ncol} colors →', '#models'))
     if re.search(r'made in (the )?usa', alltext, re.I):
         facts.append(('Made in', 'USA'))
     if f.get('certs'):
         facts.append(('Certifications', ', '.join(f['certs'])))
     if any(x['type'] in ('CAD', 'Revit') for x in f['downloads']):
-        facts.append(('Planning files', ', '.join(sorted({x['type'] for x in f['downloads'] if x['type'] in ('CAD', 'Revit')}))))
-    facts_html = ''.join(f'<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a, b in facts)
+        facts.append(('Planning files', ' &amp; '.join(sorted({x['type'] for x in f['downloads'] if x['type'] in ('CAD', 'Revit')})) + ' files ↓', '#resources'))
+    facts_html = ''.join(f'<div><dt>{esc(x[0])}</dt><dd>{f"<a href={chr(34)}{x[2]}{chr(34)}>{x[1]}</a>" if len(x) > 2 else esc(x[1])}</dd></div>' for x in facts)
     feats = ''.join(f'<li>{esc(x)}</li>' for x in [x for x in f.get('features', []) if not NAV_BULLET.match(x.strip())][:8])
     spaces = ''.join(f'<li><a href="{SPACE_LINKS[s]}">{esc(SPACE_NAMES[s])}</a></li>' for s in f['spaces'])
     truly_cta = ''
@@ -967,17 +985,16 @@ def family_page(f, fams):
     return head(title, desc, depth) + f'''  <main id="main" class="pp" data-family="{esc(f["id"])}">
     {crumbs([("Product library", "../index.html"), (f["maker"], f"../../manufacturers/{f['makerSlug']}/index.html"), (f["name"], None)])}
     <section class="pp-hero" aria-labelledby="pp-title" data-hero>
-      <div class="pp-hero-media">{stage}</div>
+      <div class="pp-hero-media{hero_shape(f)}">{stage}</div>
       <div class="pp-hero-text">
-        <p class="eyebrow"><a href="../../manufacturers/{f['makerSlug']}/index.html">{esc(f["maker"])}</a> · {esc(f["cat"])}</p>
-        <h1 id="pp-title">{esc(f["name"])}</h1>
+        <p class="eyebrow">{esc(f["cat"])}</p>
+        <h1 id="pp-title">{tm(f["name"])}</h1>
         <p class="lede">{esc(LEDES.get(f["id"]) or first_sentence(f.get("summary") or f["choose"]))}</p>
         {f'<dl class="facts">{facts_html}</dl>' if facts_html else ''}
         {model_chips(f)}
-        <div class="hero-actions"><button class="btn" type="button" data-add="{esc(f["id"])}">Save to board</button><a class="btn ghost" href="mailto:support@omcal.com?subject={esc('Quote request: ' + f['maker'] + ' ' + f['name'])}" data-quote>Request quote</a>
-          <details class="more-menu"><summary aria-label="More actions">More</summary><ul class="hero-links">
-          {'<li><a class="textlink" href="#builder">Configure</a></li>' if om else ''}
-          {f'<li>{res_cta(f)}</li>' if res_cta(f) else ''}
+        <div class="hero-actions"><button class="btn" type="button" data-add="{esc(f["id"])}">Save to board</button><a class="btn ghost" href="mailto:support@omcal.com?subject={esc('Quote request: ' + f['maker'] + ' ' + f['name'])}" data-quote>Request quote</a></div>
+        <div class="hero-tools">{jump_nav(f, om, nm)}
+          <details class="more-menu"><summary>Share &amp; print</summary><ul class="hero-links">
           <li><a class="textlink" href="mailto:support@omcal.com?subject={esc('Sample request: ' + f['maker'] + ' ' + f['name'])}">Request samples</a></li>
           <li><button class="textlink" type="button" data-compare="{esc(f['id'])}" aria-pressed="false">Compare</button></li>
           <li><button class="textlink" type="button" data-share>Share link</button></li>
@@ -987,7 +1004,6 @@ def family_page(f, fams):
         {truly_cta}
       </div>
     </section>
-    {jump_nav(f, om, nm)}
     <div class="pp-body">
       <div class="pp-main">
         <section class="block fit" id="fit" aria-labelledby="fit-title">
@@ -996,18 +1012,17 @@ def family_page(f, fams):
             <div><dt>Best for</dt><dd>{esc(f["need"])}</dd></div>
             <div><dt>Key benefit</dt><dd>{esc(benefit(f["choose"]))}</dd></div>
             <div><dt>Consider</dt><dd>{esc(f["tradeoff"])}</dd></div>
+            {f'<div class="fit-feats"><details><summary>Features</summary><ul class="feats">{feats}</ul></details></div>' if feats else ''}
           </dl>
-          {f'<details class="fold"><summary>Features</summary><ul class="feats">{feats}</ul></details>' if feats else ''}
         </section>
         {models_html}
         {option_images(f)}
         {docs_section(f)}
         {faq_html}
-        <details class="fold sources-fold"><summary>Sources, checked {SOURCED_LABEL}</summary>
-          <p class="fine">Facts, files and photos come from these pages; the advice above is Cal’s. If the manufacturer changes a specification, theirs counts.</p>
+        <details class="fold sources-fold"><summary>Sources</summary>
+          <p class="fine">Facts, files and photos come from these pages, checked {SOURCED_LABEL}. The advice above is Cal’s. If the manufacturer changes a specification, theirs counts.</p>
           <ul class="sources">{src_html}</ul></details>
       </div>
-      {rep_panel(f, depth)}
     </div>
     <section class="related" aria-labelledby="rel-title"><h2 id="rel-title">Related products</h2><ul class="grid">{rel}</ul></section>
     <section class="related recent" aria-labelledby="recent-title" data-recent hidden><h2 id="recent-title">Recently viewed</h2><ul class="grid" data-recent-list></ul></section>
@@ -1037,7 +1052,7 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=12" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=13" defer></script>\n')
 
 
 DIM_LABEL = {'com': 'Customer’s own material (COM)', 'travel range (ht.)': 'Seat-height adjustment', 'travel range': 'Seat-height adjustment'}
@@ -1080,7 +1095,7 @@ def om_models(f):
             dd = {a.lower(): b for a, b in dl}
             key = []
             if all(k in dd for k in ('overall width', 'overall depth', 'overall height')):
-                key.append(('Overall W × D × H', f"{dd['overall width']} × {dd['overall depth']} × {dd['overall height']}"))
+                key.append(('Dimensions (W × D × H)', f"{dd['overall width']} × {dd['overall depth']} × {dd['overall height']}"))
             for k in ('seat height',):
                 if k in dd:
                     key.append(('Seat height', dd[k]))
@@ -1094,7 +1109,7 @@ def om_models(f):
             items.append(f'''<li class="model" id="m-{esc(slug(m['code']))}">
           <div class="model-img">{img_tag(m['img'], f"{f['maker']} {f['name']} {m['code']}", 'm-img', '(max-width:700px) 40vw, 14rem')}</div>
           <div class="model-text"><h4>{esc(om_name(m))}</h4><dl class="dims">{dims}</dl>{more_dims}
-          <p class="model-links"><button class="textlink" type="button" data-pick="{esc(m['code'])}">Configure</button>{f'<button class="textlink" type="button" data-dims="dims/{esc(gd[m["code"]]["file"])}" data-code="{esc(m["code"])}">Dimension drawing</button>' if m['code'] in gd else ''}{f'<button class="textlink" type="button" data-3d data-code="{esc(m["code"])}">View in 3D</button>' if m['code'] in g3 else ''}</p></div></li>''')
+          <p class="model-links"><button class="btn small" type="button" data-pick="{esc(m['code'])}" aria-label="Configure {esc(om_name(m))}">Configure →</button>{f'<button class="textlink" type="button" data-dims="dims/{esc(gd[m["code"]]["file"])}" data-code="{esc(m["code"])}">Dimension drawing</button>' if m['code'] in gd else ''}{f'<button class="textlink" type="button" data-3d data-code="{esc(m["code"])}">View in 3D</button>' if m['code'] in g3 else ''}</p></div></li>''')
         tabs.append(f'<h3>{esc(g)} <span class="count">{len(ms)}</span></h3><ul class="models">{"".join(items)}</ul>')
     first = f['models'][0]
     fabrics = ''
@@ -1110,7 +1125,7 @@ def om_models(f):
     </section>
     <section class="block builder" id="builder" aria-labelledby="builder-title">
       <h2 id="builder-title">Configure</h2>
-      <p class="fine">Options are exactly what OM lists for each model. Your choices are saved in this browser and in the share link.</p>
+      <p class="fine">Saved on this device.</p>
       <div class="builder-ui" data-builder><p class="muted">Loading the option list…</p></div>
       <noscript><p>Turn on JavaScript to build a spec, or use <a href="{esc(f['configurator'] or f['source'])}">OM’s Figure tool</a>.</p></noscript>
       {f'<p class="fine">Prefer OM’s own configurator? <a href="{esc(f["configurator"])}" rel="noopener" target="_blank">Open the Figure tool on omseating.com</a>.</p>' if f.get('configurator') else ''}
@@ -1128,7 +1143,7 @@ def option_images(f):
     for g in groups:
         lis = ''
         for k, it in enumerate(g['items']):
-            hide = ' class="sw-x"' if k >= 16 else ''
+            hide = ' class="sw-x"' if k >= 12 else ''
             if it.get('img'):
                 ph = f' data-photo="{it["photo"]}"' if it.get('photo') else ''
                 lis += (f'<li{hide}><button type="button" class="swatch" data-swatch="{esc(it["label"])}"{ph} aria-label="{esc(it["label"])}, view larger">'
@@ -1139,11 +1154,11 @@ def option_images(f):
         if g.get('sub') and g is groups[len(groups) - len(mk['groups'])]:
             out += f'<h3 class="opt-lib">{esc(mk["title"])}</h3><p class="muted">{esc(mk["note"])}</p>'
         hx = 'h4' if g.get('sub') else 'h3'
-        more = f'<button type="button" class="opt-more" data-sw-more>Show all {len(g["items"])}</button>' if len(g['items']) > 16 else ''
-        out += f'<details class="opt-group"{" open" if not opened else ""}><summary><{hx}>{esc(g["group"])} <span class="count">{len(g["items"])}</span></{hx}></summary>{note}<ul class="swatches">{lis}</ul>{more}</details>'
+        more = f'<button type="button" class="opt-more" data-sw-more>View all {len(g["items"])}</button>' if len(g['items']) > 12 else ''
+        out += f'<details class="opt-group"{" open" if not opened else ""}><summary><{hx}>{esc(g["group"])} <span class="count">({len(g["items"])})</span></{hx}></summary>{note}<ul class="swatches">{lis}</ul>{more}</details>'
         opened = True
     if out:
-        out = f'<section class="block opt-images" id="finishes" aria-labelledby="fin-title"><h2 id="fin-title">Finishes &amp; options</h2><p class="fine">Images from {esc(host(f["source"]))}. Screens shift color: ask Cal for physical samples.</p>{out}</section>'
+        out = f'<section class="block opt-images" id="finishes" aria-labelledby="fin-title"><h2 id="fin-title">Finishes &amp; options</h2><p class="fine">Colors vary by screen. <a class="textlink" href="mailto:support@omcal.com?subject={esc("Sample request: " + f["maker"] + " " + f["name"])}">Request samples</a></p>{out}</section>'
     return out
 
 
@@ -1179,10 +1194,10 @@ def other_models(f):
         lst = lambda xs: 'swatches' if any(x in sw for x in xs) else 'chips plain'
         size_h = 'Sizes' if any(re.search(r'\d', short(x)) for x in szs) else 'Shapes'
         more = f'<button type="button" class="opt-more" data-sw-more>View all {len(cols)} colors</button>' if len(cols) > 12 else ''
-        samples = f'<a class="textlink" href="mailto:support@omcal.com?subject={esc("Sample request: " + f["maker"] + " " + f["name"])}">Request physical samples</a>'
-        extra = (f'<h3>{size_h} <span class="count">{len(szs)}</span></h3><ul class="{lst(szs)}">{sizes}</ul>' if sizes else '') + (f'<h3>Colors <span class="count">{len(cols)}</span></h3><p class="fine">Colors vary by screen. {samples}</p><ul class="{lst(cols)}">{colors}</ul>{more}' if colors else '')
+        samples = f'<a class="textlink" href="mailto:support@omcal.com?subject={esc("Sample request: " + f["maker"] + " " + f["name"])}">Request samples</a>'
+        extra = (f'<h3>{size_h} <span class="count">({len(szs)})</span></h3><ul class="{lst(szs)}">{sizes}</ul>' if sizes else '') + (f'<div class="h3row"><h3>Colors <span class="count">({len(cols)})</span></h3>{samples}</div><p class="fine">Colors vary by screen.</p><ul class="{lst(cols)}">{colors}</ul>{more}' if colors else '')
         return f'''<section class="block" id="models" aria-labelledby="models-title"><h2 id="models-title">{'Shapes &amp; colors' if fx.get('colors') else 'Details'}</h2>{note}{body}
-        {extra}{f'<details class="fold"><summary>Description</summary><p class="about">{esc(intro)}</p></details>' if intro else ''}<p><a class="textlink" href="{esc(f["source"])}" rel="noopener" target="_blank">Manufacturer page ↗</a></p></section>'''
+        {extra}<p><a class="textlink" href="{esc(f["source"])}" rel="noopener" target="_blank">View on {esc(f["maker"])} ↗</a></p></section>'''
     items = []
     for m in f['models']:
         desc = re.sub(r'^Home\s*/\s*(?:[^/]{1,60}/\s*)*' + re.escape(m['name']) + r'\s*', '', ' '.join(m['desc'][:2]).strip())
@@ -1223,7 +1238,8 @@ def card(f, prefix, h='h3', maker=True, cat=True):
     ncol = len((f.get('facts') or {}).get('colors', []))
     meta = unit(f) if f['models'] else (f'{ncol} colors' if ncol else '')
     cat = '' if (not cat or f['cat'].split()[0].lower() in f['name'].lower()) else f['cat']
-    meta = ' · '.join(x for x in (cat, meta) if x)
+    cat = re.sub(r'\s+seating$', '', cat) if cat.endswith(' seating') and cat != 'Lounge & soft seating' else cat
+    meta = ' · '.join(x.replace(' models', '\u00a0models').replace(' colors', '\u00a0colors') for x in (cat, meta) if x)
     return f'''<li class="card" data-id="{esc(f['id'])}"><a href="{prefix}{esc(f['id'])}/index.html">
       <div class="card-media">{im}</div>
       {f'<p class="card-maker">{esc(f["maker"])}</p>' if maker else ''}<{h} class="card-name">{esc(f['name'])}</{h}>{f'<p class="card-meta">{esc(meta)}</p>' if meta else ''}</a></li>'''
@@ -1252,13 +1268,14 @@ def library_page(fams):
       <label class="f-check"><input type="checkbox" name="price"> <span>Published pricing</span></label>
       </div></details>
       <button class="textlink f-clear" type="reset" hidden>Clear filters</button>
+      <button type="button" class="cmp-toggle" data-cmp-mode aria-pressed="false">Select to compare</button>
     </form>
-    <div class="lib-bar"><p class="count" aria-live="polite" data-count>{len(fams)} families</p><label class="sort"><span class="vh">Sort</span><select data-sort><option value="">Sort: Recommended</option><option value="az">Sort: A–Z</option><option value="maker">Sort: Manufacturer</option></select></label><button type="button" class="cmp-toggle" data-cmp-mode aria-pressed="false">Compare</button></div>
+    <div class="lib-bar"><p class="count" aria-live="polite" data-count>{len(fams)} families</p><label class="sort"><span class="vh">Sort</span><select data-sort><option value="">Sort: Recommended</option><option value="az">Sort: A–Z</option><option value="maker">Sort: Manufacturer</option></select></label></div>
     <ul class="grid lib-grid" data-grid>{cards}</ul>
     <div class="compare-bar" data-compare hidden><p><strong data-compare-n>0</strong> selected to compare</p><button class="btn" type="button" data-compare-open>Compare</button><button class="textlink" type="button" data-compare-clear>Clear</button></div>
     <dialog class="compare-dialog" aria-labelledby="cmp-title"><div class="dialog-title"><h2 id="cmp-title">Compare</h2><button class="close" type="button" data-compare-close>Close</button></div><div data-compare-body></div></dialog>
   </main>
-''' + foot(1, '  <script src="library.js?v=3" defer></script>\n')
+''' + foot(1, '  <script src="library.js?v=4" defer></script>\n')
 
 
 MAKER_SHORT = {
@@ -1293,6 +1310,7 @@ def maker_page(mk, fams):
     m = MAKERS[mk]
     fs = [f for f in fams if f['makerSlug'] == mk]
     cards = ''.join(card(f, '../../products/', 'h2', maker=False, cat=False) for f in fs)
+    gcls = ' g3' if len(fs) in (3, 5, 6, 9) else ''
     nm = sum(len(f['models']) for f in fs)
     docs = sum(len(f['downloads']) for f in fs)
     return head(f'{m["name"]} · Manufacturers · Cal Ergonomics', m['blurb'], 2) + f'''  <main id="main" class="lib">
@@ -1300,10 +1318,10 @@ def maker_page(mk, fams):
     <section class="lib-head" aria-labelledby="mk-title">
       <h1 id="mk-title">{esc(m["name"])}</h1>
       <p class="mk-sub">{esc(MAKER_SHORT.get(mk, m["kind"]))}</p>
-      <p class="lib-meta">{plural(len(fs), "family", "families")}{f" · {plural(nm, 'model')}" if nm else ""}{" · Northern California &amp; Nevada" if m['cal'] in TERRITORY else ""}</p>
-      <p class="hero-actions"><a class="btn" href="mailto:support@omcal.com?subject={esc("Project inquiry: " + m["name"])}">Contact a rep</a><a class="textlink" href="{esc(m["site"])}" rel="noopener" target="_blank">Manufacturer website ↗</a></p>
+      <p class="lib-meta mk-meta">{plural(len(fs), "family", "families")}{f" · {plural(nm, 'model')}" if nm else ""}{" · Northern California &amp; Nevada" if m['cal'] in TERRITORY else ""}</p>
+      <p class="hero-actions"><a class="btn" href="mailto:support@omcal.com?subject={esc("Project inquiry: " + m["name"])}">Contact a rep</a><a class="textlink" href="{esc(m["site"])}" rel="noopener" target="_blank">{esc(m["name"])} website ↗</a></p>
     </section>
-    <ul class="grid lib-grid">{cards}</ul>
+    <ul class="grid lib-grid{gcls}">{cards}</ul>
   </main>
 ''' + foot(2)
 

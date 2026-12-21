@@ -73,7 +73,7 @@
   cmpBtn?.addEventListener('click', () => {
     const on = cmpBtn.getAttribute('aria-pressed') !== 'true';
     cmpBtn.setAttribute('aria-pressed', String(on)); grid.classList.toggle('cmp-on', on);
-    cmpBtn.textContent = on ? 'Done' : 'Compare';
+    cmpBtn.textContent = on ? 'Done comparing' : 'Select to compare';
     count.textContent = on ? 'Select up to 3 products to compare' : count.textContent;
     if (!on) setTimeout(() => apply(false), 0);
   });

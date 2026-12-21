@@ -12,6 +12,10 @@
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   let active = -1, pos = 0, raf = 0;
 
+  // the site header stays on top; the stage fills the rest of the screen
+  const hdr = document.querySelector('.lib-header');
+  const setH = () => document.documentElement.style.setProperty('--hdr', (hdr ? hdr.offsetHeight : 0) + 'px');
+  setH(); addEventListener('resize', setH);
   document.querySelector('[data-sc-pick]')?.addEventListener('change', e => { location.href = e.target.value; });
 
   const range = () => {
@@ -28,7 +32,7 @@
       const o = i - pos, a = Math.abs(o);
       const x = o * (phone ? 104 : 56), s = 1 - Math.min(a, 1.6) * (phone ? 0.1 : 0.28);
       el.style.transform = `translate3d(${x}%,0,0) scale(${s})`;
-      el.style.opacity = phone ? String(Math.max(0, 1 - a * 1.6)) : (a > 1.7 ? 0 : String(Math.max(0, 1 - a * 0.6)));
+      el.style.opacity = String(Math.max(0, 1 - a * (phone ? 1.6 : 1.3)));
       el.style.zIndex = String(100 - Math.round(a * 10));
     });
     q('[data-sc-line]').style.transform = `scaleX(${n > 1 ? pos / (n - 1) : 1})`;

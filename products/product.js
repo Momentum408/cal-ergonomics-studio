@@ -363,11 +363,11 @@
       const gf = grades.length > 1 ? `<div class="opt-filter" role="group" aria-label="Filter fabrics by grade"><button type="button" data-fgrade="" aria-pressed="${!fgrade}">All ${g.options.length}</button>${grades.map(x => `<button type="button" data-fgrade="${esc(x)}" aria-pressed="${fgrade === x}">${esc(x)}</button>`).join('')}</div>` : '';
       const sel = g.options.find(o => optKey(o) === opts[g.group]);
       const note = sel && sel.notes && sel.notes.length ? `<p class="bld-note">${esc(sel.notes.slice(0, 2).join(' · '))}</p>` : '';
-      const std = `<label class="opt opt-std${sel ? '' : ' on'}"><input type="radio" name="bld-${i}" value="" data-group="${esc(g.group)}"${sel ? '' : ' checked'}><span class="opt-noimg" aria-hidden="true">Std</span><span class="opt-name">Standard / decide later</span></label>`;
+      const std = `<label class="opt opt-std${sel ? '' : ' on'}"><input type="radio" name="bld-${i}" value="" data-group="${esc(g.group)}"${sel ? '' : ' checked'}><span class="opt-noimg" aria-hidden="true">–</span><span class="opt-name">Not specified</span></label>`;
       const body = g.sets
         ? g.sets.map(set => `<p class="opt-set">${esc(set.group)}</p><div class="opt-row">${set.options.map((o, j) => tile(g, o, i, j)).join('')}</div>`).join('')
         : `<div class="opt-row">${g.options.map((o, j) => tile(g, o, i, j)).join('')}</div>`;
-      return `<fieldset class="bld-group"><legend>${esc(g.group)} <span class="opt-picked">${esc(sel ? sel.label : 'Standard')}</span></legend><div class="opt-row opt-row-std">${std}</div>${gf}${body}${clip.has(g.group) ? `<button type="button" class="opt-more" data-more="${esc(g.group)}">Show all ${g.options.length} ${esc(g.group.toLowerCase())} options</button>` : ''}${note}</fieldset>`;
+      return `<fieldset class="bld-group"><legend>${esc(g.group)} <span class="opt-picked">${esc(sel ? sel.label : 'Not specified')}</span></legend><div class="opt-row opt-row-std">${std}</div>${gf}${body}${clip.has(g.group) ? `<button type="button" class="opt-more" data-more="${esc(g.group)}">Show all ${g.options.length} ${esc(g.group.toLowerCase())} options</button>` : ''}${note}</fieldset>`;
     }).join('');
     const modelOpts = models.map(m => `<option value="${esc(m.code)}"${m.code === model.code ? ' selected' : ''}>${esc(m.code)} · ${esc(m.group)}</option>`).join('');
     const chosen = Object.entries(opts);
@@ -383,7 +383,7 @@
         <h3>Your spec</h3>
         <p class="bld-code">${esc(spec)}</p>
         ${picks.length ? `<ul class="bld-picks">${picks.map(o => `<li><img src="${esc(o.img)}" alt="" width="64" height="64" loading="lazy"><span>${esc(o.label)}</span></li>`).join('')}</ul>` : ''}
-        <ul>${chosen.map(([g, v]) => `<li>${esc(g)}: ${esc(v)}</li>`).join('') || '<li>Standard options</li>'}
+        <ul>${chosen.map(([g, v]) => `<li>${esc(g)}: ${esc(v)}</li>`).join('') || '<li>No options specified yet</li>'}
         ${dims.map(([k, v]) => `<li>${esc(k)}: <span data-dim="${esc(v)}">${esc(v)}</span></li>`).join('')}</ul>
         <label class="bld-qty" for="bld-qty">Quantity <input id="bld-qty" type="number" min="1" max="999" value="${qty}"></label>
         <button class="btn" type="button" data-bld-add>Add this spec to project board</button>
