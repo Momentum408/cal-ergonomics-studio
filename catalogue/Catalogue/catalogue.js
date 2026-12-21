@@ -73,7 +73,37 @@ function configuration(chair){
   const cfg={indices,quantity};configurations.set(chair.slug,cfg);return cfg;
 }
 function selection(chair){
-  return configuration(chair).indices.map((index,i)=>({...chair.parts[i].options[index],index}));
+  const list=configuration(chair).indices.map((index,i)=>({...chair.parts[i].options[index],index,group:chair.parts[i].key}));
+  const codes=chosenCodes(list);
+  list.forEach((o,i)=>{
+    const part=chair.parts[i];
+    o.applies=partApplies(part,codes);
+    if(part.priceBy&&o.prices){const price=o.prices[codes[part.priceBy]];o.offered=price!=null;o.upcharge=price??0;}
+    if(!o.applies)o.upcharge=0;
+  });
+  return list;
+}
+function chosenCodes(list){return Object.fromEntries(list.filter(o=>o.group).map(o=>[o.group,o.code]));}
+function partApplies(part,codes){return !part.when||Object.entries(part.when).every(([key,allowed])=>allowed.includes(codes[key]));}
+function modelCode(chair,list=selection(chair)){
+  if(!chair.modelCode)return chair.model;
+  const codes=chosenCodes(list);
+  return chair.modelCode.replace(/\{(\w+)\}/g,(_,key)=>codes[key]??'');
+}
+function nomenclature(chair,list){
+  if(!chair.nomenclature)return '';
+  const codes=chosenCodes(list),applies=Object.fromEntries(list.map(o=>[o.group,o.applies]));
+  return [modelCode(chair,list),...chair.nomenclature.filter(k=>applies[k]&&codes[k]&&!['PKG','NONE'].includes(codes[k])).map(k=>codes[k])].join('-');
+}
+function conflicts(chair,list){
+  const codes=chosenCodes(list),notes=[];
+  list.forEach((o,i)=>{
+    for(const [key,banned] of Object.entries(o.excludes||{})){
+      if(banned.includes(codes[key])){const other=list.find(x=>x.group===key);notes.push(o.label+' is not offered with '+other.label+'.');}
+    }
+    if(o.applies&&o.offered===false){const by=list.find(x=>x.group===chair.parts[i].priceBy);notes.push(o.label+' is not offered as a '+by.label+' fabric.');}
+  });
+  return notes;
 }
 function persist(chair){
   const cfg=configuration(chair);
@@ -128,21 +158,37 @@ function showMode(model){
   live=model;
   $('#detail-orbit').hidden=!model;$('.photo-floor').hidden=model;$('#views').hidden=model;
   $('#live-mode').setAttribute('aria-pressed',String(model));$('#photos-mode').setAttribute('aria-pressed',String(!model));
-  $('#cad-note').textContent=model?(inspected.slug==='truly'?'Truly Blender model with TY64a8 list pricing. Alternate fittings and finishes are illustrative.':'OM CAD with illustrative finishes and fittings.'):'OM reference photography shows the pictured factory configuration.';
+  $('#cad-note').textContent=model?(inspected.slug==='truly'?'Truly. model built to OM photography. Every option, fabric and price comes from OM\u2019s configurator and 2026 list.':'OM CAD with illustrative finishes and fittings.'):'OM reference photography shows the pictured factory configuration.';
   syncDesignFilm();
   if(model)mountModel($('#detail-orbit'),inspected);
 }
 function renderQuote(){
   const selected=selection(inspected),qty=configuration(inspected).quantity;
   const unit=selected.reduce((sum,o)=>sum+o.upcharge,inspected.basePrice);
+  const code=modelCode(inspected,selected);
+  $('#detail-title').textContent=inspected.name+' '+code;
   const lines=$('#quote-lines');lines.replaceChildren();
   function row(what,amount){const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=what;dd.textContent=amount;div.append(dt,dd);lines.append(div);}
-  row(inspected.model+' base',dollar.format(inspected.basePrice));
-  selected.forEach((o,i)=>row(inspected.parts[i].label+' · '+o.label,o.upcharge?'+'+dollar.format(o.upcharge):'Included'));
+  row((inspected.modelCode?inspected.modelCode.split('{')[0]+' frame':inspected.model+' base'),dollar.format(inspected.basePrice));
+  selected.forEach((o,i)=>{if(o.applies!==false)row(inspected.parts[i].label+' · '+o.label,o.upcharge?(o.upcharge>0?'+':'\u2212')+dollar.format(Math.abs(o.upcharge)):(o.priceNote||'Included'));});
+  const spec=nomenclature(inspected,selected);if(spec)row('OM order code',spec);
+  const warn=$('#quote-warning'),notes=conflicts(inspected,selected);
+  if(warn){warn.textContent=notes.join(' ');warn.hidden=!notes.length;}
   $('#quote-total').textContent=dollar.format(unit*qty);$('#unit-price').textContent=dollar.format(unit)+' per chair × '+qty;
   $('#quote-basis').textContent=inspected.priceBasis;$('#price-sheet').href=inspected.priceSheet;
 }
-function priceLabel(option){return option.upcharge?' +'+dollar.format(option.upcharge):' · Included';}
+function optionPrice(chair,part,option){
+  if(!part.priceBy||!option.prices)return option.upcharge;
+  let by=chosenCodes(selection(chair))[part.priceBy];
+  const allowed=part.when?.[part.priceBy];
+  if(allowed&&!allowed.includes(by))by=allowed[0];
+  return option.prices[by]??null;
+}
+function priceLabel(option,part=inspected?.parts[partIndex]){
+  const up=part&&inspected?optionPrice(inspected,part,option):option.upcharge;
+  if(up==null)return ' · Not offered';
+  return up?(up>0?' +':' \u2212')+dollar.format(Math.abs(up)):' · Included';
+}
 function matchGuestFeet(chair,group,index){
   if(chair.slug!=='om5active')return;
   const cfg=configuration(chair),finish=cfg.indices[2],foot=cfg.indices[3];
@@ -540,9 +586,12 @@ function renderPhoto(i) {
   $('#hotspots').hidden=i!==0;
 }
 function describeSelection(index){
-  const option=inspected.parts[partIndex].options[index];
+  const part=inspected.parts[partIndex],option=part.options[index];
   $('#sample').src=photo(option.image);$('#sample').alt=option.label+' from OM Seating';$('#sample-name').textContent=option.label;
-  Array.from($('.choices').children).forEach((el,n)=>el.setAttribute('aria-pressed',String(n===index)));
+  const facts=[option.grade,option.pattern&&option.pattern!==option.grade?option.pattern:null].filter(Boolean).join(' \u00b7 ');
+  const applies=partApplies(part,chosenCodes(selection(inspected)));
+  $('#part-note').textContent=[facts,option.note||part.note,applies?'':part.whenNote].filter(Boolean).join(' ');
+  $('.choices').querySelectorAll('button[data-index]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.index)===index)));
 }
 function chooseOption(index){
   const cfg=configuration(inspected);cfg.indices[partIndex]=index;
@@ -553,12 +602,24 @@ function choosePart(i) {
   partIndex=i;
   const group=inspected.parts[i];
   for(const container of [$('.part-tabs'),$('#hotspots')]){
-    Array.from(container.children).forEach((el,n)=>el.setAttribute('aria-pressed',String(n===i)));
+    Array.from(container.children).forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.part)===i)));
   }
   $('#group-label').textContent=group.label;
   $('#part-note').textContent=group.note;
   const choices=$('.choices');choices.replaceChildren();
-  group.options.forEach((o,n)=>button(o.label+priceLabel(o),()=>chooseOption(n),choices));
+  choices.classList.toggle('swatches',group.display==='swatches');
+  let heading='';
+  group.options.forEach((o,n)=>{
+    if(group.display==='swatches'){
+      const head=[o.grade,o.pattern].filter(Boolean).join(' \u00b7 ');
+      if(head!==heading){heading=head;const h=document.createElement('p');h.className='swatch-head';h.textContent=head+priceLabel(o);choices.append(h);}
+      const el=button('',()=>chooseOption(n),choices);el.dataset.index=n;el.className='swatch';el.title=o.label+priceLabel(o);el.setAttribute('aria-label',o.label+priceLabel(o));
+      const img=document.createElement('img');img.loading='lazy';img.alt='';img.src=photo(o.image);el.append(img);
+      if(optionPrice(inspected,group,o)==null)el.disabled=true;
+    }else{
+      const el=button(o.label+priceLabel(o),()=>chooseOption(n),choices);el.dataset.index=n;
+    }
+  });
   describeSelection(configuration(inspected).indices[i]);
 }
 function openInspector(chair,trigger) {
@@ -571,8 +632,9 @@ function openInspector(chair,trigger) {
   const tabs=$('.part-tabs'),spots=$('#hotspots'),views=$('#views');
   tabs.replaceChildren();spots.replaceChildren();views.replaceChildren();
   chair.parts.forEach((part,i)=>{
-    button(part.label,()=>choosePart(i),tabs);
-    const spot=button('+',()=>choosePart(i),spots);
+    button(part.label,()=>choosePart(i),tabs).dataset.part=i;
+    if(!part.point)return;
+    const spot=button('+',()=>choosePart(i),spots);spot.dataset.part=i;
     spot.className='hotspot';spot.setAttribute('aria-label','Inspect '+part.label);spot.title=part.label;
     spot.style.left=part.point[0]*100+'%';spot.style.top=part.point[1]*100+'%';
   });
