@@ -2443,7 +2443,7 @@ const chairCatalogue = [
           "priceNote": "No upholstery surcharge shown",
           "grade": "COM",
           "pattern": "Illustrative upholstery",
-          "note": "Supply your own OM-approved textile; material cost is not in this estimate. Confirm yardage and approval with OM. The 3D model shows a neutral illustrative weave, not a real textile.",
+          "note": "Supply your own OM-approved textile; material cost is not in this estimate. OM lists 1 yd. of COM per seat; for big pattern repeats, check with OM. Confirm approval with OM before ordering. The 3D model shows a neutral illustrative weave, not a real textile.",
           "upcharge": 0,
           "image": "media/truly/fabrics/com-illustrative.jpg?v=2",
           "texture": "media/truly/fabrics/com-illustrative.jpg?v=2",
@@ -4378,28 +4378,28 @@ const chairCatalogue = [
           "label": "Low, black (XSB) · 15.5\"–19.5\"",
           "upcharge": 0,
           "image": "media/truly/options/XSB.webp",
-          "note": "27\" black powdercoat base, black yoke, 4\" cylinder."
+          "note": "Base 27\" black powdercoated aluminum (27BYS) · Yoke black powdercoat (BLK) · Cylinder 4\" black (4HD) · Casters 55MSTY. Low-height base shape differs from Standard."
         },
         {
           "code": "STDB",
           "label": "Standard, black (STDB) · 17\"–22\"",
           "upcharge": 0,
           "image": "media/truly/options/STDB.webp",
-          "note": "27\" black nylon base, black yoke, 5\" black cylinder."
+          "note": "Base 27\" black nylon (27BTY) · Yoke black powdercoat (BLK) · Cylinder 5\" black (5BTY) · Casters 55MSTY."
         },
         {
           "code": "XSP",
           "label": "Low, polished (XSP) · 15.5\"–19.5\"",
           "upcharge": 65,
           "image": "media/truly/options/XSP.webp",
-          "note": "27\" polished aluminum base, polished yoke, 4\" cylinder."
+          "note": "Base 27\" polished aluminum (27PYS) · Yoke polished aluminum (PLH) · Cylinder 4\" black (4HD) · Casters 55MSTY. Low-height base shape differs from Standard."
         },
         {
           "code": "STDP",
           "label": "Standard, polished (STDP) · 17\"–22\"",
           "upcharge": 30,
           "image": "media/truly/options/STDP.webp",
-          "note": "27\" polished aluminum base, polished yoke, 5\" chrome cylinder."
+          "note": "Base 27\" polished aluminum (27PTY) · Yoke polished aluminum (PLH) · Cylinder 5\" chrome (5CTY) · Casters 55MSTY."
         }
       ]
     },
@@ -4443,7 +4443,7 @@ const chairCatalogue = [
       "options": [
         {
           "code": "PKG",
-          "label": "Included with base package (5BTY black or 5CTY chrome)",
+          "label": "Included with base package (4HD, 5BTY or 5CTY)",
           "upcharge": 0,
           "image": "media/truly/options/5CTY.webp",
           "order": ""
@@ -4520,6 +4520,7 @@ const chairCatalogue = [
       "options": [
         {
           "code": "NONE",
+          "plain": "no fire barrier",
           "label": "None specified",
           "upcharge": 0,
           "image": "media/truly/options/Fire_Barrier.webp",
@@ -4529,6 +4530,7 @@ const chairCatalogue = [
         },
         {
           "code": "CA133",
+          "plain": "the barrier covers the seat only, not the back",
           "label": "TB133 barrier, seat only (TB133-1)",
           "upcharge": 80,
           "image": "media/truly/options/Fire_Barrier.webp",
@@ -4544,6 +4546,7 @@ const chairCatalogue = [
         },
         {
           "code": "TB133",
+          "plain": "the barrier covers the seat and the back",
           "label": "TB133 barrier, seat and back cover (TB133-3)",
           "upcharge": 158,
           "image": "media/truly/options/Fire_Barrier.webp",
