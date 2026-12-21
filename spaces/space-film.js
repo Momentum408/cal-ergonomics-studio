@@ -1,0 +1,145 @@
+// Scroll film for every non-corporate space on the homepage.
+// Scrolling through the chapter moves a camera between the beats in
+// space-data.js (film.beats). If a space has a rendered film (film.video),
+// the same scroll scrubs that video instead of the still.
+(() => {
+  const spaces = window.calSpaces;
+  const chapter = document.getElementById('office-chapter');
+  if (!spaces || !chapter) return;
+  const hero = chapter.querySelector('.hero');
+  const intro = hero.querySelector('.intro');
+  const headline = intro.querySelector('h1');
+  const lede = intro.querySelector('p');
+  const original = {headline: headline.innerHTML, lede: lede.textContent};
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const base = new URL('.', document.currentScript.src);
+
+  const canvas = document.createElement('canvas');
+  canvas.id = 'space-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  const caption = document.createElement('div');
+  caption.className = 'space-beat';
+  caption.setAttribute('aria-live', 'polite');
+  caption.innerHTML = '<p class="space-beat-step"></p><h3></h3><p class="space-beat-text"></p><a class="space-beat-skip" href="#space-room">Explore the room ↓</a>';
+  const meter = document.createElement('div');
+  meter.className = 'space-meter';
+  meter.setAttribute('aria-hidden', 'true');
+  meter.innerHTML = '<i></i>';
+  const video = document.createElement('video');
+  video.muted = true; video.playsInline = true; video.preload = 'auto';
+  video.setAttribute('aria-hidden', 'true');
+  hero.querySelector('.shade').before(canvas);
+  hero.append(caption, meter);
+  const ctx = canvas.getContext('2d');
+
+  let space = null, photo = null, raf = 0, lastBeat = -1;
+  const clamp = (x, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, x));
+  const ease = x => x * x * (3 - 2 * x);
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  function activate() {
+    const slug = chapter.dataset.activeSpace;
+    space = slug !== 'corporate' && spaces[slug] && spaces[slug].film ? spaces[slug] : null;
+    chapter.toggleAttribute('data-space-film', !!space && !reduced.matches);
+    canvas.hidden = caption.hidden = meter.hidden = !space;
+    lastBeat = -1;
+    if (!space) {
+      headline.innerHTML = original.headline;
+      lede.textContent = original.lede;
+      intro.style.opacity = '';
+      return;
+    }
+    headline.innerHTML = space.headline;
+    lede.textContent = space.blurb;
+    photo = new Image();
+    photo.decoding = 'async';
+    photo.src = new URL(space.image, base).href;
+    photo.onload = schedule;
+    if (space.film.video) {
+      video.src = new URL(space.film.video, base).href;
+      video.onseeked = schedule;
+    } else video.removeAttribute('src');
+    schedule();
+  }
+
+  function progress() {
+    if (!chapter.hasAttribute('data-space-film')) return 0;
+    const box = chapter.getBoundingClientRect();
+    const sticky = chapter.firstElementChild.getBoundingClientRect().height;
+    return clamp(-box.top / Math.max(1, box.height - sticky));
+  }
+
+  // Each beat holds for the first part of its segment, then the camera eases on.
+  function camera(p) {
+    const beats = space.film.beats;
+    const t = p * (beats.length - 1);
+    const i = Math.min(beats.length - 2, Math.floor(t));
+    const f = ease(clamp((t - i - .4) / .6));
+    const a = beats[i].cam, b = beats[i + 1].cam;
+    return {cam: [lerp(a[0], b[0], f), lerp(a[1], b[1], f), lerp(a[2], b[2], f)], beat: f < .5 ? i : i + 1};
+  }
+
+  function draw() {
+    raf = 0;
+    if (!space) return;
+    const p = progress();
+    const {cam, beat} = camera(p);
+    const box = hero.getBoundingClientRect();
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    const cw = Math.round(box.width * dpr), ch = Math.round(box.height * dpr);
+    if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+    const source = space.film.video && video.readyState >= 2 ? video : photo;
+    if (source === video) {
+      const time = p * (video.duration || 0);
+      if (Math.abs(video.currentTime - time) > .04 && !video.seeking) video.currentTime = time;
+    }
+    const W = space.width, H = space.height;
+    // Camera rectangle in photo pixels, widened or cropped to the canvas shape.
+    let w = cam[2] * W, h = w * H / W;
+    const cx = cam[0] * W + w / 2, cy = cam[1] * H + h / 2;
+    if (cw / ch > w / h) h = w * ch / cw; else w = h * cw / ch;
+    if (w > W) { h *= W / w; w = W; }
+    if (h > H) { w *= H / h; h = H; }
+    const sx = clamp(cx - w / 2, 0, W - w), sy = clamp(cy - h / 2, 0, H - h);
+    if (source.complete !== false && (source.naturalWidth || source.videoWidth)) {
+      const scaleX = (source.naturalWidth || source.videoWidth) / W;
+      ctx.drawImage(source, sx * scaleX, sy * scaleX, w * scaleX, h * scaleX, 0, 0, cw, ch);
+    }
+    // Outline the piece the current beat is about, so the film points at
+    // the same hotspots the room below uses.
+    const spot = space.film.beats[beat] && space.film.beats[beat].hotspot;
+    const target = spot && space.hotspots.find(item => item.id === spot);
+    if (target) {
+      const k = cw / w;
+      ctx.save();
+      ctx.lineWidth = 2.2 * dpr;
+      ctx.strokeStyle = 'rgba(214,255,240,.95)';
+      ctx.fillStyle = 'rgba(190,255,236,.13)';
+      ctx.shadowColor = 'rgba(120,223,203,.9)';
+      ctx.shadowBlur = 10 * dpr;
+      for (const poly of target.polys) {
+        ctx.beginPath();
+        for (let n = 0; n < poly.length; n += 2) ctx[n ? 'lineTo' : 'moveTo']((poly[n] - sx) * k, (poly[n + 1] - sy) * k);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+    }
+    intro.style.opacity = String(clamp(1 - p * 9));
+    meter.firstElementChild.style.transform = `scaleX(${p})`;
+    if (beat !== lastBeat) {
+      lastBeat = beat;
+      const item = space.film.beats[beat];
+      caption.querySelector('.space-beat-step').textContent = `${space.name} · ${beat + 1} of ${space.film.beats.length}`;
+      caption.querySelector('h3').textContent = item.title;
+      caption.querySelector('.space-beat-text').textContent = item.text;
+      caption.toggleAttribute('data-first', beat === 0);
+    }
+  }
+  function schedule() { if (!raf) raf = requestAnimationFrame(draw); }
+
+  addEventListener('scroll', schedule, {passive: true});
+  addEventListener('resize', schedule);
+  reduced.addEventListener('change', activate);
+  chapter.addEventListener('spacechange', activate);
+  activate();
+})();
