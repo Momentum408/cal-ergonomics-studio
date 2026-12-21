@@ -35,7 +35,7 @@
     <p class="sr-note">Illustrated room showing typical applications. Exact models, finishes and ratings are confirmed with your Cal Ergonomics rep.</p>
     <div class="sr-categories" role="navigation" aria-label="Browse this room's products"></div>
     <div class="sr-tools">
-      <a class="sr-tool" data-tool="spec" href="#"><b>Specification sheet</b><span>Review furniture options by zone and manufacturer. Print or save a preliminary schedule.</span><em>View spec sheet →</em></a>
+      <a class="sr-tool" data-tool="spec" href="#"><b>Selection schedule</b><span>Review furniture options by zone and manufacturer. Print or save a preliminary schedule.</span><em>View selection schedule →</em></a>
       <button type="button" class="sr-tool" data-tool="board"><b>Project board</b><span>Shortlist products, add quantities and notes, and share your selection with your rep.</span><em>Open project board →</em></button>
       <a class="sr-tool" data-tool="source" href="#" target="_blank" rel="noopener"><b class="sr-guide-title">Space guide</b><span class="sr-guide-text">Planning notes and product applications for this kind of space.</span><em>Read the guide ↗</em></a>
     </div>
@@ -65,8 +65,23 @@
   }
   // The label sits over the biggest outline of a piece.
   const mainPoly = spot => spot.polys.reduce((a, b) => { const A = bounds(a), B = bounds(b); return (B[2] - B[0]) * (B[3] - B[1]) > (A[2] - A[0]) * (A[3] - A[1]) ? b : a; });
-  const pathOf = poly => 'M' + poly.join(' ').replace(/(\d+) (\d+)/g, '$1,$2') + 'Z';
-  const pathAll = spot => spot.polys.map(pathOf).join('');
+  const straight = poly => 'M' + poly.join(' ').replace(/(\d+) (\d+)/g, '$1,$2') + 'Z';
+  // Closed Catmull-Rom curve through the traced points, for chairs and other
+  // rounded pieces; boxes (8 numbers or fewer) stay straight.
+  function curved(poly) {
+    const pts = [];
+    for (let i = 0; i < poly.length; i += 2) pts.push([poly[i], poly[i + 1]]);
+    const n = pts.length, k = 0.08, f = v => v.toFixed(1);
+    let d = `M${f(pts[0][0])},${f(pts[0][1])}`;
+    for (let i = 0; i < n; i++) {
+      const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      d += `C${f(p1[0] + (p2[0] - p0[0]) * k)},${f(p1[1] + (p2[1] - p0[1]) * k)} ${f(p2[0] - (p3[0] - p1[0]) * k)},${f(p2[1] - (p3[1] - p1[1]) * k)} ${f(p2[0])},${f(p2[1])}`;
+    }
+    return d + 'Z';
+  }
+  let curve = false;
+  const pathOf = poly => curve && poly.length > 8 ? curved(poly) : straight(poly);
+  const pathAll = spot => { curve = !!spot.smooth; return spot.polys.map(pathOf).join(''); };
 
   function hint() {
     host.querySelector('#sr-hint').textContent = showingAll()
@@ -105,7 +120,7 @@
     // phone markers, then the full spec sheet.
     const zones = new Map();
     space.groups.forEach((spot, i) => { if (!zones.has(spot.zone)) zones.set(spot.zone, []); zones.get(spot.zone).push([spot, i]); });
-    chips.innerHTML = `<p class="sr-cat-title">Browse by product category</p><div class="sr-cat-zones">${[...zones].map(([zone, list]) =>
+    chips.innerHTML = `<p class="sr-cat-title">Browse products in this ${esc(space.short)}</p><div class="sr-cat-zones">${[...zones].map(([zone, list]) =>
       `<div class="sr-cat-zone"><h3>${esc(zone)}</h3>${list.map(([spot, i]) => `<a href="#" data-id="${spot.id}"><i${spot.polys ? '' : ' data-none'}>${spot.polys ? i + 1 : '·'}</i>${esc(spot.label)}<small>${esc(spot.maker)}</small></a>`).join('')}</div>`).join('')}</div>`
       + `<a class="sr-all-link" href="${asset(`spec.html?space=${slug}`)}">All ${esc(space.name)} products →</a>`;
     setAll(false);
@@ -129,6 +144,8 @@
       const w = Math.max(label.offsetWidth, tap), h = Math.max(label.offsetHeight, tap);
       const cy = compact.matches ? y * sy : top * sy - label.offsetHeight / 2 - (spot.leader ? 30 : 6);
       const lx = compact.matches ? 0 : (spot.lx || 0) * sx;
+      if (spot.pm && compact.matches) return {label, spot, cx: spot.pm[0] * sx, cy: spot.pm[1] * sy, w, h, hx: spot.pm[0] * sx, hy: spot.pm[1] * sy, ax: spot.pm[0] * sx, ay: spot.pm[1] * sy, lh: label.offsetHeight};
+      if (spot.at && !compact.matches) return {label, spot, cx: spot.at[0] * sx, cy: spot.at[1] * sy, w, h, hx: x * sx, hy: y * sy, ax: x * sx, ay: y * sy, lh: label.offsetHeight};
       return {label, spot, cx: x * sx + lx, cy, w, h, hx: x * sx, hy: cy, ax: x * sx, ay: compact.matches ? y * sy : top * sy, lh: label.offsetHeight};
     }).sort((a, b) => a.cy - b.cy);
     const placed = [];
@@ -159,12 +176,23 @@
     for (const item of placed) {
       const moved = Math.hypot(item.cx - item.hx, item.cy - item.hy) > (compact.matches ? 14 : 10);
       if (!moved && !item.spot.leader) continue;
-      const ey = compact.matches ? item.cy : item.cy + item.lh / 2;
+      const below = item.ay > item.cy;
+      const ey = compact.matches ? item.cy : item.cy + (below ? 1 : -1) * item.lh / 2;
       const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       line.setAttribute('class', 'sr-leader'); line.dataset.id = item.spot.id;
       line.setAttribute('x1', (item.cx / sx).toFixed(1)); line.setAttribute('y1', (ey / sy).toFixed(1));
       line.setAttribute('x2', (item.ax / sx).toFixed(1)); line.setAttribute('y2', (item.ay / sy).toFixed(1));
       lines.append(line);
+      if (!compact.matches) {
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('class', 'sr-leader'); dot.dataset.id = item.spot.id;
+        dot.setAttribute('cx', (item.ax / sx).toFixed(1)); dot.setAttribute('cy', (item.ay / sy).toFixed(1)); dot.setAttribute('r', (2.5 / sx).toFixed(1));
+        lines.append(dot);
+      }
+    }
+    if (compact.matches && space.occupied && !room.hasAttribute('data-touched')) {
+      const xs = placed.map(item => item.cx / box.width * 100).sort((a, b) => a - b);
+      if (xs.length > 1) setReveal(Math.min(72, Math.max(35, xs[1] + 12)));
     }
     updateLabels();
   }
@@ -286,12 +314,12 @@
     const makers = [...new Set(spot.products.map(pid => products[pid].maker))];
     const others = space.groups.filter(item => item.zone === spot.zone && item.id !== spot.id);
     drawer.innerHTML = `
-      <div class="sr-drawer-head"><div><p>${esc(space.name)} · ${esc(spot.zone)}</p><h3 id="sr-drawer-title">${esc(spot.label)}</h3><p class="sr-drawer-maker">${esc(makers.join(' · '))} · ${spot.products.length} ${spot.products.length > 1 ? 'options to compare' : 'option'}</p></div><button type="button" class="sr-drawer-close">Close</button></div>
+      <div class="sr-drawer-head"><div><p>${esc(space.name)} · ${esc(spot.zone)}</p><h3 id="sr-drawer-title">${esc(spot.label)}</h3><p class="sr-drawer-maker">${esc(makers.join(' · '))} · ${spot.products.length > 1 ? `${spot.products.length} options to compare` : '1 product'}${spot.related ? ` · ${spot.related.products.length} related` : ''}</p></div><button type="button" class="sr-drawer-close">Close</button></div>
       <p class="sr-drawer-note">${esc(space.drawerNote || 'Confirm configuration, finishes, warranty and lead time for your selection with your Cal Ergonomics rep.')}</p>
       <div class="sr-cards">${spot.products.map(pid => card(pid, spot)).join('')}</div>
       ${spot.related ? `<div class="sr-related"><p>${esc(spot.related.title)}</p><div class="sr-cards">${spot.related.products.map(pid => card(pid, spot)).join('')}</div></div>` : ''}
       ${others.length ? `<div class="sr-drawer-more"><p>Also in ${esc(spot.zone)}</p>${others.map(o => `<button type="button" data-open="${o.id}">${esc(o.label)} · ${esc(o.maker)}</button>`).join('')}</div>` : ''}
-      <div class="sr-drawer-foot"><a href="${asset(`spec.html?space=${slug}`)}" aria-label="${esc(space.name)} spec sheet"><span class="sr-long">${esc(space.name)} </span>Spec sheet</a><a class="sr-drawer-cta" href="https://cal-ergonomics.com/start-a-project/" aria-label="Request pricing and specification help">Request pricing<span class="sr-long"> &amp; spec help</span> ↗</a></div>`;
+      <div class="sr-drawer-foot"><a href="${asset(`spec.html?space=${slug}`)}" aria-label="${esc(space.name)} selection schedule"><span class="sr-long">${esc(space.name)} </span>Selection schedule</a><a class="sr-drawer-cta" href="https://cal-ergonomics.com/start-a-project/" aria-label="Request pricing and specification help">Request pricing<span class="sr-long"> &amp; spec help</span> ↗</a></div>`;
     if (!drawer.open) drawer.showModal();
     drawer.querySelector('.sr-drawer-close').focus();
   }
