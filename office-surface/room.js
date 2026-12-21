@@ -18,8 +18,8 @@ const silhouettes = [...hitMap.querySelectorAll('.shape')].reverse();
 const pointInPhoto = hitMap.createSVGPoint();
 const portrait = matchMedia('(max-width: 700px) and (orientation:portrait)');
 const views = [
-  {id:'workstations', name:'Workstations', focus:.59, labels:['chair','cubicle']},
-  {id:'lounge', name:'Lounge', focus:0, labels:['lounge','table','cubicle']},
+  {id:'workstations', name:'Workstations', focus:.59, labels:['chair','cubicle','acoustic']},
+  {id:'lounge', name:'Lounge', focus:0, labels:['lounge','table','cubicle','acoustic']},
   {id:'booths', name:'Booths', focus:1, labels:['chair','pod']},
   {id:'overview', name:'Entire room'}
 ];
