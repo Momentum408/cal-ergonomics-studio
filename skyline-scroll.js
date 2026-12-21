@@ -17,22 +17,19 @@
   // Phones in portrait get their own 9:16 cut of the film with a shorter timeline.
   const phoneFilm = {
     fps: 24,
-    duration: 433 / 24,
-    titleEnd: 5,
+    duration: 767 / 24,
+    titleEnd: 0,
     frames: [
       { time: 0, start: 0, key: 'entrance', title: officeFilm.frames[0].title, alt: officeFilm.frames[0].alt },
-      { time: 6, start: 6, key: 'chair', title: 'Truly task chair', alt: officeFilm.frames[1].alt },
-      { time: 10.6, start: 9.4, key: 'details', title: 'Truly by OM Seating', alt: officeFilm.frames[2].alt },
-      { time: 12.5, start: 265 / 24, key: 'desk', title: 'At the workstation', alt: officeFilm.frames[3].alt },
-      { time: 15, start: 338 / 24, key: 'delivery', title: 'Office delivery', alt: officeFilm.frames[4].alt },
-      { time: 16.2, start: 386 / 24, key: 'office', title: 'The tech office', alt: officeFilm.frames[5].alt },
-      { time: 432 / 24, start: 16.5, key: 'logo', title: 'Cal Ergonomics', alt: officeFilm.frames[6].alt }
+      { time: 240 / 24, start: 150 / 24, key: 'chair', title: officeFilm.frames[1].title, alt: officeFilm.frames[1].alt },
+      { time: 640 / 24, start: 430 / 24, key: 'office', title: officeFilm.frames[2].title, alt: officeFilm.frames[2].alt },
+      { time: 766 / 24, start: 700 / 24, key: 'logo', title: officeFilm.frames[3].title, alt: officeFilm.frames[3].alt }
     ],
     sourceTime(frame) { return frame / this.fps; },
     indexAt: officeFilm.indexAt,
     stillEntranceAlt: officeFilm.frames[0].alt
   };
-  const phoneMP4 = new URL('office-mobile.mp4?v=truly2', officeFilm.base).href;
+  const phoneMP4 = new URL('office-mobile.mp4?v=flow1', officeFilm.base).href;
   const film = () => officeFilm.portrait.matches ? phoneFilm : officeFilm;
   const fps = officeFilm.fps;
   const lastFrame = () => Math.round(film().duration * fps) - 1;
@@ -46,7 +43,7 @@
 
   function place(image, frame, source) {
     const time = frame / fps;
-    const f = film(), isPhone = f === phoneFilm, titleEnd = f.titleEnd ?? 4;
+    const f = film(), isPhone = f === phoneFilm, titleEnd = f.titleEnd ?? 0;
     const shotTime = f.sourceTime(frame);
     const entry = f.frames[f.indexAt(time)];
     const w = image.videoWidth || image.naturalWidth, h = image.videoHeight || image.naturalHeight;
@@ -55,9 +52,8 @@
     // Keep the wide composition visible as the shot reveals the chair callouts and closing logo.
     const coverScale = Math.max(cw/w, ch/h), fitScale = Math.min(cw/w, ch/h);
     const titleOpening = motionEnabled() && shotTime < titleEnd;
-    const titleFit = titleOpening ? 1 - ease(clamp((shotTime - 2.6) / 1.4)) : 0;
-    const detailFit = reduced.matches ? (shotTime >= 6 ? 1 : 0) : ease(clamp((shotTime - 5) / 1));
-    const blend = Math.max(titleFit, detailFit);
+    // The film carries no titles or callouts, so it always fills the hero.
+    const blend = 0;
     // A portrait edit has its own framing. Keep its title and end mark inside
     // their safe area even on extra-tall phones or with the browser chrome open.
     const portrait = w < h;
@@ -94,7 +90,7 @@
       return;
     }
     const key=f===phoneFilm ? 'mobile-' + shot : shot==='entrance' ? 'entrance-still' : shot;
-    const url = new URL(key + '.webp?v=truly2', officeFilm.base).href;
+    const url = new URL(key + '.webp?v=flow1', officeFilm.base).href;
     let image=stills.get(url);
     if (!image) {
       image=new Image();image.decoding='async';image.onload=schedule;
@@ -205,7 +201,7 @@
   }
   document.getElementById('explore').addEventListener('click',event=>{
     if (chapter.dataset.activeSpace!=='corporate'||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
-    event.preventDefault();jumpTo(film().frames.find(frame => frame.key === 'details').time);
+    event.preventDefault();jumpTo(film().frames.find(frame => frame.key === 'chair').time);
   });
   for (const link of document.querySelectorAll('a[href="#space-picker"]')) {
     link.addEventListener('click',event=>{

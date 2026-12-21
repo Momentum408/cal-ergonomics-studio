@@ -157,3 +157,7 @@ main:has(#office-chapter:not([data-active-space="corporate"])) #tech-office,
 @media (max-width: 900px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
   .sky-journey[data-active-space="corporate"][data-scroll-ready] { height: calc(620svh - var(--mast)); }
 }
+/* Film runs without overlay copy (Artur 2026-12-21): headline and lede stay for screen readers and search only */
+.intro h1,.intro>p{position:absolute!important;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+#sky-beat{display:none}
+.shade,.sky-sticky .shade{background:linear-gradient(0deg,rgba(9,18,14,.55) 0%,transparent 26%)!important}
