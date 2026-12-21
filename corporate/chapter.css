@@ -160,7 +160,7 @@ html.still-mode .journey { height: auto; }
   }
   .stage-heading > .skip-film { flex-shrink: 0; }
   @media (max-width: 620px) {
-    .stage-heading #chapter-title { width: 14rem; }
+    .stage-heading #chapter-title { width: 10rem; flex-shrink: 0; }
     .stage-heading #chapter-title::before {
       aspect-ratio: 1344 / 274;
       -webkit-mask-image: url("rosnoc-heading-stacked.webp");
