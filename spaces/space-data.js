@@ -180,12 +180,14 @@ const spaces = {
     image:'../assets/labs-room.webp', occupied:'../assets/labs-room-people.webp', width:1920, height:1072,
     alt:'A full-width electronics lab: two rows of grey height-adjustable benches with shelves, test devices and power rails, black and orange lab stools, and blue-pedestal workstations by the windows. An orange lab stool at a grey height-adjustable bench with a monitor arm, overhead shelf with lab devices and LED light, and a row of workstations with blue drawer pedestals by the windows.',
     film:{
-      video:'../assets/labs-film.mp4', poster:'../assets/labs-room.webp', focusX:.72,
+      video:'../assets/labs-film.mp4?v=2', poster:'../assets/labs-room.webp', focusX:.6,
+      focus:[[0,.62],[.3,.55],[.5,.5],[1,.55]],
+      scroll:860,
       beats:[
-        {title:'Engineered for precision and discovery.', text:'A technical lab, furnished by Cal Ergonomics.'},
-        {title:'The workbench', text:'Erfi elneos connect with elneos six devices, LightCorp task light and a Lone Star monitor arm. OM Seating PAC® stool.'},
-        {title:'R&D & assembly', text:'Erfi ABZ workstations with mobile pedestals, MergeWorks desk dividers and Werksy stools.'},
-        {title:'Plan your lab', text:'Explore the lab below. Every piece opens its catalogue.'}
+        {at:0, title:'Engineered for precision and discovery.', text:'A technical lab, furnished by Cal Ergonomics.'},
+        {at:.06, title:'The workbench', text:'Erfi elneos connect benches with elneos six devices, LightCorp task lighting and a Lone Star Ergo monitor arm, with OM Seating lab stools.', cta:'See the lab benches', spot:'bench'},
+        {at:.45, title:'R&D & assembly', text:'Erfi ABZ workstations with mobile pedestals, MergeWorks desk dividers and OM Seating task stools.', cta:'See the R&D workstations', spot:'abz'},
+        {at:.8, title:'Plan your lab', text:'Select a piece to compare products, review details and build your project board.', cta:'Compare products'}
       ]
     },
     hotspots:[
