@@ -4535,6 +4535,7 @@ const chairCatalogue = [
               "W"
             ]
           },
+          "alt": "TB133",
           "note": "Seat-only barrier, for the Polyback (PBK) back. With a Jacket or Wrap, choose TB133-3."
         },
         {
@@ -4548,6 +4549,7 @@ const chairCatalogue = [
               "PBK"
             ]
           },
+          "alt": "CA133",
           "note": "Covers the full seat and the Jacket or Wrap, so it needs an upholstered back (J or W)."
         }
       ]

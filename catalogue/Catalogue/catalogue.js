@@ -162,7 +162,8 @@ function showMode(model){
   live=model;
   $('#detail-orbit').hidden=!model;$('.photo-floor').hidden=model;$('#views').hidden=model;
   $('#live-mode').setAttribute('aria-pressed',String(model));$('#photos-mode').setAttribute('aria-pressed',String(!model));
-  $('#cad-note').textContent=model?(inspected.slug==='truly'?'Truly. visualization model built from OM\u2019s own 3D CAD. Every option, fabric and price comes from OM\u2019s configurator and 2026 list.':'OM CAD with illustrative finishes and fittings.'):'OM reference photography shows the pictured factory configuration.';
+  $('#cad-note').textContent=model?(inspected.slug==='truly'?'Truly. visualization model built from OM\u2019s own 3D CAD. Every option, fabric and price comes from OM\u2019s configurator and 2026 list.':'OM CAD with illustrative finishes and fittings.'):'OM reference photography shows the pictured factory configuration.';if(model&&inspected.slug==='truly'&&chosenCodes(selection(inspected)).seatFabric==='COM')$('#cad-note').textContent+=' Seat shown in a neutral illustrative weave (COM, customer\u2019s own material).';
+  $('#lift-demo').hidden=!(model&&inspected.slug==='truly');
   syncDesignFilm();
   if(model)mountModel($('#detail-orbit'),inspected);
 }
@@ -177,13 +178,13 @@ function renderQuote(){
   const lines=$('#quote-lines');lines.replaceChildren();
   function row(what,amount){const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=what;dd.textContent=amount;div.append(dt,dd);lines.append(div);}
   row((inspected.modelCode?inspected.modelCode.split('{')[0]+' frame':inspected.model+' base'),dollar.format(inspected.basePrice));
-  selected.forEach((o,i)=>{if(o.applies!==false)row(inspected.parts[i].label+' · '+o.label,o.upcharge?(o.upcharge>0?'+':'\u2212')+dollar.format(Math.abs(o.upcharge)):(o.priceNote||'Included'));});
-  if(spec){row('OM spec string',spec);lines.lastElementChild.classList.add('code-row');}
+  selected.forEach((o,i)=>{if(o.applies!==false)row(inspected.parts[i].label+' · '+optLabel(o,selected),o.upcharge?(o.upcharge>0?'+':'\u2212')+dollar.format(Math.abs(o.upcharge)):(o.priceNote||'Included'));});
+  if(spec){row('Spec string (verify on the OM order worksheet)',spec);lines.lastElementChild.classList.add('code-row');}
   const warn=$('#quote-warning');
   warn.textContent=notes.join(' ');warn.hidden=!notes.length;
   $('#quote-total').classList.toggle('void',!!notes.length);
   $('#quote-total').textContent=dollar.format(unit*qty);$('#unit-price').textContent=dollar.format(unit)+' per chair × '+qty;
-  $('#quote-basis').textContent=inspected.priceBasis;$('#price-sheet').href=inspected.priceSheet;
+  $('#quote-basis').textContent=inspected.priceBasis||'OM 2026 list pricing. Dealer discounts, freight, installation and tax are excluded.';$('#price-sheet').href=inspected.priceSheet;
 }
 function optionPrice(chair,part,option){
   if(!part.priceBy||!option.prices)return option.upcharge;
@@ -192,10 +193,14 @@ function optionPrice(chair,part,option){
   if(allowed&&!allowed.includes(by))by=allowed[0];
   return option.prices[by]??null;
 }
+function optLabel(o,list){
+  if(o.group==='cylinder'&&o.code==='PKG'){const b=list.find(x=>x.group==='base')?.code||'';return 'Included with base package: '+(b.endsWith('P')?'5CTY chrome':'5BTY black');}
+  return o.label;
+}
 function specText(chair){
   const list=selection(chair),qty=configuration(chair).quantity,unit=list.reduce((s,o)=>s+o.upcharge,chair.basePrice);
   const lines=[chair.manufacturer+' '+chair.name+' '+modelCode(chair,list),'Spec: '+nomenclature(chair,list),''];
-  list.forEach((o,i)=>{if(o.applies!==false)lines.push(chair.parts[i].label+': '+o.label+(o.upcharge?' (+'+dollar.format(o.upcharge)+')':''));});
+  list.forEach((o,i)=>{if(o.applies!==false)lines.push(chair.parts[i].label+': '+optLabel(o,list)+(o.upcharge?' (+'+dollar.format(o.upcharge)+')':''));});
   lines.push('','List each: '+dollar.format(unit),'Quantity: '+qty,'Extended list: '+dollar.format(unit*qty),chair.priceBasis,'Confirm codes on the OM order worksheet before ordering.');
   return lines.join('\n');
 }
@@ -216,7 +221,7 @@ $('#copy-spec').onclick=async e=>{
 function priceLabel(option,part=inspected?.parts[partIndex]){
   const up=part&&inspected?optionPrice(inspected,part,option):option.upcharge;
   if(up==null)return ' · Not offered';
-  return up?(up>0?' +':' \u2212')+dollar.format(Math.abs(up)):' · Included';
+  return up?(up>0?' +':' \u2212')+dollar.format(Math.abs(up)):' · '+(option.priceNote||'Included');
 }
 function matchGuestFeet(chair,group,index){
   if(chair.slug!=='om5active')return;
@@ -635,7 +640,8 @@ function resolveConflicts(chair,changed){
         const other=i===changed?key:o.group,part=chair.parts[target];
         const before=part.options[cfg.indices[target]];
         const blocked=(opt)=>target===i?(opt.excludes?.[key]||[]).includes(codes[key]):banned.includes(opt.code);
-        const pick=[chair.defaults[target],...part.options.keys()].find(n=>!blocked(part.options[n]));
+        const altIdx=before.alt?part.options.findIndex(x=>x.code===before.alt):-1;
+        const pick=[...(altIdx>=0?[altIdx]:[]),chair.defaults[target],...part.options.keys()].find(n=>!blocked(part.options[n]));
         cfg.indices[target]=pick;fixed=true;
         notes.push(part.label+' changed from '+before.label+' to '+part.options[pick].label+', because '+(i===changed?o.label:list.find(x=>x.group===key).label)+' can\u2019t be combined with '+before.label+'.');
       }
@@ -656,10 +662,12 @@ function resolveConflicts(chair,changed){
   }
   return notes;
 }
+let undoState=null;
 function chooseOption(index){
-  const cfg=configuration(inspected);cfg.indices[partIndex]=index;
+  const cfg=configuration(inspected);const prev=cfg.indices.slice();cfg.indices[partIndex]=index;
   const changes=resolveConflicts(inspected,partIndex),note=$('#quote-change');
-  note.textContent=changes.join(' ');note.hidden=!changes.length;const near=$('#choice-change');near.textContent=changes.length?'Changed to keep this orderable: '+changes.join(' '):'';near.hidden=!changes.length;
+  note.textContent=changes.join(' ');note.hidden=true;const near=$('#choice-change');near.replaceChildren();near.hidden=!changes.length;undoState=changes.length?prev:null;
+  if(changes.length){near.append('Changed to keep this orderable: '+changes.join(' ')+' ');const u=document.createElement('button');u.type='button';u.className='undo-change';u.textContent='Undo';u.onclick=()=>{if(!undoState)return;cfg.indices.splice(0,cfg.indices.length,...undoState);undoState=null;near.hidden=true;$('#quote-change').hidden=true;persist(inspected);choosePart(partIndex);renderQuote();showMode(true);};near.append(u);}
   matchGuestFeet(inspected,partIndex,index);persist(inspected);
   describeSelection(index);renderQuote();showMode(true);
 }
@@ -734,3 +742,23 @@ dialog.addEventListener('close',()=>{
 });
 route();
 window.addEventListener('pageshow',schedule);
+
+// Seat-height demo: raises seat, back and arms on the live model by an illustrative 3.5in stroke (not OM's full range)
+let liftRaised=false;
+$('#lift-demo').onclick=e=>{
+  if(!viewer?.demoLift)return;
+  const btn=e.currentTarget,stroke=3.5,label='Show seat height raised (illustrative)';
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+    liftRaised=!liftRaised;viewer.demoLift(liftRaised?stroke:0);
+    btn.textContent=liftRaised?'Reset seat height':label;btn.setAttribute('aria-pressed',String(liftRaised));return;
+  }
+  const t0=performance.now(),dur=3200;
+  btn.disabled=true;btn.textContent='Raising the seat\u2026';
+  const step=now=>{
+    const k=Math.min(1,(now-t0)/dur),x=k<.4?k/.4:k<.6?1:1-(k-.6)/.4,ease=x*x*(3-2*x);
+    viewer.demoLift(stroke*ease);
+    if(k>=.6&&btn.textContent.startsWith('Raising'))btn.textContent='Lowering the seat\u2026';
+    if(k<1)requestAnimationFrame(step);else{viewer.demoLift(0);btn.disabled=false;btn.textContent=label;}
+  };
+  requestAnimationFrame(step);
+};
