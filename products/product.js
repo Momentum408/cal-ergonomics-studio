@@ -44,7 +44,9 @@
   const dataEl = document.getElementById('family-data');
   const host = document.querySelector('[data-builder]');
   if (!dataEl || !host) return;
-  const fam = JSON.parse(dataEl.textContent);
+  (dataEl.dataset.src ? fetch(dataEl.dataset.src).then(r => r.json()) : Promise.resolve(JSON.parse(dataEl.textContent)))
+    .then(builder, () => { host.innerHTML = '<p class="note">The spec builder could not load. Every model and option is listed above, and your Cal rep can build the spec with you.</p>'; });
+  function builder(fam) {
   const KEY = 'cal-spec-' + fam.id;
   const params = new URLSearchParams(location.search);
   let state = {};
@@ -156,4 +158,5 @@
   });
   function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); }
   render();
+  }
 })();
