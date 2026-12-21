@@ -370,7 +370,7 @@
       const body = g.sets
         ? g.sets.map(set => `<p class="opt-set">${esc(set.group)}</p><div class="opt-row">${set.options.map((o, j) => tile(g, o, i, j)).join('')}</div>`).join('')
         : `<div class="opt-row">${g.options.map((o, j) => tile(g, o, i, j)).join('')}</div>`;
-      return `<fieldset class="bld-group"><legend>${esc(g.group)} <span class="opt-picked${sel ? '' : ' none'}">${esc(sel ? sel.label : 'Not specified')}</span></legend>${std}${gf}${body}${clip.has(g.group) ? `<button type="button" class="opt-more" data-more="${esc(g.group)}">Show all ${g.options.length} ${esc(g.group.toLowerCase())} options</button>` : ''}${note}</fieldset>`;
+      return `<fieldset class="bld-group"><legend>${esc(g.group.replace(/\b([A-Z])([a-z]+)\b/g, (w, a, b, i) => i ? a.toLowerCase() + b : w))} <span class="opt-picked${sel ? '' : ' none'}">${esc(sel ? sel.label : 'Not specified')}</span></legend>${std}${gf}${body}${clip.has(g.group) ? `<button type="button" class="opt-more" data-more="${esc(g.group)}">Show all ${g.options.length} ${esc(g.group.toLowerCase())} options</button>` : ''}${note}</fieldset>`;
     }).join('');
     const modelOpts = models.map(m => `<option value="${esc(m.code)}"${m.code === model.code ? ' selected' : ''}>${esc(m.label || (m.code + ' · ' + m.group))}</option>`).join('');
     const chosen = Object.entries(opts);

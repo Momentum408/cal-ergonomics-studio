@@ -775,3 +775,5 @@ h1 .count,.h1-serif .count{font:600 1.1rem/1 "DM Sans",Arial,sans-serif!importan
 }
 main.lib,main.sc-ix{padding-bottom:3rem!important}
 .lib .crumbs{margin-bottom:.6rem}
+@media (max-width:700px){.pp-hero-text>.mchips{order:1}.pp-hero-text>.hero-tools{order:2}.pp-hero-text>.facts{order:3}.pp-hero-text>.hero-actions,.pp-hero-text>.hero-msg,.pp-hero-text>.truly-cta{order:4}.pp-hero .stage-tabs{margin-top:.3rem}.pp-hero .thumbs{margin-top:.4rem}}
+.facts dd{overflow-wrap:normal;word-break:normal}
