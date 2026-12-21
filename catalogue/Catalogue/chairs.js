@@ -2444,8 +2444,8 @@ const chairCatalogue = [
           "pattern": "Illustrative upholstery",
           "note": "Supply your own OM-approved textile; material cost is not in this estimate. Confirm yardage and approval with OM. The 3D model shows a neutral illustrative weave, not a real textile.",
           "upcharge": 0,
-          "image": "media/truly/fabrics/com-illustrative.jpg",
-          "texture": "media/truly/fabrics/com-illustrative.jpg",
+          "image": "media/truly/fabrics/com-illustrative.jpg?v=2",
+          "texture": "media/truly/fabrics/com-illustrative.jpg?v=2",
           "tile": 1.6,
           "color": "#96918a"
         },
