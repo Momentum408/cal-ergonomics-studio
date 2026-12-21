@@ -248,7 +248,7 @@ function renderQuote(){renderChangeLog();queueMicrotask(()=>['#quote-lines','#un
   selected.forEach((o,i)=>{if(o.applies!==false)row(inspected.parts[i].label+' · '+optLabel(o,selected),o===mech?'In model price':o.upcharge?(o.upcharge>0?'+':'\u2212')+dollar.format(Math.abs(o.upcharge)):(o.priceNote||'Included'),i);});
   if(spec){row('Configuration reference (verify on OM\u2019s order worksheet)',spec);lines.lastElementChild.classList.add('code-row');}
   const sn=$('#shared-note');
-  if(sharedOpened&&sharedOpened.slug===inspected.slug){const now=unit;sn.hidden=false;sn.textContent='Shared configuration \u00b7 '+inspected.manufacturer+' '+inspected.name+' '+code+' \u00b7 '+qty+(qty>1?' chairs':' chair')+' \u00b7 Estimated list '+dollar.format(now*qty)+' \u00b7 Based on '+(inspected.priceVersion||'OM 2026 list pricing')+'.'+(sharedOpened.unit&&sharedOpened.unit!==now?' List price changed since it was shared: was '+dollar.format(sharedOpened.unit)+' each, now '+dollar.format(now)+'.':'')+(sharedOpened.repairs?' This link held a combination that is no longer orderable, so it was changed: '+sharedOpened.repairs.join(' '):'');}else sn.hidden=true;
+  if(sharedOpened&&sharedOpened.slug===inspected.slug){const now=unit;sn.hidden=false;sn.textContent='Shared configuration \u00b7 '+inspected.manufacturer+' '+inspected.name+' '+code+' \u00b7 '+qty+(qty>1?' chairs':' chair')+' \u00b7 Estimated list '+dollar.format(now*qty)+' \u00b7 Based on '+(inspected.priceVersion||'OM 2026 list pricing')+'.'+(sharedOpened.unit&&sharedOpened.unit!==now?' List price changed since it was shared: was '+dollar.format(sharedOpened.unit)+' each, now '+dollar.format(now)+'.':'')+' Restored: every option and the quantity'+(sharedOpened.unit?', checked against the price when it was shared':'')+'. Not included: the sender\u2019s project name, tag and substitution history.'+(sharedOpened.repairs?' This link held a combination that is no longer orderable, so it was changed: '+sharedOpened.repairs.join(' '):'');}else sn.hidden=true;
   const warn=$('#quote-warning');
   warn.textContent=notes.join(' ');warn.hidden=!notes.length;
   $('#quote-total').classList.toggle('void',!!notes.length);
@@ -262,12 +262,13 @@ function optionPrice(chair,part,option){
   if(allowed&&!allowed.includes(by))by=allowed[0];
   return option.prices[by]??null;
 }
-function optLabel(o,list){
+function optLabel(o,list,brief=false){
   const b=list.find(x=>x.group==='base')?.code||'',pol=b.endsWith('P');
   if(o.group==='cylinder'&&o.code==='PKG')return 'Included with base package: '+(b.startsWith('XS')?'4" black (4HD)':pol?'5" chrome (5CTY)':'5" black (5BTY)');
   if(o.group==='yoke'&&o.code==='PKG')return 'Included with base package: '+(pol?'Polished Aluminum (PLH)':'Black Powdercoat (BLK)');
   // what the code means, on the spec itself: arm adjustments and finish, base package contents, COM terms
   const what=t=>t?t.replace(/^[0-9A-Z ]+:\s*/,'').replace(/^./,c=>c.toUpperCase()):'';
+  if(brief)return o.label;
   if(o.group==='arms'&&o.note)return o.label+' \u2014 '+what(o.note);
   if(o.group==='base'&&o.note)return o.label+' \u2014 '+o.note;
   if(o.code==='COM'&&o.note)return o.label+' \u2014 '+o.note.replace(/\s*The 3D model.*$/,'');
@@ -349,7 +350,7 @@ function boardCfg(chair){
   const idx=configuration(chair).indices,lead=chair.boardLead||['back','polyback','backFabric','seatFabric'],at=k=>chair.parts.findIndex(p=>p.key===k);
   const head=lead.map(at).filter(i=>i>=0&&list[i].applies!==false).map(i=>shortLabel(list[i]).split(',')[0].split(' \u00b7 ')[0]);
   list.forEach((o,i)=>{if(!lead.includes(chair.parts[i].key)&&o.applies!==false&&idx[i]!==chair.defaults[i])head.push(shortLabel(o));});
-  return {spec:nomenclature(chair,list),title:chair.name+' '+modelCode(chair,list),head:head.join(' \u00b7 '),opts:list.map((o,i)=>o.applies===false?null:[chair.parts[i].label,optLabel(o,list)]).filter(Boolean),unit,pv:chair.priceVersion||'OM 2026 list pricing',at:new Date().toISOString().slice(0,10),link:shareURL(chair)};
+  return {spec:nomenclature(chair,list),title:chair.name+' '+modelCode(chair,list),head:head.join(' \u00b7 '),opts:list.map((o,i)=>o.applies===false?null:[chair.parts[i].label,optLabel(o,list,true)]).filter(Boolean),unit,pv:chair.priceVersion||'OM 2026 list pricing',at:new Date().toISOString().slice(0,10),link:shareURL(chair)};
 }
 // a small picture of this exact configuration from the 3D view, so two Truly lines don't share one photo
 async function boardThumb(){
@@ -868,8 +869,12 @@ function renderChangeLog(){
 }
 // A pick that needs other changes is never committed silently: the reader sees every orderable way to get it, priced against the
 // current chair, and accepts one or keeps the current chair. Nothing changes (or is logged) until they accept.
-function orderable(chair,ind){
-  const cfg=configuration(chair),keep=cfg.indices.slice();cfg.indices.splice(0,cfg.indices.length,...ind);
+function orderable(chair,ind,prev=null,remember=false){
+  const cfg=configuration(chair),keep=cfg.indices.slice();
+  // a fabric that was not in use (Polyback back) doesn't set the price of a new Jacket/Wrap: start from OM's standard textile unless asked to remember it
+  let was=null;if(prev){cfg.indices.splice(0,cfg.indices.length,...prev);was=selection(chair);}
+  cfg.indices.splice(0,cfg.indices.length,...ind);
+  if(was&&!remember)selection(chair).forEach((o,i)=>{const part=chair.parts[i];if(part.priceBy&&o.applies&&was[i].applies===false)cfg.indices[i]=chair.defaults[i];});
   // a fabric priced by another choice (Wrap/Jacket) must be offered for it: keep the colour and pattern where possible
   selection(chair).forEach((o,i)=>{
     const part=chair.parts[i];if(!o.applies||o.offered!==false)return;
@@ -884,10 +889,12 @@ function waysToOrder(chair,prev,pi,idx){
   const keyed=new Set();chair.parts.forEach((p,i)=>p.options.forEach(o=>{if(o.excludes){keyed.add(i);Object.keys(o.excludes).forEach(k=>keyed.add(chair.parts.findIndex(q=>q.key===k)));}}));
   const linked=[...keyed].filter(i=>i>=0&&i!==pi);
   const order=i=>{const p=chair.parts[i],cur=p.options[prev[i]],al=cur.alt?p.options.findIndex(x=>x.code===cur.alt):-1;return [...new Set([al,chair.defaults[i],...p.options.keys()])].filter(n=>n>=0&&n!==prev[i]);};
-  const base=prev.slice();base[pi]=idx;const z=orderable(chair,base);if(z)return [z];
+  const base=prev.slice();base[pi]=idx;const zr=orderable(chair,base,prev,true);if(zr&&zr.join()===base.join())return [zr];  // nothing to resolve: the reader's own earlier fabric stays
+  const z=orderable(chair,base,prev);if(z||zr)return [z,zr].filter((r,k,a)=>r&&a.findIndex(x=>x&&x.join()===r.join())===k);
   const found=[],seen=new Set(),add=r=>{if(r&&!seen.has(r.join()))(seen.add(r.join()),found.push(r));};
-  for(const i of linked)for(const n of order(i)){const t=base.slice();t[i]=n;add(orderable(chair,t));}
-  if(!found.length)for(let x=0;x<linked.length;x++)for(let y=x+1;y<linked.length;y++)for(const n of order(linked[x]))for(const m of order(linked[y])){const t=base.slice();t[linked[x]]=n;t[linked[y]]=m;add(orderable(chair,t));}
+  const both=t=>{add(orderable(chair,t,prev));add(orderable(chair,t,prev,true));};
+  for(const i of linked)for(const n of order(i)){const t=base.slice();t[i]=n;both(t);}
+  if(!found.length)for(let x=0;x<linked.length;x++)for(let y=x+1;y<linked.length;y++)for(const n of order(linked[x]))for(const m of order(linked[y])){const t=base.slice();t[linked[x]]=n;t[linked[y]]=m;both(t);}
   return found;
 }
 function describeDiff(chair,from,to){
@@ -896,7 +903,7 @@ function describeDiff(chair,from,to){
   const by=k=>chair.parts.findIndex(q=>q.key===k);
   return to.map((n,i)=>{const p=chair.parts[i],o=p.options[n];if(now[i].applies===false)return null;
     // a fabric whose price depends on a component that changed is named even when it stays the same
-    if(n===from[i])return p.priceBy&&to[by(p.priceBy)]!==from[by(p.priceBy)]?{part:p.label,text:o.label+(was[i].applies===false?'':' (kept)')}:null;
+    if(n===from[i])return p.priceBy&&to[by(p.priceBy)]!==from[by(p.priceBy)]?{part:p.label,text:o.label+(was[i].applies===false?(n===chair.defaults[i]?'':' (previously selected)'):' (kept)')}:null;
     return {part:p.label,text:(p.priceBy?o.label:shortLabel(o))+(o.plain?' ('+o.plain+')':'')};}).filter(Boolean);
 }
 // order codes (THR, TB133-3, AR82-BLK) never split across lines
@@ -912,28 +919,39 @@ function chooseOption(index){
   // reasons, from the rules the plain pick breaks
   cfg.indices.splice(0,cfg.indices.length,...base);const reasons=[...new Set(conflicts(chair,selection(chair)))];cfg.indices.splice(0,cfg.indices.length,...prev);
   const choices=[];const push=(ind,kind)=>{if(ind&&!choices.some(c=>c.ind.join()===ind.join()))choices.push({ind,kind});};
-  // every distinct orderable route that keeps the pick (cheapest first), then the picked option's own alternative
-  // routes that drop something already specified (e.g. remove a fire barrier) go after routes that keep or upgrade it
+  // every materially distinct orderable route, for the pick and for its own alternative (e.g. Jacket -> Wrap keeps THR).
+  // Routes that remove something already specified (a fire barrier) come after routes that keep it; routes that only differ
+  // by an equal-price colour of the same component (nameplate colours) count once, standard colour first.
   const drops=w=>w.filter((n,i)=>i!==pi&&n!==prev[i]&&chair.parts[i].options[n].code==='NONE'&&!chair.parts[i].priceBy).length;
-  // routes that only differ by an equal-price colour of the same component (e.g. nameplate colours) count once, standard colour first
-  const nonStd=w=>w.filter((n,i)=>n!==chair.defaults[i]).length,cls=w=>w.map((n,i)=>n!==prev[i]&&!chair.parts[i].priceBy?i:'').join('.')+'|'+unitWith(chair,w),seenCls=new Set();
-  ways.map(w=>[w,drops(w),unitWith(chair,w),nonStd(w)]).sort((x,y)=>x[1]-y[1]||x[2]-y[2]||x[3]-y[3]).forEach(([w])=>{const k=cls(w);if(seenCls.has(k))return;seenCls.add(k);push(w,'keep');});
+  const nonStd=w=>w.filter((n,i)=>n!==chair.defaults[i]).length,cls=w=>w.map((n,i)=>n!==prev[i]&&!chair.parts[i].priceBy?i:'').join('.')+'|'+unitWith(chair,w);
+  const rank=(list,kind)=>{const seen=new Set();list.map(w=>[w,drops(w),unitWith(chair,w),nonStd(w)]).sort((x,y)=>x[1]-y[1]||x[2]-y[2]||x[3]-y[3]).forEach(([w])=>{const k=cls(w);if(seen.has(k))return;seen.add(k);push(w,kind);});};
+  rank(ways,'keep');
   const altIdx=picked.alt?part.options.findIndex(x=>x.code===picked.alt):-1;
-  if(altIdx>=0&&altIdx!==prev[pi])push(waysToOrder(chair,prev,pi,altIdx).map(w=>[w,unitWith(chair,w)]).sort((x,y)=>x[1]-y[1])[0]?.[0],'alt');
-  // say what each route keeps that another route would change (e.g. "keeps THR")
+  if(altIdx>=0&&altIdx!==prev[pi])rank(waysToOrder(chair,prev,pi,altIdx),'alt');
+  // say what each route keeps and what it replaces among the components the routes disagree on (e.g. "keeps THR" / "replaces THR")
   const touched=new Set();choices.forEach(c=>c.ind.forEach((n,i)=>{if(n!==prev[i]&&i!==pi&&!chair.parts[i].priceBy)touched.add(i);}));
-  choices.forEach(c=>{c.keeps=[...touched].filter(i=>c.ind[i]===prev[i]).map(i=>shortLabel(chair.parts[i].options[prev[i]]));});
+  choices.forEach(c=>{const lab=i=>shortLabel(chair.parts[i].options[prev[i]]);c.keeps=[...touched].filter(i=>c.ind[i]===prev[i]&&chair.parts[i].options[prev[i]].code!=='NONE').map(lab);
+    c.replaces=[...touched].filter(i=>c.ind[i]!==prev[i]&&chair.parts[i].options[prev[i]].code!=='NONE'&&prev[i]!==chair.defaults[i]).map(lab);
+    // coverage flags: removing or reducing something already specified is shown as a warning, not as a normal substitution
+    c.flags=c.ind.map((n,i)=>{if(n===prev[i]||chair.parts[i].priceBy)return null;const o=chair.parts[i].options[n],w=chair.parts[i].options[prev[i]];
+      if(o.code==='NONE'&&w.code!=='NONE')return 'Removes the '+chair.parts[i].label.toLowerCase();
+      if(o.plain&&w.plain&&o.upcharge<w.upcharge)return 'Reduces the '+chair.parts[i].label.toLowerCase()+': '+o.plain;return null;}).filter(Boolean);});
   pendingPick={pi,index};const tile=document.querySelector('.choices [data-index="'+index+'"]');if(tile)tile.dataset.pending='true';
   near.replaceChildren();near.hidden=false;near.dataset.state='pending';
-  const head=document.createElement('b');codeText(head,part.label+': '+shortLabel(picked)+' needs another change to stay orderable');near.append(head);
+  const head=document.createElement('b');codeText(head,part.label+': '+shortLabel(picked)+(reasons.length>1?' conflicts with '+reasons.length+' current choices':' conflicts with a current choice'));near.append(head);
   const ul=document.createElement('ul');ul.className='change-list';reasons.forEach(t=>{ul.append(codeText(document.createElement('li'),t));});near.append(ul);
   const was=unitWith(chair,prev),q=cfg.quantity||1;
   const box=document.createElement('span');box.className='change-choices';box.setAttribute('role','group');box.setAttribute('aria-label','Choose how to make it orderable');
   if(!choices.length){const t=document.createElement('p');t.textContent='No orderable combination includes this option. Your chair is unchanged.';near.append(t);}
-  choices.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='change-choice';
-    const d=describeDiff(chair,prev,c.ind).sort((x,y)=>(y.part===part.label)-(x.part===part.label)),u=unitWith(chair,c.ind);c.text=d.map(x=>x.part+' \u2192 '+x.text).join(' \u00b7 ');
-    const l1=document.createElement('span');l1.className='cc-what';codeText(l1,(c.kind==='alt'?'Use instead: ':'Apply: ')+c.text+(c.keeps.length?' \u00b7 keeps '+c.keeps.join(', '):''));
-    const l2=document.createElement('span');l2.className='cc-price';l2.textContent=priceDelta(u,was,q);b.append(l1,l2);
+  let group='';
+  choices.forEach(c=>{
+    if(c.kind!==group){group=c.kind;const h=document.createElement('span');h.className='cc-group';codeText(h,c.kind==='alt'?'Or use '+shortLabel(part.options[altIdx])+' instead':'Use '+shortLabel(picked));box.append(h);}
+    const b=document.createElement('button');b.type='button';b.className='change-choice'+(c.flags.length?' reduces':'');
+    const d=describeDiff(chair,prev,c.ind).sort((x,y)=>(y.part===part.label)-(x.part===part.label)),u=unitWith(chair,c.ind);c.text=d.map(x=>x.part+' \u2192 '+x.text).join('; ');
+    const l1=document.createElement('span');l1.className='cc-what';codeText(l1,(c.kind==='alt'?'Use instead: ':'Apply: ')+c.text+'.');
+    const l3=document.createElement('span');l3.className='cc-keeps';codeText(l3,[c.keeps.length?'Keeps '+c.keeps.join(', '):'',c.replaces.length?'Replaces '+c.replaces.join(', '):''].filter(Boolean).join('. ')+(c.keeps.length||c.replaces.length?'.':''));
+    const l2=document.createElement('span');l2.className='cc-price';l2.textContent=priceDelta(u,was,q);b.append(l1);if(l3.textContent)b.append(l3);
+    c.flags.forEach(f=>{const t=document.createElement('span');t.className='cc-flag';t.textContent='\u26a0 '+f;b.append(t);});b.append(l2);
     b.onclick=()=>commitChoice(c.ind,prev,c.text,pi,c.ind[pi]);box.append(b);});
   const k=document.createElement('button');k.type='button';k.className='undo-change';k.textContent='Keep current chair';k.onclick=()=>{clearPending();near.hidden=true;near.replaceChildren();choosePart(pi);};box.append(k);
   near.append(box);near.querySelector('.change-choice,.undo-change').focus({preventScroll:true});
@@ -963,6 +981,7 @@ function choosePart(i) {
   const group=inspected.parts[i];
   for(const container of [$('.part-tabs'),$('#hotspots')]){
     container.querySelectorAll('[data-part]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.part)===i)));
+    if(container.classList?.contains('part-tabs'))container.querySelector('[data-part="'+i+'"]')?.scrollIntoView?.({block:'nearest',inline:'nearest'});
   }
   $('#group-label').textContent=group.label;
   $('#part-note').textContent=group.note;
@@ -997,7 +1016,7 @@ function choosePart(i) {
       // picture tile: the option drawing or photo, with its name and price under it
       const el=button('',()=>chooseOption(n),choices);el.dataset.index=n;el.className='tile';el.title=o.label+priceLabel(o);
       const img=document.createElement('img');img.loading='lazy';img.alt='';img.src=photo(o.image);img.onerror=()=>img.replaceWith(Object.assign(document.createElement('span'),{className:'tile-none',textContent:o.code}));
-      const t=codeText(Object.assign(document.createElement('span'),{className:'tile-label'}),o.label+priceLabel(o));el.append(img,t);
+      const t=codeText(Object.assign(document.createElement('span'),{className:'tile-label'}),o.label);const pl=priceLabel(o).replace(/^ \u00b7 /,' ');const up=document.createElement('span');up.className='tile-up';up.textContent=pl;t.append(up);el.append(img,t);
     }else{
       const el=button(o.label+priceLabel(o),()=>chooseOption(n),choices);el.dataset.index=n;
     }
