@@ -7,7 +7,7 @@
   <meta name="description" content="View the OM Seating Truly chair from the front, side and rear, and plan a visit to the Cal Ergonomics showroom in Cupertino.">
   <title>Cupertino showroom · Cal Ergonomics</title>
   <link rel="stylesheet" href="../homepage.css">
-  <link rel="stylesheet" href="showroom.css?v=film3">
+  <link rel="stylesheet" href="showroom.css?v=film4">
   <link rel="stylesheet" href="../site.css">
 </head>
 <body>
@@ -29,11 +29,11 @@
     <section id="chair-film" class="chair-study" aria-labelledby="chair-title">
       <div class="screening">
         <video controls playsinline muted preload="metadata" width="1920" height="1080"
-               poster="truly-poster.webp?v=film3" aria-label="Truly chair showroom film, 24 seconds, silent"
+               poster="truly-poster.webp?v=film4" aria-label="Truly chair showroom film, 24 seconds, silent"
                aria-describedby="chair-description">
-          <source media="(max-width: 900px) and (orientation: portrait)" src="truly-showroom-mobile.mp4?v=film3" type="video/mp4">
-          <source src="truly-showroom.mp4?v=film3" type="video/mp4">
-          <a href="truly-showroom.mp4?v=film3">Watch the chair film</a>
+          <source media="(max-width: 900px) and (orientation: portrait)" src="truly-showroom-mobile.mp4?v=film4" type="video/mp4">
+          <source src="truly-showroom.mp4?v=film4" type="video/mp4">
+          <a href="truly-showroom.mp4?v=film4">Watch the chair film</a>
         </video>
         <p class="film-note" aria-live="polite" hidden></p>
         <div class="end-card" hidden>
@@ -43,7 +43,7 @@
       </div>
       <div class="chair-caption">
         <div><p class="maker">OM Seating · TY64a8</p><h2 id="chair-title">Truly.</h2></div>
-        <p id="chair-description">The TY64a8 as OM photographs it: the slotted Bay Marine TruFit™ polyback, synchro recline, AR485 pad travel, the seat upholstery, the polyback in Nitro Black as an alternative finish, and the polished STDP base. Movements are illustrative.</p>
+        <p id="chair-description">The TY64a8 as OM photographs it: the slotted Bay Marine TruFit™ polyback, synchro recline, AR485 pad travel, the contoured seat with the AR485 loop arm, the polyback in Nitro Black as an alternative finish, and the polished STDP base. Movements are illustrative.</p>
         <a class="catalogue-link" href="../catalogue/index.html#truly/inspect">Explore this chair</a>
       </div>
     </section>
@@ -68,11 +68,11 @@
     const film = document.querySelector('.screening video');
     const format = matchMedia(film.querySelector('source[media]').media);
     function setPoster() {
-      film.poster = format.matches ? 'truly-poster-mobile.webp?v=film3' : 'truly-poster.webp?v=film3';
+      film.poster = format.matches ? 'truly-poster-mobile.webp?v=film4' : 'truly-poster.webp?v=film4';
     }
     setPoster();
     const note = document.querySelector('.film-note'), card = document.querySelector('.end-card');
-    const beats = [[3.2, 5.9, 'TruFit™ polyback · slotted, self-conforming'], [6.3, 8.95, 'Synchro recline · back and seat move together (illustrative)'], [9.4, 11.8, 'AR485 arm pad slides fore and aft'], [12.2, 14.9, 'Seat upholstery · Grade 1–5 textiles, leather or COM'], [15.1, 16.45, 'Polyback in Bay Marine (BL03)'], [16.5, 17.95, 'or Nitro Black (BK02), one of six polyback colours']];
+    const beats = [[3.2, 5.9, 'TruFit™ polyback · slotted, self-conforming'], [6.3, 8.95, 'Synchro recline · back and seat move together (illustrative)'], [9.4, 11.8, 'AR485 arm pad slides fore and aft'], [12.2, 14.9, 'Contoured seat cushion and the AR485 polished aluminium loop arm'], [15.1, 16.45, 'Polyback in Bay Marine (BL03)'], [16.5, 17.95, 'or Nitro Black (BK02), one of six polyback colours']];
     film.addEventListener('timeupdate', () => {
       const b = beats.find(([a, z]) => film.currentTime >= a && film.currentTime < z);
       note.hidden = !b; if (b && note.textContent !== b[2]) note.textContent = b[2];
