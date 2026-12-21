@@ -259,8 +259,8 @@ def index_page(by, media_list, head, foot, esc, srcset, mk_by=None):
         img = cover('s:' + s, m, srcset)
         rows.append(f'<li><a href="{s}/index.html"><span class="sc-ix-img">{img}</span><span class="sc-ix-name">{esc(t)}</span>'
                     f'<span class="sc-ix-n">{len(by[s])} families</span></a></li>')
-    return head('Catalogs · Cal Ergonomics', 'Scroll catalogs for every product section and each of the 14 manufacturers Cal Ergonomics represents.', 2) + f'''  <main id="main" class="lib sc-ix">
-    <div class="lib-head"><h1>Catalogs</h1><a class="view-link" href="../index.html">View all products <span aria-hidden="true">→</span></a></div>
+    return head('Product Catalog · Cal Ergonomics', 'Scroll catalogs for every product section and each of the 14 manufacturers Cal Ergonomics represents.', 2) + f'''  <main id="main" class="lib sc-ix">
+    <div class="lib-head"><h1>Product Catalog</h1><a class="view-link" href="../index.html">Product Library <span aria-hidden="true">→</span></a></div>
     <h2 class="sc-ix-h">By product type</h2>
     <ul class="sc-ix-grid">{''.join(rows)}</ul>
     <h2 class="sc-ix-h" id="manufacturers">By manufacturer</h2>

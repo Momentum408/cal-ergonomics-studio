@@ -433,8 +433,8 @@ def head(title, desc, depth, extra_css='', canonical=''):
     <button class="hdr-board" type="button" data-open-board aria-label="Open project board, 0 items"><span class="hb-l">Project Board</span><span class="hb-s">Board</span> <b data-board-count>0</b></button>
     <nav aria-label="Main navigation" id="main-nav">
       <a href="{up}spaces/index.html">Spaces</a>
-      <a href="{up}products/index.html"{' aria-current="page"' if title.startswith('Products ·') else ''}>Products</a>
-      <a href="{up}products/sections/index.html"{' aria-current="page"' if 'catalog' in title.lower() else ''}>Catalogs</a>
+      <a href="{up}products/sections/index.html"{' aria-current="page"' if 'catalog' in title.lower() else ''}>Product Catalog</a>
+      <a href="{up}products/index.html"{' aria-current="page"' if title.startswith('Products ·') else ''}>Product Library</a>
       <a href="{up}manufacturers/index.html"{' aria-current="page"' if title.startswith('Manufacturers') else ''}>Manufacturers</a>
       <a href="{up}catalogue/index.html#truly/tour">3D Studio</a>
       <a href="{up}resources/index.html"{' aria-current="page"' if title.startswith('Resources') else ''}>Resources</a>
@@ -450,14 +450,14 @@ def foot(depth, scripts=''):
     return f'''  <footer class="site-footer">
     <div class="cols">
       <section><h2>Cal Ergonomics</h2><p>Cupertino furniture reps since 1988.</p><a class="project" href="mailto:support@omcal.com?subject=Project%20inquiry">Contact a rep</a></section>
-      <section><h3>Explore</h3><ul class="foot-links"><li><a href="{up}products/index.html">Products</a></li><li><a href="{up}products/sections/index.html">Catalogs</a></li><li><a href="{up}manufacturers/index.html">Manufacturers</a></li><li><a href="{up}resources/index.html">Resources</a></li><li><a href="{up}spaces/index.html">Spaces</a></li></ul></section>
+      <section><h3>Explore</h3><ul class="foot-links"><li><a href="{up}products/sections/index.html">Product Catalog</a></li><li><a href="{up}products/index.html">Product Library</a></li><li><a href="{up}manufacturers/index.html">Manufacturers</a></li><li><a href="{up}resources/index.html">Resources</a></li><li><a href="{up}spaces/index.html">Spaces</a></li></ul></section>
       <section><h3>Contact</h3><p><a href="tel:+14082530985">(408) 253-0985</a><br><a href="mailto:support@omcal.com">support@omcal.com</a></p><p><a href="https://maps.google.com/?q=21730+Stevens+Creek+Blvd+Suite+103+Cupertino+CA+95014" rel="noopener" target="_blank"><span class="nw">21730 Stevens Creek Blvd, Suite&nbsp;103</span>, Cupertino<span class="vh"> (directions, opens Google Maps)</span></a><br>Showroom Mon–Fri, 9 am–5 pm</p></section>
     </div>
     <p class="legal">© Cal Ergonomics. Product names and images © their respective owners.</p>
   </footer>
   <script src="{up}spaces/space-data.js?v=p2" defer></script>
   <script src="{up}products/catalog-data.js?v=1" defer></script>
-  <script src="{up}spaces/project-board.js?v=r26" defer></script>
+  <script src="{up}spaces/project-board.js?v=r27" defer></script>
   <script src="{up}products/site-nav.js?v=1" defer></script>
 {scripts}</body>
 </html>
@@ -770,12 +770,28 @@ def write_data(fams, out_p):
           f'// Sources: cal-ergonomics.com manufacturer pages and each manufacturer site, {SOURCED}.\n'
           '(() => {\n'
           f'window.calCatalog = {json.dumps({"sourced": SOURCED, "makers": {k: {"name": v["name"], "kind": v["kind"]} for k, v in MAKERS.items()}, "families": cat}, ensure_ascii=False, separators=(",", ":"))};\n'
+          f'window.calSectionOf = {json.dumps(section_map(fams), separators=(",", ":"))};\n'
           f'const extra = {json.dumps(board, ensure_ascii=False, separators=(",", ":"))};\n'
           'window.calProducts = window.calProducts || {};\n'
           'for (const [id, p] of Object.entries(extra)) if (!window.calProducts[id]) window.calProducts[id] = p;\n'
           '})();\n')
     with open(os.path.join(out_p, 'catalog-data.js'), 'w', encoding='utf-8') as fh:
         fh.write(js)
+
+
+# space-room hotspots name a few products by their space ids; point them at the catalog family that holds them
+SPACE_ALIAS = {'mw-desk': 'enclave-desk-dividers', 'mw-wall': 'echodeco-wall-panels', 'mw-baffles': 'echodeco-beam-baffles',
+               'sw-newton': 'sw-training', 'sw-rapport': 'sw-conference', 'ff-sol': 'ff-lounge'}
+
+
+def section_map(fams):
+    """family id -> [scroll catalog section, family id to open there]; used by the space sliders."""
+    import sections
+    out = {f['id']: [sections.section_of(f['cat']), f['id']] for f in fams if sections.section_of(f['cat'])}
+    for a, fid in SPACE_ALIAS.items():
+        if fid in out:
+            out[a] = out[fid]
+    return out
 
 
 def report(fams):
@@ -972,8 +988,8 @@ def stage_html(f):
         # no published photo: a deliberate panel (maker, family, category) with a way to get the factory images
         _sub = quote(f'Photo request: {f["name"]}' if f["name"].startswith(f["maker"]) else f'Photo request: {f["maker"]} {f["name"]}')
         return (f'<div class="stage empty"><div class="nophoto">'
-                f'<p class="np-maker">{esc(f["maker"])}</p><p class="np-name">{esc(f["name"])}</p><p class="np-cat">{esc(f["cat"])}</p>'
-                f'<p class="np-note">{esc(f["maker"])} photos are not on this site yet. Your Cal rep can send factory images and finish samples.</p>'
+                f'<p class="np-maker">{esc(f["maker"])} · {esc(f["cat"])}</p>'
+                f'<p class="np-note">Factory photography and finish samples are available through your Cal representative.</p>'
                 f'<a class="btn small ghost" href="mailto:support@omcal.com?subject={_sub}">Request photos</a></div></div>'), 0, 0, glb
     alt = f'{f["maker"]} {f["name"]}'
     thumbs_p = ''.join(thumb_btn(m, i, 'product', alt) for i, m in enumerate(prod))
@@ -1117,7 +1133,7 @@ def jump_nav(f, om, nm):
     if not nm and ((f.get('facts') or {}).get('colors') or (f.get('facts') or {}).get('sizes')):
         items.append(('models', 'Shapes &amp; colors' if (f.get('facts') or {}).get('colors') else 'Details'))
     have = {x['type'] for x in f['downloads']}
-    items += [('resources', 'Files' if f['downloads'] else 'Specifications')]
+    items += [('resources', f'Downloads ({len(f["downloads"])})' if f['downloads'] else 'Specifications')]
     items = [x for x in items if x[0] not in ('fit', 'faq')]
     links = ''.join(f'<a href="#{a}">{b}</a>' for a, b in items)
     return f'<nav class="pp-short" aria-label="Jump to">{links}</nav>'
@@ -1141,7 +1157,10 @@ def family_page(f, fams):
     ratings = [int(x) for x in re.findall(r'(\d{3})\s*lbs?\b', ' '.join(f.get('features', [])))]
     if ratings:
         lo, hi = min(ratings), max(ratings)
-        facts.append(('Weight rating', f'{hi} lb' if lo == hi else f'{lo}–{hi} lb, by model'))
+        # keep the maker's own scope ("350 lbs. rated OM5 Series work chairs") next to the number
+        sc = next((m for m in (re.match(r'\s*\d{3}\s*lbs?\s*\.?\s*rated\s+(.{3,90})$', x.strip()) for x in f.get('features', [])) if m), None)
+        scope = re.sub(r'\s+', ' ', re.sub(r'\s*®\s*', '® ', sc.group(1)).replace(' ,', ',').replace(' /', '/')).strip(' .') if sc else ''
+        facts.append(('Weight rating', (f'{hi} lb' if lo == hi else f'{lo}–{hi} lb, by model') + (f' · {scope}, as rated by {f["maker"]}' if scope and lo == hi else '')))
     alltext = ' '.join(f.get('features', []) + [(f.get('facts') or {}).get('intro', '')])
     nrc = re.search(r'NRC[^0-9]{0,20}(0?\.\d+)', alltext)
     if nrc:
@@ -1287,7 +1306,7 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=32" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=34" defer></script>\n')
 
 
 DIM_LABEL = {'com': 'Customer’s own material (COM)', 'travel range (ht.)': 'Seat-height adjustment', 'travel range': 'Seat-height adjustment'}
@@ -1580,6 +1599,9 @@ def other_models(f):
 
 def card(f, prefix, h='h3', maker=True, cat=True):
     im = img_tag(f['hero'], f'{f["maker"]} {f["name"]}', 'card-img', '(max-width:700px) 45vw, 18rem', prefix=prefix)
+    if not f['hero']:
+        # no photo: the card leads with the family's verified one-line fact instead of an empty placeholder
+        im = f'<div class="card-fact"><p>{esc(LEDES.get(f["id"]) or f["cat"])}</p><span>Photos on request</span></div>'
     ncol = len((f.get('facts') or {}).get('colors', []))
     meta = unit(f) if f['models'] else (f'{ncol} colors' if ncol else '')
     cat = '' if not cat else f['cat']
@@ -1796,7 +1818,7 @@ def resources_page(fams):
     <script type="application/json" id="rs-fams">{json.dumps([[f['name'], f['maker'], f['makerSlug'], f['cat']] for f in fams], ensure_ascii=False).replace('</', '<\\/')}</script>
     <section class="rs-note" aria-labelledby="rs-note-h"><h2 id="rs-note-h">On request</h2>
       <p>{len(no_cad)} families have no public CAD or Revit download. Your Cal rep can request them from the manufacturer.</p>
-      <details class="rs-req"><summary>Request files for a family</summary><ul>{''.join(f'<li><a href="mailto:support@omcal.com?subject={quote("CAD / spec request: " + f["maker"] + " " + f["name"])}&amp;body={quote("Hello Cal Ergonomics," + chr(10) + chr(10) + "Please send CAD, Revit or spec files for " + f["maker"] + " " + f["name"] + "." + chr(10) + "File types needed:" + chr(10) + "Project:" + chr(10))}">{esc(f["name"])}</a> <span>{esc(f["maker"])}</span></li>' for f in sorted(no_cad, key=lambda x: (x['maker'], x['name'])))}</ul></details></section>
+      <details class="rs-req"><summary>Ask about files for a family</summary><ul>{''.join(f'<li><a href="mailto:support@omcal.com?subject={quote("CAD / spec request: " + f["maker"] + " " + f["name"])}&amp;body={quote("Hello Cal Ergonomics," + chr(10) + chr(10) + "Could you check whether CAD, Revit or spec files are available for " + f["maker"] + " " + f["name"] + "?" + chr(10) + "File types needed:" + chr(10) + "Project:" + chr(10))}">{esc(f["name"])}</a> <span>{esc(f["maker"])}</span></li>' for f in sorted(no_cad, key=lambda x: (x['maker'], x['name'])))}</ul></details></section>
   </main>
 ''' + foot(1, '''  <script>
 (() => {
@@ -1819,7 +1841,7 @@ def resources_page(fams):
       // name the families the visitor was looking for, each with a pre-filled request (nothing is sent automatically)
       const t = fd.get('t'), want = t ? (t === 'Document' ? 'files' : t + ' files') : 'CAD, Revit or spec files';
       const hits = fams.filter(([nm, mk, ms, ct]) => (!fd.get('m') || ms === fd.get('m')) && (!fd.get('c') || ct === fd.get('c')) && q.every(w => (nm + ' ' + mk).toLowerCase().includes(w))).slice(0, 4);
-      ask.innerHTML = hits.map(([nm, mk]) => (mk = nm.startsWith(mk) ? '' : mk + ' ', `<li><a class="btn small ghost" href="mailto:support@omcal.com?subject=${encodeURIComponent('File request: ' + mk + nm)}&body=${encodeURIComponent('Hello Cal Ergonomics,\\n\\nPlease send ' + want + ' for ' + mk + nm + '.\\nProject:\\n')}">Request ${want.replace(/&/g, '&amp;').replace(/</g, '&lt;')} for ${nm.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</a></li>`)).join('');
+      ask.innerHTML = hits.map(([nm, mk]) => (mk = nm.startsWith(mk) ? '' : mk + ' ', `<li><a class="btn small ghost" href="mailto:support@omcal.com?subject=${encodeURIComponent('File question: ' + mk + nm)}&body=${encodeURIComponent('Hello Cal Ergonomics,\\n\\nCould you check whether ' + want + ' are available for ' + mk + nm + '?\\nProject:\\n')}">Ask about ${want.replace(/&/g, '&amp;').replace(/</g, '&lt;')} for ${nm.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</a></li>`)).join('');
     }
     const u = new URLSearchParams(); for (const [k, v] of fd) if (v) u.set(k, v);
     history.replaceState(null, '', location.pathname + (u.size ? '?' + u : ''));

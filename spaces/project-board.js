@@ -163,11 +163,11 @@ window.calTrack = window.calTrack || ((name, props = {}) => {
       <p class="board-review-to">To Cal Ergonomics · <span data-review-subject></span></p>
       <p class="board-review-sum" data-review-sum></p>
       <ol class="board-review-list" data-review-list></ol>
-      <p class="board-review-long" data-review-long hidden>Long project: the email carries this summary and a link to the full board. Copy request and Download as text include every line.</p>
       <details class="board-email"><summary>View exact email text</summary>
         <label class="vh" for="board-review-text">Exact email text</label>
         <textarea id="board-review-text" readonly rows="14"></textarea></details>
       <div class="board-actions board-review-act">
+        <p class="board-review-long" data-review-long hidden></p>
         <button type="button" data-act="email" class="board-primary">Open in email app</button>
         <button type="button" data-act="copyreq">Copy request</button>
         <button type="button" data-act="txt">Download as text</button>
@@ -323,8 +323,13 @@ ${body}
       const {body, subject} = emailDraft(title);
       panel.querySelector('[data-review-subject]').textContent = subject;
       panel.querySelector('textarea').value = body;
-      const {short} = emailDraft(title);
-      panel.querySelector('[data-review-long]').hidden = body !== short;
+      const {short} = emailDraft(title), long = body === short && body !== emailDraft(title).full, n = items.length;
+      const note = panel.querySelector('[data-review-long]');
+      note.hidden = !long;
+      note.textContent = long ? `The email includes a summary and the board link. Copy or download the full request for all ${n} product lines.` : '';
+      panel.querySelector('[data-act=email]').textContent = long ? 'Open summary in email app' : 'Open in email app';
+      panel.querySelector('[data-act=copyreq]').textContent = 'Copy full request';
+      panel.querySelector('[data-act=txt]').textContent = 'Download full request';
       const t = totals(), st = readiness();
       panel.querySelector('[data-review-sum]').textContent = `${t.lines} product line${t.lines === 1 ? '' : 's'} · ${t.units} unit${t.units === 1 ? '' : 's'}` + (projectName.value.trim() ? ` · ${projectName.value.trim()}` : '');
       // the schedule a rep reads: quantity, model, and what is still open, from the same items as the email

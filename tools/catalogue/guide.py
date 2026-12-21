@@ -44,7 +44,7 @@ G = [
  # ---- OM Seating (15 series on Cal's OM page)
  ('om5-evolved','om-seating','OM5® evolved','Task seating',['corporate','government'],
   'Desk work for most of the day, with people of different sizes sharing one standard chair.',
-  'Choose OM5 evolved for weight-responsive recline, adjustable seat depth and a 350 lb rating.',
+  'Choose OM5 evolved for weight-responsive recline that adapts to each sitter, with no tension knob to reset.',
   'More chair than a light-use room needs. For guests or short stays, Werksy or Ginny cost less and take less space.'),
  ('yes','om-seating','Yes Series','Task seating',['corporate','healthcare','education'],
   'Standardizing workstation seating across a floor.',

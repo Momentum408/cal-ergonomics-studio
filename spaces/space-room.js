@@ -12,6 +12,12 @@
   const root = new URL('../', base);
   const asset = path => new URL(path, base).href;
   const site = path => /^https?:/.test(path) ? path : new URL(path, root).href;
+  // the scroll catalog page and product for a hotspot (its first product that the catalog carries)
+  const catHref = spot => {
+    const map = window.calSectionOf || {};
+    const pid = (spot.products || []).find(p => map[p]);
+    return pid ? site(`products/sections/${map[pid][0]}/index.html#${map[pid][1]}`) : '';
+  };
   const esc = text => String(text).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const compact = matchMedia('(max-width: 700px)');
   const coarse = matchMedia('(pointer: coarse)');
@@ -112,7 +118,7 @@
     host.querySelector('.sr-guide-title').textContent = `${space.name.split(/ [&/]/)[0]} space guide`;
     if (space.guide) host.querySelector('.sr-guide-text').textContent = space.guide;
     for (const svg of [map, lines]) { svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none'); }
-    map.innerHTML = space.hotspots.map(spot => `<a class="sr-hot" href="#" data-id="${spot.id}" aria-label="${esc(spot.label)} by ${esc(spot.maker)}: compare products"><title>${esc(spot.label)} · ${esc(spot.maker)}</title><path d="${pathAll(spot)}"/></a>`).join('');
+    map.innerHTML = space.hotspots.map(spot => `<a class="sr-hot" href="${catHref(spot) || '#'}" data-id="${spot.id}" aria-label="${esc(spot.label)} by ${esc(spot.maker)}: open in the product catalog"><title>${esc(spot.label)} · ${esc(spot.maker)}</title><path d="${pathAll(spot)}"/></a>`).join('');
     lines.innerHTML = space.hotspots.map(spot => `<path data-id="${spot.id}" d="${pathAll(spot)}"/>`).join('');
     labelLayer.innerHTML = space.hotspots.map((spot, i) =>
       `<button type="button" class="sr-label" data-id="${spot.id}" tabindex="-1"><i>${i + 1}</i><strong>${esc(spot.maker)}</strong><span>${esc(spot.label)}</span></button>`).join('');
@@ -121,7 +127,7 @@
     const zones = new Map();
     space.groups.forEach((spot, i) => { if (!zones.has(spot.zone)) zones.set(spot.zone, []); zones.get(spot.zone).push([spot, i]); });
     chips.innerHTML = `<p class="sr-cat-title">Browse products in this ${esc(space.short)}</p><div class="sr-cat-zones">${[...zones].map(([zone, list]) =>
-      `<div class="sr-cat-zone"><h3>${esc(zone)}</h3>${list.map(([spot, i]) => `<a href="#" data-id="${spot.id}"><i${spot.polys ? '' : ' data-none'}>${spot.polys ? i + 1 : '·'}</i>${esc(spot.label)}<small>${esc(spot.maker)}</small></a>`).join('')}</div>`).join('')}</div>`
+      `<div class="sr-cat-zone"><h3>${esc(zone)}</h3>${list.map(([spot, i]) => `<a href="${catHref(spot) || '#'}" data-id="${spot.id}"><i${spot.polys ? '' : ' data-none'}>${spot.polys ? i + 1 : '·'}</i>${esc(spot.label)}<small>${esc(spot.maker)}</small></a>`).join('')}</div>`).join('')}</div>`
       + `<a class="sr-all-link" href="${asset(`spec.html?space=${slug}`)}">All ${esc(space.name)} products →</a>`;
     setAll(false);
     setReveal(space.occupied ? 35 : 60);
@@ -312,6 +318,9 @@
     const space_ = dSpace;
     const spot = space_.groups.find(item => item.id === id);
     if (!spot) return;
+    // every piece in the room opens its product in the scrollable product catalog
+    const target = catHref(spot);
+    if (target) { location.href = target; return; }
     opener = from;
     const makers = [...new Set(spot.products.map(pid => products[pid].maker))];
     const others = space_.groups.filter(item => item.zone === spot.zone && item.id !== spot.id);
