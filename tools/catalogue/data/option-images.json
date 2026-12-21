@@ -610,5 +610,95 @@
    }
   ],
   "source": "https://studiowisedesign.com/finishes"
+ },
+ "_maker:flexxform": {
+  "title": "Finishes Flexxform offers",
+  "note": "Flexxform’s finish library for tops, legs and frames. Upholstery is chosen from Flexxform’s graded-in program with your Cal rep. Which finishes each piece takes is confirmed with your rep.",
+  "groups": [
+   {
+    "group": "Corian® solid surface",
+    "items": [
+     {
+      "label": "Bisque",
+      "img": "../media/swatch/ff-bisque.webp"
+     },
+     {
+      "label": "Silver Gray",
+      "img": "../media/swatch/ff-silver-gray.webp"
+     },
+     {
+      "label": "Glacier White",
+      "img": "../media/swatch/ff-glacier-white.webp"
+     },
+     {
+      "label": "Linen",
+      "img": "../media/swatch/ff-linen.webp"
+     },
+     {
+      "label": "Pearl Gray",
+      "img": "../media/swatch/ff-pearl-gray.webp"
+     }
+    ]
+   },
+   {
+    "group": "Wood stain",
+    "items": [
+     {
+      "label": "Trytoo Savatre",
+      "img": "../media/swatch/ff-trytoo-savatre.webp"
+     },
+     {
+      "label": "Formal Walnut",
+      "img": "../media/swatch/ff-formal-walnut.webp"
+     },
+     {
+      "label": "Kensington Maple",
+      "img": "../media/swatch/ff-kensington-maple.webp"
+     },
+     {
+      "label": "Weathered Ash",
+      "img": "../media/swatch/ff-weathered-ash.webp"
+     },
+     {
+      "label": "Witchcraft",
+      "img": "../media/swatch/ff-witchcraft.webp"
+     },
+     {
+      "label": "Wild Cherry",
+      "img": "../media/swatch/ff-wild-cherry.webp"
+     },
+     {
+      "label": "Buff Elm",
+      "img": "../media/swatch/ff-buff-elm.webp"
+     },
+     {
+      "label": "Natural",
+      "img": "../media/swatch/ff-natural.webp"
+     },
+     {
+      "label": "River Cherry",
+      "img": "../media/swatch/ff-river-cherry.webp"
+     },
+     {
+      "label": "Monticello Maple",
+      "img": "../media/swatch/ff-monticello-maple.webp"
+     }
+    ]
+   },
+   {
+    "group": "Powder coat",
+    "items": [
+     {
+      "label": "Silver",
+      "img": "../media/swatch/ff-silver.webp"
+     },
+     {
+      "label": "Black",
+      "img": "../media/swatch/ff-black.webp"
+     }
+    ]
+   }
+  ],
+  "source": "https://www.flexxform.co/finishes"
  }
 }
