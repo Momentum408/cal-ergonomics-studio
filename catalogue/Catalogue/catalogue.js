@@ -768,6 +768,7 @@ function chooseOption(index){
     else{near.append('('+fmt(unitWith(inspected,cfg.indices))+') ');}const u=document.createElement('button');u.type='button';u.className='undo-change';u.textContent='Undo';u.onclick=()=>{if(!undoState)return;cfg.indices.splice(0,cfg.indices.length,...undoState);undoState=null;near.hidden=true;$('#quote-change').hidden=true;persist(inspected);choosePart(partIndex);renderQuote();showMode(true);};near.append(u);}
   matchGuestFeet(inspected,partIndex,index);persist(inspected);
   describeSelection(configuration(inspected).indices[partIndex]);renderQuote();showMode(true);
+  if(inspected.parts[partIndex].key==='mechanism')renderCompare(inspected.parts[partIndex]);
   const key=inspected.parts[partIndex].key,back=chosenCodes(selection(inspected)).back;
   if(inspected.slug==='truly'&&(key==='back'||key==='backFabric')&&(back==='J'||back==='W'))setTimeout(()=>turnView(.51+2.55),60);
   else if(inspected.slug==='truly'&&key==='back')setTimeout(()=>turnView(.51),60);
@@ -811,6 +812,27 @@ function choosePart(i) {
     }
   });
   describeSelection(configuration(inspected).indices[i]);
+  renderCompare(group);
+}
+// Control comparison: what each control adds or removes relative to the current one, with the list price change.
+function renderCompare(group){
+  $('#compare')?.remove();
+  if(group.key!=='mechanism'||group.options.length<2)return;
+  const feats=o=>(o.note||'').split(/\s*\u00b7\s*/).map(t=>t.replace(/\*.*$/,'').replace(/\s+Note:.*$/,'').trim()).filter(Boolean);
+  const cur=group.options[configuration(inspected).indices[partIndex]],cf=new Set(feats(cur));
+  const box=document.createElement('details');box.id='compare';box.open=!matchMedia('(max-width:760px)').matches;
+  const sum=document.createElement('summary');sum.textContent='Compare controls with your '+cur.label;box.append(sum);
+  const p=document.createElement('p');p.className='compare-key';p.textContent='Tilt tension sets how hard you push to recline. A tilt range limiter sets how far back the chair can go. A tilt lock holds the back at one angle. Prices are OM list changes from your current control.';box.append(p);
+  const t=document.createElement('table');t.innerHTML='<thead><tr><th scope="col">Control</th><th scope="col">Adjustments</th><th scope="col">List change</th></tr></thead>';const tb=document.createElement('tbody');
+  group.options.forEach((o,n)=>{const tr=document.createElement('tr');if(o===cur)tr.className='current';
+    const th=document.createElement('th');th.scope='row';th.textContent=o.label+(o===cur?' (current)':'');
+    const td=document.createElement('td');const f=feats(o);
+    f.forEach(x=>{const sp=document.createElement('span');sp.textContent=x;if(o!==cur&&!cf.has(x)){sp.className='gain';sp.textContent='+ '+x;}td.append(sp);});
+    if(o!==cur)[...cf].filter(x=>!f.includes(x)).forEach(x=>{const sp=document.createElement('span');sp.className='loss';sp.textContent='\u2212 '+x;td.append(sp);});
+    const d=o.upcharge-cur.upcharge,tp=document.createElement('td');tp.textContent=o===cur?'\u2014':(d===0?'$0':(d>0?'+':'\u2212')+dollar.format(Math.abs(d)));
+    if(o!==cur){const b=document.createElement('button');b.type='button';b.textContent='Choose';b.setAttribute('aria-label','Choose '+o.label);b.onclick=()=>{chooseOption(n);renderCompare(group);$('#compare summary')?.focus();};tp.append(' ',b);}
+    tr.append(th,td,tp);tb.append(tr);});
+  t.append(tb);box.append(t);$('#choices').after(box);
 }
 function openInspector(chair,trigger) {
   inspected=chair;opener=trigger;
