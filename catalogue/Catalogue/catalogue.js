@@ -22,6 +22,8 @@ const itemDialog = $('#furniture-detail');
 const cataloguePath = location.pathname;
 familyPicker.value = family ? requestedFamily : 'chairs';
 familyPicker.addEventListener('change', () => {
+  // Product sections and manufacturers open their own scroll catalogs.
+  if (familyPicker.value.includes('/')) { location.assign(new URL(familyPicker.value, location.href)); return; }
   const url = new URL(location.href);
   url.hash = '';
   url.searchParams.delete('category');

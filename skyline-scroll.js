@@ -17,19 +17,20 @@
   // Phones in portrait get their own 9:16 cut of the film with a shorter timeline.
   const phoneFilm = {
     fps: 24,
-    duration: 767 / 24,
+    duration: 848 / 24,
     titleEnd: 0,
     frames: [
       { time: 0, start: 0, key: 'entrance', title: officeFilm.frames[0].title, alt: officeFilm.frames[0].alt },
-      { time: 240 / 24, start: 150 / 24, key: 'chair', title: officeFilm.frames[1].title, alt: officeFilm.frames[1].alt },
-      { time: 640 / 24, start: 430 / 24, key: 'office', title: officeFilm.frames[2].title, alt: officeFilm.frames[2].alt },
-      { time: 766 / 24, start: 700 / 24, key: 'logo', title: officeFilm.frames[3].title, alt: officeFilm.frames[3].alt }
+      { time: 400 / 24, start: 336 / 24, key: 'chair', title: officeFilm.frames[1].title, alt: officeFilm.frames[1].alt },
+      { time: 610 / 24, start: 586 / 24, key: 'desk', title: officeFilm.frames[2].title, alt: officeFilm.frames[2].alt },
+      { time: 755 / 24, start: 690 / 24, key: 'office', title: officeFilm.frames[3].title, alt: officeFilm.frames[3].alt },
+      { time: 847 / 24, start: 812 / 24, key: 'logo', title: officeFilm.frames[4].title, alt: officeFilm.frames[4].alt }
     ],
     sourceTime(frame) { return frame / this.fps; },
     indexAt: officeFilm.indexAt,
     stillEntranceAlt: officeFilm.frames[0].alt
   };
-  const phoneMP4 = new URL('office-mobile.mp4?v=flow1', officeFilm.base).href;
+  const phoneMP4 = new URL('office-mobile.mp4?v=flow2', officeFilm.base).href;
   const film = () => officeFilm.portrait.matches ? phoneFilm : officeFilm;
   const fps = officeFilm.fps;
   const lastFrame = () => Math.round(film().duration * fps) - 1;
@@ -90,7 +91,7 @@
       return;
     }
     const key=f===phoneFilm ? 'mobile-' + shot : shot==='entrance' ? 'entrance-still' : shot;
-    const url = new URL(key + '.webp?v=flow1', officeFilm.base).href;
+    const url = new URL(key + '.webp?v=flow2', officeFilm.base).href;
     let image=stills.get(url);
     if (!image) {
       image=new Image();image.decoding='async';image.onload=schedule;
