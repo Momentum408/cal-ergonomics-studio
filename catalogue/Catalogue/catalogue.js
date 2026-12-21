@@ -66,6 +66,7 @@ function configuration(chair){
   if(configurations.has(chair.slug))return configurations.get(chair.slug);
   let saved;
   try{saved=JSON.parse(sessionStorage.getItem('cal-chair-v1-'+chair.slug));}catch{}
+  const shared=sharedConfig();if(shared&&shared.s===chair.slug){saved={codes:shared.c,quantity:shared.q};sharedOpened={slug:chair.slug,unit:shared.u,quantity:shared.q,version:shared.p};}
   const indices=chair.parts.map((group,i)=>{
     const idx=group.options.findIndex(o=>o.code===saved?.codes?.[i]);return idx>=0?idx:chair.defaults[i];
   });
@@ -74,6 +75,24 @@ function configuration(chair){
   // a restored session may hold a combination that is no longer valid: repair it the same way as a click
   if(saved)resolveConflicts(chair,-1);
   return cfg;
+}
+let sharedOpened=null,sharedRead=false,sharedCache=null;
+function sharedConfig(){
+  if(sharedRead)return sharedCache;sharedRead=true;
+  const raw=new URLSearchParams(location.search).get('cfg');if(!raw)return null;
+  try{const j=JSON.parse(decodeURIComponent(escape(atob(raw.replace(/-/g,'+').replace(/_/g,'/')))));if(j&&j.v===1&&typeof j.s==='string'&&Array.isArray(j.c))sharedCache={s:j.s,c:j.c.map(String),q:Number.isInteger(j.q)&&j.q>=1&&j.q<=9999?j.q:1,u:Number(j.u)||null,p:String(j.p||'')};}catch{}
+  history.replaceState(history.state,'',location.pathname+location.hash);
+  return sharedCache;
+}
+function shareURL(chair){
+  const list=selection(chair),qty=configuration(chair).quantity,unit=list.reduce((s,o)=>s+o.upcharge,chair.basePrice);
+  const j={v:1,s:chair.slug,c:list.map(o=>o.code),q:qty,u:unit,p:chair.priceVersion||'OM 2026 list'};
+  const b=btoa(unescape(encodeURIComponent(JSON.stringify(j)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return location.origin+location.pathname+'?cfg='+b+'#'+chair.slug+'/inspect';
+}
+function unitWith(chair,indices){
+  const cfg=configuration(chair),keep=cfg.indices.slice();cfg.indices.splice(0,cfg.indices.length,...indices);
+  const u=selection(chair).reduce((s,o)=>s+o.upcharge,chair.basePrice);cfg.indices.splice(0,cfg.indices.length,...keep);return u;
 }
 function selection(chair){
   const list=configuration(chair).indices.map((index,i)=>({...chair.parts[i].options[index],index,group:chair.parts[i].key}));
@@ -172,14 +191,16 @@ function renderQuote(){
   const unit=selected.reduce((sum,o)=>sum+o.upcharge,inspected.basePrice);
   const code=modelCode(inspected,selected),spec=nomenclature(inspected,selected),notes=conflicts(inspected,selected);
   $('#detail-title').textContent=inspected.name+' '+code;
-  $('#spec-line').hidden=!spec;$('#spec-code').textContent=notes.length?'Not orderable: resolve the conflict below':'Spec '+spec;
+  $('#spec-line').hidden=!spec;$('#spec-code').textContent=notes.length?'Not orderable: resolve the conflict below':'Configuration reference '+spec;$('#share-spec').hidden=!!notes.length;
   $('#copy-spec').hidden=!!notes.length;$('#print-spec').hidden=!!notes.length;
   $('#quote-bar-total').textContent=notes.length?'Not orderable':dollar.format(selected.reduce((s,o)=>s+o.upcharge,inspected.basePrice)*qty)+' list \u00b7 '+qty+(qty>1?' chairs':' chair');
   const lines=$('#quote-lines');lines.replaceChildren();
-  function row(what,amount){const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=what;dd.textContent=amount;div.append(dt,dd);lines.append(div);}
+  function row(what,amount,part){const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=what;dd.textContent=amount;div.append(dt,dd);if(part!=null){const ed=document.createElement('button');ed.type='button';ed.className='edit-line';ed.textContent='Edit';ed.setAttribute('aria-label','Edit '+inspected.parts[part].label);ed.onclick=()=>{choosePart(part);const t=$('.part-tabs [data-part="'+part+'"]');$('.components').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});t?.focus({preventScroll:true});};dt.append(' ',ed);}lines.append(div);}
   row((inspected.modelCode?inspected.modelCode.split('{')[0]+' frame':inspected.model+' base'),dollar.format(inspected.basePrice));
-  selected.forEach((o,i)=>{if(o.applies!==false)row(inspected.parts[i].label+' · '+optLabel(o,selected),o.upcharge?(o.upcharge>0?'+':'\u2212')+dollar.format(Math.abs(o.upcharge)):(o.priceNote||'Included'));});
+  selected.forEach((o,i)=>{if(o.applies!==false)row(inspected.parts[i].label+' · '+optLabel(o,selected),o.upcharge?(o.upcharge>0?'+':'\u2212')+dollar.format(Math.abs(o.upcharge)):(o.priceNote||'Included'),i);});
   if(spec){row('Spec string (verify on the OM order worksheet)',spec);lines.lastElementChild.classList.add('code-row');}
+  const sn=$('#shared-note');
+  if(sharedOpened&&sharedOpened.slug===inspected.slug){const now=unit;sn.hidden=false;sn.textContent='Shared configuration \u00b7 '+inspected.manufacturer+' '+inspected.name+' '+code+' \u00b7 '+qty+(qty>1?' chairs':' chair')+' \u00b7 Estimated list '+dollar.format(now*qty)+' \u00b7 Based on '+(inspected.priceVersion||'OM 2026 list pricing')+'.'+(sharedOpened.unit&&sharedOpened.unit!==now?' List price changed since it was shared: was '+dollar.format(sharedOpened.unit)+' each, now '+dollar.format(now)+'.':'');}else sn.hidden=true;
   const warn=$('#quote-warning');
   warn.textContent=notes.join(' ');warn.hidden=!notes.length;
   $('#quote-total').classList.toggle('void',!!notes.length);
@@ -199,9 +220,13 @@ function optLabel(o,list){
 }
 function specText(chair){
   const list=selection(chair),qty=configuration(chair).quantity,unit=list.reduce((s,o)=>s+o.upcharge,chair.basePrice);
-  const lines=[chair.manufacturer+' '+chair.name+' '+modelCode(chair,list),'Spec: '+nomenclature(chair,list),''];
-  list.forEach((o,i)=>{if(o.applies!==false)lines.push(chair.parts[i].label+': '+optLabel(o,list)+(o.upcharge?' (+'+dollar.format(o.upcharge)+')':''));});
-  lines.push('','List each: '+dollar.format(unit),'Quantity: '+qty,'Extended list: '+dollar.format(unit*qty),chair.priceBasis,'Confirm codes on the OM order worksheet before ordering.');
+  const lines=[chair.manufacturer.toUpperCase(),chair.name+' '+modelCode(chair,list),'','CONFIGURATION REFERENCE',nomenclature(chair,list)];
+  const pad=t=>t.length<22?t+' '.repeat(22-t.length):t+'  ';
+  const item=(o,i)=>pad(chair.parts[i].label)+optLabel(o,list)+(o.upcharge?' ('+(o.upcharge>0?'+':'\u2212')+dollar.format(Math.abs(o.upcharge))+')':'');
+  const groups=chair.specGroups||[['Options',chair.parts.map(p=>p.key)]];const used=new Set();
+  groups.forEach(([title,keys])=>{const rows=[];keys.forEach(k=>{const i=chair.parts.findIndex(p=>p.key===k);if(i<0||used.has(i))return;used.add(i);if(list[i].applies!==false)rows.push(item(list[i],i));});if(rows.length)lines.push('',title.toUpperCase(),...rows);});
+  const rest=[];list.forEach((o,i)=>{if(!used.has(i)&&o.applies!==false)rest.push(item(o,i));});if(rest.length)lines.push('','OTHER',...rest);
+  lines.push('','LIST ESTIMATE',pad('Unit list')+dollar.format(unit),pad('Quantity')+qty,pad('Extended list')+dollar.format(unit*qty),'',chair.priceBasis,...(list.some(o=>o.code==='COM')?['Customer-supplied (COM) material and its handling are not included.']:[]),'Verify ordering codes against OM\u2019s order worksheet before ordering.','','Configuration link: '+shareURL(chair));
   return lines.join('\n');
 }
 $('#quote-bar').onclick=()=>{
@@ -216,7 +241,11 @@ $('#print-spec').onclick=()=>{
 };
 $('#copy-spec').onclick=async e=>{
   try{await navigator.clipboard.writeText(specText(inspected));e.target.textContent='Copied';}catch{e.target.textContent='Copy failed';}
-  setTimeout(()=>{e.target.textContent='Copy spec';},1800);
+  setTimeout(()=>{e.target.textContent='Copy specification';},1800);
+};
+$('#share-spec').onclick=async e=>{
+  try{await navigator.clipboard.writeText(shareURL(inspected));e.target.textContent='Link copied';}catch{prompt('Copy this link',shareURL(inspected));}
+  setTimeout(()=>{e.target.textContent='Share link';},1800);
 };
 function priceLabel(option,part=inspected?.parts[partIndex]){
   const up=part&&inspected?optionPrice(inspected,part,option):option.upcharge;
@@ -664,12 +693,33 @@ function resolveConflicts(chair,changed){
 }
 let undoState=null;
 function chooseOption(index){
-  const cfg=configuration(inspected);const prev=cfg.indices.slice();cfg.indices[partIndex]=index;
-  const changes=resolveConflicts(inspected,partIndex),note=$('#quote-change');
+  const cfg=configuration(inspected);const prev=cfg.indices.slice();cfg.indices[partIndex]=index;sharedOpened=null;
+  const part=inspected.parts[partIndex],picked=part.options[index];
+  let changes=resolveConflicts(inspected,partIndex),choices=null;
+  const altIdx=picked.alt?part.options.findIndex(x=>x.code===picked.alt):-1;
+  if(changes.length&&altIdx>=0){
+    // two ways to make it orderable: change the other component (A) or use the alternative of the picked option (B, keeps what was already specified)
+    const A=cfg.indices.slice(),aNotes=changes;cfg.indices.splice(0,cfg.indices.length,...prev);cfg.indices[partIndex]=altIdx;
+    const bNotes=resolveConflicts(inspected,partIndex),B=cfg.indices.slice();
+    if(!bNotes.length){
+      const key=Object.keys(picked.excludes||{})[0],ki=inspected.parts.findIndex(p=>p.key===key),keepLabel=ki>=0?inspected.parts[ki].options[prev[ki]].label:'';
+      const diff=(st,skip)=>st.map((n,i)=>n!==prev[i]&&i!==skip?inspected.parts[i].options[n].label:null).filter(Boolean).join(' + ');
+      choices=[{indices:B,text:'Keep '+keepLabel+' and use '+diff(B)},{indices:A,text:'Remove '+keepLabel+' and use '+picked.label+(diff(A,partIndex)?' with '+diff(A,partIndex):'')}];
+      changes=[part.label+' set to '+part.options[altIdx].label+' instead of '+picked.label+', because '+picked.label+' can\u2019t be combined with '+keepLabel+'.'];
+    }else cfg.indices.splice(0,cfg.indices.length,...A);
+  }
+  const note=$('#quote-change');
   note.textContent=changes.join(' ');note.hidden=true;const near=$('#choice-change');near.replaceChildren();near.hidden=!changes.length;undoState=changes.length?prev:null;
-  if(changes.length){near.append('Changed to keep this orderable: '+changes.join(' ')+' ');const u=document.createElement('button');u.type='button';u.className='undo-change';u.textContent='Undo';u.onclick=()=>{if(!undoState)return;cfg.indices.splice(0,cfg.indices.length,...undoState);undoState=null;near.hidden=true;$('#quote-change').hidden=true;persist(inspected);choosePart(partIndex);renderQuote();showMode(true);};near.append(u);}
+  near.dataset.prevUnit=changes.length?unitWith(inspected,prev):'';
+  if(changes.length){near.append('Changed to keep this orderable: '+changes.join(' ')+' ');
+    const was=unitWith(inspected,prev),fmt=u=>(u-was===0?'no change':(u>was?'+':'\u2212')+dollar.format(Math.abs(u-was)))+' \u00b7 '+dollar.format(u)+' each';
+    if(choices){const box=document.createElement('span');box.className='change-choices';box.setAttribute('role','group');box.setAttribute('aria-label','Choose how to resolve');
+      choices.forEach((c,k)=>{const b=document.createElement('button');b.type='button';b.className='change-choice';b.textContent=c.text+' ('+fmt(unitWith(inspected,c.indices))+')';b.setAttribute('aria-pressed',String(k===0));
+        b.onclick=()=>{cfg.indices.splice(0,cfg.indices.length,...c.indices);box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));persist(inspected);describeSelection(cfg.indices[partIndex]);renderQuote();showMode(true);};box.append(b);});
+      near.append(box,' ');}
+    else{near.append('('+fmt(unitWith(inspected,cfg.indices))+') ');}const u=document.createElement('button');u.type='button';u.className='undo-change';u.textContent='Undo';u.onclick=()=>{if(!undoState)return;cfg.indices.splice(0,cfg.indices.length,...undoState);undoState=null;near.hidden=true;$('#quote-change').hidden=true;persist(inspected);choosePart(partIndex);renderQuote();showMode(true);};near.append(u);}
   matchGuestFeet(inspected,partIndex,index);persist(inspected);
-  describeSelection(index);renderQuote();showMode(true);
+  describeSelection(configuration(inspected).indices[partIndex]);renderQuote();showMode(true);
 }
 function choosePart(i) {
   partIndex=i;
@@ -686,15 +736,23 @@ function choosePart(i) {
     const q=search.value.trim().toLowerCase();
     choices.querySelectorAll('button.swatch').forEach(el=>{const o=group.options[el.dataset.index];el.hidden=!!q&&![o.code,o.label,o.pattern,o.grade].join(' ').toLowerCase().includes(q);});
     choices.querySelectorAll('.swatch-head').forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&!n.classList.contains('swatch-head')){if(!n.hidden)any=true;n=n.nextElementSibling;}h.hidden=!any;});
-    $('#clear-search').hidden=!q;$('#search-empty').hidden=!q||!![...choices.querySelectorAll('button.swatch')].some(e=>!e.hidden);
+    const fd=choices.querySelector('details.unavailable');if(fd)fd.hidden=!!q&&![...fd.querySelectorAll('button.swatch')].some(e=>!e.hidden);$('#clear-search').hidden=!q;$('#search-empty').hidden=!q||!![...choices.querySelectorAll('button.swatch')].some(e=>!e.hidden);
   };
   const clear=()=>{search.value='';search.oninput();search.focus();};$('#clear-search').onclick=clear;$('#clear-search-2').onclick=clear;
-  let heading='';
-  group.options.forEach((o,n)=>{
+  let heading='',fold=null;
+  const avail=n=>optionPrice(inspected,group,group.options[n])!=null;
+  let order=[...group.options.keys()];
+  if(group.display==='swatches'&&group.priceBy){
+    const off=order.filter(n=>!avail(n));order=order.filter(avail).concat(off);
+    if(off.length){const by=selection(inspected).find(x=>x.group===group.priceBy)?.label||'';fold=document.createElement('details');fold.className='unavailable';const su=document.createElement('summary');su.textContent='Unavailable for '+by+' ('+off.length+')';fold.append(su);fold.dataset.first=off[0];}
+  }
+  order.map(n=>[group.options[n],n]).forEach(([o,n])=>{
+    if(fold&&String(n)===fold.dataset.first){choices.append(fold);heading='';}
+    const host=fold&&fold.isConnected?fold:choices;
     if(group.display==='swatches'){
       const head=[o.grade,o.pattern].filter(Boolean).join(' \u00b7 ');
-      if(head!==heading){heading=head;const h=document.createElement('p');h.className='swatch-head';h.textContent=head+priceLabel(o);choices.append(h);}
-      const el=button('',()=>chooseOption(n),choices);el.dataset.index=n;el.className='swatch';el.title=o.label+priceLabel(o);el.setAttribute('aria-label',o.label+priceLabel(o));
+      if(head!==heading){heading=head;const h=document.createElement('p');h.className='swatch-head';h.textContent=head+priceLabel(o);host.append(h);}
+      const el=button('',()=>chooseOption(n),host);el.dataset.index=n;el.className='swatch';el.title=o.label+priceLabel(o);el.setAttribute('aria-label',o.label+priceLabel(o));
       const img=document.createElement('img');img.loading='lazy';img.alt='';img.src=photo(o.image);el.append(img);
       if(optionPrice(inspected,group,o)==null)el.disabled=true;
     }else{

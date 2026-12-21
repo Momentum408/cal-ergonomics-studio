@@ -2438,13 +2438,14 @@ const chairCatalogue = [
       "options": [
         {
           "code": "COM",
-          "label": "COM · customer’s own material",
+          "label": "COM · customer supplies upholstery",
+          "priceNote": "No upholstery surcharge shown",
           "grade": "COM",
           "pattern": "Illustrative upholstery",
           "note": "Supply your own OM-approved textile; material cost is not in this estimate. Confirm yardage and approval with OM. The 3D model shows a neutral illustrative weave, not a real textile.",
           "upcharge": 0,
-          "image": "media/truly/fabrics/com-illustrative.jpg",
-          "texture": "media/truly/fabrics/com-illustrative.jpg",
+          "image": "media/truly/fabrics/com-illustrative.jpg?v=2",
+          "texture": "media/truly/fabrics/com-illustrative.jpg?v=2",
           "tile": 1.6,
           "color": "#96918a"
         },
@@ -4518,10 +4519,12 @@ const chairCatalogue = [
       "options": [
         {
           "code": "NONE",
-          "label": "No fire barrier",
+          "label": "None specified",
           "upcharge": 0,
           "image": "media/truly/options/Fire_Barrier.webp",
-          "order": ""
+          "order": "",
+          "priceNote": "Standard",
+          "note": "No TB133 barrier specified. A barrier does not by itself certify project code compliance; check your state’s rules."
         },
         {
           "code": "CA133",
@@ -4650,7 +4653,49 @@ const chairCatalogue = [
     "foam",
     "fire"
   ],
-  "nomenclatureSource": "Field order 1-8 of the Truly. order worksheet, OM 2026 price list; substitutions follow as other options."
+  "nomenclatureSource": "Field order 1-8 of the Truly. order worksheet, OM 2026 price list; substitutions follow as other options.",
+  "priceVersion": "OM Seating July 2026 list pricing",
+  "specGroups": [
+    [
+      "Back",
+      [
+        "polyback",
+        "nameplate",
+        "back",
+        "backFabric"
+      ]
+    ],
+    [
+      "Seat",
+      [
+        "seat",
+        "seatFabric",
+        "foam"
+      ]
+    ],
+    [
+      "Adjustments",
+      [
+        "mechanism",
+        "arms"
+      ]
+    ],
+    [
+      "Base and mobility",
+      [
+        "base",
+        "yoke",
+        "cylinder",
+        "casters"
+      ]
+    ],
+    [
+      "Compliance",
+      [
+        "fire"
+      ]
+    ]
+  ]
 },
   {
     "slug": "yes",
