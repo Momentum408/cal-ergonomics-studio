@@ -1,0 +1,164 @@
+"""Scroll catalogues, one per product section (products/sections/<slug>/index.html).
+
+Same idea as the Chairs/Booths catalogue in catalogue/index.html: a sticky stage, one product family
+per stop, the maker's name behind the product, a rail of names and arrows. Page scroll moves the lineup.
+Called from build.py after the family pages are written; uses only data build.py already has.
+"""
+import json
+import os
+
+SECTIONS = [
+    ('seating', 'Seating', 'Task, executive, conference, guest and intensive-use chairs and stools.',
+     ['Task seating', 'Executive seating', 'Conference seating', 'Collaborative seating', 'Guest & stacking seating',
+      'Guest & multi-purpose seating', 'Intensive-use seating', 'Stools']),
+    ('lounge', 'Lounge & soft seating', 'Lounge chairs, sofas, benches, ottomans and modular soft seating.', ['Lounge & soft seating']),
+    ('tables', 'Tables', 'Conference, café, training, media and occasional tables.', ['Tables']),
+    ('desks', 'Desks & workstations', 'Height-adjustable desks, executive desks, workstation systems and storage.',
+     ['Desks & height-adjustable', 'Workstations & systems', 'Storage']),
+    ('acoustics', 'Acoustics & booths', 'Baffles, clouds, wall panels, tiles and private booths.', ['Acoustics', 'Booths & pods']),
+    ('privacy', 'Privacy, dividers & boards', 'Desk dividers, panel extenders, room dividers, whiteboards and tackboards.',
+     ['Privacy & division', 'Display boards']),
+    ('power', 'Power, lighting & accessories', 'Desktop power, cable management, task lighting and ergonomic accessories.',
+     ['Power & cable', 'Lighting', 'Ergonomic accessories']),
+    ('lab', 'Lab & technical', 'ESD workstations, lab furniture, test systems and training benches.', ['Lab & technical']),
+    ('signage', 'Signage', 'Wayfinding, ADA, donor recognition, branding and experiential graphics.', ['Signage']),
+    ('outdoor', 'Outdoor', 'Outdoor tables, seating and site furniture.', ['Outdoor']),
+]
+# the 3D seating catalogue (Truly thread) keeps its own sections; link to them from the picker
+CATALOGUE_3D = [('chairs', 'Chairs in 3D'), ('tables', 'Tables in 3D'), ('lounge', 'Lounge in 3D'),
+                ('cubicles', 'Cubicles in 3D'), ('booths', 'Booths in 3D')]
+
+
+def section_of(cat):
+    for slug, _, _, cats in SECTIONS:
+        if cat in cats:
+            return slug
+    return None
+
+
+def best_image(f, media_list):
+    prod, setting = media_list(f)
+    if prod:
+        return prod[0]  # the family's hero cut-out (media_list puts it first)
+    return setting[0] if setting else None
+
+
+def build(fams, media_list, head, foot, esc, out_root, srcset):
+    by = {s[0]: [] for s in SECTIONS}
+    for f in fams:
+        s = section_of(f['cat'])
+        if s:
+            by[s].append(f)
+    missing = [f['id'] for f in fams if not section_of(f['cat'])]
+    if missing:
+        raise SystemExit(f'families with no section: {missing}')
+    base = os.path.join(out_root, 'sections')
+    os.makedirs(base, exist_ok=True)
+    for slug, title, blurb, cats in SECTIONS:
+        items = by[slug]
+        items.sort(key=lambda f: (cats.index(f['cat']), f['maker'], f['name']))
+        d = os.path.join(base, slug)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as fh:
+            fh.write(page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset))
+    with open(os.path.join(base, 'index.html'), 'w', encoding='utf-8') as fh:
+        fh.write(index_page(by, media_list, head, foot, esc, srcset))
+    return {k: len(v) for k, v in by.items()}
+
+
+def picker(current, by, esc):
+    opts = ''.join(f'<option value="../{s}/index.html"{" selected" if s == current else ""}>{esc(t)} ({len(by[s])})</option>'
+                   for s, t, _, _ in SECTIONS)
+    opts3d = ''.join(f'<option value="../../../catalogue/index.html{"" if k == "chairs" else "?category=" + k}">{esc(t)}</option>' for k, t in CATALOGUE_3D)
+    return (f'<label class="sc-pick"><span>Catalogue</span><select data-sc-pick aria-label="Choose a product catalogue">'
+            f'<optgroup label="Product sections">{opts}</optgroup><optgroup label="OM Seating 3D catalogue">{opts3d}</optgroup></select></label>')
+
+
+def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset):
+    n = len(items)
+    data, figs, rail, cards = [], [], [], []
+    for i, f in enumerate(items):
+        m = best_image(f, media_list)
+        kind = m['kind'] if m else 'none'
+        alt = f'{f["maker"]} {f["name"]}'
+        if m:
+            src = '../../' + m['src']
+            ss = srcset(m, '../../', '(max-width:700px) 86vw, 46vw')
+            img = (f'<img src="{src}"{ss} width="{m["w"]}" height="{m["h"]}" alt="{esc(alt)}"'
+                   f'{" loading=\"lazy\"" if i > 1 else " fetchpriority=\"high\""} decoding="async">')
+        else:
+            img = f'<span class="sc-noimg">{esc(f["name"])}<small>Photos on request from {esc(f["maker"])}</small></span>'
+        figs.append(f'<figure class="sc-item {kind}" data-i="{i}" aria-hidden="{"false" if i == 0 else "true"}">{img}</figure>')
+        rail.append(f'<button type="button" data-go="{i}" aria-current="{"true" if i == 0 else "false"}">{esc(f["name"])}</button>')
+        facts = []
+        if f['models']:
+            facts.append(f'{len(f["models"])} {"models" if f["maker"] == "OM Seating" else "items"}')
+        if any(x['type'] in ('CAD', 'Revit') for x in f['downloads']):
+            facts.append('CAD / Revit')
+        if os.path.exists(os.path.join(os.path.dirname(__file__), '..', '..', 'products', f['id'], '3d', 'index.json')):
+            facts.append('3D view')
+        facts += f.get('certs', [])[:2]
+        data.append({'id': f['id'], 'name': f['name'], 'maker': f['maker'], 'cat': f['cat'],
+                     'text': f.get('summary') or f.get('choose') or '', 'facts': facts})
+        cards.append(f'<li><a href="../../{f["id"]}/index.html"><span class="sc-c-maker">{esc(f["maker"])}</span>'
+                     f'<span class="sc-c-name">{esc(f["name"])}</span><span class="sc-c-cat">{esc(f["cat"])}</span></a></li>')
+    first = data[0]
+    others = ''.join(f'<li><a href="../{s}/index.html">{esc(t)} <span>{len(by[s])}</span></a></li>' for s, t, _, _ in SECTIONS if s != slug)
+    js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    desc = f'{title} Cal Ergonomics represents: {n} product families from {len({f["maker"] for f in items})} manufacturers. {blurb}'
+    return head(f'{title} catalogue · Cal Ergonomics', desc, 3) + f'''  <main id="main" class="sc">
+    <section class="sc-journey" style="--n:{n}" aria-label="{esc(title)} catalogue" data-sc>
+      <div class="sc-stage">
+        <div class="sc-bar">{picker(slug, by, esc)}<p class="sc-maker" data-sc-maker>{esc(first['maker'])}</p></div>
+        <div class="sc-exhibit">
+          <div class="sc-scene"><span class="sc-backdrop" aria-hidden="true" data-sc-backdrop>{esc(first['maker'])}</span><div class="sc-lineup">{''.join(figs)}</div></div>
+          <div class="sc-story" aria-live="polite">
+            <p class="kicker" data-sc-cat>{esc(first['cat'])}</p>
+            <h1 class="sc-name"><span class="sc-h1-pre">{esc(title)}: </span><span data-sc-name>{esc(first['name'])}</span></h1>
+            <p class="sc-by" data-sc-by>{esc(first['maker'])}</p>
+            <p class="sc-text" data-sc-text>{esc(first['text'])}</p>
+            <ul class="sc-facts" data-sc-facts>{''.join(f'<li>{esc(x)}</li>' for x in first['facts'])}</ul>
+            <div class="sc-actions">
+              <a class="btn" data-sc-link href="../../{first['id']}/index.html">View product <span aria-hidden="true">↗</span></a>
+              <button class="btn ghost" type="button" data-sc-add="{first['id']}">Add to board</button>
+              <a class="textlink" data-sc-quote href="../../{first['id']}/index.html#rep-title">Request a quote</a>
+            </div>
+          </div>
+        </div>
+        <div class="sc-rail">
+          <div class="sc-progress"><span data-sc-count>1 / {n}</span><span class="sc-line"><i data-sc-line></i></span></div>
+          <nav class="sc-names" aria-label="Choose a product">{''.join(rail)}</nav>
+          <div class="sc-arrows"><button type="button" data-sc-step="-1" aria-label="Previous product">←</button><button type="button" data-sc-step="1" aria-label="Next product">→</button></div>
+        </div>
+      </div>
+      <script type="application/json" data-sc-data>{js}</script>
+    </section>
+    <section class="sc-after">
+      <div class="sc-intro">
+        <h2>{esc(title)} Cal can specify</h2>
+        <p>{esc(blurb)} Cal Ergonomics is the manufacturers’ representative for these lines in Northern California: we help designers, dealers and facilities teams choose, specify and quote, and you can see many of them in our Cupertino showroom.</p>
+        <p><a class="btn" href="https://cal-ergonomics.com/start-a-project/">Request a quote</a> <a class="btn ghost" href="../../../showroom/index.html">Visit the showroom</a></p>
+      </div>
+      <h2 class="sc-all-title">All {n} {esc(title.lower())} families</h2>
+      <ul class="sc-cards">{''.join(cards)}</ul>
+      <h2 class="sc-all-title">Other catalogues</h2>
+      <ul class="sc-others">{others}<li><a href="../../../catalogue/index.html">OM Seating 3D catalogue</a></li><li><a href="../../index.html">Full product library</a></li></ul>
+    </section>
+  </main>
+''' + foot(3, '<script src="../../sections.js?v=2" defer></script>')
+
+
+def index_page(by, media_list, head, foot, esc, srcset):
+    rows = []
+    for s, t, blurb, _ in SECTIONS:
+        f = by[s][0]
+        m = best_image(f, media_list)
+        img = (f'<img src="../{m["src"]}"{srcset(m, "../", "(max-width:700px) 44vw, 22vw")} width="{m["w"]}" height="{m["h"]}" alt="" loading="lazy" decoding="async" class="{m["kind"]}">' if m else '')
+        rows.append(f'<li><a href="{s}/index.html"><span class="sc-ix-img">{img}</span><span class="sc-ix-name">{esc(t)}</span>'
+                    f'<span class="sc-ix-n">{len(by[s])} families</span><span class="sc-ix-b">{esc(blurb)}</span></a></li>')
+    return head('Product catalogues · Cal Ergonomics', 'Scroll catalogues for every product section Cal Ergonomics represents.', 2) + f'''  <main id="main" class="lib sc-ix">
+    <h1>Product catalogues</h1>
+    <p class="lede">Scroll through every product section Cal represents, one family at a time, or open the <a href="../../catalogue/index.html">OM Seating 3D catalogue</a>.</p>
+    <ul class="sc-ix-grid">{''.join(rows)}</ul>
+  </main>
+''' + foot(2)

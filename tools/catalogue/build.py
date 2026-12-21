@@ -420,7 +420,8 @@ def head(title, desc, depth, extra_css='', canonical=''):
     <button class="hdr-board" type="button" data-open-board aria-label="Open project board, 0 items">Board <b data-board-count>0</b></button>
     <nav aria-label="Main navigation" id="main-nav">
       <a href="{up}spaces/index.html">Business spaces</a>
-      <a href="{up}products/index.html"{' aria-current="page"' if 'Product library' in title else ''}>Products</a>
+      <a href="{up}products/sections/index.html"{' aria-current="page"' if 'catalogue' in title.lower() and 'Product library' not in title else ''}>Catalogue</a>
+      <a href="{up}products/index.html"{' aria-current="page"' if 'Product library' in title else ''}>Library</a>
       <a href="{up}manufacturers/index.html"{' aria-current="page"' if title.startswith('Manufacturers') else ''}>Manufacturers</a>
       <a href="{up}showroom/index.html">Showroom</a>
       <a href="{up}about/index.html">About</a>
@@ -434,7 +435,7 @@ def foot(depth, scripts=''):
     return f'''  <footer class="site-footer">
     <div class="cols">
       <section><h2>Cal Ergonomics</h2><p>A commercial furniture manufacturers’ representative in Cupertino since 1988. We help designers, dealers and facilities teams choose, specify and quote from 14 manufacturer lines.</p><a class="project" href="https://cal-ergonomics.com/start-a-project/">Start a project <span aria-hidden="true">↗</span></a></section>
-      <section><h3>Explore</h3><ul><li><a href="{up}products/index.html">Product library</a></li><li><a href="{up}manufacturers/index.html">Manufacturers</a></li><li><a href="{up}spaces/index.html">Business spaces</a></li><li><a href="{up}catalogue/index.html">3D catalogue</a></li><li><a href="{up}showroom/index.html">Our showroom</a></li></ul></section>
+      <section><h3>Explore</h3><ul><li><a href="{up}products/sections/index.html">Product catalogues</a></li><li><a href="{up}products/index.html">Product library</a></li><li><a href="{up}manufacturers/index.html">Manufacturers</a></li><li><a href="{up}spaces/index.html">Business spaces</a></li><li><a href="{up}catalogue/index.html">3D catalogue</a></li><li><a href="{up}showroom/index.html">Our showroom</a></li></ul></section>
       <section><h3>Forms</h3><ul><li><a href="https://cal-ergonomics.com/start-a-project/">Start a project</a></li><li><a href="https://cal-ergonomics.com/contact/">Contact us</a></li></ul></section>
       <section><h3>Contact</h3><p><a href="tel:+14082530985">(408) 253-0985</a><br><a href="mailto:support@omcal.com">support@omcal.com</a></p><address>Showroom<br>21730 Stevens Creek Blvd, Suite 103<br>Cupertino, CA 95014</address><p>Monday–Friday, 9 am–5 pm</p></section>
     </div>
@@ -557,6 +558,20 @@ def build(args):
         f['spaceText'] = space_products.get(fid, {}).get('text', '')
         fams.append(f)
 
+    # Cal's maker pages carry one blurb per product group; a blurb shared by several families describes
+    # none of them exactly, so those families use their own manufacturer description instead.
+    shared = Counter(f['summary'] for f in fams if f.get('summary'))
+    for f in fams:
+        if f.get('summary') and shared[f['summary']] > 1 and f['makerSlug'] != 'om-seating':
+            meta = ' '.join(x for x in re.split(r'(?<=[.!])\s+', (f.get('page_meta') or '').strip())
+                            if not re.search(r'\b(shop|buy|today|boost productivity)\b', x, re.I))
+            # use the first text that actually names this family (maker pages sometimes redirect or reuse copy)
+            key = re.sub(r'[^a-z]', '', re.split(r'[\s®™]', f['name'].lower())[0])
+            cands = [meta, ((f.get('facts') or {}).get('intro') or '').strip(), f['summary'], f.get('choose') or '']
+            own = next((c for c in cands if len(c) > 40 and key and key in re.sub(r'[^a-z]', '', c.lower())), '') or f.get('choose') or meta
+            if own:
+                f['groupSummary'] = f['summary']
+                f['summary'] = cut_sentences(own, 260)
     # ---- one stylesheet for library pages (homepage, spaces, site, products), fonts re-pointed
     global CSS_V
     css = ''
@@ -595,6 +610,9 @@ def build(args):
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as fh:
             fh.write(maker_page(mk, fams))
+    import sections
+    sec = sections.build(fams, media_list, head, foot, esc, out_p, srcset)
+    print('sections', sec)
     write_data(fams, out_p)
     n = media.copy(out_p)
     report(fams)
