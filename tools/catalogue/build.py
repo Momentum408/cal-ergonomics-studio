@@ -989,7 +989,7 @@ def family_page(f, fams):
     if re.search(r'made in (the )?usa', alltext, re.I):
         facts.append(('Made in', 'USA'))
     if f.get('certs'):
-        facts.append(('Certifications', ', '.join(f['certs'])))
+        facts.append(('Certifications', ', '.join(c.replace(' ', '\u00a0') for c in f['certs'])))
     if any(x['type'] in ('CAD', 'Revit') for x in f['downloads']):
         pass
     facts.insert(0, ('Best for', f['need'].rstrip('.')))
