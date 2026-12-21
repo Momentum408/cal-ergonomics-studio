@@ -975,6 +975,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,
 .sc-arrows{margin-left:0!important}
 .sc-item img{padding:3%}
 @media (max-width:700px){.stage-tools .stage-full{display:inline-flex!important;font-size:0;width:44px;height:44px;padding:0;justify-content:center}.stage-tools .stage-full span{font-size:1.2rem}}
+summary>.count{margin-right:auto;margin-left:-.4rem}
 
 /* spaces/space-room.css: project board only */
 /* Project board */
