@@ -70,10 +70,44 @@ function configuration(chair){
     const idx=group.options.findIndex(o=>o.code===saved?.codes?.[i]);return idx>=0?idx:chair.defaults[i];
   });
   const quantity=Number.isInteger(saved?.quantity)&&saved.quantity>=1&&saved.quantity<=9999?saved.quantity:1;
-  const cfg={indices,quantity};configurations.set(chair.slug,cfg);return cfg;
+  const cfg={indices,quantity};configurations.set(chair.slug,cfg);
+  // a restored session may hold a combination that is no longer valid: repair it the same way as a click
+  if(saved)resolveConflicts(chair,-1);
+  return cfg;
 }
 function selection(chair){
-  return configuration(chair).indices.map((index,i)=>({...chair.parts[i].options[index],index}));
+  const list=configuration(chair).indices.map((index,i)=>({...chair.parts[i].options[index],index,group:chair.parts[i].key}));
+  const codes=chosenCodes(list);
+  list.forEach((o,i)=>{
+    const part=chair.parts[i];
+    o.applies=partApplies(part,codes);
+    if(part.priceBy&&o.prices){const price=o.prices[codes[part.priceBy]];o.offered=price!=null;o.upcharge=price??0;}
+    if(!o.applies)o.upcharge=0;
+  });
+  return list;
+}
+function chosenCodes(list){return Object.fromEntries(list.filter(o=>o.group).map(o=>[o.group,o.code]));}
+function partApplies(part,codes){return !part.when||Object.entries(part.when).every(([key,allowed])=>allowed.includes(codes[key]));}
+function modelCode(chair,list=selection(chair)){
+  if(!chair.modelCode)return chair.model;
+  const codes=chosenCodes(list);
+  return chair.modelCode.replace(/\{(\w+)\}/g,(_,key)=>codes[key]??'');
+}
+function nomenclature(chair,list){
+  if(!chair.nomenclature)return '';
+  const codes=chosenCodes(list),applies=Object.fromEntries(list.map(o=>[o.group,o.applies]));
+  const byGroup=Object.fromEntries(list.map(o=>[o.group,o]));
+  return [modelCode(chair,list),...chair.nomenclature.map(k=>byGroup[k]).filter(o=>o&&o.applies).map(o=>o.order??o.code).filter(Boolean)].join('-');
+}
+function conflicts(chair,list){
+  const codes=chosenCodes(list),notes=[];
+  list.forEach((o,i)=>{
+    for(const [key,banned] of Object.entries(o.excludes||{})){
+      if(banned.includes(codes[key])){const other=list.find(x=>x.group===key);notes.push(o.label+' is not offered with '+other.label+'.');}
+    }
+    if(o.applies&&o.offered===false){const by=list.find(x=>x.group===chair.parts[i].priceBy);notes.push(o.label+' is not offered as a '+by.label+' fabric.');}
+  });
+  return notes;
 }
 function persist(chair){
   const cfg=configuration(chair);
@@ -110,7 +144,7 @@ function paintMotionControl(){
   motionControl.textContent=designFilm.paused?'Play background film':'Pause background film';
 }
 function syncDesignFilm(){
-  const onCanvas=dialog.open&&inspected?.slug==='truly'&&live&&!tourDialog.open&&!filmDialog.open;
+  const onCanvas=false; // one chair in the configurator: the studio film plays in the showroom, not behind the model
   designFilm.hidden=!onCanvas;motionControl.hidden=!onCanvas;
   if(onCanvas&&designInView&&!document.hidden&&designMotion){
     const src = portraitChair.matches ? designFilm.dataset.phoneSrc : designFilm.dataset.src;
@@ -128,21 +162,62 @@ function showMode(model){
   live=model;
   $('#detail-orbit').hidden=!model;$('.photo-floor').hidden=model;$('#views').hidden=model;
   $('#live-mode').setAttribute('aria-pressed',String(model));$('#photos-mode').setAttribute('aria-pressed',String(!model));
-  $('#cad-note').textContent=model?(inspected.slug==='truly'?'Truly Blender model with TY64a8 list pricing. Alternate fittings and finishes are illustrative.':'OM CAD with illustrative finishes and fittings.'):'OM reference photography shows the pictured factory configuration.';
+  $('#cad-note').textContent=model?(inspected.slug==='truly'?'Truly. visualization model built from OM\u2019s own 3D CAD. Every option, fabric and price comes from OM\u2019s configurator and 2026 list.':'OM CAD with illustrative finishes and fittings.'):'OM reference photography shows the pictured factory configuration.';
   syncDesignFilm();
   if(model)mountModel($('#detail-orbit'),inspected);
 }
 function renderQuote(){
   const selected=selection(inspected),qty=configuration(inspected).quantity;
   const unit=selected.reduce((sum,o)=>sum+o.upcharge,inspected.basePrice);
+  const code=modelCode(inspected,selected),spec=nomenclature(inspected,selected),notes=conflicts(inspected,selected);
+  $('#detail-title').textContent=inspected.name+' '+code;
+  $('#spec-line').hidden=!spec;$('#spec-code').textContent=notes.length?'Not orderable: resolve the conflict below':'Spec '+spec;
+  $('#copy-spec').hidden=!!notes.length;$('#print-spec').hidden=!!notes.length;
+  $('#quote-bar-total').textContent=notes.length?'Not orderable':dollar.format(selected.reduce((s,o)=>s+o.upcharge,inspected.basePrice)*qty)+' list \u00b7 '+qty+(qty>1?' chairs':' chair');
   const lines=$('#quote-lines');lines.replaceChildren();
   function row(what,amount){const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=what;dd.textContent=amount;div.append(dt,dd);lines.append(div);}
-  row(inspected.model+' base',dollar.format(inspected.basePrice));
-  selected.forEach((o,i)=>row(inspected.parts[i].label+' · '+o.label,o.upcharge?'+'+dollar.format(o.upcharge):'Included'));
+  row((inspected.modelCode?inspected.modelCode.split('{')[0]+' frame':inspected.model+' base'),dollar.format(inspected.basePrice));
+  selected.forEach((o,i)=>{if(o.applies!==false)row(inspected.parts[i].label+' · '+o.label,o.upcharge?(o.upcharge>0?'+':'\u2212')+dollar.format(Math.abs(o.upcharge)):(o.priceNote||'Included'));});
+  if(spec){row('OM spec string',spec);lines.lastElementChild.classList.add('code-row');}
+  const warn=$('#quote-warning');
+  warn.textContent=notes.join(' ');warn.hidden=!notes.length;
+  $('#quote-total').classList.toggle('void',!!notes.length);
   $('#quote-total').textContent=dollar.format(unit*qty);$('#unit-price').textContent=dollar.format(unit)+' per chair × '+qty;
   $('#quote-basis').textContent=inspected.priceBasis;$('#price-sheet').href=inspected.priceSheet;
 }
-function priceLabel(option){return option.upcharge?' +'+dollar.format(option.upcharge):' · Included';}
+function optionPrice(chair,part,option){
+  if(!part.priceBy||!option.prices)return option.upcharge;
+  let by=chosenCodes(selection(chair))[part.priceBy];
+  const allowed=part.when?.[part.priceBy];
+  if(allowed&&!allowed.includes(by))by=allowed[0];
+  return option.prices[by]??null;
+}
+function specText(chair){
+  const list=selection(chair),qty=configuration(chair).quantity,unit=list.reduce((s,o)=>s+o.upcharge,chair.basePrice);
+  const lines=[chair.manufacturer+' '+chair.name+' '+modelCode(chair,list),'Spec: '+nomenclature(chair,list),''];
+  list.forEach((o,i)=>{if(o.applies!==false)lines.push(chair.parts[i].label+': '+o.label+(o.upcharge?' (+'+dollar.format(o.upcharge)+')':''));});
+  lines.push('','List each: '+dollar.format(unit),'Quantity: '+qty,'Extended list: '+dollar.format(unit*qty),chair.priceBasis,'Confirm codes on the OM order worksheet before ordering.');
+  return lines.join('\n');
+}
+$('#quote-bar').onclick=()=>{
+  $('#quote-details').open=true;const h=$('#quote-heading');h.style.scrollMarginTop=($('.inspect-heading').offsetHeight+16)+'px';h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});h.focus({preventScroll:true});
+};
+$('#print-spec').onclick=()=>{
+  const frame=document.createElement('iframe');frame.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';document.body.append(frame);
+  const doc=frame.contentDocument,pre=doc.createElement('pre'),h=doc.createElement('h1');
+  doc.title=inspected.name+' specification';h.textContent='Cal Ergonomics \u00b7 Specification & list estimate';pre.textContent=specText(inspected);
+  const st=doc.createElement('style');st.textContent='body{font:12pt/1.45 system-ui,sans-serif;margin:18mm}h1{font-size:15pt;margin:0 0 10pt}pre{font:inherit;white-space:pre-wrap}';
+  doc.head.append(st);doc.body.append(h,pre);frame.contentWindow.focus();frame.contentWindow.print();setTimeout(()=>frame.remove(),1000);
+};
+$('#copy-spec').onclick=async e=>{
+  try{await navigator.clipboard.writeText(specText(inspected));e.target.textContent='Copied';}catch{e.target.textContent='Copy failed';}
+  setTimeout(()=>{e.target.textContent='Copy spec';},1800);
+};
+function priceLabel(option,part=inspected?.parts[partIndex]){
+  const up=part&&inspected?optionPrice(inspected,part,option):option.upcharge;
+  if(up==null)return ' · Not offered';
+  return up?(up>0?' +':' \u2212')+dollar.format(Math.abs(up)):' · Included';
+}
 function matchGuestFeet(chair,group,index){
   if(chair.slug!=='om5active')return;
   const cfg=configuration(chair),finish=cfg.indices[2],foot=cfg.indices[3];
@@ -540,12 +615,51 @@ function renderPhoto(i) {
   $('#hotspots').hidden=i!==0;
 }
 function describeSelection(index){
-  const option=inspected.parts[partIndex].options[index];
+  const part=inspected.parts[partIndex],option=part.options[index];
   $('#sample').src=photo(option.image);$('#sample').alt=option.label+' from OM Seating';$('#sample-name').textContent=option.label;
-  Array.from($('.choices').children).forEach((el,n)=>el.setAttribute('aria-pressed',String(n===index)));
+  const facts=[option.grade,option.pattern&&option.pattern!==option.grade?option.pattern:null].filter(Boolean).join(' \u00b7 ');
+  const applies=partApplies(part,chosenCodes(selection(inspected)));
+  $('#part-note').textContent=[facts&&facts+'.',option.note||part.note,applies?'':part.whenNote].filter(Boolean).join(' ');
+  $('.choices').querySelectorAll('button[data-index]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.index)===index)));
+}
+function resolveConflicts(chair,changed){
+  const cfg=configuration(chair),notes=[];
+  for(let pass=0;pass<3;pass++){
+    const list=selection(chair),codes=chosenCodes(list);
+    let fixed=false;
+    list.forEach((o,i)=>{
+      for(const [key,banned] of Object.entries(o.excludes||{})){
+        if(!banned.includes(codes[key]))continue;
+        // keep the option just picked, change the other one
+        const target=i===changed?chair.parts.findIndex(p=>p.key===key):i;
+        const other=i===changed?key:o.group,part=chair.parts[target];
+        const before=part.options[cfg.indices[target]];
+        const blocked=(opt)=>target===i?(opt.excludes?.[key]||[]).includes(codes[key]):banned.includes(opt.code);
+        const pick=[chair.defaults[target],...part.options.keys()].find(n=>!blocked(part.options[n]));
+        cfg.indices[target]=pick;fixed=true;
+        notes.push(part.label+' changed from '+before.label+' to '+part.options[pick].label+', because '+(i===changed?o.label:list.find(x=>x.group===key).label)+' can\u2019t be combined with '+before.label+'.');
+      }
+    });
+    // a fabric priced by another choice (Wrap/Jacket) must be offered for it: keep the pattern if possible
+    selection(chair).forEach((o,i)=>{
+      const part=chair.parts[i];
+      if(!o.applies||o.offered!==false)return;
+      const by=chosenCodes(selection(chair))[part.priceBy],ok=n=>part.options[n].prices?.[by]!=null;
+      const keys=[...part.options.keys()];
+      const pick=keys.find(n=>ok(n)&&part.options[n].color===o.color&&part.options[n].pattern===o.pattern)??keys.find(n=>ok(n)&&part.options[n].pattern===o.pattern)??(ok(chair.defaults[i])?chair.defaults[i]:keys.find(ok));
+      if(pick==null)return;
+      const byLabel=selection(chair).find(x=>x.group===part.priceBy).label;
+      cfg.indices[i]=pick;fixed=true;
+      notes.push(part.label+' changed from '+o.label+' to '+part.options[pick].label+', because '+o.label+' isn\u2019t offered for '+byLabel+'.');
+    });
+    if(!fixed)break;
+  }
+  return notes;
 }
 function chooseOption(index){
   const cfg=configuration(inspected);cfg.indices[partIndex]=index;
+  const changes=resolveConflicts(inspected,partIndex),note=$('#quote-change');
+  note.textContent=changes.join(' ');note.hidden=!changes.length;const near=$('#choice-change');near.textContent=changes.length?'Changed to keep this orderable: '+changes.join(' '):'';near.hidden=!changes.length;
   matchGuestFeet(inspected,partIndex,index);persist(inspected);
   describeSelection(index);renderQuote();showMode(true);
 }
@@ -553,12 +667,32 @@ function choosePart(i) {
   partIndex=i;
   const group=inspected.parts[i];
   for(const container of [$('.part-tabs'),$('#hotspots')]){
-    Array.from(container.children).forEach((el,n)=>el.setAttribute('aria-pressed',String(n===i)));
+    Array.from(container.children).forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.part)===i)));
   }
   $('#group-label').textContent=group.label;
   $('#part-note').textContent=group.note;
   const choices=$('.choices');choices.replaceChildren();
-  group.options.forEach((o,n)=>button(o.label+priceLabel(o),()=>chooseOption(n),choices));
+  choices.classList.toggle('swatches',group.display==='swatches');
+  const search=$('#option-search');$('#search-row').hidden=group.display!=='swatches';search.value='';$('#clear-search').hidden=true;$('#search-empty').hidden=true;
+  search.oninput=()=>{
+    const q=search.value.trim().toLowerCase();
+    choices.querySelectorAll('button.swatch').forEach(el=>{const o=group.options[el.dataset.index];el.hidden=!!q&&![o.code,o.label,o.pattern,o.grade].join(' ').toLowerCase().includes(q);});
+    choices.querySelectorAll('.swatch-head').forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&!n.classList.contains('swatch-head')){if(!n.hidden)any=true;n=n.nextElementSibling;}h.hidden=!any;});
+    $('#clear-search').hidden=!q;$('#search-empty').hidden=!q||!![...choices.querySelectorAll('button.swatch')].some(e=>!e.hidden);
+  };
+  const clear=()=>{search.value='';search.oninput();search.focus();};$('#clear-search').onclick=clear;$('#clear-search-2').onclick=clear;
+  let heading='';
+  group.options.forEach((o,n)=>{
+    if(group.display==='swatches'){
+      const head=[o.grade,o.pattern].filter(Boolean).join(' \u00b7 ');
+      if(head!==heading){heading=head;const h=document.createElement('p');h.className='swatch-head';h.textContent=head+priceLabel(o);choices.append(h);}
+      const el=button('',()=>chooseOption(n),choices);el.dataset.index=n;el.className='swatch';el.title=o.label+priceLabel(o);el.setAttribute('aria-label',o.label+priceLabel(o));
+      const img=document.createElement('img');img.loading='lazy';img.alt='';img.src=photo(o.image);el.append(img);
+      if(optionPrice(inspected,group,o)==null)el.disabled=true;
+    }else{
+      const el=button(o.label+priceLabel(o),()=>chooseOption(n),choices);el.dataset.index=n;
+    }
+  });
   describeSelection(configuration(inspected).indices[i]);
 }
 function openInspector(chair,trigger) {
@@ -571,8 +705,9 @@ function openInspector(chair,trigger) {
   const tabs=$('.part-tabs'),spots=$('#hotspots'),views=$('#views');
   tabs.replaceChildren();spots.replaceChildren();views.replaceChildren();
   chair.parts.forEach((part,i)=>{
-    button(part.label,()=>choosePart(i),tabs);
-    const spot=button('+',()=>choosePart(i),spots);
+    button(part.label,()=>choosePart(i),tabs).dataset.part=i;
+    if(!part.point)return;
+    const spot=button('+',()=>choosePart(i),spots);spot.dataset.part=i;
     spot.className='hotspot';spot.setAttribute('aria-label','Inspect '+part.label);spot.title=part.label;
     spot.style.left=part.point[0]*100+'%';spot.style.top=part.point[1]*100+'%';
   });

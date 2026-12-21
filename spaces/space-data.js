@@ -144,12 +144,12 @@ const spaces = {
     drawerNote:'Confirm duty rating, weight capacity, upholstery compatibility, warranty and lead time for the selected configuration with your Cal Ergonomics rep.',
     headline:'Support the people who <em>care.</em>',
     blurb:'Furniture for patient comfort, clinical work and around-the-clock care.',
-    image:'../assets/healthcare-room.webp', occupied:'../assets/healthcare-room-people.webp', width:1920, height:1072,
+    image:'../assets/healthcare-room.webp?v=3', occupied:'../assets/healthcare-room-people.webp?v=3', width:1920, height:1072,
     alt:'A sunlit clinic lobby with sage-green guest chairs, grey upholstered benches and oak drum tables, a freestanding glass-door privacy booth, a corridor with a nurse station, task chairs and an exam stool, and a white reception desk with monitors on arms in front of an oak slat wall.',
     film:{
       // One continuous Kling 4.0 take (lobby → reception → corridor → nurse
       // station, 30 s) plus a Kling 4.5 return to the lobby (15 s).
-      video:'../assets/healthcare-film.mp4?v=2', poster:'../assets/healthcare-room.webp', focusX:.6,
+      video:'../assets/healthcare-film.mp4?v=2', poster:'../assets/healthcare-room.webp?v=3', focusX:.6,
       // Phone framing follows the furniture: [film progress, focus x].
       focus:[[0,.72],[.18,.72],[.3,.5],[.42,.38],[.55,.36],[.72,.33],[.82,.4],[1,.5]],
       scroll:1000,
@@ -182,10 +182,10 @@ const spaces = {
     drawerNote:'Confirm worktop size and material, equipment loads, electrical requirements and ESD provisions (worksurface, grounding, seating) for the selected configuration with your Cal Ergonomics rep.',
     headline:'Engineered for precision and <em>discovery.</em>',
     blurb:'Erfi technical workbenches and coordinated lab seating for electronics, R&D and ESD-controlled environments.',
-    image:'../assets/labs-room.webp', occupied:'../assets/labs-room-people.webp', width:1920, height:1072,
+    image:'../assets/labs-room.webp?v=3', occupied:'../assets/labs-room-people.webp?v=3', width:1920, height:1072,
     alt:'A full-width electronics lab: two rows of grey height-adjustable benches with shelves, test devices and power rails, black and orange lab stools, and blue-pedestal workstations by the windows. An orange lab stool at a grey height-adjustable bench with a monitor arm, overhead shelf with lab devices and LED light, and a row of workstations with blue drawer pedestals by the windows.',
     film:{
-      video:'../assets/labs-film.mp4?v=2', poster:'../assets/labs-room.webp', focusX:.6,
+      video:'../assets/labs-film.mp4?v=2', poster:'../assets/labs-room.webp?v=3', focusX:.6,
       focus:[[0,.66],[.15,.72],[.3,.64],[.45,.72],[.55,.78],[.62,.64],[.72,.64],[.85,.58],[1,.6]],
       scroll:860,
       beats:[
@@ -214,10 +214,10 @@ const spaces = {
     drawerNote:'The room is illustrative and shows typical applications. The products listed are real options; confirm models, finishes and lead times with your Cal Ergonomics rep.',
     headline:'Inspire the spaces where minds <em>grow.</em>',
     blurb:'Mobile, nesting and stackable furniture for classrooms that change by the hour.',
-    image:'../assets/education-room.webp', occupied:'../assets/education-room-people.webp', width:1920, height:1072,
+    image:'../assets/education-room.webp?v=3', occupied:'../assets/education-room-people.webp?v=3', width:1920, height:1072,
     alt:'A full-width sunlit classroom with a mobile whiteboard, rows of mobile training tables and sage rocking chairs, a bookshelf, cart, acoustic wall panels, stacked chairs, folded nesting tables, a curved sage and rust lounge, swivel chairs and wood study tables by the windows.',
     film:{
-      video:'../assets/education-film.mp4?v=2', poster:'../assets/education-room.webp', focusX:.5,
+      video:'../assets/education-film.mp4?v=2', poster:'../assets/education-room.webp?v=3', focusX:.5,
       focus:[[0,.4],[.15,.35],[.3,.5],[.45,.62],[.55,.75],[.62,.55],[.72,.4],[.85,.3],[.95,.7],[1,.72]],
       scroll:860,
       beats:[
