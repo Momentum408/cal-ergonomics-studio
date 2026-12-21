@@ -15,7 +15,7 @@ main.lib,main.pp{max-width:100rem;margin:auto;padding:0 var(--pad) 2rem}
 .crumbs li+li::before{content:"/";margin-right:.3rem;color:#8a978d}.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
 /* library */
 .lib-head{padding:clamp(1.5rem,5vw,4.5rem) 0 1.5rem}
-.lib-head h1 em{font-style:italic}
+.lib-head h1 em{font-style:normal}
 .filters{display:grid;grid-template-columns:minmax(14rem,2fr) repeat(3,minmax(9rem,1fr)) auto auto auto;gap:.8rem 1rem;align-items:end;padding:1rem 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:3}
 .filters label{display:grid;gap:.3rem;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sage)}
 .filters input[type=search],.filters select{font:inherit;font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--ink);min-height:2.75rem;padding:.5rem .7rem;border:1px solid var(--line);border-radius:.3rem;background:#fff;width:100%}
@@ -1193,3 +1193,45 @@ article > a + .sp-browse{margin-left:1.4rem}
 .lib-grid .grp-t h3{font:600 .8rem/1.2 "Manrope",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:0;color:#3f5247}
 .lib-grid .grp-t span{font-size:.8rem;color:var(--muted,#4c5d52)}
 @media (max-width:700px){.lib-genres{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--pad,1rem));padding-inline:var(--pad,1rem)}.lib-genres::-webkit-scrollbar{display:none}.lib-genres a{flex:none}}
+/* No italics in headings (Artur 2026-12-21) */
+h1 em,h2 em,h3 em,.h1-serif em,.firm h2 em{font-style:normal!important}
+/* Lines page: bigger product pictures, stacked under the logo */
+.mk-card a{grid-template-columns:1fr!important;grid-template-rows:auto auto 1fr!important;align-items:start!important}
+.mk-card .mk-media{aspect-ratio:4/3!important;width:100%;display:grid;place-items:center;overflow:hidden}
+.mk-card .mk-media img{width:100%;height:100%;object-fit:contain}
+.mk-card .mk-media img.photo{object-fit:cover}
+.mk-grid{grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))!important}
+/* Header menu: one line, sliding pill that follows the pointer and rests on the current page, staggered entrance */
+@media (min-width:901px){
+.lib-header nav,header nav[data-navfx]{position:relative;flex-wrap:nowrap}
+.lib-header nav a,header nav[data-navfx] a.wide,header nav[data-navfx] button.wide{white-space:nowrap;position:relative;z-index:1;padding:.5rem .75rem;border-radius:99px;text-decoration:none!important;transition:color .25s}
+.lib-header nav{gap:.1rem!important;font-size:.88rem}
+.lib-header nav a[aria-current=page]{font-weight:650}
+.nav-pill{position:absolute;z-index:0;left:0;top:0;height:0;border-radius:99px;background:#e3ebe2;box-shadow:inset 0 0 0 1px rgba(25,57,45,.12);transition:transform .38s cubic-bezier(.3,.8,.2,1),width .38s cubic-bezier(.3,.8,.2,1),opacity .25s;pointer-events:none;opacity:0}
+.nav-pill.on{opacity:1}
+}
+@media (min-width:901px) and (prefers-reduced-motion:no-preference){
+.lib-header nav a,header nav[data-navfx]>a,header nav[data-navfx]>button{animation:navIn .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--n,0)*45ms)}
+@keyframes navIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+}
+/* Lines page: flip cards, product on the front, full-colour logo on the back (Artur 2026-12-21) */
+.mk-card{position:relative;perspective:1400px}
+.mk-card a.mk-flip{overflow:visible!important;isolation:auto!important;display:block!important;position:relative;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;height:100%;min-height:23rem;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.8,.2,1)!important;grid-template-columns:none!important}
+.mk-card a.mk-flip:hover,.mk-card a.mk-flip:focus-visible{transform:rotateY(180deg)!important}
+.mk-card.flipped a.mk-flip{transform:rotateY(180deg)!important}
+.mk-card a.mk-flip:focus-visible{outline:none}
+.mk-card a.mk-flip:focus-visible .mk-back{outline:3px solid var(--ink);outline-offset:3px}
+.mk-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:1rem;background:var(--mk-bg,#fff);border:1px solid color-mix(in srgb,var(--mk,#19392d) 22%,transparent);border-top:4px solid var(--mk,#19392d);box-shadow:0 1px 2px rgba(25,57,45,.06),0 12px 30px color-mix(in srgb,var(--mk,#19392d) 18%,transparent);padding:1rem;display:flex;flex-direction:column;gap:.9rem}
+.mk-front .mk-media{flex:1 1 auto;aspect-ratio:auto!important;min-height:0;background:#fff!important;border-radius:.7rem}
+.mk-front .mk-text{display:grid;gap:.2rem}
+.mk-front .line-name{margin:0}
+.mk-front .mk-desc,.mk-front .card-meta{margin:0;font-size:.9rem;line-height:1.4}
+.mk-back{transform:rotateY(180deg);justify-content:center;align-items:center;text-align:center;background:linear-gradient(160deg,#fff 0%,var(--mk-bg,#fff) 70%)}
+.mk-back .mk-plate{grid-column:auto;width:100%;height:auto!important;flex:1;background:none!important;box-shadow:none!important}
+.mk-back .mk-logo{max-width:82%!important;max-height:7rem!important;filter:drop-shadow(0 6px 14px rgba(0,0,0,.12))!important}
+.mk-open{margin:0;font-weight:600;font-size:.92rem;color:color-mix(in srgb,var(--mk,#19392d) 55%,#000);display:inline-flex;gap:.4rem;align-items:center}
+.mk-open span{transition:transform .25s}
+.mk-card a.mk-flip:hover .mk-open span{transform:translateX(4px)}
+.mk-turn{display:none;position:absolute;top:.8rem;right:.8rem;z-index:5;width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid color-mix(in srgb,var(--mk,#19392d) 30%,transparent);background:#fff;color:var(--ink);font-size:1.1rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+@media (hover:none){.mk-turn{display:block}.mk-card a.mk-flip:hover{transform:none!important}.mk-card.flipped a.mk-flip{transform:rotateY(180deg)!important}}
+@media (prefers-reduced-motion:reduce){.mk-card a.mk-flip{transition:none!important}}
