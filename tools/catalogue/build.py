@@ -421,12 +421,13 @@ def head(title, desc, depth, extra_css='', canonical=''):
   <header class="spaces-header lib-header">
     <a class="brand" href="{up}index.html">Cal <strong>Ergonomics</strong></a>
     <button class="hdr-menu" type="button" aria-expanded="false" aria-controls="main-nav" data-menu>Menu</button>
-    <button class="hdr-board" type="button" data-open-board aria-label="Open project board, 0 items">Board <b data-board-count>0</b></button>
+    <button class="hdr-board" type="button" data-open-board aria-label="Open project board, 0 items"><span class="hb-l">Project Board</span><span class="hb-s">Board</span> <b data-board-count>0</b></button>
     <nav aria-label="Main navigation" id="main-nav">
       <a href="{up}spaces/index.html">Spaces</a>
-      <a href="{up}products/sections/index.html"{' aria-current="page"' if 'catalogue' in title.lower() and 'Product library' not in title else ''}>Catalogues</a>
-      <a href="{up}products/index.html"{' aria-current="page"' if 'Product library' in title else ''}>Product library</a>
+      <a href="{up}products/index.html"{' aria-current="page"' if title.startswith('Products ·') else ''}>Products</a>
+      <a href="{up}products/sections/index.html"{' aria-current="page"' if 'catalog' in title.lower() else ''}>Catalogs</a>
       <a href="{up}manufacturers/index.html"{' aria-current="page"' if title.startswith('Manufacturers') else ''}>Manufacturers</a>
+      <a href="{up}resources/index.html"{' aria-current="page"' if title.startswith('Resources') else ''}>Resources</a>
       <a href="{up}showroom/index.html">Showroom</a>
       <a href="{up}about/index.html">About</a>
     </nav>
@@ -439,7 +440,7 @@ def foot(depth, scripts=''):
     return f'''  <footer class="site-footer">
     <div class="cols">
       <section><h2>Cal Ergonomics</h2><p>Cupertino furniture reps since 1988.</p><a class="project" href="mailto:support@omcal.com?subject=Project%20inquiry">Contact a rep</a></section>
-      <section><h3>Explore</h3><ul class="foot-links"><li><a href="{up}products/index.html">Product library</a></li><li><a href="{up}products/sections/index.html">Catalogues</a></li><li><a href="{up}manufacturers/index.html">Manufacturers</a></li><li><a href="{up}spaces/index.html">Spaces</a></li></ul></section>
+      <section><h3>Explore</h3><ul class="foot-links"><li><a href="{up}products/index.html">Products</a></li><li><a href="{up}products/sections/index.html">Catalogs</a></li><li><a href="{up}manufacturers/index.html">Manufacturers</a></li><li><a href="{up}resources/index.html">Resources</a></li><li><a href="{up}spaces/index.html">Spaces</a></li></ul></section>
       <section><h3>Contact</h3><p><a href="tel:+14082530985">(408) 253-0985</a><br><a href="mailto:support@omcal.com">support@omcal.com</a></p><p><a href="https://maps.google.com/?q=21730+Stevens+Creek+Blvd+Suite+103+Cupertino+CA+95014" rel="noopener" target="_blank"><span class="nw">21730 Stevens Creek Blvd, Suite&nbsp;103</span>, Cupertino<span class="vh"> (directions, opens Google Maps)</span></a><br>Showroom Mon–Fri, 9 am–5 pm</p></section>
     </div>
     <p class="legal">© Cal Ergonomics. Product names and images © their respective owners.</p>
@@ -626,13 +627,78 @@ def build(args):
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as fh:
             fh.write(maker_page(mk, fams))
+    out_r = os.path.join(ROOT, 'resources')
+    os.makedirs(out_r, exist_ok=True)
+    with open(os.path.join(out_r, 'index.html'), 'w', encoding='utf-8') as fh:
+        fh.write(resources_page(fams))
     import sections
     sec = sections.build(fams, media_list, head, foot, esc, out_p, srcset, MAKERS)
     print('sections', sec)
     write_data(fams, out_p)
+    seo_pass(fams)
     n = media.copy(out_p)
     report(fams)
     print(f'{len(fams)} families, {sum(len(f["models"]) for f in fams)} models, {n} images')
+
+
+# Staging vs production: the github.io copy is a staging site, so generated pages carry noindex and
+# canonical URLs on SITE. At launch set SITE to the production origin and STAGING = False, then rebuild.
+SITE = 'https://momentum408.github.io/cal-ergonomics-studio/'
+STAGING = True
+
+
+def seo_pass(fams):
+    by_id = {f['id']: f for f in fams}
+    urls = ['', 'spaces/index.html', 'showroom/index.html', 'about/index.html']
+    for top in ('products', 'manufacturers', 'resources'):
+        for dp, _, fs in os.walk(os.path.join(ROOT, top)):
+            if 'index.html' not in fs or '/media' in dp:
+                continue
+            path = os.path.join(dp, 'index.html')
+            rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+            url = SITE + rel[:-len('index.html')]
+            urls.append(rel[:-len('index.html')])
+            html = open(path, encoding='utf-8').read()
+            if '<link rel="canonical"' in html:
+                continue
+            title = re.search(r'<title>(.*?)</title>', html).group(1)
+            desc = (re.search(r'<meta name="description" content="([^"]*)"', html) or [None, ''])[1]
+            fid = rel.split('/')[1] if rel.startswith('products/') and rel.count('/') == 2 else None
+            f = by_id.get(fid)
+            img = ''
+            if f and f.get('hero'):
+                img = SITE + 'products/' + f['hero']['src']
+            tags = [f'<link rel="canonical" href="{url}">', f'<meta property="og:type" content="{"product" if f else "website"}">',
+                    f'<meta property="og:site_name" content="Cal Ergonomics">', f'<meta property="og:title" content="{title}">',
+                    f'<meta property="og:description" content="{desc}">', f'<meta property="og:url" content="{url}">']
+            if img:
+                tags.append(f'<meta property="og:image" content="{img}">')
+            if STAGING:
+                tags.append('<meta name="robots" content="noindex">')
+            ld = []
+            if f:
+                # facts only: no offers, prices, ratings or availability
+                ld.append({'@context': 'https://schema.org', '@type': 'Product', 'name': f['name'], 'brand': {'@type': 'Brand', 'name': f['maker']},
+                           'category': f['cat'], 'url': url, **({'image': img} if img else {}), **({'description': desc} if desc else {})})
+                ld.append({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+                    {'@type': 'ListItem', 'position': 1, 'name': 'Products', 'item': SITE + 'products/'},
+                    {'@type': 'ListItem', 'position': 2, 'name': f['maker'], 'item': SITE + f'manufacturers/{f["makerSlug"]}/'},
+                    {'@type': 'ListItem', 'position': 3, 'name': f['name'], 'item': url}]})
+            if rel == 'manufacturers/index.html':
+                ld.append({'@context': 'https://schema.org', '@type': 'FurnitureStore', 'name': 'Cal Ergonomics', 'url': SITE,
+                           'telephone': '+1-408-253-0985', 'email': 'support@omcal.com',
+                           'address': {'@type': 'PostalAddress', 'streetAddress': '21730 Stevens Creek Blvd, Suite 103', 'addressLocality': 'Cupertino', 'addressRegion': 'CA', 'postalCode': '95014', 'addressCountry': 'US'},
+                           'openingHours': 'Mo-Fr 09:00-17:00', 'areaServed': ['Northern California', 'Northern Nevada']})
+            for d in ld:
+                tags.append('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace('</', '<\\/') + '</script>')
+            html = html.replace('</title>\n', '</title>\n  ' + '\n  '.join(tags) + '\n', 1)
+            open(path, 'w', encoding='utf-8').write(html)
+    with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as fh:
+        fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+                 ''.join(f'  <url><loc>{SITE}{u}</loc></url>\n' for u in sorted(set(urls))) + '</urlset>\n')
+    with open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8') as fh:
+        fh.write(('# Staging copy: pages carry noindex. At launch, allow crawling and list the production sitemap.\n' if STAGING else '') +
+                 f'User-agent: *\n{"Disallow:" if not STAGING else "Allow: /"}\nSitemap: {SITE}sitemap.xml\n')
 
 
 def write_data(fams, out_p):
@@ -1038,7 +1104,7 @@ def family_page(f, fams):
                      'description': desc, 'url': f'https://momentum408.github.io/cal-ergonomics-studio/products/{f["id"]}/',
                      **({'image': f'https://momentum408.github.io/cal-ergonomics-studio/products/{f["hero"]["src"]}'} if f['hero'] else {})}, ensure_ascii=False)
     return head(title, desc, depth) + f'''  <main id="main" class="pp" data-family="{esc(f["id"])}">
-    {crumbs([("Product library", "../index.html"), (f["maker"], f"../../manufacturers/{f['makerSlug']}/index.html"), (f["name"], None)])}
+    {crumbs([("Products", "../index.html"), (f["maker"], f"../../manufacturers/{f['makerSlug']}/index.html"), (f["name"], None)])}
     <section class="pp-hero" aria-labelledby="pp-title" data-hero>
       <div class="pp-hero-media{hero_shape(f)}">{stage}</div>
       <div class="pp-hero-text">
@@ -1046,7 +1112,7 @@ def family_page(f, fams):
         <p class="lede">{esc(LEDES.get(f["id"]) or first_sentence(f.get("summary") or f["choose"]))}</p>
         {f'<dl class="facts">{facts_html}</dl>' if facts_html else ''}
         {model_chips(f)}
-        <div class="hero-actions">{'<a class="btn" href="#builder">Configure</a>' if om else ''}<button class="btn{' ghost' if om else ''}" type="button" data-add="{esc(f["id"])}">Save to board</button><a class="btn ghost" href="mailto:support@omcal.com?subject={esc('Quote request: ' + f['maker'] + ' ' + f['name'])}" data-quote>Request quote</a></div>
+        <div class="hero-actions">{'<a class="btn" href="#builder">Configure</a>' if om else ''}<button class="btn{' ghost' if om else ''}" type="button" data-add="{esc(f["id"])}">Save to project board</button><a class="btn ghost" href="mailto:support@omcal.com?subject={esc('Quote request: ' + f['maker'] + ' ' + f['name'])}" data-quote>Request a quote</a></div>
         <div class="hero-tools{' odd' if jump_nav(f, om, nm).count('<a ') % 2 == 0 else ''}">{jump_nav(f, om, nm)}
           <details class="more-menu"><summary><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg> Share &amp; print</summary><ul class="hero-links">
           <li><a class="textlink" href="mailto:support@omcal.com?subject={esc('Sample request: ' + f['maker'] + ' ' + f['name'])}">Request samples</a></li>
@@ -1074,8 +1140,8 @@ def family_page(f, fams):
   </main>
   <aside aria-label="Quick actions" class="sticky-buy{' has-cfg' if om else ''}" data-sticky hidden>
     <div><p>{esc(f["maker"])} · {esc(f["name"])}</p><strong data-sticky-model>{esc(("Selected: " + first_model_label(f)) if first_model_label(f) else f["name"])}</strong></div>
-    {'<a class="btn sticky-cfg" href="#builder" data-cfg-name>Configure</a>' if om else ''}<button class="btn{' ghost' if om else ''}" type="button" data-add="{esc(f["id"])}"><span class="lg">Save to board</span><span class="sm">Save</span></button>
-    <a class="btn ghost" href="mailto:support@omcal.com?subject={esc('Quote request: ' + f['maker'] + ' ' + f['name'])}" data-quote><span class="lg">Request quote</span><span class="sm">Quote</span></a>
+    {'<a class="btn sticky-cfg" href="#builder" data-cfg-name>Configure</a>' if om else ''}<button class="btn{' ghost' if om else ''}" type="button" data-add="{esc(f["id"])}"><span class="lg">Save to project board</span><span class="sm">Save</span></button>
+    <a class="btn ghost" href="mailto:support@omcal.com?subject={esc('Quote request: ' + f['maker'] + ' ' + f['name'])}" data-quote><span class="lg">Request a quote</span><span class="sm">Quote</span></a>
   </aside>
   <dialog class="dimsbox" data-dims-dialog aria-labelledby="dims-title">
     <div class="lb-top"><p id="dims-title" data-dims-title>Dimensions</p><button type="button" class="lb-zoom" data-print-dims>Print</button><button type="button" class="lb-close" data-dims-close>Close</button></div>
@@ -1384,10 +1450,10 @@ def library_page(fams):
     mixed += later
     cards = ''.join(card(f, '', 'h2') for f in mixed)
     total_models = sum(len(f['models']) for f in fams)
-    return head('Product library · Cal Ergonomics', f'Every product family Cal Ergonomics represents: {len(fams)} families and {total_models} models from 14 manufacturers, with specs, CAD and pricing sources.', 1) + f'''  <main id="main" class="lib">
+    return head('Products · Cal Ergonomics', f'Every product family Cal Ergonomics represents: {len(fams)} families and {total_models} models from 14 manufacturers, with specs, CAD and pricing sources.', 1) + f'''  <main id="main" class="lib">
     <section class="lib-head" aria-labelledby="lib-title">
-      <h1 id="lib-title">Product library</h1>
-      <a class="view-link" href="sections/index.html">View catalogues <span aria-hidden="true">→</span></a>
+      <h1 id="lib-title">Products</h1>
+      <a class="view-link" href="sections/index.html">View catalogs <span aria-hidden="true">→</span></a>
     </section>
     <form class="filters" role="search" aria-label="Filter products" data-filters>
       <label class="f-search"><span>Search</span><input type="search" name="q" placeholder="Name or model code" autocomplete="off"></label>
@@ -1405,7 +1471,7 @@ def library_page(fams):
     <div class="compare-bar" data-compare hidden><p><strong data-compare-n>0</strong> selected to compare</p><button class="btn" type="button" data-compare-open>Compare</button><button class="textlink" type="button" data-compare-clear>Clear</button></div>
     <dialog class="compare-dialog" aria-labelledby="cmp-title"><div class="dialog-title"><h2 id="cmp-title">Compare</h2><button class="close" type="button" data-compare-close>Close</button></div><div data-compare-body></div></dialog>
   </main>
-''' + foot(1, '  <script src="library.js?v=4" defer></script>\n')
+''' + foot(1, '  <script src="library.js?v=5" defer></script>\n')
 
 
 MAKER_SHORT = {
@@ -1417,6 +1483,78 @@ MAKER_SHORT = {
     'shadowspec': 'Outdoor umbrellas', 'august-berres': 'Battery-powered desks, tables and power',
     'studiowise': 'Tables and desks', 'contour-design': 'Ergonomic pointing devices',
 }
+
+
+RES_ORDER = ['CAD', 'Revit', 'Spec sheet', 'Price list', 'Materials', 'Acoustic test', 'Assembly', 'Warranty', 'Sustainability', 'Brochure', 'Document']
+
+
+def file_fmt(url):
+    ext = os.path.splitext(urlparse(url).path)[1].lower().lstrip('.')
+    return {'pdf': 'PDF', 'zip': 'ZIP', 'dwg': 'DWG', 'dxf': 'DXF', 'rfa': 'RFA', 'rvt': 'RVT', 'skp': 'SKP', 'xlsx': 'XLSX', 'xls': 'XLS', 'glb': 'GLB'}.get(ext, 'Web page')
+
+
+def resources_page(fams):
+    rows, types, n_fam = [], {}, 0
+    for f in fams:
+        ds = [d for d in f['downloads'] if d.get('url', '').startswith('http')]
+        if ds:
+            n_fam += 1
+        for d in ds:
+            t = d['type'] if d['type'] in RES_ORDER else 'Document'
+            types[t] = types.get(t, 0) + 1
+            rows.append((f, d, t))
+    rows.sort(key=lambda r: (r[0]['maker'].lower(), r[0]['name'].lower(), RES_ORDER.index(r[2]), r[1]['label'].lower()))
+    makers = sorted({f['maker']: f['makerSlug'] for f in fams}.items(), key=lambda kv: kv[0].lower())
+    cats = sorted({f['cat'] for f in fams})
+    lis = []
+    for f, d, t in rows:
+        fmt = file_fmt(d['url'])
+        lis.append(f'<li data-m="{f["makerSlug"]}" data-t="{esc(t)}" data-c="{esc(f["cat"])}" data-q="{esc((f["name"] + " " + f["maker"] + " " + d["label"] + " " + t).lower())}">'
+                   f'<span class="rs-type">{esc(t)}</span>'
+                   f'<span class="rs-main"><a class="rs-title" href="{esc(d["url"])}" rel="noopener" target="_blank">{esc((lambda t: t[:1].upper() + t[1:])(pretty_doc(d["label"])))}<span class="vh"> ({esc(fmt)}, opens {esc(host(d["url"]))})</span></a>'
+                   f'<span class="rs-for"><a href="../products/{f["id"]}/index.html">{esc(f["name"])}</a> · {esc(f["maker"])}</span></span>'
+                   f'<span class="rs-fmt">{esc(fmt)} <span aria-hidden="true">↗</span></span></li>')
+    t_opts = ''.join(f'<option value="{esc(t)}">{esc(t)} ({types[t]})</option>' for t in RES_ORDER if t in types)
+    m_opts = ''.join(f'<option value="{k}">{esc(n)}</option>' for n, k in makers)
+    c_opts = ''.join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in cats)
+    no_cad = [f for f in fams if not any(d['type'] in ('CAD', 'Revit') for d in f['downloads'])]
+    return head('Resources · Cal Ergonomics', f'CAD, Revit, spec sheets, price lists and material files for {n_fam} product families Cal Ergonomics represents, linked to each manufacturer\'s own source.', 1) + f'''  <main id="main" class="lib rs">
+    <div class="lib-head"><div><h1>Resources</h1><p class="lib-meta">{len(rows)} files for {n_fam} of {len(fams)} product families, linked to each manufacturer’s official source.</p></div>
+      <a class="btn ghost" href="mailto:support@omcal.com?subject=CAD%20%2F%20spec%20request">Request files from a rep</a></div>
+    <form class="rs-filters" data-rs role="search" aria-label="Filter resources">
+      <label class="rs-q"><span class="vh">Search resources</span><input type="search" name="q" placeholder="Search by product, maker or file" autocomplete="off"></label>
+      <label><span>File type</span><select name="t"><option value="">All types</option>{t_opts}</select></label>
+      <label><span>Manufacturer</span><select name="m"><option value="">All manufacturers</option>{m_opts}</select></label>
+      <label><span>Category</span><select name="c"><option value="">All categories</option>{c_opts}</select></label>
+      <p class="rs-count" data-rs-count aria-live="polite">{len(rows)} files</p>
+    </form>
+    <ul class="rs-list" data-rs-list>{''.join(lis)}</ul>
+    <p class="rs-empty" data-rs-empty hidden>No files match. <a href="mailto:support@omcal.com?subject=CAD%20%2F%20spec%20request">Ask your Cal rep</a>: many files are shared on request.</p>
+    <section class="rs-note" aria-labelledby="rs-note-h"><h2 id="rs-note-h">On request</h2>
+      <p>{len(no_cad)} families have no public CAD or Revit download. Your Cal rep can request them from the manufacturer.</p></section>
+  </main>
+''' + foot(1, '''  <script>
+(() => {
+  const form = document.querySelector('[data-rs]'), items = [...document.querySelectorAll('[data-rs-list] li')];
+  const count = document.querySelector('[data-rs-count]'), empty = document.querySelector('[data-rs-empty]');
+  const p = new URLSearchParams(location.search);
+  for (const el of form.elements) if (el.name && p.has(el.name)) el.value = p.get(el.name);
+  function apply() {
+    const fd = new FormData(form), q = String(fd.get('q') || '').toLowerCase().trim().split(/\\s+/).filter(Boolean);
+    let n = 0;
+    for (const li of items) {
+      const ok = (!fd.get('t') || li.dataset.t === fd.get('t')) && (!fd.get('m') || li.dataset.m === fd.get('m')) && (!fd.get('c') || li.dataset.c === fd.get('c')) && q.every(w => li.dataset.q.includes(w));
+      li.hidden = !ok; if (ok) n++;
+    }
+    count.textContent = n === items.length ? `${n} files` : `${n} of ${items.length} files`;
+    empty.hidden = n > 0;
+    const u = new URLSearchParams(); for (const [k, v] of fd) if (v) u.set(k, v);
+    history.replaceState(null, '', location.pathname + (u.size ? '?' + u : ''));
+  }
+  form.addEventListener('input', apply); form.addEventListener('submit', e => e.preventDefault()); apply();
+})();
+  </script>
+''')
 
 
 def makers_page(fams):
@@ -1449,7 +1587,7 @@ def maker_page(mk, fams):
       <div class="mk-id"><h1 id="mk-title">{esc(m["name"])}</h1>
       <p class="mk-sub">{esc(MAKER_SHORT.get(mk, m["kind"]))}</p>
       <p class="lib-meta mk-meta">{plural(len(fs), "family", "families")}{f" · {plural(nm, 'model')}" if nm else ""}{" · Northern California &amp; Nevada" if m['cal'] in TERRITORY else ""}</p></div>
-      <p class="hero-actions"><a class="btn" href="mailto:support@omcal.com?subject={esc("Project inquiry: " + m["name"])}" aria-label="Contact a rep about {esc(m["name"])}">Contact a rep</a><a class="btn ghost" href="../../products/sections/{mk}/index.html">Scroll catalogue</a>{'<a class="btn ghost" href="../../catalogue/index.html">3D catalogue</a>' if mk == 'om-seating' else ''}<a class="textlink" href="{esc(m["site"])}" rel="noopener" target="_blank">Manufacturer website ↗</a></p>
+      <p class="hero-actions"><a class="btn" href="mailto:support@omcal.com?subject={esc("Project inquiry: " + m["name"])}" aria-label="Contact a rep about {esc(m["name"])}">Contact a rep</a><a class="btn ghost" href="../../products/sections/{mk}/index.html">Scroll catalog</a>{'<a class="btn ghost" href="../../catalogue/index.html">3D Studio</a>' if mk == 'om-seating' else ''}<a class="textlink" href="{esc(m["site"])}" rel="noopener" target="_blank">Manufacturer website ↗</a></p>
     </section>
     <ul class="grid lib-grid{gcls}">{cards}</ul>
   </main>

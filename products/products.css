@@ -920,3 +920,21 @@ main.lib,main.sc-ix{padding-bottom:2.5rem!important}
 @media (max-width:700px){.sc-m .sc-links{display:none}}
 @media (forced-colors:active){.sc-m .sc-backdrop{color:GrayText;opacity:1}}
 .sc-arrows button[aria-disabled=true]{opacity:.35;cursor:default}
+
+/* Resources: every public manufacturer file in one filterable list */
+.rs-filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:.8rem 1rem;align-items:end;margin:0 0 1rem;padding:1rem;border:1px solid var(--line,rgba(25,57,45,.16));border-radius:.6rem;background:#fff}
+.rs-filters label{display:grid;gap:.3rem;font-size:.85rem;color:#45574c}
+.rs-filters input,.rs-filters select{font:inherit;font-size:1rem;min-height:44px;padding:.4rem .7rem;border:1px solid #9aa79d;border-radius:.45rem;background:#fff;color:var(--ink);width:100%}
+.rs-count{grid-column:1/-1;margin:0;font-size:.9rem;color:#45574c}
+.rs-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line,rgba(25,57,45,.16))}
+.rs-list li{display:grid;grid-template-columns:8.5rem minmax(0,1fr) auto;gap:.4rem 1rem;align-items:center;padding:.75rem .2rem;border-bottom:1px solid var(--line,rgba(25,57,45,.16))}
+.rs-type{font-size:.78rem;font-weight:600;letter-spacing:.04em;color:#2f4a3c}
+.rs-main{display:grid;gap:.15rem;min-width:0}
+.rs-title{font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.rs-for{font-size:.86rem;color:#45574c}
+.rs-fmt{font-size:.8rem;color:#45574c;white-space:nowrap}
+.rs-empty,.rs-note{margin:1.5rem 0}
+.rs-note h2{font-size:1.1rem;margin:0 0 .3rem}
+.hb-s{display:none}
+@media (max-width:900px){.hb-l{display:none}.hb-s{display:inline}}
+@media (max-width:760px){.rs-filters{grid-template-columns:1fr 1fr}.rs-q{grid-column:1/-1}.rs-list li{grid-template-columns:minmax(0,1fr) auto}.rs-type{grid-column:1/-1}}

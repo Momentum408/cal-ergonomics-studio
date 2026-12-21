@@ -9,6 +9,36 @@
   const count = document.querySelector('[data-count]');
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const hay = Object.fromEntries(data.families.map(f => [f.id, norm([f.name, f.maker, f.cat, f.need, f.choose, f.summary, f.modelNames.join(' '), f.spaces.join(' ')].join(' '))]));
+  // search: everyday words, model codes and small typos all find the right family
+  const SYN = {chair: ['seating', 'chair'], chairs: ['seating', 'chair'], sit: ['height-adjustable', 'height adjustable', 'sit'], stand: ['height-adjustable', 'height adjustable', 'stand'],
+    standing: ['height-adjustable', 'height adjustable'], laboratory: ['lab'], labs: ['lab'], esd: ['esd', 'electrostatic'], acoustic: ['acoustic'], sound: ['acoustic'],
+    soundproof: ['acoustic', 'booth'], phone: ['booth', 'phone'], pod: ['booth', 'pod'], light: ['light'], lamp: ['light'], power: ['power'], sofa: ['lounge', 'sofa'],
+    couch: ['lounge', 'sofa'], whiteboard: ['whiteboard', 'board'], divider: ['divider', 'privacy'], partition: ['divider', 'privacy', 'panel'], sign: ['sign'], hospital: ['healthcare'],
+    medical: ['healthcare'], school: ['education'], classroom: ['education', 'training'], office: ['corporate', 'office'], outdoor: ['outdoor', 'exterior'], umbrella: ['umbrella', 'shade'],
+    mouse: ['mouse', 'pointing'], stool: ['stool'], bench: ['bench'], table: ['table'], desk: ['desk'], workstation: ['workstation', 'benching', 'desk']};
+  const codes = Object.fromEntries(data.families.map(f => [f.id, f.modelNames.map(m => norm(m).replace(/[^a-z0-9]/g, '')).filter(c => /\d/.test(c))]));
+  const words = [...new Set(Object.values(hay).join(' ').split(/[^a-z0-9-]+/).filter(w => w.length > 3))];
+  const near = (a, b) => { // one edit apart (typo)
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0, j = 0, d = 0;
+    while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++d > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } }
+    return d + (a.length - i) + (b.length - j) <= 1;
+  };
+  const fixCache = {};
+  const fix = t => fixCache[t] ??= (t.length >= 5 ? words.find(w => near(t, w) || near(t, w.replace(/s$/, ''))) : null);
+  function hit(id, t) {
+    const h = hay[id];
+    if (h.includes(t)) return true;
+    const base = t.replace(/(es|s)$/, '');
+    if (base.length > 2 && h.includes(base)) return true;
+    if ((SYN[t] || SYN[base] || []).some(x => h.includes(x))) return true;
+    const tc = t.replace(/[^a-z0-9]/g, '');
+    if (/\d/.test(tc) && tc.length >= 3) { // model codes: TY64a8 finds Truly (TY6..), OM5EX finds OM5-EX
+      if (codes[id].some(c => c.includes(tc) || tc.includes(c) || (c.slice(0, 3) === tc.slice(0, 3) && /^[a-z]+\d/.test(tc.slice(0, 3))))) return true;
+    }
+    const f = fix(t);
+    return !!f && h.includes(f);
+  }
 
   // compare checkboxes
   const picked = new Set();
@@ -46,10 +76,15 @@
         && (!fd.get('maker') || f.makerSlug === fd.get('maker'))
         && (!fd.get('cad') || f.cad)
         && (!fd.get('price') || f.price)
-        && terms.every(t => hay[f.id].includes(t));
+        && terms.every(t => hit(f.id, t));
       c.hidden = !ok;
       if (ok) n++;
     });
+    // best matches first while searching: name, then model code, then category; the curated order otherwise
+    const score = c => { const f = byId[c.dataset.id], nm = norm(f.name + ' ' + f.maker), ct = norm(f.cat);
+      return terms.reduce((s, t) => s + (nm.includes(t) ? 4 : 0) + (codes[f.id].some(x => x.startsWith(t.replace(/[^a-z0-9]/g, ''))) ? 3 : 0) + (ct.includes(t.replace(/s$/, '')) ? 2 : 0) + ((SYN[t] || []).some(x => x !== t && (nm.includes(x) || ct.includes(x))) ? 3 : 0), 0); };
+    const order = terms.length ? [...cards].sort((a, b) => score(b) - score(a) || cards.indexOf(a) - cards.indexOf(b)) : cards;
+    if (order.some((c, i) => grid.children[i] !== c)) order.forEach(c => grid.append(c));
     count.textContent = n === data.families.length ? `${n} families` : `${n} of ${data.families.length} ${data.families.length === 1 ? 'family' : 'families'}`;
     if (!n) count.textContent += '. Try fewer filters, or ask Cal: support@omcal.com';
     const p = new URLSearchParams();

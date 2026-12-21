@@ -120,8 +120,8 @@ def picker(current, by, esc):
     optsm = ''.join(f'<option value="../{mk}/index.html"{" selected" if mk == current else ""}>{esc(nm)}{"" if mk == current else f" ({k})"}</option>'
                     for mk, nm, k in MAKER_LIST)
     opts3d = ''.join(f'<option value="../../../catalogue/index.html{"" if k == "chairs" else "?category=" + k}">{esc(t)}</option>' for k, t in CATALOGUE_3D)
-    return (f'<label class="sc-pick"><span class="sc-pick-l">Catalogue</span><select data-sc-pick aria-label="Choose a product catalogue">'
-            f'<optgroup label="Product sections">{opts}</optgroup><optgroup label="Manufacturers">{optsm}</optgroup><optgroup label="OM Seating 3D catalogue">{opts3d}</optgroup></select></label>')
+    return (f'<label class="sc-pick"><span class="sc-pick-l">Catalog</span><select data-sc-pick aria-label="Choose a product catalog">'
+            f'<optgroup label="Product sections">{opts}</optgroup><optgroup label="Manufacturers">{optsm}</optgroup><optgroup label="OM Seating 3D Studio">{opts3d}</optgroup></select></label>')
 
 
 def cat_label(c):
@@ -171,21 +171,21 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset, mak
                      + (f'<nav class="sc-cats" aria-label="Jump to a category">{pills}</nav>' if pills else '') + '</div>')
         backdrop = f'<div class="sc-backdrop" aria-hidden="true" style="--ch:{max(6, len(maker["name"]))}">{esc(maker["name"])}</div>'
         kicker = esc(first['cat'])
-        pre = f'{esc(maker["name"])} catalogue: '
+        pre = f'{esc(maker["name"])} catalog: '
         count = f'1 / {n}'
         src_link = (f'<a class="textlink sc-src" data-sc-src href="{esc(first["src"])}" rel="noopener" target="_blank">{esc(maker["name"])} product page ↗</a>'
                     if first['src'] else '')
-        extra3d = ('<a class="textlink sc-src" href="../../../catalogue/index.html">Open the OM Seating 3D catalogue →</a>' if slug == 'om-seating' else '')
+        extra3d = ('<a class="textlink sc-src" href="../../../catalogue/index.html">Open the OM Seating 3D Studio →</a>' if slug == 'om-seating' else '')
     else:
         bar_right = backdrop = src_link = extra3d = ''
         kicker = f"{esc(first['maker'])} · {esc(cat_label(first['cat']))}"
         pre = f'{esc(title)}: '
         count = f'1 of {n}'
     js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    desc = (f'{title} catalogue: {n} product families Cal Ergonomics represents in Northern California. {blurb}' if maker else
+    desc = (f'{title} catalog: {n} product families Cal Ergonomics represents in Northern California. {blurb}' if maker else
             f'{title} Cal Ergonomics represents: {n} product families from {len({f["maker"] for f in items})} manufacturers. {blurb}')
-    return head(f'{title} catalogue · Cal Ergonomics', desc, 3) + f'''  <main id="main" class="sc{" sc-m" if maker else ""}">
-    <section class="sc-journey" style="--n:{n}" aria-label="{esc(title)} catalogue" data-sc{" data-mode=\"maker\"" if maker else ""}>
+    return head(f'{title} catalog · Cal Ergonomics', desc, 3) + f'''  <main id="main" class="sc{" sc-m" if maker else ""}">
+    <section class="sc-journey" style="--n:{n}" aria-label="{esc(title)} catalog" data-sc{" data-mode=\"maker\"" if maker else ""}>
       <div class="sc-stage">
         <div class="sc-bar">{picker(slug, by, esc)}{bar_right}<a class="sc-grid-link" href="#all"><span aria-hidden="true">▦</span> View grid</a></div>
         <div class="sc-exhibit">
@@ -197,7 +197,7 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset, mak
             <ul class="sc-facts" data-sc-facts>{''.join(f'<li>{esc(x)}</li>' for x in first['facts'])}</ul>
             <div class="sc-actions">
               <a class="btn" data-sc-link href="../../{first['id']}/index.html">View product <span aria-hidden="true">→</span></a>
-              <button class="btn ghost" type="button" data-sc-add="{first['id']}">Save to board</button>
+              <button class="btn ghost" type="button" data-sc-add="{first['id']}">Save to project board</button>
             </div>{f'<p class="sc-links">{src_link}{extra3d}</p>' if src_link or extra3d else ''}
           </div>
         </div>
@@ -214,12 +214,12 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset, mak
       <div class="sc-intro">
         <h2>Need help choosing?</h2>
         <p>Cal Ergonomics represents these lines in Northern California. See many of them in our Cupertino showroom.</p>
-        <p><a class="btn" href="https://cal-ergonomics.com/start-a-project/">Request quote</a> <a class="btn ghost" href="../../../showroom/index.html">Visit the showroom</a></p>
+        <p><a class="btn" href="https://cal-ergonomics.com/start-a-project/">Request a quote</a> <a class="btn ghost" href="../../../showroom/index.html">Visit the showroom</a></p>
       </div>
       <h2 class="sc-all-title" id="all">All {n} {esc(title if maker else title.lower())} families</h2>
       <ul class="sc-cards">{''.join(cards)}</ul>
-      <h2 class="sc-all-title">Other catalogues</h2>
-      <ul class="sc-others">{others}<li><a href="../../../catalogue/index.html">OM Seating 3D catalogue</a></li><li><a href="../../index.html">Full product library</a></li></ul>{f'<p class="sc-mk-more"><a class="textlink" href="../../../manufacturers/{slug}/index.html">About {esc(title)} at Cal Ergonomics →</a></p>' if maker else ''}
+      <h2 class="sc-all-title">Other catalogs</h2>
+      <ul class="sc-others">{others}<li><a href="../../../catalogue/index.html">OM Seating 3D Studio</a></li><li><a href="../../index.html">Full product library</a></li></ul>{f'<p class="sc-mk-more"><a class="textlink" href="../../../manufacturers/{slug}/index.html">About {esc(title)} at Cal Ergonomics →</a></p>' if maker else ''}
     </section>
   </main>
 ''' + foot(3, '<script src="../../sections.js?v=8" defer></script>')
@@ -239,8 +239,8 @@ def index_page(by, media_list, head, foot, esc, srcset, mk_by=None):
         img = (f'<img src="../{m["src"]}"{srcset(m, "../", "(max-width:700px) 44vw, 22vw")} width="{m["w"]}" height="{m["h"]}" alt="" loading="lazy" decoding="async" class="{m["kind"]}">' if m else '')
         rows.append(f'<li><a href="{s}/index.html"><span class="sc-ix-img">{img}</span><span class="sc-ix-name">{esc(t)}</span>'
                     f'<span class="sc-ix-n">{len(by[s])} families</span></a></li>')
-    return head('Product catalogues · Cal Ergonomics', 'Scroll catalogues for every product section and each of the 14 manufacturers Cal Ergonomics represents.', 2) + f'''  <main id="main" class="lib sc-ix">
-    <div class="lib-head"><h1>Catalogues</h1><a class="view-link" href="../index.html">View all products <span aria-hidden="true">→</span></a></div>
+    return head('Catalogs · Cal Ergonomics', 'Scroll catalogs for every product section and each of the 14 manufacturers Cal Ergonomics represents.', 2) + f'''  <main id="main" class="lib sc-ix">
+    <div class="lib-head"><h1>Catalogs</h1><a class="view-link" href="../index.html">View all products <span aria-hidden="true">→</span></a></div>
     <h2 class="sc-ix-h">By product type</h2>
     <ul class="sc-ix-grid">{''.join(rows)}</ul>
     <h2 class="sc-ix-h" id="manufacturers">By manufacturer</h2>
