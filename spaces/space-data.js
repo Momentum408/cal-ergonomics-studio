@@ -223,7 +223,7 @@ const spaces = {
     image:'../assets/education-room.webp?v=3', occupied:'../assets/education-room-people.webp?v=3', width:1920, height:1072,
     alt:'A full-width sunlit classroom with a mobile whiteboard, rows of mobile training tables and sage rocking chairs, a bookshelf, cart, acoustic wall panels, stacked chairs, folded nesting tables, a curved sage and rust lounge, swivel chairs and wood study tables by the windows.',
     film:{
-      video:'../assets/education-film.mp4?v=2',
+      video:'../assets/education-film.mp4?v=3',
       // Phone portrait: its own 9:16 Kling fly-through (15 s take + 13 s continuation).
       phoneVideo:'../assets/education-film-phone.mp4?v=p1', phonePoster:'../assets/education-film-phone.webp?v=p1', poster:'../assets/education-room.webp?v=3', focusX:.5,
       focus:[[0,.4],[.15,.35],[.3,.5],[.45,.55],[.55,.45],[.62,.4],[.72,.38],[.8,.4],[.86,.32],[.92,.72],[1,.5]],
@@ -346,8 +346,8 @@ const spaces = {
     alt:'A sunlit hotel lobby lounge with a curved sage modular sofa with a coral stripe, rust and coral ottomans, oak drum tables, sage lounge chairs, café tables with sage stacking chairs by tall windows, a meeting nook with black mesh chairs, teal guest chairs, a sweeping run of colourful felt ceiling baffles and felt wall panels.',
     film:{
       // Kling 4.5 first-frame-only fly-through (15 s take + 13 s continuation), camera-only.
-      video:'../assets/publicspaces-film.mp4?v=1',
-      phoneVideo:'../assets/publicspaces-film-phone.mp4?v=1', phonePoster:'../assets/publicspaces-film-phone.webp?v=1', poster:'../assets/publicspaces-room.webp?v=1', focusX:0.5,
+      video:'../assets/publicspaces-film.mp4?v=2',
+      phoneVideo:'../assets/publicspaces-film-phone.mp4?v=2', phonePoster:'../assets/publicspaces-film-phone.webp?v=2', poster:'../assets/publicspaces-room.webp?v=1', focusX:0.5,
       focus:[[0,0.5],[1,0.5]],
       scroll:860,
       beats:[
