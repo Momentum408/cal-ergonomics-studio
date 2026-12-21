@@ -268,3 +268,12 @@ root.addEventListener('click', event => {
     history.replaceState({...history.state, officeReveal:revealed, officeView:viewSelect.value}, '');
   }
 }, true);
+// A plain click on a piece opens its product drawer (options, Application,
+// Consider when, add to board, selection schedule) instead of leaving the page.
+root.addEventListener('click', event => {
+  const link = event.target.closest('a.furniture[data-item]');
+  if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !window.calOpenDrawer) return;
+  if (!window.calSpaces?.corporate?.groups.some(group => group.id === link.dataset.item)) return;
+  event.preventDefault();
+  window.calOpenDrawer('corporate', link.dataset.item, link);
+});

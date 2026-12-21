@@ -296,10 +296,10 @@
   });
 
   // Product drawer.
-  let opener = null;
+  let opener = null, dSpace = null, dSlug = '';
   function card(id, spot) {
     const p = products[id];
-    const inBoard = window.calBoard && window.calBoard.has(id, slug);
+    const inBoard = window.calBoard && window.calBoard.has(id, dSlug);
     return `<article class="sr-card">
       <div class="sr-card-photo" ${p.cutout ? 'data-cutout' : ''}><img src="${asset(p.img)}" alt="${esc(p.name)} by ${esc(p.maker)}" loading="lazy"></div>
       <div class="sr-card-body"><p>${esc(p.maker)} · ${esc(p.kind)}</p><h4>${esc(p.name)}</h4>${p.use ? `<dl class="sr-facts"><div><dt>Application</dt><dd>${esc(p.use)}</dd></div><div><dt>Consider when</dt><dd>${esc(p.when)}</dd></div></dl>` : `<p class="sr-card-text">${esc(p.text)}</p>`}
@@ -307,19 +307,21 @@
       ${p.cat ? `<a href="${site(p.cat)}">Configure in 3D →</a>` : ''}<a class="sr-maker-link" href="${p.url}" target="_blank" rel="noopener">Manufacturer details ↗</a></div></div>
     </article>`;
   }
-  function open(id, from) {
-    const spot = space.groups.find(item => item.id === id);
+  function open(id, from, key) {
+    dSpace = key ? window.calSpaces[key] : space; dSlug = key || slug;
+    const space_ = dSpace;
+    const spot = space_.groups.find(item => item.id === id);
     if (!spot) return;
     opener = from;
     const makers = [...new Set(spot.products.map(pid => products[pid].maker))];
-    const others = space.groups.filter(item => item.zone === spot.zone && item.id !== spot.id);
+    const others = space_.groups.filter(item => item.zone === spot.zone && item.id !== spot.id);
     drawer.innerHTML = `
-      <div class="sr-drawer-head"><div><p>${esc(space.name)} · ${esc(spot.zone)}</p><h3 id="sr-drawer-title">${esc(spot.label)}</h3><p class="sr-drawer-maker">${esc(makers.join(' · '))} · ${spot.products.length > 1 ? `${spot.products.length} options to compare` : '1 product'}${spot.related ? ` · ${spot.related.products.length} related` : ''}</p></div><button type="button" class="sr-drawer-close">Close</button></div>
-      <p class="sr-drawer-note">${esc(space.drawerNote || 'Confirm configuration, finishes, warranty and lead time for your selection with your Cal Ergonomics rep.')}</p>
+      <div class="sr-drawer-head"><div><p>${esc(space_.name)} · ${esc(spot.zone)}</p><h3 id="sr-drawer-title">${esc(spot.label)}</h3><p class="sr-drawer-maker">${esc(makers.join(' · '))} · ${spot.products.length > 1 ? `${spot.products.length} options to compare` : '1 product'}${spot.related ? ` · ${spot.related.products.length} related` : ''}</p></div><button type="button" class="sr-drawer-close">Close</button></div>
+      <p class="sr-drawer-note">${esc(space_.drawerNote || 'Confirm configuration, finishes, warranty and lead time for your selection with your Cal Ergonomics rep.')}</p>
       <div class="sr-cards">${spot.products.map(pid => card(pid, spot)).join('')}</div>
       ${spot.related ? `<div class="sr-related"><p>${esc(spot.related.title)}</p><div class="sr-cards">${spot.related.products.map(pid => card(pid, spot)).join('')}</div></div>` : ''}
       ${others.length ? `<div class="sr-drawer-more"><p>Also in ${esc(spot.zone)}</p>${others.map(o => `<button type="button" data-open="${o.id}">${esc(o.label)} · ${esc(o.maker)}</button>`).join('')}</div>` : ''}
-      <div class="sr-drawer-foot"><a href="${asset(`spec.html?space=${slug}`)}" aria-label="${esc(space.name)} selection schedule"><span class="sr-long">${esc(space.name)} </span>Selection schedule</a><a class="sr-drawer-cta" href="https://cal-ergonomics.com/start-a-project/" aria-label="Request pricing and specification help">Request pricing<span class="sr-long"> &amp; spec help</span> ↗</a></div>`;
+      <div class="sr-drawer-foot"><a href="${asset(`spec.html?space=${dSlug}`)}" aria-label="${esc(space_.name)} selection schedule"><span class="sr-long">${esc(space_.name)} </span>Selection schedule</a><a class="sr-drawer-cta" href="https://cal-ergonomics.com/start-a-project/" aria-label="Request pricing and specification help">Request pricing<span class="sr-long"> &amp; spec help</span> ↗</a></div>`;
     if (!drawer.open) drawer.showModal();
     drawer.querySelector('.sr-drawer-close').focus();
   }
@@ -327,13 +329,15 @@
     if (event.target === drawer || event.target.closest('.sr-drawer-close')) return drawer.close();
     const add = event.target.closest('.sr-add');
     if (add && window.calBoard) {
-      window.calBoard.add(add.dataset.product, slug, add.dataset.zone);
+      window.calBoard.add(add.dataset.product, dSlug, add.dataset.zone);
       add.toggleAttribute('data-added', true);
       add.textContent = 'Added ✓ (add another)';
     }
     const next = event.target.closest('[data-open]');
-    if (next) open(next.dataset.open, opener);
+    if (next) open(next.dataset.open, opener, dSlug);
   });
+  // Other rooms on the page (the Corporate office) open the same drawer.
+  window.calOpenDrawer = (key, id, from) => open(id, from, key);
   drawer.addEventListener('close', () => { if (opener && opener.focus) opener.focus({preventScroll: true}); });
 
   if (chapter) chapter.addEventListener('spacechange', build);

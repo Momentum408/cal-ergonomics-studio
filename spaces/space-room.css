@@ -210,7 +210,7 @@
   .sr-long{display:none}
   /* The floating board steps aside where the catalogue and tools are on screen;
      the Project board tool card is right there instead. */
-  body[data-board-dock] .board-fab{opacity:0;pointer-events:none;transform:translateY(1rem);transition:opacity .2s,transform .2s}
+  body[data-board-dock] .board-fab,body[data-board-film] .board-fab{opacity:0;pointer-events:none;transform:translateY(1rem);transition:opacity .2s,transform .2s}
 }
 .board-fab{transition:opacity .2s,transform .2s}
 @media(max-width:700px){
