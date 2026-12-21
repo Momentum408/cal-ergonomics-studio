@@ -957,3 +957,11 @@ main.lib,main.sc-ix{padding-bottom:2.5rem!important}
   .pp-hero-media{order:0;width:100%;max-width:640px;align-self:center}
   .pp-hero-text>*{order:1}
 }
+.card-match{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;margin-top:.2rem;font-size:.88rem;color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
+.card-match b{font-weight:700;letter-spacing:.02em}
+.rs-quick{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .9rem}
+.rs-quick button{font:inherit;font-size:.92rem;min-height:44px;padding:.4rem .95rem;border:1px solid rgba(25,57,45,.3);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.rs-quick button span{color:#45574c;margin-left:.2rem}
+.rs-quick button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rs-quick button[aria-pressed=true] span{color:#e4e9e2}
+@media (max-width:520px){.rs-filters{grid-template-columns:1fr}.rs-quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-1rem;padding-inline:1rem}.rs-quick button{flex:none}}

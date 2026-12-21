@@ -80,6 +80,17 @@
       c.hidden = !ok;
       if (ok) n++;
     });
+    // a search that names a model code shows that model on the card and links straight to it
+    cards.forEach(c => {
+      let tag = c.querySelector('.card-match');
+      const f = byId[c.dataset.id];
+      const hitModel = c.hidden ? null : terms.map(t => t.replace(/[^a-z0-9]/g, '')).filter(t => t.length >= 3 && /\d/.test(t))
+        .map(t => f.modelNames.find(m => norm(m).replace(/[^a-z0-9]/g, '') === t)).find(Boolean);
+      if (!hitModel) { if (tag) tag.remove(); return; }
+      if (!tag) { tag = document.createElement('a'); tag.className = 'card-match'; c.append(tag); }
+      tag.href = `${f.id}/index.html?m=${encodeURIComponent(hitModel)}`;
+      tag.innerHTML = `Exact model <b>${hitModel.replace(/[&<>]/g, '')}</b> <span aria-hidden="true">→</span><span class="vh"> in ${f.name.replace(/[&<>]/g, '')}</span>`;
+    });
     // best matches first while searching: name, then model code, then category; the curated order otherwise
     const score = c => { const f = byId[c.dataset.id], nm = norm(f.name + ' ' + f.maker), ct = norm(f.cat);
       return terms.reduce((s, t) => s + (nm.includes(t) ? 4 : 0) + (codes[f.id].some(x => x.startsWith(t.replace(/[^a-z0-9]/g, ''))) ? 3 : 0) + (ct.includes(t.replace(/s$/, '')) ? 2 : 0) + ((SYN[t] || []).some(x => x !== t && (nm.includes(x) || ct.includes(x))) ? 3 : 0), 0); };

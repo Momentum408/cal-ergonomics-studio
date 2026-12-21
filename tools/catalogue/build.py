@@ -1482,7 +1482,7 @@ def library_page(fams):
     <div class="compare-bar" data-compare hidden><p><strong data-compare-n>0</strong> selected to compare</p><button class="btn" type="button" data-compare-open>Compare</button><button class="textlink" type="button" data-compare-clear>Clear</button></div>
     <dialog class="compare-dialog" aria-labelledby="cmp-title"><div class="dialog-title"><h2 id="cmp-title">Compare</h2><button class="close" type="button" data-compare-close>Close</button></div><div data-compare-body></div></dialog>
   </main>
-''' + foot(1, '  <script src="library.js?v=5" defer></script>\n')
+''' + foot(1, '  <script src="library.js?v=6" defer></script>\n')
 
 
 MAKER_SHORT = {
@@ -1496,6 +1496,7 @@ MAKER_SHORT = {
 }
 
 
+RES_PLURAL = {'Spec sheet': 'Spec sheets', 'Price list': 'Price lists', 'Acoustic test': 'Acoustic tests'}
 RES_ORDER = ['CAD', 'Revit', 'Spec sheet', 'Price list', 'Materials', 'Acoustic test', 'Assembly', 'Warranty', 'Sustainability', 'Brochure', 'Document']
 
 
@@ -1561,6 +1562,7 @@ def resources_page(fams):
     return head('Resources · Cal Ergonomics', f'CAD, Revit, spec sheets, price lists and material files for {n_fam} product families Cal Ergonomics represents, linked to each manufacturer\'s own source.', 1) + f'''  <main id="main" class="lib rs">
     <div class="lib-head"><div><h1>Resources</h1><p class="lib-meta">{len(rows)} files for {n_fam} of {len(fams)} product families, linked to each manufacturer’s official source.</p></div>
       <a class="btn ghost" href="mailto:support@omcal.com?subject=CAD%20%2F%20spec%20request">Request files from a rep</a></div>
+    <nav class="rs-quick" aria-label="File types">{''.join(f'<button type="button" data-rs-type="{esc(t)}" aria-pressed="false">{esc(RES_PLURAL.get(t, t))} <span>{types[t]}</span></button>' for t in RES_ORDER if t in types and t not in ('Document', 'Brochure'))}</nav>
     <form class="rs-filters" data-rs role="search" aria-label="Filter resources">
       <label class="rs-q"><span class="vh">Search resources</span><input type="search" name="q" placeholder="Search by product, maker or file" autocomplete="off"></label>
       <label><span>File type</span><select name="t"><option value="">All types</option>{t_opts}</select></label>
@@ -1591,7 +1593,10 @@ def resources_page(fams):
     const u = new URLSearchParams(); for (const [k, v] of fd) if (v) u.set(k, v);
     history.replaceState(null, '', location.pathname + (u.size ? '?' + u : ''));
   }
-  form.addEventListener('input', apply); form.addEventListener('submit', e => e.preventDefault()); apply();
+  const quick = [...document.querySelectorAll('[data-rs-type]')];
+  const paint = () => quick.forEach(b => b.setAttribute('aria-pressed', String(form.elements.t.value === b.dataset.rsType)));
+  quick.forEach(b => b.addEventListener('click', () => { form.elements.t.value = form.elements.t.value === b.dataset.rsType ? '' : b.dataset.rsType; apply(); paint(); }));
+  form.addEventListener('input', () => { apply(); paint(); }); form.addEventListener('submit', e => e.preventDefault()); apply(); paint();
 })();
   </script>
 ''')
