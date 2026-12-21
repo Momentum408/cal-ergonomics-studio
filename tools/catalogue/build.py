@@ -1070,8 +1070,8 @@ def family_page(f, fams):
   </main>
   <div class="sticky-buy{' has-cfg' if om else ''}" data-sticky hidden>
     <div><p>{esc(f["maker"])} · {esc(f["name"])}</p><strong data-sticky-model>{esc(first_model_label(f) or f["name"])}</strong></div>
-    {'<a class="btn sticky-cfg" href="#builder">Configure</a>' if om else ''}<button class="btn{' ghost' if om else ''}" type="button" data-add="{esc(f["id"])}">Save<span class="lg"> to board</span></button>
-    <a class="btn ghost" href="mailto:support@omcal.com?subject={esc('Quote request: ' + f['maker'] + ' ' + f['name'])}" data-quote><span class="lg">Request q</span><span class="sm">Q</span>uote</a>
+    {'<a class="btn sticky-cfg" href="#builder">Configure</a>' if om else ''}<button class="btn{' ghost' if om else ''}" type="button" data-add="{esc(f["id"])}"><span class="lg">Save to board</span><span class="sm">Save</span></button>
+    <a class="btn ghost" href="mailto:support@omcal.com?subject={esc('Quote request: ' + f['maker'] + ' ' + f['name'])}" data-quote><span class="lg">Request quote</span><span class="sm">Quote</span></a>
   </div>
   <dialog class="dimsbox" data-dims-dialog aria-labelledby="dims-title">
     <div class="lb-top"><p id="dims-title" data-dims-title>Dimensions</p><button type="button" class="lb-zoom" data-print-dims>Print</button><button type="button" class="lb-close" data-dims-close>Close</button></div>
