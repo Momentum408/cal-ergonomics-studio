@@ -1179,3 +1179,17 @@ article > a + .sp-browse{margin-left:1.4rem}
 .mk-card .mk-media{background:#fff!important;border-radius:.6rem;box-shadow:0 4px 12px color-mix(in srgb,var(--mk,#19392d) 14%,transparent)}
 .mk-card .card-meta{color:color-mix(in srgb,var(--mk,#19392d) 55%,#000)!important;font-weight:600}
 @media (max-width:700px){.mk-card .mk-plate{height:3.8rem}.mk-card .mk-logo{max-height:2.2rem!important;max-width:60%!important}}
+/* Product Library grouped by genre (section) and type (Artur 2026-12-21) */
+.lib-genres{display:flex;flex-wrap:wrap;gap:.45rem;margin:.2rem 0 1.2rem}
+.lib-genres a{display:inline-flex;align-items:center;gap:.35rem;min-height:2.5rem;padding:.4rem .9rem;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:500;transition:border-color .2s,background .2s}
+.lib-genres a span{color:var(--muted,#4c5d52);font-size:.8rem}
+.lib-genres a:hover,.lib-genres a:focus-visible{border-color:var(--ink);background:#f4f3ee}
+.lib-grid .grp{grid-column:1/-1;list-style:none;display:flex;align-items:baseline;gap:.8rem;scroll-margin-top:5.5rem}
+.lib-grid .grp-g{margin:1.6rem 0 0;padding-top:1.1rem;border-top:2px solid var(--ink)}
+.lib-grid .grp-g:first-child{margin-top:0}
+.lib-grid .grp-g h2{font:400 clamp(1.9rem,3vw,2.6rem)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:0}
+.lib-grid .grp-g span{font-size:.85rem;color:var(--muted,#4c5d52)}
+.lib-grid .grp-t{margin:.6rem 0 -.2rem}
+.lib-grid .grp-t h3{font:600 .8rem/1.2 "Manrope",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:0;color:#3f5247}
+.lib-grid .grp-t span{font-size:.8rem;color:var(--muted,#4c5d52)}
+@media (max-width:700px){.lib-genres{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--pad,1rem));padding-inline:var(--pad,1rem)}.lib-genres::-webkit-scrollbar{display:none}.lib-genres a{flex:none}}

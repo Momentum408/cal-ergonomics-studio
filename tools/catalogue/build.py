@@ -1636,6 +1636,13 @@ def library_page(fams):
     mixed += later
     cards = ''.join(card(f, '', 'h2') for f in mixed)
     total_models = sum(len(f['models']) for f in fams)
+    import sections as _sec
+    present = {f['cat'] for f in fams}
+    genres = [(sl, nm, [c for c in cats if c in present]) for sl, nm, _d, cats in _sec.SECTIONS]
+    genres = [g for g in genres if g[2]]
+    gcount = {sl: sum(1 for f in fams if f['cat'] in cats) for sl, _n, cats in genres}
+    gchips = ''.join(f'<a href="#g-{sl}" data-gchip="{sl}">{esc(nm)} <span>{gcount[sl]}</span></a>' for sl, nm, _c in genres)
+    gjson = json.dumps([[sl, nm, cats] for sl, nm, cats in genres])
     return head('Products · Cal Ergonomics', f'Every product family Cal Ergonomics represents: {len(fams)} families and {total_models} models from 14 manufacturers, with specs, CAD and pricing sources.', 1) + f'''  <main id="main" class="lib">
     <section class="lib-head" aria-labelledby="lib-title">
       <h1 id="lib-title">Products</h1>
@@ -1652,12 +1659,14 @@ def library_page(fams):
       </div></details>
       <button class="textlink f-clear" type="reset" hidden>Clear filters</button>
     </form>
-    <div class="lib-bar"><p class="count" aria-live="polite" data-count>{len(fams)} families</p><div class="lib-tools"><button type="button" class="cmp-toggle" data-cmp-mode aria-pressed="false">Compare</button><label class="sort"><span class="vh">Sort products</span><select data-sort><option value="">Featured</option><option value="az">A–Z</option><option value="maker">Manufacturer</option></select></label></div></div>
+    <div class="lib-bar"><p class="count" aria-live="polite" data-count>{len(fams)} families</p><div class="lib-tools"><button type="button" class="cmp-toggle" data-cmp-mode aria-pressed="false">Compare</button><label class="sort"><span class="vh">Sort products</span><select data-sort><option value="">By type</option><option value="featured">Featured</option><option value="az">A–Z</option><option value="maker">Manufacturer</option></select></label></div></div>
+    <nav class="lib-genres" aria-label="Jump to a product type" data-genres>{gchips}</nav>
+    <script>window.calGenres={gjson};</script>
     <ul class="grid lib-grid" data-grid>{cards}</ul>
     <div class="compare-bar" data-compare hidden><p><strong data-compare-n>0</strong> selected to compare</p><button class="btn" type="button" data-compare-open>Compare</button><button class="textlink" type="button" data-compare-clear>Clear</button></div>
     <dialog class="compare-dialog" aria-labelledby="cmp-title"><div class="dialog-title"><h2 id="cmp-title">Compare</h2><button class="close" type="button" data-compare-close>Close</button></div><div data-compare-body></div></dialog>
   </main>
-''' + foot(1, '  <script src="library.js?v=8" defer></script>\n')
+''' + foot(1, '  <script src="library.js?v=9" defer></script>\n')
 
 
 MAKER_SHORT = {

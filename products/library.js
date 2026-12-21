@@ -6,6 +6,43 @@
   if (!data || !form || !grid) return;
   const byId = Object.fromEntries(data.families.map(f => [f.id, f]));
   const cards = [...grid.querySelectorAll('.card')];
+  const featured = cards.slice();
+  // Group by genre (section) then type; the curated order stays available as "Featured".
+  const genres = window.calGenres || [];
+  const gOf = {}, tIdx = {};
+  genres.forEach(([sl, nm, cats], gi) => cats.forEach((c, ti) => { gOf[c] = gi; tIdx[c] = ti; }));
+  const gKey = c => { const t = c.dataset.cat; return [gOf[t] ?? 99, tIdx[t] ?? 99]; };
+  cards.sort((a, b) => { const x = gKey(a), y = gKey(b); return x[0] - y[0] || x[1] - y[1] || featured.indexOf(a) - featured.indexOf(b); });
+  cards.forEach(c => grid.append(c));
+  function regroup() {
+    grid.querySelectorAll('.grp').forEach(h => h.remove());
+    const mode = document.querySelector('[data-sort]')?.value || '';
+    const searching = (new FormData(form).get('q') || '').trim();
+    grid.classList.toggle('grouped', !mode && !searching);
+    const chips = document.querySelectorAll('[data-gchip]');
+    const seenG = new Set();
+    if (mode || searching) { chips.forEach(a => a.hidden = false); return; }
+    let lastG = -1, lastT = null;
+    const counts = {};
+    [...grid.querySelectorAll('.card')].forEach(c => { if (!c.hidden) { const t = c.dataset.cat; counts[t] = (counts[t] || 0) + 1; } });
+    [...grid.querySelectorAll('.card')].forEach(c => {
+      if (c.hidden) return;
+      const t = c.dataset.cat, g = gOf[t] ?? 99;
+      if (g !== lastG) {
+        const [sl, nm, cats] = genres[g] || ['other', 'Other', []];
+        const n = cats.reduce((s, x) => s + (counts[x] || 0), 0);
+        const h = document.createElement('li'); h.className = 'grp grp-g'; h.id = 'g-' + sl; h.setAttribute('role', 'presentation');
+        h.innerHTML = `<h2>${nm}</h2><span>${n} ${n === 1 ? 'family' : 'families'}</span>`;
+        c.before(h); lastG = g; lastT = null; seenG.add(sl);
+      }
+      if (t !== lastT && (genres[g]?.[2].length || 0) > 1) {
+        const h = document.createElement('li'); h.className = 'grp grp-t'; h.setAttribute('role', 'presentation');
+        h.innerHTML = `<h3>${t}</h3><span>${counts[t]}</span>`; c.before(h);
+      }
+      lastT = t;
+    });
+    chips.forEach(a => a.hidden = !seenG.has(a.dataset.gchip));
+  }
   const count = document.querySelector('[data-count]');
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const hay = Object.fromEntries(data.families.map(f => [f.id, norm([f.name, f.maker, f.cat, f.need, f.choose, f.summary, f.modelNames.join(' '), f.spaces.join(' ')].join(' '))]));
@@ -131,6 +168,7 @@
     for (const [k, v] of fd) if (v && v !== 'on') p.set(k, v); else if (v === 'on') p.set(k, '1');
     const url = location.pathname + (p.size ? '?' + p : '');
     if (push) history.replaceState(null, '', url);
+    regroup();
   }
   // filters: open on desktop, a collapsible sheet on phones; count active filters; Clear only when needed
   const fmore = form.querySelector('[data-fmore]'), fclear = form.querySelector('.f-clear'), fcount = form.querySelector('[data-fcount]');
@@ -158,8 +196,9 @@
   sortSel?.addEventListener('change', () => {
     const v = sortSel.value, by = f => byId[f.dataset.id];
     const list = v === 'az' ? cards.slice().sort((a, b) => by(a).name.localeCompare(by(b).name))
-      : v === 'maker' ? cards.slice().sort((a, b) => by(a).maker.localeCompare(by(b).maker) || by(a).name.localeCompare(by(b).name)) : orig;
+      : v === 'maker' ? cards.slice().sort((a, b) => by(a).maker.localeCompare(by(b).maker) || by(a).name.localeCompare(by(b).name)) : v === 'featured' ? featured : orig;
     list.forEach(c => grid.append(c));
+    regroup();
   });
   readUrl();
   apply(false);
