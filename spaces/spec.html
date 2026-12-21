@@ -7,7 +7,7 @@
   <title>Selection schedule · Cal Ergonomics</title>
   <link rel="stylesheet" href="../homepage.css">
   <link rel="stylesheet" href="spaces.css?v=mobile-gallery">
-  <link rel="stylesheet" href="space-room.css?v=c2r17">
+  <link rel="stylesheet" href="space-room.css?v=mr1">
   <style>
     .spec{max-width:86rem;margin:auto;padding:0 var(--pad) 4rem}
     .spec-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;margin:clamp(1.6rem,4vw,3rem) 0 1.2rem}
@@ -48,7 +48,7 @@
     .spec-only{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;color:#3f5546}
     body[data-board-dock] .board-fab{opacity:0;pointer-events:none;transform:translateY(1rem)}
     @media(max-width:700px){.spec{padding-bottom:5rem}.spec-schedule{display:block;overflow-x:auto}}
-    @page{size:letter landscape;margin:12mm 12mm 14mm;@bottom-left{content:"Cal Ergonomics · (408) 253-0985 · support@omcal.com";font:8pt "DM Sans",sans-serif;color:#5b705f}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt "DM Sans",sans-serif;color:#5b705f}}
+    @page{size:letter landscape;margin:12mm 12mm 14mm;@bottom-left{content:"Cal Ergonomics · (408) 253-0985 · support@omcal.com";font:8pt "Manrope",sans-serif;color:#5b705f}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt "Manrope",sans-serif;color:#5b705f}}
     @media print{
       .spaces-header,.spec-pick,.sr-card-actions,.board-fab,.board-toast,.spec-zone .sr-card-photo,.skip,.spec-status,#spec-zones{display:none!important}
       .spec-schedule{table-layout:fixed;width:100%}.spec-schedule col.c-ref{width:6%}.spec-schedule col.c-zone{width:13%}.spec-schedule col.c-item{width:12%}.spec-schedule col.c-maker{width:11.5%}.spec-schedule col.c-opt{width:22.5%}.spec-schedule col.c-sel{width:11%}.spec-schedule col.c-qty{width:5%}.spec-schedule col.c-note{width:19%}
@@ -153,7 +153,7 @@
     function pageStyle() {
       const project = (document.querySelector('#spec-project [name="project"]').value || '').replace(/["\\]/g, '');
       const title = `${spaces[slug].name.replace(/"/g, '')} selection schedule`;
-      document.getElementById('spec-page-style').textContent = `@page{@top-left{content:"${project ? project + ' · ' : ''}${title}";font:8pt "DM Sans",sans-serif;color:#5b705f}@top-right{content:"Preliminary · for planning";font:8pt "DM Sans",sans-serif;color:#5b705f}}`;
+      document.getElementById('spec-page-style').textContent = `@page{@top-left{content:"${project ? project + ' · ' : ''}${title}";font:8pt "Manrope",sans-serif;color:#5b705f}@top-right{content:"Preliminary · for planning";font:8pt "Manrope",sans-serif;color:#5b705f}}`;
     }
     function render() {
       const space = spaces[slug];

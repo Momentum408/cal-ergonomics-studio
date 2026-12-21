@@ -46,3 +46,5 @@
   .spaces-header nav::-webkit-scrollbar,.showroom-header nav::-webkit-scrollbar{display:none}
   .spaces-header nav a,.showroom-header nav a{flex:none;white-space:nowrap}
 }
+.lines-link{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.6rem;padding:.75rem 1.2rem;border:1px solid var(--ink,#19392d);border-radius:999px;text-decoration:none;color:inherit;font-weight:600}
+.lines-link:hover,.lines-link:focus-visible{background:var(--ink,#19392d);color:#fff}

@@ -421,7 +421,7 @@ def head(title, desc, depth, extra_css='', canonical=''):
   <meta name="description" content="{esc(desc)}">
   <title>{esc(title)}</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2319392d'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%23f8f7f1'%3EC%3C/text%3E%3C/svg%3E">
-  <link rel="preload" href="{up}assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{up}assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{up}assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{up}products/bundle.css?v={CSS_V}">{extra_css}
 </head>
@@ -1866,10 +1866,12 @@ def makers_page(fams):
         nm = sum(len(f['models']) for f in fs)
         th = next((f['hero'] for f in fs if f.get('hero')), None)
         im = img_tag(th, '', 'mk-img', '(max-width:700px) 40vw, 12rem', prefix='../products/') if th else ''
-        lis.append(f'<li class="mk-card"><a href="{mk}/index.html"><div class="mk-media">{im}</div><div><h2 class="line-name">{esc(m["name"])}</h2><p>{esc(MAKER_SHORT.get(mk, m["kind"]))}</p><p class="card-meta">{plural(len(fs), "family", "families")}</p></div></a></li>')
-    return head('Manufacturers · Cal Ergonomics', 'The 14 commercial furniture manufacturers Cal Ergonomics represents in Northern California and Nevada.', 1) + f'''  <main id="main">
+        lis.append(f'<li class="mk-card"><a href="{mk}/index.html"><img class="mk-logo" src="logos/{mk}.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="mk-media">{im}</div><div><h2 class="line-name">{esc(m["name"])}</h2><p>{esc(MAKER_SHORT.get(mk, m["kind"]))}</p><p class="card-meta">{plural(len(fs), "family", "families")}</p></div></a></li>')
+    return head('The lines we represent · Cal Ergonomics', 'The 14 commercial furniture manufacturers Cal Ergonomics represents in Northern California and Nevada.', 1) + f'''  <main id="main">
     <section class="firm" aria-labelledby="mk-title">
-      <h1 id="mk-title" class="h1-serif">Manufacturers <span class="count">(14)</span></h1>
+      <p class="eyebrow">14 manufacturers, one rep</p>
+      <h1 id="mk-title" class="h1-serif">The lines we <em>represent.</em></h1>
+      <p class="lede">Each line covers its own products, applications and design styles. Open one to see its families and specs.</p>
       <ul class="lines mk-grid">{''.join(lis)}</ul>
     </section>
   </main>
