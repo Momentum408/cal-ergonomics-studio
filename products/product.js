@@ -28,13 +28,33 @@
   });
   try { if (localStorage.getItem('cal-units') === 'cm') setUnit('cm'); } catch {}
 
+  // ---- quote requests carry the exact model (and builder spec) the visitor picked
+  const quoteBase = document.querySelector('[data-quote]')?.getAttribute('href') || '';
+  function setQuote(code, spec, qty) {
+    if (!quoteBase) return;
+    const subj = decodeURIComponent((quoteBase.match(/subject=([^&]*)/) || [, ''])[1]);
+    const label = [...(document.querySelector('[data-model-select]')?.options || [])].find(o => o.value === code)?.textContent || code || '';
+    const page = location.href.split('#')[0].split('?')[0] + (code ? '?m=' + encodeURIComponent(code) : '');
+    const body = ['Hello Cal Ergonomics,', '', 'Please send a quote for:', subj.replace(/^Quote request: /, '') + (label ? ` · model ${label}` : ''),
+      spec ? `Specification: ${spec}` : '', `Quantity: ${qty || 1}`, `Product page: ${page}`, '', 'Project / location:', 'Timeline:', '', 'Thank you'].filter((l, i, a) => l || a[i - 1] !== '').join('\n');
+    const href = `mailto:support@omcal.com?subject=${encodeURIComponent(subj + (code ? ' ' + code : ''))}&body=${encodeURIComponent(body)}`;
+    document.querySelectorAll('[data-quote]').forEach(a => a.setAttribute('href', href));
+  }
+  window.calSetQuote = setQuote;
+
   // ---- add to board (plain family or a named model)
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-add]');
     if (!b || !board()) return;
-    const model = b.dataset.model;
+    // the model picked on the page (select, chip or card) travels with the line, so OM5 and OM5-EX stay separate lines
+    const model = b.dataset.model || document.querySelector('[data-model-select]')?.value;
     if (model && board().addConfigured) {
-      board().addConfigured(b.dataset.add, '', '', 1, {spec: model, title: model, opts: [['Model', model]], at: window.calCatalog?.sourced, link: location.pathname});
+      const name = document.querySelector('#pp-title')?.textContent.trim() || '';
+      const label = [...(document.querySelector('[data-model-select]')?.options || [])].find(o => o.value === model)?.textContent || model;
+      const chip = [...document.querySelectorAll('[data-model-chip]')].find(x => x.dataset.modelChip === model);
+      const img = chip?.dataset.full ? new URL(chip.dataset.full, location.href).pathname : undefined;
+      board().addConfigured(b.dataset.add, '', '', 1, {spec: model, title: `${name} ${model}`.trim(), head: label, opts: [['Model', label]], unit: null, img,
+        pv: 'Model selected on the product page; your Cal rep confirms options and price', at: window.calCatalog?.sourced, link: location.href.split('#')[0].split('?')[0] + '?m=' + encodeURIComponent(model)});
     } else {
       board().add(b.dataset.add, '', model || '');
     }
@@ -121,7 +141,10 @@
     const t = thumbs.find(x => x.dataset.full === c.dataset.full);
     if (t) { setGroup(t.dataset.group); show(t); }
     const code = c.dataset.modelChip;
+    window.calMarkPick?.(code);
+    window.calTrack?.('model_select', {product_id: location.pathname.split('/').slice(-2, -1)[0], model: code});
     document.querySelectorAll('.hero-actions [data-add], .sticky-buy [data-add]').forEach(b => { b.dataset.model = code; });
+    setQuote(code);
     const sm = document.querySelector('[data-sticky-model]');
     const cn = document.querySelector('[data-cfg-name]');
     if (sm) { const o = [...(document.querySelector('[data-model-select]')?.options || [])].find(x => x.value === code); sm.textContent = 'Selected: ' + (o ? o.textContent : code); if (cn) cn.setAttribute('aria-label', 'Configure ' + sm.textContent.replace(/^Selected: /, '')); }
@@ -306,7 +329,20 @@
   const dataEl = document.getElementById('family-data');
   const host = document.querySelector('[data-builder]');
   if (!dataEl || !host) return;
-  (dataEl.dataset.src ? fetch(dataEl.dataset.src).then(r => r.json()) : Promise.resolve(JSON.parse(dataEl.textContent)))
+  // the builder's data (up to ~150 KB) loads after the page has painted, or at once when a visitor heads for it
+  const loadSpec = () => (dataEl.dataset.src ? fetch(dataEl.dataset.src).then(r => r.json()) : Promise.resolve(JSON.parse(dataEl.textContent)));
+  const want = new URLSearchParams(location.search).has('m') || location.hash === '#builder';
+  // nothing is fetched for the first screen: the builder data loads as the visitor nears it, or heads for it
+  const whenIdle = () => new Promise(res => {
+    if (want || !('IntersectionObserver' in window)) return res();
+    let done = false;
+    const go = () => { if (!done) { done = true; io.disconnect(); res(); } };
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) go(); }, {rootMargin: '1200px 0px'});
+    io.observe(host);
+    document.addEventListener('click', e => { if (e.target.closest('a[href="#builder"], [data-cfg-name], [data-pick]')) go(); });
+    addEventListener('hashchange', () => { if (location.hash === '#builder') go(); });
+  });
+  whenIdle().then(loadSpec)
     .then(builder, () => { host.innerHTML = '<p class="note">The spec builder could not load. Every model and option is listed above, and your Cal rep can build the spec with you.</p>'; });
   function builder(fam) {
   const KEY = 'cal-spec-' + fam.id;
@@ -343,6 +379,7 @@
     return out;
   }
   function render() {
+    queueMicrotask(() => window.calSetQuote?.(model.code, Object.keys(opts).length ? [model.code, ...Object.values(opts)].join(' · ') : '', qty));
     const hs = document.querySelector('[data-model-select]');
     if (hs && [...hs.options].some(o => o.value === model.code) && hs.value !== model.code) { hs.value = model.code; const c = [...document.querySelectorAll('[data-model-chip]')].find(x => x.dataset.modelChip === model.code); if (c) c.click(); }
     document.querySelectorAll('[data-pick]').forEach(b => { const c = b.closest('.model'); if (!c) return; const on = b.dataset.pick === model.code; c.classList.toggle('sel', on); on ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current'); b.textContent = on ? 'Configure' : 'Select & configure'; });
@@ -424,7 +461,8 @@
     if (e.target.closest('[data-bld-add]')) {
       if (!board()) return;
       if (board().addConfigured) {
-        board().addConfigured(fam.id, '', '', qty, {spec, title: `${fam.name} ${model.code}`, opts: [['Model', model.code], ...Object.entries(opts)],
+        const chip = [...document.querySelectorAll('[data-model-chip]')].find(x => x.dataset.modelChip === model.code);
+        board().addConfigured(fam.id, '', '', qty, {spec, title: `${fam.name} ${model.code}`, opts: [['Model', model.code], ...Object.entries(opts)], img: chip?.dataset.full ? new URL(chip.dataset.full, location.href).pathname : undefined,
           unit: null, pv: 'OM published options, ' + (window.calCatalog?.sourced || ''), at: window.calCatalog?.sourced, link: link()});
       } else {
         for (let i = 0; i < qty; i++) board().add(fam.id, '', spec);
@@ -498,6 +536,14 @@
     msg.textContent = q ? (hits ? `${hits} matching ${hits === 1 ? noun[0] : noun[1]}` : `No ${noun[1]} match`) : '';
   });
 })();
+// sticky bar "Change": back to the model selector, focused
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-sticky-change]')) return;
+  const sel = document.querySelector('[data-model-select]');
+  if (!sel) return;
+  sel.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+  sel.focus({preventScroll: true});
+});
 // sticky model label only once the hero selector has scrolled away
 (function () {
   const sel = document.querySelector('[data-model-select]'), sb = document.querySelector('.sticky-buy');
@@ -512,3 +558,120 @@ document.addEventListener('click', e => {
   const st = document.querySelector('[data-stage]');
   if (st) { st.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'}); st.setAttribute('tabindex', '-1'); st.focus({preventScroll: true}); }
 });
+
+// analytics hooks (no vendor): product views, file opens and the quote email handoff
+(function () {
+  const id = location.pathname.split('/').slice(-2, -1)[0];
+  window.calTrack?.('product_view', {product_id: id});
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    if (a.closest('#resources')) window.calTrack?.('resource_open', {product_id: id, host: a.hostname});
+    else if (a.matches('[data-quote]')) window.calTrack?.('quote_handoff', {product_id: id, source: 'product'});
+    else if (a.matches('[href="#builder"]')) window.calTrack?.('configurator_open', {product_id: id});
+  });
+})();
+
+// Compare specs: pick models, highlight differences, print a specification schedule or download CSV.
+// Desktop: one matrix with a checkbox per model. Phones: "N models selected · Edit" and a transposed table
+// (dimensions as rows, the picked models as columns) so the values are visible without sideways scrolling.
+(function () {
+  const box = document.querySelector('.cmp-specs'), table = box?.querySelector('.cmp-table');
+  if (!table) return;
+  const rows = [...table.tBodies[0].rows];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const cellText = c => [...c.childNodes].map(n => n.nodeType === 3 ? n.textContent : n.tagName === 'BR' ? ' / ' : n.classList?.contains('vh') ? '' : n.textContent).join('').replace(/\s+/g, ' ').trim();
+  const dimHead = [...table.tHead.rows[0].cells].slice(1).map(c => c.textContent.trim());
+  table.tHead.rows[0].insertAdjacentHTML('afterbegin', '<th scope="col"><span class="vh">Include</span></th>');
+  const nameOf = r => r.querySelector('th').textContent.trim();
+  rows.forEach(r => r.insertAdjacentHTML('afterbegin', `<td class="cmp-pick"><input type="checkbox" checked aria-label="Include ${esc(nameOf(r))}"></td>`));
+  const boxOf = r => r.cells[0].querySelector('input');
+  const bar = document.createElement('div');
+  bar.className = 'cmp-bar';
+  bar.innerHTML = `<p class="cmp-n" aria-live="polite"></p>
+    <button type="button" class="btn small ghost" data-cmp-diff aria-pressed="false">Highlight differences</button>
+    <button type="button" class="btn small ghost cmp-only" data-cmp-only aria-pressed="false">Selected only</button>
+    <button type="button" class="textlink" data-cmp-all>Select all</button><button type="button" class="textlink" data-cmp-none>Clear</button>`;
+  const wrap = table.closest('.cmp-wrap');
+  wrap.before(bar);
+  const mob = document.createElement('div');
+  mob.className = 'cmp-mobile';
+  mob.innerHTML = `<details class="cmp-edit"><summary></summary><ul>${rows.map((r, i) => `<li><label><input type="checkbox" data-cmp-i="${i}" checked> ${esc(nameOf(r))}</label></li>`).join('')}</ul></details><div class="cmp-t-wrap"></div>`;
+  wrap.after(mob);
+  const exp = document.createElement('p');
+  exp.className = 'cmp-exp';
+  exp.innerHTML = '<button type="button" class="btn small ghost" data-cmp-print>Print schedule</button><button type="button" class="btn small ghost" data-cmp-csv>Download CSV</button>';
+  mob.after(exp);
+  const picked = () => rows.filter(r => boxOf(r).checked);
+  const on = sel => bar.querySelector(sel).getAttribute('aria-pressed') === 'true';
+  function render() {
+    const ps = picked(), hl = on('[data-cmp-diff]'), only = on('[data-cmp-only]');
+    rows.forEach(r => { [...r.cells].forEach(c => { c.classList.remove('cmp-diff'); c.querySelector('.cmp-dmark')?.remove(); }); r.classList.toggle('cmp-on', ps.includes(r)); r.hidden = only && !ps.includes(r); });
+    mob.querySelectorAll('[data-cmp-i]').forEach(x => { x.checked = boxOf(rows[+x.dataset.cmpI]).checked; });
+    const n = `${ps.length} of ${rows.length} models selected`;
+    bar.querySelector('.cmp-n').textContent = n;
+    mob.querySelector('summary').textContent = `${ps.length} model${ps.length === 1 ? '' : 's'} selected · Edit`;
+    const diffCols = new Set();
+    for (let i = 2; i < rows[0].cells.length; i++) if (new Set(ps.map(r => cellText(r.cells[i]))).size > 1) diffCols.add(i);
+    if (hl) ps.forEach(r => diffCols.forEach(i => { r.cells[i].classList.add('cmp-diff'); r.cells[i].insertAdjacentHTML('beforeend', '<span class="vh cmp-dmark"> (differs)</span>'); }));
+    // transposed phone table: codes as columns, dimensions as rows
+    const code = r => nameOf(r).split(' — ')[0];
+    // groups of three models per table keep every value readable at 320-430 px
+    const cell = (r, k) => [...r.cells[k + 2].childNodes].filter(x => !x.classList?.contains('cmp-dmark')).map(x => x.nodeType === 3 ? esc(x.textContent) : x.outerHTML).join('');
+    const groups = []; for (let i = 0; i < ps.length; i += 3) groups.push(ps.slice(i, i + 3));
+    // highlight what differs inside each group of three; a row that differs only against another group gets a quiet marker
+    const inGroup = (g, k) => new Set(g.map(r => cellText(r.cells[k + 2]))).size > 1;
+    const scope = hl && ps.length > 1 ? `<p class="cmp-scope">${groups.length > 1 ? `Highlighted: values that differ within each group. <span class="cmp-else" aria-hidden="true"></span> Marked rows differ from models in another group.` : `Highlighted: values that differ across the ${ps.length} selected models.`}</p>` : '';
+    mob.querySelector('.cmp-t-wrap').innerHTML = ps.length ? scope + groups.map((g, gi) => `${groups.length > 1 ? `<p class="cmp-grp">Models ${gi * 3 + 1}–${gi * 3 + g.length} of ${ps.length}</p>` : ''}<table class="cmp-t"><caption class="vh">Selected models ${gi * 3 + 1} to ${gi * 3 + g.length} by dimension</caption><thead><tr><th scope="col"><span class="vh">Dimension</span></th>${g.map(r => `<th scope="col" title="${esc(nameOf(r))}">${esc(code(r))}</th>`).join('')}${'<td></td>'.repeat(3 - g.length)}</tr></thead><tbody>${
+      dimHead.map((d, k) => { const here = hl && inGroup(g, k), other = hl && !here && diffCols.has(k + 2);
+        return `<tr class="${here ? 'cmp-diff-row' : other ? 'cmp-else-row' : ''}"><th scope="row">${esc(d.replace(/\S+$/, ''))}<span class="cmp-lab">${esc((d.match(/\S+$/) || [''])[0])}${other ? '<span class="cmp-else" aria-hidden="true"></span>' : ''}</span>${here ? '<span class="vh"> (differs in this group)</span>' : other ? '<span class="vh"> (differs from another group)</span>' : ''}</th>${g.map(r => `<td>${cell(r, k)}</td>`).join('')}${'<td></td>'.repeat(3 - g.length)}</tr>`; }).join('')
+    }</tbody></table>`).join('') + `<p class="cmp-names">${ps.map(r => `<span><b>${esc(code(r))}</b> ${esc(nameOf(r).split(' — ')[1] || '')}</span>`).join('')}</p>` : '<p class="cmp-names">Pick at least one model.</p>';
+  }
+  table.addEventListener('change', render);
+  mob.addEventListener('change', e => { const x = e.target.closest('[data-cmp-i]'); if (x) { boxOf(rows[+x.dataset.cmpI]).checked = x.checked; render(); } });
+  document.addEventListener('click', e => { if (e.target.closest('[data-unit]')) setTimeout(render, 0); });
+  const data = () => [['Model', ...dimHead], ...picked().map(r => [...r.cells].slice(1).map(cellText))];
+  const fam = document.querySelector('h1')?.textContent.trim() || document.title;
+  const maker = ((document.querySelector('.sticky-buy p')?.textContent || '').split(' · ')[0] || '').trim();
+  const page = location.href.split('#')[0].split('?')[0];
+  box.addEventListener('click', e => {
+    const t = e.target;
+    if (t.closest('[data-cmp-diff], [data-cmp-only]')) { const b = t.closest('button'); b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); render(); }
+    else if (t.closest('[data-cmp-all]')) { rows.forEach(r => { boxOf(r).checked = true; }); render(); }
+    else if (t.closest('[data-cmp-none]')) { rows.forEach(r => { boxOf(r).checked = false; }); render(); }
+    else if (t.closest('[data-cmp-csv]')) {
+      const q = v => `"${String(v).replace(/"/g, '""')}"`;
+      const csv = [['Manufacturer', 'Family', ...data()[0], 'Source'].map(q).join(','), ...data().slice(1).map(r => [maker, fam, ...r, page].map(q).join(','))].join('\r\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = fam.replace(/[^\w]+/g, '-').toLowerCase() + '-specs.csv'; a.click();
+      window.calTrack?.('compare_export', {format: 'csv', models: picked().length});
+    } else if (t.closest('[data-cmp-print]')) {
+      const [h, ...body] = data();
+      const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(fam)} specification schedule</title><style>
+        body{font:11pt/1.4 Helvetica,Arial,sans-serif;color:#19392d;margin:0}@page{size:Letter;margin:.6in}
+        h1{font:400 22pt Georgia,serif;margin:0 0 .2em}p{margin:0 0 .8em;color:#44554b}table{width:100%;border-collapse:collapse;margin-top:.6em}
+        th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #c5cec3;vertical-align:top}thead th{font-size:9pt;text-transform:uppercase;letter-spacing:.06em}
+        footer{margin-top:1.4em;font-size:8.5pt;color:#5b6b60}</style></head><body>
+        <p>Cal Ergonomics · Specification schedule · ${new Date().toISOString().slice(0, 10)}</p><h1>${esc(maker ? maker + ' ' : '')}${esc(fam)}</h1>
+        <p>${body.length} model${body.length === 1 ? '' : 's'} · dimensions as published by the manufacturer · <span>${esc(page)}</span></p>
+        <table><thead><tr>${h.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map((x, i) => i ? `<td>${esc(x)}</td>` : `<th>${esc(x)}</th>`).join('')}</tr>`).join('')}</tbody></table>
+        <footer>Verify dimensions, options and lead times with your Cal Ergonomics rep before ordering. Cal Ergonomics · 21730 Stevens Creek Blvd, Suite 103, Cupertino, CA 95014 · (408) 253-0985 · support@omcal.com</footer></body></html>`;
+      const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.append(f);
+      const d = f.contentDocument; d.open(); d.write(html); d.close(); f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 1000);
+      window.calTrack?.('compare_export', {format: 'print', models: picked().length});
+    }
+  });
+  window.calCompareHTML = () => data();
+  render();
+})();
+// one selected model across the page: hero select, model cards and sticky bar agree from first paint
+(function () {
+  const mark = code => document.querySelectorAll('[data-pick]').forEach(b => {
+    const c = b.closest('.model'); if (!c) return;
+    const on = b.dataset.pick === code;
+    c.classList.toggle('sel', on); on ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current');
+    b.textContent = on ? 'Configure' : 'Select & configure';
+  });
+  window.calMarkPick = mark;
+  const hs = document.querySelector('[data-model-select]');
+  if (hs && document.querySelector('[data-pick]')) mark(hs.value);
+})();

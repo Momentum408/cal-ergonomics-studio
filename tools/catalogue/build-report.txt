@@ -26,7 +26,7 @@ villa-wall                   MergeWorks     models=  0 docs=  2 gallery= 8 hero=
 fold-n-roll-villa-wall       MergeWorks     models=  0 docs=  2 gallery= 7 hero=Y
 urban-wall                   MergeWorks     models=  0 docs=  2 gallery= 8 hero=Y
 notch-wall                   MergeWorks     models=  0 docs=  2 gallery= 8 hero=Y
-glass-boards                 MergeWorks     models=  0 docs=  2 gallery= 5 hero=Y
+glass-boards                 MergeWorks     models=  0 docs=  0 gallery= 3 hero=Y
 trubrite-whiteboards         MergeWorks     models=  0 docs=  2 gallery= 5 hero=Y
 fabric-tackboards            MergeWorks     models=  0 docs=  2 gallery= 8 hero=Y
 mergeworks-custom            MergeWorks     models=  0 docs=  2 gallery= 8 hero=Y
@@ -79,7 +79,7 @@ ps-experiential              People Signs   models=  0 docs=  0 gallery= 2 hero=
 ab-c-power                   August Berres  models=  0 docs=  0 gallery= 5 hero=Y
 ab-respond                   August Berres  models=  0 docs=  0 gallery= 4 hero=Y
 ab-campfire                  August Berres  models=  0 docs=  0 gallery= 8 hero=Y
-ab-juce                      August Berres  models=  0 docs=  0 gallery= 4 hero=Y
+ab-juce                      August Berres  models=  0 docs=  0 gallery= 7 hero=Y
 shadowspec-unity             ShadowSpec     models=  1 docs=  2 gallery= 6 hero=Y
 shadowspec-serenity          ShadowSpec     models=  1 docs=  3 gallery= 6 hero=Y
 contour-rollermouse          Contour Design models=  6 docs=  8 gallery= 6 hero=Y

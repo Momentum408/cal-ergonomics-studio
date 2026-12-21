@@ -5,17 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7f1">
   <title>Business spaces · Cal Ergonomics</title>
-  <link rel="stylesheet" href="../homepage.css">
-  <link rel="stylesheet" href="spaces.css?v=mobile-gallery">
-  <link rel="stylesheet" href="../site.css">
+  <link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../products/bundle.css?v=c90ece4e">
 </head>
 <body>
   <a class="skip" href="#spaces">Skip to business spaces</a>
-  <header class="spaces-header">
+  <header class="spaces-header lib-header">
     <a class="brand" href="../index.html">Cal <strong>Ergonomics</strong></a>
-    <nav aria-label="Main navigation">
-      <a href="index.html" aria-current="page">Business spaces</a>
-      <a href="../catalogue/index.html">Product catalogue</a><a href="../catalogue/index.html#truly/tour">3D model</a>
+    <button class="hdr-menu" type="button" aria-expanded="false" aria-controls="main-nav" data-menu>Menu</button>
+    <button class="hdr-board" type="button" data-open-board aria-label="Open project board, 0 items"><span class="hb-l">Project Board</span><span class="hb-s">Board</span> <b data-board-count>0</b></button>
+    <nav aria-label="Main navigation" id="main-nav">
+      <a href="index.html" aria-current="page">Spaces</a>
+      <a href="../products/sections/index.html">Product Catalog</a>
+      <a href="../products/index.html">Product Library</a>
+      <a href="../manufacturers/index.html">Manufacturers</a>
+      <a href="../catalogue/index.html#truly/tour">3D Studio</a>
+      <a href="../resources/index.html">Resources</a>
       <a href="../showroom/index.html">Showroom</a>
       <a href="../about/index.html">About</a>
     </nav>
@@ -27,27 +33,27 @@
         <img src="../assets/corporate-small.webp" srcset="../assets/corporate-small.webp 800w, ../assets/corporate.webp 1920w" sizes="(orientation: portrait) 180vw, 50vw" width="800" height="450" alt="An office entrance leading into a shared workspace.">
         <h2>Corporate &amp; technology</h2><p>Dynamic office designs and ergonomic task seating that drive employee performance, team collaboration, and workplace wellness.</p>
         <a href="../corporate/index.html">Walk through the office</a>
-      </article>
+      <a class="sp-browse" href="../products/index.html?space=corporate">Browse 65 products</a></article>
       <article id="healthcare">
         <img src="../assets/healthcare-small.webp" srcset="../assets/healthcare-small.webp 800w, ../assets/healthcare.webp 1920w" sizes="(orientation: portrait) 180vw, 50vw" width="800" height="450" alt="Guest seating in a healthcare reception area.">
         <h2>Healthcare</h2><p>Durable, easy-to-sanitize furniture built for high-use medical settings, supporting patient comfort and practitioner efficiency.</p>
         <a href="../index.html?space=healthcare#office-chapter">Walk through the clinic</a>
-      </article>
+      <a class="sp-browse" href="../products/index.html?space=healthcare">Browse 28 products</a></article>
       <article id="labs">
         <img loading="lazy" src="../assets/labs-small.webp" srcset="../assets/labs-small.webp 800w, ../assets/labs.webp 1920w" sizes="(orientation: portrait) 180vw, 50vw" width="800" height="450" alt="A technical bench and seating in a laboratory.">
         <h2>Laboratories</h2><p>Precision-engineered, specialized workspaces built to support rigid safety protocols and delicate technical processes.</p>
         <a href="../index.html?space=labs#office-chapter">Walk through the lab</a>
-      </article>
+      <a class="sp-browse" href="../products/index.html?space=labs">Browse 17 products</a></article>
       <article id="education">
         <img loading="lazy" src="../assets/education-small.webp" srcset="../assets/education-small.webp 800w, ../assets/education.webp 1920w" sizes="(orientation: portrait) 180vw, 50vw" width="800" height="450" alt="A classroom arranged with mobile seating and tables.">
         <h2>Education</h2><p>Flexible, resilient classroom and campus furniture designed to foster modern learning styles and long-term durability.</p>
         <a href="../index.html?space=education#office-chapter">Walk through the classroom</a>
-      </article>
+      <a class="sp-browse" href="../products/index.html?space=education">Browse 49 products</a></article>
     </div>
     <div class="sector-list">
-      <article id="esd"><h2>Electronics &amp; ESD</h2><p>Furniture designed to protect critical components and support ESD-safe workspaces, from grounded workstations to ESD seating.</p><a href="spec.html?space=esd">ESD spec sheet</a></article>
-      <article id="government"><h2>Government</h2><p>Streamlined, fully compliant furniture solutions that meet strict procurement standards, optimized for civic productivity and public accessibility.</p><a href="spec.html?space=government">Government spec sheet</a></article>
-      <article id="publicspaces"><h2>Public spaces &amp; hospitality</h2><p>High-traffic seating and adaptable configurations engineered to maintain comfort and structural integrity in shared areas.</p><a href="spec.html?space=publicspaces">Public-space spec sheet</a></article>
+      <article id="esd"><h2>Electronics &amp; ESD</h2><p>Furniture designed to protect critical components and support ESD-safe workspaces, from grounded workstations to ESD seating.</p><a href="spec.html?space=esd">ESD spec sheet</a><a class="sp-browse" href="../products/index.html?space=esd">Browse 7 products</a></article>
+      <article id="government"><h2>Government</h2><p>Durable, accessible furniture for civic offices and public counters. Your Cal rep confirms contract vehicles and compliance documents line by line.</p><a href="spec.html?space=government">Government spec sheet</a><a class="sp-browse" href="../products/index.html?space=government">Browse 21 products</a></article>
+      <article id="publicspaces"><h2>Public spaces &amp; hospitality</h2><p>High-traffic seating and adaptable configurations engineered to maintain comfort and structural integrity in shared areas.</p><a href="spec.html?space=publicspaces">Public-space spec sheet</a><a class="sp-browse" href="../products/index.html?space=publicspaces">Browse 23 products</a></article>
     </div>
     <p class="spaces-note">Not sure which category fits? Most projects touch more than one. <a href="https://cal-ergonomics.com/start-a-project/">Tell us about your space</a>.</p>
   </main>
@@ -60,5 +66,9 @@
     </div>
     <p class="legal">© Cal Ergonomics. Commercial furniture manufacturers’ representative, Cupertino, California.</p>
   </footer>
+  <script src="../spaces/space-data.js?v=p2" defer></script>
+  <script src="../products/catalog-data.js?v=1" defer></script>
+  <script src="../spaces/project-board.js?v=r27" defer></script>
+  <script src="../products/site-nav.js?v=1" defer></script>
 </body>
 </html>

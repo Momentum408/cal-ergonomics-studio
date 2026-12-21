@@ -6,17 +6,23 @@
   <meta name="theme-color" content="#f8f7f1">
   <meta name="description" content="Cal Ergonomics is a commercial furniture rep firm in Cupertino. What we do, the 14 lines we represent, and the team behind them.">
   <title>What we do · Cal Ergonomics</title>
-  <link rel="stylesheet" href="../homepage.css">
-  <link rel="stylesheet" href="../spaces/spaces.css?v=mobile-gallery">
-  <link rel="stylesheet" href="../site.css">
+  <link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../products/bundle.css?v=c90ece4e">
 </head>
 <body>
   <a class="skip" href="#about">Skip to what we do</a>
-  <header class="spaces-header">
+  <header class="spaces-header lib-header">
     <a class="brand" href="../index.html">Cal <strong>Ergonomics</strong></a>
-    <nav aria-label="Main navigation">
-      <a href="../spaces/index.html">Business spaces</a>
-      <a href="../products/index.html">Products</a><a href="../catalogue/index.html#truly/tour">3D model</a>
+    <button class="hdr-menu" type="button" aria-expanded="false" aria-controls="main-nav" data-menu>Menu</button>
+    <button class="hdr-board" type="button" data-open-board aria-label="Open project board, 0 items"><span class="hb-l">Project Board</span><span class="hb-s">Board</span> <b data-board-count>0</b></button>
+    <nav aria-label="Main navigation" id="main-nav">
+      <a href="../spaces/index.html">Spaces</a>
+      <a href="../products/sections/index.html">Product Catalog</a>
+      <a href="../products/index.html">Product Library</a>
+      <a href="../manufacturers/index.html">Manufacturers</a>
+      <a href="../catalogue/index.html#truly/tour">3D Studio</a>
+      <a href="../resources/index.html">Resources</a>
       <a href="../showroom/index.html">Showroom</a>
       <a href="index.html" aria-current="page">About</a>
     </nav>
@@ -77,5 +83,9 @@
     </div>
     <p class="legal">© Cal Ergonomics. Commercial furniture manufacturers’ representative, Cupertino, California.</p>
   </footer>
+  <script src="../spaces/space-data.js?v=p2" defer></script>
+  <script src="../products/catalog-data.js?v=1" defer></script>
+  <script src="../spaces/project-board.js?v=r27" defer></script>
+  <script src="../products/site-nav.js?v=1" defer></script>
 </body>
 </html>

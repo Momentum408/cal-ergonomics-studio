@@ -39,3 +39,10 @@
 #how-we-help{padding-top:clamp(1rem,3vw,3rem)}
 .site-footer .project{background:#f3f1e7;color:var(--ink);display:inline-block;margin-top:.6rem}
 .site-footer .project:hover{text-decoration:none}
+
+/* Main navigation on hand-built pages: one row that scrolls sideways on small screens instead of widening the page */
+@media (max-width:1100px){
+  .spaces-header nav,.showroom-header nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;justify-content:flex-start!important;gap:1.1rem!important;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:1.5rem}
+  .spaces-header nav::-webkit-scrollbar,.showroom-header nav::-webkit-scrollbar{display:none}
+  .spaces-header nav a,.showroom-header nav a{flex:none;white-space:nowrap}
+}

@@ -3,7 +3,7 @@ const rooms = {
     "name": "Corporate & Technology",
     "url": "#office-chapter",
     "text": "Scroll into the office",
-    "alt": "“Comfort, engineered for performance.” appears over the sunlit glass atrium, then dissolves into particles."
+    "alt": "The camera glides through a sunlit timber-and-glass atrium toward a woman standing beside a teal Truly task chair."
   },
   "healthcare": {
     "name": "Healthcare",
