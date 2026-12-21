@@ -1098,3 +1098,10 @@ article > a + .sp-browse{margin-left:1.4rem}
 .noimg{background:linear-gradient(160deg,#eef1ea,#e3e8df)!important;color:#4c6352;font-size:.85rem}
 .nophoto{aspect-ratio:auto!important;padding:1.6rem 1.8rem!important}.np-fact{font:400 clamp(1.4rem,2.4vw,1.9rem)/1.2 "Instrument Serif",Georgia,serif;color:var(--ink);max-width:28rem}.card-fact{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:.6rem;padding:1rem;background:linear-gradient(160deg,#eef1ea,#e3e8df);box-sizing:border-box}.card-fact p{margin:0;font:400 1.15rem/1.25 "Instrument Serif",Georgia,serif;color:var(--ink)}.card-fact span{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#4c6352}
 .cmp-lab{white-space:nowrap}
+
+/* Lines page: faint manufacturer logo in each card */
+.mk-card a{position:relative;overflow:hidden;isolation:isolate}
+.mk-card .mk-logo{position:absolute;right:.9rem;bottom:.85rem;width:auto;height:auto;max-width:34%;max-height:1.7rem;object-fit:contain;opacity:.13;pointer-events:none;z-index:-1;transition:opacity .2s}
+.mk-card a:hover .mk-logo,.mk-card a:focus-visible .mk-logo{opacity:.24}
+.mk-card .mk-media{background:#f4f3eecc}
+@media (forced-colors:active){.mk-card .mk-logo{display:none}}
