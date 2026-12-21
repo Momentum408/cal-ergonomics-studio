@@ -448,7 +448,7 @@ def foot(depth, scripts=''):
   </footer>
   <script src="{up}spaces/space-data.js?v=p2" defer></script>
   <script src="{up}products/catalog-data.js?v=1" defer></script>
-  <script src="{up}spaces/project-board.js?v=r22" defer></script>
+  <script src="{up}spaces/project-board.js?v=r23" defer></script>
   <script src="{up}products/site-nav.js?v=1" defer></script>
 {scripts}</body>
 </html>
@@ -879,6 +879,22 @@ SWATCH_URL = re.compile(r'/[0-9a-f]{24}_F-[A-Z0-9-]+\.(avif|jpe?g|png|webp)$', r
 GLB = {}  # family id -> GLB path. Only models checked part by part against the maker's photos belong here.
 
 
+def feat_head(t):
+    """A short heading lifted verbatim from the manufacturer's own sentence (a quoted name, or a weight
+    rating); the sentence stays as the body. No heading when the sentence offers no clean fragment."""
+    m = re.match(r'^“([A-Za-z][^”]{2,40})”\s+(.+)$', t)
+    if m:
+        return m.group(1), m.group(2)[:1].upper() + m.group(2)[1:]
+    m = re.match(r'^(\d{3}\s*lb\s+rated)\s+(.+)$', t)
+    if m:
+        return m.group(1), m.group(2)
+    m = re.search(r'“([A-Za-z][^”]{2,30})”', t)
+    if m:
+        h = m.group(1)
+        return h[:1].upper() + h[1:], t
+    return '', t
+
+
 def feat_clean(t):
     t = clean(t or '')
     t = re.sub(r'\s+([®™])', r'\1', t)
@@ -1119,7 +1135,7 @@ def family_page(f, fams):
         facts.insert(0, ('Best for', f['need'].rstrip('.')))
     if not overlaps(benefit(f['choose']), LEDES.get(f['id']) or ''):
         facts.insert(1, ('Key benefit', benefit(f['choose']).rstrip('.')))
-    facts_html = ''.join(f'<div><dt>{esc(x[0])}</dt><dd>{f"<a href={chr(34)}{x[2]}{chr(34)}>{x[1]}</a>" if len(x) > 2 else esc(x[1])}</dd></div>' for x in facts)
+    facts_html = ''.join(f'<div{" class=" + chr(34) + "f-wide" + chr(34) if x[0] in ("Best for", "Key benefit") else ""}><dt>{esc(x[0])}</dt><dd>{f"<a href={chr(34)}{x[2]}{chr(34)}>{x[1]}</a>" if len(x) > 2 else esc(x[1])}</dd></div>' for x in facts)
     _fl = [feat_clean(x) for x in f.get('features', []) if not NAV_BULLET.match(x.strip())][:8]
     _fl = [x for x in _fl if x]
     _top = [x for x in _fl if not re.match(r'(?i)designed by', x)][:3]
@@ -1127,7 +1143,13 @@ def family_page(f, fams):
     feats = ''.join(f'<li>{esc(x)}</li>' for x in _fl)
     _ph = next((m for m in media_list(f)[1] if m.get('w', 0) >= 800), None) if _top else None
     _phim = (f'<figure class="hl-photo">{img_tag(_ph, f"{f["maker"]} {f["name"]} in use", "hl-img", "(max-width:700px) 92vw, 34rem")}</figure>' if _ph else '')
-    fit_html = (f'<section class="block fit{" has-photo" if _ph else ""}" id="fit" aria-labelledby="fit-title">{_phim}<div class="hl-text"><h2 id="fit-title">Why specify it</h2><ul class="feats hl">' + ''.join(f'<li>{esc(x)}</li>' for x in _top) + '</ul>'
+    _hl = []
+    for x in _top:
+        _sent = re.split(r'(?<=[.!?])\s+(?=[A-Z“"])', x)
+        _hl.append(feat_head(_sent[0]))
+        _rest += _sent[1:]
+    fit_html = (f'<section class="block fit{" has-photo" if _ph else ""}" id="fit" aria-labelledby="fit-title">{_phim}<div class="hl-text"><h2 id="fit-title">Why specify it</h2><ul class="feats hl">'
+                + ''.join(f'<li>{"<h3>" + esc(h) + "</h3>" if h else ""}{esc(b)}</li>' for h, b in _hl) + '</ul>'
                 + (f'<p class="hl-note">{esc(_rest[0])}</p>' if len(_rest) == 1 else '')
                 + (f'<details class="fit-feats"><summary>More details <span class="count">({len(_rest)})</span></summary><ul class="feats">' + ''.join(f'<li>{esc(x)}</li>' for x in _rest) + '</ul></details>' if len(_rest) > 1 else '') + '</div></section>') if _top else ''
     spaces = ''.join(f'<li><a href="{SPACE_LINKS[s]}">{esc(SPACE_NAMES[s])}</a></li>' for s in f['spaces'])
@@ -1224,7 +1246,7 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=28" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=29" defer></script>\n')
 
 
 DIM_LABEL = {'com': 'Customer’s own material (COM)', 'travel range (ht.)': 'Seat-height adjustment', 'travel range': 'Seat-height adjustment'}
@@ -1354,9 +1376,10 @@ def om_models(f):
             _files = (f'<button class="textlink" type="button" data-dims="dims/{esc(gd[m["code"]]["file"])}" data-code="{esc(m["code"])}">Dimension drawing<span class="vh"> for {esc(m["code"])}</span></button>' if m['code'] in gd else '') + (f'<button class="textlink" type="button" data-3d data-code="{esc(m["code"])}">View in 3D<span class="vh">: {esc(m["code"])}</span></button>' if m['code'] in g3 else '')
             _lab = 'Specs &amp; files' if _files and rest else ('Files' if _files else 'Specs')
             more_dims = f'<details class="mdesc"><summary>{_lab}<span class="vh"> for {esc(m["code"])}</span></summary>{f"<dl class={chr(34)}dims{chr(34)}>" + "".join(row(a, b) for a, b in rest) + "</dl>" if rest else ""}{f"<p class={chr(34)}model-files{chr(34)}>{_files}</p>" if _files else ""}</details>' if (rest or _files) else ''
-            items.append(f'''<li class="model" id="m-{esc(slug(m['code']))}">
+            _wide = not dims and key_tbl
+            items.append(f'''<li class="model{' wide-spec' if _wide else ''}" id="m-{esc(slug(m['code']))}">
           <div class="model-img">{img_tag(m['img'], f"{f['maker']} {f['name']} {m['code']}", 'm-img', '(max-width:700px) 40vw, 14rem')}</div>
-          <div class="model-text"><h3 class="model-name">{om_title(m, shared, grouped)}</h3>{f'<dl class="dims">{dims}</dl>' if dims else key_tbl}{more_dims}
+          <div class="model-text"><h3 class="model-name">{om_title(m, shared, grouped)}</h3>{'</div><div class="model-spec">' if _wide else ''}{f'<dl class="dims">{dims}</dl>' if dims else key_tbl}{more_dims}
           <p class="model-links"><button class="btn small ghost" type="button" data-pick="{esc(m['code'])}" aria-label="Select &amp; configure {esc(om_name(m))}">Select &amp; configure</button><span class="sel-state" aria-hidden="true">✓ Selected</span></p></div></li>''')
         tabs.append(f'<h3>{esc(re.sub(r"(?i)\b(mid|high|low)back\b", lambda x: x.group(1).capitalize() + "-back", g))} <span class="count">({len(ms)})</span></h3><ul class="models">{"".join(items)}</ul>')
     first = f['models'][0]
@@ -1704,12 +1727,13 @@ def resources_page(fams):
     return head('Resources · Cal Ergonomics', f'CAD, Revit, spec sheets, price lists and material files for {n_fam} product families Cal Ergonomics represents, linked to each manufacturer\'s own source.', 1) + f'''  <main id="main" class="lib rs">
     <div class="lib-head"><div><h1>Resources</h1><p class="lib-meta">{len(rows)} files for {n_fam} of {len(fams)} product families, linked to each manufacturer’s official source.</p></div>
       <a class="btn ghost" href="mailto:support@omcal.com?subject=CAD%20%2F%20spec%20request">Request files from a rep</a></div>
-    <nav class="rs-quick" aria-label="File types">{''.join(f'<button type="button" data-rs-type="{esc(t)}" aria-pressed="false">{esc(RES_PLURAL.get(t, t))} <span>{types[t]}</span></button>' for t in RES_ORDER if t in types and t not in ('Document', 'Brochure'))}</nav>
     <form class="rs-filters" data-rs role="search" aria-label="Filter resources">
       <label class="rs-q"><span class="vh">Search resources</span><input type="search" name="q" placeholder="Search by product, maker or file" autocomplete="off"></label>
+      <div class="rs-quick" role="group" aria-label="File types">{''.join(f'<button type="button" data-rs-type="{esc(t)}" aria-pressed="false"{" class=" + chr(34) + "rs-x" + chr(34) if t not in ('CAD', 'Revit', 'Spec sheet', 'Price list') else ""}>{esc(RES_PLURAL.get(t, t))} <span>{types[t]}</span></button>' for t in RES_ORDER if t in types and t not in ('Document',))}<button type="button" class="rs-all" data-rs-all aria-expanded="false">More file types</button></div>
+      <details class="rs-more" data-rs-more><summary>Filters</summary><div class="rs-sel">
       <label><span>File type</span><select name="t"><option value="">All types</option>{t_opts}</select></label>
       <label><span>Manufacturer</span><select name="m"><option value="">All manufacturers</option>{m_opts}</select></label>
-      <label><span>Category</span><select name="c"><option value="">All categories</option>{c_opts}</select></label>
+      <label><span>Category</span><select name="c"><option value="">All categories</option>{c_opts}</select></label></div></details>
       <p class="rs-count" data-rs-count aria-live="polite">{len(rows)} files</p>
     </form>
     <ul class="rs-list" data-rs-list>{''.join(lis)}</ul>
@@ -1735,8 +1759,12 @@ def resources_page(fams):
     const u = new URLSearchParams(); for (const [k, v] of fd) if (v) u.set(k, v);
     history.replaceState(null, '', location.pathname + (u.size ? '?' + u : ''));
   }
+  const more = document.querySelector('[data-rs-more]'), all = document.querySelector('[data-rs-all]');
+  if (more && (matchMedia('(min-width:701px)').matches || p.has('m') || p.has('c'))) more.open = true;
+  all?.addEventListener('click', () => { const on = all.getAttribute('aria-expanded') !== 'true'; all.setAttribute('aria-expanded', String(on)); all.parentElement.classList.toggle('show-all', on); all.textContent = on ? 'Fewer file types' : 'More file types'; });
   const quick = [...document.querySelectorAll('[data-rs-type]')];
-  const paint = () => quick.forEach(b => b.setAttribute('aria-pressed', String(form.elements.t.value === b.dataset.rsType)));
+  const paint = () => { quick.forEach(b => b.setAttribute('aria-pressed', String(form.elements.t.value === b.dataset.rsType)));
+    if (quick.some(b => b.classList.contains('rs-x') && b.getAttribute('aria-pressed') === 'true') && all?.getAttribute('aria-expanded') !== 'true') all.click(); };
   quick.forEach(b => b.addEventListener('click', () => { form.elements.t.value = form.elements.t.value === b.dataset.rsType ? '' : b.dataset.rsType; apply(); paint(); }));
   form.addEventListener('input', () => { apply(); paint(); }); form.addEventListener('submit', e => e.preventDefault()); apply(); paint();
 })();

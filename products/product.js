@@ -331,9 +331,15 @@
   // the builder's data (up to ~150 KB) loads after the page has painted, or at once when a visitor heads for it
   const loadSpec = () => (dataEl.dataset.src ? fetch(dataEl.dataset.src).then(r => r.json()) : Promise.resolve(JSON.parse(dataEl.textContent)));
   const want = new URLSearchParams(location.search).has('m') || location.hash === '#builder';
+  // nothing is fetched for the first screen: the builder data loads as the visitor nears it, or heads for it
   const whenIdle = () => new Promise(res => {
-    const go = () => (window.requestIdleCallback ? requestIdleCallback(res, {timeout: 1500}) : setTimeout(res, 200));
-    if (want) res(); else if (document.readyState === 'complete') go(); else addEventListener('load', go, {once: true});
+    if (want || !('IntersectionObserver' in window)) return res();
+    let done = false;
+    const go = () => { if (!done) { done = true; io.disconnect(); res(); } };
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) go(); }, {rootMargin: '1200px 0px'});
+    io.observe(host);
+    document.addEventListener('click', e => { if (e.target.closest('a[href="#builder"], [data-cfg-name], [data-pick]')) go(); });
+    addEventListener('hashchange', () => { if (location.hash === '#builder') go(); });
   });
   whenIdle().then(loadSpec)
     .then(builder, () => { host.innerHTML = '<p class="note">The spec builder could not load. Every model and option is listed above, and your Cal rep can build the spec with you.</p>'; });
@@ -563,4 +569,71 @@ document.addEventListener('click', e => {
     else if (a.matches('[data-quote]')) window.calTrack?.('quote_handoff', {product_id: id, source: 'product'});
     else if (a.matches('[href="#builder"]')) window.calTrack?.('configurator_open', {product_id: id});
   });
+})();
+
+// Compare specs: pick models, highlight differences, print a specification schedule or download CSV
+(function () {
+  const box = document.querySelector('.cmp-specs'), table = box?.querySelector('.cmp-table');
+  if (!table) return;
+  const rows = [...table.tBodies[0].rows];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const cellText = c => [...c.childNodes].map(n => n.nodeType === 3 ? n.textContent : n.tagName === 'BR' ? ' / ' : n.textContent).join('').replace(/\s+/g, ' ').trim();
+  table.tHead.rows[0].insertAdjacentHTML('afterbegin', '<th scope="col"><span class="vh">Include</span></th>');
+  rows.forEach(r => {
+    const name = r.cells[0].textContent.trim();
+    r.insertAdjacentHTML('afterbegin', `<td class="cmp-pick"><input type="checkbox" checked aria-label="Include ${esc(name)}"></td>`);
+  });
+  const bar = document.createElement('div');
+  bar.className = 'cmp-bar';
+  bar.innerHTML = `<p class="cmp-n" aria-live="polite"></p>
+    <button type="button" class="btn small ghost" data-cmp-diff aria-pressed="false">Highlight differences</button>
+    <button type="button" class="btn small ghost" data-cmp-print>Print schedule</button>
+    <button type="button" class="btn small ghost" data-cmp-csv>Download CSV</button>`;
+  table.closest('.cmp-wrap').before(bar);
+  const picked = () => rows.filter(r => r.cells[0].querySelector('input').checked);
+  function diff() {
+    const on = bar.querySelector('[data-cmp-diff]').getAttribute('aria-pressed') === 'true', ps = picked();
+    rows.forEach(r => [...r.cells].forEach(c => c.classList.remove('cmp-diff')));
+    rows.forEach(r => r.classList.toggle('cmp-off', !ps.includes(r)));
+    bar.querySelector('.cmp-n').textContent = `Comparing ${ps.length} of ${rows.length} models`;
+    if (!on) return;
+    const n = rows[0].cells.length;
+    for (let i = 2; i < n; i++) {
+      const vals = new Set(ps.map(r => cellText(r.cells[i])));
+      if (vals.size > 1) ps.forEach(r => r.cells[i].classList.add('cmp-diff'));
+    }
+  }
+  table.addEventListener('change', diff);
+  const data = () => {
+    const head = [...table.tHead.rows[0].cells].slice(1).map(c => c.textContent.trim());
+    return [head, ...picked().map(r => [...r.cells].slice(1).map(cellText))];
+  };
+  const fam = document.querySelector('h1')?.textContent.trim() || document.title;
+  const maker = ((document.querySelector('.sticky-buy p')?.textContent || '').split(' · ')[0] || '').trim();
+  const page = location.href.split('#')[0].split('?')[0];
+  bar.addEventListener('click', e => {
+    if (e.target.closest('[data-cmp-diff]')) {
+      const b = e.target.closest('[data-cmp-diff]'); b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); diff();
+    } else if (e.target.closest('[data-cmp-csv]')) {
+      const q = v => `"${String(v).replace(/"/g, '""')}"`;
+      const csv = [['Manufacturer', 'Family', ...data()[0], 'Source'].map(q).join(','), ...data().slice(1).map(r => [maker, fam, ...r, page].map(q).join(','))].join('\r\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = fam.replace(/[^\w]+/g, '-').toLowerCase() + '-specs.csv'; a.click();
+      window.calTrack?.('compare_export', {format: 'csv', models: picked().length});
+    } else if (e.target.closest('[data-cmp-print]')) {
+      const [h, ...body] = data();
+      const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(fam)} specification schedule</title><style>
+        body{font:11pt/1.4 Helvetica,Arial,sans-serif;color:#19392d;margin:0}@page{size:Letter;margin:.6in}
+        h1{font:400 22pt Georgia,serif;margin:0 0 .2em}p{margin:0 0 .8em;color:#44554b}table{width:100%;border-collapse:collapse;margin-top:.6em}
+        th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #c5cec3;vertical-align:top}thead th{font-size:9pt;text-transform:uppercase;letter-spacing:.06em}
+        footer{margin-top:1.4em;font-size:8.5pt;color:#5b6b60}</style></head><body>
+        <p>Cal Ergonomics · Specification schedule · ${new Date().toISOString().slice(0, 10)}</p><h1>${esc(maker ? maker + ' ' : '')}${esc(fam)}</h1>
+        <p>${body.length} model${body.length === 1 ? '' : 's'} · dimensions as published by the manufacturer · <span>${esc(page)}</span></p>
+        <table><thead><tr>${h.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map((x, i) => i ? `<td>${esc(x)}</td>` : `<th>${esc(x)}</th>`).join('')}</tr>`).join('')}</tbody></table>
+        <footer>Verify dimensions, options and lead times with your Cal Ergonomics rep before ordering. Cal Ergonomics · 21730 Stevens Creek Blvd, Suite 103, Cupertino, CA 95014 · (408) 253-0985 · support@omcal.com</footer></body></html>`;
+      const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.append(f);
+      const d = f.contentDocument; d.open(); d.write(html); d.close(); f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 1000);
+      window.calTrack?.('compare_export', {format: 'print', models: picked().length});
+    }
+  });
+  diff();
 })();

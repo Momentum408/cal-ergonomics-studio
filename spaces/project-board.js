@@ -143,7 +143,7 @@ window.calTrack = window.calTrack || ((name, props = {}) => {
     <div class="board-summary" aria-live="polite"></div>
     <p class="board-empty">Nothing here yet. Tap a piece of furniture in any space and choose <b>Add to project board</b>.</p>
     <div class="board-actions">
-      <button type="button" data-act="email" class="board-primary" aria-describedby="board-mail-note">Request a quote</button>
+      <button type="button" data-act="email" class="board-primary" aria-describedby="board-mail-note">Email quote request</button>
       <details class="board-more"><summary>Share &amp; export</summary><div class="board-menu">
       <button type="button" data-act="share">Copy share link</button>
       <button type="button" data-act="copy">Copy as text</button>
@@ -152,7 +152,7 @@ window.calTrack = window.calTrack || ((name, props = {}) => {
       <button type="button" data-act="clear" class="board-clear">Clear board</button>
     </div>
     <p class="board-mail-note" id="board-mail-note">Opens your email app with this project and a link to the full board.</p>
-    <p class="board-foot">Saved in this browser. Your Cal Ergonomics rep reviews quantities, finishes and lead times with you. Email app didn't open? Use <b>Copy as text</b> or <b>Download CSV</b> and send it to <a href="mailto:support@omcal.com">support@omcal.com</a>, or call <a href="tel:+14082530985">(408) 253-0985</a>.</p>`;
+    <p class="board-foot">Email app didn't open? Use <b>Share &amp; export</b>, or call <a href="tel:+14082530985">(408) 253-0985</a>.</p>`;
   const live = document.createElement('div');
   live.className = 'board-toast';
   live.setAttribute('role', 'status');
@@ -210,9 +210,9 @@ window.calTrack = window.calTrack || ((name, props = {}) => {
           : c && typeof c.img === 'string' && /\/products\/media\/[\w\/.-]+\.webp$/.test(c.img) && new URL(c.img, base).origin === location.origin ? new URL(c.img, base).href : '';
         row.innerHTML = `<figure class="board-thumb"><img src="${thumb || new URL(product.img, base).href}" alt="${thumb ? esc('This configuration: ' + headOf(c)) : ''}" loading="lazy" ${product.cutout || thumb ? 'data-cutout' : ''}>${c && !thumb ? '<figcaption>Family photo</figcaption>' : ''}</figure>
           <div class="board-info"><div class="board-title"><div><p>${product.maker} · ${esc(item.zone || product.kind)}</p><h4>${product.name}</h4></div><button type="button" class="board-remove" aria-label="Remove ${esc(c ? c.title + ', ' + headOf(c) : product.name)}">✕</button></div>
-          ${c ? `<p class="board-head-line">${esc(headOf(c))}</p>
+          ${c ? `<p class="board-head-line">${esc(headOf(c))} ${/^Model selected/.test(c.pv || '') ? `<span class="board-kind">Model reference · <a href="${esc(String(c.link || '').split('#')[0])}#builder">Configure options</a></span>` : '<span class="board-kind done">Full configuration</span>'}</p>
           ${priced(c) ? `<p class="board-price"><span>${unitsWord(item.qty, product.kind)} · ${money(c.unit)} each</span><b>${money(c.unit * item.qty)}</b></p>` : `<p class="board-price board-unpriced"><span>${unitsWord(item.qty, product.kind)}</span><b>Price on request</b></p>`}
-          <details class="board-cfg"><summary>Configuration reference <code>${esc(c.spec)}</code></summary>${c.opts && c.opts.length ? `<ul>${c.opts.map(([k, v]) => `<li><span>${esc(k)}</span> ${esc(v)}</li>`).join('')}</ul>` : `<p><a href="${esc(c.link)}">Open this configuration</a> to see every option.</p>`}<p>${esc(c.pv)} · configured ${esc(c.at)} · <a href="${esc(c.link)}">Open configuration</a></p></details>` : `<p class="board-price board-unpriced"><span>${unitsWord(item.qty, product.kind)} · not configured</span><b>Price on request</b></p>`}
+          <details class="board-cfg"><summary>Configuration reference <code>${esc(c.spec)}</code></summary>${c.opts && c.opts.length ? `<ul>${c.opts.map(([k, v]) => `<li><span>${esc(k)}</span> ${esc(v)}</li>`).join('')}</ul>` : `<p><a href="${esc(c.link)}">Open this configuration</a> to see every option.</p>`}<p>${esc(c.pv)} · configured ${esc(c.at)} · <a href="${esc(c.link)}">Open configuration</a></p></details>` : `<p class="board-price board-unpriced"><span>${unitsWord(item.qty, product.kind)} · <a href="${esc(new URL(product.url || ('../products/' + item.id + '/index.html'), base).href)}">Choose a model</a></span><b>Price on request</b></p>`}
           <input type="text" class="board-note" placeholder="Notes: finish, fabric, room…" aria-label="Notes for ${esc(c ? c.title : product.name)}"></div>
           <div class="board-qty"><button type="button" aria-label="Fewer ${product.name}">−</button><input type="number" min="1" inputmode="numeric" aria-label="Quantity of ${product.name}"><button type="button" aria-label="More ${product.name}">+</button></div>`;
         const qty = row.querySelector('.board-qty input');
