@@ -141,6 +141,7 @@
     const t = thumbs.find(x => x.dataset.full === c.dataset.full);
     if (t) { setGroup(t.dataset.group); show(t); }
     const code = c.dataset.modelChip;
+    window.calMarkPick?.(code);
     window.calTrack?.('model_select', {product_id: location.pathname.split('/').slice(-2, -1)[0], model: code});
     document.querySelectorAll('.hero-actions [data-add], .sticky-buy [data-add]').forEach(b => { b.dataset.model = code; });
     setQuote(code);
@@ -571,55 +572,72 @@ document.addEventListener('click', e => {
   });
 })();
 
-// Compare specs: pick models, highlight differences, print a specification schedule or download CSV
+// Compare specs: pick models, highlight differences, print a specification schedule or download CSV.
+// Desktop: one matrix with a checkbox per model. Phones: "N models selected · Edit" and a transposed table
+// (dimensions as rows, the picked models as columns) so the values are visible without sideways scrolling.
 (function () {
   const box = document.querySelector('.cmp-specs'), table = box?.querySelector('.cmp-table');
   if (!table) return;
   const rows = [...table.tBodies[0].rows];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-  const cellText = c => [...c.childNodes].map(n => n.nodeType === 3 ? n.textContent : n.tagName === 'BR' ? ' / ' : n.textContent).join('').replace(/\s+/g, ' ').trim();
+  const cellText = c => [...c.childNodes].map(n => n.nodeType === 3 ? n.textContent : n.tagName === 'BR' ? ' / ' : n.classList?.contains('vh') ? '' : n.textContent).join('').replace(/\s+/g, ' ').trim();
+  const dimHead = [...table.tHead.rows[0].cells].slice(1).map(c => c.textContent.trim());
   table.tHead.rows[0].insertAdjacentHTML('afterbegin', '<th scope="col"><span class="vh">Include</span></th>');
-  rows.forEach(r => {
-    const name = r.cells[0].textContent.trim();
-    r.insertAdjacentHTML('afterbegin', `<td class="cmp-pick"><input type="checkbox" checked aria-label="Include ${esc(name)}"></td>`);
-  });
+  const nameOf = r => r.querySelector('th').textContent.trim();
+  rows.forEach(r => r.insertAdjacentHTML('afterbegin', `<td class="cmp-pick"><input type="checkbox" checked aria-label="Include ${esc(nameOf(r))}"></td>`));
+  const boxOf = r => r.cells[0].querySelector('input');
   const bar = document.createElement('div');
   bar.className = 'cmp-bar';
   bar.innerHTML = `<p class="cmp-n" aria-live="polite"></p>
     <button type="button" class="btn small ghost" data-cmp-diff aria-pressed="false">Highlight differences</button>
-    <button type="button" class="btn small ghost" data-cmp-print>Print schedule</button>
-    <button type="button" class="btn small ghost" data-cmp-csv>Download CSV</button>`;
-  table.closest('.cmp-wrap').before(bar);
-  const picked = () => rows.filter(r => r.cells[0].querySelector('input').checked);
-  function diff() {
-    const on = bar.querySelector('[data-cmp-diff]').getAttribute('aria-pressed') === 'true', ps = picked();
-    rows.forEach(r => [...r.cells].forEach(c => c.classList.remove('cmp-diff')));
-    rows.forEach(r => r.classList.toggle('cmp-off', !ps.includes(r)));
-    bar.querySelector('.cmp-n').textContent = `Comparing ${ps.length} of ${rows.length} models`;
-    if (!on) return;
-    const n = rows[0].cells.length;
-    for (let i = 2; i < n; i++) {
-      const vals = new Set(ps.map(r => cellText(r.cells[i])));
-      if (vals.size > 1) ps.forEach(r => r.cells[i].classList.add('cmp-diff'));
-    }
+    <button type="button" class="btn small ghost cmp-only" data-cmp-only aria-pressed="false">Selected only</button>
+    <button type="button" class="textlink" data-cmp-all>Select all</button><button type="button" class="textlink" data-cmp-none>Clear</button>`;
+  const wrap = table.closest('.cmp-wrap');
+  wrap.before(bar);
+  const mob = document.createElement('div');
+  mob.className = 'cmp-mobile';
+  mob.innerHTML = `<details class="cmp-edit"><summary></summary><ul>${rows.map((r, i) => `<li><label><input type="checkbox" data-cmp-i="${i}" checked> ${esc(nameOf(r))}</label></li>`).join('')}</ul></details><div class="cmp-t-wrap"></div>`;
+  wrap.after(mob);
+  const exp = document.createElement('p');
+  exp.className = 'cmp-exp';
+  exp.innerHTML = '<button type="button" class="btn small ghost" data-cmp-print>Print schedule</button><button type="button" class="btn small ghost" data-cmp-csv>Download CSV</button>';
+  mob.after(exp);
+  const picked = () => rows.filter(r => boxOf(r).checked);
+  const on = sel => bar.querySelector(sel).getAttribute('aria-pressed') === 'true';
+  function render() {
+    const ps = picked(), hl = on('[data-cmp-diff]'), only = on('[data-cmp-only]');
+    rows.forEach(r => { [...r.cells].forEach(c => { c.classList.remove('cmp-diff'); c.querySelector('.cmp-dmark')?.remove(); }); r.classList.toggle('cmp-on', ps.includes(r)); r.hidden = only && !ps.includes(r); });
+    mob.querySelectorAll('[data-cmp-i]').forEach(x => { x.checked = boxOf(rows[+x.dataset.cmpI]).checked; });
+    const n = `${ps.length} of ${rows.length} models selected`;
+    bar.querySelector('.cmp-n').textContent = n;
+    mob.querySelector('summary').textContent = `${ps.length} model${ps.length === 1 ? '' : 's'} selected · Edit`;
+    const diffCols = new Set();
+    for (let i = 2; i < rows[0].cells.length; i++) if (new Set(ps.map(r => cellText(r.cells[i]))).size > 1) diffCols.add(i);
+    if (hl) ps.forEach(r => diffCols.forEach(i => { r.cells[i].classList.add('cmp-diff'); r.cells[i].insertAdjacentHTML('beforeend', '<span class="vh cmp-dmark"> (differs)</span>'); }));
+    // transposed phone table: codes as columns, dimensions as rows
+    const code = r => nameOf(r).split(' — ')[0];
+    mob.querySelector('.cmp-t-wrap').innerHTML = ps.length ? `<table class="cmp-t"><caption class="vh">Selected models by dimension</caption><thead><tr><th scope="col"><span class="vh">Dimension</span></th>${ps.map(r => `<th scope="col" title="${esc(nameOf(r))}">${esc(code(r))}</th>`).join('')}</tr></thead><tbody>${
+      dimHead.map((d, k) => `<tr class="${hl && diffCols.has(k + 2) ? 'cmp-diff-row' : ''}"><th scope="row">${esc(d)}${hl && diffCols.has(k + 2) ? '<span class="vh"> (differs)</span>' : ''}</th>${ps.map(r => `<td>${[...r.cells[k + 2].childNodes].filter(x => !x.classList?.contains('cmp-dmark')).map(x => x.nodeType === 3 ? esc(x.textContent) : x.outerHTML).join('')}</td>`).join('')}</tr>`).join('')
+    }</tbody></table><p class="cmp-names">${ps.map(r => `<span><b>${esc(code(r))}</b> ${esc(nameOf(r).split(' — ')[1] || '')}</span>`).join('')}</p>` : '<p class="cmp-names">Pick at least one model.</p>';
   }
-  table.addEventListener('change', diff);
-  const data = () => {
-    const head = [...table.tHead.rows[0].cells].slice(1).map(c => c.textContent.trim());
-    return [head, ...picked().map(r => [...r.cells].slice(1).map(cellText))];
-  };
+  table.addEventListener('change', render);
+  mob.addEventListener('change', e => { const x = e.target.closest('[data-cmp-i]'); if (x) { boxOf(rows[+x.dataset.cmpI]).checked = x.checked; render(); } });
+  document.addEventListener('click', e => { if (e.target.closest('[data-unit]')) setTimeout(render, 0); });
+  const data = () => [['Model', ...dimHead], ...picked().map(r => [...r.cells].slice(1).map(cellText))];
   const fam = document.querySelector('h1')?.textContent.trim() || document.title;
   const maker = ((document.querySelector('.sticky-buy p')?.textContent || '').split(' · ')[0] || '').trim();
   const page = location.href.split('#')[0].split('?')[0];
-  bar.addEventListener('click', e => {
-    if (e.target.closest('[data-cmp-diff]')) {
-      const b = e.target.closest('[data-cmp-diff]'); b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); diff();
-    } else if (e.target.closest('[data-cmp-csv]')) {
+  box.addEventListener('click', e => {
+    const t = e.target;
+    if (t.closest('[data-cmp-diff], [data-cmp-only]')) { const b = t.closest('button'); b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); render(); }
+    else if (t.closest('[data-cmp-all]')) { rows.forEach(r => { boxOf(r).checked = true; }); render(); }
+    else if (t.closest('[data-cmp-none]')) { rows.forEach(r => { boxOf(r).checked = false; }); render(); }
+    else if (t.closest('[data-cmp-csv]')) {
       const q = v => `"${String(v).replace(/"/g, '""')}"`;
       const csv = [['Manufacturer', 'Family', ...data()[0], 'Source'].map(q).join(','), ...data().slice(1).map(r => [maker, fam, ...r, page].map(q).join(','))].join('\r\n');
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = fam.replace(/[^\w]+/g, '-').toLowerCase() + '-specs.csv'; a.click();
       window.calTrack?.('compare_export', {format: 'csv', models: picked().length});
-    } else if (e.target.closest('[data-cmp-print]')) {
+    } else if (t.closest('[data-cmp-print]')) {
       const [h, ...body] = data();
       const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(fam)} specification schedule</title><style>
         body{font:11pt/1.4 Helvetica,Arial,sans-serif;color:#19392d;margin:0}@page{size:Letter;margin:.6in}
@@ -635,5 +653,18 @@ document.addEventListener('click', e => {
       window.calTrack?.('compare_export', {format: 'print', models: picked().length});
     }
   });
-  diff();
+  window.calCompareHTML = () => data();
+  render();
+})();
+// one selected model across the page: hero select, model cards and sticky bar agree from first paint
+(function () {
+  const mark = code => document.querySelectorAll('[data-pick]').forEach(b => {
+    const c = b.closest('.model'); if (!c) return;
+    const on = b.dataset.pick === code;
+    c.classList.toggle('sel', on); on ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current');
+    b.textContent = on ? 'Configure' : 'Select & configure';
+  });
+  window.calMarkPick = mark;
+  const hs = document.querySelector('[data-model-select]');
+  if (hs && document.querySelector('[data-pick]')) mark(hs.value);
 })();

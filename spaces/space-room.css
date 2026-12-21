@@ -276,3 +276,9 @@ dialog.board{width:min(60rem,calc(100vw - 2rem))}
 .board-remove:hover{background:#eef2ec}
 @media (max-width:600px){ .board-qty button{width:44px;height:44px} .board-qty input{height:44px} .board-actions{padding:.6rem .9rem calc(.6rem + env(safe-area-inset-bottom));gap:.45rem} .board-actions .board-primary{flex:1 1 100%} .board-more{flex:1}.board-more>summary{justify-content:center} }
 .board-kind{display:block;font:400 .8rem/1.4 inherit;font-weight:400;color:#5b6b60;margin-top:.1rem}.board-kind.done{color:#2f6b4f}.board-kind a{color:inherit}
+/* board lines: maker · family, then the model, kind, price; notes on demand (Astra ref4 P1.4) */
+.board-note-d>summary{cursor:pointer;font-size:.82rem;color:#19392d;text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center;list-style:none}
+.board-note-d>summary::-webkit-details-marker{display:none}
+.board-note-d .board-note{margin-top:.3rem;width:100%}
+.board-head-line{margin:0}
+@media (max-width:600px){ .board-row{grid-template-columns:3rem 1fr;row-gap:.3rem} .board-qty{grid-column:2;justify-self:start} .board-info h4{font-size:.95rem} }

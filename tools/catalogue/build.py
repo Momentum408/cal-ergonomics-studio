@@ -17,7 +17,7 @@ import json, re, os, sys, glob, html, shutil, argparse, hashlib
 CSS_V = ""
 SHARED_IMGS = set()
 TERRITORY = set()
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urlparse, parse_qs, quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -448,7 +448,7 @@ def foot(depth, scripts=''):
   </footer>
   <script src="{up}spaces/space-data.js?v=p2" defer></script>
   <script src="{up}products/catalog-data.js?v=1" defer></script>
-  <script src="{up}spaces/project-board.js?v=r23" defer></script>
+  <script src="{up}spaces/project-board.js?v=r24" defer></script>
   <script src="{up}products/site-nav.js?v=1" defer></script>
 {scripts}</body>
 </html>
@@ -887,7 +887,8 @@ def feat_head(t):
         return m.group(1), m.group(2)[:1].upper() + m.group(2)[1:]
     m = re.match(r'^(\d{3}\s*lb\s+rated)\s+(.+)$', t)
     if m:
-        return m.group(1), m.group(2)
+        # the rest of a rating line is rarely a sentence of its own: keep the whole line as one claim
+        return (t, '') if len(t) <= 70 else (m.group(1), t)
     m = re.search(r'“([A-Za-z][^”]{2,30})”', t)
     if m:
         h = m.group(1)
@@ -1246,7 +1247,7 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=29" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=30" defer></script>\n')
 
 
 DIM_LABEL = {'com': 'Customer’s own material (COM)', 'travel range (ht.)': 'Seat-height adjustment', 'travel range': 'Seat-height adjustment'}
@@ -1709,7 +1710,7 @@ def resources_page(fams):
     for r in rows:
         dup[(r[0]['id'], r[3], tuple(r[4]))] = max(dup.get((r[0]['id'], r[3], tuple(r[4])), 0), r[5])
     rows = [(f, d, t, (ti + f' ({k})' if dup[(f['id'], ti, tuple(meta))] > 1 else ti), meta) for f, d, t, ti, meta, k in rows]
-    rows.sort(key=lambda r: (r[0]['maker'].lower(), r[0]['name'].lower(), RES_ORDER.index(r[2]), re.sub(r'\d+', lambda m: m.group(0).zfill(4), r[3].lower())))
+    rows.sort(key=lambda r: (r[0]['maker'].lower(), r[0]['name'].lower(), RES_ORDER.index(r[2]), re.sub(r'\d+', lambda m: m.group(0).zfill(4), r[3].lower()), 'Canadian dollars' in r[4]))
     makers = sorted({f['maker']: f['makerSlug'] for f in fams}.items(), key=lambda kv: kv[0].lower())
     cats = sorted({f['cat'] for f in fams})
     lis = []
@@ -1739,7 +1740,8 @@ def resources_page(fams):
     <ul class="rs-list" data-rs-list>{''.join(lis)}</ul>
     <p class="rs-empty" data-rs-empty hidden>No files match. <a href="mailto:support@omcal.com?subject=CAD%20%2F%20spec%20request">Ask your Cal rep</a>: many files are shared on request.</p>
     <section class="rs-note" aria-labelledby="rs-note-h"><h2 id="rs-note-h">On request</h2>
-      <p>{len(no_cad)} families have no public CAD or Revit download. Your Cal rep can request them from the manufacturer.</p></section>
+      <p>{len(no_cad)} families have no public CAD or Revit download. Your Cal rep can request them from the manufacturer.</p>
+      <details class="rs-req"><summary>Request files for a family</summary><ul>{''.join(f'<li><a href="mailto:support@omcal.com?subject={quote("CAD / spec request: " + f["maker"] + " " + f["name"])}&amp;body={quote("Hello Cal Ergonomics," + chr(10) + chr(10) + "Please send CAD, Revit or spec files for " + f["maker"] + " " + f["name"] + "." + chr(10) + "File types needed:" + chr(10) + "Project:" + chr(10))}">{esc(f["name"])}</a> <span>{esc(f["maker"])}</span></li>' for f in sorted(no_cad, key=lambda x: (x['maker'], x['name'])))}</ul></details></section>
   </main>
 ''' + foot(1, '''  <script>
 (() => {
