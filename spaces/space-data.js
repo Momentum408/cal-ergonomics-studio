@@ -276,8 +276,8 @@ const spaces = {
     alt:'An electronics assembly lab with rows of grey ESD workbenches with black device rails and orange outlets, dual monitors on arms and overhead task lights, grey lab stools with chrome foot rings, a corner workstation and test cabinet by the windows, teal and grey felt ceiling baffles and felt wall panels.',
     film:{
       // Kling 4.5 first-frame-only fly-through (15 s take + 13 s continuation), camera-only.
-      video:'../assets/esd-film.mp4?v=1',
-      phoneVideo:'../assets/esd-film-phone.mp4?v=1', phonePoster:'../assets/esd-film-phone.webp?v=1', poster:'../assets/esd-room.webp?v=1', focusX:0.45,
+      video:'../assets/esd-film.mp4?v=2',
+      phoneVideo:'../assets/esd-film-phone.mp4?v=2', phonePoster:'../assets/esd-film-phone.webp?v=2', poster:'../assets/esd-room.webp?v=1', focusX:0.45,
       focus:[[0,0.45],[1,0.45]],
       scroll:860,
       beats:[
