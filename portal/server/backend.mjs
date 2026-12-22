@@ -6,11 +6,13 @@ export class HttpError extends Error {
 const parse = async res => { const t = await res.text(); try { return t ? JSON.parse(t) : null; } catch { return null; } };
 
 export function backend(cfg) {
+  // a hosted project asks for its public key, and which schema is meant; the local data API serves only ours
+  const hosted = cfg.apiKey ? {apikey: cfg.apiKey, 'accept-profile': 'portal', 'content-profile': 'portal'} : {};
   async function call(url, {token, method, body}) {
     let res;
     try {
       res = await fetch(url, {method, redirect: 'error', signal: AbortSignal.timeout(10000),
-        headers: {'content-type': 'application/json', ...(token && {authorization: `Bearer ${token}`})}, body: body === undefined ? undefined : JSON.stringify(body)});
+        headers: {'content-type': 'application/json', ...hosted, ...(token && {authorization: `Bearer ${token}`})}, body: body === undefined ? undefined : JSON.stringify(body)});
     } catch { throw new HttpError(503, 'The account service is not available right now. Nothing was saved. Please try again.'); }
     const data = await parse(res);
     if (res.ok) return data;

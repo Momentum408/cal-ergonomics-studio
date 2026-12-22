@@ -12,12 +12,12 @@ const backLink = (href, text) => html`<p class="back"><a href="${href}">← ${te
 const list = totalsOf => html`<p class="sum"><b>${plural(totalsOf.lines, 'line')} · ${plural(totalsOf.units, 'unit')}</b>${totalsOf.priced ? html`<span>${money(totalsOf.sum)} estimate, not verified</span>` : ''}${totalsOf.open ? html`<span>${plural(totalsOf.open, 'line')} price on request</span>` : ''}</p>`;
 
 // ---------- account ----------
-export const login = ({error, email, next}) => html`<h1>Sign in</h1><p class="lede">${next && !next.startsWith('/portal/') ? 'You’ll go back to the page you were on.' : 'One login for your projects, proposals and team.'}</p>${err(error)}
+export const login = ({error, email, next, closed}) => html`<h1>Sign in</h1><p class="lede">${next && !next.startsWith('/portal/') ? 'You’ll go back to the page you were on.' : 'One login for your projects, proposals and team.'}</p>${err(error)}
 <form method="post" action="/portal/login" class="card form">${hiddenNext(next)}
 ${field('Email', 'email', at({type: 'email', autocomplete: 'username', required: true, value: email, maxlength: 254}))}
 ${field('Password', 'password', at({type: 'password', autocomplete: 'current-password', required: true, maxlength: 72}))}
-<button class="btn">Sign in</button><p><a href="/portal/recover">Forgot your password?</a></p></form>
-<p>New here? <a href="/portal/signup">Create an account</a>. You can browse and configure without one.</p>`;
+<button class="btn">Sign in</button>${closed ? '' : html`<p><a href="/portal/recover">Forgot your password?</a></p>`}</form>
+${closed ? html`<p>This is a private test. Accounts are by invitation.</p>` : html`<p>New here? <a href="/portal/signup">Create an account</a>. You can browse and configure without one.</p>`}`;
 export const signup = ({error, email}) => html`<h1>Create your account</h1><p class="lede">Save boards, open them on any device and follow your quotes.</p>${err(error)}
 <form method="post" action="/portal/signup" class="card form">
 ${field('Work email', 'email', at({type: 'email', autocomplete: 'username', required: true, value: email, maxlength: 254}))}
@@ -28,9 +28,9 @@ export const recover = ({error}) => html`<h1>Reset your password</h1><p class="l
 export const checkMail = ({kind}) => html`<h1>Check your email</h1><p class="lede">${kind === 'recovery' ? 'If that address has an account, a reset link is on its way.' : 'If that address can be registered, a confirmation link is on its way. Already have an account? Sign in or reset your password.'}</p>
 <p>The link works once and expires in an hour.</p><p><a class="btn quiet" href="/portal/login">Back to sign in</a></p>`;
 // Opening the link only shows this page. The one-time code is used when the person presses the button, so mail scanners can't spend it.
-export const confirm = ({type, hash, error}) => html`<h1>${type === 'recovery' ? 'Reset your password' : 'Confirm your email'}</h1>${err(error)}
+export const confirm = ({type, hash, error, closed}) => html`<h1>${closed ? 'Set your password' : type === 'recovery' ? 'Reset your password' : 'Confirm your email'}</h1>${err(error)}
 ${hash ? html`<p class="lede">${type === 'recovery' ? 'Continue to choose a new password.' : 'One click and your account is ready.'}</p>
-<form method="post" action="/portal/confirm" class="card form"><input type="hidden" name="type" value="${type}"><input type="hidden" name="token_hash" value="${hash}"><button class="btn">${type === 'recovery' ? 'Continue' : 'Confirm my email'}</button></form>` : html`<p><a href="/portal/recover">Send a new link</a> or <a href="/portal/login">sign in</a>.</p>`}`;
+<form method="post" action="/portal/confirm" class="card form"><input type="hidden" name="type" value="${type}"><input type="hidden" name="token_hash" value="${hash}"><button class="btn">${type === 'recovery' ? 'Continue' : 'Confirm my email'}</button></form>` : closed ? html`<p>Ask for a new link, or <a href="/portal/login">sign in</a>.</p>` : html`<p><a href="/portal/recover">Send a new link</a> or <a href="/portal/login">sign in</a>.</p>`}`;
 export const mfa = ({error, next}) => html`<h1>Two-step sign-in</h1><p class="lede">Enter the 6-digit code from your authenticator app.</p>${err(error)}
 <form method="post" action="/portal/mfa" class="card form">${hiddenNext(next)}${field('Code', 'code', at({inputmode: 'numeric', autocomplete: 'one-time-code', pattern: '[0-9]{6}', maxlength: 6, required: true, autofocus: true}))}<button class="btn">Continue</button></form>
 <form method="post" action="/portal/logout" data-logout><button class="link">Cancel and sign out</button></form>`;

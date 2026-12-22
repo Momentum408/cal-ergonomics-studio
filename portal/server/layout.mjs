@@ -24,14 +24,14 @@ export function workspaces(ctx) {
 }
 
 // `from` names whoever a printed page is from: browsers print the title and use it as the PDF's file name
-export function page({title, from = 'Cal Ergonomics', ctx, path = '', view = path, body, narrow, wide, notice, scripts = []}) {
+export function page({title, from = 'Cal Ergonomics', ctx, path = '', view = path, body, narrow, wide, notice, scripts = [], banner = 'Local test build. Synthetic people and companies only.'}) {
   const spaces = ctx ? workspaces(ctx) : [], here = spaces.find(w => path === w.href || path.startsWith(w.href + '/'));
   return html`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} · ${from}</title><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0f2225">
 <link rel="stylesheet" href="/portal/assets/portal.css"><script src="/portal/assets/gate.js"></script><script type="module" src="/portal/assets/portal.js"></script>${scripts.map(s => html`<script type="module" src="/portal/assets/${s}"></script>`)}</head>
 <body${ctx ? html` data-owner="${ctx.user.owner}" data-page="${view}"` : ''}><a class="skip" href="#main">Skip to content</a>
-<div class="testbar">Local test build. Synthetic people and companies only.</div>
+<div class="testbar">${banner}</div>
 <header class="top"><a class="brand" href="/portal/">Cal <strong>Ergonomics</strong></a>
 ${ctx ? html`<details class="who"><summary><span class="who-place">${here ? html`<b>${here.name}</b> <span>${here.label}</span>` : html`<b>My account</b>`}</span></summary>
   <div class="who-menu"><p>Signed in as <b>${ctx.user.name}</b><br>${ctx.user.email}</p>

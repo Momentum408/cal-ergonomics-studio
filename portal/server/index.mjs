@@ -123,7 +123,7 @@ const DESIGN = 'design_requests?select=*,design_request_events(author_name,from_
 
 // ---------- signed out ----------
 const guest = {
-  'GET /portal/login': ({url}) => ({title: 'Sign in', narrow: true, body: v.login({next: safeNext(url.searchParams.get('next'))})}),
+  'GET /portal/login': ({url}) => ({title: 'Sign in', narrow: true, body: v.login({closed: cfg.hosted, next: safeNext(url.searchParams.get('next'))})}),
   'POST /portal/login': async ({form, session}) => {
     const email = text(form, 'email', 254).toLowerCase(), next = safeNext(form.next);
     let s;
@@ -131,7 +131,7 @@ const guest = {
     catch (e) {
       if (e.status >= 500) throw e;
       const error = e.status === 429 ? e.message : e.code === 'email_not_confirmed' ? 'Confirm your email first. The link is in the message we sent you.' : 'That email and password do not match.';
-      return {status: e.status === 429 ? 429 : 401, title: 'Sign in', narrow: true, body: v.login({error, email, next})};
+      return {status: e.status === 429 ? 429 : 401, title: 'Sign in', narrow: true, body: v.login({closed: cfg.hosted, error, email, next})};
     }
     attempts.delete('login:' + email);
     await endSession(session);
@@ -159,13 +159,13 @@ const guest = {
   },
   'GET /portal/confirm': ({url}) => {
     const type = url.searchParams.get('type'), hash = url.searchParams.get('token_hash') || '', ok = ['signup', 'recovery'].includes(type) && /^[\w-]{20,200}$/.test(hash);
-    return {status: ok ? 200 : 400, title: 'Confirm', narrow: true, body: v.confirm({type, hash: ok && hash, error: ok ? '' : 'This link is not complete.'})};
+    return {status: ok ? 200 : 400, title: 'Confirm', narrow: true, body: v.confirm({closed: cfg.hosted, type, hash: ok && hash, error: ok ? '' : 'This link is not complete.'})};
   },
   'POST /portal/confirm': async ({form, session}) => {
     const type = form.type === 'recovery' ? 'recovery' : 'signup';
     let s;
     try { s = await api.auth('/verify', {body: {type, token_hash: text(form, 'token_hash', 200)}}); }
-    catch (e) { if (e.status >= 500) throw e; return {status: 400, title: 'Link expired', narrow: true, body: v.confirm({type, error: 'This link has expired or was already used.'})}; }
+    catch (e) { if (e.status >= 500) throw e; return {status: 400, title: 'Link expired', narrow: true, body: v.confirm({closed: cfg.hosted, type, error: 'This link has expired or was already used.'})}; }
     await endSession(session);
     const mfa = await hasMfa(s.access_token), recovery = type === 'recovery';
     return go(mfa ? '/portal/mfa' : recovery ? '/portal/password' : '/portal/', jar.set(fromAuth(s, {mfa, recovery})));
@@ -174,6 +174,9 @@ const guest = {
   'POST /portal/logout': async ({session}) => { await endSession(session); return go('/portal/signed-out', jar.clear(), {'clear-site-data': '"cache"'}); },
   'GET /portal/signed-out': () => ({title: 'Signed out', narrow: true, scripts: ['signed-out.js'], body: v.signedOut()}),
 };
+
+// The online test sends no mail and takes no sign-ups: people come in by a one-time link (scripts/hosted.mjs).
+if (cfg.hosted) for (const page of ['signup', 'recover']) for (const method of ['GET', 'POST']) delete guest[`${method} /portal/${page}`];
 
 // ---------- signed in, second step still open ----------
 const secondStep = {
@@ -219,7 +222,7 @@ const member = [
     if (ctx.mfa) return go('/portal/security');
     const user = await api.auth('/user', {token: session.at, method: 'GET'});
     for (const f of user.factors || []) if (f.status !== 'verified') await api.auth(`/factors/${f.id}`, {token: session.at, method: 'DELETE'});
-    const f = await api.auth('/factors', {token: session.at, body: {factor_type: 'totp', friendly_name: 'Authenticator', issuer: 'Cal Ergonomics (local)'}});
+    const f = await api.auth('/factors', {token: session.at, body: {factor_type: 'totp', friendly_name: 'Authenticator', issuer: cfg.issuer}});
     const svg = f.totp.qr_code.replace(/^data:image\/svg\+xml;utf-?8,/, '');
     return securityPage(ctx, {enrol: {id: f.id, secret: f.totp.secret, qr: 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64')}});
   }],
@@ -495,7 +498,7 @@ const server = createServer(async (req, res) => {
     if (out instanceof Redirect) { res.writeHead(303, {...headers, ...out.headers, location: out.to}).end(); return; }
     if (out.json) { res.writeHead(out.status || 200, {...headers, 'content-type': 'application/json'}).end(JSON.stringify(out.json)); return; }
     if (out.file) { res.writeHead(200, {...headers, 'content-type': out.type, 'content-disposition': `attachment; filename="${out.name}"`}).end(out.file); return; }
-    res.writeHead(out.status || 200, {...headers, 'content-type': 'text/html; charset=utf-8'}).end(stamp(String(page({ctx: reply.ctx, path: url.pathname, view: viewOf(url, req.method), ...out})), reply.ctx));
+    res.writeHead(out.status || 200, {...headers, 'content-type': 'text/html; charset=utf-8'}).end(stamp(String(page({banner: cfg.banner, ctx: reply.ctx, path: url.pathname, view: viewOf(url, req.method), ...out})), reply.ctx));
   } catch (e) {
     console.error(new Date().toISOString(), e.stack);
     if (!res.headersSent) res.writeHead(500, {'content-type': 'text/plain'}); res.end();
@@ -504,7 +507,7 @@ const server = createServer(async (req, res) => {
 
 // Only start against this instance's own database.
 if (await api.rpc(null, 'is_instance', {p_id: cfg.instanceId}).catch(() => null) !== true) {
-  console.error('Cal portal refused to start: the local stack is not running, or its database belongs to another instance. Run: node portal/scripts/stack.mjs up');
+  console.error('Cal portal refused to start: its database is not running or belongs to another instance.' + (cfg.hosted ? '' : ' Run: node portal/scripts/stack.mjs up'));
   process.exit(1);
 }
-server.listen(cfg.port, '127.0.0.1', () => console.log(`Cal portal: ${cfg.origin}/portal/`));
+server.listen(cfg.port, cfg.listen, () => console.log(`Cal portal: ${cfg.origin}/portal/`));

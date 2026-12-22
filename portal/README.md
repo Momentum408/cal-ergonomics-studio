@@ -1,7 +1,7 @@
 # Cal Ergonomics portal (local development)
 
 One login and role-specific dashboards for clients, designers, dealers, the Cal team and executives.
-Everything here runs on one machine. Nothing is deployed, and no cloud project is used.
+Development runs on one machine. A private, invitation-only online test can also be set up; see "Online test".
 
 ## Isolation
 
@@ -9,7 +9,7 @@ Everything here runs on one machine. Nothing is deployed, and no cloud project i
 - Own hostname, `http://cal-portal.localhost:4810`, so cookies and browser storage are never shared with other local apps.
 - `scripts/docker-guard.mjs` runs before every stack command. Docker must be reachable through a Unix socket on this machine, owned by you or root. A remote `DOCKER_HOST` or any `DOCKER_CONTEXT` is refused before Docker is contacted, and every call names the socket, so the active Docker context is never used. (A socket that you have tunnelled to another machine yourself can't be recognised.)
 - Volumes, networks and containers carry this instance's label. Anything under our name without it is refused before any write, including when `.env.local` is missing. The database's own instance id is read before migrations write.
-- `server/config.mjs` is the only source of configuration. It accepts exactly this local stack and stops on anything missing or different. General variables such as `SUPABASE_URL` or `DATABASE_URL` are never read or passed on.
+- `server/config.mjs` is the only source of configuration. It accepts exactly this local stack, or a complete online-test set-up when `CAL_PORTAL_ENV=hosted-test`, and stops on anything missing or different. General variables such as `SUPABASE_URL` or `DATABASE_URL` are never read or passed on.
 - Secrets are generated on your machine into `portal/.env.local`, which git ignores, and never appear in command arguments.
 - Mail goes to a local test inbox (http://127.0.0.1:4813) that has no relay. People and companies are synthetic and use the reserved `.test` domain.
 
@@ -38,6 +38,13 @@ node portal/test/leads.browser.mjs      # the Leads section: search, one lead, a
 node portal/scripts/stack.mjs down      # stop, keep data
 node portal/scripts/stack.mjs reset     # delete this stack's data and start again
 ```
+
+## Online test
+
+`render.yaml` runs the same server against one Supabase project. There is no sign-up and no mail: each person is invited by a link that works once.
+`node portal/scripts/hosted.mjs setup <instance id>` and `invite <email> <origin> [roles]` print the SQL for that project. They connect to nothing.
+The project's data API must also serve the `portal` schema. Nobody but invited addresses can be added, even straight through Supabase.
+This is a test, not the launch: no backups, mail or monitoring are set up, and it sleeps when nobody uses it.
 
 To only look at the pages, no Docker, database or account is needed:
 
