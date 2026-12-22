@@ -11,7 +11,7 @@ Plain HTML/CSS/JS, no build step — works on GitHub Pages, Netlify, Vercel or C
 ## Shared header and search metadata
 
 Every public page gets the same header, and its title, description, canonical address, link preview and structured data, from
-one script. Run it after changing `assets/shell.css`, `assets/shell.js` or any page; `tools/catalogue/build.py` runs it too.
+one script (Python 3.9 or newer; the catalogue generator itself needs 3.12). Run it after changing `assets/shell.css`, `assets/shell.js` or any page; `tools/catalogue/build.py` runs it too.
 
 ```
 python3 tools/site/shell.py                 # rewrite pages, sitemap.xml and robots.txt; safe to repeat

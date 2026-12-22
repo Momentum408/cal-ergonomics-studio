@@ -2,10 +2,11 @@
 const officeAssetBase = new URL('.', document.currentScript.src);
 const productHost = document.getElementById('chapter-products');
 const officeHost = productHost || document.getElementById('office-chapter');
+const officeHeading = productHost ? 'h2' : 'h1'; // the standalone page has no other main heading
 const officeTemplate = document.createElement('template');
 officeTemplate.innerHTML = `<section class="journey" aria-labelledby="chapter-title">
   <div class="stage">
-    <div class="stage-heading"><h2 class="scene-title" id="chapter-title"><span>Corporate &amp; Technology</span></h2><a class="skip-film" href="#furniture">View furniture ↓</a></div>
+    <div class="stage-heading"><${officeHeading} class="scene-title" id="chapter-title"><span>Corporate &amp; Technology</span></${officeHeading}><a class="skip-film" href="#furniture">View furniture ↓</a></div>
     <div class="screen">
       <canvas class="film-ambient" width="128" height="4" aria-hidden="true"></canvas>
       <img id="still" src="${officeFilm.still('entrance')}" alt="Aerial view of the timber-and-glass office among oaks, with the Cal Ergonomics truck parked on the driveway.">

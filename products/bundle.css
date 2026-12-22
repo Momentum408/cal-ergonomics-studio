@@ -258,8 +258,8 @@ header nav a.project{white-space:nowrap}
 /* Firm content pulled from cal-ergonomics.com: what we do, the 14 lines, team, footer */
 .firm{max-width:100rem;margin:auto;padding:clamp(3rem,7vw,7rem) var(--pad) 0}
 .firm .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .9rem;color:#b9cfd2}
-.firm h2{font:400 clamp(2.6rem,5.2vw,5.4rem)/.98 "Instrument Serif",Georgia,serif;letter-spacing:-.04em;margin:0;text-wrap:balance}
-.firm h2 em{font-weight:400}
+.firm :is(h1,h2){font:400 clamp(2.6rem,5.2vw,5.4rem)/.98 "Instrument Serif",Georgia,serif;letter-spacing:-.04em;margin:0;text-wrap:balance}
+.firm :is(h1,h2) em{font-weight:400}
 .firm .lede{max-width:56ch;line-height:1.55;margin:1.1rem 0 0;font-size:clamp(1rem,1.15vw,1.12rem)}
 .assist{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem;list-style:none;padding:0;margin:2.4rem 0 0}
 .assist li{border-top:1px solid var(--ink);padding-top:1rem;line-height:1.5}
@@ -1488,12 +1488,12 @@ article > a + .sp-browse{margin-left:1.4rem}
 #about .lines-link{display:inline-flex;align-items:center;gap:.5rem;min-height:2.9rem;padding:.4rem 1.3rem;border:1px solid var(--ink);border-radius:2rem;text-decoration:none;color:var(--ink);transition:background .2s,color .2s}
 #about .lines-link:hover{background:var(--ink);color:#0d2022}
 /* Fade-ins (only when motion is allowed; about.js adds .ab-anim) */
-#about.ab-anim [data-reveal]:not(h2){opacity:0;transform:translateY(18px);transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
-#about.ab-anim [data-reveal].in:not(h2){opacity:1;transform:none}
+#about.ab-anim [data-reveal]:not(h1,h2){opacity:0;transform:translateY(18px);transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+#about.ab-anim [data-reveal].in:not(h1,h2){opacity:1;transform:none}
 #about.ab-anim .ab-box[data-reveal].in{transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),border-color .2s,box-shadow .25s}
 #about.ab-anim .ab-box[data-reveal].in:hover{transform:translateY(-2px)}
-#about.ab-anim h2 .ab-w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(4px);transition:opacity .6s ease calc(var(--i)*55ms),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--i)*55ms),filter .6s ease calc(var(--i)*55ms)}
-#about.ab-anim h2.in .ab-w{opacity:1;transform:none;filter:none}
+#about.ab-anim :is(h1,h2) .ab-w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(4px);transition:opacity .6s ease calc(var(--i)*55ms),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--i)*55ms),filter .6s ease calc(var(--i)*55ms)}
+#about.ab-anim :is(h1,h2).in .ab-w{opacity:1;transform:none;filter:none}
 #about.ab-anim .ab-box[open] ul,#about.ab-anim .ab-box[open] .ab-body{animation:abFade .45s ease both}
 @keyframes abFade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 /* Lines page: colour per manufacturer, full-colour logos, drop shadows (Artur 2026-12-21) */
@@ -1520,7 +1520,7 @@ article > a + .sp-browse{margin-left:1.4rem}
 .lib-grid .grp-t span{font-size:.8rem;color:var(--muted,#c1d5d7)}
 @media (max-width:700px){.lib-genres{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--pad,1rem));padding-inline:var(--pad,1rem)}.lib-genres::-webkit-scrollbar{display:none}.lib-genres a{flex:none}}
 /* No italics in headings (Artur 2026-12-21) */
-h1 em,h2 em,h3 em,.h1-serif em,.firm h2 em{font-style:normal!important}
+h1 em,h2 em,h3 em,.h1-serif em,.firm :is(h1,h2) em{font-style:normal!important}
 /* Lines page: bigger product pictures, stacked under the logo */
 .mk-card a{grid-template-columns:1fr!important;grid-template-rows:auto auto 1fr!important;align-items:start!important}
 .mk-card .mk-media{aspect-ratio:4/3!important;width:100%;display:grid;place-items:center;overflow:hidden}

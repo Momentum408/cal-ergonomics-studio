@@ -227,7 +227,7 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset, mak
       <ul class="sc-others">{others}<li><a href="../../../catalogue/index.html">OM Seating 3D Studio</a></li><li><a href="../../index.html">Full product library</a></li></ul>{f'<p class="sc-mk-more"><a class="textlink" href="../../../manufacturers/{slug}/index.html">About {esc(title)} at Cal Ergonomics →</a></p>' if maker else ''}
     </section>
   </main>
-''' + foot(3, '<script src="../../sections.js?v=11" defer></script>')
+''' + foot(3, '<script src="../../sections.js?v=12" defer></script>')
 
 
 def cover(key, m, srcset):

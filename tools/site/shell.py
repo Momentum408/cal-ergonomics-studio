@@ -224,13 +224,14 @@ def shell(rel, page, base, index):
     if rel.startswith(EMBEDDED):
         return page
     up = '../' * rel.count('/')
+    css, js = f'{up}assets/shell.css?v={stamp("shell.css")}', f'{up}assets/shell.js?v={stamp("shell.js")}'
     page, n = re.subn(r'<header\b.*?</header>', lambda m: header(rel), page, count=1, flags=re.S)
     if n != 1:
         sys.exit(f'{rel}: no header to replace')
     page = re.sub(r'[ \t]*<link rel="stylesheet" href="[^"]*assets/shell\.css[^"]*">\n?', '', page)
     page = re.sub(r'[ \t]*<script src="[^"]*(?:products/site-nav|products/nav-fx|assets/shell)\.js[^"]*" defer></script>\n?', '', page)
-    page = re.sub(r'\s*</head>', lambda m: f'\n  <link rel="stylesheet" href="{up}assets/shell.css?v={stamp('shell.css')}">\n</head>', page, count=1)
-    page = re.sub(r'\s*</body>(?![\s\S]*</body>)', lambda m: f'\n  <script src="{up}assets/shell.js?v={stamp('shell.js')}" defer></script>\n</body>', page, count=1)
+    page = re.sub(r'\s*</head>', lambda m: f'\n  <link rel="stylesheet" href="{css}">\n</head>', page, count=1)
+    page = re.sub(r'\s*</body>(?![\s\S]*</body>)', lambda m: f'\n  <script src="{js}" defer></script>\n</body>', page, count=1)
     if rel == 'catalogue/index.html' and 'data-shell' not in page:
         page = page.replace('<html lang="en"', '<html lang="en" data-shell="light"', 1)
     return page

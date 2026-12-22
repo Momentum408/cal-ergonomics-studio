@@ -7,17 +7,18 @@ import {dirname, join} from 'node:path';
 import {test} from 'node:test';
 import {fileURLToPath} from 'node:url';
 
-const root = fileURLToPath(new URL('../../../', import.meta.url)), read = p => readFileSync(join(root, p), 'utf8'), {base, index} = JSON.parse(read('tools/site/site.json'));
+const PY = process.env.PYTHON || 'python3', root = fileURLToPath(new URL('../../../', import.meta.url)), read = p => readFileSync(join(root, p), 'utf8'), {base, index} = JSON.parse(read('tools/site/site.json'));
 const walk = d => readdirSync(join(root, d), {withFileTypes: true}).flatMap(e => e.name.startsWith('.') || ['node_modules', 'portal', 'tools', 'docs'].includes(e.name) && !d ? [] : e.isDirectory() ? walk(d + e.name + '/') : e.name.endsWith('.html') ? [d + e.name] : []);
 const all = walk(''), embedded = all.filter(p => /^catalogue\/(Catalogue\/tours|Truly Chair Study)\//.test(p)), pages = all.filter(p => !embedded.includes(p)), PRIVATE = ['spaces/spec.html'], open = pages.filter(p => !PRIVATE.includes(p));
 const one = (s, re) => { const m = [...s.matchAll(re)]; assert.equal(m.length, 1, `${m.length} × ${re}`); return m[0][1]; };
 const facts = new Map(pages.map(p => { const s = read(p), h = s.slice(0, s.indexOf('</head>')); return [p, {s, h, title: one(h, /<title>(.*?)<\/title>/g), desc: one(h, /<meta name="description" content="([^"]*)">/g)}]; }));
 
-test('running the pass again changes nothing', () => { execFileSync('python3', [join(root, 'tools/site/shell.py'), '--check']); assert.ok(pages.length > 130); });
+test('running the pass again changes nothing', () => { execFileSync(PY, [join(root, 'tools/site/shell.py'), '--check']); assert.ok(pages.length > 130); });
 test('every title and description is its own, whole and a sensible length', () => {
   for (const k of ['title', 'desc']) { const seen = new Map(); for (const [p, f] of facts) { assert.ok(!seen.has(f[k]), `${p} and ${seen.get(f[k])} share a ${k}`); seen.set(f[k], p); } }
   for (const [p, f] of facts) { assert.ok(f.title.length >= 12 && f.title.length <= 75, `${p}: title ${f.title.length}`); assert.ok(f.desc.length >= 40 && f.desc.length <= 175, `${p}: description ${f.desc.length}`); assert.match(f.desc, /[.!?…”")]$/, p); }
 });
+test('every page has exactly one main heading', () => { for (const p of pages) assert.equal((facts.get(p).s.match(/<h1[\s>]/g) || []).length, 1, p); });
 test('canonical and preview addresses are absolute, on the configured site, and never carry a query', () => {
   for (const p of open) {
     const {h} = facts.get(p), url = one(h, /<link rel="canonical" href="([^"]*)">/g); assert.equal(url, base + p.replace(/(^|\/)index\.html$/, '$1'));
@@ -54,7 +55,7 @@ test('every page has the same menu, one current entry at most, and no link to a 
 test('launch: one setting moves every address, and a working copy can not be indexed', () => {
   const dir = mkdtempSync(join(tmpdir(), 'cal-shell-')); try {
     for (const p of ['tools/site/shell.py', 'assets/shell.css', 'assets/shell.js', 'assets/share', 'index.html', 'products/truly/index.html', 'spaces/spec.html']) { mkdirSync(dirname(join(dir, p)), {recursive: true}); cpSync(join(root, p), join(dir, p), {recursive: true}); }
-    const go = c => { writeFileSync(join(dir, 'tools/site/site.json'), JSON.stringify(c)); return spawnSync('python3', [join(dir, 'tools/site/shell.py')], {encoding: 'utf8'}); };
+    const go = c => { writeFileSync(join(dir, 'tools/site/site.json'), JSON.stringify(c)); return spawnSync(PY, [join(dir, 'tools/site/shell.py')], {encoding: 'utf8'}); };
     for (const b of [base, 'https://localhost/', 'https://127.0.0.1/']) assert.equal(go({base: b, index: true}).status, 1, b); assert.equal(go({base: 'http://example.test/', index: true}).status, 1); assert.equal(go({base: 'https://example.test', index: true}).status, 1);
     assert.equal(go({base: 'https://furniture.example/', index: true}).status, 0); const t = readFileSync(join(dir, 'products/truly/index.html'), 'utf8'); assert.ok(!t.includes(base)); assert.match(t, /rel="canonical" href="https:\/\/furniture\.example\/products\/truly\/"/); assert.doesNotMatch(t, /noindex/);
     assert.match(readFileSync(join(dir, 'spaces/spec.html'), 'utf8'), /noindex/); assert.match(readFileSync(join(dir, 'robots.txt'), 'utf8'), /Disallow: \/portal\/\n\nSitemap: https:\/\/furniture\.example\/sitemap\.xml/);
