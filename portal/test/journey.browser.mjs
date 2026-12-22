@@ -157,8 +157,9 @@ try {
   await phone.goto(at('/portal/login')); await login(phone, sol); await phone.goto(at('/products/index.html')); await phone.waitForSelector('[data-portal-link]', {state: 'attached'}); assert.deepEqual(await board(phone), [], "the next person does not see Ana's board");
   await login(phone, ana); await phone.goto(at(project)); await phone.click('[data-open-project]'); await phone.waitForFunction(() => window.calBoard?.items.length === 3);
   const tab = await phone.context().newPage(); await tab.goto(at('/products/index.html')); await tab.waitForFunction(() => window.calBoard?.items.length === 3);
-  await phone.goto(at(project)); await phone.click('.who summary'); await phone.click('[data-logout] button'); await phone.waitForURL('**/signed-out');
-  assert.deepEqual(await phone.evaluate(() => Object.keys(localStorage).filter(k => k !== 'cal-units')), []); assert.equal(await tab.evaluate(() => window.calBoard.items.length), 0, 'other tabs forget it too');
+  await phone.goto(at(project)); const mine = await phone.evaluate(() => document.body.dataset.owner); await phone.click('.who summary'); await phone.click('[data-logout] button'); await phone.waitForURL('**/signed-out');
+  // what the other tab writes as a guest, and Sol's own locked entry, may be there; nothing of Ana's may
+  assert.deepEqual(await phone.evaluate(o => Object.keys(localStorage).filter(k => k.includes(o) || /board|spec|portal-for|portal-held/.test(k)), mine), []); await tab.waitForFunction(() => window.calBoard?.items.length === 0); assert.equal(await tab.evaluate(() => window.calBoard.items.length), 0, 'other tabs forget it too');
   assert.equal((await phone.context().cookies()).length, 0); await phone.goBack(); assert.doesNotMatch(await phone.content(), /Second floor/); await shot(phone, '15-signed-out', false);
   ok('switching accounts and signing out leave no board, page or cookie behind');
   const rows = await must(rest((await signIn(ana.email, ana.password)).access_token, 'quote_requests?select=number')); assert.equal(rows.length, 1);

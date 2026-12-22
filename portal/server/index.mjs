@@ -1,11 +1,11 @@
-import {createHmac} from 'node:crypto';
+import {createCipheriv, createDecipheriv, createHash, createHmac, randomBytes} from 'node:crypto';
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {loadConfig} from './config.mjs';
 import {HttpError, backend} from './backend.mjs';
 import {catalogue} from './catalogue.mjs';
-import {claims, sessions} from './session.mjs';
+import {claims, hinted, sessions} from './session.mjs';
 import {page, workspaces} from './layout.mjs';
 import {serveSite, typeOf} from './site.mjs';
 import * as v from './views.mjs';
@@ -13,7 +13,7 @@ import * as v from './views.mjs';
 const siteRoot = fileURLToPath(new URL('../../', import.meta.url)), assets = fileURLToPath(new URL('../public/', import.meta.url));
 const cfg = loadConfig(), api = backend(cfg), jar = sessions(cfg), cat = catalogue(siteRoot);
 const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
-const ASSETS = new Set(['portal.css', 'portal.js', 'store.js', 'save.js', 'signed-out.js', 'board-bridge.js']);
+const ASSETS = new Set(['portal.css', 'gate.js', 'portal.js', 'store.js', 'save.js', 'signed-out.js', 'board-bridge.js']);
 const SECURITY = {
   'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'same-origin', 'cross-origin-opener-policy': 'same-origin',
   'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
@@ -49,6 +49,18 @@ async function readBody(req) {
 // and a key only their own live session can fetch. The same every time, so unsaved edits open again after signing in.
 const boardOwner = id => createHmac('sha256', cfg.cookieKey).update('cal-board-owner:' + id).digest('hex').slice(0, 24);
 const boardKey = id => createHmac('sha256', cfg.cookieKey).update('cal-board-key:' + id).digest('base64url');
+// Work an earlier revision left readable in a browser is locked for its owner even when their session is over: anyone
+// may lock (it is only ever text the browser already holds), only the owner's live session can unlock.
+const heldKey = owner => createHash('sha256').update(`cal-held-work:${cfg.cookieKey}:${owner}`).digest();
+function sealHeld(owner, value) {
+  if (!/^[0-9a-f]{24}$/.test(owner || '') || typeof value !== 'string') throw new HttpError(422, 'Unreadable request.');
+  const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', heldKey(owner), iv), body = Buffer.concat([c.update(value, 'utf8'), c.final()]);
+  return Buffer.concat([iv, c.getAuthTag(), body]).toString('base64url');
+}
+function openHeld(owner, sealed) {
+  try { const b = Buffer.from(String(sealed), 'base64url'), d = createDecipheriv('aes-256-gcm', heldKey(owner), b.subarray(0, 12)); d.setAuthTag(b.subarray(12, 28)); return Buffer.concat([d.update(b.subarray(28)), d.final()]).toString('utf8'); }
+  catch { throw new HttpError(422, 'That saved work cannot be opened.'); }
+}
 
 // ---------- session ----------
 const fromAuth = (s, extra) => ({at: s.access_token, rt: s.refresh_token, exp: Date.now() + s.expires_in * 1000, ...extra});
@@ -137,6 +149,7 @@ const guest = {
     const mfa = await hasMfa(s.access_token), recovery = type === 'recovery';
     return go(mfa ? '/portal/mfa' : recovery ? '/portal/password' : '/portal/', jar.set(fromAuth(s, {mfa, recovery})));
   },
+  'POST /portal/api/seal': async ({form}) => { limit('seal:' + form.owner, 30, 5); return {json: {sealed: sealHeld(form.owner, form.text)}}; },
   'POST /portal/logout': async ({session}) => { await endSession(session); return go('/portal/signed-out', jar.clear(), {'clear-site-data': '"cache"'}); },
   'GET /portal/signed-out': () => ({title: 'Signed out', narrow: true, scripts: ['signed-out.js'], body: v.signedOut()}),
 };
@@ -283,6 +296,7 @@ const member = [
   ['POST /portal/admin/(grant|revoke)', ({ctx, m, form}) => adminAction(ctx, m[1] + '_staff_role', {p_user: uuidOf(form.user), p_role: ['rep', 'executive', 'admin'].includes(form.role) ? form.role : null})],
   ['POST /portal/admin/trade', ({ctx, form}) => adminAction(ctx, 'review_trade_application', {p_application: uuidOf(form.application), p_approve: {approve: true, decline: false}[form.decision] ?? null, p_note: text(form, 'note', 1000)})],
 
+  ['POST /portal/api/unseal', ({ctx, form}) => ({json: {text: openHeld(ctx.user.owner, form.sealed)}})],
   // used by the project board on the public pages of this same local origin
   ['POST /portal/api/save', async ({ctx, form}) => {
     const items = Array.isArray(form.items) ? form.items : [];
@@ -327,6 +341,24 @@ async function adminAction(ctx, fn, args) {
   catch (e) { if (![400, 403, 409, 422].includes(e.status)) throw e; return {...await adminPage(ctx, e.message), status: e.status}; }
 }
 
+// An open page asks whether it may stay on screen. The answer comes from building that page again with today's rights,
+// so it follows every rule the page itself follows: membership, role, assignment, and the database's own row rules.
+const find = (method, path) => { for (const r of member) { const m = r.method === method && path.match(r.re); if (m) return {...r, m}; } };
+async function mayView(ctx, session, view) {
+  let url; try { url = new URL(view, cfg.origin); } catch { return false; }
+  const route = url.origin === cfg.origin && !url.pathname.startsWith('/portal/api/') && find('GET', url.pathname);
+  if (!route) return true; // an error page: nothing private on it
+  try { await route.run({ctx, session, url, m: route.m, form: null}); return true; }
+  catch (e) { if (e instanceof HttpError && [403, 404].includes(e.status)) return false; throw e; }
+}
+// the page a form's answer stands for, when the answer is shown at the form's own address
+function viewOf(url, method) {
+  if (method === 'GET') return url.pathname + url.search;
+  let path = url.pathname;
+  while (path.length > 8 && !find('GET', path)) path = path.slice(0, path.lastIndexOf('/'));
+  return path;
+}
+
 // ---------- request handling ----------
 async function portal(req, url, reply) {
   const key = `${req.method} ${url.pathname}`, isApi = url.pathname.startsWith('/portal/api/');
@@ -336,7 +368,11 @@ async function portal(req, url, reply) {
   const session = await current(req, reply);
   if (key === 'GET /portal/api/me') {
     if (!session || session.mfa && session.aal !== 'aal2') return {json: {signedIn: false}};
-    try { const ctx = await context(session); return {json: {signedIn: true, owner: ctx.user.owner, key: boardKey(ctx.user.id), name: ctx.user.name}}; }
+    if (!hinted(req)) reply.cookie ||= jar.hint;
+    try {
+      const ctx = await context(session), view = url.searchParams.get('page');
+      return {json: {signedIn: true, owner: ctx.user.owner, key: boardKey(ctx.user.id), name: ctx.user.name, ...(view && {page: await mayView(ctx, session, view)})}};
+    }
     catch (e) { if (e.status !== 401) throw e; reply.cookie = jar.clear(); return {json: {signedIn: false}}; }
   }
   const form = req.method === 'POST' ? await readBody(req) : null;
@@ -346,13 +382,18 @@ async function portal(req, url, reply) {
   if (secondStep[key]) return waiting ? secondStep[key]({url, form, session}) : go('/portal/');
   if (waiting) { if (isApi) throw new HttpError(401, 'Finish signing in to continue.'); return go('/portal/mfa'); }
   if (session.recovery && url.pathname !== '/portal/password') return go('/portal/password');
-  const route = member.map(r => ({...r, m: r.method === req.method && url.pathname.match(r.re)})).find(r => r.m);
+  // a page left open by one person must not act for the next one who signs in
+  if (form?.as !== undefined && form.as !== boardOwner(session.sub)) throw new HttpError(409, 'This page was opened by a different account. Nothing was changed. Open it again to continue.');
+  const route = find(req.method, url.pathname);
   const ctx = await context(session);
   reply.ctx = ctx;
   if (!route) throw new HttpError(404, 'This page does not exist.');
   if (!ctx.companies.length && !ctx.staff.length && ['/portal/'].includes(url.pathname)) return go('/portal/welcome');
   return route.run({ctx, session, form, url, m: route.m});
 }
+
+// every form carries whose page it was on
+const stamp = (text, ctx) => ctx ? text.replace(/<form\b[^>]*method="post"[^>]*>/g, m => `${m}<input type="hidden" name="as" value="${ctx.user.owner}">`) : text;
 
 const server = createServer(async (req, res) => {
   const reply = {};
@@ -375,13 +416,13 @@ const server = createServer(async (req, res) => {
       if (!(e instanceof HttpError)) { console.error(new Date().toISOString(), req.method, url.pathname, e.stack); e = new HttpError(500, 'Something went wrong on our side. Please try again.'); }
       // the session ended elsewhere (signed out, password changed, access removed)
       if (e.status === 401) { reply.cookie = jar.clear(); if (!url.pathname.startsWith('/portal/api/')) out = go('/portal/login'); }
-      out ||= url.pathname.startsWith('/portal/api/') ? {status: e.status, json: {error: e.message}} : {status: e.status, title: 'Problem', narrow: true, body: v.message({title: {404: 'We could not find that', 403: 'Not allowed', 429: 'Please wait', 409: 'Something changed'}[e.status] || 'That did not work', text: e.message})};
+      out ||= url.pathname.startsWith('/portal/api/') ? {status: e.status, json: {error: e.message}} : {status: e.status, view: '', title: 'Problem', narrow: true, body: v.message({title: {404: 'We could not find that', 403: 'Not allowed', 429: 'Please wait', 409: 'Something changed'}[e.status] || 'That did not work', text: e.message})};
     }
     const headers = {...SECURITY}, cookie = out.cookie || reply.cookie;
     if (cookie) headers['set-cookie'] = cookie;
     if (out instanceof Redirect) { res.writeHead(303, {...headers, ...out.headers, location: out.to}).end(); return; }
     if (out.json) { res.writeHead(out.status || 200, {...headers, 'content-type': 'application/json'}).end(JSON.stringify(out.json)); return; }
-    res.writeHead(out.status || 200, {...headers, 'content-type': 'text/html; charset=utf-8'}).end(String(page({ctx: reply.ctx, path: url.pathname, ...out})));
+    res.writeHead(out.status || 200, {...headers, 'content-type': 'text/html; charset=utf-8'}).end(stamp(String(page({ctx: reply.ctx, path: url.pathname, view: viewOf(url, req.method), ...out})), reply.ctx));
   } catch (e) {
     console.error(new Date().toISOString(), e.stack);
     if (!res.headersSent) res.writeHead(500, {'content-type': 'text/plain'}); res.end();

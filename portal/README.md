@@ -24,7 +24,7 @@ node portal/server/index.mjs            # http://cal-portal.localhost:4810/porta
 
 node --test portal/test/*.test.mjs      # config, Docker guard (stubbed), and attacks on the data API with real tokens
 node portal/test/journey.browser.mjs    # milestone 1 in real browsers; needs Playwright and the server running
-node portal/test/privacy.browser.mjs    # whose board is shown: expiry, offline, other accounts, two tabs, back button
+node portal/test/privacy.browser.mjs    # whose work is shown: expiry, offline, other accounts, lost access, two tabs, back button
 
 node portal/scripts/stack.mjs down      # stop, keep data
 node portal/scripts/stack.mjs reset     # delete this stack's data and start again
@@ -36,11 +36,27 @@ The script will not remove it, and neither should a blanket Docker command: find
 
 ## How it fits together
 
-- The portal server serves the public site from this folder unchanged and adds one script tag, `board-bridge.js`, on the way out. No public file is edited, so the published site has no login that can't work there.
-- The browser holds one encrypted HttpOnly cookie. Tokens never reach page scripts or browser storage. The server has no privileged key: it calls the APIs as the visitor, and the database decides.
-- The site's own board keys only ever hold a guest board. A signed-in person's board is a separate entry, encrypted with a key that only their live session can fetch (`public/store.js`). It is shown only after the server confirms who is signed in, and hidden again when a tab is hidden, left for five minutes, goes offline or loses its session. Unsaved edits wait, encrypted, for the same person.
-- Signing out deletes that person's board and work from every tab of that browser.
-- Known limits: an open, visible tab can take up to about a minute to notice a session that was ended on the server. A spec sheet or configuration left unfinished when a session expires is taken off the pages but stays readable in browser storage until its owner or someone else signs in. An encrypted board stays until its owner signs out.
+- The portal server serves the public site from this folder unchanged and adds two script tags on the way out: `gate.js` first, `board-bridge.js` last. No public file is edited, so the published site has no login that can't work there.
+- The browser holds one encrypted HttpOnly cookie, plus `cal_portal_hint`, which only says that this browser has been signed in. Tokens never reach page scripts or browser storage. The server has no privileged key: it calls the APIs as the visitor, and the database decides.
+- The site's own storage keys only ever hold a guest's work. A signed-in person's board, unfinished spec sheets, product and chair configurations, compare list and recently viewed products are one entry, encrypted with a key that only their live session can fetch. `gate.js` answers the page's reads and writes; `store.js` decides for whom.
+- In a browser that has been signed in, the public page's scripts are sent held back and start once identity is settled, so nothing is drawn and then removed. Guests get the page as it is, with no cookie and no wait.
+- What you make as a guest moves into your account when you sign in. Where the account already has its own version, that one stays and the guest copy is left alone.
+- Signing out deletes that person's board and work from every tab of that browser, after a warning if something is unfinished.
+
+### When private work leaves the screen
+
+| What happens | Private portal page | Public page showing someone's unfinished work |
+| --- | --- | --- |
+| Tab hidden, page left, or gone offline | At once: everything is taken out of the document | At once: covered, and not printable or focusable |
+| Five minutes without use | Same | Same |
+| Signed out, or another account, in another tab | At once, then on to sign-in or the other workspace | At once, then the page loads again from nothing |
+| Session, membership, role or assignment ended on the server | On the next check: when the tab is shown again, or within about a minute while in use | Session: same. Memberships don't affect it |
+| Back or forward button | Emptied when left, loaded again from the server | Covered until confirmed |
+
+The same person with the same access gets the page back as it was, half-typed answers included. Actions never depend on
+these checks: the server and database decide each one again, and a form left open by one account is refused under another (409).
+
+- Known limits. A visible tab in use can show a page for up to about a minute after access ended on the server. Under the cover of a public page the text is still in that tab's memory until identity is settled. A public page waits up to four seconds for an identity answer, then starts without the account's work; an unfinished spec started in that state is not kept. A shared link can carry a configuration in its address, and that stays in the browser's history. Work locked for someone stays in the browser, encrypted, until they sign out there. Work that revision 3 left readable is locked on the first page load that reaches the server.
 - Prices on a board come from the visitor's browser. They are labelled as unverified estimates everywhere and are never copied into a proposal or counted in the executive's proposal totals.
 
 ## Not built yet

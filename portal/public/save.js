@@ -23,7 +23,7 @@ form.addEventListener('submit', async event => {
     if (state.status !== 'account') throw new Error('We could not confirm who is signed in. Reload this page to try again.');
     const project = form.elements.name.value.trim();
     localStorage.setItem('cal-project-board-v1-name', project);
-    const r = await call('/portal/api/save', {company: linked?.company || form.elements.company.value, project: linked?.project, version: linked?.version, name: project, items, key: linked ? null : saveKey()});
+    const r = await call('/portal/api/save', {company: linked?.company || form.elements.company.value, project: linked?.project, version: linked?.version, name: project, items, as: document.body.dataset.owner, key: linked ? null : saveKey()});
     if (state.status === 'account') await setLink({company: r.company, project: r.project_id, version: r.version});
     await flush(); location.href = r.url;
   } catch (e) { fail(e.message); busy = false; }

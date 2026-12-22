@@ -4,11 +4,11 @@
 import assert from 'node:assert/strict';
 import {randomBytes, randomUUID} from 'node:crypto';
 import {createRequire} from 'node:module';
-import {cfg, createPerson, must, rpc} from '../scripts/local-client.mjs';
+import {cfg, createPerson, enrolMfa, must, rpc, totp} from '../scripts/local-client.mjs';
 import {sql} from '../scripts/stack-lib.mjs';
 
 const {chromium} = createRequire(import.meta.url)('playwright');
-const run = randomBytes(3).toString('hex'), at = p => cfg.origin + p, PUBLIC = '/products/index.html', ME = '**/portal/api/me';
+const run = randomBytes(3).toString('hex'), at = p => cfg.origin + p, PUBLIC = '/products/index.html', ME = '**/portal/api/me*';
 const NAME = 'Orchid Wing', EDITED = 'Orchid Wing revised', SPEC = 'ORCHID-7', SECRET = 'orchid';
 const person = async (who, company) => { const p = await createPerson({email: `${who}.${run}@${who}.test`, password: randomBytes(12).toString('hex'), name: who}); p.company = await must(rpc(p.token, 'create_company', {p_name: company})); return p; };
 const items = [{id: 'truly', space: 'corporate', zone: '', qty: 7, note: 'orchid note', cfg: {spec: SPEC, title: 'Truly orchid', head: 'Orchid back', opts: [], unit: 10, pv: 'x', at: '2026-12-21'}}];
@@ -22,7 +22,7 @@ async function profile() {
   // kept outside the page, so a word drawn just before the page reloads itself still counts
   const leaks = []; seen.set(context, leaks); await context.exposeFunction('leaked', t => { leaks.push(t); });
   await context.addInitScript(secret => {
-    const look = () => { const t = (document.body?.innerText || '') + ' ' + (document.querySelector('dialog.board')?.textContent || '') + ' ' + [...document.querySelectorAll('input,textarea')].map(i => i.value).join(' '); if (t.toLowerCase().includes(secret)) window.leaked(t.toLowerCase().split(secret)[1].slice(0, 40)); };
+    const look = () => { const t = (document.body?.innerText || '') + ' ' + (document.documentElement.hasAttribute('data-cal-hidden') ? '' : document.querySelector('dialog.board')?.textContent || '') + ' ' + (document.documentElement.hasAttribute('data-cal-hidden') ? '' : [...document.querySelectorAll('input,textarea')].map(i => i.value).join(' ')); if (t.toLowerCase().includes(secret)) window.leaked(t.toLowerCase().split(secret)[1].slice(0, 40)); };
     new MutationObserver(look).observe(document, {childList: true, subtree: true, characterData: true, attributes: true});
     addEventListener('DOMContentLoaded', look); setInterval(look, 25);
   }, SECRET);
@@ -34,7 +34,7 @@ async function login(page, p) {
 }
 // the page may reload itself once to drop half-finished work it had already drawn; ask again if that interrupts
 const ask = async (page, ...args) => { for (let i = 0; ; i++) try { return await page.evaluate(...args); } catch (e) { if (i > 3 || !/context was destroyed|navigation/i.test(e.message)) throw e; await page.waitForLoadState(); await page.waitForFunction(() => window.calBoard && document.querySelector('[data-portal-link]')?.textContent); } };
-const board = page => ask(page, () => ({items: window.calBoard.items, name: document.querySelector('.board-project input').value, stored: localStorage.getItem('cal-project-board-v1')}));
+const board = page => ask(page, () => ({items: window.calBoard?.items || [], name: document.querySelector('.board-project input')?.value || '', stored: localStorage.getItem('cal-project-board-v1')}));
 const settled = (page, text) => page.waitForFunction(t => document.querySelector('[data-portal-link]')?.textContent === t, text);
 const anaSees = page => page.waitForFunction(n => window.calBoard?.items.length === 1 && document.querySelector('.board-project input').value === n, EDITED);
 // what a guest must find: no board, no words of Ana's on screen, and nothing readable in storage
@@ -57,12 +57,14 @@ async function openAndEdit() {
 const endSessions = p => sql(`delete from auth.sessions where user_id = '${p.id}'`);
 const asHidden = (page, hidden) => page.evaluate(h => { Object.defineProperty(document, 'hidden', {configurable: true, get: () => h}); document.dispatchEvent(new Event('visibilitychange')); }, hidden);
 
+const SHEET = '/spaces/spec.html?space=healthcare', sheet = page => page.locator('#spec-project input').first();
+const readable = (page, asIs) => ask(page, () => [localStorage, sessionStorage].flatMap(s => Object.keys(s).filter(k => !/^cal-portal-(private|sealed)/.test(k)).map(k => k + Storage.prototype.getItem.call(s, k))).join('\n')).then(t => asIs ? t : t.toLowerCase());
 const scenarios = {
   async 'guest boards work as before, offline too'() {
     const {page} = await profile(); await page.route(ME, r => r.abort()); await page.goto(at(PUBLIC));
     await page.evaluate(() => window.calBoard.add('truly', '', '')); await page.reload(); await page.waitForFunction(() => window.calBoard?.items.length === 1);
     await page.unroute(ME); await page.reload(); await settled(page, 'Sign in'); assert.equal((await board(page)).items[0].id, 'truly');
-    const tab = await page.context().newPage(); await tab.goto(at(PUBLIC)); await tab.evaluate(() => window.calBoard.add('om5-active', '', '')); await page.waitForFunction(() => window.calBoard.items.length === 2);
+    const tab = await page.context().newPage(); await tab.goto(at(PUBLIC)); await tab.evaluate(() => window.calBoard.add('om5-active', '', '')); await page.waitForFunction(() => window.calBoard?.items.length === 2);
   },
   async 'expired session: a new visit shows an empty guest board, and the same person gets the unsaved edit back'() {
     const {context, page} = await openAndEdit(); await context.clearCookies(); await page.goto('about:blank'); forget(page);
@@ -70,12 +72,12 @@ const scenarios = {
     await page.evaluate(() => window.calBoard.add('om5-active', '', '')); // a guest uses the browser meanwhile
     await login(page, ana); await page.goto(at(PUBLIC)); await anaSees(page);
     assert.equal((await board(page)).items.length, 1, 'the guest line is not mixed in'); await page.evaluate(() => window.calBoard.open());
-    await page.click('[data-portal-add]'); await page.waitForFunction(() => window.calBoard.items.length === 2);
+    await page.click('[data-portal-add]'); await page.waitForFunction(() => window.calBoard?.items.length === 2);
   },
   async 'failed identity lookup: hidden while it fails, back when it works'() {
     const {page} = await openAndEdit(); await page.route(ME, r => r.abort()); await page.goto('about:blank'); forget(page);
-    await page.goto(at(PUBLIC)); await page.waitForFunction(() => /can’t reach your account/.test(document.querySelector('[data-portal-box]').textContent)); await nothingOfAna(page);
-    await page.unroute(ME); await page.route(ME, r => r.fulfill({status: 500, body: 'x'})); await page.reload(); await page.waitForFunction(() => /can’t reach/.test(document.querySelector('[data-portal-box]').textContent)); await nothingOfAna(page);
+    await page.goto(at(PUBLIC)); await page.waitForFunction(() => /can’t reach your account/.test(document.querySelector('[data-portal-box]')?.textContent)); await nothingOfAna(page);
+    await page.unroute(ME); await page.route(ME, r => r.fulfill({status: 500, body: 'x'})); await page.reload(); await page.waitForFunction(() => /can’t reach/.test(document.querySelector('[data-portal-box]')?.textContent)); await nothingOfAna(page);
     await page.unroute(ME); await page.evaluate(() => dispatchEvent(new Event('online'))); await anaSees(page);
   },
   async 'a slow identity lookup draws nothing early'() {
@@ -84,7 +86,7 @@ const scenarios = {
   },
   async 'going offline on an open page hides the board, with the dialog and review closed'() {
     const {context, page} = await openAndEdit(); await page.click('[data-act=review]'); await context.setOffline(true);
-    await page.waitForFunction(() => window.calBoard.items.length === 0); assert.equal(await page.locator('dialog.board[open]').count(), 0);
+    await page.waitForFunction(() => window.calBoard?.items.length === 0); assert.equal(await page.locator('dialog.board[open]').count(), 0);
     assert.ok(!(await page.evaluate(() => document.querySelector('dialog.board').textContent + document.querySelector('#board-review-text').value)).toLowerCase().includes(SECRET));
     await context.setOffline(false); await anaSees(page);
   },
@@ -99,17 +101,17 @@ const scenarios = {
   async 'two tabs: signing out in one empties the other and deletes the locked board'() {
     const {context, page} = await openAndEdit(); const tab = await context.newPage(); await tab.goto(at('/portal/')); await tab.waitForURL('**/portal/c/*');
     await tab.waitForFunction(() => localStorage.getItem('cal-project-board-v1')); await tab.click('.who summary'); await tab.click('[data-logout] button'); assert.match(await tab.locator('[data-logout] .error').innerText(), /not saved/); await tab.click('[data-logout] button'); await tab.waitForURL('**/signed-out');
-    await page.waitForFunction(() => window.calBoard.items.length === 0); assert.equal(await page.evaluate(() => Object.keys(localStorage).filter(k => k !== 'cal-units').length), 0);
+    await page.waitForFunction(() => window.calBoard?.items.length === 0); await settled(page, 'Sign in'); assert.deepEqual(await ask(page, () => Object.keys(localStorage).filter(k => !['cal-units', 'cal-recent'].includes(k) && localStorage[k] !== '[]')), []);
     forget(page); await page.reload(); await settled(page, 'Sign in'); await nothingOfAna(page);
   },
   async 'two tabs: an edit in one reaches the other'() {
     const {context, page} = await openAndEdit(); const tab = await context.newPage(); await tab.goto(at(PUBLIC)); await anaSees(tab);
-    await page.locator('.board-qty input').first().fill('21'); await page.keyboard.press('Tab'); await tab.waitForFunction(() => window.calBoard.items[0].qty === 21);
+    await page.locator('.board-qty input').first().fill('21'); await page.keyboard.press('Tab'); await tab.waitForFunction(() => window.calBoard?.items[0]?.qty === 21);
   },
   async 'account change: the other person never sees it, in new or open tabs, and their work stays apart'() {
     const {context, page} = await openAndEdit(); const tab = await context.newPage(); await login(tab, ben); await tab.waitForTimeout(300);
-    await page.waitForFunction(() => window.calBoard.items.length === 0); forget(tab); await tab.goto(at(PUBLIC)); await settled(tab, 'My projects'); await nothingOfAna(tab);
-    await tab.evaluate(() => window.calBoard.add('om5-active', '', '')); await page.waitForFunction(() => window.calBoard.items[0]?.id === 'om5-active');
+    await page.waitForFunction(() => window.calBoard?.items.length === 0); forget(tab); await tab.goto(at(PUBLIC)); await settled(tab, 'My projects'); await nothingOfAna(tab);
+    await tab.evaluate(() => window.calBoard.add('om5-active', '', '')); await page.waitForFunction(() => window.calBoard?.items[0]?.id === 'om5-active');
     await tab.goto(at('/portal/')); await tab.waitForSelector('[data-local-board]:not([hidden])'); await tab.click('.who summary'); await tab.click('[data-logout] button'); await tab.click('[data-logout] button'); await tab.waitForURL('**/signed-out');
     await login(tab, ana); await tab.goto(at(PUBLIC)); await anaSees(tab); assert.equal((await board(tab)).items.length, 1, "none of Ben's lines");
   },
@@ -120,9 +122,88 @@ const scenarios = {
   },
   async 'a spec sheet typed while signed in is not shown to the next visitor, and returns to its owner'() {
     const {context, page} = await openAndEdit(); await page.goto(at('/spaces/spec.html?space=healthcare')); await settled(page, 'My projects').catch(() => {});
-    await page.waitForFunction(() => localStorage.getItem('cal-portal-who')); const field = page.locator('#spec-project input').first(); await field.fill('Orchid clinic');
-    await context.clearCookies(); await page.reload(); await page.waitForFunction(() => !localStorage.getItem('cal-portal-who')); await page.waitForTimeout(500); assert.equal(await page.locator('#spec-project input').first().inputValue(), '');
+    await page.waitForFunction(() => localStorage.getItem('cal-portal-for')); const field = page.locator('#spec-project input').first(); await field.fill('Orchid clinic');
+    await context.clearCookies(); await page.reload(); await page.waitForFunction(() => !localStorage.getItem('cal-portal-for')); await page.waitForTimeout(500); assert.equal(await page.locator('#spec-project input').first().inputValue(), '');
     await login(page, ana); await page.goto(at('/spaces/spec.html?space=healthcare')); await page.waitForFunction(() => document.querySelector('#spec-project input').value === 'Orchid clinic');
+  },
+  async 'an unfinished spec sheet: locked at rest, covered while unconfirmed, given back exactly, and never drawn for a guest'() {
+    const {context, page} = await openAndEdit(); await page.goto(at(SHEET)); await sheet(page).waitFor(); await sheet(page).pressSequentially('Orchid clinic'); await page.waitForTimeout(200);
+    assert.ok(!(await readable(page)).includes(SECRET), 'typed work is not readable in storage');
+    await asHidden(page, true); assert.equal(await sheet(page).isVisible(), false); await asHidden(page, false); await sheet(page).waitFor(); assert.equal(await sheet(page).inputValue(), 'Orchid clinic');
+    await page.reload(); await page.waitForFunction(() => document.querySelector('#spec-project input')?.value === 'Orchid clinic');
+    // network loss covers it, and nothing written meanwhile lands in a guest's storage
+    await context.setOffline(true); await page.waitForSelector('.cal-curtain[open]'); assert.equal(await sheet(page).isVisible(), false);
+    await page.evaluate(() => localStorage.setItem('cal-spec-healthcare', 'orchid stale write')); assert.ok(!(await readable(page)).includes(SECRET));
+    await context.setOffline(false); await sheet(page).waitFor(); assert.equal(await sheet(page).inputValue(), 'Orchid clinic');
+    // the session ends, the tab is looked at again: the page starts over with nothing of hers
+    await context.clearCookies(); await asHidden(page, true); forget(page); await page.evaluate(() => { window.old = true; }); await asHidden(page, false); await page.waitForFunction(() => !window.old && document.querySelector('#spec-project input')); await settled(page, 'Sign in'); await nothingOfAna(page);
+    await sheet(page).pressSequentially('Guest clinic'); await page.reload(); await sheet(page).waitFor(); assert.equal(await sheet(page).inputValue(), 'Guest clinic', 'guests keep their own');
+    await login(page, ana); await page.goto(at(SHEET)); await page.waitForFunction(() => document.querySelector('#spec-project input')?.value === 'Orchid clinic');
+  },
+  async 'a product configuration and the catalogue: same protection, and an account change starts the page over'() {
+    const {context, page} = await openAndEdit(); await page.goto(at('/products/om5-active/index.html#builder')); await page.waitForSelector('#bld-qty'); await page.selectOption('#bld-model', 'OM5-AS').catch(async () => { await page.click('.bld-change summary'); await page.selectOption('#bld-model', 'OM5-AS'); });
+    await page.fill('#bld-qty', '37'); await page.keyboard.press('Tab'); await page.waitForTimeout(200); assert.ok(!/OM5-AS|cal-spec-om5/.test(await readable(page, true)));
+    const tab = await context.newPage(); await tab.goto(at('/products/om5-active/index.html#builder')); await tab.waitForFunction(() => document.querySelector('#bld-qty')?.value === '37', null, {timeout: 8000}); await tab.close();
+    const other = await context.newPage(); await page.evaluate(() => { window.old = true; }); await login(other, ben);
+    await page.waitForFunction(() => !window.old && document.querySelector('#bld-qty')?.value === '1');
+    await login(other, ana); await page.goto(at('/products/om5-active/index.html#builder')); await page.waitForFunction(() => document.querySelector('#bld-qty')?.value === '37' && document.querySelector('#bld-model').value === 'OM5-AS');
+  },
+  async 'work an earlier revision left readable is locked at once, hidden from guests, and returns to its owner'() {
+    const {page} = await openAndEdit(); const owner = await page.evaluate(() => localStorage.getItem('cal-portal-for')); await page.context().clearCookies(); await page.goto(at('/portal/login'));
+    await page.evaluate(() => localStorage.clear()); await page.reload(); await page.evaluate(o => { localStorage.setItem('cal-portal-who', o); localStorage.setItem('cal-spec-healthcare', JSON.stringify({_project: {project: 'Orchid legacy'}})); sessionStorage.setItem('cal-spec-tag', 'orchid tag'); }, owner);
+    forget(page); await page.goto(at(SHEET)); await sheet(page).waitFor(); await settled(page, 'Sign in'); await page.waitForFunction(() => !localStorage.getItem('cal-portal-held')); await nothingOfAna(page); assert.equal(await sheet(page).inputValue(), '');
+    await login(page, ana); await page.goto(at(SHEET)); await page.waitForFunction(() => document.querySelector('#spec-project input')?.value === 'Orchid legacy');
+  },
+  async 'a guest: unfinished work stays in this browser as before, nothing is held back, and it follows them into their account'() {
+    const {page} = await profile(); await page.goto(at(SHEET)); await sheet(page).pressSequentially('Lobby'); assert.match(await page.evaluate(() => Storage.prototype.getItem.call(localStorage, 'cal-spec-healthcare')), /Lobby/); assert.equal(await page.locator('script[type="text/cal-held"]').count(), 0);
+    await page.route(ME, r => r.abort()); await page.reload(); await sheet(page).waitFor(); assert.equal(await sheet(page).inputValue(), 'Lobby'); await page.unroute(ME);
+    await login(page, ben); await page.waitForFunction(() => localStorage.getItem('cal-portal-for')); await page.goto(at(SHEET)); await page.waitForFunction(() => document.querySelector('#spec-project input')?.value === 'Lobby'); assert.ok(!(await readable(page)).includes('lobby'));
+  },
+  async 'private pages: emptied when hidden, offline or unanswered, and given back with half-typed answers'() {
+    const {context, page} = await openAndEdit(); await page.goto(at(`/portal/c/${ana.company}/p/${saved.project_id}`)); await page.locator('textarea[name=message]').fill('orchid half typed'); await page.waitForFunction(() => localStorage.getItem('cal-portal-for'));
+    const gone = async () => { assert.ok(!(await page.content()).toLowerCase().includes(SECRET)); assert.equal(await page.locator('form, textarea, details').count(), 0); assert.doesNotMatch(await page.title(), /orchid/i); };
+    await asHidden(page, true); await gone(); await asHidden(page, false); await page.waitForSelector('textarea[name=message]'); assert.equal(await page.inputValue('textarea[name=message]'), 'orchid half typed');
+    await context.setOffline(true); await page.waitForSelector('.away'); await gone(); await context.setOffline(false); await page.waitForSelector('textarea[name=message]'); assert.equal(await page.inputValue('textarea[name=message]'), 'orchid half typed');
+    await page.route(ME, r => r.fulfill({status: 500, body: 'x'})); await asHidden(page, true); await asHidden(page, false); await page.waitForSelector('.away button'); await gone(); await page.unroute(ME); await page.click('.away button'); await page.waitForSelector('textarea[name=message]');
+  },
+  async 'private pages: sign-out and an account change in another tab clear them, and old forms are refused'() {
+    const {context, page} = await openAndEdit(), here = `/portal/c/${ana.company}/people`; await page.goto(at(here)); await page.waitForFunction(() => localStorage.getItem('cal-portal-for'));
+    const tab = await context.newPage(), stale = await page.evaluate(() => document.body.dataset.owner); await login(tab, ben); await page.waitForURL(u => u.pathname.includes(ben.company), {timeout: 8000}); assert.ok(!(await page.content()).includes('Ana Co'));
+    const refused = await tab.evaluate(async ([o, c]) => { const r = await fetch(`/portal/c/${c}/people/invite`, {method: 'POST', body: new URLSearchParams({as: o, email: 'x@x.test'})}); return [r.status, await r.text()]; }, [stale, ben.company]); assert.equal(refused[0], 409); assert.match(refused[1], /different account/);
+    await tab.click('.who summary'); await tab.click('[data-logout] button'); if (await tab.locator('[data-logout] .error').count()) await tab.click('[data-logout] button'); await tab.waitForURL('**/signed-out'); await page.waitForURL('**/portal/login*');
+    await page.goBack().catch(() => {}); await page.waitForTimeout(400); assert.ok(!/Ana Co|Ben Co/.test(await page.content()));
+  },
+  async 'private pages: losing a membership clears that page, and only that page'() {
+    const cat = await person('cat' + randomBytes(2).toString('hex'), 'Cat Co'); await sql(`insert into portal.memberships (company_id, user_id, role) values ('${ana.company}', '${cat.id}', 'member')`);
+    const {context, page} = await profile(); await login(page, cat); await page.goto(at(`/portal/c/${ana.company}/p/${saved.project_id}`)); await page.waitForSelector('[data-open-project]'); await page.waitForFunction(() => localStorage.getItem('cal-portal-for'));
+    const own = await context.newPage(); await own.goto(at(`/portal/c/${cat.company}`)); await own.waitForSelector('h1');
+    await sql(`delete from portal.memberships where company_id = '${ana.company}' and user_id = '${cat.id}'`); forget(page);
+    await page.evaluate(() => dispatchEvent(new Event('online'))); await page.waitForSelector('text=You no longer have access'); assert.ok(!(await page.content()).toLowerCase().includes(SECRET)); assert.equal(await page.locator('form').count(), 0);
+    await own.evaluate(() => dispatchEvent(new Event('online'))); await own.waitForTimeout(400); assert.match(await own.innerText('h1'), /Cat Co/);
+  },
+  async 'private pages: losing a staff role clears an open team page'() {
+    let rep = await person('rep' + randomBytes(2).toString('hex'), 'Orchid Rep Co'); rep = await enrolMfa(rep); await sql(`insert into portal.staff_roles (user_id, role) values ('${rep.id}', 'rep')`);
+    const {page} = await profile(); await page.goto(at('/portal/login')); await page.fill('[name=email]', rep.email); await page.fill('[name=password]', rep.password); await page.click('main .btn'); await page.fill('[name=code]', totp(rep.secret)); await page.click('main .btn'); await page.waitForURL('**/portal/team'); await page.waitForFunction(() => localStorage.getItem('cal-portal-for'));
+    await sql(`delete from portal.staff_roles where user_id = '${rep.id}'`); await asHidden(page, true); await asHidden(page, false); await page.waitForSelector('text=You no longer have access'); assert.equal(await page.locator('table, form, nav').count(), 0);
+  },
+  async 'held-back pages start like normal ones: home, 3D catalogue, library, product, chair study, spec sheet'() {
+    const {context, page} = await profile(); await login(page, ben);
+    const paths = ['/index.html', '/catalogue/index.html', '/products/index.html', '/products/truly/index.html', '/products/sections/index.html', '/manufacturers/index.html', SHEET, encodeURI('/catalogue/Truly Chair Study/Truly — Interactive study.html')];
+    const visit = async (ctx, path) => { const p = await ctx.newPage(), errors = []; p.on('pageerror', e => errors.push(e.message)); await p.goto(at(path)); await p.waitForFunction(() => document.readyState === 'complete' && !document.querySelector('script[type="text/cal-held"]')); await p.waitForTimeout(600); const r = {errors, scripts: await p.evaluate(() => [...document.scripts].filter(s => (!s.type || s.type === 'module') && !s.src.includes('/portal/')).length), height: await p.evaluate(() => Math.round(document.body.scrollHeight / 200))}; await p.close(); return r; };
+    const plain = (await profile()).context;
+    for (const path of paths) { const [mine, guest] = [await visit(context, path), await visit(plain, path)]; assert.deepEqual(mine, guest, path); }
+  },
+  async 'a chair in the 3D catalogue: its configuration is locked too, and comes back'() {
+    const {context, page} = await profile(); await login(page, ben); await page.goto(at('/catalogue/index.html')); await page.waitForFunction(() => !document.querySelector('script[type="text/cal-held"]'));
+    await page.mouse.click(3, 3); await page.evaluate(() => sessionStorage.setItem('cal-chair-v1-truly', '{"codes":[],"quantity":44}')); await page.waitForTimeout(200); assert.ok(!(await readable(page)).includes('cal-chair-v1-truly'));
+    await page.reload(); await page.waitForFunction(() => !document.querySelector('script[type="text/cal-held"]')); assert.match(await page.evaluate(() => sessionStorage.getItem('cal-chair-v1-truly')), /44/);
+    await context.clearCookies(); await page.reload(); await settled(page, 'Sign in'); assert.equal(await page.evaluate(() => sessionStorage.getItem('cal-chair-v1-truly')), null);
+  },
+  async 'timing: an unattended page hides after five minutes and a used one is checked every minute'() {
+    const {context, page} = await openAndEdit(); const tab = await context.newPage(); await tab.clock.install(); await tab.goto(at(`/portal/c/${ana.company}/p/${saved.project_id}`)); await tab.waitForSelector('[data-open-project]'); await tab.waitForFunction(() => localStorage.getItem('cal-portal-for'));
+    let checks = 0; tab.on('request', r => { if (r.url().includes('/portal/api/me')) checks++; }); await tab.clock.runFor(61000); assert.ok(checks >= 1, 'checked within a minute');
+    await tab.clock.runFor(300000); await tab.waitForSelector('.away'); assert.ok(!(await tab.content()).toLowerCase().includes(SECRET)); const quiet = checks; await tab.clock.runFor(300000); assert.equal(checks, quiet, 'an unattended page stops asking');
+    await tab.mouse.click(5, 5); await tab.waitForSelector('[data-open-project]'); await page.close();
   },
 };
 let failed = 0;

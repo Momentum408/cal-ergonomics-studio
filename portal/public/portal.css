@@ -50,3 +50,4 @@ input,textarea,select{font:400 1rem/1.4 Saira,sans-serif;color:inherit;backgroun
 dialog:not([open]){display:none}.mini{display:grid;gap:.3rem;color:var(--muted)}dialog{color:inherit;max-width:32rem}dialog::backdrop{background:rgb(25 57 45/.5)}
 @media (max-width:860px){.split,.split.even{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:620px){.top{flex-wrap:wrap}.top nav{display:none}.who{margin-left:auto}.who-menu{left:auto;right:0}.line{grid-template-columns:3.6rem minmax(0,1fr)}.line .qty{grid-column:1/-1}.line img{width:3.6rem;height:3.6rem}.price{grid-column:2;text-align:left}.edit{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.track{grid-template-columns:1fr 1fr}}
+.away{min-height:60vh;align-content:center}.away>*{animation:late 0s .4s both}@keyframes late{from{opacity:0}to{opacity:1}}

@@ -1,4 +1,4 @@
-// Added to the public pages by the local portal server only. Connects the existing project board to an account.
+// Added to the public pages by the local portal server only, after gate.js. Connects the existing project board to an account.
 import {addWaiting, call, changed, conceal, dropWaiting, identify, link, onIdentity, read, setLink, state, waiting} from './store.js';
 
 const nav = document.querySelector('header nav'), door = document.createElement('a');
@@ -14,8 +14,7 @@ const paintAll = () => {
   paint();
 };
 
-const dialog = document.querySelector('dialog.board');
-if (dialog) {
+function connect(dialog) {
   const make = (tag, text) => { const el = document.createElement(tag); if (text) el.textContent = text; if (tag === 'button') { el.type = 'button'; el.className = 'board-close'; } return el; };
   const box = make('div'), text = make('p'), save = make('button'), open = make('a', 'Open project page'), add = make('button', 'Add them'), drop = make('button', 'Discard them');
   box.className = 'board-mail-note'; box.dataset.portalBox = ''; // hidden together with the rest while a request is being reviewed
@@ -33,7 +32,7 @@ if (dialog) {
     text.textContent = error || (extra ? `${extra} more product line${extra === 1 ? '' : 's'} from before you signed in, or from a shared link.`
       : l ? (dirty ? 'You have changes that are only in this browser.' : `Version ${l.version} is in your account.`)
       : mine ? 'This board is only in this browser.'
-      : state.status === 'unknown' ? 'We can’t reach your account right now. Boards from an account stay hidden until we can.'
+      : state.status === 'unknown' ? 'We can’t reach your account right now. Work from an account stays hidden until we can, and an unfinished spec started now is not kept.'
       : 'Sign in to keep this board and open it on other devices.');
     add.hidden = drop.hidden = !extra;
     save.textContent = l ? 'Save changes' : 'Save to my account'; save.hidden = !!extra || !read().items.length || !!l && !dirty;
@@ -46,14 +45,18 @@ if (dialog) {
     if (!l) { location.href = '/portal/save'; return; }
     save.disabled = true; error = '';
     try {
-      const b = read(), r = await call('/portal/api/save', {company: l.company, project: l.project, version: l.version, name: b.name, items: b.items});
+      const b = read(), r = await call('/portal/api/save', {company: l.company, project: l.project, version: l.version, name: b.name, items: b.items, as: state.owner});
       if (state.status === 'account' && link()?.project === r.project_id) await setLink({company: r.company, project: r.project_id, version: r.version});
     } catch (e) { if (e.status === 401) { conceal(); location.href = '/portal/login'; return; } error = e.message; }
     save.disabled = false; paint();
   });
   window.calBoard?.onChange(() => { error = ''; paint(); });
   dialog.querySelector('.board-project input').addEventListener('input', () => paint());
+  paint();
 }
+// the site's own scripts build the board; when they are held back until identity is settled, wait for them
+const dialog = document.querySelector('dialog.board');
+if (dialog) connect(dialog); else new MutationObserver((_, o) => { const d = document.querySelector('dialog.board'); if (d) { o.disconnect(); connect(d); } }).observe(document.body, {childList: true});
 onIdentity(paintAll);
 paintAll();
 identify();
