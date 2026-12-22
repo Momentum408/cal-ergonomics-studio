@@ -1,1 +1,4 @@
 __pycache__/
+
+# leads: real companies, contacts and drafts never go in this public repository
+leads/.data/
