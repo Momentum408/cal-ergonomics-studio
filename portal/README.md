@@ -118,6 +118,8 @@ pure functions with their own tests). Nothing is estimated. An empty account say
 - **Rep**: approved orders first, then the queue by waiting time, changes asked for, unread messages, follow-ups due, unsent drafts, proposals about to expire, samples and dealer quotes. A rep can hand a request to a colleague or back to the queue with a required note; access moves at once.
 - **Executive**: what is waiting too long, median time to a rep and to the first proposal with the number of records behind each, and a CSV export. Read-only.
 - **Admin**: applications, prices to check and dealers without a rep. No sales data.
+- **How it works** (`/portal/how`, `server/how.mjs`): the steps of a project, where each one happens and what each status means, for the reader's own kind of account only.
+- Next steps come before numbers on every home. Once a client has answered, staff see that answer instead of "Proposal sent". On a phone every table becomes a list, except the product comparison, which scrolls.
 - "Unread" is set when a person opens a record, never by an open page checking its own access.
 
 ## The designer's workspace

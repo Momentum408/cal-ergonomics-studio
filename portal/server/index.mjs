@@ -10,6 +10,7 @@ import {page, workspaces} from './layout.mjs';
 import {serveSite, typeOf} from './site.mjs';
 import * as v from './views.mjs';
 import * as h from './home.mjs';
+import {how} from './how.mjs';
 import {designRoutes} from './design.mjs';
 import {adminDealers, dealerRoutes} from './dealer.mjs';
 import {fileName, orderCsv} from './files.mjs';
@@ -216,6 +217,7 @@ const boardItems = rows => rows.map(r => {
 const C = `/portal/c/(${UUID})`;
 const member = [
   ['GET /portal/', ({ctx}) => go(workspaces(ctx).find(w => ['CE Team', 'Executive', 'Admin'].includes(w.label))?.href || (ctx.companies[0] ? `/portal/c/${ctx.companies[0].id}` : '/portal/welcome'))],
+  ['GET /portal/how', ({ctx}) => ({title: 'How it works', path: '/portal/how', body: how({ctx})})],
   ['GET /portal/security', ({ctx}) => securityPage(ctx)],
   ['POST /portal/security/enrol', async ({ctx, session}) => {
     if (ctx.mfa) return go('/portal/security');

@@ -2,6 +2,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import * as h from '../server/home.mjs';
+import {how} from '../server/how.mjs';
 import * as v from '../server/views.mjs';
 import * as x from './fixtures-preview.mjs';
 import {catalogue} from '../server/catalogue.mjs';
@@ -61,4 +62,13 @@ test('every name and message on a home page is escaped', () => {
 });
 test('an answered proposal is no longer counted as outstanding', () => {
   const cat = {product: () => ({maker: 'Example'})}, r = v.report([answerable, approved], cat, new Map(), now); assert.deepEqual([r.outstanding.count, r.outstanding.sum], [1, 14758]);
+});
+
+test('“How it works” tells each account only about its own part', () => {
+  const co = kind => ({companies: [{id: 'c1', name: 'One', kind}], staff: []}), of = ctx => String(how({ctx}));
+  for (const kind of ['client', 'design', 'dealer']) { const s = of(co(kind)); assert.doesNotMatch(s, /\/portal\/(team|executive|admin)|Leads|Internal|private notes that/); assert.match(s, /Order placed/); }
+  assert.doesNotMatch(of(co('client')), /Authorized prices|Spec boards/); assert.match(of(co('dealer')), /\/portal\/c\/c1\/prices/);
+  const admin = of({companies: [], staff: ['admin']}); assert.doesNotMatch(admin, /\/portal\/(team|executive)|Proposal sent/); assert.match(admin, /two-step sign-in first/);
+  const both = of({companies: co('design').companies, staff: ['rep']}); assert.match(both, /Cal Ergonomics · CE Team/); assert.match(both, /One · Architect/);
+  assert.match(of({companies: [], staff: []}), /Add a company/);
 });
