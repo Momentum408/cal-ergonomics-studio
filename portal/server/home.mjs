@@ -14,11 +14,18 @@ export const decisionOf = (r, p = current(r)) => p && last(p.proposal_decisions)
 export const orderOf = r => Array.isArray(r.orders) ? r.orders[0] : r.orders; // one per request
 // an approval is not an order: say which of the two there is
 export const answerOf = (r, p) => { const d = decisionOf(r, p), o = orderOf(r); return o && d?.decision === 'approved' ? o.delivered_on ? ['Delivered', 'won'] : ['Order placed', 'ready'] : d?.decision === 'approved' ? ['Approved, order not placed yet', 'wait'] : d ? DECISION[d.decision] : null; };
+// the client saved a change after this proposal was sent, and nobody has approved it
+export const awaitsNew = r => r.status !== 'closed' && r.proposal_outdated && decisionOf(r)?.decision !== 'approved';
 // the one status a company sees for a request, the same on every page: once it is approved, that and the order say more than "Proposal ready"
-export const requestState = r => { const o = orderOf(r), d = r.proposals && decisionOf(r); return o ? {step: 3, badge: o.delivered_on ? ['Delivered', 'won'] : ['Order placed', 'ready']} : r.status !== 'closed' && d?.decision === 'approved' ? {step: 2, badge: answerOf(r)} : null; };
+export const requestState = r => { const o = orderOf(r), d = r.proposals && decisionOf(r); return o ? {step: 3, badge: o.delivered_on ? ['Delivered', 'won'] : ['Order placed', 'ready']} : r.status !== 'closed' && d?.decision === 'approved' ? {step: 2, badge: answerOf(r)} : awaitsNew(r) ? {step: 1, badge: ['Changed, new proposal coming', 'wait']} : null; };
 export const requestBadge = r => { const s = requestState(r); return s ? badge(...s.badge) : statusBadge(r.status); };
 export const DECISION = {approved: ['Approved', 'won'], changes: ['Changes asked', 'wait'], declined: ['Declined', '']};
-const netTotal = (r, p) => totals(r.request_items, l => p.proposal_items.find(x => x.request_item_id === l.id)?.unit_net);
+// A request follows its project, so it can hold more than one set of lines: the newest, and the ones each proposal priced.
+export const linesNow = r => r.request_items.filter(l => l.revision === r.items_revision);
+export const linesOf = (r, p) => p ? r.request_items.filter(l => p.proposal_items.some(x => x.request_item_id === l.id)) : [];
+const changes = lines => lines.length ? lines.map(l => `${l.title || l.name} ${l.was == null ? `added, ${l.now}` : l.now == null ? 'removed' : `${l.was} to ${l.now}`}`).join('; ') : 'Notes, areas or order only';
+const short = (s, n) => s.length > n ? s.slice(0, n) + '…' : s;
+const netTotal = (r, p) => totals(linesOf(r, p), l => p.proposal_items.find(x => x.request_item_id === l.id)?.unit_net);
 const NOW = 0, SOON = 1, LATER = 2;
 const act = (tone, title, why, href, at) => ({tone, title, why, href, at});
 const free = (...a) => ({...act(...a), free: true}); // nobody has it yet: listed apart, so a long queue never buries a rep's own work
@@ -30,7 +37,7 @@ export function clientNext({company, projects, requests, seen, reps = new Map(),
   const out = [], base = `/portal/c/${company.id}`, isNew = (id, at) => !seen.get(id) || seen.get(id) < at;
   for (const r of requests.filter(r => r.status !== 'closed')) {
     const href = `${base}/r/${r.id}`, p = current(r), d = decisionOf(r), left = p?.valid_until ? daysTo(p.valid_until, now) : null, rep = reps.get(r.id) || 'your rep';
-    if (p && !d) {
+    if (p && !d && !r.proposal_outdated) {
       if (left !== null && left < 0) out.push(act(NOW, `The proposal for ${quoted(r)} has expired`, `It was valid until ${date(p.valid_until)}. Ask ${rep} to renew it.`, href, p.sent_at));
       else out.push(act(left !== null && left <= 7 ? NOW : SOON, `Answer the proposal for ${quoted(r)}`, `Revision ${p.revision}${left !== null ? `, valid until ${date(p.valid_until)}, ${dueIn(left)}` : `, sent ${age(p.sent_at, now)} ago`}.`, href, p.sent_at));
     }
@@ -39,7 +46,7 @@ export function clientNext({company, projects, requests, seen, reps = new Map(),
   }
   for (const p of projects) {
     const r = requests.find(r => r.project_id === p.id), open = p.project_items.filter(i => !i.spec).length, href = `${base}/p/${p.id}`;
-    if (r && r.status !== 'closed') { if (r.project_version < p.version) out.push(act(LATER, `Tell your rep what changed in “${p.name}”`, `You saved a newer version after request ${r.number} was sent. The request still holds the earlier one.`, `${base}/r/${r.id}`, p.updated_at)); }
+    if (r && r.status !== 'closed') continue; // the request follows every save
     else if (r && r.project_version === p.version) continue;
     else if (open) out.push(act(LATER, `Choose ${open === 1 ? 'a model' : 'models'} for “${p.name}”`, `${open} of ${plural(p.project_items.length, 'line')} ${open === 1 ? 'has' : 'have'} no model yet. You can also ask for a quote as it is.`, href, p.updated_at));
     else out.push(act(LATER, `Request a quote for “${p.name}”`, `Every line has a model. Saved ${age(p.updated_at, now)} ago.`, href, p.updated_at));
@@ -88,7 +95,7 @@ export function dealerNext({company, quotes, stale, schedules, seen, now = Date.
 // ---------- what a rep should do next ----------
 // a returned schedule stops asking for attention once a newer one covers the same dealer or quote (newest first)
 export const stillReturned = list => list.filter((s, i) => s.status === 'declined' && !list.slice(0, i).some(n => n.company_id === s.company_id && n.quote_id === s.quote_id));
-export function repNext({me, rows, design = [], dealerQuotes = [], returned = [], seen, companies = new Map(), now = Date.now()}) {
+export function repNext({me, rows, productName = id => id, design = [], dealerQuotes = [], returned = [], seen, companies = new Map(), now = Date.now()}) {
   const out = [], day = today(now);
   for (const r of rows) {
     const o = r.opportunities, href = `/portal/team/r/${r.id}`, name = `${r.company_name}, ${quoted(r)}`;
@@ -98,10 +105,13 @@ export function repNext({me, rows, design = [], dealerQuotes = [], returned = []
     if (!o.assigned_to) { out.push(free(now - Date.parse(r.submitted_at) > DAY ? NOW : SOON, `Take request ${r.number}`, `${name}. Waiting ${age(r.submitted_at, now)}${r.needed_by ? `, needed by ${date(r.needed_by)}` : ''}.`, href, r.submitted_at)); continue; }
     if (o.assigned_to !== me) continue;
     const p = current(r), draft = r.proposals.find(x => x.status === 'draft'), d = decisionOf(r), m = last(r.request_updates), left = p?.valid_until ? daysTo(p.valid_until, now) : null;
+    const c = last(r.request_changes), fresh = c && (!seen.get(r.id) || seen.get(r.id) < c.created_at), what = c && short(changes(c.lines.map(l => ({...l, name: productName(l.product)}))), 140);
+    if (r.proposal_outdated && !draft) out.push(act(NOW, `Send a new proposal for request ${r.number}`, `${c.author_name} changed the project after revision ${p.revision}${d?.decision === 'approved' ? ' was approved' : ''}: ${what}. ${name}.`, href, c.created_at));
+    else if (fresh) out.push(act(SOON, `Check what changed in request ${r.number}`, `${c.author_name} saved a change: ${what}. ${name}.`, href, c.created_at));
     if (d?.decision === 'approved') { if (!orderOf(r)) out.push(act(NOW, `Place the order for request ${r.number}`, `${d.decided_name} approved revision ${p.revision}${d.po_number ? `, purchase order ${d.po_number}` : ', no PO number yet'}. ${name}.`, href, '')); }
-    else if (d?.decision === 'changes' && !draft) out.push(act(NOW, `Revise the proposal for request ${r.number}`, `${d.decided_name} asked for changes: “${d.note.slice(0, 90)}${d.note.length > 90 ? '…' : ''}”`, href, d.decided_at));
+    else if (d?.decision === 'changes' && !draft && !r.proposal_outdated) out.push(act(NOW, `Revise the proposal for request ${r.number}`, `${d.decided_name} asked for changes: “${d.note.slice(0, 90)}${d.note.length > 90 ? '…' : ''}”`, href, d.decided_at));
     else if (d?.decision === 'declined') out.push(act(SOON, `Close request ${r.number}`, `${d.decided_name} declined revision ${p.revision}. ${name}.`, href, d.decided_at));
-    else if (p && !d && left !== null && left <= 5) out.push(act(left < 0 ? NOW : SOON, `${left < 0 ? 'Renew' : 'Chase'} the proposal for request ${r.number}`, `No answer yet, valid until ${date(p.valid_until)}, ${dueIn(left)}. ${name}.`, href, p.sent_at));
+    else if (p && !d && !r.proposal_outdated && left !== null && left <= 5) out.push(act(left < 0 ? NOW : SOON, `${left < 0 ? 'Renew' : 'Chase'} the proposal for request ${r.number}`, `No answer yet, valid until ${date(p.valid_until)}, ${dueIn(left)}. ${name}.`, href, p.sent_at));
     if (draft) out.push(act(SOON, `Send the draft for request ${r.number}`, `Revision ${draft.revision} is saved but not sent. ${name}.`, href, draft.updated_at || r.submitted_at));
     else if (!p) out.push(act(now - Date.parse(o.assigned_at || r.submitted_at) > 2 * DAY ? NOW : SOON, `Prepare a proposal for request ${r.number}`, `${name}. Yours for ${age(o.assigned_at || r.submitted_at, now)}${r.needed_by ? `, needed by ${date(r.needed_by)}` : ''}.`, href, r.submitted_at));
     if (m && !m.from_staff && (!seen.get(r.id) || seen.get(r.id) < m.created_at)) out.push(act(SOON, `Reply to ${m.author_name}`, `Request ${r.number}: “${m.body.slice(0, 100)}${m.body.length > 100 ? '…' : ''}”`, href, m.created_at));
@@ -149,14 +159,14 @@ export function attention(rows, names, now = Date.now()) {
 // ---------- drawing ----------
 export const howLink = html`<a class="help" href="/portal/how">How it works</a>`;
 // what Cal's team sees for a request: once the client has answered, that says more than "Proposal sent"
-export const stageOf = r => { const s = r.opportunities.stage, a = answerOf(r); return s === 'proposal' && a ? badge(...a) : html`${stageBadge(s)}${s === 'won' && a ? html` ${badge(...a)}` : ''}`; };
+export const stageOf = r => { const s = r.opportunities.stage, a = answerOf(r); return s === 'proposal' && awaitsNew(r) ? badge('Client changed it', 'wait') : s === 'proposal' && a ? badge(...a) : html`${stageBadge(s)}${s === 'won' && a ? html` ${badge(...a)}` : ''}`; };
 const TONE = ['Now', 'Soon', 'When you can'];
 const row = a => html`<li class="t${a.tone}"><a href="${a.href}"><span class="tone">${TONE[a.tone]}</span><b>${a.title}</b><span class="why">${a.why}</span></a></li>`;
 export const nextList = (list, {title = 'What to do next', none, max = 5, id = 'next-h'} = {}) => { const all = rank(list); return html`<section class="next" aria-labelledby="${id}"><h2 id="${id}">${title}</h2>${all.length ? html`<ol>${all.slice(0, max).map(row)}</ol>${all.length > max ? html`<details><summary>${all.length - max} more</summary><ol>${all.slice(max).map(row)}</ol></details>` : ''}` : html`<p class="calm">${none}</p>`}</section>`; };
 
 // a request can be closed without an answer: nobody is asked to answer it then
-const unanswered = r => r.status !== 'closed' && !decisionOf(r);
-const proposalCard = (company, r, rep) => { const p = current(r), t = netTotal(r, p), d = decisionOf(r), ask = unanswered(r), base = `/portal/c/${company.id}`; return html`<section class="card latest"><div class="head"><h2>Latest proposal</h2>${ask ? badge('Waiting for your answer', 'ready') : d ? badge(...answerOf(r)) : statusBadge(r.status)}</div>
+const unanswered = r => r.status !== 'closed' && !r.proposal_outdated && !decisionOf(r);
+const proposalCard = (company, r, rep) => { const p = current(r), t = netTotal(r, p), d = decisionOf(r), ask = unanswered(r), base = `/portal/c/${company.id}`; return html`<section class="card latest"><div class="head"><h2>Latest proposal</h2>${ask ? badge('Waiting for your answer', 'ready') : requestBadge(r)}</div>
 <h3><a href="${base}/r/${r.id}">${r.project_name}</a></h3><p class="big">${t.priced ? money(t.sum) : 'Price on request'}</p><p class="muted">Revision ${p.revision}, sent ${date(p.sent_at)}${p.valid_until ? `, valid until ${date(p.valid_until)}` : ''}.${t.open ? ` ${plural(t.open, 'line')} still price on request, not in this total.` : ''}${rep ? ` Your rep is ${rep}.` : ''}</p>
 <p class="row"><a class="btn ${ask ? 'go' : 'quiet'}" href="${base}/r/${r.id}">${ask ? 'Review and answer' : 'Open the proposal'}</a><a class="btn quiet" href="${base}/p/${r.project_id}">Open the project</a></p></section>`; };
 const requestLine = (company, r, rep) => { const d = decisionOf(r); return html`<li><a href="/portal/c/${company.id}/r/${r.id}"><b>${r.project_name}</b></a> ${d ? badge(...answerOf(r)) : statusBadge(r.status)}<span class="muted">Request ${r.number}, sent ${date(r.submitted_at)}${rep ? `, with ${rep}` : ''}${r.needed_by ? `, needed by ${date(r.needed_by)}` : ''}</span></li>`; };

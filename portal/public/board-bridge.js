@@ -22,13 +22,13 @@ function connect(dialog) {
   box.append(text, open, add, drop, save);
   dialog.querySelector('.board-actions').before(box);
   const label = dialog.querySelector('.board-head p'), original = label.textContent;
-  let error = '';
+  let error = '', sent = null; // the request that a save just updated
   paint = () => {
     const mine = state.status === 'account', l = link(), dirty = changed(), extra = waiting().length;
     box.style.display = read().items.length || l || extra || state.status === 'unknown' ? 'flex' : 'none';
     label.textContent = l ? (dirty ? 'Changes not saved to your account' : 'Saved to your account') : original;
     text.textContent = error || (extra ? `${extra} more product line${extra === 1 ? '' : 's'} from before you signed in, or from a shared link.`
-      : l ? (dirty ? 'You have changes that are only in this browser.' : `Version ${l.version} is in your account.`)
+      : l ? (dirty ? 'You have changes that are only in this browser.' : `Version ${l.version} is in your account.${sent?.project === l.project && sent.version === l.version ? ` Request ${sent.number} is updated for your rep.` : ''}`)
       : mine ? 'This board is only in this browser.'
       : state.status === 'unknown' ? 'We can’t reach your account right now. Work from an account stays hidden until we can, and an unfinished spec started now is not kept.'
       : 'Sign in to keep this board and open it on other devices.');
@@ -44,6 +44,7 @@ function connect(dialog) {
     save.disabled = true; error = '';
     try {
       const b = read(), r = await call('/portal/api/save', {company: l.company, project: l.project, version: l.version, name: b.name, items: b.items, as: state.owner});
+      if (r.request) sent = {project: r.project_id, version: r.version, number: r.request};
       if (state.status === 'account' && link()?.project === r.project_id) await setLink({company: r.company, project: r.project_id, version: r.version});
     } catch (e) { if (e.status === 401) { conceal(); location.href = '/portal/login'; return; } error = e.message; }
     save.disabled = false; paint();

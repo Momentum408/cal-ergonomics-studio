@@ -49,7 +49,7 @@ psql -X -v ON_ERROR_STOP=1 -d <database> -f portal/scripts/demo-seed.sql
 
 It checks these first, and changes nothing if one is missing:
 
-- PostgreSQL 15 or newer over a local socket or loopback, migrations 0001 to 0010 applied, and no companies yet. It runs once.
+- PostgreSQL 15 or newer over a local socket or loopback, migrations 0001 to 0011 applied, and no companies yet. It runs once.
 - `client`, `designer`, `dealer`, `rep`, `executive` and `admin`, each `@cal-demo.test`, exist in `auth.users`: lowercase, confirmed, and not banned, deleted or anonymous. Every other account is also a `.test` address.
 - None of the six has a staff role other than its own. The seed gives the last three theirs.
 
@@ -115,6 +115,11 @@ pure functions with their own tests). Nothing is estimated. An empty account say
 
 - **Client**: a proposal to answer, a message not yet opened, a project to finish or send; the latest proposal, open quotes with the rep's name, saved configurations that open again in the configurator, recent projects. Designers and dealers also get their boards, samples, quotes and prices.
 - **Answering a proposal**: approve with an optional PO number, ask for changes, or decline. An approval is final for that revision. An expired, replaced or partly unpriced proposal can't be approved. Cal staff can't answer.
+- **Changes after a request**: while a request is open, every saved change to its project reaches it at once (migration 0011). The rep sees the new products and quantities, and who changed what from what to what.
+  - A draft proposal moves to the new lines and keeps the prices of products that are still there.
+  - A sent proposal keeps its own lines and total. If products, options or quantities differ, it can't be approved until the rep sends a new revision.
+  - An approved proposal and its order never change. Both sides are told that the later change needs a new revision.
+  - A closed request no longer follows its project.
 - **Rep**: approved orders first, then the queue by waiting time, changes asked for, unread messages, follow-ups due, unsent drafts, proposals about to expire, samples and dealer quotes. A rep can hand a request to a colleague or back to the queue with a required note; access moves at once.
 - **Executive**: what is waiting too long, median time to a rep and to the first proposal with the number of records behind each, and a CSV export. Read-only.
 - **Admin**: applications, prices to check and dealers without a rep. No sales data.
@@ -187,5 +192,5 @@ Signed-in people have `select` only, limited by row policies. Every change goes 
 
 - Once someone has two-step sign-in, a password alone opens nothing. Staff roles only count after it, and can only be granted to someone who has already set it up.
 - Signing out, removal from a company and losing a role take effect immediately, before the token expires.
-- Staff never see a client's live board, only what was submitted.
+- Staff see a client's project only through a request: what was submitted, and changes saved to it while the request is open. They never see projects without a request, or unsaved changes in a browser.
 - "Not found" and "not yours" give the same answer.
