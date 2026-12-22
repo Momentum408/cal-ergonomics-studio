@@ -48,7 +48,8 @@ export function validateHosted(env) {
   if (origin.protocol !== 'https:' || origin.port || origin.username || origin.pathname !== '/' || origin.search || origin.hash) stop('CAL_PORTAL_ORIGIN must be a plain https address.');
   if (!/^[a-z]{20}$/.test(env.CAL_SUPABASE_REF || '')) stop('CAL_SUPABASE_REF is missing or is not a project ref.');
   if (!/^sb_publishable_[\w-]{20,}$/.test(env.CAL_SUPABASE_PUBLISHABLE_KEY || '')) stop('CAL_SUPABASE_PUBLISHABLE_KEY must be a publishable key, never a secret one.');
-  for (const key of ['CAL_COOKIE_KEY', 'CAL_INSTANCE_ID']) if (!/^[A-Za-z0-9_-]{32,}$/.test(env[key] || '')) stop(`${key} is missing or too short.`);
+  if (!/^[A-Za-z0-9_-]{32,}$/.test(env.CAL_INSTANCE_ID || '')) stop('CAL_INSTANCE_ID is missing or too short.');
+  if (!/^[A-Za-z0-9_+/=-]{32,}$/.test(env.CAL_COOKIE_KEY || '')) stop('CAL_COOKIE_KEY is missing or too short.'); // the host generates it, in base64
   if (env.CAL_COOKIE_KEY === env.CAL_INSTANCE_ID) stop('every secret must be different.');
   const port = Number(env.PORT);
   if (!Number.isInteger(port) || port < 1 || port > 65535) stop('PORT is missing.');

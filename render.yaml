@@ -5,7 +5,6 @@ services:
     runtime: node
     plan: free
     region: oregon
-    branch: ce-portal
     autoDeployTrigger: "off"
     buildCommand: node --version
     startCommand: node portal/server/index.mjs
@@ -15,4 +14,4 @@ services:
       - {key: CAL_SUPABASE_REF, sync: false}
       - {key: CAL_SUPABASE_PUBLISHABLE_KEY, sync: false}
       - {key: CAL_INSTANCE_ID, sync: false}
-      - {key: CAL_COOKIE_KEY, sync: false}
+      - {key: CAL_COOKIE_KEY, generateValue: true}
