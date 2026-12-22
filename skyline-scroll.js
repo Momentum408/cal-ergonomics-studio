@@ -100,7 +100,7 @@
     if (image.complete && image.naturalWidth) place(image,frame,shot==='entrance' ? 'poster' : 'still');
   }
   let detachFilm;
-  let position = 0, previousTick = 0;
+  let position = 0, previousTick = 0, holdArmed = false, holding = false, touchY = 0;
   const actions = chapter.querySelector('.film-actions');
   const motionEnabled = () => chapter.dataset.activeSpace === 'corporate' &&
     !reduced.matches && !navigator.connection?.saveData && !videoFailed;
@@ -169,8 +169,14 @@
       video.cancelVideoFrameCallback(frameCallback);
       frameCallback = null;
     }
-    position = motionEnabled() && stage.getBoundingClientRect().bottom > 0
-      ? easeOfficeProgress(position, progress, elapsed) : progress;
+    // A fast scroll past the film is held at its last screen while the film speeds through,
+    // instead of skipping to the rest of the page. Links (View furniture, menu) are not held.
+    if (motionEnabled() && progress > 0 && progress < 1) holdArmed = true;
+    holding = holdArmed && motionEnabled() && position < .995 && scrolled >= distance - 2;
+    if (holding && scrolled > distance + 1) scrollTo({top: scrollY - (scrolled - distance), behavior:'instant'});
+    if (holdArmed && (position >= .995 || progress <= 0)) holdArmed = holding = false;
+    position = motionEnabled() && (holding || stage.getBoundingClientRect().bottom > 0)
+      ? easeOfficeProgress(position, holding ? 1 : progress, elapsed) : progress;
     if (position !== progress) schedule();
     const frame = Math.min(last, Math.round(position * last));
     if (reduced.matches || navigator.connection?.saveData || videoFailed) {
@@ -233,6 +239,18 @@
     if (attempt) attempt.then(() => { if (!playback.playing) video.pause(); schedule(); }, () => { primed = false; });
   }
   for (const type of ['touchstart', 'pointerdown']) window.addEventListener(type, primeFilm, {passive:true, capture:true});
+  // While held, swallow further downward scrolling; upward scrolling always works.
+  addEventListener('wheel', e => { if (holding && e.deltaY > 0) e.preventDefault(); }, {passive:false});
+  addEventListener('touchstart', e => { touchY = e.touches[0]?.clientY ?? 0; }, {passive:true});
+  addEventListener('touchmove', e => {
+    const y = e.touches[0]?.clientY ?? 0;
+    if (holding && y < touchY) e.preventDefault();
+    touchY = y;
+  }, {passive:false});
+  addEventListener('keydown', e => {
+    if (holding && /^(ArrowDown|PageDown|End| )$/.test(e.key) && !e.target.closest?.('input,textarea,select,[contenteditable]')) e.preventDefault();
+  });
+  document.addEventListener('click', e => { if (e.target.closest?.('a[href^="#"]')) holdArmed = holding = false; }, true);
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('pageshow',schedule);
   new ResizeObserver(schedule).observe(hero);
