@@ -2,8 +2,11 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import * as h from '../server/home.mjs';
+import {how} from '../server/how.mjs';
 import * as v from '../server/views.mjs';
 import * as x from './fixtures-preview.mjs';
+import {catalogue} from '../server/catalogue.mjs';
+import {fileURLToPath} from 'node:url';
 
 const {homes, now, request, answerable, approved} = x, titles = list => list.map(a => a.title), ms = (n, unit = 36e5) => new Date(now - n * unit).toISOString();
 const client = (over = {}) => titles(h.clientNext({...homes.client, ...over}));
@@ -17,6 +20,18 @@ test('a rep’s message shows until it is opened, and shows again when a newer o
   const r = {...answerable, request_updates: answerable.request_updates.slice(0, 1)}, id = r.id, read = at => client({requests: [r], seen: new Map([[id, at]])}).some(t => /Rae Rep wrote/.test(t));
   assert.ok(client({requests: [r]}).some(t => /Rae Rep wrote/.test(t))); assert.equal(read('2026-12-21T00:00:00Z'), false); assert.equal(read('2026-12-01T00:00:00Z'), true);
   assert.ok(!client().some(t => /wrote/.test(t)), 'your own company wrote last');
+});
+test('the client sees approval and the order as the status, never a stale “Proposal ready”', () => {
+  const page = r => String(v.request({company: homes.client.company, r, cat: catalogue(fileURLToPath(new URL('../../', import.meta.url))), rep: 'Rae Rep'})), head = r => page(r).split('class="track"')[0], track = r => page(r).split('class="track"')[1].split('</ol>')[0];
+  assert.match(head(answerable), /Proposal ready/);
+  assert.match(head(approved), /Approved, order not placed yet/); assert.doesNotMatch(page(approved), /Proposal ready/);
+  assert.match(head(x.ordered), /Order placed/); assert.match(track(x.ordered), /aria-current="step">Order placed/); assert.doesNotMatch(page(x.ordered), /Proposal ready/);
+  assert.match(head({...approved, status: 'closed'}), /Closed/, 'closed without an order');
+});
+test('a proposal closed without an answer is not shown as waiting for one', () => {
+  const page = r => String(h.company({...homes.client, requests: [r], next: [], cat: catalogue(fileURLToPath(new URL('../../', import.meta.url)))}));
+  assert.match(page(answerable), /Waiting for your answer/); assert.match(page(answerable), /Review and answer/);
+  assert.doesNotMatch(page({...answerable, status: 'closed'}), /Waiting for your answer|Review and answer/);
 });
 test('a project is not nagged about once it is with Cal, unless it changed since', () => {
   const p = homes.client.projects[1], one = version => client({projects: [{...p, version}]});
@@ -47,4 +62,13 @@ test('every name and message on a home page is escaped', () => {
 });
 test('an answered proposal is no longer counted as outstanding', () => {
   const cat = {product: () => ({maker: 'Example'})}, r = v.report([answerable, approved], cat, new Map(), now); assert.deepEqual([r.outstanding.count, r.outstanding.sum], [1, 14758]);
+});
+
+test('“How it works” tells each account only about its own part', () => {
+  const co = kind => ({companies: [{id: 'c1', name: 'One', kind}], staff: []}), of = ctx => String(how({ctx}));
+  for (const kind of ['client', 'design', 'dealer']) { const s = of(co(kind)); assert.doesNotMatch(s, /\/portal\/(team|executive|admin)|Leads|Internal|private notes that/); assert.match(s, /Order placed/); }
+  assert.doesNotMatch(of(co('client')), /Authorized prices|Spec boards/); assert.match(of(co('dealer')), /\/portal\/c\/c1\/prices/);
+  const admin = of({companies: [], staff: ['admin']}); assert.doesNotMatch(admin, /\/portal\/(team|executive)|Proposal sent/); assert.match(admin, /two-step sign-in first/);
+  const both = of({companies: co('design').companies, staff: ['rep']}); assert.match(both, /Cal Ergonomics · CE Team/); assert.match(both, /One · Architect/);
+  assert.match(of({companies: [], staff: []}), /Add a company/);
 });

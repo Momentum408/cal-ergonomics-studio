@@ -46,6 +46,24 @@ node portal/scripts/stack.mjs reset     # delete this stack's data and start aga
 The project's data API must also serve the `portal` schema. Nobody but invited addresses can be added, even straight through Supabase.
 This is a test, not the launch: no backups, mail or monitoring are set up, and it sleeps when nobody uses it.
 
+### Six test accounts
+
+`scripts/demo-seed.sql` fills a fresh test database so each role can be tried by hand. It also works on PostgreSQL without Docker:
+
+```sh
+psql -X -v ON_ERROR_STOP=1 -d <database> -f portal/scripts/demo-seed.sql
+```
+
+It checks these first, and changes nothing if one is missing:
+
+- PostgreSQL 15 or newer over a local socket or loopback, migrations 0001 to 0010 applied, and no companies yet. It runs once.
+- `client`, `designer`, `dealer`, `rep`, `executive` and `admin`, each `@cal-demo.test`, exist in `auth.users`: lowercase, confirmed, and not banned, deleted or anonymous. Every other account is also a `.test` address.
+- None of the six has a staff role other than its own. The seed gives the last three theirs.
+
+It must run as the owner of the `portal` tables, able to add and remove rows in `auth.sessions` (`id`, `user_id`, `aal`). `auth.jwt()` must read
+the `request.jwt.claims` setting, and `auth.mfa_factors` must exist. The sessions it adds are gone before it commits. It never changes
+accounts, passwords or two-step sign-in, so rep, executive and admin still need two-step sign-in to open their pages.
+
 To only look at the pages, no Docker, database or account is needed:
 
 ```sh
@@ -107,6 +125,8 @@ pure functions with their own tests). Nothing is estimated. An empty account say
 - **Rep**: approved orders first, then the queue by waiting time, changes asked for, unread messages, follow-ups due, unsent drafts, proposals about to expire, samples and dealer quotes. A rep can hand a request to a colleague or back to the queue with a required note; access moves at once.
 - **Executive**: what is waiting too long, median time to a rep and to the first proposal with the number of records behind each, and a CSV export. Read-only.
 - **Admin**: applications, prices to check and dealers without a rep. No sales data.
+- **How it works** (`/portal/how`, `server/how.mjs`): the steps of a project, where each one happens and what each status means, for the reader's own kind of account only.
+- Next steps come before numbers on every home. Once a client has answered, staff see that answer instead of "Proposal sent". On a phone every table becomes a list, except the product comparison, which scrolls.
 - "Unread" is set when a person opens a record, never by an open page checking its own access.
 
 ## The designer's workspace

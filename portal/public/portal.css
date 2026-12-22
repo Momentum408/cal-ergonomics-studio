@@ -116,3 +116,16 @@ section>.cards{margin-top:.8rem}.stats.four{grid-template-columns:repeat(4,1fr)}
 details.card>form,details.card>.form{margin-top:.6rem}
 .firms{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}.firms .btn{gap:.5rem}.leads{font-size:.95rem}.leads td:nth-child(4){min-width:15rem}.leads td:nth-child(5),.leads td:last-child{white-space:nowrap}
 @media (max-width:620px){.leads td:nth-child(4){min-width:0}}
+/* help, jump links on long pages, and targets big enough for a thumb */
+.help{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .4rem}.head>.row{gap:.4rem 1rem}[id]{scroll-margin-top:1rem}
+.jump ul{display:flex;flex-wrap:wrap;gap:.45rem}.jump a{display:flex;align-items:center;min-height:2.75rem;padding:.3rem 1rem;border:1px solid var(--line);border-radius:99px;background:var(--card);text-decoration:none}.jump a:hover{background:var(--soft)}
+.guide{display:grid;gap:1.2rem;max-width:58rem}.guide+.guide{border-top:1px solid var(--line);padding-top:2rem;margin-top:1rem}
+.how{counter-reset:how;display:grid}.how li{counter-increment:how;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1.5rem;align-items:center;padding:0 0 1.6rem 4rem}.how li::before{content:counter(how);position:absolute;left:0;top:0;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-weight:600;z-index:1}.how li:not(:last-child)::after{content:"";position:absolute;left:1.2rem;top:2.6rem;bottom:0;width:.2rem;background:var(--line)}.how p{color:var(--muted);max-width:62ch}.how a{display:inline-flex;align-items:center;min-height:2.75rem}
+.states{display:grid;gap:.7rem}.states div{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:.2rem 1rem;align-items:center}
+@media (max-width:760px){summary{min-height:2.75rem}.head>a:not(.btn),.brief a,.plain>li>a,.cards h3 a,.latest h3 a,.card h2 a,.configs .line-acts a{display:inline-flex;align-items:center;min-height:2.75rem}.brief li{padding:.45rem 0}}
+@media (max-width:620px){.how li{grid-template-columns:minmax(0,1fr);padding-left:3.6rem}.states div{grid-template-columns:minmax(0,1fr)}.stacks thead{display:block}.stacks .badge{white-space:normal}.stacks .num[data-l]{text-align:left}.stacks td[data-l] .inline{flex-wrap:wrap}}
+@media print{.jump,.help{display:none!important}}
+@media (forced-colors:active){.btn,.badge,.tone,.tabs [aria-current]{border:1px solid}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+@media (min-width:1000px){.stacks td[data-l="Needed by"],.stacks td[data-l=Submitted],.stacks td[data-l="Follow up"]{white-space:nowrap}}
+.card>.head{align-items:center}
