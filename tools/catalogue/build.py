@@ -427,7 +427,7 @@ def head(title, desc, depth, extra_css='', canonical=''):
   <meta name="description" content="{esc(desc)}">
   <title>{esc(title)}</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2319392d'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%23f8f7f1'%3EC%3C/text%3E%3C/svg%3E">
-  <link rel="preload" href="{up}assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{up}assets/saira.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{up}assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{up}products/bundle.css?v={CSS_V}">{extra_css}
 </head>

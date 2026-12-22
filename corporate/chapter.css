@@ -33,13 +33,13 @@
 .screen video.ready { visibility: visible; }
 .frame-nav, .transport { display: flex; align-items: center; gap: .8rem; }
 .frame-nav button, .frame-nav select {
-  font: 500 .95rem "Manrope", sans-serif; color: var(--ink);
+  font: 500 .95rem "Saira", sans-serif; color: var(--ink);
   background: transparent; min-height: 42px;
 }
 .frame-nav button { width: 42px; border-radius: 50%; border: 1px solid var(--line); }
 .frame-nav button:disabled { opacity: .3; cursor: default; }
 .frame-nav select { max-width: 20rem; border: 0; cursor: pointer; }
-.transport { font: 500 .82rem "Manrope", sans-serif; font-variant-numeric: tabular-nums; }
+.transport { font: 500 .82rem "Saira", sans-serif; font-variant-numeric: tabular-nums; }
 .transport .watch { display: inline-flex; align-items: center; min-height: 42px; }
 .products .chair-details { max-width: 38ch; font-size: .78rem; line-height: 1.45; margin-top: .8rem; }
 .meter { background: #dedfd4; }
@@ -59,7 +59,7 @@
 .product-photo img { width: 100%; height: clamp(8rem, 18vw, 15rem); display: block; object-fit: contain; }
 .products p, .products a, .products small { font-size: .86rem; }
 .products h3 { font: 400 clamp(2.2rem, 3vw, 3.5rem)/1.1 "Instrument Serif", Georgia, serif; margin: .3rem 0 .75rem; }
-.products small { font: 500 .85rem "Manrope", sans-serif; }
+.products small { font: 500 .85rem "Saira", sans-serif; }
 html.still-mode .journey { height: auto; }
 .still-mode .stage { position: static; height: min(92svh, 64rem); min-height: 24rem; }
 @media (max-width: 760px) {
@@ -180,7 +180,7 @@ html.still-mode .journey { height: auto; }
 
 .plan-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 0 2rem; }
 .plan-tools > * { display: grid; gap: .35rem; text-align: left; font: inherit; color: inherit; text-decoration: none; background: #fbfbf6; border: 1px solid #d6dcd2; border-radius: .6rem; padding: 1rem 1.2rem; cursor: pointer; }
-.plan-tools strong { font: 600 1rem "Manrope", sans-serif; }
+.plan-tools strong { font: 600 1rem "Saira", sans-serif; }
 .plan-tools strong::after { content: " →"; }
 .plan-tools span { font-size: .86rem; color: #3f5546; line-height: 1.45; }
 .plan-tools > *:hover, .plan-tools > *:focus-visible { border-color: #355d48; }

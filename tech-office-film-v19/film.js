@@ -119,8 +119,10 @@ function easeOfficeProgress(current, target, elapsedMs) {
   if (Math.abs(gap) < .25 / (officeFilm.fps * officeFilm.duration)) return target;
   const seconds = Math.min(.05, Math.max(0, elapsedMs / 1000));
   const step = Math.abs(gap) * (1 - Math.exp(-seconds / .14));
-  // Limit visible scroll playback in film seconds, including during a fast swipe.
-  const limit = 2 * seconds / officeFilm.duration;
+  // Visible scroll playback in film seconds per second: 2 for gentle scrolling, rising
+  // to 9 when the visitor is far ahead, so a fast scroll speeds through the film.
+  const rate = Math.min(9, 2 + .6 * Math.abs(gap) * officeFilm.duration);
+  const limit = rate * seconds / officeFilm.duration;
   return current + Math.sign(gap) * Math.min(step, limit);
 }
 
