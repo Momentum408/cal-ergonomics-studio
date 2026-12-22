@@ -1326,3 +1326,10 @@ div.bld-view{cursor:crosshair;padding:0}
 .bld-3d .orbit-status{position:absolute;inset:auto 0 45% 0;text-align:center;font-size:.8rem;color:#b9cfd1}
 .bld-enlarge{all:unset;position:absolute;top:.55rem;right:.55rem;z-index:3;cursor:pointer;width:2rem;height:2rem;display:grid;place-items:center;border-radius:50%;background:#081618cc;color:#e2efee}
 .is3d .bld-lens{width:8rem;height:8rem;background-size:400%}
+
+/* notices in the builder: a link's configuration, a model that isn't listed, options that don't apply */
+.bld-notice{margin:0 0 12px;padding:10px 14px;border-radius:8px;background:#fbeedd;color:#4b3210;font-size:14px;line-height:1.5}.bld-notice a{color:inherit}
+.linkish{border:0;background:none;padding:4px 0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bld-room select{max-width:100%;min-height:40px}.truly-cta [hidden],.stage-3d[hidden]{display:none}.studio-gone{margin:0;font-size:14px}.studio-gone[hidden]{display:none}
+.bld-stage>.fine{grid-column:1/-1;margin:0;padding:0 .9rem .8rem}
+@media(max-width:900px){.bld-stage.is3d:not(.big){grid-template-columns:8.5rem 1fr;padding-top:2.6rem}.bld-stage.is3d:not(.big) .bld-view{aspect-ratio:1}.bld-stage.is3d:not(.big) .bld-3d{inset:0}.bld-stage.is3d:not(.big) .orbit-bar{display:none}}

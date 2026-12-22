@@ -68,6 +68,7 @@ function configuration(chair){
   if(configurations.has(chair.slug))return configurations.get(chair.slug);
   let saved;
   try{saved=JSON.parse(sessionStorage.getItem('cal-chair-v1-'+chair.slug));}catch{}
+  if(handoff&&chair.slug===HANDOFF_SLUG)return fromProductPage(chair,saved);
   const shared=sharedConfig();
   if(shared?.ref){const r=parseReference(chair,shared.ref);if(r&&!r.left){saved={codes:r.codes,quantity:shared.q};sharedOpened={slug:chair.slug,unit:null,quantity:shared.q,version:'reference '+shared.ref};}}
   else if(shared&&shared.s===chair.slug){saved={codes:shared.c,quantity:shared.q};sharedOpened={slug:chair.slug,unit:shared.u,quantity:shared.q,version:shared.p};}
@@ -77,10 +78,62 @@ function configuration(chair){
     if(idx<0&&c)idx=group.options.findIndex(o=>o.order&&String(o.order).toUpperCase()===String(c).toUpperCase());return idx>=0?idx:chair.defaults[i];
   });
   const quantity=Number.isInteger(saved?.quantity)&&saved.quantity>=1&&saved.quantity<=9999?saved.quantity:1;
-  const cfg={indices,quantity};configurations.set(chair.slug,cfg);
+  const cfg={indices,quantity,issues:saved?.issues||{}};configurations.set(chair.slug,cfg);
   // a restored session may hold a combination that is no longer valid: repair it the same way as a click
-  if(saved){const fixes=resolveConflicts(chair,-1);if(fixes.length&&sharedOpened&&sharedOpened.slug===chair.slug)sharedOpened.repairs=fixes;}
+  if(saved&&!saved.handoff){const fixes=resolveConflicts(chair,-1);if(fixes.length&&sharedOpened&&sharedOpened.slug===chair.slug)sharedOpened.repairs=fixes;}
   return cfg;
+}
+// A configuration sent from the product page (handoff.js). It is applied exactly as picked: what the studio doesn't have stays
+// listed as an issue, and a combination OM doesn't offer shows as a conflict. The chair that was here before can be brought back.
+const HANDOFF_SLUG='truly';
+let handoff=family?null:calHandoff.read(location.search),beforeHandoff=null;
+if(handoff)history.replaceState(history.state,'',location.pathname+location.hash);
+function fromProductPage(chair,saved){
+  const {indices,issues}=calHandoff.toStudio(chair,handoff);
+  const cfg={indices,issues,quantity:handoff.qty||1,handoff:true};configurations.set(chair.slug,cfg);
+  const codes=indices.map((n,i)=>chair.parts[i].options[n].code);
+  if(saved?.codes&&saved.codes.join()!==codes.join())beforeHandoff=saved;
+  studioContext={room:handoff.room,line:handoff.line,model:handoff.model,opts:handoff.opts};
+  try{sessionStorage.setItem('cal-studio-context',JSON.stringify(studioContext));}catch{}
+  handoff=null;persist(chair);return cfg;
+}
+let studioContext=(()=>{
+  let kept=null;try{kept=JSON.parse(sessionStorage.getItem('cal-studio-context'))||null;}catch{}
+  const p=new URLSearchParams(location.search);
+  if(p.get('cfg')||p.get('ref'))return {room:p.get('room')||'',line:p.get('line')||''};
+  // a board line is only updated by the visit that opened it
+  if(kept&&performance.getEntriesByType('navigation')[0]?.type==='navigate')kept.line='';
+  return kept;
+})();
+const openIssues=chair=>Object.values(configuration(chair).issues||{});
+function issueText(chair,x){
+  return x.model?x.code+' isn\u2019t in 3D Studio. The chair shown is '+modelCode(chair)+', for reference only.'
+    :x.group+' '+x.code+' isn\u2019t in 3D Studio, so it isn\u2019t shown here.';
+}
+// the way back: the same model, options, quantity and room on the product page
+function productPageURL(chair){
+  const cfg=configuration(chair),list=selection(chair),issues=cfg.issues||{},studio={},opts={};
+  list.forEach((o,i)=>{const key=chair.parts[i].key,std=o.index===chair.defaults[i];if(!issues[key]&&(o.applies!==false||!std))studio[key]=o.code+(std?'*':'');});
+  for(const x of Object.values(issues))if(!x.model)opts[x.group]=x.code;
+  return '../products/'+chair.slug+'/index.html?'+calHandoff.write({model:issues.mechanism?.model?issues.mechanism.code:modelCode(chair,list),opts,studio,qty:cfg.quantity,room:$('#board-space').value,line:studioContext?.line})+'#builder';
+}
+function renderHandoff(chair){
+  boardRooms();
+  const box=$('#handoff'),back=$('#back-to-product'),cfg=configuration(chair),issues=Object.entries(cfg.issues||{});
+  back.hidden=chair.slug!==HANDOFF_SLUG;if(!back.hidden)back.href=productPageURL(chair);
+  box.replaceChildren();box.hidden=!issues.length&&!beforeHandoff;if(box.hidden)return;
+  for(const [key,x] of issues){
+    const p=document.createElement('p'),i=chair.parts.findIndex(q=>q.key===key),b=document.createElement('button');
+    p.textContent=issueText(chair,x)+' ';b.type='button';
+    b.textContent=i<0?'Leave it out':x.model?'Use '+modelCode(chair)+' instead':'Use '+shortLabel(chair.parts[i].options[cfg.indices[i]])+' instead';
+    b.onclick=()=>{delete cfg.issues[key];persist(chair);renderQuote();$('#quote-heading').focus({preventScroll:true});};p.append(b);
+    const a=document.createElement('a');a.href=productPageURL(chair);a.textContent='Keep '+x.code+' on the product page';p.append(' ',a);box.append(p);
+  }
+  if(beforeHandoff){
+    const p=document.createElement('p'),b=document.createElement('button');p.textContent='This is the chair from the product page. ';b.type='button';b.textContent='Go back to my earlier 3D chair';
+    b.onclick=()=>{const old=beforeHandoff;beforeHandoff=null;configurations.delete(chair.slug);try{sessionStorage.setItem('cal-chair-v1-'+chair.slug,JSON.stringify(old));}catch{}
+      $('#quantity').value=configuration(chair).quantity;choosePart(partIndex);renderQuote();showMode(true);};p.append(b);box.append(p);
+  }
 }
 let sharedOpened=null,sharedRead=false,sharedCache=null;
 function sharedConfig(){
@@ -88,7 +141,7 @@ function sharedConfig(){
   const params=new URLSearchParams(location.search),raw=params.get('cfg'),ref=params.get('ref');
   if(!raw&&ref){const q=+params.get('qty');sharedCache={ref,q:Number.isInteger(q)&&q>=1&&q<=9999?q:1};history.replaceState(history.state,'',location.pathname+location.hash);return sharedCache;}
   if(!raw)return null;
-  try{const j=JSON.parse(decodeURIComponent(escape(atob(raw.replace(/-/g,'+').replace(/_/g,'/')))));if(j&&j.v===1&&typeof j.s==='string'&&Array.isArray(j.c))sharedCache={s:j.s,c:j.c.map(String),q:Number.isInteger(j.q)&&j.q>=1&&j.q<=9999?j.q:1,u:Number(j.u)||null,p:String(j.p||'')};}catch{}
+  try{const j=JSON.parse(decodeURIComponent(escape(atob(raw.replace(/-/g,'+').replace(/_/g,'/')))));if(+params.get('qty'))j.q=+params.get('qty');if(j&&j.v===1&&typeof j.s==='string'&&Array.isArray(j.c))sharedCache={s:j.s,c:j.c.map(String),q:Number.isInteger(j.q)&&j.q>=1&&j.q<=9999?j.q:1,u:Number(j.u)||null,p:String(j.p||'')};}catch{}
   history.replaceState(history.state,'',location.pathname+location.hash);
   return sharedCache;
 }
@@ -164,7 +217,7 @@ function conflicts(chair,list){
 }
 function persist(chair){
   const cfg=configuration(chair);
-  try{sessionStorage.setItem('cal-chair-v1-'+chair.slug,JSON.stringify({codes:selection(chair).map(o=>o.code),quantity:cfg.quantity}));}catch{}
+  try{sessionStorage.setItem('cal-chair-v1-'+chair.slug,JSON.stringify({codes:selection(chair).map(o=>o.code),quantity:cfg.quantity,issues:cfg.issues,handoff:cfg.handoff}));}catch{}
 }
 function mountModel(host,chair){
   viewer??=ChairOrbit.createViewer(assetRoot);
@@ -232,16 +285,16 @@ function renderResources(chair){
   const note=$('#resources-note');note.replaceChildren('Files open from OM Seating\u2019s site; links checked '+(chair.resourcesChecked||'')+'. ');
   if(chair.resourcesPage){const a=document.createElement('a');a.href=chair.resourcesPage;a.target='_blank';a.rel='noopener';a.textContent='All '+chair.name+' resources at OM \u2197';note.append(a);}
 }
-function renderQuote(){markInactiveTabs();renderChangeLog();queueMicrotask(()=>['#quote-lines','#unit-price','#shared-note','#quote-warning','#change-log','#sample-name','#part-note','#spec-facts','.inspect-heading'].forEach(q=>noBreakCodes(document.querySelector(q))));
+function renderQuote(){markInactiveTabs();renderHandoff(inspected);renderChangeLog();queueMicrotask(()=>['#quote-lines','#unit-price','#shared-note','#quote-warning','#change-log','#sample-name','#part-note','#spec-facts','.inspect-heading'].forEach(q=>noBreakCodes(document.querySelector(q))));
   renderResources(inspected);
   const selected=selection(inspected),qty=configuration(inspected).quantity;
   const unit=selected.reduce((sum,o)=>sum+o.upcharge,inspected.basePrice);
-  const code=modelCode(inspected,selected),spec=nomenclature(inspected,selected),notes=conflicts(inspected,selected);
+  const code=modelCode(inspected,selected),spec=nomenclature(inspected,selected),notes=[...openIssues(inspected).map(x=>issueText(inspected,x)),...conflicts(inspected,selected)];
   $('#detail-title').textContent=inspected.name+' '+code;
-  $('#spec-line').hidden=!spec;$('#spec-code').textContent=notes.length?'Not orderable: resolve the conflict below':'Configuration reference '+spec;$('#share-spec').hidden=!!notes.length;
-  $('#copy-spec').hidden=!!notes.length;$('#print-spec').hidden=!!notes.length;$('#request-quote').hidden=!!notes.length;$('#board-add').hidden=!!notes.length||!BOARD_IDS[inspected.slug];boardRooms();$('#request-quote').href=quoteMail(inspected);
-  $('#sticky-price').textContent=notes.length?'Not orderable: resolve the conflict':dollar.format(unit)+' each \u00b7 '+qty+(qty>1?' chairs \u00b7 ':' chair \u00b7 ')+dollar.format(unit*qty)+' list';
-  $('#quote-bar-total').textContent=notes.length?'Not orderable':dollar.format(selected.reduce((s,o)=>s+o.upcharge,inspected.basePrice)*qty)+' list \u00b7 '+qty+(qty>1?' chairs':' chair');
+  $('#spec-line').hidden=!spec;$('#spec-code').textContent=notes.length?(openIssues(inspected).length?'Needs your choice: see the note above':'Not orderable: resolve the conflict below'):'Configuration reference '+spec;$('#share-spec').hidden=!!notes.length;
+  $('#copy-spec').hidden=!!notes.length;$('#print-spec').hidden=!!notes.length;$('#request-quote').hidden=!!notes.length;$('#board-add').hidden=!!notes.length||!BOARD_IDS[inspected.slug];boardRooms();renderBoardButton();$('#request-quote').href=quoteMail(inspected);
+  $('#sticky-price').textContent=notes.length?(openIssues(inspected).length?'Needs your choice':'Not orderable: resolve the conflict'):dollar.format(unit)+' each \u00b7 '+qty+(qty>1?' chairs \u00b7 ':' chair \u00b7 ')+dollar.format(unit*qty)+' list';
+  $('#quote-bar-total').textContent=notes.length?(openIssues(inspected).length?'Needs your choice':'Not orderable'):dollar.format(selected.reduce((s,o)=>s+o.upcharge,inspected.basePrice)*qty)+' list \u00b7 '+qty+(qty>1?' chairs':' chair');
   const lines=$('#quote-lines');lines.replaceChildren();
   function row(what,amount,part){const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=what;dd.textContent=amount;div.append(dt,dd);if(part!=null){const ed=document.createElement('button');ed.type='button';ed.className='edit-line';ed.textContent='Edit';ed.setAttribute('aria-label','Edit '+inspected.parts[part].label);ed.onclick=()=>{choosePart(part);const t=$('.part-tabs [data-part="'+part+'"]');$('.components').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});t?.focus({preventScroll:true});};dt.append(' ',ed);}lines.append(div);}
   // OM prices model and mechanism together (e.g. TY64a8 $1,040), so the control is folded into the first line
@@ -345,6 +398,7 @@ function boardRooms(){
   const sel=$('#board-space');if(sel.options.length||!window.calSpaces)return;
   for(const [key,sp] of Object.entries(window.calSpaces)){const o=document.createElement('option');o.value=key;o.textContent=sp.name;sel.append(o);}
   const none=document.createElement('option');none.value='';none.textContent='No room yet';sel.append(none);
+  if(studioContext)sel.value=window.calSpaces[studioContext.room]?studioContext.room:'';
 }
 function boardCfg(chair){
   const list=selection(chair),unit=list.reduce((s,o)=>s+o.upcharge,chair.basePrice);
@@ -370,16 +424,26 @@ async function boardAdd(){
   let items=[];try{items=JSON.parse(localStorage.getItem(BOARD_KEY))||[];}catch{}
   const space=$('#board-space').value,sp=window.calSpaces?.[space],zone=sp?.groups?.find(g=>(g.products||[]).includes(id))?.zone||'';
   const cfg=boardCfg(inspected),qty=configuration(inspected).quantity;if(thumb)cfg.thumb=thumb;
+  const old=items.findIndex(x=>studioContext?.line&&x.id+'|'+(x.space||'')+'|'+(x.cfg?.spec||'')===studioContext.line);
+  // opened from a board line: that line is updated in place, with its note, instead of being counted twice
+  if(old>=0){const [was]=items.splice(old,1),same=items.find(x=>x.id===id&&(x.space||'')===space&&x.cfg?.spec===cfg.spec);
+    if(same)same.qty+=qty;else items.splice(old,0,{...was,space,zone:was.space===space?was.zone:zone,qty,cfg});
+    studioContext.line='';renderBoardButton();try{localStorage.setItem(BOARD_KEY,JSON.stringify(items));sessionStorage.setItem('cal-studio-context',JSON.stringify(studioContext));}catch{}
+    return boardSaid('Your board line is updated');}
   const found=items.find(x=>x.id===id&&(x.space||'')===space&&x.cfg?.spec===cfg.spec);
   const tag=specMeta().tag;if(found)found.qty+=qty;else items.push({id,space,zone,qty,note:tag?'Tag: '+tag:'',cfg});
   try{localStorage.setItem(BOARD_KEY,JSON.stringify(items));}catch{}
-  const st=$('#board-status');st.replaceChildren((found?'Added '+qty+' more to the existing line':'Added as a new line')+' \u00b7 ');
+  boardSaid(found?'Added '+qty+' more to the existing line':'Added as a new line');
+}
+function renderBoardButton(){$('#board-add-btn').textContent=studioContext?.line?'Update this line on my project board':'Add this configuration to project board';}
+function boardSaid(message){
+  const st=$('#board-status');st.replaceChildren(message+' \u00b7 ');
   const a=document.createElement('a');a.href='../index.html#project-board';a.textContent='Open project board';st.append(a);
 }
 $('#board-add-btn').onclick=boardAdd;
 // project name is shared with the project board; tag and room travel on the spec, email and board line
 (()=>{const pj=$('#spec-project'),tg=$('#spec-tag');if(!pj)return;try{pj.value=localStorage.getItem(BOARD_KEY+'-name')||'';tg.value=sessionStorage.getItem('cal-spec-tag')||'';}catch{}
-  const sync=()=>{try{localStorage.setItem(BOARD_KEY+'-name',pj.value);sessionStorage.setItem('cal-spec-tag',tg.value);}catch{}if(inspected)$('#request-quote').href=quoteMail(inspected);};
+  const sync=()=>{if(inspected)renderHandoff(inspected);try{localStorage.setItem(BOARD_KEY+'-name',pj.value);sessionStorage.setItem('cal-spec-tag',tg.value);}catch{}if(inspected)$('#request-quote').href=quoteMail(inspected);};
   pj.addEventListener('input',()=>{sync();renderChangeLog();});tg.addEventListener('input',sync);$('#board-space').addEventListener('change',sync);})();
 function showViewer(){
   if(!matchMedia('(max-width: 760px)').matches)return;const v=$('#detail-orbit');if(!v)return;const r=v.getBoundingClientRect(),top=$('.inspect-heading').getBoundingClientRect().bottom;
@@ -554,6 +618,9 @@ function openTour(chair,trigger,fromNavigation=false){
   $('#tour-title').textContent=name+' · Scroll tour';
   $('#tour-download').href=new URL(chair.tour.model,assetRoot);
   $('#tour-customize').href='#'+chair.slug+'/inspect';
+  // the study is one filmed chair: say so when the reader's own configuration is a different model
+  const own=chair.slug===HANDOFF_SLUG?configuration(chair):null,mine=own&&(own.issues?.mechanism?.model?own.issues.mechanism.code:modelCode(chair));
+  $('#tour-note').hidden=!mine||mine===chair.model;$('#tour-note').textContent=mine?'This study shows '+chair.model+'. Your '+mine+' is kept under Customize chair.':'';
   const backLabel=dialog.open||history.state?.tourParent==='inspect'?'Back to configuration':history.state?.tourParent==='photos'?'Back to photos':'Back to catalogue';
   $('.tour-back-label').textContent='← '+backLabel;
   $('#close-tour').setAttribute('aria-label',backLabel);
@@ -915,6 +982,7 @@ function clearPending(){pendingPick=null;document.querySelectorAll('.choices [da
 function chooseOption(index){
   const chair=inspected,cfg=configuration(chair),prev=cfg.indices.slice(),pi=partIndex,part=chair.parts[pi],picked=part.options[index];
   const near=$('#choice-change');clearPending();
+  if(cfg.issues?.[part.key]){delete cfg.issues[part.key];persist(chair);renderQuote();}  // picking this part settles what the studio couldn't show
   if(index===prev[pi]){near.hidden=true;near.replaceChildren();return;}           // repeated request: nothing to change, nothing to log
   const base=prev.slice();base[pi]=index;const ways=waysToOrder(chair,prev,pi,index);
   if(ways.length&&ways[0].join()===base.join()){commitChoice(base,prev,null,pi,index);return;}
@@ -973,7 +1041,7 @@ function chooseOption(index){
 }
 function priceDelta(u,was,q){const sg=n=>(n>0?'+':'\u2212')+dollar.format(Math.abs(n));return dollar.format(u)+' each, '+(u===was?'no price change':sg(u-was)+' each'+(q>1?', '+sg((u-was)*q)+' for '+q:''))+'; was '+dollar.format(was);}
 function commitChoice(ind,prev,accepted,pi,index,keeps=[]){
-  const chair=inspected,cfg=configuration(chair),near=$('#choice-change');clearPending();
+  const chair=inspected,cfg=configuration(chair),near=$('#choice-change');clearPending();cfg.handoff=false;if(cfg.issues)delete cfg.issues[chair.parts[pi].key];
   cfg.indices.splice(0,cfg.indices.length,...ind);sharedOpened=null;
   const others=describeDiff(chair,prev,ind).filter(x=>x.part!==chair.parts[pi].label);
   near.replaceChildren();near.hidden=!accepted;delete near.dataset.state;undoState=accepted?prev:null;$('#quote-change').hidden=true;

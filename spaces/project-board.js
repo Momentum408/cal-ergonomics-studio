@@ -34,6 +34,15 @@ window.calTrack = window.calTrack || ((name, props = {}) => {
   }
   // A configured chair (item.cfg) is its own line: two different Truly builds in one room stay separate.
   const keyOf = item => item.id + '|' + (item.space || '') + '|' + (item.cfg ? item.cfg.spec : '');
+  // opening a line to configure it keeps its room and quantity, and remembers which line to update
+  const openHref = item => {
+    const c = item.cfg, raw = new URL((c && c.link) || products[item.id].url || `../products/${item.id}/index.html`, base);
+    // always this site, also when the line was saved from another copy of it
+    const own = raw.href.match(/^https?:\/\/[^?#]*?\/((?:products|catalogue)\/[^?#]*.*)$/), url = own ? new URL('../' + own[1], base) : raw;
+    if (c && /^Model selected/.test(c.pv || '')) url.hash = 'builder';
+    if (/\/(products|catalogue)\//.test(url.pathname)) { url.searchParams.set('qty', item.qty); if (item.space) url.searchParams.set('room', item.space); url.searchParams.set('line', keyOf(item)); }
+    return url.href;
+  };
   const has = (id, space) => items.some(item => item.id === id && item.space === space && !item.cfg);
   const money = n => '$' + Math.round(n).toLocaleString('en-US');
   const headOf = c => c.head || (c.opts || []).slice(0, 4).map(([, v]) => v).join(' · ');
@@ -52,8 +61,19 @@ window.calTrack = window.calTrack || ((name, props = {}) => {
   }
 
   // Configured products (from the catalogue customizer) are written straight into the same storage.
-  function addConfigured(id, space, zone, qty, cfg) {
+  // `line` is the key of the board line this configuration was opened from: that line is updated in place, with its note.
+  function addConfigured(id, space, zone, qty, cfg, line) {
     if (!products[id] || !cfgOk(cfg)) return;
+    const old = line ? items.findIndex(item => keyOf(item) === line) : -1;
+    if (old >= 0) {
+      const [was] = items.splice(old, 1), next = {...was, space, zone: space === was.space ? was.zone : '', qty: qty || 1, cfg};
+      const twin = items.find(item => keyOf(item) === keyOf(next));
+      if (twin) twin.qty += next.qty; else items.splice(old, 0, next);
+      window.calTrack('board_add', {product_id: id, configured: true, model: cfg.spec});
+      save();
+      toast(`${cfg.title || products[id].name} updated on your project board`);
+      return;
+    }
     const probe = {id, space, cfg}, found = items.find(item => keyOf(item) === keyOf(probe));
     if (found) found.qty += qty || 1;
     else items.push({id, space, zone: zone || '', qty: qty || 1, note: '', cfg});
@@ -234,9 +254,9 @@ window.calTrack = window.calTrack || ((name, props = {}) => {
           : c && typeof c.img === 'string' && /\/products\/media\/[\w\/.-]+\.webp$/.test(c.img) && new URL(c.img, base).origin === location.origin ? new URL(c.img, base).href : '';
         row.innerHTML = `<figure class="board-thumb"><img src="${thumb || new URL(product.img, base).href}" alt="${thumb ? esc('This configuration: ' + headOf(c)) : ''}" loading="lazy" ${product.cutout || thumb ? 'data-cutout' : ''}>${c && !thumb ? '<figcaption>Family photo</figcaption>' : ''}</figure>
           <div class="board-info"><div class="board-title"><div><p>${product.maker} · ${c ? product.name : esc(item.zone || product.kind)}</p><h4>${c ? esc(headOf(c)) : product.name}</h4></div><button type="button" class="board-remove" aria-label="Remove ${esc(c ? c.title + ', ' + headOf(c) : product.name)}">✕</button></div>
-          ${c ? `<p class="board-head-line">${/^Model selected/.test(c.pv || '') ? `<span class="board-kind">Model reference · <a href="${esc(String(c.link || '').split('#')[0])}#builder">Configure options</a></span>` : '<span class="board-kind done">Full configuration</span>'}</p>
+          ${c ? `<p class="board-head-line">${/^Model selected/.test(c.pv || '') ? `<span class="board-kind">Model reference · <a href="${esc(openHref(item))}">Configure options</a></span>` : '<span class="board-kind done">Full configuration</span>'}</p>
           ${priced(c) ? `<p class="board-price"><span>${unitsWord(item.qty, product.kind)} · ${money(c.unit)} each</span><b>${money(c.unit * item.qty)}</b></p>` : `<p class="board-price board-unpriced"><span>${unitsWord(item.qty, product.kind)}</span><b>Price on request</b></p>`}
-          ${(c.opts || []).filter(([k]) => k !== 'Model').length ? `<details class="board-cfg"><summary>Configuration reference <code>${esc(c.spec)}</code></summary>${c.opts && c.opts.length ? `<ul>${c.opts.map(([k, v]) => `<li><span>${esc(k)}</span> ${esc(v)}</li>`).join('')}</ul>` : `<p><a href="${esc(c.link)}">Open this configuration</a> to see every option.</p>`}<p>${esc(c.pv)} · configured ${esc(c.at)} · <a href="${esc(c.link)}">Open configuration</a></p></details>` : ""}` : `<p class="board-price board-unpriced"><span>${unitsWord(item.qty, product.kind)} · <a href="${esc(new URL(product.url || ('../products/' + item.id + '/index.html'), base).href)}">Choose a model</a></span><b>Price on request</b></p>`}
+          ${(c.opts || []).filter(([k]) => k !== 'Model').length ? `<details class="board-cfg"><summary>Configuration reference <code>${esc(c.spec)}</code></summary>${c.opts && c.opts.length ? `<ul>${c.opts.map(([k, v]) => `<li><span>${esc(k)}</span> ${esc(v)}</li>`).join('')}</ul>` : `<p><a href="${esc(openHref(item))}">Open this configuration</a> to see every option.</p>`}<p>${esc(c.pv)} · configured ${esc(c.at)} · <a href="${esc(openHref(item))}">Open configuration</a></p></details>` : ""}` : `<p class="board-price board-unpriced"><span>${unitsWord(item.qty, product.kind)} · <a href="${esc(new URL(product.url || ('../products/' + item.id + '/index.html'), base).href)}">Choose a model</a></span><b>Price on request</b></p>`}
           <details class="board-note-d"${item.note ? ' open' : ''}><summary>${item.note ? 'Note' : 'Add note'}</summary><input type="text" class="board-note" placeholder="Finish, fabric, room…" aria-label="Notes for ${esc(c ? c.title : product.name)}"></details></div>
           <div class="board-qty"><button type="button" aria-label="Fewer ${product.name}">−</button><input type="number" min="1" inputmode="numeric" aria-label="Quantity of ${product.name}"><button type="button" aria-label="More ${product.name}">+</button></div>`;
         const qty = row.querySelector('.board-qty input');
