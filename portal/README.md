@@ -20,6 +20,7 @@ Needs Docker and Node 22 or later. There are no npm dependencies.
 ```sh
 node portal/scripts/stack.mjs up        # Postgres, Supabase Auth, data API, test inbox, migrations
 node portal/scripts/stack.mjs seed      # five synthetic people; sign-in details in portal/.tmp/people.json
+node portal/scripts/leads.mjs file.json # the Leads section, from the weekly search (see leads/README.md)
 node portal/server/index.mjs            # http://cal-portal.localhost:4810/portal/ and the public site beside it
 
 node --test portal/test/*.test.mjs      # config, Docker guard (stubbed), and attacks on the data API with real tokens
@@ -32,6 +33,7 @@ node portal/test/dealer.browser.mjs     # a dealer, a rep and an admin: prices, 
 node portal/test/home.browser.mjs       # every role's first page, proposal answers, hand-over, sign-in return paths
 node portal/test/public.browser.mjs     # the public site with sign-in: guest, same product again, save, proposal, each role's home
 node portal/test/tools.browser.mjs      # loans, claims, orders, downloads, and who is refused each file
+node portal/test/leads.browser.mjs      # the Leads section: search, one lead, and who is refused
 
 node portal/scripts/stack.mjs down      # stop, keep data
 node portal/scripts/stack.mjs reset     # delete this stack's data and start again
@@ -40,8 +42,9 @@ node portal/scripts/stack.mjs reset     # delete this stack's data and start aga
 To only look at the pages, no Docker, database or account is needed:
 
 ```sh
-node portal/scripts/preview.mjs           # 51 pages from made-up data; open portal/.tmp/preview/index.html
+node portal/scripts/preview.mjs           # 54 pages from made-up data; open portal/.tmp/preview/index.html
 node portal/scripts/preview.mjs --shots   # also pictures at 1280, 390 and 320 wide, a fit check and two PDFs; needs Playwright
+node portal/scripts/preview.mjs --site --leads=leads.json   # the same as one page to publish privately, with real leads
 ```
 
 It uses the portal's own view and style code with `test/fixtures-preview.mjs`, writes plain files and serves nothing.

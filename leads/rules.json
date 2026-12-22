@@ -1,0 +1,25 @@
+{
+  "about": "Points used to rank project leads, out of 100. These are starting guesses, not measured results. Change them once Cal has real wins and losses to compare.",
+  "size_sqft": [[5000, 6, "small space"], [20000, 18, "modest space"], [150000, 30, "a size a rep firm can win and serve"], [300000, 22, "large project"], [null, 14, "very large, so furniture standards are probably already set"]],
+  "size_value": [[100000, 4, "small job"], [500000, 14, "modest job"], [5000000, 30, "a full fit-out budget"], [20000000, 22, "large job"], [null, 14, "very large job"]],
+  "size_unknown": 8,
+  "sector": {"office": [25, "office furniture is the core of the 14 lines"], "healthcare": [23, "seating, signs and tables suit clinics"], "lab": [23, "Erfi technical benches and task seating suit labs"], "education": [22, "Flexxform and SurfaceWorks suit schools"], "government": [18, "public buyers often purchase through set agreements"], "hospitality": [12, "tables and ShadowSpec shade, less seating"], "other": [6, "unclear fit"]},
+  "age_days": [[30, 25, "news from the last month"], [90, 20, "news from the last three months"], [180, 12, "three to six months old, furniture may be chosen"], [365, 5, "over six months old, probably late"], [null, 0, "over a year old"]],
+  "place": {
+    "near": [20, "close to the Cupertino showroom", ["cupertino", "san jose", "santa clara", "sunnyvale", "mountain view", "palo alto", "campbell", "los gatos", "saratoga", "milpitas", "los altos", "menlo park", "redwood city", "fremont"]],
+    "bay": [16, "in the Bay Area", ["san francisco", "south san francisco", "oakland", "berkeley", "emeryville", "san mateo", "foster city", "burlingame", "hayward", "pleasanton", "walnut creek", "concord", "san ramon", "alameda", "san rafael", "newark", "livermore", "dublin", "vallejo", "brisbane", "san carlos", "belmont"]],
+    "far": [6, "outside the Bay Area list"]
+  },
+  "caution": [-10, "there is a warning on this lead"],
+  "lines": {
+    "office": "Task and conference seating from OM Seating, workstations and privacy booths from Sunline, acoustic panels from MergeWorks.",
+    "healthcare": "Seating from OM Seating, tables and carts from SurfaceWorks, wayfinding signs from People Signs.",
+    "lab": "Height-adjustable technical benches from Erfi, task seating and stools from OM Seating.",
+    "education": "Soft seating from Flexxform, training tables and lecterns from SurfaceWorks, stacking chairs from OM Seating.",
+    "government": "Panel workstations from Sunline, seating from OM Seating, wayfinding signs from People Signs.",
+    "hospitality": "Custom tables from StudioWise, commercial umbrellas from ShadowSpec.",
+    "other": "Seating, tables, workstations, lighting and signs."
+  },
+  "strong": 75,
+  "fair": 55
+}

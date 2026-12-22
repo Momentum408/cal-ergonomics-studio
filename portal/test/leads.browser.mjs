@@ -1,0 +1,32 @@
+// The Leads section in a real browser: node portal/test/leads.browser.mjs
+// Needs the running portal and Playwright. Adds two made-up leads and takes them away again.
+import assert from 'node:assert/strict';
+import {randomBytes, randomUUID} from 'node:crypto';
+import {createRequire} from 'node:module';
+import {cfg, createPerson, enrolMfa, totp} from '../scripts/local-client.mjs';
+import {sql} from '../scripts/stack-lib.mjs';
+import {leads} from './fixtures-preview.mjs';
+
+const {chromium} = createRequire(import.meta.url)('playwright'), browser = await chromium.launch(), run = randomBytes(3).toString('hex'), at = p => cfg.origin + p, problems = [];
+const mine = leads.slice(0, 2).map((l, i) => ({...l, id: randomUUID(), org: `Zz ${run} ${i}`, city: i ? 'Oakland' : 'San Jose'})), ids = mine.map(l => `'${l.id}'`).join();
+const [client, ...staff] = await Promise.all(['client', 'rep', 'exec'].map(who => createPerson({email: `${who}.${run}@leads.test`, password: randomBytes(12).toString('hex'), name: who}))), [rep, exec] = await Promise.all(staff.map(enrolMfa));
+sql(`insert into portal.staff_roles (user_id, role) values ('${rep.id}', 'rep'), ('${exec.id}', 'executive')`);
+for (const l of mine) sql(`insert into portal.leads values ('${l.id}', $j$${JSON.stringify(l)}$j$, '${l.foundOn}')`);
+async function open(p) {
+  const page = await (await browser.newContext({viewport: {width: 1280, height: 900}})).newPage(); page.setDefaultTimeout(8000);
+  page.on('pageerror', e => problems.push(e.message)); page.on('console', m => { if (/Content Security Policy/.test(m.text())) problems.push(m.text()); });
+  await page.goto(at('/portal/login')); await page.fill('[name=email]', p.email); await page.fill('[name=password]', p.password); await page.click('main .btn');
+  if (p.secret) { await page.waitForURL('**/portal/mfa*'); await page.fill('[name=code]', totp(p.secret)); await page.click('main .btn'); } await page.waitForURL(u => !/\/(login|mfa)/.test(u.pathname)); return page;
+}
+try {
+  const [desk, boss, guest] = await Promise.all([rep, exec, client].map(open));
+  await desk.goto(at('/portal/team')); await desk.click('.tabs >> text=Leads'); await desk.waitForSelector('h1:text-is("Leads")');
+  await desk.fill('[name=q]', run); assert.equal(await desk.locator('.leads tbody tr:visible').count(), 2);
+  await desk.selectOption('[name=city]', 'Oakland'); assert.equal(await desk.locator('.leads tbody tr:visible').count(), 1);
+  await desk.fill('[name=q]', 'nothing like this'); await desk.waitForSelector('[data-none]:visible'); await desk.fill('[name=q]', run);
+  await desk.click('.leads tbody tr:visible a'); await desk.waitForSelector('h2:text-is("Who is on it")');
+  for (const to of ['/portal/team', '/portal/team/leads', `/portal/team/leads/${mine[0].id}`]) { await desk.goto(at(to)); for (const width of [320, 390, 1280]) { await desk.setViewportSize({width, height: 800}); assert.ok(await desk.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, `${to} at ${width}`); } }
+  for (const page of [boss, guest]) for (const to of ['', '/' + mine[0].id]) assert.ok([403, 404].includes((await page.goto(at('/portal/team/leads' + to))).status()));
+  assert.equal((await desk.goto(at('/portal/team/leads/' + randomUUID()))).status(), 404);
+  assert.deepEqual(problems, []); console.log('✓ a rep finds, narrows and opens leads at every width; an executive and a client are refused');
+} finally { sql(`delete from portal.leads where id in (${ids})`); await browser.close(); }
