@@ -21,10 +21,10 @@ const officeFilm = {
     return new URL(key + (this.portrait.matches ? '-phone.webp?v=flow4' : '.webp?v=flow4'), this.base).href;
   },
   get mp4() {
-    return new URL(this.portrait.matches ? 'office-phone.mp4?v=flow10' : 'office-4k.mp4?v=flow10', this.base).href;
+    return new URL(this.portrait.matches ? 'office-phone.mp4?v=flow11' : 'office-4k.mp4?v=flow11', this.base).href;
   },
   attach(video, onFailure, {widescreen = false, phone = null} = {}) {
-    const wideMP4 = new URL('office-4k.mp4?v=flow10', this.base).href;
+    const wideMP4 = new URL('office-4k.mp4?v=flow11', this.base).href;
     let generation = 0, timeout, resumeAt = null, resumePlaying = false;
     let fallback = false;
     function recover() {
@@ -93,10 +93,10 @@ const officeFilm = {
 
 async function openOfficeStream() {
   const workers = navigator.serviceWorker;
-  const script = new URL('../tech-office-stream-v19.js', officeFilm.base).href;
+  const script = new URL('../tech-office-stream-v20.js', officeFilm.base).href;
   if (workers.controller?.scriptURL === script) return true;
   const previous = await workers.getRegistration();
-  const knownWorkers = ['v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12', 'v13', 'v14', 'v15', 'v16', 'v17', 'v18', 'v19'].map(version =>
+  const knownWorkers = ['v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12', 'v13', 'v14', 'v15', 'v16', 'v17', 'v18', 'v19', 'v20'].map(version =>
     new URL('../tech-office-stream-' + version + '.js', officeFilm.base).href);
   if (previous?.active && !knownWorkers.includes(previous.active.scriptURL)) return false;
   await workers.register(script);
