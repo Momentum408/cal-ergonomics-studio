@@ -12,4 +12,16 @@ export function leadFilter(root = document) {
   root.querySelectorAll('[data-find]').forEach(b => b.addEventListener('click', () => { form.reset(); form.q.value = b.dataset.find; apply(); form.scrollIntoView({block: 'start'}); }));
   apply(); // a browser may restore an earlier search
 }
-leadFilter();
+// Keeps the buttons that open your own email in step with what you typed. Nothing is sent or saved.
+export function emailDraft(root = document) {
+  const box = root.querySelector('[data-email]'); if (!box) return;
+  const at = k => box.querySelector(`[data-${k}]`), e = encodeURIComponent, link = k => box.querySelector(`[data-open=${k}]`);
+  const apply = () => {
+    const to = at('to').value.trim(), subject = e(at('subject').value), body = e(at('body').value.replace(/\r?\n/g, '\r\n'));
+    link('mail').href = `mailto:${e(to).replace('%40', '@')}?subject=${subject}&body=${body}`;
+    link('gmail').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${e(to)}&su=${subject}&body=${body}`;
+    link('outlook').href = `https://outlook.office.com/mail/deeplink/compose?to=${e(to)}&subject=${subject}&body=${body}`;
+  };
+  box.addEventListener('input', apply); apply();
+}
+leadFilter(); emailDraft();

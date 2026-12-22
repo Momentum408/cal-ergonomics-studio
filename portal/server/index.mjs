@@ -370,7 +370,7 @@ const member = [
     return {json: {project: p.id, company: p.company_id, name: p.name, version: p.version, items: boardItems(p.project_items)}};
   }],
   ['POST /portal/admin/dealer-rep', ({ctx, form}) => adminAction(ctx, 'set_dealer_rep', {p_company: uuidOf(form.company), p_user: form.user ? uuidOf(form.user) : null})],
-  ...leadRoutes({api, needStaff, one, UUID}),
+  ...leadRoutes({api, cat, needStaff, one, UUID}),
   ...serviceRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, seen}),
   ...dealerRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, origin: cfg.origin, seen}),
   ...designRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, origin: cfg.origin, seen}),

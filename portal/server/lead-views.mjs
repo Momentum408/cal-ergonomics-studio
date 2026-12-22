@@ -2,6 +2,7 @@
 import {RULES, plain, score} from '../../leads/lib/score.mjs';
 import {date, html, plural} from './html.mjs';
 import {badge, empty, staffTabs} from './layout.mjs';
+import {call, email, reach} from './outreach.mjs';
 
 const BASE = '/portal/team/leads', DAY = 864e5;
 const SECTOR = {office: 'Office', healthcare: 'Healthcare', lab: 'Lab', education: 'Education', government: 'Government', hospitality: 'Hospitality', other: 'Other'};
@@ -42,11 +43,35 @@ ${known.length ? html`<section class="card"><h2>Architects on several of these p
 ${others.length ? html`<h2>Designers and dealers to know</h2><ul class="cards">${others.map(l => html`<li class="card"><h3><a href="${BASE}/${l.id}">${nameOf(l)}</a></h3><p class="muted">${l.kind === 'dealer' ? 'Dealer' : 'Designer'}, ${l.city}</p><p>${l.what}</p></li>`)}</ul>` : ''}` : empty('No leads yet', 'They show up here after the first weekly search.')}`;
 }
 
+// one block per company, its office first, then its people
+function contacts(l) {
+  const firms = Map.groupBy((l.contacts || []).map((c, i) => ({...reach(l, i), i})), c => c.firm);
+  return html`<section class="card" id="contacts"><h2>Who to contact</h2>${firms.size ? [...firms].map(([firm, people]) => html`<div class="firm"><h3>${firm} <span class="muted">${people[0].role}</span></h3><ul class="people">${people.map(c => { const to = c.name || firm; return html`<li><div><b>${c.name || c.title || 'Main office'}</b>${c.name && c.title ? html`<br><span class="muted">${c.title}</span>` : ''}<p class="reach">${c.phone && !c.viaPhone ? html`<span>${c.phone}</span>` : ''}${c.email && !c.viaEmail ? html`<span>${c.email}</span>` : ''}</p><p class="fine"><a href="${c.url}" rel="noreferrer" target="_blank">${c.confirm ? 'From a directory, so confirm it first' : 'From the company’s site'}</a>, ${date(c.checkedOn)}</p></div>
+<div class="reach-acts">${c.phone ? html`<a class="btn" href="${BASE}/${l.id}/call?c=${c.i}">Phone<span class="vh"> ${to}</span></a>` : ''}<a class="btn quiet" href="${BASE}/${l.id}/email?c=${c.i}">Email<span class="vh"> ${to}</span></a></div></li>`; })}</ul></div>`) : html`<p class="muted">No published contact found yet. The weekly search keeps looking.</p>`}</section>`;
+}
+const heading = (l, c, what) => html`${staffTabs('/leads')}<p class="back"><a href="${BASE}/${l.id}">← ${nameOf(l)}</a></p><p class="eyebrow">${what}</p><h1>${c.name || c.firm}</h1><p class="lede">${[c.name && c.title, c.name && c.firm, nameOf(l) !== c.firm && nameOf(l)].filter(Boolean).join(' · ')}</p>`;
+const compose = (base, keys) => base + (base.includes('?') ? '&' : '?') + keys.map(([k, x]) => `${k}=${encodeURIComponent(x)}`).join('&');
+
+export function phone({l, c, cat, sender}) {
+  const p = call(l, c, cat, sender);
+  return html`${heading(l, c, 'Phone call')}<section class="card"><h2>${c.phone}</h2>${c.viaPhone ? html`<p class="muted">This is the main office line. Ask for ${c.name}.</p>` : ''}${c.confirm ? html`<p class="line-note"><b>Check first:</b> this number came from a directory.</p>` : ''}<a class="btn go" href="tel:+1${c.phone.replace(/\D/g, '')}">Call ${c.phone}</a></section>
+<section class="card"><h2>What to say</h2><dl class="script">${[['Open', p.opening], ['Why you are calling', p.reason], ['Suggest', p.pitch], ['Ask', p.ask], ['If you reach voicemail', p.voicemail]].map(([k, x]) => html`<div><dt>${k}</dt><dd>${x}</dd></div>`)}</dl></section>
+<section class="card"><h2>Recommended items</h2><ul class="plain">${p.items.map(i => html`<li>${i.page ? html`<a href="${i.page}"><b>${i.name}</b></a>` : html`<b>${i.name}</b>`} <span class="muted">${i.maker}</span><br>${i.why.charAt(0).toUpperCase() + i.why.slice(1)}.</li>`)}</ul><p class="fine">Picked by type of space. Change them if you know more about the project.</p></section>`;
+}
+export function write({l, c, cat, sender}) {
+  const m = email(l, c, cat, sender), body = m.body.replace(/\n/g, '\r\n'), to = encodeURIComponent(m.to).replace('%40', '@');
+  return html`${heading(l, c, 'Email draft')}${m.to ? c.viaEmail ? html`<p class="notice">${c.name}’s own address is not published, so this goes to the company’s general inbox.</p>` : '' : html`<p class="notice">No email is published for this company. Add one below, or call first.</p>`}
+<section class="card" data-email><label class="field"><span>To</span><input type="email" data-to value="${m.to}" autocomplete="off"></label><label class="field"><span>Subject</span><input data-subject value="${m.subject}" autocomplete="off"></label><label class="field"><span>Message</span><textarea data-body rows="20">${m.body}</textarea></label>
+<p class="muted">Read it and change what you like. Nothing is sent from here: a button opens the message in your own email, and it goes only when you press Send there.</p>
+<div class="reach-acts"><a class="btn go" data-open="mail" href="mailto:${to}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(body)}">Open in my email</a><a class="btn quiet" data-open="gmail" rel="noreferrer" target="_blank" href="${compose('https://mail.google.com/mail/?view=cm&fs=1', [['to', m.to], ['su', m.subject], ['body', body]])}">Gmail</a><a class="btn quiet" data-open="outlook" rel="noreferrer" target="_blank" href="${compose('https://outlook.office.com/mail/deeplink/compose', [['to', m.to], ['subject', m.subject], ['body', body]])}">Outlook</a></div></section>`;
+}
+
 export function lead({l, now = Date.now()}) {
   const s = score(l, now), facts = [['Address', [l.address, l.city].filter(Boolean).join(', ')], ['Area', l.area], ['Type', SECTOR[l.sector]], ['Size', l.sqft && `${l.sqft.toLocaleString('en-US')} sq ft`], ['Cost of work', l.value && cost(l.value)], ['Status', l.status], [l.record ? 'Permit date' : 'Reported', date(l.signalDate)], ['Found', date(l.foundOn)]].filter(([, x]) => x);
   return html`${staffTabs('/leads')}<p class="back"><a href="${BASE}">← Leads</a></p><div class="head"><div><p class="eyebrow">${{project: 'Project', designer: 'Designer', dealer: 'Dealer'}[l.kind]}</p><h1>${nameOf(l)}</h1></div>${band(s)}</div>
 <div class="split"><div><section class="card"><h2>What is happening</h2><p>${l.what}</p>${l.caution ? html`<p class="line-note"><b>Check first:</b> ${l.caution}</p>` : ''}<dl class="facts">${facts.map(([k, x]) => html`<div><dt>${k}</dt><dd>${x}</dd></div>`)}</dl></section>
 ${l.kind === 'project' ? html`<section class="card"><h2>Who is on it</h2>${l.team?.length ? html`<dl class="facts">${l.team.map(t => html`<div><dt>${t.role}</dt><dd>${t.firm}</dd></div>`)}</dl>` : html`<p class="muted">No company is named yet.</p>`}</section>` : ''}
+${contacts(l)}
 <section class="card"><h2>Sources</h2><ul class="plain">${l.sources.map(x => html`<li><a href="${x.url}" rel="noreferrer" target="_blank">${x.title || new URL(x.url).host}</a></li>`)}</ul></section></div>
 <aside>${l.kind === 'project' ? html`<section class="card"><h2>Lines that could fit</h2><p>${RULES.lines[l.sector]}</p></section>` : ''}${s ? html`<section class="card"><h2>Why it scores ${s.total}</h2><dl class="facts">${s.parts.map(p => html`<div><dt>${p.name} ${p.points > 0 ? '+' : ''}${p.points}</dt><dd>${p.why.charAt(0).toUpperCase() + p.why.slice(1)}</dd></div>`)}</dl><p class="fine">Out of 100. The points are a starting guess until there are wins and losses to compare.</p></section>` : ''}</aside></div>`;
 }

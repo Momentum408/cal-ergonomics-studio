@@ -1,5 +1,5 @@
 // Shows one page of the preview at a time. The address after # names it.
-import {leadFilter} from './leads.js';
+import {emailDraft, leadFilter} from './leads.js';
 
 const view = document.querySelector('#view'), role = document.querySelector('#role'), note = document.querySelector('#note'), ROLE = {rep: 'home-rep', team: 'home-rep', lead: 'home-rep', client: 'home-client', designer: 'home-designer', dealer: 'home-dealer', executive: 'executive', admin: 'admin'};
 let pages, timer, at = {};
@@ -12,7 +12,7 @@ function show() {
   now = next; view.innerHTML = pages[now].html; document.title = `${pages[now].title} · Cal Ergonomics`;
   role.value = ROLE[now.replace(/^home-/, '').split('-')[0]] || 'home-rep';
   const old = at[now]; if (old) view.querySelectorAll('[data-leads] input, [data-leads] select').forEach((e, i) => { e.value = old.q[i] ?? ''; }); // back from a lead to the same search
-  leadFilter(view); scrollTo({top: now === 'team-leads' && old ? old.y : 0, behavior: 'instant'});
+  leadFilter(view); emailDraft(view); scrollTo({top: now === 'team-leads' && old ? old.y : 0, behavior: 'instant'});
 }
 document.addEventListener('click', e => { const a = e.target.closest('a[href="#"]'); if (a) { e.preventDefault(); say('This page is not in the preview.'); } });
 document.addEventListener('submit', e => { e.preventDefault(); if (!e.target.matches('[data-leads]')) say('Nothing is saved in this preview.'); });

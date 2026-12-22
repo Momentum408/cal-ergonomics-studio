@@ -17,6 +17,7 @@ import * as s from '../server/dealer-views.mjs';
 import * as h from '../server/home.mjs';
 import * as w from '../server/service-views.mjs';
 import * as k from '../server/lead-views.mjs';
+import {reach} from '../server/outreach.mjs';
 import * as x from '../test/fixtures-preview.mjs';
 
 const site = fileURLToPath(new URL('../../', import.meta.url)), out = fileURLToPath(new URL('../.tmp/preview/', import.meta.url)), cat = catalogue(site);
@@ -68,6 +69,8 @@ const pages = [
   ['team-leads', 'CE Team', '/portal/team/leads', 'rep', {title: 'Leads', body: k.list({rows: leads, now: leadNow})}],
   ['team-leads-new', 'CE Team', '/portal/team/leads/none', 'rep', {title: 'Leads', body: k.list({rows: []})}],
   ...leads.slice(0, leadFile ? undefined : 1).map(l => [`lead-${l.id}`, 'CE Team', `/portal/team/leads/${l.id}`, 'rep', {title: k.nameOf(l), body: k.lead({l, now: leadNow})}]),
+  ...leads.slice(0, leadFile ? undefined : 1).flatMap(l => (l.contacts || []).flatMap((_, i) => { const c = reach(l, i), at = `/portal/team/leads/${l.id}`, draft = {l, c, cat, sender: leadFile ? '[your name]' : 'Rae Rep'};
+    return [...c.phone ? [[`lead-${l.id}-call-${i}`, 'CE Team', `${at}/call?c=${i}`, 'rep', {title: 'Phone call', body: k.phone(draft)}]] : [], [`lead-${l.id}-email-${i}`, 'CE Team', `${at}/email?c=${i}`, 'rep', {title: 'Email draft', body: k.write(draft)}]]; })),
   ['team-request', 'CE Team', `/portal/team/r/${x.request.id}`, 'rep', {title: 'Request 1042', body: v.staffRequest({ctx: who.rep, r: x.request, cat, base: '/portal/team', colleagues: [{user_id: 'x', full_name: 'Sam Rep'}]})}],
   ['team-order', 'CE Team', `/portal/team/r/${x.request.id}/approved`, 'rep', {title: 'Request 1042', body: v.staffRequest({ctx: who.rep, r: x.approved, cat, base: '/portal/team'})}],
   ['team-service', 'CE Team', '/portal/team/service', 'rep', {title: 'Loans and service', body: w.queue({rows: [x.loan, x.claim, x.settled], mine: r => r.service_work.assigned_to, cat})}],
@@ -88,7 +91,7 @@ const pages = [
 const root = '../../../', known = new Map(pages.map(([file, , path]) => [path, file + '.html'])), css = readFileSync(site + 'portal/public/portal.css', 'utf8');
 // addresses become files on this disk; what has no picture here goes nowhere, and no form can send anything
 const local = text => text.replace(/<script\b[\s\S]*?<\/script>/g, '').replace('/portal/assets/portal.css', 'portal.css').replace(/<form\b[^>]*>/g, tag => `<form onsubmit="return false" ${tag.match(/class="[^"]*"/)?.[0] || ''}>`)
-  .replace(/\b(href|src)="(\/[^"]*)"/g, (all, attr, to) => { const path = to.replace(/[?#].*$/, ''); return `${attr}="${known.get(path) || (path.startsWith('/portal') ? '#' : root + to.slice(1))}"`; });
+  .replace(/\b(href|src)="(\/[^"]*)"/g, (all, attr, to) => { const path = to.replace(/[?#].*$/, ''); return `${attr}="${known.get(to) || known.get(path) || (path.startsWith('/portal') ? '#' : root + to.slice(1))}"`; });
 writeFileSync(out + 'portal.css', css.replace(/url\(\//g, `url(${root}`));
 for (const [file, , path, as, more] of pages) writeFileSync(out + file + '.html', local(String(page({ctx: as && who[as], path, ...more}))).replace('Local test build. Synthetic people and companies only.', 'Preview with made-up data. Nothing here signs in or saves.'));
 writeFileSync(out + 'index.html', local(String(page({title: 'Preview', body: html`<h1>Portal preview</h1><p class="lede">Every page below uses made-up people, companies and prices.</p>${[...Map.groupBy(pages, p => p[1])].map(([group, list]) => html`<section class="card"><h2>${group}</h2><ul class="plain">${list.map(([file, , , , m]) => html`<li><a href="FILE:${file}.html">${m.title}</a> <span class="muted">${file}</span></li>`)}</ul></section>`)}`}))).replaceAll('FILE:', ''));
@@ -99,7 +102,7 @@ if (process.argv.includes('--site')) {
   const to = fileURLToPath(new URL('../.tmp/site/', import.meta.url)), live = 'https://momentum408.github.io/cal-ergonomics-studio', copied = new Set(); rmSync(to, {recursive: true, force: true}); mkdirSync(to, {recursive: true});
   const copy = path => { const file = decodeURI(path.replace(/[?#].*$/, '')).slice(1); if (!copied.has(file) && existsSync(site + file)) { copied.add(file); mkdirSync(dirname(to + 'site/' + file), {recursive: true}); cpSync(site + file, to + 'site/' + file); } return 'site' + path; };
   const views = Object.fromEntries(pages.map(([file, , path, as, more]) => { const text = String(page({ctx: as && who[as], path, ...more})); return [file, {title: more.title, html: text.slice(text.indexOf('<header'), text.indexOf('</body>')).replace(/<form\b[^>]*>/g, tag => `<form ${tag.match(/class="[^"]*"/)?.[0] || ''}${tag.includes('data-leads') ? ' data-leads role="search"' : ''}>`)
-    .replace(/\b(href|src)="(\/[^"]*)"/g, (all, attr, path) => `${attr}="${attr === 'src' ? copy(path) : !path.startsWith('/portal') ? live + path : known.has(path.replace(/[?#].*$/, '')) ? '#' + known.get(path.replace(/[?#].*$/, '')).slice(0, -5) : '#'}"`)}]; }));
+    .replace(/\b(href|src)="(\/[^"]*)"/g, (all, attr, path) => `${attr}="${attr === 'src' ? copy(path) : !path.startsWith('/portal') ? live + path : (known.get(path) || known.get(path.replace(/[?#].*$/, '')))?.replace(/^(.*)\.html$/, '#$1') || '#'}"`)}]; }));
   writeFileSync(to + 'portal.css', css.replace(/url\((["']?)(\/[^"')]+)/g, (all, q, path) => `url(${q}${copy(path)}`));
   writeFileSync(to + 'pages.json', JSON.stringify(views)); for (const f of ['leads.js']) cpSync(site + 'portal/public/' + f, to + f); for (const f of ['index.html', 'app.js']) cpSync(new URL('./site/' + f, import.meta.url), to + f, {recursive: true});
   console.log(`One page with ${pages.length} views: ${to}index.html`);

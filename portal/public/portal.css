@@ -129,3 +129,6 @@ details.card>form,details.card>.form{margin-top:.6rem}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 @media (min-width:1000px){.stacks td[data-l="Needed by"],.stacks td[data-l=Submitted],.stacks td[data-l="Follow up"]{white-space:nowrap}}
 .card>.head{align-items:center}
+
+.firm+.firm{border-top:1px solid var(--line);margin-top:1.2rem;padding-top:1.2rem}.people{display:grid;gap:1.1rem;margin-top:.7rem}.people li{display:flex;flex-wrap:wrap;gap:.7rem 1.4rem;justify-content:space-between;align-items:center}.people li>div:first-child{flex:1 1 14rem;min-width:0}.reach{display:flex;flex-wrap:wrap;gap:0 1.2rem;overflow-wrap:anywhere}.reach-acts{display:flex;flex-wrap:wrap;gap:.6rem}
+.script{display:grid;gap:1.1rem}.script dt{font-weight:600}.script dd{margin:0;font-size:1.1rem;line-height:1.5;max-width:44rem}

@@ -20,6 +20,15 @@
     "hospitality": "Custom tables from StudioWise, commercial umbrellas from ShadowSpec.",
     "other": "Seating, tables, workstations, lighting and signs."
   },
+  "items": {
+    "office": [["om5-evolved", "one adjustable task chair that people of different sizes can share"], ["sun-booth", "a booth for calls and focused work in an open office"], ["echodeco-clouds", "ceiling panels that quiet open areas"]],
+    "healthcare": [["ginny", "cleanable guest seating for waiting and exam rooms, including bariatric"], ["pt-247", "chairs for stations used around the clock"], ["ps-wayfinding", "ADA and wayfinding signs"]],
+    "lab": [["erfi-connect", "technical benches with ESD safety and power at the bench"], ["pac-lab-stools", "stools for bench and counter work"], ["om5-evolved", "task chairs for the desks next to the lab"]],
+    "education": [["ff-modular", "soft seating that changes shape with the room"], ["sw-training", "flip-top tables for rooms that reset between sessions"], ["tibidi", "stacking chairs for multipurpose rooms"]],
+    "government": [["sun-signature", "workstations that fit a budget and can be reconfigured"], ["yes", "one seating series across a whole floor"], ["ps-wayfinding", "ADA and wayfinding signs"]],
+    "hospitality": [["stw-tables", "designed tables for dining and break areas"], ["stw-exterior", "tables for terraces"], ["shadowspec-unity", "large umbrellas for patios and pools"]],
+    "other": [["om5-evolved", "one adjustable task chair that people of different sizes can share"], ["sw-conference", "tables for meeting rooms"], ["lc-lighting", "glare-free light for the task"]]
+  },
   "strong": 75,
   "fair": 55
 }
