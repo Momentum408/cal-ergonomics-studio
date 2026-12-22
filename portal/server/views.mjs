@@ -38,8 +38,9 @@ export const password = ({error, recovery}) => html`<h1>${recovery ? 'Choose a n
 <form method="post" action="/portal/password" class="card form">${recovery ? '' : field('Current password', 'current', at({type: 'password', autocomplete: 'current-password', required: true, maxlength: 72}))}
 ${field('New password', 'password', at({type: 'password', autocomplete: 'new-password', required: true, minlength: 12, maxlength: 72}), 'At least 12 characters. Your other devices will be signed out.')}<button class="btn">Save new password</button></form>`;
 export const security = ({ctx, enrol, error}) => html`<h1>Account security</h1>${err(error)}
-<section class="card"><h2>Two-step sign-in ${ctx.mfa ? badge('On', 'won') : badge('Off', 'wait')}</h2>
-${ctx.mfa ? html`<p>Every sign-in asks for a code from your authenticator app. Lost your phone? An administrator has to verify who you are first.</p>`
+<section class="card"><h2>Two-step sign-in ${ctx.mfa && ctx.twoStep !== false ? badge('On', 'won') : badge('Off', 'wait')}</h2>
+${ctx.twoStep === false ? html`<p>Turned off for this test. Your email and password open everything your account can see.</p>`
+  : ctx.mfa ? html`<p>Every sign-in asks for a code from your authenticator app. Lost your phone? An administrator has to verify who you are first.</p>`
   : enrol ? html`<ol class="steps"><li>Scan this with an authenticator app.<br><img class="qr" src="${enrol.qr}" alt="QR code for your authenticator app" width="200" height="200"><br>Can't scan? Enter this key: <code data-secret>${enrol.secret}</code></li>
 <li><form method="post" action="/portal/security/verify" class="form"><input type="hidden" name="factor" value="${enrol.id}">${field('Enter the 6-digit code it shows', 'code', at({inputmode: 'numeric', autocomplete: 'one-time-code', pattern: '[0-9]{6}', maxlength: 6, required: true}))}<button class="btn">Turn on</button></form></li></ol>`
   : html`<p>Add a code from your phone to every sign-in. The Cal Ergonomics team must have this before they can be given access.</p><form method="post" action="/portal/security/enrol"><button class="btn">Set up two-step sign-in</button></form>`}</section>

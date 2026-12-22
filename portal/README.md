@@ -34,6 +34,7 @@ node portal/test/home.browser.mjs       # every role's first page, proposal answ
 node portal/test/public.browser.mjs     # the public site with sign-in: guest, same product again, save, proposal, each role's home
 node portal/test/tools.browser.mjs      # loans, claims, orders, downloads, and who is refused each file
 node portal/test/leads.browser.mjs      # the Leads section: search, one lead, and who is refused
+node portal/test/sign-in-switch.browser.mjs   # the authenticator switch, off and on again; run it on its own
 
 node portal/scripts/stack.mjs down      # stop, keep data
 node portal/scripts/stack.mjs reset     # delete this stack's data and start again
@@ -197,6 +198,7 @@ Signed-in people have `select` only, limited by row policies. Every change goes 
 | Executive | All requests, stages, proposals and notes | Nothing: read-only |
 | Admin | People, staff roles, trade applications, submitted dealer prices, audit history | Grant or revoke staff access (never their own), review trade applications, end trade access, assign dealer reps, approve dealer prices prepared by someone else |
 
+- The authenticator step has one switch, `portal_private.sign_in.two_step`, on by default (migration 0012). Only the private online test may turn it off. **Turn it on before launch**; people keep their authenticators.
 - Once someone has two-step sign-in, a password alone opens nothing. Staff roles only count after it, and can only be granted to someone who has already set it up.
 - Signing out, removal from a company and losing a role take effect immediately, before the token expires.
 - Staff see a client's project only through a request: what was submitted, and changes saved to it while the request is open. They never see projects without a request, or unsaved changes in a browser.

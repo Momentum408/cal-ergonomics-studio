@@ -81,6 +81,8 @@ function openHeld(owner, sealed) {
 // ---------- session ----------
 const fromAuth = (s, extra) => ({at: s.access_token, rt: s.refresh_token, exp: Date.now() + s.expires_in * 1000, ...extra});
 async function hasMfa(token) { return ((await api.auth('/user', {token, method: 'GET'})).factors || []).some(f => f.status === 'verified'); }
+// a code is asked for only while the database's switch is on (migration 0012)
+async function asksCode(token) { const [has, on] = await Promise.all([hasMfa(token), api.rpc(token, 'two_step_on')]); return has && on; }
 async function endSession(session) { if (session) await api.auth('/logout?scope=local', {token: session.at}).catch(() => {}); }
 
 // Refreshing rotates the refresh token, so simultaneous requests from one browser share a single refresh.
@@ -100,11 +102,11 @@ async function current(req, reply) {
   return {...s, sub: c.sub, email: c.email, aal: c.aal};
 }
 async function context(session) {
-  const [live, profiles, companies, roles] = await Promise.all([api.rpc(session.at, 'session_live'), api.get(session.at, `profiles?id=eq.${session.sub}`), api.get(session.at, `memberships?user_id=eq.${session.sub}&select=role,companies(id,name,kind)&order=created_at`),
-    api.get(session.at, `staff_roles?user_id=eq.${session.sub}&select=role`)]);
+  const [live, profiles, companies, roles, twoStep] = await Promise.all([api.rpc(session.at, 'session_live'), api.get(session.at, `profiles?id=eq.${session.sub}`), api.get(session.at, `memberships?user_id=eq.${session.sub}&select=role,companies(id,name,kind)&order=created_at`),
+    api.get(session.at, `staff_roles?user_id=eq.${session.sub}&select=role`), api.rpc(session.at, 'two_step_on')]);
   if (!live) throw new HttpError(401, 'Sign in to continue.');
-  return {token: session.at, mfa: session.mfa, user: {id: session.sub, owner: boardOwner(session.sub), email: session.email, name: profiles[0]?.full_name || session.email, named: !!profiles[0]},
-    companies: companies.map(m => ({...m.companies, role: m.role})), staff: session.aal === 'aal2' ? roles.map(r => r.role) : []};
+  return {token: session.at, mfa: session.mfa, twoStep, user: {id: session.sub, owner: boardOwner(session.sub), email: session.email, name: profiles[0]?.full_name || session.email, named: !!profiles[0]},
+    companies: companies.map(m => ({...m.companies, role: m.role})), staff: session.aal === 'aal2' || !twoStep ? roles.map(r => r.role) : []};
 }
 const companyOf = (ctx, id) => ctx.companies.find(c => c.id === id) || (() => { throw new HttpError(404, 'Not found, or you do not have access.'); })();
 const needStaff = (ctx, role) => { if (!ctx.staff.includes(role)) throw new HttpError(404, 'Not found, or you do not have access.'); };
@@ -138,7 +140,7 @@ const guest = {
     }
     attempts.delete('login:' + email);
     await endSession(session);
-    const mfa = await hasMfa(s.access_token);
+    const mfa = await asksCode(s.access_token);
     return go(mfa ? '/portal/mfa' + (next ? `?next=${encodeURIComponent(next)}` : '') : next || '/portal/', jar.set(fromAuth(s, {mfa})));
   },
   'GET /portal/signup': () => ({title: 'Create your account', narrow: true, body: v.signup({})}),
@@ -170,7 +172,7 @@ const guest = {
     try { s = await api.auth('/verify', {body: {type, token_hash: text(form, 'token_hash', 200)}}); }
     catch (e) { if (e.status >= 500) throw e; return {status: 400, title: 'Link expired', narrow: true, body: v.confirm({closed: cfg.hosted, type, error: 'This link has expired or was already used.'})}; }
     await endSession(session);
-    const mfa = await hasMfa(s.access_token), recovery = type === 'recovery';
+    const mfa = await asksCode(s.access_token), recovery = type === 'recovery';
     return go(mfa ? '/portal/mfa' : recovery ? '/portal/password' : '/portal/', jar.set(fromAuth(s, {mfa, recovery})));
   },
   'POST /portal/api/seal': async ({form}) => { limit('seal:' + form.owner, 30, 5); return {json: {sealed: sealHeld(form.owner, form.text)}}; },
@@ -223,7 +225,7 @@ const member = [
   ['GET /portal/how', ({ctx}) => ({title: 'How it works', path: '/portal/how', body: how({ctx})})],
   ['GET /portal/security', ({ctx}) => securityPage(ctx)],
   ['POST /portal/security/enrol', async ({ctx, session}) => {
-    if (ctx.mfa) return go('/portal/security');
+    if (ctx.mfa || !ctx.twoStep) return go('/portal/security');
     const user = await api.auth('/user', {token: session.at, method: 'GET'});
     for (const f of user.factors || []) if (f.status !== 'verified') await api.auth(`/factors/${f.id}`, {token: session.at, method: 'DELETE'});
     const f = await api.auth('/factors', {token: session.at, body: {factor_type: 'totp', friendly_name: 'Authenticator', issuer: cfg.issuer}});
@@ -248,7 +250,12 @@ const member = [
       catch (e) { if (e.status >= 500) throw e; return again('Your current password is not right.', 401); }
     }
     try { await api.auth('/user', {token: session.at, method: 'PUT', body: {password: next}}); }
-    catch (e) { if (e.status >= 500) throw e; return again(e.code === 'same_password' ? 'Choose a password you have not used here.' : 'That password was not accepted. Choose a stronger one.'); }
+    catch (e) {
+      if (e.status >= 500) throw e;
+      // someone with an authenticator needs it to change a password, even while sign-in doesn't ask for it
+      if (e.code === 'insufficient_aal') { const {sub, email, aal, ...rest} = session; return go('/portal/mfa?next=/portal/password', jar.set({...rest, mfa: true})); }
+      return again(e.code === 'same_password' ? 'Choose a password you have not used here.' : 'That password was not accepted. Choose a stronger one.');
+    }
     await api.auth('/logout?scope=others', {token: session.at});
     const {sub, email, aal, ...rest} = session;
     return go('/portal/security', jar.set({...rest, recovery: false}));
