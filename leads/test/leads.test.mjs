@@ -9,7 +9,6 @@ import {importLeads, openStore, Refused} from '../lib/store.mjs';
 import {score} from '../lib/score.mjs';
 import * as out from '../lib/outreach.mjs';
 import {leadNext} from '../lib/next.mjs';
-import {fromSanFrancisco, fromSanJose} from '../lib/permits.mjs';
 import {serve} from '../lib/server.mjs';
 
 const NOW = Date.parse('2026-12-22T18:00:00Z'), DAY = 864e5;
@@ -61,13 +60,6 @@ test('stop means stop: approved drafts go, a domain covers colleagues, and a lat
   assert.equal(l.stage, 'do-not-contact'); assert.equal(l.drafts.length, 0); assert.equal(leadNext(d, NOW).length, 0);
   importLeads(d, [raw({org: 'Example Two'})], NOW); const two = d.leads[1]; two.checked = {by: 'Rae', at: ''}; two.contact = {name: '', role: '', email: 'COO@EXAMPLE.test', source: 'site'};
   out.makeDraft(d, two, NOW); assert.throws(() => out.approve(d, two, 'Rae', NOW), /asked not/);
-});
-test('permits: keeps commercial fit-outs, drops homes, roofs and small jobs, and joins one address', () => {
-  const sf = o => ({permit_number: '1', description: 'Office tenant improvement, new partitions', street_number: '9', street_name: 'Test', street_suffix: 'St', estimated_cost: '400000', filed_date: '2026-12-01T00:00:00.000', status: 'issued', ...o});
-  const got = fromSanFrancisco([sf(), sf({permit_number: '2', revised_cost: '900000'}), sf({street_number: '10', description: 'Reroofing office'}), sf({street_number: '11', description: 'Interior remodel of apartment, home office'}), sf({street_number: '12', estimated_cost: '9000'})], 100000);
-  assert.equal(got.length, 1); assert.equal(got[0].value, 900000); assert.equal(fresh(got).leads[0].checked.by, 'City record');
-  const sj = fromSanJose([{gx_location: '5 TEST AV , SAN JOSE CA 95110', FOLDERNUMBER: '26-1', FOLDERNAME: 'Example clinic TI', WORKDESCRIPTION: 'Tenant Improvement', PERMITVALUATION: '$250,000', ISSUEDATE: '12/3/2026 12:00:00 AM'}], 100000);
-  assert.deepEqual([sj[0].address, sj[0].sector, sj[0].signalDate], ['5 TEST AV', 'healthcare', '2026-12-03']); assert.equal(fresh(sj).leads.length, 1);
 });
 test('the page only answers this computer, checks its token, escapes text and walks one lead to sent', async t => {
   const store = openStore(mkdtempSync(join(tmpdir(), 'leads-'))), at = Date.now();

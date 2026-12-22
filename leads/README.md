@@ -6,7 +6,7 @@ Gmail, and the rep presses Send.
 
 ```sh
 node leads/cli.mjs serve                       # the desk, at http://127.0.0.1:4830/
-node leads/cli.mjs permits sf --days 30        # San Francisco building permits (jobs of $100,000 and up)
+node leads/cli.mjs permits sf --days 30        # San Francisco building permits (jobs of $100,000 and up; add --min 250000 to see fewer)
 node leads/cli.mjs permits sj                  # San José permits, the city's own last-30-days list
 node leads/cli.mjs import leads.json           # leads from the weekly search, see FINDER.md
 node --test leads/test/*.test.mjs
@@ -33,4 +33,5 @@ business email too. It is not legal advice.
 - Scores come from `rules.json`. They are a starting guess until Cal has wins and losses to compare.
 - The desk has no sign-in, so it only answers the computer it runs on. Several reps sharing it needs the portal's sign-in.
 - It is not connected to the portal on branch `ce-portal`. `lib/next.mjs` uses the same to-do shape, to make that easy later.
+- San Francisco permits do not name the tenant. San José ones often do. Behind a proxy, set `NODE_USE_ENV_PROXY=1`.
 - "Sent" and "Replied" are recorded by hand. Nothing reads a mailbox.
