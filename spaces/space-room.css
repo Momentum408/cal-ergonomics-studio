@@ -288,3 +288,9 @@ dialog.board{width:min(60rem,calc(100vw - 2rem))}
 .board-review-long{font-size:.85rem;color:#44554b;margin:0 0 .4rem}
 .board .board-review-long{margin:.4rem 0 0;padding:.55rem .7rem;border-left:3px solid #b8860b;background:#fff8e6;font-size:.85rem;color:#3d3a2c}
 .board .board-review-act .board-review-long{flex-basis:100%;margin:0 0 .1rem}
+
+/* Slider photo runs the full width of the page, like the hero; everything else keeps the page margins. */
+#space-room{max-width:none;padding-inline:0}
+#space-room>:not(.sr-room){padding-inline:var(--pad)}
+#space-room .sr-room{border-radius:0}
+video.sr-occupied{object-fit:cover}

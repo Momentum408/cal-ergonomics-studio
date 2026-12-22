@@ -30,15 +30,16 @@
       <p id="sr-hint"></p>
       <button type="button" class="sr-all" aria-pressed="false">Show all labels</button>
     </div>
-    <div class="sr-room" style="--reveal:60%">
+    <div class="sr-room" style="--reveal:50%">
       <div class="sr-camera">
         <img class="sr-photo" alt="" draggable="false" decoding="async">
         <img class="sr-occupied" alt="" draggable="false" decoding="async" hidden>
+        <video class="sr-occupied sr-people-loop" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" hidden></video>
         <svg class="sr-lines" aria-hidden="true"></svg>
         <svg class="sr-map" role="group" aria-label="Furniture in this room" aria-describedby="sr-hint"></svg>
         <div class="sr-labels"></div>
       </div>
-      <div class="sr-handle" tabindex="0" role="slider" aria-label="Reveal the product labels" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><svg width="30" height="20" viewBox="0 0 30 20" fill="none" aria-hidden="true"><path d="M10 4 4 10l6 6M20 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-handle-tip" aria-hidden="true">Drag</span></div>
+      <div class="sr-handle" tabindex="0" role="slider" aria-label="Reveal the product labels" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg width="30" height="20" viewBox="0 0 30 20" fill="none" aria-hidden="true"><path d="M10 4 4 10l6 6M20 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-handle-tip" aria-hidden="true">Drag</span></div>
     </div>
     <p class="sr-note">Illustrated room showing typical applications. Exact models, finishes and ratings are confirmed with your Cal Ergonomics rep.</p>
     <div class="sr-tools">
@@ -58,7 +59,7 @@
   const labelLayer = host.querySelector('.sr-labels');
   const handle = host.querySelector('.sr-handle');
   const allButton = host.querySelector('.sr-all');
-  let space = null, slug = '', reveal = 60;
+  let space = null, slug = '', reveal = 50;
 
   function centroid(poly) {
     let x = 0, y = 0;
@@ -112,6 +113,22 @@
     const occupied = host.querySelector('.sr-occupied');
     occupied.hidden = !space.occupied;
     if (space.occupied) { occupied.src = asset(space.occupied); occupied.width = W; occupied.height = H; }
+    // The people move a little: a short locked-camera loop over the same still (poster), paused off screen.
+    const loop = host.querySelector('.sr-people-loop');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    loop.pause(); loop.hidden = true; loop.removeAttribute('src');
+    if (space.occupied && space.occupiedVideo && !still) {
+      loop.poster = asset(space.occupied); loop.width = W; loop.height = H;
+      loop.src = asset(space.occupiedVideo); loop.hidden = false;
+      if (!loop._io) {
+        loop._io = new IntersectionObserver(([e]) => {
+          if (e.isIntersecting && !document.hidden) loop.play().catch(() => {}); else loop.pause();
+        }, { threshold: .15 });
+        loop._io.observe(room);
+        document.addEventListener('visibilitychange', () => { if (document.hidden) loop.pause(); });
+      }
+      if (room.getBoundingClientRect().top < innerHeight) loop.play().catch(() => {});
+    }
     room.style.aspectRatio = `${W} / ${H}`;
     host.querySelector('[data-tool="spec"]').href = asset(`spec.html?space=${slug}`);
     host.querySelector('[data-tool="source"]').href = space.source;
@@ -123,7 +140,7 @@
     labelLayer.innerHTML = space.hotspots.map((spot, i) =>
       `<button type="button" class="sr-label" data-id="${spot.id}" tabindex="-1"><i>${i + 1}</i><strong>${esc(spot.maker)}</strong><span>${esc(spot.label)}</span></button>`).join('');
     setAll(false);
-    setReveal(space.occupied ? 35 : 60);
+    setReveal(50);  // Artur: sliders start in the middle of the photo
     requestAnimationFrame(spreadLabels);
   }
 
@@ -188,10 +205,6 @@
         dot.setAttribute('cx', (item.ax / sx).toFixed(1)); dot.setAttribute('cy', (item.ay / sy).toFixed(1)); dot.setAttribute('r', (2.5 / sx).toFixed(1));
         lines.append(dot);
       }
-    }
-    if (compact.matches && space.occupied && !room.hasAttribute('data-touched')) {
-      const xs = placed.map(item => item.cx / box.width * 100).sort((a, b) => a - b);
-      if (xs.length > 1) setReveal(Math.min(72, Math.max(35, xs[1] + 12)));
     }
     updateLabels();
   }

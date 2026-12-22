@@ -188,3 +188,13 @@ main:has(#office-chapter:not([data-active-space="corporate"])) #tech-office,
 
 /* Keep "Start a Project" on one line beside the menu */
 header nav a.project{white-space:nowrap}
+
+/* Menu labels in Rosnoc Cal (tools/titles/make_font.py); nav-fx.js adds the same rule on pages without this file. */
+@font-face{font-family:"Rosnoc Cal";src:url("assets/rosnoc-cal.woff2?v=1") format("woff2");font-display:swap}
+header nav>a:not(.project),header nav>button.wide{font-family:"Rosnoc Cal","Saira",system-ui,sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:-.03em;font-size:var(--menu-size,.74rem)!important}
+@media (min-width:901px) and (max-width:1240px){header nav>a:not(.project),header nav>button.wide{--menu-size:.64rem}}
+
+/* Interactive office photo runs the full width of the page, like the hero; text keeps the page margins. */
+#tech-office{padding-inline:0}
+#tech-office h2{max-width:none;padding-inline:var(--pad)}
+#tech-office office-furniture-room{max-width:none;--room-pad:var(--pad);--room-radius:0}

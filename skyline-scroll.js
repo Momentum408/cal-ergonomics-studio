@@ -30,7 +30,7 @@
     indexAt: officeFilm.indexAt,
     stillEntranceAlt: officeFilm.frames[0].alt
   };
-  const phoneMP4 = new URL('office-mobile.mp4?v=flow6', officeFilm.base).href;
+  const phoneMP4 = new URL('office-mobile.mp4?v=flow8', officeFilm.base).href;
   const film = () => officeFilm.portrait.matches ? phoneFilm : officeFilm;
   const fps = officeFilm.fps;
   const lastFrame = () => Math.round(film().duration * fps) - 1;
