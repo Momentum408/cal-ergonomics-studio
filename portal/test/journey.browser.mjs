@@ -89,13 +89,14 @@ try {
   const phone = await device({width: 390, height: 844});
   await login(phone, ana); await phone.goto(at(project)); await shot(phone, '05-phone-project');
   await phone.click('[data-open-project]'); await phone.waitForURL('**/products/index.html*');
+  await phone.waitForFunction(() => window.calBoard?.items.length === 3); // the board appears once the account is confirmed
   assert.deepEqual(await board(phone), guestBoard);
   await phone.waitForSelector('dialog.board[open]'); await phone.waitForFunction(() => /Saved to your account/.test(document.querySelector('.board-head p').textContent)); await shot(phone, '06-phone-board', false);
   ok('the board saves on request and opens on a second device exactly as it was');
 
   await phone.locator('.board-qty input').nth(1).fill('3'); await phone.locator('.board-qty input').nth(1).press('Tab'); await phone.click('[data-portal-save]');
   await phone.waitForFunction(() => /Version 2/.test(document.querySelector('[data-portal-save]').parentElement.textContent));
-  await laptop.goto(at('/products/index.html')); await laptop.evaluate(() => window.calBoard.open());
+  await laptop.goto(at('/products/index.html')); await laptop.waitForFunction(() => window.calBoard?.items.length === 3); await laptop.evaluate(() => window.calBoard.open());
   await laptop.locator('.board-qty input').nth(1).fill('9'); await laptop.locator('.board-qty input').nth(1).press('Tab'); await laptop.click('[data-portal-save]');
   await laptop.waitForFunction(() => /changed on another device/.test(document.querySelector('[data-portal-save]').parentElement.textContent));
   assert.equal((await board(laptop))[1].qty, 9, 'the refused change is still on screen');
