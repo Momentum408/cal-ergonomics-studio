@@ -15,6 +15,8 @@
   // the scroll catalog page and product for a hotspot (its first product that the catalog carries)
   const catHref = spot => {
     const map = window.calSectionOf || {};
+    // Sunline booths open the 3D booth catalog.
+    if ((spot.products || []).includes('sun-booth')) return site('catalogue/index.html?category=booths');
     const pid = (spot.products || []).find(p => map[p]);
     return pid ? site(`products/sections/${map[pid][0]}/index.html#${map[pid][1]}`) : '';
   };
