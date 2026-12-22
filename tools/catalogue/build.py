@@ -446,6 +446,7 @@ def head(title, desc, depth, extra_css='', canonical=''):
       <a href="{up}resources/index.html"{' aria-current="page"' if title.startswith('Resources') else ''}>Resources</a>
       <a href="{up}showroom/index.html">Showroom</a>
       <a href="{up}about/index.html">About</a>
+      <a class="nav-login" href="https://cal-portal-test.onrender.com/portal/login" rel="nofollow" data-portal-link>Sign in</a>
     </nav>
   </header>
 '''
@@ -479,11 +480,30 @@ def img_tag(m, alt, cls='', sizes='(max-width: 700px) 90vw, 30vw', lazy=True, pr
             f'{" loading=\"lazy\" decoding=\"async\"" if lazy else " fetchpriority=\"high\""}>')
 
 
+_ZW = {}
+
+
+def zoom_w(m):
+    """Width of the -z (zoom / full screen) file beside a photo, or 0."""
+    zf = os.path.join(ROOT, 'products', m['src'][:-5] + '-z.webp')
+    if zf not in _ZW:
+        _ZW[zf] = 0
+        if os.path.exists(zf):
+            from PIL import Image as _I
+            with _I.open(zf) as im:
+                _ZW[zf] = im.size[0]
+    return _ZW[zf]
+
+
 def srcset(m, prefix, sizes):
     ws = [tw for tw in THUMBS if m['w'] > tw + 40]
-    if not ws:
+    zw = zoom_w(m) if m['src'].startswith('media/') else 0
+    if not ws and not zw > m['w']:
         return ''
     parts = [f'{prefix}{m["src"][:-5]}-{tw}.webp {tw}w' for tw in ws] + [f'{prefix}{m["src"]} {m["w"]}w']
+    if zw > m['w']:
+        # the full-screen file, so big screens get the same sharpness in the page as in the viewer
+        parts.append(f'{prefix}{m["src"][:-5]}-z.webp {zw}w')
     return f' srcset="{", ".join(parts)}" sizes="{sizes}"'
 
 
@@ -938,7 +958,7 @@ def thumb_btn(m, i, group, alt_base):
     small = m['src'][:-5] + '-160.webp' if m['w'] > 200 else m['src']
     full = m['src']
     zf = m['src'][:-5] + '-z.webp'
-    zoom = f' data-zoom="{zf}"' if os.path.exists(os.path.join(ROOT, 'products', zf)) else ''
+    zoom = f' data-zoom="{zf}" data-zw="{zoom_w(m)}"' if os.path.exists(os.path.join(ROOT, 'products', zf)) else ''
     return (f'<li><button type="button" class="thumb {m["kind"]}" data-i="{i}" data-group="{group}" data-full="{full}"{zoom} '
             f'data-w="{m["w"]}" data-h="{m["h"]}" data-kind="{m["kind"]}" data-label="{esc(m["label"])}" aria-label="Show {esc(m["label"])}">'
             f'<img src="{small}" alt="" width="{m["w"]}" height="{m["h"]}" loading="lazy" decoding="async"></button></li>')

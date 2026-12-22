@@ -17,6 +17,8 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 START = 'https://cal-ergonomics.com/start-a-project/'
+# the dashboards; their server points this link at itself and shows "My projects" once someone is signed in
+LOGIN = 'https://cal-portal-test.onrender.com/portal/login'
 SHARE = 'assets/share/'
 
 # Pages made to be opened from another page, or filled in by one person: never indexed, not in the sitemap.
@@ -103,6 +105,7 @@ def header(rel):
     <a class="brand" href="{up}index.html">Cal <strong>Ergonomics</strong></a>{heading}
     <button class="sh-btn sh-menu" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav aria-label="Main navigation" id="main-nav">{links}
+      <a href="{LOGIN}" rel="nofollow" data-portal-link>Sign in</a>
       <a class="sh-btn sh-start" href="{START}">Start a Project</a>
     </nav>
     <a class="sh-btn sh-board" href="{up}products/index.html#project-board" aria-label="Project board"><span><span class="sh-long">Project </span>Board</span> <b>0</b></a>
