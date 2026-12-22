@@ -146,7 +146,7 @@ const spaces = {
     drawerNote:'Confirm duty rating, weight capacity, upholstery compatibility, warranty and lead time for the selected configuration with your Cal Ergonomics rep.',
     headline:'Support the people who <em>care.</em>',
     blurb:'Furniture for patient comfort, clinical work and around-the-clock care.',
-    image:'../assets/healthcare-room.webp?v=3', occupied:'../assets/healthcare-room-people.webp?v=3', width:1920, height:1072,
+    image:'../assets/healthcare-room.webp?v=3', occupied:'../assets/healthcare-room-people.webp?v=4', occupiedVideo:'../assets/healthcare-room-people.mp4?v=1', width:1920, height:1072,
     alt:'A sunlit clinic lobby with sage-green guest chairs, grey upholstered benches and oak drum tables, a freestanding glass-door privacy booth, a corridor with a nurse station, task chairs and an exam stool, and a white reception desk with monitors on arms in front of an oak slat wall.',
     film:{
       // One continuous Kling 4.0 take (lobby → reception → corridor → nurse
@@ -186,7 +186,7 @@ const spaces = {
     drawerNote:'Confirm worktop size and material, equipment loads, electrical requirements and ESD provisions (worksurface, grounding, seating) for the selected configuration with your Cal Ergonomics rep.',
     headline:'Engineered for precision and <em>discovery.</em>',
     blurb:'Erfi technical workbenches and coordinated lab seating for electronics, R&D and ESD-controlled environments.',
-    image:'../assets/labs-room.webp?v=3', occupied:'../assets/labs-room-people.webp?v=4', width:1920, height:1072,
+    image:'../assets/labs-room.webp?v=3', occupied:'../assets/labs-room-people.webp?v=4', occupiedVideo:'../assets/labs-room-people.mp4?v=1', width:1920, height:1072,
     alt:'A full-width electronics lab: two rows of grey height-adjustable benches with shelves, test devices and power rails, black and orange lab stools, and blue-pedestal workstations by the windows. An orange lab stool at a grey height-adjustable bench with a monitor arm, overhead shelf with lab devices and LED light, and a row of workstations with blue drawer pedestals by the windows.',
     film:{
       video:'../assets/labs-film.mp4?v=2',
@@ -220,7 +220,7 @@ const spaces = {
     drawerNote:'The room is illustrative and shows typical applications. The products listed are real options; confirm models, finishes and lead times with your Cal Ergonomics rep.',
     headline:'Inspire the spaces where minds <em>grow.</em>',
     blurb:'Mobile, nesting and stackable furniture for classrooms that change by the hour.',
-    image:'../assets/education-room.webp?v=3', occupied:'../assets/education-room-people.webp?v=3', width:1920, height:1072,
+    image:'../assets/education-room.webp?v=3', occupied:'../assets/education-room-people.webp?v=3', occupiedVideo:'../assets/education-room-people.mp4?v=1', width:1920, height:1072,
     alt:'A full-width sunlit classroom with a mobile whiteboard, rows of mobile training tables and sage rocking chairs, a bookshelf, cart, acoustic wall panels, stacked chairs, folded nesting tables, a curved sage and rust lounge, swivel chairs and wood study tables by the windows.',
     film:{
       video:'../assets/education-film.mp4?v=3',
@@ -272,7 +272,7 @@ const spaces = {
     drawerNote:'Confirm ESD provisions (worksurface, grounding points, seating), equipment loads and electrical requirements for the selected configuration with your Cal Ergonomics rep.',
     headline:'Protect what you can’t <em>see.</em>',
     blurb:'Workstations and seating that control static around sensitive electronics.',
-    image:'../assets/esd-room.webp?v=1', occupied:'../assets/esd-room-people.webp?v=1', width:1920, height:1072,
+    image:'../assets/esd-room.webp?v=1', occupied:'../assets/esd-room-people.webp?v=2', occupiedVideo:'../assets/esd-room-people.mp4?v=2', width:1920, height:1072,
     alt:'An electronics assembly lab with rows of grey ESD workbenches with black device rails and orange outlets, dual monitors on arms and overhead task lights, grey lab stools with chrome foot rings, a corner workstation and test cabinet by the windows, teal and grey felt ceiling baffles and felt wall panels.',
     film:{
       // Kling 4.5 first-frame-only fly-through (15 s take + 13 s continuation), camera-only.
@@ -307,7 +307,7 @@ const spaces = {
     drawerNote:'The office is illustrative and shows typical applications. Confirm contract vehicles, finishes, ADA requirements and lead times with your Cal Ergonomics rep.',
     headline:'Functional government <em>spaces.</em>',
     blurb:'Durable, ergonomic furniture for federal, state and municipal facilities.',
-    image:'../assets/government-room.webp?v=1', occupied:'../assets/government-room-people.webp?v=1', width:1920, height:1072,
+    image:'../assets/government-room.webp?v=1', occupied:'../assets/government-room-people.webp?v=1', occupiedVideo:'../assets/government-room-people.mp4?v=1', width:1920, height:1072,
     alt:'A municipal office with grey lobby benches, a wood public service counter, a recognition wall of framed portraits, panel workstations with glass toppers and black task chairs, a glass-walled conference room, navy and gold felt wall panels and felt ceiling baffles.',
     film:{
       // Kling 4.5 first-frame-only fly-through (15 s take + 13 s continuation), camera-only.
@@ -342,7 +342,7 @@ const spaces = {
     drawerNote:'The lobby is illustrative and shows typical applications. Confirm upholstery durability, cleanability, finishes and lead times with your Cal Ergonomics rep.',
     headline:'Elevating spaces, exceptional <em>experiences.</em>',
     blurb:'Lobby, dining and meeting furniture built for high-traffic hospitality.',
-    image:'../assets/publicspaces-room.webp?v=1', occupied:'../assets/publicspaces-room-people.webp?v=1', width:1920, height:1072,
+    image:'../assets/publicspaces-room.webp?v=1', occupied:'../assets/publicspaces-room-people.webp?v=1', occupiedVideo:'../assets/publicspaces-room-people.mp4?v=1', width:1920, height:1072,
     alt:'A sunlit hotel lobby lounge with a curved sage modular sofa with a coral stripe, rust and coral ottomans, oak drum tables, sage lounge chairs, café tables with sage stacking chairs by tall windows, a meeting nook with black mesh chairs, teal guest chairs, a sweeping run of colourful felt ceiling baffles and felt wall panels.',
     film:{
       // Kling 4.5 first-frame-only fly-through (15 s take + 13 s continuation), camera-only.

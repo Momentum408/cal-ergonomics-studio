@@ -1,13 +1,13 @@
 const officeFilm = {
   base: new URL('.', document.currentScript.src),
   fps: 24,
-  duration: 1237 / 24,
+  duration: 1292 / 24,
   frames: [
     { time: 0 / 24, start: 0 / 24, key: "entrance", title: "Arrival", alt: "A drone flies in over the timber-and-glass office, past the Cal Ergonomics truck parked out front, slowly down beside a wide oak, through its leaves, along the path and through the glass doors into the sunlit atrium." },
-    { time: 574 / 24, start: 419 / 24, key: "chair", title: "Truly task chair", alt: "A woman in a burgundy jacket walks around a teal OM Seating Truly task chair and sits down." },
-    { time: 874 / 24, start: 791 / 24, key: "desk", title: "At the workstation", alt: "She rolls the Truly chair up to her desk and works at a monitor beside a potted plant." },
-    { time: 1074 / 24, start: 934 / 24, key: "office", title: "The corporate office", alt: "The camera rises over her shoulder and glides through a bright open office with rows of white workstations, teal task chairs, people at work and tall windows onto trees." },
-    { time: 1236 / 24, start: 1174 / 24, key: "logo", title: "Cal Ergonomics", alt: "The Cal Ergonomics logo fades in over the open office." }
+    { time: 590 / 24, start: 419 / 24, key: "chair", title: "Truly task chair", alt: "A woman in a burgundy jacket walks around a teal OM Seating Truly task chair and sits down." },
+    { time: 929 / 24, start: 846 / 24, key: "desk", title: "At the workstation", alt: "She rolls the Truly chair up to her desk and works at a monitor beside a potted plant." },
+    { time: 1129 / 24, start: 989 / 24, key: "office", title: "The corporate office", alt: "The camera rises over her shoulder and glides through a bright open office with rows of white workstations, teal task chairs, people at work and tall windows onto trees." },
+    { time: 1291 / 24, start: 1229 / 24, key: "logo", title: "Cal Ergonomics", alt: "The office fades to a full white frame with a large Cal Ergonomics logo." }
   ],
   sourceTime(frame) { return frame / this.fps; },
   stillEntranceAlt: 'Aerial view of the timber-and-glass office among oaks, with the Cal Ergonomics truck parked on the driveway.',
@@ -21,10 +21,10 @@ const officeFilm = {
     return new URL(key + (this.portrait.matches ? '-phone.webp?v=flow4' : '.webp?v=flow4'), this.base).href;
   },
   get mp4() {
-    return new URL(this.portrait.matches ? 'office-phone.mp4?v=flow7' : 'office-4k.mp4?v=flow7', this.base).href;
+    return new URL(this.portrait.matches ? 'office-phone.mp4?v=flow11' : 'office-4k.mp4?v=flow11', this.base).href;
   },
   attach(video, onFailure, {widescreen = false, phone = null} = {}) {
-    const wideMP4 = new URL('office-4k.mp4?v=flow7', this.base).href;
+    const wideMP4 = new URL('office-4k.mp4?v=flow11', this.base).href;
     let generation = 0, timeout, resumeAt = null, resumePlaying = false;
     let fallback = false;
     function recover() {
@@ -93,10 +93,10 @@ const officeFilm = {
 
 async function openOfficeStream() {
   const workers = navigator.serviceWorker;
-  const script = new URL('../tech-office-stream-v19.js', officeFilm.base).href;
+  const script = new URL('../tech-office-stream-v20.js', officeFilm.base).href;
   if (workers.controller?.scriptURL === script) return true;
   const previous = await workers.getRegistration();
-  const knownWorkers = ['v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12', 'v13', 'v14', 'v15', 'v16', 'v17', 'v18', 'v19'].map(version =>
+  const knownWorkers = ['v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12', 'v13', 'v14', 'v15', 'v16', 'v17', 'v18', 'v19', 'v20'].map(version =>
     new URL('../tech-office-stream-' + version + '.js', officeFilm.base).href);
   if (previous?.active && !knownWorkers.includes(previous.active.scriptURL)) return false;
   await workers.register(script);
