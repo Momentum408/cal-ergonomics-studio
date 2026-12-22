@@ -35,7 +35,8 @@ async function login(page, p) {
 // the page may reload itself once to drop half-finished work it had already drawn; ask again if that interrupts
 const ask = async (page, ...args) => { for (let i = 0; ; i++) try { return await page.evaluate(...args); } catch (e) { if (i > 3 || !/context was destroyed|navigation/i.test(e.message)) throw e; await page.waitForLoadState(); await page.waitForFunction(() => window.calBoard && document.querySelector('[data-portal-link]')?.textContent); } };
 const board = page => ask(page, () => ({items: window.calBoard?.items || [], name: document.querySelector('.board-project input')?.value || '', stored: localStorage.getItem('cal-project-board-v1')}));
-const settled = (page, text) => page.waitForFunction(t => document.querySelector('[data-portal-link]')?.textContent === t, text);
+// settled: identity is known AND the page's own board has started, so "nothing of hers" is never checked on a page that has not drawn yet
+const settled = (page, text) => page.waitForFunction(t => document.querySelector('[data-portal-link]')?.textContent === t && (!!window.calBoard || !document.querySelector('script[src*="project-board.js"]')), text);
 const anaSees = page => page.waitForFunction(n => window.calBoard?.items.length === 1 && document.querySelector('.board-project input').value === n, EDITED);
 // what a guest must find: no board, no words of Ana's on screen, and nothing readable in storage
 async function nothingOfAna(page) {
@@ -103,6 +104,25 @@ const scenarios = {
     await tab.waitForFunction(() => localStorage.getItem('cal-project-board-v1')); await tab.click('.who summary'); await tab.click('[data-logout] button'); assert.match(await tab.locator('[data-logout] .error').innerText(), /not saved/); await tab.click('[data-logout] button'); await tab.waitForURL('**/signed-out');
     await page.waitForFunction(() => window.calBoard?.items.length === 0); await settled(page, 'Sign in'); assert.deepEqual(await ask(page, () => Object.keys(localStorage).filter(k => !['cal-units', 'cal-recent'].includes(k) && localStorage[k] !== '[]')), []);
     forget(page); await page.reload(); await settled(page, 'Sign in'); await nothingOfAna(page);
+  },
+  async 'slow scripts: the next person sees nothing of hers at any moment while the page is still starting'() {
+    const {context, page} = await openAndEdit(); await page.goto('about:blank'); await login(page, ben); await page.goto('about:blank'); forget(page);
+    let release; const wait = new Promise(done => { release = done; }); await context.route('**/spaces/project-board.js*', async r => { await wait; await r.continue(); });
+    await page.goto(at(PUBLIC), {waitUntil: 'commit'}); await page.waitForFunction(() => document.querySelector('[data-portal-link]')?.textContent === 'My projects');
+    assert.equal(await page.evaluate(() => window.calBoard === undefined), true, 'identity is settled before the board exists'); await page.waitForTimeout(1500); assert.deepEqual(seen.get(context), []);
+    release(); await settled(page, 'My projects'); await page.waitForTimeout(300); await nothingOfAna(page); assert.equal((await board(page)).items.length, 0);
+  },
+  async 'leaving while work is still being locked: nothing is lost and nothing is left readable'() {
+    const {context, page} = await profile(); await page.goto(at(SHEET)); await sheet(page).pressSequentially('Lobby');
+    await context.addInitScript(() => { if (sessionStorage.getItem('test-slow')) { sessionStorage.removeItem('test-slow'); const real = SubtleCrypto.prototype.encrypt; SubtleCrypto.prototype.encrypt = async function (...a) { await new Promise(r => setTimeout(r, 3000)); return real.apply(this, a); }; } });
+    await page.goto(at('/portal/login')); await page.fill('[name=email]', ben.email); await page.fill('[name=password]', ben.password); await page.evaluate(() => sessionStorage.setItem('test-slow', '1')); await page.click('main .btn'); await page.waitForURL('**/portal/c/*');
+    await page.waitForFunction(() => localStorage.getItem('cal-portal-for')); await page.goto(at(SHEET)); await page.waitForFunction(() => document.querySelector('#spec-project input')?.value === 'Lobby');
+    await page.waitForFunction(() => !Object.keys(localStorage).includes('cal-spec-healthcare')); await page.waitForTimeout(200); assert.ok(!(await readable(page)).includes('lobby'));
+  },
+  async 'the locked copy can not be stored: the guest copy stays where it was'() {
+    const {context, page} = await profile(); await page.goto(at(SHEET)); await sheet(page).pressSequentially('Lobby');
+    await context.addInitScript(() => { const real = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (String(k).startsWith('cal-portal-private:')) throw new DOMException('full', 'QuotaExceededError'); return real.call(this, k, v); }; });
+    await login(page, ben); await page.waitForFunction(() => localStorage.getItem('cal-portal-for')); await page.waitForTimeout(800); assert.match(await page.evaluate(() => Object.entries(localStorage).join()), /Lobby/);
   },
   async 'two tabs: an edit in one reaches the other'() {
     const {context, page} = await openAndEdit(); const tab = await context.newPage(); await tab.goto(at(PUBLIC)); await anaSees(tab);

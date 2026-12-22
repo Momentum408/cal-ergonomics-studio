@@ -34,9 +34,10 @@ async function unseal(owner, key) {
 gate.changed = (field, id) => { gate.account.dirty.add(id ? field + ' ' + id : field); persist(); };
 function persist() {
   const a = gate.account;
+  let changes = [];
   return writing = writing.then(() => navigator.locks.request(PRIVATE + a.owner, async () => {
     if (!a.dirty.size) return;
-    const latest = await unseal(a.owner, a.key) || blank(), changes = [...a.dirty]; a.dirty.clear();
+    const latest = await unseal(a.owner, a.key) || blank(); changes = [...a.dirty]; a.dirty.clear();
     for (const c of changes) {
       const [field, ...rest] = c.split(' '), id = rest.join(' ');
       if (!id) latest[field] = a.data[field]; else if (a.data[field][id] == null) delete latest[field][id]; else latest[field][id] = a.data[field][id];
@@ -44,7 +45,7 @@ function persist() {
     const iv = crypto.getRandomValues(new Uint8Array(12));
     const sealed = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv, additionalData: new TextEncoder().encode(a.owner)}, a.key, new TextEncoder().encode(JSON.stringify(latest))));
     if (!a.dead) set(PRIVATE + a.owner, b64(iv) + '.' + b64(sealed)); // dead: signed out while this was being written
-  })).catch(() => {});
+  })).catch(() => { for (const c of changes) a.dirty.add(c); }); // not stored (a full disk, say): still to do, and the guest's copy stays
 }
 export const flush = () => writing;
 
@@ -187,10 +188,14 @@ export async function identify() {
   // What this person did just before signing in is theirs now. Where the account already has its own, that one stays
   // and the guest's copy is left alone.
   for (const [w, k, v] of kept) take(data, dirty, w + ':' + k, v);
+  // The guest's copy goes only once the account's locked copy is really stored. A page left in between loses nothing:
+  // the next page finds the same value in both places and finishes the job.
+  const moved = [];
   if (!again) {
-    for (const s of [localStorage, sessionStorage]) for (const k of Object.keys(s).filter(isWork)) { const w = s === localStorage ? 'local' : 'session'; if (take(data, dirty, w + ':' + k, raw.get.call(s, k))) raw.remove.call(s, k); }
+    for (const s of [localStorage, sessionStorage]) for (const k of Object.keys(s).filter(isWork)) { const id = (s === localStorage ? 'local' : 'session') + ':' + k, v = raw.get.call(s, k); if (take(data, dirty, id, v) || data.work[id] === v) moved.push([s, k, v]); }
     for (const [id, v] of gate.pending) if (v !== null) take(data, dirty, id, v);
   }
+  const settle = () => { if (!get(PRIVATE + me.owner)) return; for (const [s, k, v] of moved) if (raw.get.call(s, k) === v) raw.remove.call(s, k); if (adopt) dropWaiting(); if (kept.length) remove(SEALED + me.owner); };
   gate.pending.clear();
   const guest = parse(get(BOARD)), adopt = guest.length > 0 && !data.link && !parse(data.board).length;
   if (adopt) { Object.assign(data, {board: get(BOARD), name: get(NAME)}); dirty.add('board'); dirty.add('name'); }
@@ -199,9 +204,10 @@ export async function identify() {
   const a = {owner: me.owner, key, data, dirty, dead: false};
   if (get(FOR) !== me.owner) set(FOR, me.owner);
   bound = me.owner; gate.known.clear();
-  if (stale) { gate.mode = 'closed'; gate.account = a; await persist(); if (adopt) dropWaiting(); if (kept.length) remove(SEALED + me.owner); return forget(); }
+  if (stale) { gate.mode = 'closed'; gate.account = a; await persist(); settle(); return forget(); }
   become(a, 'account', me);
-  if (dirty.size) { await persist(); if (get(PRIVATE + me.owner)) { if (adopt) dropWaiting(); if (kept.length) remove(SEALED + me.owner); } }
+  if (dirty.size) await persist();
+  if (!a.dirty.size && !a.dead) settle();
   return gate.release();
 }
 let bound = ''; // the person this page was last drawn for
