@@ -1,1 +1,5 @@
 __pycache__/
+
+# Cal portal: generated local secrets and test output never enter git
+portal/.env.local
+portal/.tmp/
