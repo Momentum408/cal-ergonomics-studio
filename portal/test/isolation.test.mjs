@@ -4,7 +4,7 @@ import {test, before} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomBytes, randomUUID} from 'node:crypto';
 import {auth, createPerson, enrolMfa, must, rest, rpc, signIn} from '../scripts/local-client.mjs';
-import {sql} from '../scripts/stack.mjs';
+import {sql} from '../scripts/stack-lib.mjs';
 
 const run = randomBytes(4).toString('hex'), password = randomBytes(12).toString('hex');
 const person = (who, host, name) => createPerson({email: `${who}.${run}@${host}.test`, password, name});

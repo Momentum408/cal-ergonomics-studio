@@ -7,7 +7,7 @@ import {request} from 'node:http';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {cfg, createPerson, enrolMfa, mailLink, must, rest, rpc, signIn, totp} from '../scripts/local-client.mjs';
-import {sql} from '../scripts/stack.mjs';
+import {sql} from '../scripts/stack-lib.mjs';
 
 const {chromium} = createRequire(import.meta.url)('playwright');
 const shots = fileURLToPath(new URL('../.tmp/shots/', import.meta.url)); mkdirSync(shots, {recursive: true});

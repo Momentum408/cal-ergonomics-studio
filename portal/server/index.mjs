@@ -1,3 +1,4 @@
+import {createHmac} from 'node:crypto';
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -44,6 +45,11 @@ async function readBody(req) {
   return Object.fromEntries(new URLSearchParams(raw));
 }
 
+// What a person's browser needs to lock their board at rest: a name for the entry that isn't their account id,
+// and a key only their own live session can fetch. The same every time, so unsaved edits open again after signing in.
+const boardOwner = id => createHmac('sha256', cfg.cookieKey).update('cal-board-owner:' + id).digest('hex').slice(0, 24);
+const boardKey = id => createHmac('sha256', cfg.cookieKey).update('cal-board-key:' + id).digest('base64url');
+
 // ---------- session ----------
 const fromAuth = (s, extra) => ({at: s.access_token, rt: s.refresh_token, exp: Date.now() + s.expires_in * 1000, ...extra});
 async function hasMfa(token) { return ((await api.auth('/user', {token, method: 'GET'})).factors || []).some(f => f.status === 'verified'); }
@@ -69,7 +75,7 @@ async function context(session) {
   const [live, profiles, companies, roles] = await Promise.all([api.rpc(session.at, 'session_live'), api.get(session.at, `profiles?id=eq.${session.sub}`), api.get(session.at, `memberships?user_id=eq.${session.sub}&select=role,companies(id,name,kind)&order=created_at`),
     api.get(session.at, `staff_roles?user_id=eq.${session.sub}&select=role`)]);
   if (!live) throw new HttpError(401, 'Sign in to continue.');
-  return {token: session.at, mfa: session.mfa, user: {id: session.sub, email: session.email, name: profiles[0]?.full_name || session.email, named: !!profiles[0]},
+  return {token: session.at, mfa: session.mfa, user: {id: session.sub, owner: boardOwner(session.sub), email: session.email, name: profiles[0]?.full_name || session.email, named: !!profiles[0]},
     companies: companies.map(m => ({...m.companies, role: m.role})), staff: session.aal === 'aal2' ? roles.map(r => r.role) : []};
 }
 const companyOf = (ctx, id) => ctx.companies.find(c => c.id === id) || (() => { throw new HttpError(404, 'Not found, or you do not have access.'); })();
@@ -283,11 +289,11 @@ const member = [
     const unknown = items.find(i => !cat.has(String(i?.id)));
     if (unknown) throw new HttpError(422, 'One product on this board is no longer in the catalogue. Remove it and save again.');
     const r = await api.rpc(ctx.token, 'save_board', {p_company: uuidOf(form.company), p_project: form.project ? uuidOf(form.project) : null, p_name: text(form, 'name', 121), p_items: items, p_expected_version: Number.isInteger(form.version) ? form.version : null, p_save_key: form.key ? uuidOf(form.key) : null});
-    return {json: {...r, company: form.company, user: ctx.user.id, url: `/portal/c/${form.company}/p/${r.project_id}`}};
+    return {json: {...r, company: form.company, url: `/portal/c/${form.company}/p/${r.project_id}`}};
   }],
   [`GET /portal/api/projects/(${UUID})`, async ({ctx, m}) => {
     const p = one(await api.get(ctx.token, `projects?id=eq.${m[1]}&select=*,project_items(*)&project_items.order=line_no`));
-    return {json: {project: p.id, company: p.company_id, name: p.name, version: p.version, user: ctx.user.id, items: boardItems(p.project_items)}};
+    return {json: {project: p.id, company: p.company_id, name: p.name, version: p.version, items: boardItems(p.project_items)}};
   }],
 ].map(([key, run]) => { const [method, path] = key.split(' '); return {method, re: new RegExp(`^${path}$`), run}; });
 
@@ -330,7 +336,7 @@ async function portal(req, url, reply) {
   const session = await current(req, reply);
   if (key === 'GET /portal/api/me') {
     if (!session || session.mfa && session.aal !== 'aal2') return {json: {signedIn: false}};
-    try { const ctx = await context(session); return {json: {signedIn: true, user: ctx.user.id, name: ctx.user.name}}; }
+    try { const ctx = await context(session); return {json: {signedIn: true, owner: ctx.user.owner, key: boardKey(ctx.user.id), name: ctx.user.name}}; }
     catch (e) { if (e.status !== 401) throw e; reply.cookie = jar.clear(); return {json: {signedIn: false}}; }
   }
   const form = req.method === 'POST' ? await readBody(req) : null;

@@ -7,7 +7,6 @@ import {createHash} from 'node:crypto';
 import {statSync} from 'node:fs';
 
 export const PROJECT = 'cal-portal-local';
-export const VOLUME = PROJECT + '_db';
 export const LABEL = 'cal-portal.instance';
 export const instanceLabel = id => createHash('sha256').update('cal-portal-label:' + id).digest('hex').slice(0, 32);
 
@@ -33,13 +32,19 @@ export function dockerCli(socket, env = process.env) {
   return (args, opts = {}) => execFileSync('docker', ['--host', 'unix://' + socket, ...args], {env: clean, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', ...opts});
 }
 
-// Read-only look at what already exists under our name.
+// Read-only look at everything compose would reuse or remove: found by project label, and by the names compose
+// gives them, so a look-alike without our labels is seen too.
+const KINDS = {
+  volume: {list: ['volume', 'ls', '--format', '{{.Name}}'], labels: x => x.Labels},
+  network: {list: ['network', 'ls', '--format', '{{.Name}}'], labels: x => x.Labels},
+  container: {list: ['ps', '--all', '--format', '{{.Names}}'], labels: x => x.Config.Labels},
+};
 export function existing(docker) {
   const out = [];
-  const names = (args) => docker(args).split('\n').filter(Boolean);
-  if (names(['volume', 'ls', '--quiet', '--filter', `name=^${VOLUME}$`]).includes(VOLUME)) out.push({what: `volume ${VOLUME}`, labels: JSON.parse(docker(['volume', 'inspect', VOLUME]))[0].Labels || {}});
-  for (const id of names(['ps', '--all', '--quiet', '--filter', `label=com.docker.compose.project=${PROJECT}`])) {
-    out.push({what: `container ${id}`, labels: JSON.parse(docker(['container', 'inspect', id]))[0].Config.Labels || {}});
+  for (const [kind, {list, labels}] of Object.entries(KINDS)) {
+    const names = new Set();
+    for (const filter of [`label=com.docker.compose.project=${PROJECT}`, `name=${PROJECT}`]) for (const n of docker([...list, '--filter', filter]).split('\n').filter(Boolean)) names.add(n);
+    for (const name of names) out.push({what: `${kind} ${name}`, labels: labels(JSON.parse(docker([kind, 'inspect', name]))[0]) || {}});
   }
   return out;
 }

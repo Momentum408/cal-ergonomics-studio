@@ -4,7 +4,7 @@ import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {randomBytes} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {createPerson, enrolMfa, must, rpc} from './local-client.mjs';
-import {sql} from './stack.mjs';
+import {sql} from './stack-lib.mjs';
 
 const dir = fileURLToPath(new URL('../.tmp/', import.meta.url)), file = dir + 'people.json';
 export async function seed() {
