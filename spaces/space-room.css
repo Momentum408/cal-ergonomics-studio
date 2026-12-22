@@ -294,3 +294,59 @@ dialog.board{width:min(60rem,calc(100vw - 2rem))}
 #space-room>:not(.sr-room){padding-inline:var(--pad)}
 #space-room .sr-room{border-radius:.75rem;margin-inline:clamp(.6rem,1.6vw,1.75rem)}
 video.sr-occupied{object-fit:cover}
+/* Project board stays light on every page (Artur 2026-12-22); colours from the pre-ocean stylesheet */
+.board{color-scheme:light}
+.board-close{border:1px solid #b9c4b9;background:#fff;color:#19392d}
+.board{background:#f8f7f1;color:#19392d;box-shadow:0 20px 60px #0b181155}
+.board::backdrop{background:#0d1a1366}
+.board-head p{color:#5b705f}
+.board-project{color:#4c6352}
+.board-project input,.board-note,.board-qty input{color:#19392d;border:1px solid #c5cec3;background:#fff}
+.board-list h3{color:#5b705f}
+.board-row{border-top:1px solid #dde2d8}
+.board-thumb figcaption{color:#5b705f;background:rgba(255,255,255,.85)}
+.board-row img{background:#eef0ea}
+.board-row img[data-cutout]{background:#fff}
+.board-info p{color:#5b705f}
+.board-qty button{border:1px solid #c5cec3;background:#fff;color:#19392d}
+.board-remove{background:transparent;color:#6b7d6f}
+.board-empty{border:1px dashed #b9c4b9;color:#4c6352}
+.board-actions button{border:1px solid #b9c4b9;background:#fff;color:#19392d}
+.board-actions .board-primary{background:#19392d;color:#fff;border-color:#19392d}
+.board-foot{color:#5b705f}
+.board-toast{background:#19392d;color:#fff}
+.board-cfg{color:#3d4a40!important}
+.board-title .board-remove:hover,.board-title .board-remove:focus-visible{background:#eef0ea;color:#19392d}
+.board-head-line{color:#19392d!important}
+.board-price{color:#3d4a40!important}
+.board-price b{color:#19392d}
+.board-unpriced b{color:#6b5a2e}
+.board-cfg summary{color:#4c6a55}
+.board-cfg li span{color:#6b7d6f}
+.board-summary{border:1px solid #dde2d8;background:#f7f8f4}
+.board-subtotal b{color:#19392d}
+.board-open span:last-child{color:#6b5a2e}
+.board-fine{color:#5b705f}
+.board-toast button{border:1px solid currentColor;background:transparent}
+.board-mail-note{color:#3d4a40}
+.board .board-head{background:#f8f7f1;border-bottom:1px solid #e3e6df}
+.board-actions{background:#fbfaf5;border-top:1px solid #dfe4da}
+.board-more>summary{border:1px solid #b9c4b9;background:#fff;color:#19392d}
+.board-more>summary::after{border:solid #19392d}
+.board-menu{background:#fff;border:1px solid #c5cec3;box-shadow:0 10px 30px #0b18112b}
+.board-menu button:hover,.board-menu button:focus-visible{background:#eef2ec}
+.board-actions .board-clear{background:transparent;color:#5b6b60}
+.board-remove:hover{background:#eef2ec}
+.board-kind{color:#5b6b60}
+.board-kind.done{color:#2f6b4f}
+.board-note-d>summary{color:#19392d}
+.board-review-to{color:#44554b}
+.board-review textarea{color:#1f2a24;background:#fbfbf8;border:1px solid #c5cec3}
+.board-ready{color:#44554b}
+.board-review-list{border-top:1px solid #d8ddd5}
+.board-review-list li{border-bottom:1px solid #d8ddd5}
+.board-review-list small{color:#4a564d}
+.board-review-list em{color:#7a5a00}
+.board-review-list em.ok{color:#2f6b45}
+.board-review-long{color:#44554b}
+.board .board-review-long{border-left:3px solid #b8860b;background:#fff8e6;color:#3d3a2c}
