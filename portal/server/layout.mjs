@@ -13,7 +13,7 @@ const TABS = {client: [['', 'Home'], ['/projects', 'Projects and requests'], ['/
   dealer: [['', 'Home'], ['/projects', 'Projects'], ['/quotes', 'Customer quotes'], ['/prices', 'Authorized prices'], ['/service', 'Loans and service']]};
 const tabNav = (label, base, list, here) => html`<nav class="tabs" aria-label="${label}"><ul>${list.map(([path, text]) => html`<li><a href="${base}${path}"${path === here ? html` aria-current="page"` : ''}>${text}</a></li>`)}</ul></nav>`;
 export const companyTabs = (company, here) => tabNav(company.name, `/portal/c/${company.id}`, TABS[company.kind], here);
-export const staffTabs = here => tabNav('CE Team', '/portal/team', [['', 'Home'], ['/requests', 'Requests'], ['/samples', 'Samples and files'], ['/dealers', 'Dealers'], ['/service', 'Loans and service']], here);
+export const staffTabs = here => tabNav('CE Team', '/portal/team', [['', 'Home'], ['/requests', 'Requests'], ['/leads', 'Leads'], ['/samples', 'Samples and files'], ['/dealers', 'Dealers'], ['/service', 'Loans and service']], here);
 export const lineTitle = (cat, l) => l.cfg?.title || cat.product(l.product_id).name;
 export const empty = (title, text, action) => html`<div class="empty"><h3>${title}</h3><p>${text}</p>${action}</div>`;
 

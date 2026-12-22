@@ -11,6 +11,15 @@
     "far": [6, "outside the Bay Area list"]
   },
   "caution": [-10, "there is a warning on this lead"],
+  "lines": {
+    "office": "Task and conference seating from OM Seating, workstations and privacy booths from Sunline, acoustic panels from MergeWorks.",
+    "healthcare": "Seating from OM Seating, tables and carts from SurfaceWorks, wayfinding signs from People Signs.",
+    "lab": "Height-adjustable technical benches from Erfi, task seating and stools from OM Seating.",
+    "education": "Soft seating from Flexxform, training tables and lecterns from SurfaceWorks, stacking chairs from OM Seating.",
+    "government": "Panel workstations from Sunline, seating from OM Seating, wayfinding signs from People Signs.",
+    "hospitality": "Custom tables from StudioWise, commercial umbrellas from ShadowSpec.",
+    "other": "Seating, tables, workstations, lighting and signs."
+  },
   "strong": 75,
   "fair": 55
 }

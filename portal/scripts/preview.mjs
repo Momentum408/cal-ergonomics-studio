@@ -2,9 +2,11 @@
 // account or server: it writes plain files to portal/.tmp/preview. Open index.html there, or add pictures of each page:
 //   node portal/scripts/preview.mjs                 pages only
 //   node portal/scripts/preview.mjs --shots         also desktop, phone (390 and 320 wide) and print pictures (needs Playwright)
+//   node portal/scripts/preview.mjs --site [--leads=leads.json]   one page to publish, in portal/.tmp/site, with that file's leads
 // It shows how pages look. Signing in, saving, permissions and privacy only exist in the running portal and its tests.
-import {mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
+import {dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {catalogue} from '../server/catalogue.mjs';
 import {html} from '../server/html.mjs';
@@ -14,12 +16,14 @@ import * as d from '../server/design-views.mjs';
 import * as s from '../server/dealer-views.mjs';
 import * as h from '../server/home.mjs';
 import * as w from '../server/service-views.mjs';
+import * as k from '../server/lead-views.mjs';
 import * as x from '../test/fixtures-preview.mjs';
 
 const site = fileURLToPath(new URL('../../', import.meta.url)), out = fileURLToPath(new URL('../.tmp/preview/', import.meta.url)), cat = catalogue(site);
 rmSync(out, {recursive: true, force: true}); mkdirSync(out, {recursive: true});
 const {client, studio, dealer, who} = x, C = `/portal/c/${client.id}`, S = `/portal/c/${studio.id}`, D = `/portal/c/${dealer.id}`, names = new Map([[client.id, client.name], [studio.id, studio.name], [dealer.id, dealer.name], [x.application.company_id, 'Fjord Design (example)']]);
 const byId = new Map(x.schedules.map(p => [p.id, p])), picks = {a: 'spec:' + x.specs[0].id, b: 'spec:' + x.specs[1].id, c: 'product:werksy', d: ''}, project = [x.project], q = `${D}/quotes/${x.quote.id}`;
+const leadFile = process.argv.find(a => a.startsWith('--leads='))?.slice(8), leads = leadFile ? JSON.parse(readFileSync(leadFile, 'utf8')).leads : x.leads, leadNow = leadFile ? Date.now() : x.now;
 const H = x.homes, blank = company => ({company, projects: [], requests: [], next: [], cat}), next = k => [...k === 'client' ? h.serviceNext({base: C, rows: [x.loan, x.claim], seen: new Map(), now: x.now}) : k === 'rep' ? h.serviceNext({base: '/portal/team', rows: [x.loan, x.claim], seen: new Map(), staff: true, me: who.rep.user.id, now: x.now}) : [], ...({client: h.clientNext, designer: h.designNext, dealer: h.dealerNext, rep: h.repNext})[k](H[k])];
 const newStudio = h.designPart({company: studio, asked: [], boards: [], specs: 0}), newDealer = h.dealerPart({company: dealer, quotes: []}), repCounts = [[2, 'Requests without a rep', '/portal/team/requests'], [4, 'Your open requests', '/portal/team/requests'], [1, 'Samples and files open', '/portal/team/samples'], [2, 'Loans and claims open', '/portal/team/service'], [1, 'Dealer quotes waiting', '/portal/team/dealers']];
 const adminParts = {apps: [x.application], companies: names, schedules: [x.waiting, ...x.schedules], dealers: [dealer], accounts: new Map(), now: x.now}, roster = apps => ({ctx: who.admin, people: x.people, apps, companies: names, trade: [studio, dealer]});
@@ -33,7 +37,7 @@ const pages = [
   ['home-designer-new', 'Home pages', S + '/new', 'designer', {title: studio.name, body: h.company({...blank(studio), extra: newStudio})}],
   ['home-dealer', 'Home pages', D, 'dealer', {title: dealer.name, body: h.company({...blank(dealer), projects: project, next: next('dealer'), extra: h.dealerPart(H.dealer)})}],
   ['home-dealer-new', 'Home pages', D + '/new', 'dealer', {title: dealer.name, body: h.company({...blank(dealer), extra: newDealer})}],
-  ['home-rep', 'Home pages', '/portal/team', 'rep', {title: 'Your day', body: h.team({ctx: who.rep, rows: H.rep.rows, next: next('rep'), counts: repCounts})}],
+  ['home-rep', 'Home pages', '/portal/team', 'rep', {title: 'Your day', body: h.team({ctx: who.rep, rows: H.rep.rows, next: next('rep'), counts: repCounts, leads: k.homeLeads(leads, leadNow)})}],
   ['home-rep-new', 'Home pages', '/portal/team/new', 'rep', {title: 'Your day', body: h.team({ctx: who.rep, rows: [], next: [], counts: repCounts.map(([, l, to]) => [0, l, to])})}],
   ['client-answer', 'Client', `${C}/r/${x.request.id}/answer`, 'client', {title: 'Request 1042', body: v.request({company: client, r: x.answerable, cat, rep: 'Rae Rep'})}],
   ['client-approved', 'Client', `${C}/r/${x.request.id}/approved`, 'client', {title: 'Request 1042', body: v.request({company: client, r: x.approved, cat, rep: 'Rae Rep'})}],
@@ -61,6 +65,9 @@ const pages = [
   ['dealer-prices', 'Dealer', `${D}/prices`, 'dealer', {title: 'Authorized prices', body: s.prices({company: dealer, schedules: x.schedules, cat, quotes: new Map([[x.quote.id, 7012]])})}],
   ['dealer-prices-empty', 'Dealer', `${D}/prices/none`, 'dealer', {title: 'Authorized prices', body: s.prices({company: dealer, schedules: [], cat, quotes: new Map()})}],
   ['team-requests', 'CE Team', '/portal/team/requests', 'rep', {title: 'Requests', body: v.team({ctx: who.rep, rows: x.pipeline})}],
+  ['team-leads', 'CE Team', '/portal/team/leads', 'rep', {title: 'Leads', body: k.list({rows: leads, now: leadNow})}],
+  ['team-leads-new', 'CE Team', '/portal/team/leads/none', 'rep', {title: 'Leads', body: k.list({rows: []})}],
+  ...leads.slice(0, leadFile ? undefined : 1).map(l => [`lead-${l.id}`, 'CE Team', `/portal/team/leads/${l.id}`, 'rep', {title: k.nameOf(l), body: k.lead({l, now: leadNow})}]),
   ['team-request', 'CE Team', `/portal/team/r/${x.request.id}`, 'rep', {title: 'Request 1042', body: v.staffRequest({ctx: who.rep, r: x.request, cat, base: '/portal/team', colleagues: [{user_id: 'x', full_name: 'Sam Rep'}]})}],
   ['team-order', 'CE Team', `/portal/team/r/${x.request.id}/approved`, 'rep', {title: 'Request 1042', body: v.staffRequest({ctx: who.rep, r: x.approved, cat, base: '/portal/team'})}],
   ['team-service', 'CE Team', '/portal/team/service', 'rep', {title: 'Loans and service', body: w.queue({rows: [x.loan, x.claim, x.settled], mine: r => r.service_work.assigned_to, cat})}],
@@ -86,6 +93,17 @@ writeFileSync(out + 'portal.css', css.replace(/url\(\//g, `url(${root}`));
 for (const [file, , path, as, more] of pages) writeFileSync(out + file + '.html', local(String(page({ctx: as && who[as], path, ...more}))).replace('Local test build. Synthetic people and companies only.', 'Preview with made-up data. Nothing here signs in or saves.'));
 writeFileSync(out + 'index.html', local(String(page({title: 'Preview', body: html`<h1>Portal preview</h1><p class="lede">Every page below uses made-up people, companies and prices.</p>${[...Map.groupBy(pages, p => p[1])].map(([group, list]) => html`<section class="card"><h2>${group}</h2><ul class="plain">${list.map(([file, , , , m]) => html`<li><a href="FILE:${file}.html">${m.title}</a> <span class="muted">${file}</span></li>`)}</ul></section>`)}`}))).replaceAll('FILE:', ''));
 console.log(`${pages.length} pages: ${out}index.html`);
+
+// The same pages as one web page: links switch what is shown, and every picture it needs is copied beside it.
+if (process.argv.includes('--site')) {
+  const to = fileURLToPath(new URL('../.tmp/site/', import.meta.url)), live = 'https://momentum408.github.io/cal-ergonomics-studio', copied = new Set(); rmSync(to, {recursive: true, force: true}); mkdirSync(to, {recursive: true});
+  const copy = path => { const file = decodeURI(path.replace(/[?#].*$/, '')).slice(1); if (!copied.has(file) && existsSync(site + file)) { copied.add(file); mkdirSync(dirname(to + 'site/' + file), {recursive: true}); cpSync(site + file, to + 'site/' + file); } return 'site' + path; };
+  const views = Object.fromEntries(pages.map(([file, , path, as, more]) => { const text = String(page({ctx: as && who[as], path, ...more})); return [file, {title: more.title, html: text.slice(text.indexOf('<header'), text.indexOf('</body>')).replace(/<form\b[^>]*>/g, tag => `<form ${tag.match(/class="[^"]*"/)?.[0] || ''}${tag.includes('data-leads') ? ' data-leads role="search"' : ''}>`)
+    .replace(/\b(href|src)="(\/[^"]*)"/g, (all, attr, path) => `${attr}="${attr === 'src' ? copy(path) : !path.startsWith('/portal') ? live + path : known.has(path.replace(/[?#].*$/, '')) ? '#' + known.get(path.replace(/[?#].*$/, '')).slice(0, -5) : '#'}"`)}]; }));
+  writeFileSync(to + 'portal.css', css.replace(/url\((["']?)(\/[^"')]+)/g, (all, q, path) => `url(${q}${copy(path)}`));
+  writeFileSync(to + 'pages.json', JSON.stringify(views)); for (const f of ['leads.js']) cpSync(site + 'portal/public/' + f, to + f); for (const f of ['index.html', 'app.js']) cpSync(new URL('./site/' + f, import.meta.url), to + f, {recursive: true});
+  console.log(`One page with ${pages.length} views: ${to}index.html`);
+}
 
 if (process.argv.includes('--shots')) {
   const {chromium} = createRequire(import.meta.url)('playwright'), browser = await chromium.launch(), wide = []; mkdirSync(out + 'shots');

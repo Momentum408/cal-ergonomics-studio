@@ -1,0 +1,58 @@
+// The Leads section: projects that may need furniture soon, what is known about each, and where that came from.
+import {RULES, plain, score} from '../../leads/lib/score.mjs';
+import {date, html, plural} from './html.mjs';
+import {badge, empty, staffTabs} from './layout.mjs';
+
+const BASE = '/portal/team/leads', DAY = 864e5;
+const SECTOR = {office: 'Office', healthcare: 'Healthcare', lab: 'Lab', education: 'Education', government: 'Government', hospitality: 'Hospitality', other: 'Other'};
+const TONE = {Strong: 'won', Fair: 'wait', Weak: ''};
+export const nameOf = l => l.org || l.address;
+const where = l => l.org ? [l.address, l.city].filter(Boolean).join(', ') : l.city;
+const short = (s, n) => s.length > n ? s.slice(0, s.lastIndexOf(' ', n)) + '…' : s;
+const cost = n => n >= 1e6 ? `$${(n / 1e6).toFixed(1).replace('.0', '')} million` : `$${Math.round(n / 1000).toLocaleString('en-US')},000`;
+const size = l => [l.sqft && `${l.sqft.toLocaleString('en-US')} sq ft`, l.value && cost(l.value)].filter(Boolean);
+const firms = (l, role) => (l.team || []).filter(t => t.role === role).map(t => t.firm);
+const lastRun = rows => rows.reduce((d, l) => l.foundOn > d ? l.foundOn : d, '');
+const isNew = (l, day) => Date.parse(day) - Date.parse(l.foundOn) < 7 * DAY;
+const ranked = (rows, now) => rows.map(l => ({...l, s: score(l, now)})).sort((a, b) => (b.s?.total ?? -1) - (a.s?.total ?? -1) || b.signalDate.localeCompare(a.signalDate));
+const band = s => s ? badge(`${s.band} ${s.total}`, TONE[s.band]) : '';
+// "RMW", "RMW Arch" and "RMW Architecture & Interior" are one firm in the city's list
+const firmKey = f => plain(f).replace(/( (arch|architects?|architecture|interiors?|design|and|inc|llp|llc))+$/, '');
+function architects(rows) {
+  const by = new Map();
+  for (const l of rows) for (const f of new Map(firms(l, 'Architect').map(f => [firmKey(f), f])).entries()) { const had = by.get(f[0]) || {name: f[1], n: 0}; had.n++; if (f[1].length < had.name.length) had.name = f[1]; by.set(f[0], had); }
+  return [...by.values()].filter(f => f.n > 1).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).slice(0, 8);
+}
+const pick = (name, label, all, options) => html`<label class="field"><span>${label}</span><select name="${name}"><option value="">${all}</option>${options.map(([v, t]) => html`<option value="${v}">${t}</option>`)}</select></label>`;
+const row = (l, day) => html`<tr data-text="${plain([nameOf(l), l.address, l.city, l.area, l.what, ...(l.team || []).map(t => t.firm)].join(' '))}" data-city="${l.city}" data-sector="${l.sector}" data-band="${l.s?.band}" data-new="${isNew(l, day) ? 1 : ''}">
+<td><a href="${BASE}/${l.id}"><b>${nameOf(l)}</b></a><br><span class="muted">${where(l)}</span></td><td data-l="Strength">${band(l.s)}</td><td data-l="Type">${SECTOR[l.sector]}</td><td data-l="Work">${short(l.what, 110)}</td><td data-l="Size">${size(l).map((x, i) => html`${i ? html`<br>` : ''}${x}`)}</td><td data-l="Architect">${firms(l, 'Architect').join(', ')}</td><td data-l="Contractor">${firms(l, 'Contractor').join(', ')}</td><td data-l="Dated">${date(l.signalDate)}</td></tr>`;
+
+export function list({rows, now = Date.now()}) {
+  const all = ranked(rows, now), day = lastRun(all), projects = all.filter(l => l.kind === 'project'), others = all.filter(l => l.kind !== 'project'), known = architects(projects);
+  const cities = [...Map.groupBy(projects, l => l.city)].sort((a, b) => b[1].length - a[1].length).map(([c, r]) => [c, `${c} (${r.length})`]), sectors = [...Map.groupBy(projects, l => l.sector)].sort((a, b) => b[1].length - a[1].length).map(([s, r]) => [s, `${SECTOR[s]} (${r.length})`]);
+  const count = b => projects.filter(l => l.s.band === b).length;
+  return html`<p class="eyebrow">CE Team</p><h1>Leads</h1>${staffTabs('/leads')}
+${all.length ? html`<p class="lede">Bay Area projects that may need furniture soon, from city building permits and the news. The search runs every week and last added leads on ${date(day)}.</p>
+<ul class="stats four"><li><b>${projects.length}</b><span>Projects</span></li><li><b>${count('Strong')}</b><span>Strong matches</span></li><li><b>${projects.filter(l => isNew(l, day)).length}</b><span>New in the latest week</span></li><li><b>${projects.filter(l => firms(l, 'Architect').length).length}</b><span>Name the architect</span></li></ul>
+${known.length ? html`<section class="card"><h2>Architects on several of these projects</h2><p class="muted">An architect or designer often picks the furniture. Choose one to see its projects.</p><p class="firms">${known.map(f => html`<button type="button" class="btn quiet" data-find="${plain(f.name)}">${f.name} <span class="muted">${f.n}</span></button>`)}</p></section>` : ''}
+<h2>Projects</h2><form class="card cols" data-leads role="search"><label class="field"><span>Search</span><input type="search" name="q" autocomplete="off" placeholder="Street, company or architect"></label>${pick('city', 'City', 'All cities', cities)}${pick('sector', 'Type', 'All types', sectors)}${pick('band', 'Strength', 'All', ['Strong', 'Fair', 'Weak'].map(b => [b, `${b} (${count(b)})`]))}</form>
+<p class="muted" role="status" data-shown>${plural(projects.length, 'project')}, best match first</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Projects"><table class="stacks leads"><thead><tr><th>Project</th><th>Strength</th><th>Type</th><th>Work</th><th>Size</th><th>Architect</th><th>Contractor</th><th>Dated</th></tr></thead><tbody>${projects.map(l => row(l, day))}</tbody></table></div>
+<p class="calm" data-none hidden>No project matches. Clear the search or choose another city.</p>
+${others.length ? html`<h2>Designers and dealers to know</h2><ul class="cards">${others.map(l => html`<li class="card"><h3><a href="${BASE}/${l.id}">${nameOf(l)}</a></h3><p class="muted">${l.kind === 'dealer' ? 'Dealer' : 'Designer'}, ${l.city}</p><p>${l.what}</p></li>`)}</ul>` : ''}` : empty('No leads yet', 'They show up here after the first weekly search.')}`;
+}
+
+export function lead({l, now = Date.now()}) {
+  const s = score(l, now), facts = [['Address', [l.address, l.city].filter(Boolean).join(', ')], ['Area', l.area], ['Type', SECTOR[l.sector]], ['Size', l.sqft && `${l.sqft.toLocaleString('en-US')} sq ft`], ['Cost of work', l.value && cost(l.value)], ['Status', l.status], [l.record ? 'Permit date' : 'Reported', date(l.signalDate)], ['Found', date(l.foundOn)]].filter(([, x]) => x);
+  return html`${staffTabs('/leads')}<p class="back"><a href="${BASE}">← Leads</a></p><div class="head"><div><p class="eyebrow">${{project: 'Project', designer: 'Designer', dealer: 'Dealer'}[l.kind]}</p><h1>${nameOf(l)}</h1></div>${band(s)}</div>
+<div class="split"><div><section class="card"><h2>What is happening</h2><p>${l.what}</p>${l.caution ? html`<p class="line-note"><b>Check first:</b> ${l.caution}</p>` : ''}<dl class="facts">${facts.map(([k, x]) => html`<div><dt>${k}</dt><dd>${x}</dd></div>`)}</dl></section>
+${l.kind === 'project' ? html`<section class="card"><h2>Who is on it</h2>${l.team?.length ? html`<dl class="facts">${l.team.map(t => html`<div><dt>${t.role}</dt><dd>${t.firm}</dd></div>`)}</dl>` : html`<p class="muted">No company is named yet.</p>`}</section>` : ''}
+<section class="card"><h2>Sources</h2><ul class="plain">${l.sources.map(x => html`<li><a href="${x.url}" rel="noreferrer" target="_blank">${x.title || new URL(x.url).host}</a></li>`)}</ul></section></div>
+<aside>${l.kind === 'project' ? html`<section class="card"><h2>Lines that could fit</h2><p>${RULES.lines[l.sector]}</p></section>` : ''}${s ? html`<section class="card"><h2>Why it scores ${s.total}</h2><dl class="facts">${s.parts.map(p => html`<div><dt>${p.name} ${p.points > 0 ? '+' : ''}${p.points}</dt><dd>${p.why.charAt(0).toUpperCase() + p.why.slice(1)}</dd></div>`)}</dl><p class="fine">Out of 100. The points are a starting guess until there are wins and losses to compare.</p></section>` : ''}</aside></div>`;
+}
+
+// the best of the latest week, on the rep's first page
+export function homeLeads(rows, now = Date.now()) {
+  const day = lastRun(rows), fresh = ranked(rows.filter(l => l.kind === 'project' && isNew(l, day)), now);
+  return fresh.length ? html`<section class="card"><div class="head"><h2>New leads</h2><a href="${BASE}">All leads</a></div><ul class="plain brief">${fresh.slice(0, 4).map(l => html`<li><a href="${BASE}/${l.id}"><b>${nameOf(l)}</b></a> ${band(l.s)}<span class="muted">${[where(l), SECTOR[l.sector], ...size(l), firms(l, 'Architect')[0]].filter(Boolean).join(' · ')}</span></li>`)}</ul></section>` : '';
+}

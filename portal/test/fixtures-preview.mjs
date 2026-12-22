@@ -65,3 +65,13 @@ export const loan = {...asks, id: id(170), number: 9001, kind: 'loan', product_i
 export const claim = {...asks, id: id(173), number: 9004, kind: 'claim', product_id: 'werksy', label: '', spec: null, qty: 1, details: 'The gas lift drops slowly when someone sits down. Since last week.', location: 'Offices, room 214', order_ref: 'PO-70113', unsafe: true, status: 'requested', version: 1, created_at: at(21, 15), service_work: {assigned_to: null}, service_events: [step(174, 'Ana North', false, 'requested', '', 21)]};
 export const settled = {...loan, id: id(175), number: 8990, status: 'done', due_on: '2026-11-20', created_at: '2026-11-02T18:00:00Z'};
 export const codes = {'OM Seating': 'OMS', MergeWorks: 'MRG'};
+
+// ---------- leads, in the shape the finder writes (leads/lib/store.mjs) ----------
+const found = (n, more) => ({id: id(n), kind: 'project', org: '', address: '', city: 'San Francisco', area: '', sector: 'office', what: '', status: '', team: [], caution: '', sqft: null, value: null, signalDate: '2026-12-15', record: false, sources: [{url: 'https://news.test/example', title: 'Example News'}], key: `example:${n}`, foundOn: '2026-12-21', ...more});
+export const leads = [
+  found(180, {address: '100 Example St, floor 12', area: 'Financial District', what: 'Full floor tenant improvement with new open office, meeting rooms and a pantry.', status: 'Permit issued', team: [{role: 'Architect', firm: 'Example Studio'}, {role: 'Contractor', firm: 'Test Builders Inc'}], caution: 'The permit does not name the tenant. Find out who is moving in.', sqft: 21400, value: 3200000, record: true}),
+  found(181, {address: '9 Sample Ave, suite 400', what: 'Office remodel, new partitions and finishes.', status: 'Permit filed, not issued yet', team: [{role: 'Architect', firm: 'Example Studio Architects'}], value: 640000, record: true, foundOn: '2026-12-14'}),
+  found(182, {org: 'Example Robotics (example)', address: '1 Test Way', city: 'Sunnyvale', sector: 'lab', what: 'Leased a former lab building for research and light production.', sqft: 60000}),
+  found(183, {org: 'Bayview Dental (example)', city: 'San Jose', sector: 'healthcare', what: 'New clinic.', value: 250000, signalDate: '2026-08-02', foundOn: '2026-12-14'}),
+  found(184, {kind: 'designer', org: 'Fjord Design (example)', city: 'Menlo Park', what: 'Commercial and healthcare interiors.'}),
+];

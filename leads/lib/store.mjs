@@ -9,7 +9,8 @@ import {plain} from './score.mjs';
 export class Refused extends Error {}
 export const SECTORS = ['office', 'healthcare', 'lab', 'education', 'government', 'hospitality', 'other'];
 export const KINDS = {project: 'Project', designer: 'Designer', dealer: 'Dealer'};
-const BLANK = {version: 1, sender: {name: '', email: '', phone: ''}, leads: [], blocked: []};
+export const ROLES = ['Tenant', 'Architect', 'Contractor', 'Engineer', 'Building owner'];
+const BLANK = {version: 2, updatedOn: '', leads: []};
 export const today = (now = Date.now()) => new Date(now).toLocaleDateString('en-CA', {timeZone: 'America/Los_Angeles'});
 
 export function openStore(dir = process.env.CAL_LEADS_DATA || fileURLToPath(new URL('../.data/', import.meta.url))) {
@@ -50,29 +51,26 @@ export function clean(raw, now = Date.now()) {
   if (!isDay(raw.signalDate) || raw.signalDate > today(now)) throw new Refused(`${org || address}: the news date is missing or in the future.`);
   const sources = (raw.sources || []).map(s => ({url: text(s.url, 500), title: text(s.title, 200)}));
   if (!sources.length || sources.some(s => !/^https:\/\/[^\s"'<>]+$/.test(s.url))) throw new Refused(`${org || address}: every lead needs a source link.`);
-  return {kind, org, address, city, sector: raw.sector, what: text(raw.what, 400), caution: text(raw.caution, 300), sqft: number(raw.sqft), value: number(raw.value),
+  const team = (raw.team || []).map(t => ({role: t.role, firm: text(t.firm, 120)})).filter(t => ROLES.includes(t.role) && t.firm);
+  return {kind, org, address, city, area: text(raw.area, 60), sector: raw.sector, what: text(raw.what, 600), status: text(raw.status, 60), team, caution: text(raw.caution, 300), sqft: number(raw.sqft), value: number(raw.value),
     signalDate: raw.signalDate, record: raw.record === true, sources, key: text(raw.key, 200) || [kind, plain(org || address), plain(city)].join(':')};
 }
+// the same lead always gets the same address on the dashboard
+const idOf = key => createHash('sha256').update(key).digest('hex').replace(/^(.{8})(.{4}).(.{3}).(.{3})(.{12}).*$/, '$1-$2-4$3-8$4-$5');
 
-// Adds new leads. A company that is already here keeps its rep, contact, drafts and stage; it only gains the new source.
+// Adds new leads and refreshes known ones. The day a lead was first found never changes.
 export function importLeads(data, list, now = Date.now()) {
-  const out = {added: 0, updated: 0, same: 0, refused: []}, at = new Date(now).toISOString();
+  const out = {added: 0, updated: 0, same: 0, refused: []};
   for (const raw of list) {
     let l; try { l = clean(raw, now); } catch (e) { if (!(e instanceof Refused)) throw e; out.refused.push(e.message); continue; }
     const had = data.leads.find(x => x.key === l.key);
-    if (!had) {
-      const id = createHash('sha256').update(l.key).digest('hex').slice(0, 10);
-      data.leads.push({id, ...l, checked: l.record ? {by: 'City record', at} : null, stage: 'new', owner: '', contact: {name: '', role: '', email: '', source: ''}, followUpOn: '', drafts: [], log: [{at, text: 'Found'}]});
-      out.added++; continue;
-    }
-    const fresh = l.sources.filter(s => !had.sources.some(x => x.url === s.url));
-    if (!fresh.length) { out.same++; continue; }
-    had.sources.push(...fresh); had.log.push({at, text: `New source: ${fresh[0].title || fresh[0].url}`});
-    if (l.signalDate > had.signalDate) { // the claim itself changed, so somebody has to look again before writing about it
-      Object.assign(had, {signalDate: l.signalDate, what: l.what || had.what, sqft: l.sqft ?? had.sqft, value: l.value ?? had.value});
-      if (!l.record) { had.checked = null; for (const d of had.drafts) if (d.status === 'approved') d.status = 'draft'; }
-    }
-    out.updated++;
+    if (!had) { data.leads.push({id: idOf(l.key), ...l, foundOn: today(now)}); out.added++; continue; }
+    const before = JSON.stringify(had), sources = [...had.sources, ...l.sources.filter(s => !had.sources.some(x => x.url === s.url))];
+    // an older story adds its link; it never replaces what a newer one said
+    if (l.signalDate >= had.signalDate) for (const [k, v] of Object.entries(l)) if (k === 'caution' || !(v === '' || v === null || Array.isArray(v) && !v.length)) had[k] = v;
+    had.sources = sources;
+    out[JSON.stringify(had) === before ? 'same' : 'updated']++;
   }
+  data.updatedOn = today(now);
   return out;
 }
