@@ -417,3 +417,16 @@ dialog{width:min(1170px,95vw);padding:0;max-height:92svh;background:var(--paper)
 .part-tabs button.inactive{opacity:.45;cursor:not-allowed;text-decoration:line-through;text-decoration-thickness:1px}
 /* Full site menu (8 links): wrap onto two rows on phones instead of clipping */
 @media (max-width: 760px) { .site-destinations { flex-wrap: wrap; justify-content: flex-start; column-gap: .9rem; row-gap: .3rem; font-size: .8rem; } }
+
+/* Menu labels in Rosnoc Cal (tools/titles/make_font.py), as on every other page. */
+@font-face{font-family:"Rosnoc Cal";src:url("../../assets/rosnoc-cal.woff2?v=1") format("woff2");font-display:swap}
+.site-destinations>a{font-family:"Rosnoc Cal","DM",Arial,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.03em;font-size:.74rem}
+
+/* Customizer (and item detail) at a much larger size on desktop: nearly the whole screen, with a larger 3D/photo stage. */
+@media (min-width:761px) and (min-height:521px){
+  #inspector,#furniture-detail{width:min(1760px,97vw);max-height:96svh}
+  #inspector .inspect-grid{grid-template-columns:minmax(0,1.65fr) minmax(23rem,1fr)}
+  #inspector .object-view{height:min(1040px,calc(96svh - 9.75rem))}
+  #furniture-detail .item-sheet{grid-template-columns:minmax(0,1.65fr) minmax(23rem,1fr)}
+  #furniture-detail .item-photo img{height:min(82svh,1000px)}
+}

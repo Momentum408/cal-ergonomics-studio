@@ -6,7 +6,7 @@ const chairCatalogue = [
   "name": "Truly.",
   "model": "TY64a8",
   "tour": {
-    "viewer": "../Truly Chair Study/Truly — Interactive study.html",
+    "viewer": "../Truly Chair Study/Truly — Interactive study.html?v=hc1",
     "model": "../Truly Chair Study/Truly.glb"
   },
   "category": "Task",

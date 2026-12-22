@@ -461,11 +461,11 @@ def foot(depth, scripts=''):
     </div>
     <p class="legal">© Cal Ergonomics. Product names and images © their respective owners.</p>
   </footer>
-  <script src="{up}spaces/space-data.js?v=p2" defer></script>
+  <script src="{up}spaces/space-data.js?v=p3" defer></script>
   <script src="{up}products/catalog-data.js?v=1" defer></script>
   <script src="{up}spaces/project-board.js?v=r27" defer></script>
   <script src="{up}products/site-nav.js?v=1" defer></script>
-  <script src="{up}products/nav-fx.js?v=3" defer></script>
+  <script src="{up}products/nav-fx.js?v=4" defer></script>
 {scripts}</body>
 </html>
 '''

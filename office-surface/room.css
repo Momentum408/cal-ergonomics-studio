@@ -87,3 +87,6 @@
   .categories {display:flex;justify-content:flex-start;gap:.1rem 1rem;padding-top:.3rem}
   .categories a {min-height:44px;font-size:.98rem}
 }
+/* Full-bleed photo: the page sets --room-pad for the text rows and --room-radius:0 */
+.guide,.categories{padding-inline:var(--room-pad,0)}
+.room{border-radius:var(--room-radius,.55rem)}
