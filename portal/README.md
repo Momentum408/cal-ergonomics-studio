@@ -26,6 +26,8 @@ node --test portal/test/*.test.mjs      # config, Docker guard (stubbed), and at
 node portal/test/journey.browser.mjs    # milestone 1 in real browsers; needs Playwright and the server running
 node portal/test/privacy.browser.mjs    # whose work is shown: expiry, offline, other accounts, lost access, two tabs, back button
 
+node portal/test/designer.browser.mjs   # an approved design studio's whole workflow, with a rep answering
+
 node portal/scripts/stack.mjs down      # stop, keep data
 node portal/scripts/stack.mjs reset     # delete this stack's data and start again
 ```
@@ -59,9 +61,23 @@ these checks: the server and database decide each one again, and a form left ope
 - Known limits. A visible tab in use can show a page for up to about a minute after access ended on the server. Under the cover of a public page the text is still in that tab's memory until identity is settled. A public page waits up to four seconds for an identity answer, then starts without the account's work; an unfinished spec started in that state is not kept. A shared link can carry a configuration in its address, and that stays in the browser's history. Work locked for someone stays in the browser, encrypted, until they sign out there. Work that revision 3 left readable is locked on the first page load that reaches the server.
 - Prices on a board come from the visitor's browser. They are labelled as unverified estimates everywhere and are never copied into a proposal or counted in the executive's proposal totals.
 
+## The designer's workspace
+
+Opens when an admin approves a company as Architect / Designer, and closes at once if the admin ends that access. Work is
+kept, out of reach, in case access is approved again.
+
+- **Spec boards**: rooms in order, with a reference, quantity, role (selected or alternate), a note for the client and a private note on each line. A board can start from a saved project. A stale copy never overwrites a colleague's.
+- **Library**: exact configurations. Two configurations of one product are two variants. They come from boards, projects, or an unfinished configuration on a product page, which is checked against the published models and options first.
+- **Compare**: two to four products from the public catalogue's published facts, with gaps named.
+- **CAD and files**: the links each manufacturer publishes, read from this site's own product pages. Of 95 products, 22 have published CAD and 7 have Revit. Files cover the product family unless their name says otherwise. Anything missing becomes a request that a rep answers, including "it doesn't exist".
+- **Samples**: requested per product, answered by a rep, with status and history on both sides.
+- **Present or print**: a branded client page with no price and no private note in it. The browser's own print dialog makes the PDF.
+- Prices attached by the browser are removed by the database before anything is stored here. Price lists are left out of the files.
+
 ## Not built yet
 
-- Designer and dealer tools (samples, CAD, authorized prices, branded proposals). Those companies can be approved and use the shared project tools.
+- Dealer tools (authorized prices, branded proposals). Dealers can be approved and use the shared project tools.
+- Designers can't share a presentation by link: they send the PDF. Sample shipping isn't connected to a carrier. Manufacturer links open other sites and aren't rechecked here.
 - Appointments, documents, accepting a proposal online, email notifications, comparing versions.
 - Forecast, engagement and time saved: the executive page says they are not measured.
 - Checking browser prices against a price list on the server.
@@ -70,14 +86,15 @@ these checks: the server and database decide each one again, and a form left ope
 ## Who can do what
 
 Signed-in people have `select` only, limited by row policies. Every change goes through a named function in
-`db/migrations/0002_actions.sql` that checks the caller. There are no direct writes for anyone, admins included.
+`db/migrations` that checks the caller. There are no direct writes for anyone, admins included.
 
 | Who | Sees | Can do |
 | --- | --- | --- |
+| Architect / Designer (approved) | Also own spec boards, library, comparisons, sample and file requests | Everything on them; owners set the brand |
 | Client, designer, dealer | Own companies, boards, requests, sent proposals | Save boards, submit requests, message the rep; owners also invite and remove people |
-| Rep | Unassigned requests and their own | Take a request, write notes, proposals and updates, close as won or lost |
+| Rep | Unassigned quote, sample and file requests and their own; never a studio's boards | Take a request, write notes, proposals and updates, close as won or lost |
 | Executive | All requests, stages, proposals and notes | Nothing: read-only |
-| Admin | People, staff roles, trade applications, audit history | Grant or revoke staff access (never their own), review trade applications |
+| Admin | People, staff roles, trade applications, audit history | Grant or revoke staff access (never their own), review trade applications, end trade access |
 
 - Once someone has two-step sign-in, a password alone opens nothing. Staff roles only count after it, and can only be granted to someone who has already set it up.
 - Signing out, removal from a company and losing a role take effect immediately, before the token expires.

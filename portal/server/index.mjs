@@ -9,6 +9,7 @@ import {claims, hinted, sessions} from './session.mjs';
 import {page, workspaces} from './layout.mjs';
 import {serveSite, typeOf} from './site.mjs';
 import * as v from './views.mjs';
+import {designRoutes} from './design.mjs';
 
 const siteRoot = fileURLToPath(new URL('../../', import.meta.url)), assets = fileURLToPath(new URL('../public/', import.meta.url));
 const cfg = loadConfig(), api = backend(cfg), jar = sessions(cfg), cat = catalogue(siteRoot);
@@ -295,6 +296,7 @@ const member = [
   ['GET /portal/admin/audit', async ({ctx}) => { needStaff(ctx, 'admin'); return {title: 'Audit history', body: v.audit({rows: await api.get(ctx.token, 'audit_log?order=id.desc&limit=200')})}; }],
   ['POST /portal/admin/(grant|revoke)', ({ctx, m, form}) => adminAction(ctx, m[1] + '_staff_role', {p_user: uuidOf(form.user), p_role: ['rep', 'executive', 'admin'].includes(form.role) ? form.role : null})],
   ['POST /portal/admin/trade', ({ctx, form}) => adminAction(ctx, 'review_trade_application', {p_application: uuidOf(form.application), p_approve: {approve: true, decline: false}[form.decision] ?? null, p_note: text(form, 'note', 1000)})],
+  ['POST /portal/admin/trade/end', ({ctx, form}) => adminAction(ctx, 'end_trade_access', {p_company: uuidOf(form.company), p_note: text(form, 'note', 1000)})],
 
   ['POST /portal/api/unseal', ({ctx, form}) => ({json: {text: openHeld(ctx.user.owner, form.sealed)}})],
   // used by the project board on the public pages of this same local origin
@@ -309,6 +311,7 @@ const member = [
     const p = one(await api.get(ctx.token, `projects?id=eq.${m[1]}&select=*,project_items(*)&project_items.order=line_no`));
     return {json: {project: p.id, company: p.company_id, name: p.name, version: p.version, items: boardItems(p.project_items)}};
   }],
+  ...designRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, origin: cfg.origin}),
 ].map(([key, run]) => { const [method, path] = key.split(' '); return {method, re: new RegExp(`^${path}$`), run}; });
 
 const price = s => { const t = String(s ?? '').trim(); if (!t) return null; const n = Number(t); if (!Number.isFinite(n) || n < 0) throw new HttpError(422, 'Prices must be zero or more. Leave a price empty for price on request.'); return n; };
@@ -332,8 +335,8 @@ async function peopleAction(ctx, cid, fn, args) {
 }
 async function adminPage(ctx, error) {
   needStaff(ctx, 'admin');
-  const [people, apps, companies] = await Promise.all([api.rpc(ctx.token, 'admin_people'), api.get(ctx.token, 'trade_applications?status=eq.pending&select=id,company_id,kind,details,created_at&order=created_at'), api.get(ctx.token, 'companies?select=id,name')]);
-  return {title: 'People and access', body: v.admin({ctx, people, apps, companies: new Map(companies.map(c => [c.id, c.name])), error})};
+  const [people, apps, companies] = await Promise.all([api.rpc(ctx.token, 'admin_people'), api.get(ctx.token, 'trade_applications?status=eq.pending&select=id,company_id,kind,details,created_at&order=created_at'), api.get(ctx.token, 'companies?select=id,name,kind&order=name')]);
+  return {title: 'People and access', body: v.admin({ctx, people, apps, companies: new Map(companies.map(c => [c.id, c.name])), trade: companies.filter(c => c.kind !== 'client'), error})};
 }
 async function adminAction(ctx, fn, args) {
   needStaff(ctx, 'admin');

@@ -1,4 +1,4 @@
-import {call, changed, drafts, flush, identify, link, onIdentity, put, read, recheck, state, wipe} from './store.js';
+import {call, changed, drafts, dropSpecDraft, flush, identify, link, onIdentity, put, read, recheck, specDrafts, state, wipe} from './store.js';
 
 const owner = document.body.dataset.owner, $ = s => document.querySelector(s);
 
@@ -89,3 +89,30 @@ if (open) {
   $('[data-replace-yes]').addEventListener('click', load);
   $('[data-replace-no]').addEventListener('click', () => dialog.close());
 }
+
+document.addEventListener('click', e => { if (e.target.closest('[data-print]')) print(); });
+
+const box = $('[data-drafts]');
+if (box) known.then(() => {
+  const names = JSON.parse(box.dataset.names), found = specDrafts().filter(([id]) => names[id]);
+  $('[data-draft-list]').append(...found.map(([id, spec]) => {
+    const li = document.createElement('li'), p = document.createElement('p'), b = document.createElement('b'), s = document.createElement('span'), save = document.createElement('button'), n = Object.keys(spec.opts || {}).length;
+    li.className = 'row'; b.textContent = `${names[id]} ${spec.model}`; s.className = 'muted'; s.textContent = n ? ` ${n} option${n === 1 ? '' : 's'} chosen` : ' no options chosen yet'; p.append(b, s);
+    save.type = 'button'; save.className = 'btn quiet'; save.textContent = 'Save to library'; save.setAttribute('aria-label', `Save ${b.textContent} to library`);
+    save.addEventListener('click', async () => {
+      save.disabled = true; $('[data-draft-error]').hidden = true;
+      try { await call('/portal/api/specs', {company: box.dataset.company, product: id, model: spec.model, opts: spec.opts, as: owner}); dropSpecDraft(id); await flush(); location.href = location.pathname + '?done=added'; }
+      catch (e) { const p = $('[data-draft-error]'); p.textContent = e.message; p.hidden = false; save.disabled = false; }
+    });
+    li.append(p, save); return li;
+  }));
+  box.hidden = !found.length;
+});
+
+const logo = $('[data-logo-file]');
+if (logo) logo.addEventListener('change', () => {
+  const file = logo.files[0], error = $('[data-logo-error]'); $('[data-logo]').value = ''; error.hidden = true;
+  if (!file) return;
+  if (file.size > 200 * 1024) { error.textContent = 'That file is larger than 200 KB. Choose a smaller one.'; error.hidden = false; logo.value = ''; return; }
+  const reader = new FileReader(); reader.onload = () => { $('[data-logo]').value = reader.result; }; reader.readAsDataURL(file);
+});

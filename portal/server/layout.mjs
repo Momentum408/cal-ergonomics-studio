@@ -15,7 +15,7 @@ export function workspaces(ctx) {
     ...ctx.staff.map(r => ({href: {rep: '/portal/team', executive: '/portal/executive', admin: '/portal/admin'}[r], name: 'Cal Ergonomics', label: ROLE[r]}))];
 }
 
-export function page({title, ctx, path = '', view = path, body, narrow, notice, scripts = []}) {
+export function page({title, ctx, path = '', view = path, body, narrow, wide, notice, scripts = []}) {
   const spaces = ctx ? workspaces(ctx) : [], here = spaces.find(w => path === w.href || path.startsWith(w.href + '/'));
   return html`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,7 +30,7 @@ ${ctx ? html`<details class="who"><summary><span class="who-place">${here ? html
   <ul><li><a href="/portal/welcome">Add a company</a></li><li><a href="/portal/security">Password and two-step sign-in</a></li></ul>
   <form method="post" action="/portal/logout" data-logout><button class="btn quiet">Sign out or switch account</button></form></div></details>` : ''}
 <nav aria-label="Public site"><a href="/products/index.html">Browse products</a></nav></header>
-<main id="main" class="${narrow ? 'narrow' : ''}">${notice ? html`<p class="notice ${notice.tone || ''}" role="status">${notice.text}</p>` : ''}${body}</main></body></html>`;
+<main id="main" class="${narrow ? 'narrow' : wide ? 'wide' : ''}">${notice ? html`<p class="notice ${notice.tone || ''}" role="status">${notice.text}</p>` : ''}${body}</main></body></html>`;
 }
 
 export const lineTable = (lines, cat, {price = l => l.unit_list, priceLabel = 'Estimate', extra} = {}) => {

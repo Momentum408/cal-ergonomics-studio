@@ -56,6 +56,9 @@ const change = values => { Object.assign(gate.account.data, values); for (const 
 export const link = () => gate.account?.data.link || null;
 export const changed = () => { const l = link(), b = read(); return l ? l.mark !== mark(b) : b.items.length > 0; };
 export const drafts = () => gate.account ? Object.keys(gate.account.data.typed).filter(id => gate.account.data.work[id] != null).length : 0;
+// product configurations this person started and has not kept anywhere: [product id, {model, opts, qty}]
+export const specDrafts = () => !gate.account ? [] : Object.keys(gate.account.data.typed).filter(id => id.startsWith('local:cal-spec-')).flatMap(id => { try { const v = JSON.parse(gate.account.data.work[id]); return v?.model ? [[id.slice('local:cal-spec-'.length), v]] : []; } catch { return []; } });
+export const dropSpecDraft = id => localStorage.removeItem('cal-spec-' + id);
 export const setLink = saved => change({link: {company: saved.company, project: saved.project, version: saved.version, mark: mark(read())}, saveKey: null});
 // one key per unsaved board, so a repeated first save can never create a second project
 export const saveKey = () => { if (!gate.account.data.saveKey) change({saveKey: crypto.randomUUID()}); return gate.account.data.saveKey; };
