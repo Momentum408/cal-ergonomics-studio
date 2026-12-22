@@ -1,15 +1,4 @@
 // Header menu: an underline slides to the link under the pointer (or keyboard focus) and rests on the current page.
-// The menu labels use Rosnoc Cal (assets/rosnoc-cal.woff2, built by tools/titles/make_font.py).
-(() => {
-  const me = document.currentScript?.src;
-  if (!me || document.getElementById('rosnoc-menu')) return;
-  const font = new URL('../assets/rosnoc-cal.woff2?v=1', me).href;
-  const st = document.createElement('style'); st.id = 'rosnoc-menu';
-  st.textContent = `@font-face{font-family:"Rosnoc Cal";src:url("${font}") format("woff2");font-display:swap}
-header nav>a:not(.project),header nav>button.wide{font-family:"Rosnoc Cal","Saira",system-ui,sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:-.03em;font-size:var(--menu-size,.74rem)!important}
-@media (min-width:901px) and (max-width:1240px){header nav>a:not(.project),header nav>button.wide{--menu-size:.64rem}}`;
-  document.head.append(st);
-})();
 (() => {
   const nav = document.getElementById('main-nav') || document.querySelector('header nav');
   if (!nav || !matchMedia('(min-width:901px)').matches) return;

@@ -5,10 +5,13 @@ glyphs of make_titles.py (letters cut from that image plus the drawn ones), adds
 F, W and 3, renders each at 4x, traces it with potrace and writes a CFF font.
 Lowercase maps to the same capitals. Used for the menu.
 
-Run from the repo root: python3 tools/titles/make_font.py
+Run from the repo root: python3 tools/titles/make_font.py [--bold]
+--bold thickens every stroke (about 1.4x) and writes assets/rosnoc-cal-bold.woff2.
 Needs Playwright with /usr/bin/google-chrome, potracer and fonttools.
 """
 import io, sys, asyncio, importlib.util
+from scipy import ndimage
+BOLD = '--bold' in sys.argv
 import numpy as np, potrace
 from PIL import Image
 from playwright.async_api import async_playwright
@@ -42,7 +45,11 @@ async def bitmaps():
             await pg.set_content(f'<style>html,body{{margin:0;background:#fff}}svg{{display:block}}</style>{s}')
             png = await pg.screenshot(clip={'x': 0, 'y': 0, 'width': w, 'height': h})
             g = np.array(Image.open(io.BytesIO(png)).convert('L'))
-            out[ch] = (w, g >= 128)  # potracer traces the False pixels
+            ink = g < 128
+            if BOLD:  # grow each stroke by 4.5 px a side at 1x (22 px -> about 31 px)
+                r = int(4.5 * K); yy, xx = np.ogrid[-r:r + 1, -r:r + 1]
+                ink = ndimage.binary_dilation(np.pad(ink, r), structure=xx * xx + yy * yy <= r * r)[r:-r, r:-r]
+            out[ch] = (w, ~ink)  # potracer traces the False pixels
         await b.close()
     return out
 
@@ -109,11 +116,11 @@ def main():
     fb.setupCFF('RosnocCal', {'FullName': 'Rosnoc Cal'}, cs, {})
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=800, descent=-200)
-    fb.setupNameTable({'familyName': 'Rosnoc Cal', 'styleName': 'Regular'})
+    fb.setupNameTable({'familyName': 'Rosnoc Cal', 'styleName': 'Bold' if BOLD else 'Regular'})
     fb.setupOS2(sTypoAscender=800, sTypoDescender=-200, usWinAscent=800, usWinDescent=200, sCapHeight=700)
     fb.setupPost()
     fb.font.flavor = 'woff2'
-    fb.save('assets/rosnoc-cal.woff2')
+    fb.save('assets/rosnoc-cal-bold.woff2' if BOLD else 'assets/rosnoc-cal.woff2')
     print('glyphs', len(order), 'missing in menu:', sorted(set('SPACESPRODUCTCATALOGLIBRARYMANUFACTURERS3DSTUDIORESOURCESSHOWROOMABOUT') - set(CHARS)))
 
 main()

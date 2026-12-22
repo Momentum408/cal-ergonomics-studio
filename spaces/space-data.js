@@ -272,7 +272,7 @@ const spaces = {
     drawerNote:'Confirm ESD provisions (worksurface, grounding points, seating), equipment loads and electrical requirements for the selected configuration with your Cal Ergonomics rep.',
     headline:'Protect what you can’t <em>see.</em>',
     blurb:'Workstations and seating that control static around sensitive electronics.',
-    image:'../assets/esd-room.webp?v=1', occupied:'../assets/esd-room-people.webp?v=1', occupiedVideo:'../assets/esd-room-people.mp4?v=1', width:1920, height:1072,
+    image:'../assets/esd-room.webp?v=1', occupied:'../assets/esd-room-people.webp?v=2', occupiedVideo:'../assets/esd-room-people.mp4?v=2', width:1920, height:1072,
     alt:'An electronics assembly lab with rows of grey ESD workbenches with black device rails and orange outlets, dual monitors on arms and overhead task lights, grey lab stools with chrome foot rings, a corner workstation and test cabinet by the windows, teal and grey felt ceiling baffles and felt wall panels.',
     film:{
       // Kling 4.5 first-frame-only fly-through (15 s take + 13 s continuation), camera-only.
