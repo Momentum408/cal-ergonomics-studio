@@ -66,6 +66,7 @@ export function importLeads(data, list, now = Date.now()) {
     const had = data.leads.find(x => x.key === l.key);
     if (!had) { data.leads.push({id: idOf(l.key), ...l, foundOn: today(now)}); out.added++; continue; }
     const before = JSON.stringify(had), sources = [...had.sources, ...l.sources.filter(s => !had.sources.some(x => x.url === s.url))];
+    if (!l.org && had.org && had.key.startsWith('permit:')) l.caution = had.caution; // the search has since found the tenant the permit leaves out
     // an older story adds its link; it never replaces what a newer one said
     if (l.signalDate >= had.signalDate) for (const [k, v] of Object.entries(l)) if (k === 'caution' || !(v === '' || v === null || Array.isArray(v) && !v.length)) had[k] = v;
     had.sources = sources;

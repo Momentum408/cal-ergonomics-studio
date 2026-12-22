@@ -24,6 +24,11 @@ test('finding a lead again refreshes it, keeps when it was found, and never lets
   importLeads(d, [raw({signalDate: '2026-11-01', sqft: 5, sources: [{url: 'https://news.test/c'}]})], NOW + WEEK);
   assert.deepEqual([l.sqft, l.signalDate, l.sources.length], [90000, '2026-12-20', 3]);
 });
+test('a tenant found later survives the next reading of the same permit', () => {
+  const permit = o => raw({org: '', key: 'permit:sf:1 test way', record: true, caution: 'The permit does not name the tenant.', ...o}), d = fresh([permit()]);
+  importLeads(d, [permit({org: 'Example Tenant', caution: '', sources: [{url: 'https://news.test/t'}]})], NOW); importLeads(d, [permit()], NOW + WEEK);
+  assert.deepEqual([d.leads.length, d.leads[0].org, d.leads[0].caution, d.leads[0].sources.length], [1, 'Example Tenant', '', 2]);
+});
 test('scores explain themselves, add up, and leave designers and dealers unscored', () => {
   const [a, b, c] = fresh([raw(), raw({org: 'Old Giant', sqft: 2000000, signalDate: '2025-06-01'}), raw({org: 'Studio', kind: 'designer'})]).leads;
   const s = score(a, NOW); assert.equal(s.total, s.parts.reduce((n, p) => n + p.points, 0)); assert.equal(s.band, 'Strong');
