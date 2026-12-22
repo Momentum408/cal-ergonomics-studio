@@ -272,6 +272,8 @@ root.addEventListener('click', event => {
 // Consider when, add to board, selection schedule) instead of leaving the page.
 root.addEventListener('click', event => {
   const link = event.target.closest('a.furniture[data-item]');
+  // The booth goes straight to its 3D model in the booth catalog.
+  if (link?.dataset.item === 'pod') return;
   if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !window.calOpenDrawer) return;
   if (!window.calSpaces?.corporate?.groups.some(group => group.id === link.dataset.item)) return;
   event.preventDefault();

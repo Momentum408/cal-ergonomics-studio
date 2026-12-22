@@ -40,3 +40,6 @@ Artur: "the first frame of the corporate page should fly in from above the tech 
 
 ## v7 "flow6": slower descent through the oak (2026-12-22)
 Artur: "connect the aerial fly in to the tech office more naturally through the tree". The v5 aerial dropped through the canopy in under a second (a blurred jump). New Kling 4.5 first+tail takes, 10 s 1080p: first = aerial frame 96 (`keys/aerial/air96.jpg`, phone `keys/aerial/pair96.jpg`), tail = the same ground frames as before (`t1a84.jpg`, `pt1103.jpg`). The camera sinks gently into the crown and leaves drift past for several seconds before it emerges under the canopy. Films keep aerial frames 0-95, then take frames 1-239. Desktop 1259 frames, phone 1058; beats +143 frames. HEVC parts office-part-z*.bin. office-4k.mp4 crf 30 (under 50 MB). 200 credits. Scripts and takes in project files corporate-review/film-v7/.
+
+## v8 "flow7": desktop lands on the path like phones (2026-12-22)
+Artur: "Use the same angle as mobile devices on desktop". New desktop Kling 4.5 take, 10 s: first `keys/aerial/air96.jpg`, tail `keys/aerial/t1a112.jpg` (t1a frame 112: the path facing the glass doors, past the trunks). Desktop film continues t1a from frame 112. 1237 frames; desktop beats -22 vs v7. HEVC parts office-part-q*.bin. 100 credits. Script and take in project files corporate-review/film-v8/.
