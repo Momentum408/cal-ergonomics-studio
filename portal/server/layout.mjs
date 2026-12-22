@@ -30,7 +30,7 @@ export function page({title, from = 'Cal Ergonomics', ctx, path = '', view = pat
   const spaces = ctx ? workspaces(ctx) : [], here = spaces.find(w => path === w.href || path.startsWith(w.href + '/'));
   return html`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} · ${from}</title><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff">
+<title>${title} · ${from}</title><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0f2225">
 <link rel="stylesheet" href="/portal/assets/portal.css"><script src="/portal/assets/gate.js"></script><script type="module" src="/portal/assets/portal.js"></script>${scripts.map(s => html`<script type="module" src="/portal/assets/${s}"></script>`)}</head>
 <body${ctx ? html` data-owner="${ctx.user.owner}" data-page="${view}"` : ''}><a class="skip" href="#main">Skip to content</a>
 <div class="testbar" role="region" aria-label="Test build">Local test build. Synthetic people and companies only.</div>
