@@ -15,11 +15,12 @@ export function workspaces(ctx) {
     ...ctx.staff.map(r => ({href: {rep: '/portal/team', executive: '/portal/executive', admin: '/portal/admin'}[r], name: 'Cal Ergonomics', label: ROLE[r]}))];
 }
 
-export function page({title, ctx, path = '', view = path, body, narrow, wide, notice, scripts = []}) {
+// `from` names whoever a printed page is from: browsers print the title and use it as the PDF's file name
+export function page({title, from = 'Cal Ergonomics', ctx, path = '', view = path, body, narrow, wide, notice, scripts = []}) {
   const spaces = ctx ? workspaces(ctx) : [], here = spaces.find(w => path === w.href || path.startsWith(w.href + '/'));
   return html`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} · Cal Ergonomics</title><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#19392d">
+<title>${title} · ${from}</title><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#19392d">
 <link rel="stylesheet" href="/portal/assets/portal.css"><script src="/portal/assets/gate.js"></script><script type="module" src="/portal/assets/portal.js"></script>${scripts.map(s => html`<script type="module" src="/portal/assets/${s}"></script>`)}</head>
 <body${ctx ? html` data-owner="${ctx.user.owner}" data-page="${view}"` : ''}><a class="skip" href="#main">Skip to content</a>
 <div class="testbar">Local test build. Synthetic people and companies only.</div>

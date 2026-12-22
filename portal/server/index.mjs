@@ -10,6 +10,7 @@ import {page, workspaces} from './layout.mjs';
 import {serveSite, typeOf} from './site.mjs';
 import * as v from './views.mjs';
 import {designRoutes} from './design.mjs';
+import {adminDealers, dealerRoutes} from './dealer.mjs';
 
 const siteRoot = fileURLToPath(new URL('../../', import.meta.url)), assets = fileURLToPath(new URL('../public/', import.meta.url));
 const cfg = loadConfig(), api = backend(cfg), jar = sessions(cfg), cat = catalogue(siteRoot);
@@ -311,6 +312,8 @@ const member = [
     const p = one(await api.get(ctx.token, `projects?id=eq.${m[1]}&select=*,project_items(*)&project_items.order=line_no`));
     return {json: {project: p.id, company: p.company_id, name: p.name, version: p.version, items: boardItems(p.project_items)}};
   }],
+  ['POST /portal/admin/dealer-rep', ({ctx, form}) => adminAction(ctx, 'set_dealer_rep', {p_company: uuidOf(form.company), p_user: form.user ? uuidOf(form.user) : null})],
+  ...dealerRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, origin: cfg.origin}),
   ...designRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, origin: cfg.origin}),
 ].map(([key, run]) => { const [method, path] = key.split(' '); return {method, re: new RegExp(`^${path}$`), run}; });
 
@@ -336,7 +339,8 @@ async function peopleAction(ctx, cid, fn, args) {
 async function adminPage(ctx, error) {
   needStaff(ctx, 'admin');
   const [people, apps, companies] = await Promise.all([api.rpc(ctx.token, 'admin_people'), api.get(ctx.token, 'trade_applications?status=eq.pending&select=id,company_id,kind,details,created_at&order=created_at'), api.get(ctx.token, 'companies?select=id,name,kind&order=name')]);
-  return {title: 'People and access', body: v.admin({ctx, people, apps, companies: new Map(companies.map(c => [c.id, c.name])), trade: companies.filter(c => c.kind !== 'client'), error})};
+  const byId = new Map(companies.map(c => [c.id, c.name])), trade = companies.filter(c => c.kind !== 'client');
+  return {title: 'People and access', body: v.admin({ctx, people, apps, companies: byId, trade, dealers: await adminDealers({api, token: ctx.token, people, trade, names: byId}), error})};
 }
 async function adminAction(ctx, fn, args) {
   needStaff(ctx, 'admin');

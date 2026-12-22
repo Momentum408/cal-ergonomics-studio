@@ -114,7 +114,7 @@ export function designRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, 
     [`GET ${C}/boards/(${UUID})`, ({ctx, m, url}) => boardPage(ctx, m[1], m[2], {saved: url.searchParams.get('saved')})],
     [`POST ${C}/boards/(${UUID})`, ({ctx, m, form}) => change(ctx, m, form)],
     [`POST ${C}/boards/(${UUID})/remove`, async ({ctx, m}) => { studio(ctx, m[1]); await get.board(ctx, m[1], m[2]); await api.rpc(ctx.token, 'archive_spec_board', {p_board: m[2]}); return go(`/portal/c/${m[1]}/boards`); }],
-    [`GET ${C}/boards/(${UUID})/present`, async ({ctx, m, url}) => { const company = studio(ctx, m[1]), [b, brand] = await Promise.all([get.board(ctx, m[1], m[2]), get.brand(ctx, m[1])]); return {title: b.name, wide: true, body: v.present({company, b, brand, cat, alternates: url.searchParams.get('alternates') !== 'no'})}; }],
+    [`GET ${C}/boards/(${UUID})/present`, async ({ctx, m, url}) => { const company = studio(ctx, m[1]), [b, brand] = await Promise.all([get.board(ctx, m[1], m[2]), get.brand(ctx, m[1])]); return {title: b.name, from: brand?.display_name || company.name, wide: true, body: v.present({company, b, brand, cat, alternates: url.searchParams.get('alternates') !== 'no'})}; }],
 
     [`GET ${C}/library`, ({ctx, m, url}) => libraryPage(ctx, m[1], {saved: {added: 'Added to your library.', saved: 'Saved.', removed: 'Removed from your library. Boards that use it keep their copy.'}[url.searchParams.get('done')]})],
     [`POST ${C}/library`, async ({ctx, m, form}) => {

@@ -27,10 +27,21 @@ node portal/test/journey.browser.mjs    # milestone 1 in real browsers; needs Pl
 node portal/test/privacy.browser.mjs    # whose work is shown: expiry, offline, other accounts, lost access, two tabs, back button
 
 node portal/test/designer.browser.mjs   # an approved design studio's whole workflow, with a rep answering
+node portal/test/dealer.browser.mjs     # a dealer, a rep and an admin: prices, quotes, revisions, customer copy and its PDF
 
 node portal/scripts/stack.mjs down      # stop, keep data
 node portal/scripts/stack.mjs reset     # delete this stack's data and start again
 ```
+
+To only look at the pages, no Docker, database or account is needed:
+
+```sh
+node portal/scripts/preview.mjs           # 31 pages from made-up data; open portal/.tmp/preview/index.html
+node portal/scripts/preview.mjs --shots   # also desktop and phone pictures and the two PDFs; needs Playwright
+```
+
+It uses the portal's own view and style code with `test/fixtures-preview.mjs`, writes plain files and serves nothing.
+It proves how pages look, not that anything is saved or protected.
 
 If a command says `Refused`, something already uses this project's name but isn't marked as this instance's own.
 The script will not remove it, and neither should a blanket Docker command: find out what it is and who made it first.
@@ -74,9 +85,21 @@ kept, out of reach, in case access is approved again.
 - **Present or print**: a branded client page with no price and no private note in it. The browser's own print dialog makes the PDF.
 - Prices attached by the browser are removed by the database before anything is stored here. Price lists are left out of the files.
 
+## The dealer's workspace
+
+Opens when an admin approves a company as Dealer, and closes at once if the admin ends that access.
+
+- **Authorized prices**: an admin assigns a rep to the dealer. The rep prepares a dated price schedule (typed, or pasted from a spreadsheet), and a different person, an admin, approves it. Only then can that one dealer see it. Approved prices are never edited: copy, change, approve again, or withdraw.
+- **Which price counts**: decided in the database for the business day in California. Project pricing for one quote comes before the company's, an exact configuration before "any configuration", and the newest schedule first. Nothing matching means "No authorized price". No price is guessed, and a price sent by a browser is ignored.
+- **Quotes**: from a saved project or from nothing, with room, quantity, selling price, a note for the customer and a private note per line. If an authorized price changes, the draft says so and can't be issued until it is saved again.
+- **Revisions**: issuing freezes the lines, authorized prices, selling prices and customer details. A database trigger refuses changes. Later price changes, withdrawals or ended access never alter them.
+- **Customer copy**: built only from `portal.customer_proposal()`, which never selects a cost, schedule, margin or private note. The preview, print and PDF are that one page, under the dealer's own brand.
+- **Working with Cal**: writing to the rep shares that quote. The rep sees products, quantities and authorized prices, and not the customer, selling prices or private notes. The rep can price just that quote.
+- No real rates are in this repository. The tests and the preview use made-up ones.
+
 ## Not built yet
 
-- Dealer tools (authorized prices, branded proposals). Dealers can be approved and use the shared project tools.
+- Dealers can't send a proposal from here or have it accepted online: they send the PDF. Quotes aren't turned into orders. There is no tax or freight calculation, no volume breaks and one currency.
 - Designers can't share a presentation by link: they send the PDF. Sample shipping isn't connected to a carrier. Manufacturer links open other sites and aren't rechecked here.
 - Appointments, documents, accepting a proposal online, email notifications, comparing versions.
 - Forecast, engagement and time saved: the executive page says they are not measured.
@@ -92,9 +115,10 @@ Signed-in people have `select` only, limited by row policies. Every change goes 
 | --- | --- | --- |
 | Architect / Designer (approved) | Also own spec boards, library, comparisons, sample and file requests | Everything on them; owners set the brand |
 | Client, designer, dealer | Own companies, boards, requests, sent proposals | Save boards, submit requests, message the rep; owners also invite and remove people |
-| Rep | Unassigned quote, sample and file requests and their own; never a studio's boards | Take a request, write notes, proposals and updates, close as won or lost |
+| Dealer (approved) | Also own authorized prices, quotes and margins | Quote, issue, message the rep; owners set the brand |
+| Rep | Unassigned quote, sample and file requests and their own; never a studio's boards. For assigned dealers: price schedules and shared quotes without the customer or selling prices | Take a request, write notes, proposals and updates, close as won or lost; prepare dealer prices |
 | Executive | All requests, stages, proposals and notes | Nothing: read-only |
-| Admin | People, staff roles, trade applications, audit history | Grant or revoke staff access (never their own), review trade applications, end trade access |
+| Admin | People, staff roles, trade applications, submitted dealer prices, audit history | Grant or revoke staff access (never their own), review trade applications, end trade access, assign dealer reps, approve dealer prices prepared by someone else |
 
 - Once someone has two-step sign-in, a password alone opens nothing. Staff roles only count after it, and can only be granted to someone who has already set it up.
 - Signing out, removal from a company and losing a role take effect immediately, before the token expires.
