@@ -33,9 +33,9 @@ test('a proposal closed without an answer is not shown as waiting for one', () =
   assert.match(page(answerable), /Waiting for your answer/); assert.match(page(answerable), /Review and answer/);
   assert.doesNotMatch(page({...answerable, status: 'closed'}), /Waiting for your answer|Review and answer/);
 });
-test('a project is not nagged about once it is with Cal, unless it changed since', () => {
+test('a project is not nagged about once it is with Cal, because the request follows it', () => {
   const p = homes.client.projects[1], one = version => client({projects: [{...p, version}]});
-  assert.ok(!one(3).some(t => /quote|model|changed/.test(t))); assert.ok(one(4).some(t => /Tell your rep what changed/.test(t)));
+  for (const v of [3, 4]) assert.ok(!one(v).some(t => /quote|model|changed/.test(t)));
 });
 test('a rep sees the queue and their own work, never a colleague’s', () => {
   const list = h.repNext(homes.rep), all = titles(list).join('\n');

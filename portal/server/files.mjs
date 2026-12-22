@@ -18,10 +18,10 @@ export const quoteCsv = ({q, r, cat}) => csv([['Quote', 'Revision', 'Line', 'Roo
   ...r.dealer_quote_lines.map((l, i) => { const sum = u => u == null ? '' : Math.round(u * 100) * l.qty / 100; return [q.number, r.revision, i + 1, l.room, l.qty, cat.product(l.product_id).maker, title(cat, l), l.spec, optionText(cat, l.product_id, l.cfg), l.unit_net == null ? '' : +l.unit_net, l.unit_sell == null ? '' : +l.unit_sell, sum(l.unit_net), sum(l.unit_sell), l.note]; })]);
 
 // The rep's order sheet for an approved proposal.
-export const orderCsv = ({r, p, d, cat, delivery}) => { const net = l => p.proposal_items.find(x => x.request_item_id === l.id)?.unit_net, t = totals(r.request_items, net);
+export const orderCsv = ({r, p, d, cat, delivery}) => { const net = l => p.proposal_items.find(x => x.request_item_id === l.id)?.unit_net, lines = r.request_items.filter(l => p.proposal_items.some(x => x.request_item_id === l.id)), t = totals(lines, net); // what was approved, even when the project changed later
   return csv([['Request', r.number], ['Company', r.company_name], ['Project', r.project_name], ['Approved by', d.decided_name], ['Approved', d.decided_at], ['PO number', d.po_number], ['Needed by', r.needed_by], ['Delivery', delivery], ['Deliver to', r.deliver_to], ['Proposal revision', p.revision], ['Total USD', t.sum], [],
     ['Line', 'Quantity', 'Manufacturer', 'Product', 'Configuration code', 'Options', 'Price each USD', 'Price USD', 'Client note', 'Proposal note'],
-    ...r.request_items.map(l => { const n = net(l); return [l.line_no, l.qty, cat.product(l.product_id).maker, title(cat, l), l.spec || 'To be confirmed', optionText(cat, l.product_id, l.cfg), n == null ? '' : +n, n == null ? '' : Math.round(n * 100) * l.qty / 100, l.note, p.proposal_items.find(x => x.request_item_id === l.id)?.note]; })]); };
+    ...lines.map(l => { const n = net(l); return [l.line_no, l.qty, cat.product(l.product_id).maker, title(cat, l), l.spec || 'To be confirmed', optionText(cat, l.product_id, l.cfg), n == null ? '' : +n, n == null ? '' : Math.round(n * 100) * l.qty / 100, l.note, p.proposal_items.find(x => x.request_item_id === l.id)?.note]; })]); };
 
 // SIF, the plain text format furniture ordering software exchanges: one KEY=value on each line, and a new PN starts a new
 // product. Dialects differ, so only the common keys are used. No list price (PL) is written, because none is verified here.

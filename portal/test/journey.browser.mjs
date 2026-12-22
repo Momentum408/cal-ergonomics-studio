@@ -149,6 +149,22 @@ try {
   assert.ok(await boss.locator('tr', {hasText: 'Northlight Clinic'}).count()); await boss.goto(at(`/portal/executive/r/${rid}`)); assert.equal(await boss.locator('main form').count(), 0, 'nothing to press'); await shot(boss, '14-executive-request');
   assert.equal((await boss.goto(at('/portal/admin'))).status(), 404); ok('the executive sees the opportunity, read-only, and has no admin access');
 
+  // ---------- a change saved after the request ----------
+  await phone.goto(at('/products/index.html')); await phone.waitForFunction(() => window.calBoard?.items.length === 3); await phone.evaluate(() => window.calBoard.open());
+  await phone.locator('.board-qty input').nth(0).fill('18'); await phone.locator('.board-qty input').nth(0).press('Tab'); await phone.click('[data-portal-save]');
+  await phone.waitForFunction(() => /Version 3 is in your account\. Request \d+ is updated for your rep\./.test(document.querySelector('[data-portal-save]').parentElement.textContent)); await shot(phone, '14b-phone-board-saved', false);
+  await repDesk.goto(at('/portal/team')); assert.match(await repDesk.locator('main').innerText(), /Send a new proposal for request \d+[\s\S]*12 to 18/); await shot(repDesk, '14c-rep-day');
+  await repDesk.goto(at(`/portal/team/r/${rid}`)); assert.match(await repDesk.locator('#changes').innerText(), /12 to 18[\s\S]*/); assert.equal(await repDesk.locator('[name^=net_]').nth(0).inputValue(), '905.5', 'the price carries over'); assert.match(await repDesk.locator('.proposal').innerText(), /\$13,656/, 'the sent proposal is as it was sent'); await shot(repDesk, '14d-rep-change');
+  await phone.goto(at(requestPath)); assert.match(await phone.locator('#changes').innerText(), /12 to 18/); assert.equal(await phone.locator('[value=approved]').count(), 0, 'no approving the old quantity'); await shot(phone, '14e-phone-change');
+  await laptop.goto(at(project)); assert.match(await laptop.locator('main aside').innerText(), /Your rep can see the change/); await shot(laptop, '14f-project-changed');
+  // the rep has the form open while the client saves again: the typed price is kept, nothing is saved for the wrong quantity
+  await repDesk.locator('[name^=net_]').nth(0).fill('899'); await phone.goto(at('/products/index.html')); await phone.waitForFunction(() => window.calBoard?.items.length === 3); await phone.evaluate(() => window.calBoard.open());
+  await phone.locator('.board-qty input').nth(0).fill('20'); await phone.locator('.board-qty input').nth(0).press('Tab'); await phone.click('[data-portal-save]'); await phone.waitForFunction(() => /Version 4/.test(document.querySelector('[data-portal-save]').parentElement.textContent));
+  await repDesk.click('text=Save draft'); await repDesk.waitForSelector('.error'); assert.match(await repDesk.locator('.error').innerText(), /changed this request while you were pricing/); assert.equal(await repDesk.locator('[name^=net_]').nth(0).inputValue(), '899');
+  await repDesk.click('text=Save draft'); await repDesk.click('text=Send proposal to client'); await repDesk.waitForSelector('text=Prepare a new revision');
+  await laptop.goto(at(requestPath)); assert.match(await laptop.locator('.proposal').first().innerText(), /\$20,770/); assert.equal(await laptop.locator('[action$="/answer"]').count() > 0, true);
+  ok('a new quantity reaches the rep at once, the sent proposal keeps its price, and a new revision covers the change');
+
   // ---------- recovery, switching, signing out ----------
   const lost = await device(); await lost.goto(at('/portal/recover')); const since = Date.now() - 1500; await lost.fill('[name=email]', ana.email); await lost.click('main .btn');
   const reset = await mailLink(ana.email, since); assert.match(reset.subject, /Reset/); await lost.goto(reset.link); await lost.click('main .btn'); await lost.waitForURL('**/portal/password');
