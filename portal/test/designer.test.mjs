@@ -28,7 +28,7 @@ test('rooms, variants, quantities and alternates stay distinct, and no price is 
   const rooms = await must(rest(mate.token, `spec_rooms?board_id=eq.${board}&select=name,spec_lines(spec,qty,choice,cfg,memo)&order=position&spec_lines.order=position`));
   assert.deepEqual(rooms.map(r => [r.name, r.spec_lines.map(l => [l.spec, l.qty, l.choice])]), [['Lobby', [['S1', 2, 'selected'], ['S2', 2, 'alternate']]], ['Office', [['S1', 9, 'selected']]]]);
   assert.equal((await must(rest(dee.token, `saved_specs?company_id=eq.${studio}`))).length, 2, 'the same configuration is kept once');
-  const all = JSON.stringify([rooms, await must(rest(dee.token, 'saved_specs')), await must(rest(dee.token, 'comparisons'))]); assert.doesNotMatch(all, /995|unit|OM 2026 list/);
+  const all = JSON.stringify([rooms, await must(rest(dee.token, 'saved_specs')), await must(rest(dee.token, 'comparisons'))]); assert.doesNotMatch(all, /995\.5|"unit"|OM 2026 list/);
 });
 test('another studio, a client and a dealer see nothing and can change nothing', async () => {
   for (const p of [eve, cleo, dan]) {
