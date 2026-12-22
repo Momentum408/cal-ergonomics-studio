@@ -39,6 +39,24 @@ node portal/scripts/stack.mjs down      # stop, keep data
 node portal/scripts/stack.mjs reset     # delete this stack's data and start again
 ```
 
+### Six test accounts
+
+`scripts/demo-seed.sql` fills a fresh test database so each role can be tried by hand. It also works on PostgreSQL without Docker:
+
+```sh
+psql -X -v ON_ERROR_STOP=1 -d <database> -f portal/scripts/demo-seed.sql
+```
+
+It checks these first, and changes nothing if one is missing:
+
+- PostgreSQL 15 or newer over a local socket or loopback, migrations 0001 to 0010 applied, and no companies yet. It runs once.
+- `client`, `designer`, `dealer`, `rep`, `executive` and `admin`, each `@cal-demo.test`, exist in `auth.users`: lowercase, confirmed, and not banned, deleted or anonymous. Every other account is also a `.test` address.
+- None of the six has a staff role other than its own. The seed gives the last three theirs.
+
+It must run as the owner of the `portal` tables, able to add and remove rows in `auth.sessions` (`id`, `user_id`, `aal`). `auth.jwt()` must read
+the `request.jwt.claims` setting, and `auth.mfa_factors` must exist. The sessions it adds are gone before it commits. It never changes
+accounts, passwords or two-step sign-in, so rep, executive and admin still need two-step sign-in to open their pages.
+
 To only look at the pages, no Docker, database or account is needed:
 
 ```sh
