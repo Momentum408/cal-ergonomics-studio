@@ -12,6 +12,14 @@ const {chromium} = createRequire(import.meta.url)('playwright');
 const shots = fileURLToPath(new URL('../.tmp/shots/designer/', import.meta.url)); mkdirSync(shots, {recursive: true});
 const run = randomBytes(3).toString('hex'), at = p => cfg.origin + p, browser = await chromium.launch(), problems = [];
 let step = 0; const ok = m => console.log(`✓ ${String(++step).padStart(2)} ${m}`);
+// every tool of the workspace is on screen at each width, says where you are, and opens by tap and by keyboard
+async function everyTool(page, home, labels) {
+  for (const width of [320, 390, 1280]) { await page.setViewportSize({width, height: 800}); await page.goto(at(home));
+    for (const [i, label] of labels.entries()) { const tab = page.locator('.tabs a').nth(i); assert.equal(await tab.innerText(), label);
+      const b = await tab.boundingBox(); assert.ok(b.x >= 0 && b.x + b.width <= width, `${label} is in view at ${width}`); if (width < 760) assert.ok(b.height >= 44, `${label} is big enough to tap`);
+      if (width === 390) await tab.click(); else { await page.locator('.who summary').focus(); for (let n = 0; n < 12 && !await tab.evaluate(e => e === document.activeElement); n++) await page.keyboard.press('Tab'); await page.keyboard.press('Enter'); }
+      await page.waitForFunction(l => document.readyState !== 'loading' && document.querySelector('.tabs [aria-current]')?.textContent === l, label); await fits(page, `${label} at ${width}`); } }
+}
 const make = async (who, name, company) => { const p = await createPerson({email: `${who}.${run}@${who}.test`, password: randomBytes(12).toString('hex'), name}); if (company) p.company = await must(rpc(p.token, 'create_company', {p_name: company})); return p; };
 async function device(size = {width: 1280, height: 900}) {
   const page = await (await browser.newContext({viewport: size, deviceScaleFactor: 2, reducedMotion: 'reduce'})).newPage(); page.setDefaultTimeout(8000);
@@ -64,8 +72,14 @@ try {
   ok('exact configurations go to the library from a board, a project and an unfinished product page, as separate variants');
 
   await desk.goto(at(c + '/compare')); const spec = await desk.locator('[name=a] optgroup').first().locator('option').evaluateAll(o => o.map(x => [x.value, x.textContent])); const om5 = spec.find(([, t]) => /OM5-AS/.test(t))[0], tr = spec.find(([, t]) => /TR-MB/.test(t))[0];
-  await desk.selectOption('[name=a]', om5); await desk.selectOption('[name=b]', tr); await desk.selectOption('[name=c]', 'product:werksy'); await desk.click('form[method=get] .btn'); await desk.waitForSelector('table.compare'); const table = await desk.innerText('table.compare'); assert.match(table, /Overall Width/); assert.match(table, /Not published/); assert.match(table, /Differs/); assert.match(table, /No Arms/, 'options are named, not coded'); assert.match(table, /Choose a model first/); await noPrice(desk, 'compare');
+  await desk.selectOption('[name=a]', om5); await desk.selectOption('[name=b]', tr); await desk.selectOption('[name=c]', 'product:werksy'); await desk.click('form[method=get] .btn'); await desk.waitForSelector('table.compare'); const table = await desk.innerText('table.compare'); assert.match(table, /Overall Width/); assert.match(table, /Not published/); assert.match(table, /Differs/); assert.match(table, /No Arms/, 'options are named, not coded'); assert.match(table, /Choose a model first/); assert.match(table, /No published data for this model/, 'a chosen model the maker has not published says so'); await noPrice(desk, 'compare');
   await desk.fill('[name=note]', 'OM5 for the break room.'); await desk.click('text=Save comparison'); await desk.waitForURL(/compare\/[0-9a-f-]{36}$/); await shot(desk, '05-compare'); await desk.goto(at(c + '/compare')); assert.equal(await desk.locator('.plain a').count(), 1);
+  // every Truly the real 3D configurator can make, as it writes them, finds its own published figures
+  const studioPage = await device(); await studioPage.goto(at('/catalogue/index.html')); const built = await studioPage.evaluate(() => { const c = chairCatalogue.find(x => x.slug === 'truly'), at = c.parts.findIndex(p => p.key === 'mechanism'); return c.parts[at].options.map((o, i) => { configuration(c).indices[at] = i; return boardCfg(c); }); });
+  assert.equal(built.length, 8); await must(rpc(dee.token, 'save_specs', {p_company: dee.company, p_items: built.map(cfg => ({id: 'truly', cfg}))}));
+  await desk.goto(at(c + '/compare')); const all = await desk.locator('[name=a] optgroup').first().locator('option').evaluateAll(o => o.map(x => [x.value, x.textContent])), pickOf = code => all.find(([, t]) => t.startsWith('Truly. ' + code + ' '))[0];
+  for (const codes of [['TY67b8', 'TY68b8', 'TY608', 'TY618'], ['TY628', 'TY64a8', 'TY64b8', 'TY668']]) { await desk.goto(at(`${c}/compare?` + codes.map((x, i) => `${'abcd'[i]}=${encodeURIComponent(pickOf(x))}`).join('&'))); const t = await desk.innerText('table.compare'); assert.match(t, /Overall Width[\s\S]*27″/); assert.doesNotMatch(t, /Choose a model first|No published data/); if (codes[0] === 'TY67b8') await shot(desk, '05-compare-truly'); }
+  await studioPage.close(); ok('all eight Truly models from the real configurator, TY67b8 and TY68b8 included, find their published figures'); await desk.goto(at(c + '/compare'));
   ok('three products compare side by side from published facts, gaps say so, and the comparison is kept');
 
   await desk.goto(at(c + '/files')); const rows = await desk.innerText('table'); assert.match(rows, /Published/); assert.match(rows, /Ask Cal/); assert.match(rows, /Glass/); await shot(desk, '06-files');
@@ -88,8 +102,9 @@ try {
   await desk.pdf({path: shots + 'presentation.pdf', preferCSSPageSize: true, printBackground: true}); assert.ok(statSync(shots + 'presentation.pdf').size > 20000);
   await desk.click('text=Leave alternates out'); assert.doesNotMatch(await desk.innerText('.sheet'), /TR-UB/); ok('the client presentation is branded, price-free, adds variants across rooms and prints to PDF');
 
-  await login(phone, dee); for (const [name, path] of [['boards', '/boards'], ['library', '/library'], ['compare', '/compare'], ['files', '/files'], ['file', '/files/om5-active'], ['requests', '/requests'], ['new', '/requests/new'], ['brand', '/brand']]) { await phone.goto(at(c + path)); await fits(phone, name); }
-  await phone.goto(boardURL); await fits(phone, 'board'); await shot(phone, '12-phone-board'); await phone.goto(boardURL.split('?')[0] + '/present'); await fits(phone, 'present'); await shot(phone, '13-phone-presentation'); ok('every designer page fits a phone with full-size controls');
+  await login(phone, dee); await everyTool(phone, c, ['Projects', 'Spec boards', 'Library', 'Compare', 'CAD and files', 'Samples and requests']); ok('all six designer tools are in view and open by tap and keyboard at 320, 390 and 1280');
+  for (const width of [320, 390]) { await phone.setViewportSize({width, height: 844}); for (const [name, path] of [['boards', '/boards'], ['library', '/library'], ['compare', '/compare'], ['files', '/files'], ['file', '/files/om5-active'], ['requests', '/requests'], ['new', '/requests/new'], ['brand', '/brand']]) { await phone.goto(at(c + path)); await fits(phone, name + width); }
+  await phone.goto(boardURL); await fits(phone, 'board' + width); await shot(phone, `12-phone-board-${width}`); await phone.goto(boardURL.split('?')[0] + '/present'); await fits(phone, 'present' + width); await shot(phone, `13-phone-presentation-${width}`); } ok('every designer page fits a phone with full-size controls');
 
   // the other company and a plain client get nothing, and ending access closes an open page
   const out = await device(); await login(out, cal); for (const p of [boardURL, sampleURL, at(c + '/library'), at(`/portal/c/${cal.company}/boards`), at(`/portal/c/${cal.company}/files`)]) assert.equal((await out.goto(p)).status(), 404, p);

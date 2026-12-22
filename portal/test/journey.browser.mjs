@@ -76,7 +76,7 @@ try {
   await laptop.waitForURL('**/portal/welcome');
   await laptop.fill('[name=name]', 'Ana North'); await laptop.fill('[name=company]', 'Northlight Clinic'); await laptop.click('main .form .btn');
   await laptop.waitForURL('**/portal/c/*'); const studio = new URL(laptop.url()).pathname;
-  assert.ok(await laptop.locator('[data-local-board]').isVisible()); assert.match(await laptop.locator('main').innerText(), /No saved projects yet/, 'nothing is saved without asking');
+  await laptop.locator('[data-local-board]').waitFor(); assert.match(await laptop.locator('main').innerText(), /No saved projects yet/, 'nothing is saved without asking');
   await early.goto(mail.link); await early.click('main .btn'); assert.match(await early.locator('.error').innerText(), /expired or was already used/);
   ok('sign-up needs the emailed link; opening it does not spend it, using it does');
 

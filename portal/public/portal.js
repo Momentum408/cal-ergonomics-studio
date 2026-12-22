@@ -90,7 +90,9 @@ if (open) {
   $('[data-replace-no]').addEventListener('click', () => dialog.close());
 }
 
-document.addEventListener('click', e => { if (e.target.closest('[data-print]')) print(); });
+document.addEventListener('click', e => { if (e.target.closest('[data-print]')) printPage(); });
+// a copy on paper or in a PDF can't be taken back, so access is confirmed first
+async function printPage() { const asked = Date.now(); await identify(); if (state.at >= asked && !aside && !leaving && state.status === 'account' && state.owner === owner && state.page) print(); }
 
 const box = $('[data-drafts]');
 if (box) known.then(() => {

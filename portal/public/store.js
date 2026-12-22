@@ -164,7 +164,7 @@ export async function identify() {
     if (gate.account) conceal('unknown'); else { state.status = 'unknown'; if (gate.mode === 'closed') cover(); else if (get(FOR)) gate.mode = 'wait'; announce(); }
     return gate.release();
   }
-  state.page = me.page !== false;
+  state.page = me.page !== false; state.mark = me.mark; state.at = Date.now();
   if (!me.signedIn) {
     remove(FOR);
     if (drawn()) { gate.mode = 'closed'; gate.account = null; return forget(); }
@@ -248,9 +248,19 @@ setInterval(() => {
   if (idle) conceal(); else if (Date.now() - checked > 45000) { checked = Date.now(); identify(); }
 }, 10000);
 
-export async function call(path, body) {
+// A private page also asks a small question every few seconds: has this person's access changed? The answer renews nothing
+// and doesn't count as use. Anything but the same mark, no answer included, asks the full question above at once.
+let asking = false;
+const watching = () => gate.account && !document.hidden && Date.now() - active <= IDLE;
+if (pageKey) setInterval(async () => {
+  if (asking || !watching()) return;
+  asking = true; const a = gate.account, mark = await call('/portal/api/mark?page=' + encodeURIComponent(pageKey), null, 4000).then(r => r.mark, () => null); asking = false;
+  if (watching() && gate.account === a && (mark === null || mark !== state.mark)) { checked = Date.now(); identify(); }
+}, 5000);
+
+export async function call(path, body, wait = 8000) {
   let res;
-  try { res = await fetch(path, body ? {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(body), signal: AbortSignal.timeout(15000)} : {cache: 'no-store', signal: AbortSignal.timeout(8000)}); }
+  try { res = await fetch(path, body ? {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(body), signal: AbortSignal.timeout(15000)} : {cache: 'no-store', signal: AbortSignal.timeout(wait)}); }
   catch { throw new Error('No connection. Your board is still in this browser.'); }
   const data = await res.json().catch(() => null);
   if (!res.ok || !data) throw Object.assign(new Error(data?.error || 'That did not work. Please try again.'), {status: res.status});

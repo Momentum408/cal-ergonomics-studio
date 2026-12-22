@@ -13,6 +13,14 @@ const {chromium} = createRequire(import.meta.url)('playwright');
 const shots = fileURLToPath(new URL('../.tmp/shots/dealer/', import.meta.url)); mkdirSync(shots, {recursive: true});
 const run = randomBytes(3).toString('hex'), at = p => cfg.origin + p, browser = await chromium.launch(), problems = [];
 let step = 0; const ok = m => console.log(`✓ ${String(++step).padStart(2)} ${m}`);
+// every tool of the workspace is on screen at each width, says where you are, and opens by tap and by keyboard
+async function everyTool(page, home, labels) {
+  for (const width of [320, 390, 1280]) { await page.setViewportSize({width, height: 800}); await page.goto(at(home));
+    for (const [i, label] of labels.entries()) { const tab = page.locator('.tabs a').nth(i); assert.equal(await tab.innerText(), label);
+      const b = await tab.boundingBox(); assert.ok(b.x >= 0 && b.x + b.width <= width, `${label} is in view at ${width}`); if (width < 760) assert.ok(b.height >= 44, `${label} is big enough to tap`);
+      if (width === 390) await tab.click(); else { await page.locator('.who summary').focus(); for (let n = 0; n < 12 && !await tab.evaluate(e => e === document.activeElement); n++) await page.keyboard.press('Tab'); await page.keyboard.press('Enter'); }
+      await page.waitForFunction(l => document.readyState !== 'loading' && document.querySelector('.tabs [aria-current]')?.textContent === l, label); await fits(page, `${label} at ${width}`); } }
+}
 const make = async (who, name, company) => { const p = await createPerson({email: `${who}.${run}@${who}.test`, password: randomBytes(12).toString('hex'), name}); if (company) p.company = await must(rpc(p.token, 'create_company', {p_name: company})); return p; };
 async function device(size = {width: 1280, height: 900}) {
   const page = await (await browser.newContext({viewport: size, deviceScaleFactor: 2, reducedMotion: 'reduce'})).newPage(); page.setDefaultTimeout(8000);
@@ -66,8 +74,9 @@ try {
   ok('a second revision and withdrawn prices leave the first revision and its total exactly as issued');
 
   await login(phone, dan); const again = await must(rpc(dan.token, 'save_dealer_quote', {p_company: dan.company, p_quote: null, p_project: null, p_doc: {name: 'Phone check', customer: 'X', lines: [{id: 'truly', qty: 2, cfg: truly('TR-UB', 'Upholstered back'), sell: 5, room: 'A long room name for the phone'}]}, p_expected_version: null, p_key: randomUUID()})); const small = at(`${c}/quotes/${again[0].quote_id}`);
-  for (const [name, url] of [['quotes', at(c + '/quotes')], ['prices', at(c + '/prices')], ['issued', quoteURL], ['draft', small], ['customer', quoteURL + '/r/1']]) { await phone.goto(url); await fits(phone, name); if (['draft', 'customer', 'prices'].includes(name)) await shot(phone, '12-phone-' + name); }
-  await rep.setViewportSize({width: 390, height: 844}); for (const url of ['/portal/team/dealers', `/portal/team/dealers/${dan.company}`, `/portal/team/prices/${priceId}`]) { await rep.goto(at(url)); await fits(rep, url); } await admin.setViewportSize({width: 390, height: 844}); await admin.goto(at('/portal/admin')); await fits(admin, 'admin'); ok('dealer, rep and admin pages fit a phone with full-size controls');
+  await everyTool(phone, c, ['Projects', 'Customer quotes', 'Authorized prices']); ok('all three dealer tools are in view and open by tap and keyboard at 320, 390 and 1280');
+  for (const width of [320, 390]) { await phone.setViewportSize({width, height: 844}); for (const [name, url] of [['quotes', at(c + '/quotes')], ['prices', at(c + '/prices')], ['issued', quoteURL], ['draft', small], ['customer', quoteURL + '/r/1']]) { await phone.goto(url); await fits(phone, name + width); if (name === 'prices') assert.ok(await phone.locator('.rates-table').evaluateAll(t => t.every(x => x.parentElement.scrollWidth <= x.parentElement.clientWidth)), 'prices show without scrolling sideways'); if (['draft', 'customer', 'prices'].includes(name)) await shot(phone, `12-phone-${name}-${width}`); } }
+  await everyTool(rep, '/portal/team', ['Requests', 'Samples and files', 'Dealers']); await rep.setViewportSize({width: 320, height: 844}); for (const url of ['/portal/team/dealers', `/portal/team/dealers/${dan.company}`, `/portal/team/prices/${priceId}`]) { await rep.goto(at(url)); await fits(rep, url); } await admin.setViewportSize({width: 390, height: 844}); await admin.goto(at('/portal/admin')); await fits(admin, 'admin'); ok('dealer, rep and admin pages fit a phone with full-size controls');
 
   const out = await device(); await login(out, max); for (const url of [quoteURL, quoteURL + '/r/1', at(c + '/prices'), at(`/portal/c/${max.company}/quotes/${quoteURL.split('/').pop()}`), at('/portal/team/dealers'), at('/portal/admin/prices/' + priceId)]) assert.ok([403, 404].includes((await out.goto(url)).status()), url);
   // access ends while the dealer has a quote, a price list and a customer copy open

@@ -94,3 +94,10 @@ table.compare{table-layout:fixed;min-width:calc(11rem + 14rem*var(--n,3))}.compa
 @media (max-width:760px){.money{grid-template-columns:1fr 1fr}.rates li{grid-template-columns:1fr 1fr}.rates p{grid-column:1/-1}}
 @media (max-width:620px){.spec-lines li>img,.spec-lines li>.noimg{grid-row:1/span 4}.spec-main>.money,.spec-main>.cols{grid-column:1/-1}.sheet-room.priced li{grid-template-columns:5rem minmax(0,1fr)}.sheet-price{grid-column:2;text-align:left}}
 @media print{.sheet-room.priced li{border-bottom:0}.sheet-room.priced li>div:nth-child(2){display:block;flex:1}.sheet-room.priced li>div:nth-child(2)>*+*{margin-top:1mm}.sheet-price{flex:none;width:44mm}.sheet-total{break-inside:avoid}.draft-mark{print-color-adjust:exact}}
+/* phones: every tool of the workspace in view, the current one filled in, and nothing to swipe for */
+.who-place{display:flex;align-items:baseline}.who-place b{overflow:hidden;text-overflow:ellipsis}.who-place span{flex:none}
+@media (max-width:760px){.tabs{overflow:visible;border:0;margin-top:0}.tabs ul{flex-wrap:wrap;gap:.45rem}.tabs a{display:flex;align-items:center;min-height:2.75rem;padding:.4rem .95rem;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink)}.tabs [aria-current]{background:var(--ink);border-color:var(--ink);color:var(--paper)}.tabs [aria-current]:hover{color:var(--paper)}}
+@media (max-width:620px){.who-place span{display:none}.top{flex-wrap:nowrap}.top .brand{flex:none}.who{min-width:0}.who summary{max-width:none}.rates-table th{white-space:normal}.rates-table th,.rates-table td{padding-inline:0}.rates-table th:first-child,.rates-table td:first-child{padding-right:.8rem}}
+.who-place::after{margin-left:.45rem;flex:none}
+.sheet-room,.sheet-room li>div,.sheet-schedule{grid-template-columns:minmax(0,1fr)}.sheet-room li>div,.sheet-room dd{min-width:0;overflow-wrap:break-word}
+@media screen and (max-width:420px){.sheet{padding:1.1rem}.sheet-room li,.sheet-room.priced li{grid-template-columns:4.6rem minmax(0,1fr);gap:.9rem}.sheet-room dl div{flex-wrap:wrap;gap:0 .6rem}.sheet-room dt{min-width:0}.sheet-room dt::after{content:":"}}

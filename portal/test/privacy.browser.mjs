@@ -122,7 +122,7 @@ const scenarios = {
   },
   async 'a spec sheet typed while signed in is not shown to the next visitor, and returns to its owner'() {
     const {context, page} = await openAndEdit(); await page.goto(at('/spaces/spec.html?space=healthcare')); await settled(page, 'My projects').catch(() => {});
-    await page.waitForFunction(() => localStorage.getItem('cal-portal-for')); const field = page.locator('#spec-project input').first(); await field.fill('Orchid clinic');
+    await page.waitForFunction(() => localStorage.getItem('cal-portal-for')); const field = page.locator('#spec-project input').first(); await field.fill('Orchid clinic'); await page.waitForTimeout(200); // the encrypted copy is written just after typing
     await context.clearCookies(); await page.reload(); await page.waitForFunction(() => !localStorage.getItem('cal-portal-for')); await page.waitForTimeout(500); assert.equal(await page.locator('#spec-project input').first().inputValue(), '');
     await login(page, ana); await page.goto(at('/spaces/spec.html?space=healthcare')); await page.waitForFunction(() => document.querySelector('#spec-project input').value === 'Orchid clinic');
   },
@@ -199,9 +199,31 @@ const scenarios = {
     await page.reload(); await page.waitForFunction(() => !document.querySelector('script[type="text/cal-held"]')); assert.match(await page.evaluate(() => sessionStorage.getItem('cal-chair-v1-truly')), /44/);
     await context.clearCookies(); await page.reload(); await settled(page, 'Sign in'); assert.equal(await page.evaluate(() => sessionStorage.getItem('cal-chair-v1-truly')), null);
   },
+  // Nothing here tells the page: no event, no other tab, no reload. Access just ends on the server while the page is open.
+  async 'access ended only on the server: open trade pages, proposals and team pages clear within seconds'() {
+    const people = await Promise.all(['dot', 'des', 'rob'].map(n => person(n, n + ' Orchid Co'))), [dot, des] = people, rob = await enrolMfa(people[2]);
+    sql(`update portal.companies set kind = 'dealer' where id = '${dot.company}'; update portal.companies set kind = 'design' where id = '${des.company}'; insert into portal.staff_roles (user_id, role) values ('${rob.id}', 'rep'); insert into portal.dealer_accounts values ('${dot.company}', '${rob.id}')`);
+    const line = {id: 'truly', qty: 2, room: 'Orchid room', sell: 5, cfg: {spec: SPEC, title: 'Truly orchid', opts: []}}, doc = {name: 'Orchid quote', customer: 'Orchid customer', lines: [line]};
+    const [q] = await must(rpc(dot.token, 'save_dealer_quote', {p_company: dot.company, p_quote: null, p_project: null, p_doc: doc, p_expected_version: null, p_key: randomUUID()}));
+    const [b] = await must(rpc(des.token, 'save_spec_board', {p_company: des.company, p_board: null, p_project: null, p_doc: {name: 'Orchid board', client: 'Orchid client', intro: '', rooms: [{name: 'Orchid room', lines: [{...line, ref: '', memo: '', choice: 'selected'}]}]}, p_expected_version: null, p_key: randomUUID()}));
+    const D = `/portal/c/${dot.company}`, S = `/portal/c/${des.company}`;
+    const enter = async (p, path) => { const {page} = await profile(); await page.goto(at('/portal/login')); await page.fill('[name=email]', p.email); await page.fill('[name=password]', p.password); await page.click('main .btn'); if (p.secret) { await page.waitForURL('**/portal/mfa*'); await page.fill('[name=code]', totp(p.secret)); await page.click('main .btn'); } await page.waitForURL(u => !/\/(login|mfa)/.test(u.pathname));
+      const calls = {full: 0, light: 0, cookies: 0}; page.on('response', async r => { const u = r.url(); if (u.includes('/portal/api/me')) calls.full++; if (u.includes('/portal/api/mark')) { calls.light++; if ((await r.allHeaders())['set-cookie']) calls.cookies++; } }); await page.addInitScript(() => { window.print = () => { window.printed = (window.printed || 0) + 1; }; });
+      await page.goto(at(path)); await page.waitForFunction(() => localStorage.getItem('cal-portal-for')); assert.match((await page.locator('main').innerHTML()).toLowerCase(), /orchid/, path); return {page, calls, path}; };
+    const gone = async ({page, path}, from, text = 'You no longer have access') => { await page.waitForSelector('text=' + text, {timeout: 9000}).catch(() => assert.fail(path + ' stayed open')); const ms = Date.now() - from; assert.ok(!/orchid/i.test(await page.locator('body').innerHTML()), path); return ms; };
+    const [quote, copy, copy2, present, team, own] = await Promise.all([[dot, `${D}/quotes/${q.quote_id}`], [dot, `${D}/quotes/${q.quote_id}/r/1`], [dot, `${D}/quotes/${q.quote_id}/r/1`], [des, `${S}/boards/${b.board_id}/present`], [rob, `/portal/team/dealers/${dot.company}`], [dot, D + '/quotes']].map(a => enter(...a)));
+    await copy.page.click('[data-print]'); await copy.page.waitForFunction(() => window.printed === 1); // allowed while access lasts
+    const before = quote.calls.full; await quote.page.waitForTimeout(11000); assert.ok(quote.calls.light >= 2); assert.equal(quote.calls.full, before, 'the page is not built again to check'); assert.equal(quote.calls.cookies, 0, 'the check never renews the session');
+    let from = Date.now(); sql(`update portal.dealer_accounts set rep_id = null where company_id = '${dot.company}'`); const times = [await gone(team, from)];
+    from = Date.now(); sql(`update portal.companies set kind = 'client' where id in ('${dot.company}', '${des.company}')`);
+    await copy2.page.click('[data-print]').catch(() => {}); await gone(copy2, from); assert.equal(await copy2.page.evaluate(() => window.printed || 0), 0, 'nothing is printed after access ended');
+    times.push(...await Promise.all([quote, copy, present, own].map(p => gone(p, from)))); assert.equal((await quote.page.request.get(at(copy.path)).catch(() => null))?.status() ?? 404, 404);
+    sql(`update portal.companies set kind = 'dealer' where id = '${dot.company}'`); const last = await enter(dot, copy.path); from = Date.now(); endSessions(dot); await last.page.waitForURL('**/portal/login*', {timeout: 9000}); times.push(Date.now() - from); assert.ok(!/orchid/i.test(await last.page.locator('main').innerHTML()));
+    console.log(`  cleared after ${times.map(t => (t / 1000).toFixed(1) + ' s').join(', ')}`);
+  },
   async 'timing: an unattended page hides after five minutes and a used one is checked every minute'() {
     const {context, page} = await openAndEdit(); const tab = await context.newPage(); await tab.clock.install(); await tab.goto(at(`/portal/c/${ana.company}/p/${saved.project_id}`)); await tab.waitForSelector('[data-open-project]'); await tab.waitForFunction(() => localStorage.getItem('cal-portal-for'));
-    let checks = 0; tab.on('request', r => { if (r.url().includes('/portal/api/me')) checks++; }); await tab.clock.runFor(61000); assert.ok(checks >= 1, 'checked within a minute');
+    let checks = 0; tab.on('request', r => { if (/\/portal\/api\/(me|mark)/.test(r.url())) checks++; }); await tab.clock.runFor(61000); assert.ok(checks >= 1, 'checked within a minute');
     await tab.clock.runFor(300000); await tab.waitForSelector('.away'); assert.ok(!(await tab.content()).toLowerCase().includes(SECRET)); const quiet = checks; await tab.clock.runFor(300000); assert.equal(checks, quiet, 'an unattended page stops asking');
     await tab.mouse.click(5, 5); await tab.waitForSelector('[data-open-project]'); await page.close();
   },

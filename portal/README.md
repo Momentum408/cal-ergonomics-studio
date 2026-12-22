@@ -37,7 +37,7 @@ To only look at the pages, no Docker, database or account is needed:
 
 ```sh
 node portal/scripts/preview.mjs           # 31 pages from made-up data; open portal/.tmp/preview/index.html
-node portal/scripts/preview.mjs --shots   # also desktop and phone pictures and the two PDFs; needs Playwright
+node portal/scripts/preview.mjs --shots   # also pictures at 1280, 390 and 320 wide, a fit check and two PDFs; needs Playwright
 ```
 
 It uses the portal's own view and style code with `test/fixtures-preview.mjs`, writes plain files and serves nothing.
@@ -63,13 +63,15 @@ The script will not remove it, and neither should a blanket Docker command: find
 | Tab hidden, page left, or gone offline | At once: everything is taken out of the document | At once: covered, and not printable or focusable |
 | Five minutes without use | Same | Same |
 | Signed out, or another account, in another tab | At once, then on to sign-in or the other workspace | At once, then the page loads again from nothing |
-| Session, membership, role or assignment ended on the server | On the next check: when the tab is shown again, or within about a minute while in use | Session: same. Memberships don't affect it |
+| Session, membership, role or assignment ended on the server | Within about 5 seconds while the page is in view, and at once when the tab is shown again | Session: same. Memberships don't affect it |
 | Back or forward button | Emptied when left, loaded again from the server | Covered until confirmed |
 
 The same person with the same access gets the page back as it was, half-typed answers included. Actions never depend on
 these checks: the server and database decide each one again, and a form left open by one account is refused under another (409).
 
-- Known limits. A visible tab in use can show a page for up to about a minute after access ended on the server. Under the cover of a public page the text is still in that tab's memory until identity is settled. A public page waits up to four seconds for an identity answer, then starts without the account's work; an unfinished spec started in that state is not kept. A shared link can carry a configuration in its address, and that stays in the browser's history. Work locked for someone stays in the browser, encrypted, until they sign out there. Work that revision 3 left readable is locked on the first page load that reaches the server.
+- How the 5 seconds work: the page asks `/portal/api/mark` for one hash of the person's live session, memberships, trade approval, roles and assignments. That is one small indexed query. It doesn't build the page, renew the session or count as use, and it stops when the tab is hidden or unused for five minutes. Only a changed answer triggers the full check.
+- **Print or save as PDF** confirms access first and does nothing if it has ended. The browser's own print command can't wait for an answer, so it follows the 5 seconds. A PDF or printout already made can't be taken back.
+- Known limits. A private page in view can stay for about 5 seconds after access ended on the server, or up to about 12 if the server stops answering without refusing. A public page only checks the session, every 45 to 55 seconds. A withdrawn price or a changed quote is newer data rather than lost access, so an open page shows it when it is loaded again. Under the cover of a public page the text is still in that tab's memory until identity is settled. A public page waits up to four seconds for an identity answer, then starts without the account's work; an unfinished spec started in that state is not kept. A shared link can carry a configuration in its address, and that stays in the browser's history. Work locked for someone stays in the browser, encrypted, until they sign out there. Work that revision 3 left readable is locked on the first page load that reaches the server.
 - Prices on a board come from the visitor's browser. They are labelled as unverified estimates everywhere and are never copied into a proposal or counted in the executive's proposal totals.
 
 ## The designer's workspace
@@ -79,7 +81,7 @@ kept, out of reach, in case access is approved again.
 
 - **Spec boards**: rooms in order, with a reference, quantity, role (selected or alternate), a note for the client and a private note on each line. A board can start from a saved project. A stale copy never overwrites a colleague's.
 - **Library**: exact configurations. Two configurations of one product are two variants. They come from boards, projects, or an unfinished configuration on a product page, which is checked against the published models and options first.
-- **Compare**: two to four products from the public catalogue's published facts, with gaps named.
+- **Compare**: two to four products from the public catalogue's published facts. It says which gap it is: no model chosen, a chosen model the maker hasn't published, or no published figure. Models match by the maker's exact code only. A renamed one ("TY67b8 (formerly TY678)") is found by its current code, and a code that two models share matches neither.
 - **CAD and files**: the links each manufacturer publishes, read from this site's own product pages. Of 95 products, 22 have published CAD and 7 have Revit. Files cover the product family unless their name says otherwise. Anything missing becomes a request that a rep answers, including "it doesn't exist".
 - **Samples**: requested per product, answered by a rep, with status and history on both sides.
 - **Present or print**: a branded client page with no price and no private note in it. The browser's own print dialog makes the PDF.

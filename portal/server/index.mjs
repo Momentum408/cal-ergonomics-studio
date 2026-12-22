@@ -351,6 +351,7 @@ async function adminAction(ctx, fn, args) {
 // An open page asks whether it may stay on screen. The answer comes from building that page again with today's rights,
 // so it follows every rule the page itself follows: membership, role, assignment, and the database's own row rules.
 const find = (method, path) => { for (const r of member) { const m = r.method === method && path.match(r.re); if (m) return {...r, m}; } };
+const markOf = (session, view) => api.rpc(session.at, 'access_mark', {p_record: view.startsWith('/portal/team/') && view.match(new RegExp(UUID))?.[0] || null});
 async function mayView(ctx, session, view) {
   let url; try { url = new URL(view, cfg.origin); } catch { return false; }
   const route = url.origin === cfg.origin && !url.pathname.startsWith('/portal/api/') && find('GET', url.pathname);
@@ -372,13 +373,20 @@ async function portal(req, url, reply) {
   if (!['GET', 'POST'].includes(req.method)) throw new HttpError(405, 'Not supported.');
   // every change must come from a page on this exact origin
   if (req.method === 'POST' && (req.headers.origin !== cfg.origin || !['same-origin', undefined].includes(req.headers['sec-fetch-site']))) throw new HttpError(403, 'This request did not come from the Cal Ergonomics portal.');
+  // Asked every few seconds by an open private page. It never renews the session, sets a cookie or builds the page.
+  if (key === 'GET /portal/api/mark') {
+    const s = jar.read(req), c = s && claims(s.at);
+    if (!s || s.mfa && c.aal !== 'aal2') return {json: {mark: null}};
+    try { return {json: {mark: await markOf(s, url.searchParams.get('page') || '')}}; } catch (e) { if (e.status !== 401) throw e; return {json: {mark: null}}; }
+  }
   const session = await current(req, reply);
   if (key === 'GET /portal/api/me') {
     if (!session || session.mfa && session.aal !== 'aal2') return {json: {signedIn: false}};
     if (!hinted(req)) reply.cookie ||= jar.hint;
     try {
-      const ctx = await context(session), view = url.searchParams.get('page');
-      return {json: {signedIn: true, owner: ctx.user.owner, key: boardKey(ctx.user.id), name: ctx.user.name, ...(view && {page: await mayView(ctx, session, view)})}};
+      const view = url.searchParams.get('page'), mark = view && await markOf(session, view); // first, so a change during the checks below still shows
+      const ctx = await context(session);
+      return {json: {signedIn: true, ...(view && {mark}), owner: ctx.user.owner, key: boardKey(ctx.user.id), name: ctx.user.name, ...(view && {page: await mayView(ctx, session, view)})}};
     }
     catch (e) { if (e.status !== 401) throw e; reply.cookie = jar.clear(); return {json: {signedIn: false}}; }
   }

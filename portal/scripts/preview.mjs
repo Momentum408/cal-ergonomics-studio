@@ -1,7 +1,7 @@
 // Draws the portal's pages from made-up data, with the same view and style code the portal uses. No Docker, database,
 // account or server: it writes plain files to portal/.tmp/preview. Open index.html there, or add pictures of each page:
 //   node portal/scripts/preview.mjs                 pages only
-//   node portal/scripts/preview.mjs --shots         also desktop, phone and print pictures (needs Playwright)
+//   node portal/scripts/preview.mjs --shots         also desktop, phone (390 and 320 wide) and print pictures (needs Playwright)
 // It shows how pages look. Signing in, saving, permissions and privacy only exist in the running portal and its tests.
 import {mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
@@ -65,13 +65,15 @@ console.log(`${pages.length} pages: ${out}index.html`);
 if (process.argv.includes('--shots')) {
   const {chromium} = createRequire(import.meta.url)('playwright'), browser = await chromium.launch(), wide = []; mkdirSync(out + 'shots');
   const only = process.argv.find(a => a.startsWith('--only='))?.slice(7);
-  await Promise.all([['desktop', {width: 1280, height: 900}], ['phone', {width: 390, height: 844}]].map(async ([name, viewport]) => {
+  await Promise.all([['desktop', {width: 1280, height: 900}], ['phone', {width: 390, height: 844}], ['small', {width: 320, height: 640}]].map(async ([name, viewport]) => {
     const tab = await (await browser.newContext({viewport, deviceScaleFactor: 2, reducedMotion: 'reduce'})).newPage();
     tab.on('requestfailed', r => wide.push(`${r.url()} is missing`)); tab.on('request', r => { if (!r.url().startsWith('file:')) wide.push(`${r.url()} leaves this computer`); });
     for (const [file] of pages) {
       if (only && !file.includes(only)) continue;
       await tab.goto(pathToFileURL(out + file + '.html').href); await tab.addStyleTag({content: '.savebar{position:static!important}'}); // a bar that follows the scroll would cover a full-length picture
-      const over = await tab.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (over > 0) wide.push(`${file} is ${over}px too wide on ${name}`);
+      // nothing may leave the screen sideways or be cut off, except inside a table that scrolls and says so
+      const bad = await tab.evaluate(() => [...document.querySelectorAll('body *')].filter(e => e.checkVisibility() && !e.closest('.scroll, .vh, .skip, .strip')).flatMap(e => { const r = e.getBoundingClientRect(), cut = e.scrollWidth > e.clientWidth + 1 && !['visible', 'clip'].includes(getComputedStyle(e).overflowX) && !e.matches('input, select, textarea, .who-place b'); return r.right > innerWidth + .5 || r.left < -.5 || cut ? [`${e.tagName.toLowerCase()} ${e.textContent.trim().slice(0, 40)}`] : []; }).slice(0, 3));
+      if (bad.length) wide.push(`${file} doesn't fit on ${name}: ${bad.join('; ')}`);
       await tab.screenshot({path: `${out}shots/${file}-${name}.png`, fullPage: true});
       if (name === 'desktop' && /presentation|customer-copy/.test(file)) await tab.pdf({path: `${out}shots/${file}.pdf`, preferCSSPageSize: true, printBackground: true});
     }

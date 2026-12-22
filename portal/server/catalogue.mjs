@@ -27,11 +27,12 @@ export function catalogue(siteRoot) {
       return {id, page: f ? `/products/${id}/index.html` : null, category: f?.cat || p?.kind || '', need: f?.need || p?.use || '', choose: f?.choose || p?.when || '', tradeoff: f?.tradeoff || '', summary: f?.summary || p?.text || '', certs: f?.certs || [],
         modelNames: f?.modelNames || [], models: spec?.models || [], source: f?.source || p?.url || '', files, cad: has('CAD'), revit: has('Revit')};
     }),
-    // the published facts for one model, when the maker publishes them per model
+    // The published facts for the model a configuration names, or null. Only the maker's own code counts, as the product
+    // pages and the 3D configurator write it: nothing is matched by likeness, and a code two models share matches neither.
     model(id, cfg) {
-      const code = cfg?.opts?.find(([k]) => k === 'Model')?.[1] || cfg?.spec?.split(' · ')[0] || '';
-      const {models} = this.details(id);
-      return models.find(m => m.code === code) || models.find(m => cfg?.title?.endsWith(' ' + m.code)) || null;
+      const {models} = this.details(id), named = [cfg?.opts?.find(([k]) => k === 'Model')?.[1], cfg?.spec?.split(' · ')[0]];
+      const only = test => { const found = models.filter(test); return found.length === 1 ? found[0] : null; };
+      return only(m => named.includes(m.code) || named.includes(current(m.code))) || only(m => [m.code, current(m.code)].some(code => cfg?.title?.endsWith(' ' + code)));
     },
     // chosen options in words: product pages store short codes, and the published list knows their names
     options(id, cfg) {
@@ -42,6 +43,8 @@ export function catalogue(siteRoot) {
   };
 }
 
+// a renamed model is published as "TY67b8 (formerly TY678)", and its current code is the part before the bracket
+const current = code => code.replace(/ \(formerly [^()]+\)$/, '');
 const read = path => { try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return null; } };
 const remember = fn => { const kept = new Map(); return id => { if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) return fn(''); if (!kept.has(id)) kept.set(id, fn(id)); return kept.get(id); }; };
 const plain = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
