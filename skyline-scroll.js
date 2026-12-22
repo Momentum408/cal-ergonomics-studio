@@ -17,20 +17,20 @@
   // Phones in portrait get their own 9:16 cut of the film with a shorter timeline.
   const phoneFilm = {
     fps: 24,
-    duration: 915 / 24,
+    duration: 1058 / 24,
     titleEnd: 0,
     frames: [
       { time: 0, start: 0, key: 'entrance', title: officeFilm.frames[0].title, alt: officeFilm.frames[0].alt },
-      { time: 467 / 24, start: 403 / 24, key: 'chair', title: officeFilm.frames[1].title, alt: officeFilm.frames[1].alt },
-      { time: 677 / 24, start: 653 / 24, key: 'desk', title: officeFilm.frames[2].title, alt: officeFilm.frames[2].alt },
-      { time: 822 / 24, start: 757 / 24, key: 'office', title: officeFilm.frames[3].title, alt: officeFilm.frames[3].alt },
-      { time: 914 / 24, start: 879 / 24, key: 'logo', title: officeFilm.frames[4].title, alt: officeFilm.frames[4].alt }
+      { time: 610 / 24, start: 546 / 24, key: 'chair', title: officeFilm.frames[1].title, alt: officeFilm.frames[1].alt },
+      { time: 820 / 24, start: 796 / 24, key: 'desk', title: officeFilm.frames[2].title, alt: officeFilm.frames[2].alt },
+      { time: 965 / 24, start: 900 / 24, key: 'office', title: officeFilm.frames[3].title, alt: officeFilm.frames[3].alt },
+      { time: 1057 / 24, start: 1022 / 24, key: 'logo', title: officeFilm.frames[4].title, alt: officeFilm.frames[4].alt }
     ],
     sourceTime(frame) { return frame / this.fps; },
     indexAt: officeFilm.indexAt,
     stillEntranceAlt: officeFilm.frames[0].alt
   };
-  const phoneMP4 = new URL('office-mobile.mp4?v=flow5', officeFilm.base).href;
+  const phoneMP4 = new URL('office-mobile.mp4?v=flow6', officeFilm.base).href;
   const film = () => officeFilm.portrait.matches ? phoneFilm : officeFilm;
   const fps = officeFilm.fps;
   const lastFrame = () => Math.round(film().duration * fps) - 1;

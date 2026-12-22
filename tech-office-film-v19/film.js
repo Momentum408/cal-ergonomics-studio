@@ -1,13 +1,13 @@
 const officeFilm = {
   base: new URL('.', document.currentScript.src),
   fps: 24,
-  duration: 1116 / 24,
+  duration: 1259 / 24,
   frames: [
-    { time: 0 / 24, start: 0 / 24, key: "entrance", title: "Arrival", alt: "A drone flies in over the timber-and-glass office, past the Cal Ergonomics truck parked out front, down through a wide oak and through the glass doors into the sunlit atrium." },
-    { time: 453 / 24, start: 298 / 24, key: "chair", title: "Truly task chair", alt: "A woman in a burgundy jacket walks around a teal OM Seating Truly task chair and sits down." },
-    { time: 753 / 24, start: 670 / 24, key: "desk", title: "At the workstation", alt: "She rolls the Truly chair up to her desk and works at a monitor beside a potted plant." },
-    { time: 953 / 24, start: 813 / 24, key: "office", title: "The corporate office", alt: "The camera rises over her shoulder and glides through a bright open office with rows of white workstations, teal task chairs, people at work and tall windows onto trees." },
-    { time: 1115 / 24, start: 1053 / 24, key: "logo", title: "Cal Ergonomics", alt: "The Cal Ergonomics logo fades in over the open office." }
+    { time: 0 / 24, start: 0 / 24, key: "entrance", title: "Arrival", alt: "A drone flies in over the timber-and-glass office, past the Cal Ergonomics truck parked out front, slowly down through the leaves of a wide oak and through the glass doors into the sunlit atrium." },
+    { time: 596 / 24, start: 441 / 24, key: "chair", title: "Truly task chair", alt: "A woman in a burgundy jacket walks around a teal OM Seating Truly task chair and sits down." },
+    { time: 896 / 24, start: 813 / 24, key: "desk", title: "At the workstation", alt: "She rolls the Truly chair up to her desk and works at a monitor beside a potted plant." },
+    { time: 1096 / 24, start: 956 / 24, key: "office", title: "The corporate office", alt: "The camera rises over her shoulder and glides through a bright open office with rows of white workstations, teal task chairs, people at work and tall windows onto trees." },
+    { time: 1258 / 24, start: 1196 / 24, key: "logo", title: "Cal Ergonomics", alt: "The Cal Ergonomics logo fades in over the open office." }
   ],
   sourceTime(frame) { return frame / this.fps; },
   stillEntranceAlt: 'Aerial view of the timber-and-glass office among oaks, with the Cal Ergonomics truck parked on the driveway.',
@@ -21,10 +21,10 @@ const officeFilm = {
     return new URL(key + (this.portrait.matches ? '-phone.webp?v=flow4' : '.webp?v=flow4'), this.base).href;
   },
   get mp4() {
-    return new URL(this.portrait.matches ? 'office-phone.mp4?v=flow4' : 'office-4k.mp4?v=flow4', this.base).href;
+    return new URL(this.portrait.matches ? 'office-phone.mp4?v=flow6' : 'office-4k.mp4?v=flow6', this.base).href;
   },
   attach(video, onFailure, {widescreen = false, phone = null} = {}) {
-    const wideMP4 = new URL('office-4k.mp4?v=flow4', this.base).href;
+    const wideMP4 = new URL('office-4k.mp4?v=flow6', this.base).href;
     let generation = 0, timeout, resumeAt = null, resumePlaying = false;
     let fallback = false;
     function recover() {
