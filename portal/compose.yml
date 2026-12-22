@@ -3,8 +3,14 @@
 # Start it with `node portal/scripts/stack.mjs up`, which writes portal/.env.local first.
 name: cal-portal-local
 
+# Marks everything as this instance's own. The stack script refuses to touch anything without it.
+x-ours: &ours
+  labels:
+    cal-portal.instance: ${CAL_INSTANCE_LABEL:?use node portal/scripts/stack.mjs}
+
 services:
   db:
+    <<: *ours
     image: supabase/postgres:17.12.0.012
     environment:
       POSTGRES_PASSWORD: ${CAL_DB_PASSWORD:?run node portal/scripts/stack.mjs up}
@@ -22,15 +28,18 @@ services:
       retries: 60
 
   mail-templates:
+    <<: *ours
     image: busybox:1.37
     command: ["httpd", "-f", "-p", "8080", "-h", "/www"]
     volumes: ["./mail:/www:ro"]
 
   inbox:
+    <<: *ours
     image: axllent/mailpit:v1.35.1 # catches every message; it has no relay configured, so nothing can leave
     ports: ["127.0.0.1:4813:8025"]
 
   auth:
+    <<: *ours
     image: supabase/gotrue:v2.200.0
     depends_on:
       db: {condition: service_healthy}
@@ -78,6 +87,7 @@ services:
       GOTRUE_MAILER_SUBJECTS_RECOVERY: Reset your Cal Ergonomics password
 
   rest:
+    <<: *ours
     image: postgrest/postgrest:v16.8
     depends_on:
       db: {condition: service_healthy}
@@ -94,3 +104,8 @@ services:
 
 volumes:
   db:
+    <<: *ours
+
+networks:
+  default:
+    <<: *ours

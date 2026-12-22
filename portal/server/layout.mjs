@@ -1,0 +1,48 @@
+import {html} from './html.mjs';
+
+const ROLE = {rep: 'CE Team', executive: 'Executive', admin: 'Admin'};
+export const KIND = {client: 'Client', design: 'Architect / Designer', dealer: 'Dealer'};
+export const STATUS = {submitted: 'Submitted', in_review: 'With your rep', proposal_ready: 'Proposal ready', closed: 'Closed'};
+export const STAGE = {new: 'Unassigned', assigned: 'Assigned', proposal: 'Proposal sent', won: 'Won', lost: 'Lost'};
+export const badge = (text, tone = '') => html`<span class="badge ${tone}">${text}</span>`;
+export const statusBadge = s => badge(STATUS[s], {submitted: 'wait', in_review: 'go', proposal_ready: 'ready', closed: ''}[s]);
+export const stageBadge = s => badge(STAGE[s], {new: 'wait', assigned: 'go', proposal: 'ready', won: 'won', lost: ''}[s]);
+export const empty = (title, text, action) => html`<div class="empty"><h3>${title}</h3><p>${text}</p>${action}</div>`;
+
+// Everywhere this person may work, so the current one is always named and one click from the others.
+export function workspaces(ctx) {
+  return [...ctx.companies.map(c => ({href: `/portal/c/${c.id}`, name: c.name, label: KIND[c.kind]})),
+    ...ctx.staff.map(r => ({href: {rep: '/portal/team', executive: '/portal/executive', admin: '/portal/admin'}[r], name: 'Cal Ergonomics', label: ROLE[r]}))];
+}
+
+export function page({title, ctx, path = '', body, narrow, notice, scripts = []}) {
+  const spaces = ctx ? workspaces(ctx) : [], here = spaces.find(w => path === w.href || path.startsWith(w.href + '/'));
+  return html`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title} · Cal Ergonomics</title><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#19392d">
+<link rel="stylesheet" href="/portal/assets/portal.css"><script type="module" src="/portal/assets/portal.js"></script>${scripts.map(s => html`<script type="module" src="/portal/assets/${s}"></script>`)}</head>
+<body${ctx ? html` data-user="${ctx.user.id}"` : ''}><a class="skip" href="#main">Skip to content</a>
+<div class="testbar">Local test build. Synthetic people and companies only.</div>
+<header class="top"><a class="brand" href="/portal/">Cal <strong>Ergonomics</strong></a>
+${ctx ? html`<details class="who"><summary><span class="who-place">${here ? html`<b>${here.name}</b> <span>${here.label}</span>` : html`<b>My account</b>`}</span></summary>
+  <div class="who-menu"><p>Signed in as <b>${ctx.user.name}</b><br>${ctx.user.email}</p>
+  ${spaces.length ? html`<h2>Work in</h2><ul>${spaces.map(w => html`<li><a href="${w.href}"${w === here ? html` aria-current="true"` : ''}><b>${w.name}</b> <span>${w.label}</span></a></li>`)}</ul>` : ''}
+  <ul><li><a href="/portal/welcome">Add a company</a></li><li><a href="/portal/security">Password and two-step sign-in</a></li></ul>
+  <form method="post" action="/portal/logout" data-logout><button class="btn quiet">Sign out or switch account</button></form></div></details>` : ''}
+<nav aria-label="Public site"><a href="/products/index.html">Browse products</a></nav></header>
+<main id="main" class="${narrow ? 'narrow' : ''}">${notice ? html`<p class="notice ${notice.tone || ''}" role="status">${notice.text}</p>` : ''}${body}</main></body></html>`;
+}
+
+export const lineTable = (lines, cat, {price = l => l.unit_list, priceLabel = 'Estimate', extra} = {}) => {
+  const rooms = new Map();
+  for (const l of lines) { const r = cat.space(l.space) || 'No room yet'; rooms.set(r, [...(rooms.get(r) || []), l]); }
+  return html`${[...rooms].map(([room, rows]) => html`<section class="room"><h3>${room}</h3><ul class="lines">${rows.map(l => line(l, cat, price, priceLabel, extra))}</ul></section>`)}`;
+};
+const line = (l, cat, price, priceLabel, extra) => {
+  const p = cat.product(l.product_id), pic = l.cfg?.thumb || l.cfg?.img || p.img, opts = (l.cfg?.opts || []).filter(([k]) => k !== 'Model'), value = price(l);
+  return html`<li class="line"><span class="qty" aria-label="Quantity ${l.qty}">${l.qty} ×</span>${pic ? html`<img src="${pic}" alt="" width="72" height="72" loading="lazy">` : html`<span></span>`}
+  <div class="line-main"><p class="maker">${p.maker}${l.zone ? ` · ${l.zone}` : ''}</p><h4>${l.cfg?.title || p.name}</h4>
+  ${l.cfg?.head ? html`<p>${l.cfg.head}</p>` : ''}${l.spec ? html`<p class="spec"><span class="vh">Configuration reference </span>${l.spec}</p>` : html`<p class="muted">Model not chosen yet</p>`}
+  ${l.note ? html`<p class="line-note"><b>Note:</b> ${l.note}</p>` : ''}${opts.length ? html`<details><summary>${opts.length} options</summary><dl>${opts.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl></details>` : ''}${extra ? extra(l) : ''}</div>
+  <p class="price"><span>${value == null ? '' : priceLabel}</span><b>${value == null ? 'Price on request' : new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'}).format(value)}</b>${value == null ? '' : html`<span>each</span>`}</p></li>`;
+};

@@ -92,7 +92,8 @@ test('guests and unconfirmed addresses get nothing', async () => {
 test('a staff role does nothing until the session has passed two-step sign-in', async () => {
   const oneStep = await signIn(rep.email, password);
   assert.deepEqual(await must(rest(oneStep.access_token, 'quote_requests')), []);
-  assert.equal((await rpc(oneStep.access_token, 'claim_request', {p_request: request.request_id})).status, 404);
+  assert.equal((await rpc(oneStep.access_token, 'claim_request', {p_request: request.request_id})).status, 401);
+  assert.deepEqual(await must(rest(oneStep.access_token, 'staff_roles')), [], 'a password alone does not even show the role');
 });
 
 test('signing out ends access at once, although the token has not expired', async () => {

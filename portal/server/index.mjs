@@ -1,0 +1,390 @@
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {loadConfig} from './config.mjs';
+import {HttpError, backend} from './backend.mjs';
+import {catalogue} from './catalogue.mjs';
+import {claims, sessions} from './session.mjs';
+import {page, workspaces} from './layout.mjs';
+import {serveSite, typeOf} from './site.mjs';
+import * as v from './views.mjs';
+
+const siteRoot = fileURLToPath(new URL('../../', import.meta.url)), assets = fileURLToPath(new URL('../public/', import.meta.url));
+const cfg = loadConfig(), api = backend(cfg), jar = sessions(cfg), cat = catalogue(siteRoot);
+const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
+const ASSETS = new Set(['portal.css', 'portal.js', 'store.js', 'save.js', 'signed-out.js', 'board-bridge.js']);
+const SECURITY = {
+  'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'same-origin', 'cross-origin-opener-policy': 'same-origin',
+  'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+};
+
+// ---------- small tools ----------
+class Redirect { constructor(to, cookie, headers) { this.to = to; this.cookie = cookie; this.headers = headers; } }
+const go = (to, cookie, headers) => new Redirect(to, cookie, headers);
+const text = (form, k, max = 5000) => String(form[k] ?? '').slice(0, max).trim();
+const uuidOf = value => { if (!new RegExp(`^${UUID}$`).test(value || '')) throw new HttpError(404, 'Not found.'); return value; };
+// only paths inside the portal, so a login link can never bounce someone to another site
+const safeNext = n => typeof n === 'string' && n.length < 300 && /^\/portal\/[\w\-\/]*$/.test(n) ? n : '';
+
+// Slows password and code guessing. In memory: enough for one local process.
+const attempts = new Map();
+function limit(key, max, minutes) {
+  const now = Date.now(), list = (attempts.get(key) || []).filter(t => now - t < minutes * 60000);
+  if (attempts.size > 5000) attempts.clear();
+  if (list.length >= max) throw new HttpError(429, `Too many attempts. Wait ${minutes} minutes and try again.`);
+  attempts.set(key, [...list, now]);
+}
+async function readBody(req) {
+  const type = (req.headers['content-type'] || '').split(';')[0], max = type === 'application/json' ? 4e6 : 5e5, chunks = [];
+  let size = 0;
+  for await (const c of req) { if ((size += c.length) > max) throw new HttpError(413, 'That is too large to save.'); chunks.push(c); }
+  const raw = Buffer.concat(chunks).toString('utf8');
+  if (type === 'application/json') { try { return JSON.parse(raw) || {}; } catch { throw new HttpError(400, 'Unreadable request.'); } }
+  if (type !== 'application/x-www-form-urlencoded') throw new HttpError(415, 'Unsupported request.');
+  return Object.fromEntries(new URLSearchParams(raw));
+}
+
+// ---------- session ----------
+const fromAuth = (s, extra) => ({at: s.access_token, rt: s.refresh_token, exp: Date.now() + s.expires_in * 1000, ...extra});
+async function hasMfa(token) { return ((await api.auth('/user', {token, method: 'GET'})).factors || []).some(f => f.status === 'verified'); }
+async function endSession(session) { if (session) await api.auth('/logout?scope=local', {token: session.at}).catch(() => {}); }
+
+// Refreshing rotates the refresh token, so simultaneous requests from one browser share a single refresh.
+const refreshing = new Map();
+async function current(req, reply) {
+  let s = jar.read(req);
+  if (!s) return null;
+  if (s.exp - Date.now() < 30000) {
+    if (!refreshing.has(s.rt)) {
+      const job = api.auth('/token?grant_type=refresh_token', {body: {refresh_token: s.rt}}).then(r => fromAuth(r, {mfa: s.mfa, recovery: s.recovery}));
+      refreshing.set(s.rt, job); job.catch(() => {}).finally(() => setTimeout(() => refreshing.delete(s.rt), 5000).unref());
+    }
+    try { s = await refreshing.get(s.rt); reply.cookie = jar.set(s); }
+    catch (e) { if (e.status === 503) throw e; reply.cookie = jar.clear(); return null; }
+  }
+  const c = claims(s.at);
+  return {...s, sub: c.sub, email: c.email, aal: c.aal};
+}
+async function context(session) {
+  const [live, profiles, companies, roles] = await Promise.all([api.rpc(session.at, 'session_live'), api.get(session.at, `profiles?id=eq.${session.sub}`), api.get(session.at, `memberships?user_id=eq.${session.sub}&select=role,companies(id,name,kind)&order=created_at`),
+    api.get(session.at, `staff_roles?user_id=eq.${session.sub}&select=role`)]);
+  if (!live) throw new HttpError(401, 'Sign in to continue.');
+  return {token: session.at, mfa: session.mfa, user: {id: session.sub, email: session.email, name: profiles[0]?.full_name || session.email, named: !!profiles[0]},
+    companies: companies.map(m => ({...m.companies, role: m.role})), staff: session.aal === 'aal2' ? roles.map(r => r.role) : []};
+}
+const companyOf = (ctx, id) => ctx.companies.find(c => c.id === id) || (() => { throw new HttpError(404, 'Not found, or you do not have access.'); })();
+const needStaff = (ctx, role) => { if (!ctx.staff.includes(role)) throw new HttpError(404, 'Not found, or you do not have access.'); };
+
+// ---------- reads ----------
+const ITEMS = 'request_items(*)', PROPOSALS = 'proposals(id,revision,status,intro,valid_until,version,sent_at,proposal_items(request_item_id,unit_net,note))', UPDATES = 'request_updates(id,author_name,from_staff,body,created_at)';
+const order = '&request_items.order=line_no&proposals.order=revision.desc&request_updates.order=created_at';
+const one = rows => { if (!rows.length) throw new HttpError(404, 'Not found, or you do not have access.'); return rows[0]; };
+const projectOf = async (ctx, cid, pid) => one(await api.get(ctx.token, `projects?id=eq.${pid}&company_id=eq.${cid}&select=*,project_items(*)&project_items.order=line_no`));
+const staffRequest = async (ctx, id) => one(await api.get(ctx.token, `quote_requests?id=eq.${id}&select=*,${ITEMS},${PROPOSALS},${UPDATES},opportunities!inner(*),internal_notes(*)${order}&internal_notes.order=created_at`));
+
+// ---------- signed out ----------
+const guest = {
+  'GET /portal/login': ({url}) => ({title: 'Sign in', narrow: true, body: v.login({next: safeNext(url.searchParams.get('next'))})}),
+  'POST /portal/login': async ({form, session}) => {
+    const email = text(form, 'email', 254).toLowerCase(), next = safeNext(form.next);
+    let s;
+    try { limit('login:' + email, 10, 15); s = await api.auth('/token?grant_type=password', {body: {email, password: String(form.password || '')}}); }
+    catch (e) {
+      if (e.status >= 500) throw e;
+      const error = e.status === 429 ? e.message : e.code === 'email_not_confirmed' ? 'Confirm your email first. The link is in the message we sent you.' : 'That email and password do not match.';
+      return {status: e.status === 429 ? 429 : 401, title: 'Sign in', narrow: true, body: v.login({error, email, next})};
+    }
+    attempts.delete('login:' + email);
+    await endSession(session);
+    const mfa = await hasMfa(s.access_token);
+    return go(mfa ? '/portal/mfa' + (next ? `?next=${encodeURIComponent(next)}` : '') : next || '/portal/', jar.set(fromAuth(s, {mfa})));
+  },
+  'GET /portal/signup': () => ({title: 'Create your account', narrow: true, body: v.signup({})}),
+  'POST /portal/signup': async ({form}) => {
+    const email = text(form, 'email', 254).toLowerCase(), password = String(form.password || '');
+    limit('mail:' + email, 5, 15);
+    const again = error => ({status: 422, title: 'Create your account', narrow: true, body: v.signup({error, email})});
+    if (password.length < 12) return again('Use at least 12 characters for your password.');
+    if (Buffer.byteLength(password) > 72) return again('That password is too long. Use up to 72 characters.');
+    // the answer is the same whether or not the address already has an account
+    try { await api.auth('/signup', {body: {email, password}}); }
+    catch (e) { if (e.code === 'validation_failed' || e.code === 'email_address_invalid') return again('Check the email address.'); if (e.code === 'weak_password') return again('Choose a stronger password.'); if (e.status >= 500) throw e; }
+    return {title: 'Check your email', narrow: true, body: v.checkMail({kind: 'signup'})};
+  },
+  'GET /portal/recover': () => ({title: 'Reset your password', narrow: true, body: v.recover({})}),
+  'POST /portal/recover': async ({form}) => {
+    const email = text(form, 'email', 254).toLowerCase();
+    limit('mail:' + email, 5, 15);
+    await api.auth('/recover', {body: {email}}).catch(e => { if (e.status >= 500) throw e; });
+    return {title: 'Check your email', narrow: true, body: v.checkMail({kind: 'recovery'})};
+  },
+  'GET /portal/confirm': ({url}) => {
+    const type = url.searchParams.get('type'), hash = url.searchParams.get('token_hash') || '', ok = ['signup', 'recovery'].includes(type) && /^[\w-]{20,200}$/.test(hash);
+    return {status: ok ? 200 : 400, title: 'Confirm', narrow: true, body: v.confirm({type, hash: ok && hash, error: ok ? '' : 'This link is not complete.'})};
+  },
+  'POST /portal/confirm': async ({form, session}) => {
+    const type = form.type === 'recovery' ? 'recovery' : 'signup';
+    let s;
+    try { s = await api.auth('/verify', {body: {type, token_hash: text(form, 'token_hash', 200)}}); }
+    catch (e) { if (e.status >= 500) throw e; return {status: 400, title: 'Link expired', narrow: true, body: v.confirm({type, error: 'This link has expired or was already used.'})}; }
+    await endSession(session);
+    const mfa = await hasMfa(s.access_token), recovery = type === 'recovery';
+    return go(mfa ? '/portal/mfa' : recovery ? '/portal/password' : '/portal/', jar.set(fromAuth(s, {mfa, recovery})));
+  },
+  'POST /portal/logout': async ({session}) => { await endSession(session); return go('/portal/signed-out', jar.clear(), {'clear-site-data': '"cache"'}); },
+  'GET /portal/signed-out': () => ({title: 'Signed out', narrow: true, scripts: ['signed-out.js'], body: v.signedOut()}),
+};
+
+// ---------- signed in, second step still open ----------
+const secondStep = {
+  'GET /portal/mfa': ({url}) => ({title: 'Two-step sign-in', narrow: true, body: v.mfa({next: safeNext(url.searchParams.get('next'))})}),
+  'POST /portal/mfa': async ({form, session}) => {
+    const next = safeNext(form.next);
+    try {
+      limit('code:' + session.sub, 6, 5);
+      const s = await checkCode(session, (await api.auth('/user', {token: session.at, method: 'GET'})).factors.filter(f => f.status === 'verified'), form.code);
+      attempts.delete('code:' + session.sub);
+      return go(session.recovery ? '/portal/password' : next || '/portal/', jar.set(fromAuth(s, {mfa: true, recovery: session.recovery})));
+    } catch (e) {
+      if (e.status >= 500) throw e;
+      return {status: e.status === 429 ? 429 : 401, title: 'Two-step sign-in', narrow: true, body: v.mfa({next, error: e.status === 429 ? e.message : 'That code is not right. Enter the newest code from your app.'})};
+    }
+  },
+};
+async function checkCode(session, factors, code) {
+  if (!/^\d{6}$/.test(String(code || '').trim())) throw new HttpError(422, 'Enter the 6-digit code.');
+  let last;
+  for (const f of factors) {
+    try {
+      const ch = await api.auth(`/factors/${f.id}/challenge`, {token: session.at});
+      return await api.auth(`/factors/${f.id}/verify`, {token: session.at, body: {challenge_id: ch.id, code: code.trim()}});
+    } catch (e) { last = e; }
+  }
+  throw last || new HttpError(422, 'No authenticator is set up.');
+}
+
+// ---------- signed in ----------
+const securityPage = (ctx, extra = {}) => ({title: 'Account security', path: '/portal/security', narrow: true, body: v.security({ctx, ...extra})});
+const welcomePage = async (ctx, extra = {}) => ({title: 'Welcome', narrow: true, body: v.welcome({ctx, invites: await api.rpc(ctx.token, 'my_invites'), ...extra})});
+const boardItems = rows => rows.map(r => {
+  const item = {id: r.product_id, space: r.space, zone: r.zone, qty: r.qty, note: r.note};
+  if (r.cfg) item.cfg = {...r.cfg, ...(r.cfg.link && {link: cfg.origin + r.cfg.link})};
+  return item;
+});
+const C = `/portal/c/(${UUID})`;
+const member = [
+  ['GET /portal/', ({ctx}) => go(workspaces(ctx).find(w => ['CE Team', 'Executive', 'Admin'].includes(w.label))?.href || (ctx.companies[0] ? `/portal/c/${ctx.companies[0].id}` : '/portal/welcome'))],
+  ['GET /portal/security', ({ctx}) => securityPage(ctx)],
+  ['POST /portal/security/enrol', async ({ctx, session}) => {
+    if (ctx.mfa) return go('/portal/security');
+    const user = await api.auth('/user', {token: session.at, method: 'GET'});
+    for (const f of user.factors || []) if (f.status !== 'verified') await api.auth(`/factors/${f.id}`, {token: session.at, method: 'DELETE'});
+    const f = await api.auth('/factors', {token: session.at, body: {factor_type: 'totp', friendly_name: 'Authenticator', issuer: 'Cal Ergonomics (local)'}});
+    const svg = f.totp.qr_code.replace(/^data:image\/svg\+xml;utf-?8,/, '');
+    return securityPage(ctx, {enrol: {id: f.id, secret: f.totp.secret, qr: 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64')}});
+  }],
+  ['POST /portal/security/verify', async ({ctx, session, form}) => {
+    limit('code:' + session.sub, 6, 5);
+    let s;
+    try { s = await checkCode(session, [{id: uuidOf(form.factor)}], form.code); }
+    catch (e) { if (e.status >= 500) throw e; return {...securityPage(ctx, {error: 'That code was not right. Set it up again and enter the newest code.'}), status: 422}; }
+    await api.auth('/logout?scope=others', {token: s.access_token}).catch(() => {});
+    return go('/portal/security', jar.set(fromAuth(s, {mfa: true})));
+  }],
+  ['GET /portal/password', ({session}) => ({title: 'Password', narrow: true, body: v.password({recovery: session.recovery})})],
+  ['POST /portal/password', async ({session, form}) => {
+    const again = (error, status = 422) => ({status, title: 'Password', narrow: true, body: v.password({error, recovery: session.recovery})}), next = String(form.password || '');
+    if (next.length < 12 || Buffer.byteLength(next) > 72) return again('Use between 12 and 72 characters.');
+    if (!session.recovery) {
+      limit('login:' + session.email, 10, 15);
+      try { const probe = await api.auth('/token?grant_type=password', {body: {email: session.email, password: String(form.current || '')}}); await api.auth('/logout?scope=local', {token: probe.access_token}); }
+      catch (e) { if (e.status >= 500) throw e; return again('Your current password is not right.', 401); }
+    }
+    try { await api.auth('/user', {token: session.at, method: 'PUT', body: {password: next}}); }
+    catch (e) { if (e.status >= 500) throw e; return again(e.code === 'same_password' ? 'Choose a password you have not used here.' : 'That password was not accepted. Choose a stronger one.'); }
+    await api.auth('/logout?scope=others', {token: session.at});
+    const {sub, email, aal, ...rest} = session;
+    return go('/portal/security', jar.set({...rest, recovery: false}));
+  }],
+  ['GET /portal/welcome', ({ctx}) => welcomePage(ctx)],
+  ['POST /portal/welcome', async ({ctx, form}) => {
+    const name = text(form, 'name', 120), company = text(form, 'company', 120);
+    if (!name) return {...await welcomePage(ctx, {error: 'Enter your name.'}), status: 422};
+    await api.rpc(ctx.token, 'complete_profile', {p_full_name: name});
+    if (!company) return go('/portal/');
+    return go('/portal/c/' + await api.rpc(ctx.token, 'create_company', {p_name: company}));
+  }],
+  ['POST /portal/invites/accept', async ({ctx, form}) => {
+    if (!ctx.user.named) await api.rpc(ctx.token, 'complete_profile', {p_full_name: ctx.user.email.split('@')[0]});
+    return go('/portal/c/' + await api.rpc(ctx.token, 'accept_invite', {p_invite: uuidOf(form.invite)}));
+  }],
+  ['GET /portal/save', ({ctx}) => ctx.companies.length ? {title: 'Save your board', narrow: true, scripts: ['save.js'], body: v.save({ctx})} : go('/portal/welcome')],
+
+  [`GET ${C}`, async ({ctx, m}) => {
+    const company = companyOf(ctx, m[1]), [projects, requests] = await Promise.all([api.get(ctx.token, `projects?company_id=eq.${m[1]}&select=*,project_items(qty,unit_list)&order=updated_at.desc`), api.get(ctx.token, `quote_requests?company_id=eq.${m[1]}&order=submitted_at.desc`)]);
+    return {title: company.name, body: v.studio({ctx, company, projects, requests})};
+  }],
+  [`GET ${C}/p/(${UUID})`, ({ctx, m}) => projectPage(ctx, m)],
+  [`POST ${C}/p/(${UUID})/submit`, async ({ctx, m, form}) => {
+    companyOf(ctx, m[1]); await projectOf(ctx, m[1], m[2]);
+    try {
+      const r = await api.rpc(ctx.token, 'submit_quote_request', {p_project: m[2], p_expected_version: +form.version || 0, p_message: text(form, 'message', 4000), p_key: uuidOf(form.key)});
+      return go(`/portal/c/${m[1]}/r/${r.request_id}`);
+    } catch (e) { if (e.status !== 409) throw e; return {...await projectPage(ctx, m, e.message), status: 409}; }
+  }],
+  [`GET ${C}/r/(${UUID})`, async ({ctx, m}) => {
+    const company = companyOf(ctx, m[1]), r = one(await api.get(ctx.token, `quote_requests?id=eq.${m[2]}&company_id=eq.${m[1]}&select=*,${ITEMS},${PROPOSALS},${UPDATES}${order}`));
+    // a colleague may also be on the Cal team; the client page still never shows a draft
+    return {title: `Request ${r.number}`, body: v.request({company, r: {...r, proposals: r.proposals.filter(p => p.status !== 'draft')}, cat})};
+  }],
+  [`POST ${C}/r/(${UUID})/message`, async ({ctx, m, form}) => { companyOf(ctx, m[1]); await api.rpc(ctx.token, 'post_update', {p_request: m[2], p_body: text(form, 'body', 4000)}); return go(`/portal/c/${m[1]}/r/${m[2]}`); }],
+  [`GET ${C}/people`, ({ctx, m}) => peoplePage(ctx, m[1])],
+  [`POST ${C}/people/invite`, ({ctx, m, form}) => peopleAction(ctx, m[1], 'invite_member', {p_company: m[1], p_email: text(form, 'email', 254), p_role: form.role === 'owner' ? 'owner' : 'member'})],
+  [`POST ${C}/people/revoke`, ({ctx, m, form}) => peopleAction(ctx, m[1], 'revoke_invite', {p_invite: uuidOf(form.invite)})],
+  [`POST ${C}/people/remove`, async ({ctx, m, form}) => { const r = await peopleAction(ctx, m[1], 'remove_member', {p_company: m[1], p_user: uuidOf(form.user)}); return r instanceof Redirect && form.user === ctx.user.id ? go('/portal/') : r; }],
+  [`POST ${C}/trade`, ({ctx, m, form}) => peopleAction(ctx, m[1], 'apply_for_trade', {p_company: m[1], p_kind: form.kind === 'dealer' ? 'dealer' : 'design', p_details: text(form, 'details', 2000)})],
+
+  ['GET /portal/team', async ({ctx}) => { needStaff(ctx, 'rep'); return {title: 'Requests', body: v.team({ctx, rows: await pipeline(ctx)})}; }],
+  [`GET /portal/team/r/(${UUID})`, ({ctx, m}) => teamPage(ctx, m[1])],
+  [`POST /portal/team/r/(${UUID})/(claim|update|note|proposal|send|close)`, async ({ctx, m, form}) => {
+    needStaff(ctx, 'rep');
+    const id = m[1], r = await staffRequest(ctx, id);
+    const act = {
+      claim: () => ['claim_request', {}], update: () => ['post_update', {p_body: text(form, 'body', 4000)}], note: () => ['add_internal_note', {p_body: text(form, 'body', 4000)}],
+      proposal: () => ['save_proposal', {p_intro: text(form, 'intro', 4000), p_valid_until: /^\d{4}-\d{2}-\d{2}$/.test(form.valid_until || '') ? form.valid_until : null, p_expected_version: form.version ? +form.version : null,
+        p_lines: r.request_items.map(l => ({item: l.id, unit_net: price(form['net_' + l.id]), note: text(form, 'note_' + l.id, 2000)}))}],
+      send: () => ['send_proposal', {p_proposal: uuidOf(form.proposal), p_expected_version: +form.version || 0}],
+      close: () => ['close_opportunity', {p_won: form.won === 'yes' ? true : form.won === 'no' ? false : null, p_note: text(form, 'note', 1000)}],
+    }[m[2]];
+    try { const [fn, args] = act(); await api.rpc(ctx.token, fn, fn === 'send_proposal' ? args : {p_request: id, ...args}); return go(`/portal/team/r/${id}`); }
+    catch (e) {
+      if (![400, 409, 422].includes(e.status)) throw e;
+      const page = await teamPage(ctx, id, e.message).catch(() => { throw e; }); // another rep took it: it is no longer visible here
+      return {...page, status: e.status};
+    }
+  }],
+  ['GET /portal/executive', async ({ctx}) => {
+    needStaff(ctx, 'executive');
+    const rows = await pipeline(ctx), reps = await names(ctx, [...new Set(rows.map(r => r.opportunities.assigned_to).filter(Boolean))]);
+    return {title: 'Pipeline', body: v.executive({rows, rep: v.report(rows, cat, reps)})};
+  }],
+  [`GET /portal/executive/r/(${UUID})`, async ({ctx, m}) => {
+    needStaff(ctx, 'executive'); const r = await staffRequest(ctx, m[1]), rep = r.opportunities.assigned_to;
+    return {title: `Request ${r.number}`, body: v.staffRequest({ctx, r, cat, readOnly: true, base: '/portal/executive', repName: rep && (await names(ctx, [rep])).get(rep)})};
+  }],
+  ['GET /portal/admin', ({ctx}) => adminPage(ctx)],
+  ['GET /portal/admin/audit', async ({ctx}) => { needStaff(ctx, 'admin'); return {title: 'Audit history', body: v.audit({rows: await api.get(ctx.token, 'audit_log?order=id.desc&limit=200')})}; }],
+  ['POST /portal/admin/(grant|revoke)', ({ctx, m, form}) => adminAction(ctx, m[1] + '_staff_role', {p_user: uuidOf(form.user), p_role: ['rep', 'executive', 'admin'].includes(form.role) ? form.role : null})],
+  ['POST /portal/admin/trade', ({ctx, form}) => adminAction(ctx, 'review_trade_application', {p_application: uuidOf(form.application), p_approve: {approve: true, decline: false}[form.decision] ?? null, p_note: text(form, 'note', 1000)})],
+
+  // used by the project board on the public pages of this same local origin
+  ['POST /portal/api/save', async ({ctx, form}) => {
+    const items = Array.isArray(form.items) ? form.items : [];
+    const unknown = items.find(i => !cat.has(String(i?.id)));
+    if (unknown) throw new HttpError(422, 'One product on this board is no longer in the catalogue. Remove it and save again.');
+    const r = await api.rpc(ctx.token, 'save_board', {p_company: uuidOf(form.company), p_project: form.project ? uuidOf(form.project) : null, p_name: text(form, 'name', 121), p_items: items, p_expected_version: Number.isInteger(form.version) ? form.version : null, p_save_key: form.key ? uuidOf(form.key) : null});
+    return {json: {...r, company: form.company, user: ctx.user.id, url: `/portal/c/${form.company}/p/${r.project_id}`}};
+  }],
+  [`GET /portal/api/projects/(${UUID})`, async ({ctx, m}) => {
+    const p = one(await api.get(ctx.token, `projects?id=eq.${m[1]}&select=*,project_items(*)&project_items.order=line_no`));
+    return {json: {project: p.id, company: p.company_id, name: p.name, version: p.version, user: ctx.user.id, items: boardItems(p.project_items)}};
+  }],
+].map(([key, run]) => { const [method, path] = key.split(' '); return {method, re: new RegExp(`^${path}$`), run}; });
+
+const price = s => { const t = String(s ?? '').trim(); if (!t) return null; const n = Number(t); if (!Number.isFinite(n) || n < 0) throw new HttpError(422, 'Prices must be zero or more. Leave a price empty for price on request.'); return n; };
+const names = async (ctx, ids) => new Map(ids.length ? (await api.get(ctx.token, `profiles?id=in.(${ids.join(',')})&select=id,full_name`)).map(p => [p.id, p.full_name]) : []);
+const pipeline = ctx => api.get(ctx.token, `quote_requests?select=*,${ITEMS},${PROPOSALS},opportunities!inner(*)&order=submitted_at.desc${'&request_items.order=line_no'}`);
+async function projectPage(ctx, m, error) {
+  const company = companyOf(ctx, m[1]), [p, requests] = await Promise.all([projectOf(ctx, m[1], m[2]), api.get(ctx.token, `quote_requests?project_id=eq.${m[2]}&order=submitted_at.desc&limit=1`)]);
+  return {title: p.name, body: v.project({company, p, request: requests[0], cat, error})};
+}
+async function teamPage(ctx, id, error) { needStaff(ctx, 'rep'); const r = await staffRequest(ctx, id); return {title: `Request ${r.number}`, body: v.staffRequest({ctx, r, cat, error, base: '/portal/team'})}; }
+async function peoplePage(ctx, cid, error) {
+  const company = companyOf(ctx, cid), owner = company.role === 'owner';
+  const [members, invites, applications] = await Promise.all([api.get(ctx.token, `memberships?company_id=eq.${cid}&order=created_at`), owner ? api.get(ctx.token, `invites?company_id=eq.${cid}&accepted_at=is.null&revoked_at=is.null&order=created_at`) : [], api.get(ctx.token, `trade_applications?company_id=eq.${cid}&select=id,kind,status,created_at,review_note&order=created_at.desc`)]);
+  const n = await names(ctx, members.map(x => x.user_id));
+  return {title: 'People and settings', body: v.people({ctx, company, owner, invites, applications, error, members: members.map(x => ({...x, name: n.get(x.user_id) || 'Name not set'}))})};
+}
+async function peopleAction(ctx, cid, fn, args) {
+  companyOf(ctx, cid);
+  try { await api.rpc(ctx.token, fn, args); return go(`/portal/c/${cid}/people`); }
+  catch (e) { if (![400, 409, 422].includes(e.status)) throw e; return {...await peoplePage(ctx, cid, e.message), status: e.status}; }
+}
+async function adminPage(ctx, error) {
+  needStaff(ctx, 'admin');
+  const [people, apps, companies] = await Promise.all([api.rpc(ctx.token, 'admin_people'), api.get(ctx.token, 'trade_applications?status=eq.pending&select=id,company_id,kind,details,created_at&order=created_at'), api.get(ctx.token, 'companies?select=id,name')]);
+  return {title: 'People and access', body: v.admin({ctx, people, apps, companies: new Map(companies.map(c => [c.id, c.name])), error})};
+}
+async function adminAction(ctx, fn, args) {
+  needStaff(ctx, 'admin');
+  try { await api.rpc(ctx.token, fn, args); return go('/portal/admin'); }
+  catch (e) { if (![400, 403, 409, 422].includes(e.status)) throw e; return {...await adminPage(ctx, e.message), status: e.status}; }
+}
+
+// ---------- request handling ----------
+async function portal(req, url, reply) {
+  const key = `${req.method} ${url.pathname}`, isApi = url.pathname.startsWith('/portal/api/');
+  if (!['GET', 'POST'].includes(req.method)) throw new HttpError(405, 'Not supported.');
+  // every change must come from a page on this exact origin
+  if (req.method === 'POST' && (req.headers.origin !== cfg.origin || !['same-origin', undefined].includes(req.headers['sec-fetch-site']))) throw new HttpError(403, 'This request did not come from the Cal Ergonomics portal.');
+  const session = await current(req, reply);
+  if (key === 'GET /portal/api/me') {
+    if (!session || session.mfa && session.aal !== 'aal2') return {json: {signedIn: false}};
+    try { const ctx = await context(session); return {json: {signedIn: true, user: ctx.user.id, name: ctx.user.name}}; }
+    catch (e) { if (e.status !== 401) throw e; reply.cookie = jar.clear(); return {json: {signedIn: false}}; }
+  }
+  const form = req.method === 'POST' ? await readBody(req) : null;
+  if (guest[key]) return guest[key]({req, url, form, session});
+  if (!session) { if (isApi) throw new HttpError(401, 'Sign in to continue.'); const next = safeNext(url.pathname); return go('/portal/login' + (req.method === 'GET' && next && next !== '/portal/' ? `?next=${encodeURIComponent(next)}` : '')); }
+  const waiting = session.mfa && session.aal !== 'aal2';
+  if (secondStep[key]) return waiting ? secondStep[key]({url, form, session}) : go('/portal/');
+  if (waiting) { if (isApi) throw new HttpError(401, 'Finish signing in to continue.'); return go('/portal/mfa'); }
+  if (session.recovery && url.pathname !== '/portal/password') return go('/portal/password');
+  const route = member.map(r => ({...r, m: r.method === req.method && url.pathname.match(r.re)})).find(r => r.m);
+  const ctx = await context(session);
+  reply.ctx = ctx;
+  if (!route) throw new HttpError(404, 'This page does not exist.');
+  if (!ctx.companies.length && !ctx.staff.length && ['/portal/'].includes(url.pathname)) return go('/portal/welcome');
+  return route.run({ctx, session, form, url, m: route.m});
+}
+
+const server = createServer(async (req, res) => {
+  const reply = {};
+  try {
+    if (req.headers.host !== cfg.host) { res.writeHead(421, {'content-type': 'text/plain'}).end(`Open ${cfg.origin}`); return; } // stops DNS rebinding and other local names
+    const url = new URL(req.url, cfg.origin);
+    if (url.pathname === '/portal') { res.writeHead(302, {location: '/portal/'}).end(); return; }
+    if (!url.pathname.startsWith('/portal/')) {
+      if (!['GET', 'HEAD'].includes(req.method) || !await serveSite(req, res, siteRoot, url.pathname)) res.writeHead(404, {'content-type': 'text/plain'}).end('Not found');
+      return;
+    }
+    const asset = url.pathname.match(/^\/portal\/assets\/([\w.-]+)$/)?.[1];
+    if (asset) {
+      if (!ASSETS.has(asset)) throw new HttpError(404, 'Not found.');
+      res.writeHead(200, {'content-type': typeOf(asset), 'cache-control': 'no-cache', 'x-content-type-options': 'nosniff'}).end(await readFile(assets + asset)); return;
+    }
+    let out;
+    try { out = await portal(req, url, reply); }
+    catch (e) {
+      if (!(e instanceof HttpError)) { console.error(new Date().toISOString(), req.method, url.pathname, e.stack); e = new HttpError(500, 'Something went wrong on our side. Please try again.'); }
+      // the session ended elsewhere (signed out, password changed, access removed)
+      if (e.status === 401) { reply.cookie = jar.clear(); if (!url.pathname.startsWith('/portal/api/')) out = go('/portal/login'); }
+      out ||= url.pathname.startsWith('/portal/api/') ? {status: e.status, json: {error: e.message}} : {status: e.status, title: 'Problem', narrow: true, body: v.message({title: {404: 'We could not find that', 403: 'Not allowed', 429: 'Please wait', 409: 'Something changed'}[e.status] || 'That did not work', text: e.message})};
+    }
+    const headers = {...SECURITY}, cookie = out.cookie || reply.cookie;
+    if (cookie) headers['set-cookie'] = cookie;
+    if (out instanceof Redirect) { res.writeHead(303, {...headers, ...out.headers, location: out.to}).end(); return; }
+    if (out.json) { res.writeHead(out.status || 200, {...headers, 'content-type': 'application/json'}).end(JSON.stringify(out.json)); return; }
+    res.writeHead(out.status || 200, {...headers, 'content-type': 'text/html; charset=utf-8'}).end(String(page({ctx: reply.ctx, path: url.pathname, ...out})));
+  } catch (e) {
+    console.error(new Date().toISOString(), e.stack);
+    if (!res.headersSent) res.writeHead(500, {'content-type': 'text/plain'}); res.end();
+  }
+});
+
+// Only start against this instance's own database.
+if (await api.rpc(null, 'is_instance', {p_id: cfg.instanceId}).catch(() => null) !== true) {
+  console.error('Cal portal refused to start: the local stack is not running, or its database belongs to another instance. Run: node portal/scripts/stack.mjs up');
+  process.exit(1);
+}
+server.listen(cfg.port, '127.0.0.1', () => console.log(`Cal portal: ${cfg.origin}/portal/`));
