@@ -12,17 +12,32 @@ import {page} from '../server/layout.mjs';
 import * as v from '../server/views.mjs';
 import * as d from '../server/design-views.mjs';
 import * as s from '../server/dealer-views.mjs';
+import * as h from '../server/home.mjs';
 import * as x from '../test/fixtures-preview.mjs';
 
 const site = fileURLToPath(new URL('../../', import.meta.url)), out = fileURLToPath(new URL('../.tmp/preview/', import.meta.url)), cat = catalogue(site);
 rmSync(out, {recursive: true, force: true}); mkdirSync(out, {recursive: true});
 const {client, studio, dealer, who} = x, C = `/portal/c/${client.id}`, S = `/portal/c/${studio.id}`, D = `/portal/c/${dealer.id}`, names = new Map([[client.id, client.name], [studio.id, studio.name], [dealer.id, dealer.name], [x.application.company_id, 'Fjord Design (example)']]);
 const byId = new Map(x.schedules.map(p => [p.id, p])), picks = {a: 'spec:' + x.specs[0].id, b: 'spec:' + x.specs[1].id, c: 'product:werksy', d: ''}, project = [x.project], q = `${D}/quotes/${x.quote.id}`;
+const H = x.homes, blank = company => ({company, projects: [], requests: [], next: [], cat}), next = k => ({client: h.clientNext, designer: h.designNext, dealer: h.dealerNext, rep: h.repNext})[k](H[k]);
+const newStudio = h.designPart({company: studio, asked: [], boards: [], specs: 0}), newDealer = h.dealerPart({company: dealer, quotes: []}), repCounts = [[2, 'Requests without a rep', '/portal/team/requests'], [4, 'Your open requests', '/portal/team/requests'], [1, 'Samples and files open', '/portal/team/samples'], [1, 'Dealer quotes waiting', '/portal/team/dealers']];
+const adminParts = {apps: [x.application], companies: names, schedules: [x.waiting, ...x.schedules], dealers: [dealer], accounts: new Map(), now: x.now}, roster = apps => ({ctx: who.admin, people: x.people, apps, companies: names, trade: [studio, dealer]});
 // file, heading in the index, the address the real page has, who is looking, what it shows
 const pages = [
   ['login', 'Everyone', '/portal/login', null, {title: 'Sign in', narrow: true, body: v.login({})}],
   ['signup', 'Everyone', '/portal/signup', null, {title: 'Create your account', narrow: true, body: v.signup({})}],
-  ['client-studio', 'Client', C, 'client', {title: client.name, body: v.studio({ctx: who.client, company: client, projects: project, requests: [x.request]})}],
+  ['home-client', 'Home pages', C, 'client', {title: client.name, body: h.company({...H.client, next: next('client'), cat})}],
+  ['home-client-new', 'Home pages', C + '/new', 'client', {title: client.name, body: h.company(blank(client))}],
+  ['home-designer', 'Home pages', S, 'designer', {title: studio.name, body: h.company({...blank(studio), projects: project, next: next('designer'), extra: h.designPart({...H.designer, specs: 2})})}],
+  ['home-designer-new', 'Home pages', S + '/new', 'designer', {title: studio.name, body: h.company({...blank(studio), extra: newStudio})}],
+  ['home-dealer', 'Home pages', D, 'dealer', {title: dealer.name, body: h.company({...blank(dealer), projects: project, next: next('dealer'), extra: h.dealerPart(H.dealer)})}],
+  ['home-dealer-new', 'Home pages', D + '/new', 'dealer', {title: dealer.name, body: h.company({...blank(dealer), extra: newDealer})}],
+  ['home-rep', 'Home pages', '/portal/team', 'rep', {title: 'Your day', body: h.team({ctx: who.rep, rows: H.rep.rows, next: next('rep'), counts: repCounts})}],
+  ['home-rep-new', 'Home pages', '/portal/team/new', 'rep', {title: 'Your day', body: h.team({ctx: who.rep, rows: [], next: [], counts: repCounts.map(([, l, to]) => [0, l, to])})}],
+  ['client-answer', 'Client', `${C}/r/${x.request.id}/answer`, 'client', {title: 'Request 1042', body: v.request({company: client, r: x.answerable, cat, rep: 'Rae Rep'})}],
+  ['client-approved', 'Client', `${C}/r/${x.request.id}/approved`, 'client', {title: 'Request 1042', body: v.request({company: client, r: x.approved, cat, rep: 'Rae Rep'})}],
+  ['client-request-quote', 'Client', `${C}/p/new`, 'client', {title: x.project.name, body: v.project({company: client, p: x.project, cat})}],
+  ['client-studio', 'Client', C + '/projects', 'client', {title: client.name, body: v.studio({ctx: who.client, company: client, projects: project, requests: [x.request]})}],
   ['client-project', 'Client', `${C}/p/${x.project.id}`, 'client', {title: x.project.name, body: v.project({company: client, p: x.project, request: x.request, cat})}],
   ['client-proposal', 'Client', `${C}/r/${x.request.id}`, 'client', {title: 'Request 1042', body: v.request({company: client, r: x.request, cat})}],
   ['designer-boards', 'Architect or designer', `${S}/boards`, 'designer', {title: 'Spec boards', body: d.boards({company: studio, boards: [x.boardCard], projects: project, cat})}],
@@ -32,7 +47,7 @@ const pages = [
   ['designer-compare', 'Architect or designer', `${S}/compare`, 'designer', {title: 'Compare', body: d.compare({company: studio, cat, specs: x.specs, picks, entries: x.compared, saved: []})}],
   ['designer-files', 'Architect or designer', `${S}/files/om5-active`, 'designer', {title: 'CAD and files', body: d.productFiles({company: studio, id: 'om5-active', cat, requests: [], boards: [x.board]})}],
   ['designer-requests', 'Architect or designer', `${S}/requests`, 'designer', {title: 'Samples and requests', body: d.requests({company: studio, rows: [x.sample]})}],
-  ['dealer-projects', 'Dealer', D, 'dealer', {title: dealer.name, body: v.studio({ctx: who.dealer, company: dealer, projects: project, requests: []})}],
+  ['dealer-projects', 'Dealer', D + '/projects', 'dealer', {title: dealer.name, body: v.studio({ctx: who.dealer, company: dealer, projects: project, requests: []})}],
   ['dealer-quotes', 'Dealer', `${D}/quotes`, 'dealer', {title: 'Customer quotes', body: s.quotes({company: dealer, rows: x.quoteRows, projects: project})}],
   ['dealer-quote', 'Dealer', q, 'dealer', {title: x.quote.name, body: s.quote({company: dealer, q: x.quote, cat, schedules: byId, rates: x.schedules[0].price_rates, stale: 0})}],
   ['dealer-quote-issued', 'Dealer', q + '/issued', 'dealer', {title: x.quote.name, body: s.quote({company: dealer, q: x.issued, cat, schedules: byId, rates: [], stale: 0})}],
@@ -40,15 +55,17 @@ const pages = [
   ['dealer-customer-copy', 'Dealer', q + '/r/2', 'dealer', {title: 'Proposal 7012', from: x.brand.display_name, wide: true, body: s.customerCopy({company: dealer, brand: x.brand, p: x.customer, cat, back: q})}],
   ['dealer-prices', 'Dealer', `${D}/prices`, 'dealer', {title: 'Authorized prices', body: s.prices({company: dealer, schedules: x.schedules, cat, quotes: new Map([[x.quote.id, 7012]])})}],
   ['dealer-prices-empty', 'Dealer', `${D}/prices/none`, 'dealer', {title: 'Authorized prices', body: s.prices({company: dealer, schedules: [], cat, quotes: new Map()})}],
-  ['team-requests', 'CE Team', '/portal/team', 'rep', {title: 'Requests', body: v.team({ctx: who.rep, rows: x.pipeline})}],
-  ['team-request', 'CE Team', `/portal/team/r/${x.request.id}`, 'rep', {title: 'Request 1042', body: v.staffRequest({ctx: who.rep, r: x.request, cat, base: '/portal/team'})}],
+  ['team-requests', 'CE Team', '/portal/team/requests', 'rep', {title: 'Requests', body: v.team({ctx: who.rep, rows: x.pipeline})}],
+  ['team-request', 'CE Team', `/portal/team/r/${x.request.id}`, 'rep', {title: 'Request 1042', body: v.staffRequest({ctx: who.rep, r: x.request, cat, base: '/portal/team', colleagues: [{user_id: 'x', full_name: 'Sam Rep'}]})}],
   ['team-samples', 'CE Team', '/portal/team/samples', 'rep', {title: 'Samples and files', body: d.staffQueue({rows: [x.sample], mine: () => true})}],
   ['team-dealers', 'CE Team', '/portal/team/dealers', 'rep', {title: 'Dealers', body: s.dealers({companies: [dealer], quotes: x.repQuotes, schedules: x.schedules})}],
   ['team-dealer', 'CE Team', `/portal/team/dealers/${dealer.id}`, 'rep', {title: dealer.name, body: s.dealer({company: dealer, quotes: x.repQuotes, schedules: [x.drafted, x.waiting, ...x.schedules]})}],
   ['team-dealer-prices', 'CE Team', `/portal/team/prices/${x.drafted.id}`, 'rep', {title: x.drafted.name, body: s.schedule({company: dealer, s: x.drafted, cat})}],
   ['team-dealer-quote', 'CE Team', `/portal/team/dealer-quotes/${x.quote.id}`, 'rep', {title: 'Quote 7012', body: s.repQuote({company: dealer, q: x.repQuote, messages: x.quote.dealer_quote_messages, cat})}],
-  ['executive', 'Executive', '/portal/executive', 'executive', {title: 'Pipeline', body: v.executive({rows: x.pipeline, rep: v.report(x.pipeline, cat, new Map([[who.rep.user.id, 'Rae Rep']]))})}],
-  ['admin', 'Admin', '/portal/admin', 'admin', {title: 'People and access', body: v.admin({ctx: who.admin, people: x.people, apps: [x.application], companies: names, trade: [studio, dealer], dealers: s.adminDealers({dealers: [dealer], accounts: new Map([[dealer.id, who.rep.user.id]]), reps: x.people.filter(p => p.roles.includes('rep')), schedules: [x.waiting, ...x.schedules], names})})}],
+  ['executive', 'Executive', '/portal/executive', 'executive', {title: 'Pipeline', body: v.executive({rows: H.rep.rows, rep: v.report(H.rep.rows, cat, new Map([[who.rep.user.id, 'Rae Rep']]), x.now)})}],
+  ['executive-new', 'Executive', '/portal/executive/new', 'executive', {title: 'Pipeline', body: v.executive({rows: [], rep: v.report([], cat, new Map())})}],
+  ['admin-new', 'Admin', '/portal/admin/new', 'admin', {title: 'People and access', body: v.admin({ctx: who.admin, people: x.people.slice(-1), apps: [], companies: names, trade: [], dealers: '', next: []})}],
+  ['admin', 'Admin', '/portal/admin', 'admin', {title: 'People and access', body: v.admin({...roster([x.application]), next: h.adminNext(adminParts), dealers: s.adminDealers({dealers: [dealer], accounts: new Map(), reps: x.people.filter(p => p.roles.includes('rep')), schedules: [x.waiting, ...x.schedules], names})})}],
   ['admin-prices', 'Admin', `/portal/admin/prices/${x.waiting.id}`, 'admin', {title: x.waiting.name, body: s.schedule({company: dealer, s: x.waiting, cat, admin: true})}],
   ['admin-audit', 'Admin', '/portal/admin/audit', 'admin', {title: 'Audit history', body: v.audit({rows: x.log})}],
 ];

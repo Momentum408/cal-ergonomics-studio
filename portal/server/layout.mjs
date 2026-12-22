@@ -7,11 +7,19 @@ export const STAGE = {new: 'Unassigned', assigned: 'Assigned', proposal: 'Propos
 export const badge = (text, tone = '') => html`<span class="badge ${tone}">${text}</span>`;
 export const statusBadge = s => badge(STATUS[s], {submitted: 'wait', in_review: 'go', proposal_ready: 'ready', closed: ''}[s]);
 export const stageBadge = s => badge(STAGE[s], {new: 'wait', assigned: 'go', proposal: 'ready', won: 'won', lost: ''}[s]);
+// every workspace has the same first tab, Home, and names the tool that is open
+const TABS = {client: [['', 'Home'], ['/projects', 'Projects and requests'], ['/people', 'People']],
+  design: [['', 'Home'], ['/projects', 'Projects'], ['/boards', 'Spec boards'], ['/library', 'Library'], ['/compare', 'Compare'], ['/files', 'CAD and files'], ['/requests', 'Samples and requests']],
+  dealer: [['', 'Home'], ['/projects', 'Projects'], ['/quotes', 'Customer quotes'], ['/prices', 'Authorized prices']]};
+const tabNav = (label, base, list, here) => html`<nav class="tabs" aria-label="${label}"><ul>${list.map(([path, text]) => html`<li><a href="${base}${path}"${path === here ? html` aria-current="page"` : ''}>${text}</a></li>`)}</ul></nav>`;
+export const companyTabs = (company, here) => tabNav(company.name, `/portal/c/${company.id}`, TABS[company.kind], here);
+export const staffTabs = here => tabNav('CE Team', '/portal/team', [['', 'Home'], ['/requests', 'Requests'], ['/samples', 'Samples and files'], ['/dealers', 'Dealers']], here);
+export const lineTitle = (cat, l) => l.cfg?.title || cat.product(l.product_id).name;
 export const empty = (title, text, action) => html`<div class="empty"><h3>${title}</h3><p>${text}</p>${action}</div>`;
 
 // Everywhere this person may work, so the current one is always named and one click from the others.
 export function workspaces(ctx) {
-  return [...ctx.companies.map(c => ({href: `/portal/c/${c.id}`, name: c.name, label: KIND[c.kind]})),
+  return [...ctx.companies.map(c => ({href: `/portal/c/${c.id}`, name: c.name, label: KIND[c.kind], company: true})),
     ...ctx.staff.map(r => ({href: {rep: '/portal/team', executive: '/portal/executive', admin: '/portal/admin'}[r], name: 'Cal Ergonomics', label: ROLE[r]}))];
 }
 
@@ -28,7 +36,7 @@ export function page({title, from = 'Cal Ergonomics', ctx, path = '', view = pat
 ${ctx ? html`<details class="who"><summary><span class="who-place">${here ? html`<b>${here.name}</b> <span>${here.label}</span>` : html`<b>My account</b>`}</span></summary>
   <div class="who-menu"><p>Signed in as <b>${ctx.user.name}</b><br>${ctx.user.email}</p>
   ${spaces.length ? html`<h2>Work in</h2><ul>${spaces.map(w => html`<li><a href="${w.href}"${w === here ? html` aria-current="true"` : ''}><b>${w.name}</b> <span>${w.label}</span></a></li>`)}</ul>` : ''}
-  <ul><li><a href="/portal/welcome">Add a company</a></li><li><a href="/portal/security">Password and two-step sign-in</a></li></ul>
+  <ul>${here?.company ? html`<li><a href="${here.href}/people">People and company settings</a></li>` : ''}<li><a href="/portal/welcome">Add a company</a></li><li><a href="/portal/security">Password and two-step sign-in</a></li></ul>
   <form method="post" action="/portal/logout" data-logout><button class="btn quiet">Sign out or switch account</button></form></div></details>` : ''}
 <nav aria-label="Public site"><a href="/products/index.html">Browse products</a></nav></header>
 <main id="main" class="${narrow ? 'narrow' : wide ? 'wide' : ''}">${notice ? html`<p class="notice ${notice.tone || ''}" role="status">${notice.text}</p>` : ''}${body}</main></body></html>`;

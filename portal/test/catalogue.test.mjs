@@ -6,7 +6,7 @@ import {catalogue} from '../server/catalogue.mjs';
 import {compare} from '../server/design-views.mjs';
 
 const cat = catalogue(fileURLToPath(new URL('../../', import.meta.url))), withModels = cat.list.filter(p => cat.details(p.id).models.length);
-const table = entries => String(compare({company: {id: 'x', name: 'x'}, cat, specs: [], picks: {}, entries, saved: []})).match(/<table class="compare">[\s\S]*<\/table>/)[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+const table = entries => String(compare({company: {id: 'x', name: 'x', kind: 'design'}, cat, specs: [], picks: {}, entries, saved: []})).match(/<table class="compare">[\s\S]*<\/table>/)[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
 test('every published model of every product is found as the product page writes it', () => {
   let n = 0;

@@ -76,7 +76,7 @@ try {
   await laptop.waitForURL('**/portal/welcome');
   await laptop.fill('[name=name]', 'Ana North'); await laptop.fill('[name=company]', 'Northlight Clinic'); await laptop.click('main .form .btn');
   await laptop.waitForURL('**/portal/c/*'); const studio = new URL(laptop.url()).pathname;
-  await laptop.locator('[data-local-board]').waitFor(); assert.match(await laptop.locator('main').innerText(), /No saved projects yet/, 'nothing is saved without asking');
+  await laptop.locator('[data-local-board]').waitFor(); assert.match(await laptop.locator('main').innerText(), /Start your first project/, 'nothing is saved without asking');
   await early.goto(mail.link); await early.click('main .btn'); assert.match(await early.locator('.error').innerText(), /expired or was already used/);
   ok('sign-up needs the emailed link; opening it does not spend it, using it does');
 
@@ -105,13 +105,13 @@ try {
   // ---------- one request ----------
   await laptop.goto(at(project)); await laptop.fill('[name=message]', 'We move in March.'); await laptop.dblclick('form[data-once] .btn'); await laptop.waitForURL('**/r/*');
   const requestPath = new URL(laptop.url()).pathname, rid = requestPath.split('/').pop();
-  await laptop.goto(at(studio)); assert.equal(await laptop.locator('tbody tr').count(), 1);
+  await laptop.goto(at(studio + '/projects')); assert.equal(await laptop.locator('tbody tr').count(), 1);
   await phone.goto(at(project)); assert.equal(await phone.locator('[name=message]').count(), 0, 'no second submit from the other device');
   ok('a double click and a second device still make one quote request');
 
   // ---------- other company ----------
   const other = await device(); await login(other, sol);
-  for (const path of [studio, project, requestPath, studio + '/people', '/portal/team', `/portal/team/r/${rid}`, '/portal/executive', `/portal/executive/r/${rid}`, '/portal/admin', '/portal/admin/audit', `/portal/api/projects/${project.split('/').pop()}`]) {
+  for (const path of [studio, studio + '/projects', project, requestPath, studio + '/people', '/portal/team', `/portal/team/r/${rid}`, '/portal/executive', '/portal/executive/pipeline.csv', '/portal/team/requests', `/portal/executive/r/${rid}`, '/portal/admin', '/portal/admin/audit', `/portal/api/projects/${project.split('/').pop()}`]) {
     const r = await other.goto(at(path)); assert.equal(r.status(), 404, path); assert.doesNotMatch(await other.content(), /Northlight|Second floor|Ana North/, path);
   }
   const forged = await other.evaluate(async ([c, p]) => (await fetch('/portal/api/save', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({company: c, project: p, version: 2, name: 'x', items: [{id: 'truly', qty: 1}]})})).status, [studio.split('/').pop(), project.split('/').pop()]);

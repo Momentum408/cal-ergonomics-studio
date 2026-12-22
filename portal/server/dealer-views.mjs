@@ -3,12 +3,11 @@
 // nothing else, so it could not show a cost, a margin or a private note if it tried.
 import {randomUUID} from 'node:crypto';
 import {date, html, money, plural, totals, when} from './html.mjs';
-import {badge, empty} from './layout.mjs';
-import {cover, optsOf, options, pic, printBar, staffTabs, titleOf} from './design-views.mjs';
+import {badge, companyTabs as dealerTabs, empty, staffTabs} from './layout.mjs';
+import {cover, optsOf, options, pic, printBar, titleOf} from './design-views.mjs';
 
 const err = e => e ? html`<p class="error" role="alert">${e}</p>` : '';
 const ok = m => m ? html`<p class="notice" role="status">${m}</p>` : '';
-export const dealerTabs = (company, here) => html`<nav class="tabs" aria-label="${company.name}"><ul>${[['', 'Projects'], ['/quotes', 'Customer quotes'], ['/prices', 'Authorized prices']].map(([p, l]) => html`<li><a href="/portal/c/${company.id}${p}"${p === here ? html` aria-current="page"` : ''}>${l}</a></li>`)}</ul></nav>`;
 const head = (company, here, title, lede, action) => html`<p class="eyebrow">${company.name} · Dealer</p>${dealerTabs(company, here)}<div class="head"><div><h1>${title}</h1>${lede ? html`<p class="lede">${lede}</p>` : ''}</div>${action || ''}</div>`;
 const usd = n => n == null ? '' : new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'}).format(n);
 const OUTCOME = {open: ['Open', 'go'], won: ['Won', 'won'], lost: ['Lost', '']};
@@ -93,4 +92,4 @@ ${newSchedule(company, {quote: q.id, title: 'Price this quote', name: `Quote ${q
 <aside class="card"><h2>Messages with the dealer</h2><ol class="thread">${messages.map(x => html`<li class="${x.from_staff ? 'mine' : ''}"><p class="muted"><b>${x.author_name}</b> · ${when(x.created_at)}</p><p class="pre">${x.body}</p></li>`)}</ol><form method="post" action="/portal/team/dealer-quotes/${q.id}/message" class="form" data-once><label class="field"><span>Reply</span><textarea name="body" rows="3" required maxlength="4000"></textarea></label><button class="btn">Send reply</button></form></aside></div>`; };
 
 // ---------- admin ----------
-export const adminDealers = ({dealers, accounts, reps, schedules, names}) => dealers.length || schedules.length ? html`<h2>Dealer reps</h2>${dealers.length ? html`<ul class="plain card">${dealers.map(c => html`<li><form method="post" action="/portal/admin/dealer-rep" class="row"><input type="hidden" name="company" value="${c.id}"><p><b>${c.name}</b></p><p class="inline"><select name="user" aria-label="Rep for ${c.name}"><option value="">No rep</option>${reps.map(r => html`<option value="${r.user_id}"${accounts.get(c.id) === r.user_id ? html` selected` : ''}>${r.full_name || r.email}</option>`)}</select><button class="btn quiet">Save</button></p></form></li>`)}</ul>` : ''}<h2>Dealer prices</h2>${schedules.length ? scheduleList(schedules, '/portal/admin/prices', names) : html`<p class="muted">Nothing to approve.</p>`}` : '';
+export const adminDealers = ({dealers, accounts, reps, schedules, names}) => dealers.length || schedules.length ? html`<h2 id="dealers">Dealer reps</h2>${dealers.length ? html`<ul class="plain card">${dealers.map(c => html`<li><form method="post" action="/portal/admin/dealer-rep" class="row"><input type="hidden" name="company" value="${c.id}"><p><b>${c.name}</b></p><p class="inline"><select name="user" aria-label="Rep for ${c.name}"><option value="">No rep</option>${reps.map(r => html`<option value="${r.user_id}"${accounts.get(c.id) === r.user_id ? html` selected` : ''}>${r.full_name || r.email}</option>`)}</select><button class="btn quiet">Save</button></p></form></li>`)}</ul>` : ''}<h2>Dealer prices</h2>${schedules.length ? scheduleList(schedules, '/portal/admin/prices', names) : html`<p class="muted">Nothing to approve.</p>`}` : '';

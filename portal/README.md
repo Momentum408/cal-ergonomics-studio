@@ -29,6 +29,8 @@ node portal/test/privacy.browser.mjs    # whose work is shown: expiry, offline, 
 node portal/test/designer.browser.mjs   # an approved design studio's whole workflow, with a rep answering
 node portal/test/dealer.browser.mjs     # a dealer, a rep and an admin: prices, quotes, revisions, customer copy and its PDF
 
+node portal/test/home.browser.mjs       # every role's first page, proposal answers, hand-over, sign-in return paths
+
 node portal/scripts/stack.mjs down      # stop, keep data
 node portal/scripts/stack.mjs reset     # delete this stack's data and start again
 ```
@@ -36,7 +38,7 @@ node portal/scripts/stack.mjs reset     # delete this stack's data and start aga
 To only look at the pages, no Docker, database or account is needed:
 
 ```sh
-node portal/scripts/preview.mjs           # 31 pages from made-up data; open portal/.tmp/preview/index.html
+node portal/scripts/preview.mjs           # 44 pages from made-up data; open portal/.tmp/preview/index.html
 node portal/scripts/preview.mjs --shots   # also pictures at 1280, 390 and 320 wide, a fit check and two PDFs; needs Playwright
 ```
 
@@ -74,6 +76,18 @@ these checks: the server and database decide each one again, and a form left ope
 - Known limits. A private page in view can stay for about 5 seconds after access ended on the server, or up to about 12 if the server stops answering without refusing. A public page only checks the session, every 45 to 55 seconds. A withdrawn price or a changed quote is newer data rather than lost access, so an open page shows it when it is loaded again. Under the cover of a public page the text is still in that tab's memory until identity is settled. A public page waits up to four seconds for an identity answer, then starts without the account's work; an unfinished spec started in that state is not kept. A shared link can carry a configuration in its address, and that stays in the browser's history. Work locked for someone stays in the browser, encrypted, until they sign out there. Work that revision 3 left readable is locked on the first page load that reaches the server.
 - Prices on a board come from the visitor's browser. They are labelled as unverified estimates everywhere and are never copied into a proposal or counted in the executive's proposal totals.
 
+## Home, for each role
+
+The first page after signing in answers "what should I do next?" from records that person may already read (`server/home.mjs`,
+pure functions with their own tests). Nothing is estimated. An empty account says how to start.
+
+- **Client**: a proposal to answer, a message not yet opened, a project to finish or send; the latest proposal, open quotes with the rep's name, saved configurations that open again in the configurator, recent projects. Designers and dealers also get their boards, samples, quotes and prices.
+- **Answering a proposal**: approve with an optional PO number, ask for changes, or decline. An approval is final for that revision. An expired, replaced or partly unpriced proposal can't be approved. Cal staff can't answer.
+- **Rep**: approved orders first, then the queue by waiting time, changes asked for, unread messages, follow-ups due, unsent drafts, proposals about to expire, samples and dealer quotes. A rep can hand a request to a colleague or back to the queue with a required note; access moves at once.
+- **Executive**: what is waiting too long, median time to a rep and to the first proposal with the number of records behind each, and a CSV export. Read-only.
+- **Admin**: applications, prices to check and dealers without a rep. No sales data.
+- "Unread" is set when a person opens a record, never by an open page checking its own access.
+
 ## The designer's workspace
 
 Opens when an admin approves a company as Architect / Designer, and closes at once if the admin ends that access. Work is
@@ -103,7 +117,7 @@ Opens when an admin approves a company as Dealer, and closes at once if the admi
 
 - Dealers can't send a proposal from here or have it accepted online: they send the PDF. Quotes aren't turned into orders. There is no tax or freight calculation, no volume breaks and one currency.
 - Designers can't share a presentation by link: they send the PDF. Sample shipping isn't connected to a carrier. Manufacturer links open other sites and aren't rechecked here.
-- Appointments, documents, accepting a proposal online, email notifications, comparing versions.
+- Appointments, documents, email notifications, comparing versions.
 - Forecast, engagement and time saved: the executive page says they are not measured.
 - Checking browser prices against a price list on the server.
 - Production: needs its own Cal-only origin (not github.io, which other sites share), HTTPS, a mail provider, shared rate limits, backups and an outside security review.
@@ -116,9 +130,9 @@ Signed-in people have `select` only, limited by row policies. Every change goes 
 | Who | Sees | Can do |
 | --- | --- | --- |
 | Architect / Designer (approved) | Also own spec boards, library, comparisons, sample and file requests | Everything on them; owners set the brand |
-| Client, designer, dealer | Own companies, boards, requests, sent proposals | Save boards, submit requests, message the rep; owners also invite and remove people |
+| Client, designer, dealer | Own companies, boards, requests, sent proposals | Save boards, submit requests, answer proposals, message the rep; owners also invite and remove people |
 | Dealer (approved) | Also own authorized prices, quotes and margins | Quote, issue, message the rep; owners set the brand |
-| Rep | Unassigned quote, sample and file requests and their own; never a studio's boards. For assigned dealers: price schedules and shared quotes without the customer or selling prices | Take a request, write notes, proposals and updates, close as won or lost; prepare dealer prices |
+| Rep | Unassigned quote, sample and file requests and their own; never a studio's boards. For assigned dealers: price schedules and shared quotes without the customer or selling prices | Take a request, write notes, proposals, updates and follow-ups, hand over, close as won or lost; prepare dealer prices |
 | Executive | All requests, stages, proposals and notes | Nothing: read-only |
 | Admin | People, staff roles, trade applications, submitted dealer prices, audit history | Grant or revoke staff access (never their own), review trade applications, end trade access, assign dealer reps, approve dealer prices prepared by someone else |
 

@@ -1,11 +1,9 @@
 // The approved designer's pages. No price is ever read, passed or shown here.
 import {randomUUID} from 'node:crypto';
 import {date, html, plural, when} from './html.mjs';
-import {badge, empty} from './layout.mjs';
+import {badge, companyTabs as tabs, empty, staffTabs} from './layout.mjs';
 
 const err = e => e ? html`<p class="error" role="alert">${e}</p>` : '';
-const TABS = [['', 'Projects'], ['/boards', 'Spec boards'], ['/library', 'Library'], ['/compare', 'Compare'], ['/files', 'CAD and files'], ['/requests', 'Samples and requests']];
-export const tabs = (company, here) => html`<nav class="tabs" aria-label="${company.name}"><ul>${TABS.map(([path, label]) => html`<li><a href="/portal/c/${company.id}${path}"${path === here ? html` aria-current="page"` : ''}>${label}</a></li>`)}</ul></nav>`;
 const head = (company, here, title, lede, action) => html`<p class="eyebrow">${company.name} · Architect / Designer</p>${tabs(company, here)}<div class="head"><div><h1>${title}</h1>${lede ? html`<p class="lede">${lede}</p>` : ''}</div>${action || ''}</div>`;
 export const pic = (cat, id, cfg, size = 96) => { const src = cfg?.thumb || cfg?.img || cat.product(id).img; return src ? html`<img src="${src}" alt="" width="${size}" height="${size}" loading="lazy">` : html`<span class="noimg">No photo</span>`; };
 export const titleOf = (cat, id, cfg) => cfg?.title || cat.product(id).name;
@@ -121,7 +119,6 @@ ${step >= 0 ? html`<ol class="track n${STEPS[r.kind].length}">${STEPS[r.kind].ma
 ${staff ? html`<label class="field"><span>Status</span><select name="status"><option value="">Keep “${LABEL[r.kind][r.status]}”</option>${['in_progress', 'sent', 'done', 'declined'].filter(s => LABEL[r.kind][s] && s !== r.status).map(s => html`<option value="${s}">${LABEL[r.kind][s]}</option>`)}</select></label>` : ''}<label class="field"><span>${staff ? 'Message to the studio' : 'Message to Cal'}</span><textarea name="body" rows="3" maxlength="4000"></textarea>${staff ? html`<small>Say what was sent and how, where a file is, or why something is not available.</small>` : ''}</label><button class="btn">${staff ? 'Save and tell the studio' : 'Send message'}</button></form>
 ${!staff && ['requested', 'in_progress'].includes(r.status) ? html`<form method="post" action="${act}"><input type="hidden" name="version" value="${r.version}"><input type="hidden" name="status" value="cancelled"><button class="link">Cancel this request</button></form>` : ''}`}</aside></div>`; };
 export const staffQueue = ({rows, mine}) => html`<p class="eyebrow">CE Team</p>${staffTabs('/samples')}<h1>Samples and files</h1><p class="lede">Requests from approved design studios.</p><h2>Waiting for a rep (${rows.filter(r => !mine(r)).length})</h2>${rows.some(r => !mine(r)) ? requestTable(rows.filter(r => !mine(r)), '/portal/team/samples', true) : html`<p class="muted">Nothing waiting.</p>`}<h2>Mine</h2>${rows.some(mine) ? requestTable(rows.filter(mine), '/portal/team/samples', true) : html`<p class="muted">Answer a waiting request and it becomes yours.</p>`}`;
-export const staffTabs = here => html`<nav class="tabs" aria-label="CE Team"><ul>${[['', 'Requests'], ['/samples', 'Samples and files'], ['/dealers', 'Dealers']].map(([p, l]) => html`<li><a href="/portal/team${p}"${p === here ? html` aria-current="page"` : ''}>${l}</a></li>`)}</ul></nav>`;
 
 // ---------- brand ----------
 const ACCENTS = {forest: 'Forest', ink: 'Ink', navy: 'Navy', plum: 'Plum', rust: 'Rust', slate: 'Slate'};

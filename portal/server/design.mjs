@@ -2,7 +2,7 @@
 import {HttpError} from './backend.mjs';
 import * as v from './design-views.mjs';
 
-export function designRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, origin}) {
+export function designRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, origin, seen}) {
   const C = `/portal/c/(${UUID})`, retry = e => [400, 409, 422].includes(e.status);
   const studio = (ctx, id) => { const c = companyOf(ctx, id); if (c.kind !== 'design') throw new HttpError(404, 'Not found, or you do not have access.'); return c; };
   const REQ = 'design_requests?select=*,design_request_items(*),design_request_events(*)', reqOrder = '&design_request_items.order=line_no&design_request_events.order=created_at';
@@ -173,11 +173,11 @@ export function designRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, 
         return go(`/portal/c/${m[1]}/requests/${id}`);
       } catch (e) { if (!retry(e)) throw e; return {...await samplesPage(ctx, m[1], form.board, {form, key: form.key, error: e.message}), status: e.status}; }
     }],
-    [`GET ${C}/requests/(${UUID})`, ({ctx, m}) => requestPage(ctx, m[1], m[2])],
+    [`GET ${C}/requests/(${UUID})`, async ({ctx, m, visit}) => { const page = await requestPage(ctx, m[1], m[2]); if (visit) await seen(ctx, m[2]); return page; }],
     [`POST ${C}/requests/(${UUID})`, async ({ctx, m, form}) => { await requestPage(ctx, m[1], m[2]); return answer(ctx, m[2], form, e => requestPage(ctx, m[1], m[2], e), `/portal/c/${m[1]}/requests/${m[2]}`); }],
 
     ['GET /portal/team/samples', async ({ctx}) => { needStaff(ctx, 'rep'); const rows = await api.get(ctx.token, `${REQ},design_request_work!inner(assigned_to)&order=created_at.desc`); return {title: 'Samples and files', body: v.staffQueue({rows, mine: r => r.design_request_work.assigned_to === ctx.user.id})}; }],
-    [`GET /portal/team/samples/(${UUID})`, ({ctx, m}) => staffPage(ctx, m[1])],
+    [`GET /portal/team/samples/(${UUID})`, async ({ctx, m, visit}) => { const page = await staffPage(ctx, m[1]); if (visit) await seen(ctx, m[1]); return page; }],
     [`POST /portal/team/samples/(${UUID})`, async ({ctx, m, form}) => { await staffPage(ctx, m[1]); return answer(ctx, m[1], form, e => staffPage(ctx, m[1], e), `/portal/team/samples/${m[1]}`); }],
 
     [`GET ${C}/brand`, async ({ctx, m, url}) => brandPage(ctx, m[1], {saved: url.searchParams.get('saved')})],

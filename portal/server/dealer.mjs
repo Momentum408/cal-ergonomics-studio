@@ -1,8 +1,9 @@
 // Routes for the approved dealer, the dealer's rep, and the admin who approves prices.
 import {HttpError} from './backend.mjs';
+import {adminNext} from './home.mjs';
 import * as v from './dealer-views.mjs';
 
-export function dealerRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, origin}) {
+export function dealerRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, origin, seen}) {
   const C = `/portal/c/(${UUID})`, retry = e => [400, 403, 409, 422].includes(e.status), day = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '') ? s : null;
   const shop = (ctx, id) => { const c = companyOf(ctx, id); if (c.kind !== 'dealer') throw new HttpError(404, 'Not found, or you do not have access.'); return c; };
   const amount = s => { const t = String(s ?? '').replace(/[$,\s]/g, ''); if (!t) return null; const n = Number(t); if (!Number.isFinite(n) || n < 0 || n > 9999999) throw new HttpError(422, 'Prices must be zero or more. Leave a price empty when it is not known.'); return Math.round(n * 100) / 100; };
@@ -99,7 +100,7 @@ export function dealerRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, 
         const r = await save(ctx, m[1], null, project?.id || null, {name: text(form, 'name', 121), customer: text(form, 'customer', 161), lines}, null, uuidOf(form.key)); return go(`/portal/c/${m[1]}/quotes/${r.quote_id}`);
       } catch (e) { if (!retry(e)) throw e; return {...await quotesPage(ctx, m[1], e.message), status: e.status}; }
     }],
-    [`GET ${C}/quotes/(${UUID})`, ({ctx, m, url}) => quotePage(ctx, m[1], m[2], {saved: DONE[url.searchParams.get('done')]})],
+    [`GET ${C}/quotes/(${UUID})`, async ({ctx, m, url, visit}) => { if (visit) { shop(ctx, m[1]); await getQuote(ctx, m[1], m[2]); await seen(ctx, m[2]); } return quotePage(ctx, m[1], m[2], {saved: DONE[url.searchParams.get('done')]}); }],
     [`POST ${C}/quotes/(${UUID})`, ({ctx, m, form}) => change(ctx, m, form)],
     [`POST ${C}/quotes/(${UUID})/issue`, ({ctx, m, form}) => act(ctx, m, 'issue_dealer_quote', {p_expected_version: +form.version || 0}, 'issued')],
     [`POST ${C}/quotes/(${UUID})/message`, ({ctx, m, form}) => act(ctx, m, 'post_dealer_message', {p_body: text(form, 'body', 4000)}, 'sent')],
@@ -135,7 +136,8 @@ export function dealerRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, 
   ];
 }
 // the dealer part of the admin's first page
-export async function adminDealers({api, token, people, trade, names}) {
+export async function adminDealers({api, token, people, trade, names, apps}) {
   const [accounts, schedules] = await Promise.all([api.get(token, 'dealer_accounts'), api.get(token, 'price_schedules?status=neq.draft&select=id,company_id,quote_id,name,effective_from,effective_to,status,price_rates(id)&order=created_at.desc&limit=100')]);
-  return v.adminDealers({dealers: trade.filter(c => c.kind === 'dealer'), accounts: new Map(accounts.map(a => [a.company_id, a.rep_id])), reps: people.filter(p => p.roles.includes('rep')), schedules: schedules.sort((a, b) => (b.status === 'submitted') - (a.status === 'submitted')), names});
+  const dealers = trade.filter(c => c.kind === 'dealer'), byDealer = new Map(accounts.map(a => [a.company_id, a.rep_id]));
+  return {next: adminNext({apps, companies: names, schedules, dealers, accounts: byDealer}), html: v.adminDealers({dealers, accounts: byDealer, reps: people.filter(p => p.roles.includes('rep')), schedules: schedules.sort((a, b) => (b.status === 'submitted') - (a.status === 'submitted')), names})};
 }
