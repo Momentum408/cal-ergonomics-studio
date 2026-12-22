@@ -17,6 +17,8 @@
     const map = window.calSectionOf || {};
     // Sunline booths open the 3D booth catalog.
     if ((spot.products || []).includes('sun-booth')) return site('catalogue/index.html?category=booths');
+    // Sunline Select cubicles open the 3D cubicle catalog (photos of every Select layout).
+    if ((spot.products || []).includes('sunline-select')) return site('catalogue/index.html?category=cubicles#select-1200');
     const pid = (spot.products || []).find(p => map[p]);
     return pid ? site(`products/sections/${map[pid][0]}/index.html#${map[pid][1]}`) : '';
   };
