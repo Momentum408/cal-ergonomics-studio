@@ -1333,3 +1333,5 @@ div.bld-view{cursor:crosshair;padding:0}
 .bld-room select{max-width:100%;min-height:40px}.truly-cta [hidden],.stage-3d[hidden]{display:none}.studio-gone{margin:0;font-size:14px}.studio-gone[hidden]{display:none}
 .bld-stage>.fine{grid-column:1/-1;margin:0;padding:0 .9rem .8rem}
 @media(max-width:900px){.bld-stage.is3d:not(.big){grid-template-columns:8.5rem 1fr;padding-top:2.6rem}.bld-stage.is3d:not(.big) .bld-view{aspect-ratio:1}.bld-stage.is3d:not(.big) .bld-3d{inset:0}.bld-stage.is3d:not(.big) .orbit-bar{display:none}}
+
+@media (max-width:374px){.lib-tools{flex-wrap:wrap}.models{grid-template-columns:minmax(0,1fr)!important}.models .model{grid-template-columns:4.5rem minmax(0,1fr)}.model .model-name{padding-right:0!important}}

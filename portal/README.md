@@ -30,6 +30,7 @@ node portal/test/designer.browser.mjs   # an approved design studio's whole work
 node portal/test/dealer.browser.mjs     # a dealer, a rep and an admin: prices, quotes, revisions, customer copy and its PDF
 
 node portal/test/home.browser.mjs       # every role's first page, proposal answers, hand-over, sign-in return paths
+node portal/test/public.browser.mjs     # the public site with sign-in: guest, same product again, save, proposal, each role's home
 node portal/test/tools.browser.mjs      # loans, claims, orders, downloads, and who is refused each file
 
 node portal/scripts/stack.mjs down      # stop, keep data
@@ -76,6 +77,15 @@ these checks: the server and database decide each one again, and a form left ope
 - **Print or save as PDF** confirms access first and does nothing if it has ended. The browser's own print command can't wait for an answer, so it follows the 5 seconds. A PDF or printout already made can't be taken back.
 - Known limits. A private page in view can stay for about 5 seconds after access ended on the server, or up to about 12 if the server stops answering without refusing. A public page only checks the session, every 45 to 55 seconds. A withdrawn price or a changed quote is newer data rather than lost access, so an open page shows it when it is loaded again. Under the cover of a public page the text is still in that tab's memory until identity is settled. A public page waits up to four seconds for an identity answer, then starts without the account's work; an unfinished spec started in that state is not kept. A shared link can carry a configuration in its address, and that stays in the browser's history. Work locked for someone stays in the browser, encrypted, until they sign out there. Work that revision 3 left readable is locked on the first page load that reaches the server.
 - Prices on a board come from the visitor's browser. They are labelled as unverified estimates everywhere and are never copied into a proposal or counted in the executive's proposal totals.
+
+## Sign-in on the public site
+
+The public files carry no login link, so the copy on GitHub Pages never shows one that can't work. When this server sends a
+public page it adds one entry to the shared menu: "Sign in", or "My projects" once someone is signed in.
+
+- From a product, the 3D Studio or a selection schedule, signing in returns to that exact address, model and quantity included.
+- From any other page it opens the person's own home.
+- Only addresses on this site are accepted. An address with a shared board in it isn't kept.
 
 ## Home, for each role
 

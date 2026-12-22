@@ -15,7 +15,7 @@
   let active = -1, pos = 0, raf = 0;
 
   // the site header stays on top; the stage fills the rest of the screen
-  const hdr = document.querySelector('.lib-header');
+  const hdr = document.querySelector('.site-head');
   const setH = () => document.documentElement.style.setProperty('--hdr', (hdr ? hdr.offsetHeight : 0) + 'px');
   setH(); addEventListener('resize', setH);
   document.querySelector('[data-sc-pick]')?.addEventListener('change', e => { location.href = e.target.value; });

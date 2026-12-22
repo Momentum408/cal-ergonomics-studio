@@ -89,7 +89,7 @@ try:
         pg = os.path.join(ROOT, 'products', fdir, 'index.html')
         if not os.path.exists(pg):
             continue
-        m = re.search(r'<meta property="og:image" content="[^"]*/products/([^"]+)"', open(pg, encoding='utf-8').read())
+        m = re.search(r'"@type": "Product".*?"image": "[^"]*/products/([^"]+)"', open(pg, encoding='utf-8').read())
         ip = m and os.path.join(ROOT, 'products', m.group(1))
         if ip and os.path.exists(ip):
             px = list(Image.open(ip).convert('L').resize((16, 16)).getdata())

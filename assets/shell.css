@@ -1,0 +1,63 @@
+@font-face{font-family:Saira;src:url("saira.woff2") format("woff2");font-weight:100 900;font-display:swap}
+/* The one header every public page shares. Markup: tools/site/shell.py. Behaviour: assets/shell.js. */
+.site-head{--sh-bg:#0f2225;--sh-ink:#e2efee;--sh-line:#2a4a4e;--sh-soft:#173236;--sh-mark:#f08a6c;
+  position:relative;z-index:900;box-sizing:border-box;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:.75rem;
+  min-height:4rem;height:auto;margin:0;padding:.5rem clamp(1rem,4.3vw,5.5rem);background:var(--sh-bg);color:var(--sh-ink);border:0;border-bottom:1px solid var(--sh-line);
+  font:400 .9rem/1.3 "Saira",Arial,sans-serif;letter-spacing:0;text-transform:none}
+:is(html[data-theme=light],html[data-shell=light]) .site-head{--sh-bg:#f8f7f1;--sh-ink:#19392d;--sh-line:#ccd2c7;--sh-soft:#eaeee3;--sh-mark:#c0532f}
+.lib-page .board-fab{display:none!important}
+.stage>header.site-head{flex-direction:row;align-items:center;gap:.75rem;padding-block:.5rem}
+body:has(main.sc) .site-head,body:has(.sky-journey)>.site-head{position:sticky;top:0}
+.site-head *{box-sizing:border-box}
+.site-head .brand{margin:0;padding:.4rem 0;font-size:clamp(1.3rem,1.9vw,1.7rem);line-height:1.1;letter-spacing:-.075em;white-space:nowrap;color:inherit;text-decoration:none}
+.site-head .brand strong{font-weight:650}
+.site-head :focus-visible{outline:3px solid var(--sh-mark);outline-offset:3px;border-radius:.3rem}
+.sh-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.75rem;margin:0;padding:.4rem 1rem;border:1px solid var(--sh-ink);border-radius:2rem;background:none;color:var(--sh-ink);font:600 .9rem/1.2 "Saira",Arial,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
+.sh-btn:hover{background:var(--sh-soft)}
+.sh-btn b{display:grid;place-items:center;min-width:1.7rem;height:1.7rem;padding:0 .35rem;border-radius:1rem;background:var(--sh-soft);font-size:.82rem;font-weight:600}
+.sh-btn[data-filled] b{background:#f08a6c;color:#081618}
+.sh-board{padding-right:.55rem}
+.sh-start,.sh-start:hover{background:#f08a6c;border-color:#f08a6c;color:#081618}
+.sh-start:hover{background:#f7a189}
+.site-head nav{display:flex;flex-wrap:nowrap;align-items:center;gap:0;margin:0 0 0 auto;padding:0;width:auto;max-width:none;overflow:visible;font-size:.88rem;-webkit-mask-image:none;mask-image:none;position:relative}
+.site-head nav a{display:block;padding:.65rem clamp(.4rem,.72vw,.8rem);border:0;color:inherit;font-weight:400;text-decoration:none;white-space:nowrap;border-radius:.3rem}
+.site-head nav a[aria-current]{font-weight:650}
+.sh-group{display:none}
+.sh-pill{position:absolute;left:0;top:0;height:2px;border-radius:2px;background:var(--sh-mark);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.3,.8,.2,1),width .3s cubic-bezier(.3,.8,.2,1),opacity .2s}
+.sh-pill.on{opacity:1}
+.sh-menu{display:none}
+.site-head nav .sh-start{display:none}
+
+@media (min-width:1200px){
+  .site-head nav .sh-start{display:inline-flex;color:#081618;margin-left:.6rem;padding:.4rem 1rem;border-radius:2rem;font-weight:600}
+  /* a signed-in header has one more link, so the start button waits for a wider screen */
+  .site-head nav:has([data-portal-link]) .sh-start{display:none}
+}
+@media (min-width:1200px) and (max-width:1339px){.site-head nav .sh-start{display:none}.site-head[data-home] nav:not(:has([data-portal-link])) .sh-start{display:inline-flex}.site-head{gap:.5rem}.site-head .sh-long{display:none}.site-head nav{font-size:.84rem}}
+@media (min-width:1500px){.site-head nav:has([data-portal-link]) .sh-start{display:inline-flex}}
+
+/* the office film page: on phones the picture runs under the header */
+@media (max-width:900px) and (orientation:portrait){.chapter-header.site-head{position:sticky;top:0;margin-bottom:calc(-1*var(--chapter-mast,3.8rem))}.stage .stage-heading,.stage .controls{color:#e2efee;background:#0f2225}}
+
+/* Phones, tablets and small laptops: one Menu button, everything in one short panel */
+@media (max-width:1199px){
+  .site-head{gap:.5rem;min-height:3.75rem}
+  .site-head .brand{margin-right:auto}
+  .sh-menu{display:inline-flex}
+  .site-head .sh-long{display:none}
+  .site-head nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;padding:.4rem clamp(1rem,4.3vw,5.5rem) 1.2rem;background:var(--sh-bg);border-bottom:1px solid var(--sh-line);box-shadow:0 24px 40px -22px #000a;
+    grid-template-columns:1fr 1fr;column-gap:1rem;max-height:calc(100svh - 100%);overflow-y:auto;overscroll-behavior:contain;font-size:1rem}
+  .site-head nav[data-open]{display:grid}
+  .site-head nav a{display:flex;align-items:center;min-height:3rem;padding:.4rem 0;border-top:1px solid var(--sh-line);border-radius:0;white-space:normal}
+  .site-head nav a[aria-current]{box-shadow:inset 3px 0 0 var(--sh-mark);padding-left:.75rem}
+  .sh-group{display:block;grid-column:1/-1;margin:.9rem 0 .35rem;font-size:.85rem;font-weight:600;opacity:.85}
+  .site-head nav .sh-start,.site-head nav [data-portal-link]{display:flex;justify-content:center;margin-top:.9rem;padding:.4rem 1rem;border:1px solid var(--sh-ink);border-radius:2rem;font-weight:600}
+  .site-head nav .sh-start{border-color:#f08a6c;color:#081618;grid-column:1/-1}
+  .site-head nav:has([data-portal-link]) .sh-start{grid-column:auto}
+  .sh-pill{display:none}
+}
+@media (max-width:359px){.sh-btn{padding-inline:.75rem}.sh-board{padding-right:.4rem}.site-head .brand{font-size:1.2rem}}
+@media (max-height:460px){.site-head{min-height:3rem;padding-block:.15rem}}
+@media (prefers-reduced-motion:reduce){.sh-pill{transition:none}}
+@media (forced-colors:active){.site-head nav a[aria-current]{text-decoration:underline}}
+@media print{.site-head{display:none!important}}

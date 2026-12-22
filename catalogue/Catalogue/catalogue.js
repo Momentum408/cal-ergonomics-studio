@@ -437,7 +437,7 @@ async function boardAdd(){
 }
 function renderBoardButton(){$('#board-add-btn').textContent=studioContext?.line?'Update this line on my project board':'Add this configuration to project board';}
 function boardSaid(message){
-  const st=$('#board-status');st.replaceChildren(message+' \u00b7 ');
+  dispatchEvent(new Event('cal:board'));const st=$('#board-status');st.replaceChildren(message+' \u00b7 ');
   const a=document.createElement('a');a.href='../index.html#project-board';a.textContent='Open project board';st.append(a);
 }
 $('#board-add-btn').onclick=boardAdd;

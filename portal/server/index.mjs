@@ -31,7 +31,14 @@ const dayOf = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '') ? s : null;
 const text = (form, k, max = 5000) => String(form[k] ?? '').slice(0, max).trim();
 const uuidOf = value => { if (!new RegExp(`^${UUID}$`).test(value || '')) throw new HttpError(404, 'Not found.'); return value; };
 // only paths inside the portal, so a login link can never bounce someone to another site
-const safeNext = n => typeof n === 'string' && n.length < 300 && /^\/portal\/[\w\-\/]*$/.test(n) ? n : '';
+// Where to go after signing in: a page of this site and nothing else. Work in progress on a public page keeps its address.
+const PUBLIC_WORK = /^\/(products\/[\w-]+|catalogue|spaces)\/([\w-]+\.html)?$/;
+export function safeNext(n) {
+  if (typeof n !== 'string' || n.length > 1500 || !/^\/[^/\\]/.test(n) || /[\s\\\x00-\x1f]/.test(n)) return '';
+  if (/^\/portal\/[\w\-/]*$/.test(n)) return n;
+  const u = new URL(n, 'http://site.invalid');
+  return u.origin === 'http://site.invalid' && PUBLIC_WORK.test(u.pathname) && !u.searchParams.has('board') ? u.pathname + u.search + u.hash : '';
+}
 
 // Slows password and code guessing. In memory: enough for one local process.
 const attempts = new Map();

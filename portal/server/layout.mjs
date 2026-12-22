@@ -36,6 +36,7 @@ export function page({title, from = 'Cal Ergonomics', ctx, path = '', view = pat
 ${ctx ? html`<details class="who"><summary><span class="who-place">${here ? html`<b>${here.name}</b> <span>${here.label}</span>` : html`<b>My account</b>`}</span></summary>
   <div class="who-menu"><p>Signed in as <b>${ctx.user.name}</b><br>${ctx.user.email}</p>
   ${spaces.length ? html`<h2>Work in</h2><ul>${spaces.map(w => html`<li><a href="${w.href}"${w === here ? html` aria-current="true"` : ''}><b>${w.name}</b> <span>${w.label}</span></a></li>`)}</ul>` : ''}
+  <h2>Products</h2><ul><li><a href="/products/index.html">Product Library</a></li><li><a href="/catalogue/index.html">3D Studio</a></li></ul>
   <ul>${here?.company ? html`<li><a href="${here.href}/people">People and company settings</a></li>` : ''}<li><a href="/portal/welcome">Add a company</a></li><li><a href="/portal/security">Password and two-step sign-in</a></li></ul>
   <form method="post" action="/portal/logout" data-logout><button class="btn quiet">Sign out or switch account</button></form></div></details>` : ''}
 <nav aria-label="Public site"><a href="/products/index.html">Browse products</a></nav></header>

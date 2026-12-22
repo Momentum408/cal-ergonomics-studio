@@ -464,8 +464,6 @@ def foot(depth, scripts=''):
   <script src="{up}spaces/space-data.js?v=p3" defer></script>
   <script src="{up}products/catalog-data.js?v=1" defer></script>
   <script src="{up}spaces/project-board.js?v=r28" defer></script>
-  <script src="{up}products/site-nav.js?v=1" defer></script>
-  <script src="{up}products/nav-fx.js?v=5" defer></script>
 {scripts}</body>
 </html>
 '''
@@ -702,70 +700,18 @@ def build(args):
     sec = sections.build(fams, media_list, head, foot, esc, out_p, srcset, MAKERS)
     print('sections', sec)
     write_data(fams, out_p)
-    seo_pass(fams)
+    shell_pass()
     n = media.copy(out_p)
     report(fams)
     print(f'{len(fams)} families, {sum(len(f["models"]) for f in fams)} models, {n} images')
 
 
-# Staging vs production: the github.io copy is a staging site, so generated pages carry noindex and
-# canonical URLs on SITE. At launch set SITE to the production origin and STAGING = False, then rebuild.
-SITE = 'https://momentum408.github.io/cal-ergonomics-studio/'
-STAGING = True
-
-
-def seo_pass(fams):
-    by_id = {f['id']: f for f in fams}
-    urls = ['', 'spaces/index.html', 'showroom/index.html', 'about/index.html']
-    for top in ('products', 'manufacturers', 'resources'):
-        for dp, _, fs in os.walk(os.path.join(ROOT, top)):
-            if 'index.html' not in fs or '/media' in dp:
-                continue
-            path = os.path.join(dp, 'index.html')
-            rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
-            url = SITE + rel[:-len('index.html')]
-            urls.append(rel[:-len('index.html')])
-            html = open(path, encoding='utf-8').read()
-            if '<link rel="canonical"' in html:
-                continue
-            title = re.search(r'<title>(.*?)</title>', html).group(1)
-            desc = (re.search(r'<meta name="description" content="([^"]*)"', html) or [None, ''])[1]
-            fid = rel.split('/')[1] if rel.startswith('products/') and rel.count('/') == 2 else None
-            f = by_id.get(fid)
-            img = ''
-            if f and f.get('hero'):
-                img = SITE + 'products/' + f['hero']['src']
-            tags = [f'<link rel="canonical" href="{url}">', f'<meta property="og:type" content="{"product" if f else "website"}">',
-                    f'<meta property="og:site_name" content="Cal Ergonomics">', f'<meta property="og:title" content="{title}">',
-                    f'<meta property="og:description" content="{desc}">', f'<meta property="og:url" content="{url}">']
-            if img:
-                tags.append(f'<meta property="og:image" content="{img}">')
-            if STAGING:
-                tags.append('<meta name="robots" content="noindex">')
-            ld = []
-            if f:
-                # facts only: no offers, prices, ratings or availability
-                ld.append({'@context': 'https://schema.org', '@type': 'Product', 'name': f['name'], 'brand': {'@type': 'Brand', 'name': f['maker']},
-                           'category': f['cat'], 'url': url, **({'image': img} if img else {}), **({'description': desc} if desc else {})})
-                ld.append({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-                    {'@type': 'ListItem', 'position': 1, 'name': 'Products', 'item': SITE + 'products/'},
-                    {'@type': 'ListItem', 'position': 2, 'name': f['maker'], 'item': SITE + f'manufacturers/{f["makerSlug"]}/'},
-                    {'@type': 'ListItem', 'position': 3, 'name': f['name'], 'item': url}]})
-            if rel == 'manufacturers/index.html':
-                ld.append({'@context': 'https://schema.org', '@type': 'FurnitureStore', 'name': 'Cal Ergonomics', 'url': SITE,
-                           'telephone': '+1-408-253-0985', 'email': 'support@omcal.com',
-                           'address': {'@type': 'PostalAddress', 'streetAddress': '21730 Stevens Creek Blvd, Suite 103', 'addressLocality': 'Cupertino', 'addressRegion': 'CA', 'postalCode': '95014', 'addressCountry': 'US'},
-                           'openingHours': 'Mo-Fr 09:00-17:00', 'areaServed': ['Northern California', 'Northern Nevada']})
-            for d in ld:
-                tags.append('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace('</', '<\\/') + '</script>')
-            html = html.replace('</title>\n', '</title>\n  ' + '\n  '.join(tags) + '\n', 1)
-            open(path, 'w', encoding='utf-8').write(html)
-    with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as fh:
-        fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-                 ''.join(f'  <url><loc>{SITE}{u}</loc></url>\n' for u in sorted(set(urls))) + '</urlset>\n')
-    with open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8') as fh:
-        fh.write(('# Staging copy: pages carry noindex. At launch, allow crawling and list the production sitemap.\n' if STAGING else '') +
-                 f'User-agent: *\n{"Disallow:" if not STAGING else "Allow: /"}\nSitemap: {SITE}sitemap.xml\n')
+def shell_pass():
+    """Header, search and sharing metadata, sitemap.xml and robots.txt for every public page: tools/site/shell.py."""
+    import sys as _sys
+    _sys.path.insert(0, os.path.join(ROOT, 'tools', 'site'))
+    import shell
+    shell.main()
 
 
 def mi_src(m):
@@ -1272,9 +1218,17 @@ def family_page(f, fams):
             {'code': m['code'], 'group': m['group'], 'label': om_name(m), 'dims': m['dims'], 'options': m['options'], 'url': m['url'], 'fab': m.get('fab', [])} for m in models],
             'fabrics': f.get('fabrics', [])}, ensure_ascii=False, separators=(',', ':'))
         jsdata = f'<script type="application/json" id="family-data" data-src="spec.json?v={hashlib.md5(f["_spec"].encode()).hexdigest()[:8]}"></script>'
-    ld = json.dumps({'@context': 'https://schema.org', '@type': 'ProductGroup', 'name': f['name'], 'brand': {'@type': 'Brand', 'name': f['maker']},
-                     'description': desc, 'url': f'https://momentum408.github.io/cal-ergonomics-studio/products/{f["id"]}/',
-                     **({'image': f'https://momentum408.github.io/cal-ergonomics-studio/products/{f["hero"]["src"]}'} if f['hero'] else {})}, ensure_ascii=False)
+    # facts only: no offers, prices, ratings or availability. tools/site/shell.py puts these in the page head.
+    with open(os.path.join(ROOT, 'tools', 'site', 'site.json'), encoding='utf-8') as fh:
+        site = json.load(fh)['base']
+    url = f'{site}products/{f["id"]}/'
+    ld = '</script>\n  <script type="application/ld+json">'.join(json.dumps(d, ensure_ascii=False).replace('</', '<\\/') for d in (
+        {'@context': 'https://schema.org', '@type': 'Product', 'name': f['name'], 'brand': {'@type': 'Brand', 'name': f['maker']}, 'category': f['cat'], 'url': url,
+         **({'image': f'{site}products/{f["hero"]["src"]}'} if f['hero'] else {}), 'description': desc},
+        {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Products', 'item': f'{site}products/'},
+            {'@type': 'ListItem', 'position': 2, 'name': f['maker'], 'item': f'{site}manufacturers/{f["makerSlug"]}/'},
+            {'@type': 'ListItem', 'position': 3, 'name': f['name'], 'item': url}]}))
     return head(title, desc, depth) + f'''  <main id="main" class="pp" data-family="{esc(f["id"])}">
     {crumbs([("Products", "../index.html"), (f["maker"], f"../../manufacturers/{f['makerSlug']}/index.html"), (f["name"], None)])}
     <section class="pp-hero" aria-labelledby="pp-title" data-hero>
@@ -1333,7 +1287,7 @@ def family_page(f, fams):
     <p class="lb-caption">Geometry from {esc(f['maker'])}’s own 3D CAD file for each model. Upholstery is shown in a neutral dark finish and some files show the model without arms; colors, fabrics and arms are chosen in the spec. On a phone, “View in your space” places it in the room at full size.</p>
   </dialog>
   <script type="application/ld+json">{ld}</script>
-  <script type="application/ld+json">{faq_ld}</script>
+  {f'<script type="application/ld+json">{faq_ld}</script>' if faq_ld else ''}
   {jsdata}
 ''' + foot(depth, '  <script src="../product.js?v=37" defer></script>\n')
 

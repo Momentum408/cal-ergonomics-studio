@@ -2,15 +2,13 @@
 import {addWaiting, call, changed, conceal, dropWaiting, identify, link, onIdentity, read, setLink, state, waiting} from './store.js';
 
 const nav = document.querySelector('header nav'), door = document.createElement('a');
-if (nav) {
-  door.dataset.portalLink = '';
-  if (nav.hasAttribute('data-navfx') && nav.querySelector('.wide')) door.className = 'wide';
-  nav.append(door);
-}
+if (nav) { door.dataset.portalLink = ''; const start = nav.querySelector('.sh-start'); if (start) start.before(door); else nav.append(door); }
 let paint = () => {};
 const paintAll = () => {
   const signedIn = state.status === 'account';
-  door.href = signedIn ? '/portal/' : '/portal/login'; door.textContent = signedIn ? 'My projects' : 'Sign in';
+  // from a product or the 3D Studio, signing in comes back to the same configuration
+  const work = /^\/(products\/(?!sections\/)[\w-]+|catalogue)\/|^\/spaces\/spec\.html/.test(location.pathname) && !new URLSearchParams(location.search).has('board');
+  door.href = signedIn ? '/portal/' : '/portal/login' + (work ? '?next=' + encodeURIComponent(location.pathname + location.search + location.hash) : ''); door.textContent = signedIn ? 'My projects' : 'Sign in';
   paint();
 };
 
@@ -58,5 +56,6 @@ function connect(dialog) {
 const dialog = document.querySelector('dialog.board');
 if (dialog) connect(dialog); else new MutationObserver((_, o) => { const d = document.querySelector('dialog.board'); if (d) { o.disconnect(); connect(d); } }).observe(document.body, {childList: true});
 onIdentity(paintAll);
+door.addEventListener('pointerdown', paintAll); door.addEventListener('focus', paintAll); // the address may have changed since
 paintAll();
 identify();
