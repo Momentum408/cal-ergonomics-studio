@@ -78,8 +78,14 @@
     if (!t || !mainImg) return;
     current = t;
     const full = t.dataset.full, w = +t.dataset.w;
-    mainImg.removeAttribute('srcset');
-    mainImg.src = w > 840 ? full.replace(/\.webp$/, '-800.webp') : full;
+    // same sharpness as full screen: let the browser pick 800 / full / zoom file for the stage's real pixel width
+    const set = [];
+    if (w > 840) set.push(full.replace(/\.webp$/, '-800.webp') + ' 800w');
+    set.push(full + ' ' + w + 'w');
+    if (t.dataset.zoom && +t.dataset.zw > w) set.push(t.dataset.zoom + ' ' + t.dataset.zw + 'w');
+    mainImg.srcset = set.join(', ');
+    mainImg.sizes = '(max-width:900px) 92vw, 52vw';
+    mainImg.src = full;
     mainImg.width = w; mainImg.height = +t.dataset.h;
     mainImg.alt = t.dataset.label;
     mainBtn.className = 'stage-view ' + t.dataset.kind;

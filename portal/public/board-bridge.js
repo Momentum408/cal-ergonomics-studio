@@ -1,14 +1,17 @@
 // Added to the public pages by the local portal server only, after gate.js. Connects the existing project board to an account.
 import {addWaiting, call, changed, conceal, dropWaiting, identify, link, onIdentity, read, setLink, state, waiting} from './store.js';
 
-const nav = document.querySelector('header nav'), door = document.createElement('a');
-if (nav) { door.dataset.portalLink = ''; const start = nav.querySelector('.sh-start'); if (start) start.before(door); else nav.append(door); }
+// the published menu may already have a sign-in link; use that one, so there are never two
+const nav = document.querySelector('header nav'), ready = document.querySelector('header a[data-portal-link]'), door = ready || document.createElement('a');
+if (nav && !ready) { door.dataset.portalLink = ''; const start = nav.querySelector('.sh-start'); if (start) start.before(door); else nav.append(door); }
+const also = [...document.querySelectorAll('a[href$="/portal/login"]')].filter(a => a !== door); // the homepage's phone list has its own
 let paint = () => {};
 const paintAll = () => {
   const signedIn = state.status === 'account';
   // from a product or the 3D Studio, signing in comes back to the same configuration
   const work = /^\/(products\/(?!sections\/)[\w-]+|catalogue)\/|^\/spaces\/spec\.html/.test(location.pathname) && !new URLSearchParams(location.search).has('board');
   door.href = signedIn ? '/portal/' : '/portal/login' + (work ? '?next=' + encodeURIComponent(location.pathname + location.search + location.hash) : ''); door.textContent = signedIn ? 'My projects' : 'Sign in';
+  for (const a of also) { a.href = door.href; a.textContent = signedIn ? 'Open your dashboard' : 'Sign in to your dashboard'; }
   paint();
 };
 

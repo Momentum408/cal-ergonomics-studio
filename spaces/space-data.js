@@ -257,7 +257,7 @@ const spaces = {
     drawerNote:'The office is illustrative and shows typical applications. The products listed are real options; confirm models, finishes and lead times with your Cal Ergonomics rep.',
     groups:[
       {id:'chair', zone:'Open office', label:'Task chairs', maker:'OM Seating', products:['truly'], related:{title:'Other task seating', products:['om5-evolved']}},
-      {id:'cubicle', zone:'Open office', label:'Cubicles & workstations', maker:'Sunline', products:['sun-signature'], related:{title:'Coordinate with', products:['mw-desk']}},
+      {id:'cubicle', zone:'Open office', label:'Cubicles & workstations', maker:'Sunline', products:['sunline-select'], related:{title:'Also from Sunline', products:['sun-signature','mw-desk']}},
       {id:'pod', zone:'Focus & meeting', label:'Privacy booths', maker:'Sunline', products:['sun-booth'], related:{title:'Glass enclosures', products:['sun-glass']}},
       {id:'lounge', zone:'Lounge & social', label:'Lounge seating', maker:'Flexxform', products:['ff-sol'], related:{title:'Related lounge pieces', products:['ff-modular','ff-lounge','ff-ottomans']}},
       {id:'table', zone:'Lounge & social', label:'Tables', maker:'Simii', products:['si-cafe'], related:{title:'Lounge tables', products:['ff-tables']}},
