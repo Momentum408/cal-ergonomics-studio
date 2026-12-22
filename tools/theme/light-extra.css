@@ -1,0 +1,18 @@
+/* Light versions of rules added after the dark theme (library labels, floating configure preview) */
+html[data-theme=light]{
+& .lib-grid.grouped .card.t-first::before{border-top-color:#58705f;color:#44554b}
+& .bld-stage{background:radial-gradient(120% 90% at 50% 20%,#ffffff,#eef0e8);border-color:#ccd2c7}
+& .bld-view img{filter:drop-shadow(0 16px 18px #19392d33)}
+& .bld-lens{background-color:#fff;border-color:#19392d}
+& .bld-swatches li{border-color:#ccd2c7;background:#fff}
+& .bld-stage figcaption{color:#44554b}
+& .bld-stage figcaption strong{color:#19392d}
+& .bld-hint{color:#9e6129}
+& .bld-mode{background:#ffffffd9;box-shadow:0 1px 4px #19392d22}
+& .bld-mode button{color:#44554b}
+& .bld-mode button[aria-pressed=true]{background:#19392d;color:#fff}
+& .bld-enlarge{background:#ffffffd9;color:#19392d}
+& .bld-3d .orbit-bar{color:#44554b}
+& .bld-3d .orbit-bar button{background:#ffffffcc;color:#19392d}
+& .bld-3d .orbit-status{color:#44554b}
+}
