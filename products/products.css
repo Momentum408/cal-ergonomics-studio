@@ -1245,3 +1245,8 @@ h1 em,h2 em,h3 em,.h1-serif em,.firm h2 em{font-style:normal!important}
   .lib-header:has(nav[data-open]){box-shadow:0 18px 40px -18px rgba(23,35,27,.35)}
   .lib-header nav[data-open]{background:var(--paper,#f8f7f1);padding-bottom:.6rem}
 }
+/* Manufacturers: the logo face shows first; hover, focus or the flip button turns to the product */
+.mk-card .mk-back{transform:none}
+.mk-card .mk-front{transform:rotateY(180deg)}
+.mk-card a.mk-flip:focus-visible .mk-back{outline:none}
+.mk-card a.mk-flip:focus-visible .mk-front{outline:3px solid var(--ink);outline-offset:3px}
