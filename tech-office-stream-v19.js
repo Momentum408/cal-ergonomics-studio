@@ -2,21 +2,7 @@
 // Each hosted piece contains consecutive sample bytes from the same master.
 const filmBase = new URL('tech-office-film-v19/', self.registration.scope);
 const master = new URL('office-master.mp4', filmBase).href;
-const parts = [["office-part-r00.bin",0,819200],
-  ["office-part-r01.bin",0,3145728],
-  ["office-part-r02.bin",0,3145728],
-  ["office-part-r03.bin",0,3145728],
-  ["office-part-r04.bin",0,3145728],
-  ["office-part-r05.bin",0,3145728],
-  ["office-part-r06.bin",0,3145728],
-  ["office-part-r07.bin",0,3145728],
-  ["office-part-r08.bin",0,3145728],
-  ["office-part-r09.bin",0,3145728],
-  ["office-part-r10.bin",0,3145728],
-  ["office-part-r11.bin",0,3145728],
-  ["office-part-r12.bin",0,3145728],
-  ["office-part-r13.bin",0,3145728],
-  ["office-part-r14.bin",0,2412932]];
+const parts = [["office-part-u00.bin",0,819200],["office-part-u01.bin",819200,3145728],["office-part-u02.bin",3964928,3145728],["office-part-u03.bin",7110656,3145728],["office-part-u04.bin",10256384,3145728],["office-part-u05.bin",13402112,3145728],["office-part-u06.bin",16547840,3145728],["office-part-u07.bin",19693568,3145728],["office-part-u08.bin",22839296,3145728],["office-part-u09.bin",25985024,3145728],["office-part-u10.bin",29130752,3145728],["office-part-u11.bin",32276480,3145728],["office-part-u12.bin",35422208,3145728],["office-part-u13.bin",38567936,3145728],["office-part-u14.bin",41713664,3145728],["office-part-u15.bin",44859392,515035]];
 const fileSize = parts.reduce((size, [, , length]) => size + length, 0);
 // Adjacent forward and reverse seeks often request bytes from the same piece.
 const recentParts = new Map();

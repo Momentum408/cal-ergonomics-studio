@@ -378,6 +378,88 @@
     if (arms.options.length) out.splice(Math.min(1, out.length), 0, arms);
     return out;
   }
+  // Live 3D for chairs that have a catalogue model (Truly): the same viewer as the 3D studio, fed the picks below.
+  const live3d = {ok: false, on: true, chair: null, viewer: null};
+  const catRoot = new URL('../../catalogue/Catalogue/', location.href);
+  const loadScript = src => new Promise((res, rej) => { const t = document.createElement('script'); t.src = src; t.onload = res; t.onerror = rej; document.head.append(t); });
+  if (fam.id === 'truly' && matchMedia('(min-width:0px)').matches) {
+    (async () => {
+      try {
+        if (!window.chairCatalogue) await loadScript(new URL('chairs.js?v=r16', catRoot));
+        const cat = window.chairCatalogue || (typeof chairCatalogue !== 'undefined' ? chairCatalogue : null);
+        live3d.chair = cat && cat.find(c => c.slug === fam.id);
+        if (!live3d.chair) return;
+        if (!window.ChairOrbit) await loadScript(new URL('chair-orbit.js?v=ctl4', catRoot));
+        live3d.viewer = window.ChairOrbit.createViewer(catRoot);
+        live3d.ok = true; render();
+      } catch (e) { console.warn('live 3D unavailable', e); }
+    })();
+  }
+  const norm3 = v => String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  function selection3d() {
+    const ch = live3d.chair, picked = new Set();
+    Object.values(opts).forEach(v => String(v).split(/\s*·\s*|\s+\|\s+/).forEach(x => picked.add(norm3(x))));
+    const mech = (model.code.match(/^TY6(.+?)8/i) || [])[1];
+    if (mech) picked.add(norm3(mech));
+    const list = ch.parts.map((part, i) => {
+      let idx = part.options.findIndex(o => picked.has(norm3(o.code)) || picked.has(norm3(o.order)));
+      if (part.key === 'nameplate' && idx < 0) { const pb = ch.parts.find(p => p.key === 'polyback').options.find(o => picked.has(norm3(o.code))); if (pb) idx = part.options.findIndex(o => norm3(o.code) === 'N' + norm3(pb.code)); }
+      if (part.key === 'seatFabric' || part.key === 'backFabric') { const f = opts.Fabric && norm3(String(opts.Fabric).split(/\s|·/)[0]); const k = f ? part.options.findIndex(o => norm3(o.code) === f) : -1; if (k >= 0) idx = k; }
+      if (idx < 0) idx = ch.defaults[i] || 0;
+      return {...part.options[idx], index: idx, group: part.key};
+    });
+    return list;
+  }
+  function mount3d() {
+    const slot = host.querySelector('[data-bld-3d]');
+    if (!slot || !live3d.viewer) return;
+    live3d.viewer.mount(slot, live3d.chair, selection3d());
+  }
+  // Floating preview: the model photo rides down the page beside the options, shows each pick, and has a zoom box.
+  function stageHTML(picks) {
+    const chip = [...document.querySelectorAll('[data-model-chip]')].find(x => x.dataset.modelChip === model.code);
+    const full = chip?.dataset.full || document.querySelector('.stage-img')?.getAttribute('src') || '';
+    if (!full) return '';
+    const th = [...document.querySelectorAll('[data-thumbs] [data-full]')].find(t => t.dataset.full === full);
+    const zoom = th?.dataset.zoom || full;
+    const cut = !th || th.dataset.kind === 'cutout';
+    const live = live3d.ok && live3d.on;
+    return `<figure class="bld-stage${cut ? ' cut' : ''}${live ? ' is3d' : ''}" data-bld-stage>
+      ${live3d.ok ? `<div class="bld-mode" role="group" aria-label="Preview"><button type="button" data-bld-mode="3d" aria-pressed="${live}">Live 3D</button><button type="button" data-bld-mode="photo" aria-pressed="${!live}">Photo</button></div>` : ''}
+      ${live ? `<div class="bld-view" data-bld-zoom="">
+        <div class="bld-3d" data-bld-3d></div>
+        <span class="bld-lens" aria-hidden="true"></span>
+        <button type="button" class="bld-enlarge" aria-label="Enlarge the 3D preview">⤢</button>
+      </div>` : `<button type="button" class="bld-view" data-bld-zoom="${esc(zoom)}" aria-label="Zoom into ${esc(model.label || model.code)}">
+        <img src="${esc(full)}" alt="${esc(fam.name)} ${esc(model.code)}" decoding="async">
+        <span class="bld-lens" aria-hidden="true"></span>
+      </button>`}
+      ${picks.length ? `<ul class="bld-swatches" aria-label="Your picks">${picks.map(o => `<li title="${esc(o.label)}"><img src="${esc(o.img)}" alt="" width="44" height="44" loading="lazy"><span class="vh">${esc(o.label)}</span></li>`).join('')}</ul>` : ''}
+      <figcaption><strong>${esc(model.code)}</strong> <span>${picks.length ? picks.length + ' pick' + (picks.length > 1 ? 's' : '') + ' shown' : 'Pick options to see them here'}</span><span class="bld-hint">Hover to zoom · tap to enlarge</span></figcaption>
+    </figure>`;
+  }
+  // zoom box follows the pointer over the floating photo; tap or Enter opens it large
+  host.addEventListener('pointermove', e => {
+    const v = e.target.closest('.bld-view'); if (!v || e.pointerType === 'touch') return;
+    const r = v.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    const lens = v.querySelector('.bld-lens');
+    if (v.querySelector('[data-bld-3d]')) { if (!v.classList.contains('zooming')) { const snap = live3d.viewer?.snapshot(); if (snap) lens.style.backgroundImage = `url("${snap}")`; } }
+    else if (!lens.style.backgroundImage) lens.style.backgroundImage = `url("${v.dataset.bldZoom}")`;
+    lens.style.left = (x * 100) + '%'; lens.style.top = (y * 100) + '%';
+    lens.style.backgroundPosition = `${x * 100}% ${y * 100}%`; v.classList.add('zooming');
+  });
+  host.addEventListener('pointerup', e => { const v = e.target.closest?.('.bld-view'); if (v && v.querySelector('[data-bld-3d]')) v.classList.remove('zooming'); });
+  host.addEventListener('pointerleave', e => { host.querySelector('.bld-view.zooming')?.classList.remove('zooming'); }, true);
+  host.addEventListener('pointerout', e => { const v = e.target.closest?.('.bld-view'); if (v && !v.contains(e.relatedTarget)) v.classList.remove('zooming'); });
+  host.addEventListener('click', e => {
+    const md = e.target.closest('[data-bld-mode]');
+    if (md) { live3d.on = md.dataset.bldMode === '3d'; render(); return; }
+    if (e.target.closest('.orbit-bar')) return;
+    const v = e.target.closest('.bld-view'); if (!v) return;
+    if (v.querySelector('[data-bld-3d]') && !e.target.closest('.bld-enlarge')) return;
+    const st = v.closest('[data-bld-stage]'); st.classList.toggle('big');
+    v.setAttribute('aria-expanded', String(st.classList.contains('big')));
+  });
   function render() {
     queueMicrotask(() => window.calSetQuote?.(model.code, Object.keys(opts).length ? [model.code, ...Object.values(opts)].join(' · ') : '', qty));
     const hs = document.querySelector('[data-model-select]');
@@ -421,6 +503,7 @@
         ${groups || '<p class="muted">OM lists no separate options for this model. Fabric and finish are chosen with your rep.</p>'}
       </div>
       <div class="bld-out" aria-live="polite">
+        ${stageHTML(picks)}
         <h3>Your spec</h3>
         <p class="bld-code">${esc(spec)}</p>
         ${picks.length ? `<ul class="bld-picks">${picks.map(o => `<li><img src="${esc(o.img)}" alt="" width="64" height="64" loading="lazy"><span>${esc(o.label)}</span></li>`).join('')}</ul>` : ''}
@@ -434,6 +517,7 @@
       </div>`;
     try { if (localStorage.getItem('cal-units') === 'cm') setUnit('cm'); } catch {}
     save();
+    mount3d();
   }
   function link() {
     const p = new URLSearchParams();

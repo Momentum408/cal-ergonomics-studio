@@ -465,7 +465,7 @@ def foot(depth, scripts=''):
   <script src="{up}products/catalog-data.js?v=1" defer></script>
   <script src="{up}spaces/project-board.js?v=r27" defer></script>
   <script src="{up}products/site-nav.js?v=1" defer></script>
-  <script src="{up}products/nav-fx.js?v=4" defer></script>
+  <script src="{up}products/nav-fx.js?v=5" defer></script>
 {scripts}</body>
 </html>
 '''
@@ -1313,7 +1313,7 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=34" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=36" defer></script>\n')
 
 
 DIM_LABEL = {'com': 'Customer’s own material (COM)', 'travel range (ht.)': 'Seat-height adjustment', 'travel range': 'Seat-height adjustment'}
@@ -1673,7 +1673,7 @@ def library_page(fams):
     <div class="compare-bar" data-compare hidden><p><strong data-compare-n>0</strong> selected to compare</p><button class="btn" type="button" data-compare-open>Compare</button><button class="textlink" type="button" data-compare-clear>Clear</button></div>
     <dialog class="compare-dialog" aria-labelledby="cmp-title"><div class="dialog-title"><h2 id="cmp-title">Compare</h2><button class="close" type="button" data-compare-close>Close</button></div><div data-compare-body></div></dialog>
   </main>
-''' + foot(1, '  <script src="library.js?v=10" defer></script>\n')
+''' + foot(1, '  <script src="library.js?v=11" defer></script>\n')
 
 
 MAKER_SHORT = {

@@ -16,6 +16,7 @@
   cards.forEach(c => grid.append(c));
   function regroup() {
     grid.querySelectorAll('.grp').forEach(h => h.remove());
+    grid.querySelectorAll('.t-first').forEach(c => { c.classList.remove('t-first'); delete c.dataset.tlabel; });
     const mode = document.querySelector('[data-sort]')?.value || '';
     const searching = (new FormData(form).get('q') || '').trim();
     grid.classList.toggle('grouped', !mode && !searching);
@@ -35,9 +36,9 @@
         h.innerHTML = `<h2>${nm}</h2><span>${n} ${n === 1 ? 'family' : 'families'}</span>`;
         c.before(h); lastG = g; lastT = null; seenG.add(sl);
       }
+      // type label rides on the first card of each type, so small types share a row
       if (t !== lastT && (genres[g]?.[2].length || 0) > 1) {
-        const h = document.createElement('li'); h.className = 'grp grp-t';
-        h.innerHTML = `<h3>${t}</h3><span>${counts[t]}</span>`; c.before(h);
+        c.classList.add('t-first'); c.dataset.tlabel = `${t} · ${counts[t]}`;
       }
       lastT = t;
     });

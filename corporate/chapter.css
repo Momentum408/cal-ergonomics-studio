@@ -20,7 +20,7 @@
   letter-spacing: -.035em;
 }
 .skip-film, .watch, .directory-link { font-size: .87rem; }
-.screen { position: relative; background: #0a0b09; overflow: hidden; }
+.screen { position: relative; background: #eaf1f2; overflow: hidden; }
 .screen img, .screen video {
   position: absolute;
   inset: 0;
@@ -42,7 +42,7 @@
 .transport { font: 500 .82rem "Saira", sans-serif; font-variant-numeric: tabular-nums; }
 .transport .watch { display: inline-flex; align-items: center; min-height: 42px; }
 .products .chair-details { max-width: 38ch; font-size: .78rem; line-height: 1.45; margin-top: .8rem; }
-.meter { background: #dedfd4; }
+.meter { background: #153438; }
 .meter i { display: block; transform-origin: left; height: 100%; background: var(--ink); transform: scaleX(0); }
 .furniture { padding: clamp(2.5rem, 6vw, 6rem) var(--pad); }
 .furniture h2 { font: 400 clamp(2.5rem, 5vw, 5rem)/1 "Instrument Serif", Georgia, serif; }
@@ -94,7 +94,7 @@ html.still-mode .journey { height: auto; }
   .stage > * { grid-area: 1 / 1; }
   .stage .screen { height: 100%; align-self: stretch; }
   .stage .stage-heading, .stage .controls {
-    position: relative; z-index: 1; color: #fffdf4; background: rgb(13 24 18 / 76%);
+    position: relative; z-index: 1; color: #0b1c1e; background: rgb(13 24 18 / 76%);
   }
   .stage .stage-heading { align-self: start; margin-top: var(--chapter-mast, 4rem); }
   .stage .controls { align-self: end; padding-bottom: max(.5rem, env(safe-area-inset-bottom)); }
@@ -179,9 +179,9 @@ html.still-mode .journey { height: auto; }
 }
 
 .plan-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 0 2rem; }
-.plan-tools > * { display: grid; gap: .35rem; text-align: left; font: inherit; color: inherit; text-decoration: none; background: #fbfbf6; border: 1px solid #d6dcd2; border-radius: .6rem; padding: 1rem 1.2rem; cursor: pointer; }
+.plan-tools > * { display: grid; gap: .35rem; text-align: left; font: inherit; color: inherit; text-decoration: none; background: #0c1d1f; border: 1px solid #16363a; border-radius: .6rem; padding: 1rem 1.2rem; cursor: pointer; }
 .plan-tools strong { font: 600 1rem "Saira", sans-serif; }
 .plan-tools strong::after { content: " →"; }
-.plan-tools span { font-size: .86rem; color: #3f5546; line-height: 1.45; }
-.plan-tools > *:hover, .plan-tools > *:focus-visible { border-color: #355d48; }
+.plan-tools span { font-size: .86rem; color: #c7d9db; line-height: 1.45; }
+.plan-tools > *:hover, .plan-tools > *:focus-visible { border-color: #c7d9db; }
 @media (max-width: 700px) { .plan-tools { grid-template-columns: 1fr; } }

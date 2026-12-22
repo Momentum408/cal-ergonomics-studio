@@ -34,3 +34,6 @@
   #labs img { object-position: 73% center; }
   #education img { object-position: 49% center; }
 }
+/* Deep Ocean grade: richer, darker space photos and films */
+#spaces img,#spaces video,#spaces canvas,#space-room img,#space-room video,#space-room canvas{filter:saturate(1.14) contrast(1.08) brightness(.86)}
+#spaces img[src*="logo"],#spaces img[src*="titles/"]{filter:none}
