@@ -195,8 +195,8 @@ export async function identify() {
     for (const s of [localStorage, sessionStorage]) for (const k of Object.keys(s).filter(isWork)) { const id = (s === localStorage ? 'local' : 'session') + ':' + k, v = raw.get.call(s, k); if (take(data, dirty, id, v) || data.work[id] === v) moved.push([s, k, v]); }
     for (const [id, v] of gate.pending) if (v !== null) take(data, dirty, id, v);
   }
-  const settle = () => { if (!get(PRIVATE + me.owner)) return; for (const [s, k, v] of moved) if (raw.get.call(s, k) === v) raw.remove.call(s, k); if (adopt) dropWaiting(); if (kept.length) remove(SEALED + me.owner); };
-  gate.pending.clear();
+  const settle = () => { if (a.dirty.size || a.dead || !get(PRIVATE + me.owner)) return false; for (const [s, k, v] of moved) if (raw.get.call(s, k) === v) raw.remove.call(s, k); if (adopt) dropWaiting(); if (kept.length) remove(SEALED + me.owner); return true; };
+  const typed = [...gate.pending]; gate.pending.clear();
   const guest = parse(get(BOARD)), adopt = guest.length > 0 && !data.link && !parse(data.board).length;
   if (adopt) { Object.assign(data, {board: get(BOARD), name: get(NAME)}); dirty.add('board'); dirty.add('name'); }
   // the page's scripts already drew themselves without something that is this person's: load once more, with it
@@ -204,10 +204,15 @@ export async function identify() {
   const a = {owner: me.owner, key, data, dirty, dead: false};
   if (get(FOR) !== me.owner) set(FOR, me.owner);
   bound = me.owner; gate.known.clear();
-  if (stale) { gate.mode = 'closed'; gate.account = a; await persist(); settle(); return forget(); }
+  if (stale) {
+    gate.mode = 'closed'; gate.account = a; await persist();
+    // not stored: what was typed on this page goes back to the guest's place before the page loads again
+    if (!settle()) for (const [id, v] of typed) { const [w, k] = split(id); if (v !== null && raw.get.call(store(w), k) === null) try { raw.set.call(store(w), k, v); } catch {} }
+    return forget();
+  }
   become(a, 'account', me);
   if (dirty.size) await persist();
-  if (!a.dirty.size && !a.dead) settle();
+  settle();
   return gate.release();
 }
 let bound = ''; // the person this page was last drawn for

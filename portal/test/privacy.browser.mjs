@@ -124,6 +124,15 @@ const scenarios = {
     await context.addInitScript(() => { const real = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (String(k).startsWith('cal-portal-private:')) throw new DOMException('full', 'QuotaExceededError'); return real.call(this, k, v); }; });
     await login(page, ben); await page.waitForFunction(() => localStorage.getItem('cal-portal-for')); await page.waitForTimeout(800); assert.match(await page.evaluate(() => Object.entries(localStorage).join()), /Lobby/);
   },
+  async 'an older locked copy exists, the page draws before identity is known, and the update fails: the new work stays'() {
+    const {context, page} = await profile(); await login(page, ben); await page.goto(at(PUBLIC)); await settled(page, 'My projects'); await page.evaluate(() => window.calBoard.add('om5-active', '', ''));
+    await page.waitForFunction(() => Object.keys(localStorage).some(k => k.startsWith('cal-portal-private:'))); await page.waitForTimeout(300); const older = await page.evaluate(() => localStorage['cal-portal-private:' + localStorage['cal-portal-for']]); assert.ok(older);
+    await context.clearCookies(); await page.goto(at(SHEET)); await settled(page, 'Sign in'); await sheet(page).pressSequentially('Lobby'); await page.waitForFunction(() => /Lobby/.test(localStorage['cal-spec-healthcare']));
+    await context.addInitScript(() => { const real = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (String(k).startsWith('cal-portal-private:')) throw new DOMException('full', 'QuotaExceededError'); return real.call(this, k, v); }; });
+    await login(page, ben); let asked = 0, loads = 0; await page.route(ME, async r => { if (!asked++) await new Promise(done => setTimeout(done, 5000)); await r.continue(); }); page.on('domcontentloaded', () => loads++);
+    await page.goto(at(SHEET)); await page.waitForFunction(() => document.querySelector('#spec-project input')?.value === 'Lobby', null, {timeout: 15000}); assert.equal(loads, 2, 'drawn too early, so loaded once more');
+    const now = await page.evaluate(() => ({guest: localStorage['cal-spec-healthcare'], older: localStorage['cal-portal-private:' + localStorage['cal-portal-for']]})); assert.match(now.guest || '', /Lobby/, 'the only stored copy of the new work'); assert.equal(now.older, older, 'the older locked copy is untouched');
+  },
   async 'two tabs: an edit in one reaches the other'() {
     const {context, page} = await openAndEdit(); const tab = await context.newPage(); await tab.goto(at(PUBLIC)); await anaSees(tab);
     await page.locator('.board-qty input').first().fill('21'); await page.keyboard.press('Tab'); await tab.waitForFunction(() => window.calBoard?.items[0]?.qty === 21);
