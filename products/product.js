@@ -1,5 +1,6 @@
 // Family page behaviour: unit toggle, project board buttons and the OM spec builder.
 (() => {
+  let builderReady = false;
   const main = document.querySelector('main.pp');
   if (!main) return;
   const familyId = main.dataset.family;
@@ -325,6 +326,36 @@
     }
   } catch {}
 
+  // ---- 3D Studio: every link into it carries the model on screen, its picks, the quantity and the room
+  const studioLinks = [...document.querySelectorAll('[data-studio]')];
+  const studioModels = (document.querySelector('[data-studio-models]')?.dataset.studioModels || '').split(' ').filter(Boolean);
+  const currentCode = v => String(v || '').replace(/\s*\(formerly [^)]*\)\s*$/, '');
+  function linkStudio({model, opts = {}, studio = {}, qty = 1, room = '', line = ''}) {
+    if (!studioLinks.length || !model) return;
+    const list = o => Object.entries(o).map(([k, v]) => encodeURIComponent(k) + ':' + encodeURIComponent(v)).join('|');
+    const p = new URLSearchParams({m: model});
+    if (Object.keys(opts).length) p.set('o', list(opts));
+    if (Object.keys(studio).length) p.set('s', list(studio));
+    if (qty > 1) p.set('qty', qty);
+    if (room) p.set('room', room);
+    if (line) p.set('line', line);
+    const ok = !studioModels.length || studioModels.includes(currentCode(model));
+    studioLinks.forEach(a => { a.href = a.href.split(/[?#]/)[0] + (ok ? '?' + p : '') + '#' + familyId + '/' + a.dataset.studio; a.hidden = !ok; });
+    const gone = document.querySelector('[data-studio-gone]');
+    if (gone) { gone.hidden = ok; gone.querySelector('b').textContent = currentCode(model); }
+  }
+  // before the builder loads, the links follow the model select; saved picks go along when they belong to that model
+  function studioFromHero() {
+    const model = document.querySelector('[data-model-select]')?.value;
+    let kept = {}; try { kept = JSON.parse(localStorage.getItem('cal-spec-' + familyId)) || {}; } catch {}
+    linkStudio(kept.model === model ? kept : {model});
+  }
+  if (studioLinks.length) {
+    studioFromHero();
+    document.addEventListener('click', e => { if (!builderReady && e.target.closest('[data-model-chip], [data-pick]')) queueMicrotask(studioFromHero); });
+    document.addEventListener('change', e => { if (!builderReady && e.target.closest('[data-model-select]')) queueMicrotask(studioFromHero); });
+  }
+
   // ---- OM spec builder
   const dataEl = document.getElementById('family-data');
   const host = document.querySelector('[data-builder]');
@@ -344,25 +375,49 @@
   });
   whenIdle().then(loadSpec)
     .then(builder, () => { host.innerHTML = '<p class="note">The spec builder could not load. Every model and option is listed above, and your Cal rep can build the spec with you.</p>'; });
-  function builder(fam) {
+  async function builder(fam) {
+  builderReady = true;
   const KEY = 'cal-spec-' + fam.id;
   const params = new URLSearchParams(location.search);
-  let state = {};
+  const catRoot = new URL('../../catalogue/Catalogue/', location.href);
+  const loadScript = src => new Promise((res, rej) => { const t = document.createElement('script'); t.src = src; t.onload = res; t.onerror = rej; document.head.append(t); });
+  const inStudio = studioLinks.length > 0;
+  if (inStudio) await loadScript(new URL('handoff.js?v=1', catRoot)).catch(() => {});
+  let state = {}, before = null, unknown = '', lost = [];
   try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+  const models = fam.models;
+  const exact = code => models.find(m => m.code === code) || models.find(m => currentCode(m.code) === currentCode(code));
   if (params.get('m')) {
-    state = {model: params.get('m'), opts: {}};
+    const kept = state;
+    // a board line's reference is the model followed by its picks: "TY608 · TYS · KR21"
+    const [code, ...values] = params.get('m').split(' · ');
+    state = {model: exact(code)?.code || code, opts: {}, qty: Math.min(9999, +params.get('qty') || 1), room: params.get('room') || '', line: params.get('line') || '', studio: {}};
     (params.get('o') || '').split('|').filter(Boolean).forEach(pair => {
       const i = pair.indexOf(':');
       if (i > 0) state.opts[decodeURIComponent(pair.slice(0, i))] = decodeURIComponent(pair.slice(i + 1));
     });
+    const m = exact(code);
+    if (!m) unknown = code;
+    else {
+      const groups = view(m.options);
+      values.forEach(v => { const g = groups.find(g => g.options.some(o => (o.code || o.label) === v)); if (g) state.opts[g.group] = v; else lost.push(v); });
+      const sent = window.calHandoff?.read(location.search)?.studio;
+      if (sent) { const back = window.calHandoff.toPage(groups, sent); state.opts = {...back.opts, ...state.opts}; state.studio = back.extras; }
+    }
+    const same = (a, b) => JSON.stringify([a.model, Object.entries(a.opts || {}).sort(), Object.entries(a.studio || {}).sort()]) === JSON.stringify([b.model, Object.entries(b.opts || {}).sort(), Object.entries(b.studio || {}).sort()]);
+    // coming back from 3D Studio is the same piece of work, so there is nothing to bring back
+    const round = document.referrer.startsWith(new URL('../../catalogue/', location.href).href);
+    if (!round && kept.model && Object.keys(kept.opts || {}).length && !same(kept, state)) before = kept;
   }
-  const models = fam.models;
-  const find = code => models.find(m => m.code === code) || models[0];
+  const find = code => exact(code) || models[0];
   let model = find(state.model);
   let opts = state.opts || {};
   let qty = Math.max(1, +state.qty || 1);
+  let studio = state.studio || {}, room = state.room || '', line = state.line || '';
 
   const optKey = o => o.code || o.label;
+  const specText = () => [model.code, ...Object.values(opts), ...Object.values(studio)].join(' · ');
+  const onBoard = () => !!line && (board()?.items || []).some(i => `${i.id}|${i.space || ''}|${i.cfg?.spec || ''}` === line);
   const clip = new Set(), open = new Set();
   let fgrade = '';
   const spec = (f, k) => (f.specs || []).find(x => x[0] === k)?.[1];
@@ -380,9 +435,7 @@
   }
   // Live 3D for chairs that have a catalogue model (Truly): the same viewer as the 3D studio, fed the picks below.
   const live3d = {ok: false, on: true, chair: null, viewer: null};
-  const catRoot = new URL('../../catalogue/Catalogue/', location.href);
-  const loadScript = src => new Promise((res, rej) => { const t = document.createElement('script'); t.src = src; t.onload = res; t.onerror = rej; document.head.append(t); });
-  if (fam.id === 'truly' && matchMedia('(min-width:0px)').matches) {
+  if (inStudio && window.calHandoff) {
     (async () => {
       try {
         if (!window.chairCatalogue) await loadScript(new URL('chairs.js?v=r16', catRoot));
@@ -395,24 +448,14 @@
       } catch (e) { console.warn('live 3D unavailable', e); }
     })();
   }
-  const norm3 = v => String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-  function selection3d() {
-    const ch = live3d.chair, picked = new Set();
-    Object.values(opts).forEach(v => String(v).split(/\s*·\s*|\s+\|\s+/).forEach(x => picked.add(norm3(x))));
-    const mech = (model.code.match(/^TY6(.+?)8/i) || [])[1];
-    if (mech) picked.add(norm3(mech));
-    const list = ch.parts.map((part, i) => {
-      let idx = part.options.findIndex(o => picked.has(norm3(o.code)) || picked.has(norm3(o.order)));
-      if (part.key === 'nameplate' && idx < 0) { const pb = ch.parts.find(p => p.key === 'polyback').options.find(o => picked.has(norm3(o.code))); if (pb) idx = part.options.findIndex(o => norm3(o.code) === 'N' + norm3(pb.code)); }
-      if (part.key === 'seatFabric' || part.key === 'backFabric') { const f = opts.Fabric && norm3(String(opts.Fabric).split(/\s|·/)[0]); const k = f ? part.options.findIndex(o => norm3(o.code) === f) : -1; if (k >= 0) idx = k; }
-      if (idx < 0) idx = ch.defaults[i] || 0;
-      return {...part.options[idx], index: idx, group: part.key};
-    });
-    return list;
-  }
+  // exactly the picks below, matched by OM's codes; anything the 3D model doesn't have is said under the picture, never replaced quietly
+  const picks3d = () => live3d.chair ? window.calHandoff.toStudio(live3d.chair, {model: model.code, opts, studio}) : {indices: [], issues: {}};
+  const selection3d = () => { const {indices} = picks3d(); return live3d.chair.parts.map((part, i) => ({...part.options[indices[i]], index: indices[i], group: part.key})); };
+  const can3d = () => live3d.ok && window.calHandoff.control(live3d.chair, model.code) !== null;
+  const studioPicks = () => Object.entries(studio).map(([key, code]) => { const part = live3d.chair?.parts.find(p => p.key === key), o = part?.options.find(o => o.code === code); return [part?.label || key, o ? o.label : code, key]; });
   function mount3d() {
     const slot = host.querySelector('[data-bld-3d]');
-    if (!slot || !live3d.viewer) return;
+    if (!slot || !live3d.viewer || !can3d()) return;
     live3d.viewer.mount(slot, live3d.chair, selection3d());
   }
   // Floating preview: the model photo rides down the page beside the options, shows each pick, and has a zoom box.
@@ -423,9 +466,9 @@
     const th = [...document.querySelectorAll('[data-thumbs] [data-full]')].find(t => t.dataset.full === full);
     const zoom = th?.dataset.zoom || full;
     const cut = !th || th.dataset.kind === 'cutout';
-    const live = live3d.ok && live3d.on;
+    const live = can3d() && live3d.on, hidden = live ? Object.values(picks3d().issues) : [];
     return `<figure class="bld-stage${cut ? ' cut' : ''}${live ? ' is3d' : ''}" data-bld-stage>
-      ${live3d.ok ? `<div class="bld-mode" role="group" aria-label="Preview"><button type="button" data-bld-mode="3d" aria-pressed="${live}">Live 3D</button><button type="button" data-bld-mode="photo" aria-pressed="${!live}">Photo</button></div>` : ''}
+      ${can3d() ? `<div class="bld-mode" role="group" aria-label="Preview"><button type="button" data-bld-mode="3d" aria-pressed="${live}">Live 3D</button><button type="button" data-bld-mode="photo" aria-pressed="${!live}">Photo</button></div>` : ''}
       ${live ? `<div class="bld-view" data-bld-zoom="">
         <div class="bld-3d" data-bld-3d></div>
         <span class="bld-lens" aria-hidden="true"></span>
@@ -436,6 +479,7 @@
       </button>`}
       ${picks.length ? `<ul class="bld-swatches" aria-label="Your picks">${picks.map(o => `<li title="${esc(o.label)}"><img src="${esc(o.img)}" alt="" width="44" height="44" loading="lazy"><span class="vh">${esc(o.label)}</span></li>`).join('')}</ul>` : ''}
       <figcaption><strong>${esc(model.code)}</strong> <span>${picks.length ? picks.length + ' pick' + (picks.length > 1 ? 's' : '') + ' shown' : 'Pick options to see them here'}</span><span class="bld-hint">Hover to zoom · tap to enlarge</span></figcaption>
+      ${live3d.ok && !can3d() ? `<p class="fine">No live 3D for ${esc(currentCode(model.code))} yet, so this is OM’s photo.</p>` : hidden.length ? `<p class="fine">Not shown in the 3D view: ${esc(hidden.map(x => x.group + ' ' + x.code.split(' | ')[0]).join(', '))}. It stays in your spec.</p>` : ''}
     </figure>`;
   }
   // zoom box follows the pointer over the floating photo; tap or Enter opens it large
@@ -461,7 +505,7 @@
     v.setAttribute('aria-expanded', String(st.classList.contains('big')));
   });
   function render() {
-    queueMicrotask(() => window.calSetQuote?.(model.code, Object.keys(opts).length ? [model.code, ...Object.values(opts)].join(' · ') : '', qty));
+    queueMicrotask(() => window.calSetQuote?.(model.code, Object.keys(opts).length || Object.keys(studio).length ? specText() : '', qty));
     const hs = document.querySelector('[data-model-select]');
     if (hs && [...hs.options].some(o => o.value === model.code) && hs.value !== model.code) { hs.value = model.code; const c = [...document.querySelectorAll('[data-model-chip]')].find(x => x.dataset.modelChip === model.code); if (c) c.click(); }
     document.querySelectorAll('[data-pick]').forEach(b => { const c = b.closest('.model'); if (!c) return; const on = b.dataset.pick === model.code; c.classList.toggle('sel', on); on ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current'); b.textContent = on ? 'Configure' : 'Select & configure'; });
@@ -473,6 +517,7 @@
       const chosen = opts[g.group];
       if (chosen && g.options.some(o => optKey(o) === chosen)) valid[g.group] = chosen;
     });
+    lost = [...lost, ...Object.entries(opts).filter(([g]) => !(g in valid)).map(([g, v]) => `${g} ${v}`)];
     opts = valid;
     const tile = (g, o, i, j) => {
       const v = optKey(o), on = opts[g.group] === v;
@@ -495,10 +540,15 @@
     const modelOpts = models.map(m => `<option value="${esc(m.code)}"${m.code === model.code ? ' selected' : ''}>${esc(m.label || (m.code + ' · ' + m.group))}</option>`).join('');
     const chosen = Object.entries(opts);
     const picks = groupsView.map(g => g.options.find(o => optKey(o) === opts[g.group])).filter(o => o && o.img);
-    const spec = [model.code, ...chosen.map(([, v]) => v)].join(' · ');
+    const more = studioPicks(), spec = specText();
+    const rooms = Object.entries(window.calSpaces || {});
+    linkStudio({model: model.code, opts, studio, qty, room, line});
     const dims = model.dims.filter(([k]) => /height|width|seat|back|depth/i.test(k)).slice(0, 5);
     host.innerHTML = `
       <div class="bld-fields">
+        ${unknown ? `<p class="bld-notice" role="status"><b>${esc(unknown)}</b> isn’t in OM’s current list for this product. Nothing was carried over. Choose a model to start.</p>` : ''}
+        ${lost.length ? `<p class="bld-notice" role="status">Not offered for ${esc(currentCode(model.code))}, so not in this spec: <b>${esc(lost.join(', '))}</b>.</p>` : ''}
+        ${before ? `<p class="bld-notice" role="status">This is the configuration from your link. <button type="button" class="linkish" data-bld-before>Go back to my earlier ${esc(currentCode(before.model))} spec</button></p>` : ''}
         <div class="bld-model" id="bld-current" tabindex="-1"><p><span class="vh">Configuring </span><strong>${esc(model.label || model.code)}</strong></p><details class="bld-change"><summary>Change</summary><label for="bld-model" class="vh">Model</label><select id="bld-model">${modelOpts}</select></details><p class="fine" data-saved hidden>✓ Saved on this device</p></div>
         ${groups || '<p class="muted">OM lists no separate options for this model. Fabric and finish are chosen with your rep.</p>'}
       </div>
@@ -507,10 +557,12 @@
         <h3>Your spec</h3>
         <p class="bld-code">${esc(spec)}</p>
         ${picks.length ? `<ul class="bld-picks">${picks.map(o => `<li><img src="${esc(o.img)}" alt="" width="64" height="64" loading="lazy"><span>${esc(o.label)}</span></li>`).join('')}</ul>` : ''}
-        <ul>${chosen.map(([g, v]) => `<li>${esc(g)}: ${esc(v)}</li>`).join('') || '<li>No options specified yet</li>'}
+        <ul>${chosen.map(([g, v]) => `<li>${esc(g)}: ${esc(v)}</li>`).join('') || (more.length ? '' : '<li>No options specified yet</li>')}
+        ${more.map(([g, v, key]) => `<li>${esc(g)}: ${esc(v)} <span class="fine">chosen in 3D Studio</span> <button type="button" class="linkish" data-studio-drop="${esc(key)}">Remove<span class="vh"> ${esc(g)}</span></button></li>`).join('')}
         ${dims.map(([k, v]) => `<li>${esc(k)}: <span data-dim="${esc(v)}">${esc(v)}</span></li>`).join('')}</ul>
-        <label class="bld-qty" for="bld-qty">Quantity <input id="bld-qty" type="number" min="1" max="999" value="${qty}"></label>
-        <button class="btn" type="button" data-bld-add>Add this spec to project board</button>
+        <label class="bld-qty" for="bld-qty">Quantity <input id="bld-qty" type="number" min="1" max="9999" value="${qty}"></label>
+        ${rooms.length ? `<label class="bld-qty bld-room" for="bld-room">Project room <select id="bld-room"><option value="">No room yet</option>${rooms.map(([k, s]) => `<option value="${esc(k)}"${k === room ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label>` : ''}
+        <button class="btn" type="button" data-bld-add>${onBoard() ? 'Update this line on my project board' : 'Add this spec to project board'}</button>
         <button class="btn ghost" type="button" data-bld-copy>Copy spec and link</button>
         <p class="toast-inline" data-bld-msg></p>
         <p class="fine">Fabric, color and compatibility are confirmed by your Cal rep with OM. Price comes from OM’s published price list and your dealer quote.</p>
@@ -524,30 +576,43 @@
     p.set('m', model.code);
     const o = Object.entries(opts).map(([g, v]) => encodeURIComponent(g) + ':' + encodeURIComponent(v)).join('|');
     if (o) p.set('o', o);
+    if (Object.keys(studio).length) p.set('s', Object.entries(studio).map(([k, v]) => encodeURIComponent(k) + ':' + encodeURIComponent(v)).join('|'));
+    if (qty > 1) p.set('qty', qty);
     return location.origin + location.pathname + '?' + p + '#builder';
   }
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify({model: model.code, opts, qty})); } catch {}
+    try { localStorage.setItem(KEY, JSON.stringify({model: model.code, opts, qty, room, studio})); } catch {}
   }
   host.addEventListener('change', e => {
-    if (e.target.id === 'bld-model') { model = find(e.target.value); render(); document.getElementById('bld-current').focus(); return; }
-    if (e.target.id === 'bld-qty') { qty = Math.max(1, Math.min(999, +e.target.value || 1)); save(); return; }
+    lost = [];
+    if (e.target.id === 'bld-room') { room = e.target.value; save(); linkStudio({model: model.code, opts, studio, qty, room, line}); return; }
+    if (e.target.id === 'bld-model') { model = find(e.target.value); unknown = ''; render(); document.getElementById('bld-current').focus(); return; }
+    if (e.target.id === 'bld-qty') { qty = Math.max(1, Math.min(9999, Math.round(+e.target.value) || 1)); save(); linkStudio({model: model.code, opts, studio, qty, room, line}); return; }
     const g = e.target.dataset.group;
-    if (g) { if (e.target.value) opts[g] = e.target.value; else delete opts[g]; render(); host.querySelector('[data-saved]').hidden = false; host.querySelector(`[data-group="${CSS.escape(g)}"]:checked`)?.focus({preventScroll: true}); }
+    if (g) { if (e.target.value) opts[g] = e.target.value; else delete opts[g];
+      // no arms and an arm model rule each other out, and a pick here replaces what the studio had for the same part
+      if (e.target.value && (g === 'Arms' || g === 'Armless')) delete opts[g === 'Arms' ? 'Armless' : 'Arms'];
+      for (const key of window.calHandoff?.GROUPS[g] || []) if (e.target.value) delete studio[key]; render(); host.querySelector('[data-saved]').hidden = false; host.querySelector(`[data-group="${CSS.escape(g)}"]:checked`)?.focus({preventScroll: true}); }
   });
   host.addEventListener('click', e => {
+    const drop = e.target.closest('[data-studio-drop]');
+    if (drop) { delete studio[drop.dataset.studioDrop]; render(); document.getElementById('bld-current').focus(); return; }
+    if (e.target.closest('[data-bld-before]')) { model = find(before.model); opts = before.opts || {}; qty = Math.max(1, +before.qty || 1); studio = before.studio || {}; room = before.room || ''; line = before.line || ''; before = null; render(); document.getElementById('bld-current').focus(); return; }
     const fg = e.target.closest('[data-fgrade]');
     if (fg) { fgrade = fg.dataset.fgrade; render(); host.querySelector(`[data-fgrade="${CSS.escape(fgrade)}"]`)?.focus({preventScroll: true}); return; }
     const more = e.target.closest('[data-more]');
     if (more) { open.add(more.dataset.more); render(); host.querySelector(`[data-group="${CSS.escape(more.dataset.more)}"]:checked`)?.focus({preventScroll: true}); return; }
     const msg = host.querySelector('[data-bld-msg]');
-    const spec = [model.code, ...Object.values(opts)].join(' · ');
+    const extra = studioPicks(), spec = specText();
     if (e.target.closest('[data-bld-add]')) {
       if (!board()) return;
       if (board().addConfigured) {
         const chip = [...document.querySelectorAll('[data-model-chip]')].find(x => x.dataset.modelChip === model.code);
-        board().addConfigured(fam.id, '', '', qty, {spec, title: `${fam.name} ${model.code}`, opts: [['Model', model.code], ...Object.entries(opts)], img: chip?.dataset.full ? new URL(chip.dataset.full, location.href).pathname : undefined,
-          unit: null, pv: 'OM published options, ' + (window.calCatalog?.sourced || ''), at: window.calCatalog?.sourced, link: link()});
+        const was = onBoard() ? line : ''; line = '';
+        if (was) { const u = new URL(location.href); u.searchParams.delete('line'); history.replaceState(history.state, '', u); }
+        board().addConfigured(fam.id, room, '', qty, {spec, title: `${fam.name} ${model.code}`, opts: [['Model', model.code], ...Object.entries(opts), ...extra.map(([k, v]) => [k, v])], img: chip?.dataset.full ? new URL(chip.dataset.full, location.href).pathname : undefined,
+          unit: null, pv: 'OM published options, ' + (window.calCatalog?.sourced || ''), at: window.calCatalog?.sourced, link: link()}, was);
+        render(); say(host.querySelector('[data-bld-msg]'), was ? `Updated on your board: ${qty} × ${spec}` : `Added ${qty} × ${spec}`); return;
       } else {
         for (let i = 0; i < qty; i++) board().add(fam.id, '', spec);
       }

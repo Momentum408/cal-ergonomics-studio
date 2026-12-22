@@ -1,0 +1,168 @@
+# Cal Ergonomics portal (local development)
+
+One login and role-specific dashboards for clients, designers, dealers, the Cal team and executives.
+Everything here runs on one machine. Nothing is deployed, and no cloud project is used.
+
+## Isolation
+
+- Own Docker project (`cal-portal-local`), network and volume. Ports 4810-4814 on loopback only.
+- Own hostname, `http://cal-portal.localhost:4810`, so cookies and browser storage are never shared with other local apps.
+- `scripts/docker-guard.mjs` runs before every stack command. Docker must be reachable through a Unix socket on this machine, owned by you or root. A remote `DOCKER_HOST` or any `DOCKER_CONTEXT` is refused before Docker is contacted, and every call names the socket, so the active Docker context is never used. (A socket that you have tunnelled to another machine yourself can't be recognised.)
+- Volumes, networks and containers carry this instance's label. Anything under our name without it is refused before any write, including when `.env.local` is missing. The database's own instance id is read before migrations write.
+- `server/config.mjs` is the only source of configuration. It accepts exactly this local stack and stops on anything missing or different. General variables such as `SUPABASE_URL` or `DATABASE_URL` are never read or passed on.
+- Secrets are generated on your machine into `portal/.env.local`, which git ignores, and never appear in command arguments.
+- Mail goes to a local test inbox (http://127.0.0.1:4813) that has no relay. People and companies are synthetic and use the reserved `.test` domain.
+
+## Run it
+
+Needs Docker and Node 22 or later. There are no npm dependencies.
+
+```sh
+node portal/scripts/stack.mjs up        # Postgres, Supabase Auth, data API, test inbox, migrations
+node portal/scripts/stack.mjs seed      # five synthetic people; sign-in details in portal/.tmp/people.json
+node portal/server/index.mjs            # http://cal-portal.localhost:4810/portal/ and the public site beside it
+
+node --test portal/test/*.test.mjs      # config, Docker guard (stubbed), and attacks on the data API with real tokens
+node portal/test/journey.browser.mjs    # milestone 1 in real browsers; needs Playwright and the server running
+node portal/test/privacy.browser.mjs    # whose work is shown: expiry, offline, other accounts, lost access, two tabs, back button
+
+node portal/test/designer.browser.mjs   # an approved design studio's whole workflow, with a rep answering
+node portal/test/dealer.browser.mjs     # a dealer, a rep and an admin: prices, quotes, revisions, customer copy and its PDF
+
+node portal/test/home.browser.mjs       # every role's first page, proposal answers, hand-over, sign-in return paths
+node portal/test/public.browser.mjs     # the public site with sign-in: guest, same product again, save, proposal, each role's home
+node portal/test/tools.browser.mjs      # loans, claims, orders, downloads, and who is refused each file
+
+node portal/scripts/stack.mjs down      # stop, keep data
+node portal/scripts/stack.mjs reset     # delete this stack's data and start again
+```
+
+To only look at the pages, no Docker, database or account is needed:
+
+```sh
+node portal/scripts/preview.mjs           # 51 pages from made-up data; open portal/.tmp/preview/index.html
+node portal/scripts/preview.mjs --shots   # also pictures at 1280, 390 and 320 wide, a fit check and two PDFs; needs Playwright
+```
+
+It uses the portal's own view and style code with `test/fixtures-preview.mjs`, writes plain files and serves nothing.
+It proves how pages look, not that anything is saved or protected.
+
+If a command says `Refused`, something already uses this project's name but isn't marked as this instance's own.
+The script will not remove it, and neither should a blanket Docker command: find out what it is and who made it first.
+(A stack made with revision 1 has no marks and is refused for this reason.)
+
+## How it fits together
+
+- The portal server serves the public site from this folder unchanged and adds two script tags on the way out: `gate.js` first, `board-bridge.js` last. No public file is edited, so the published site has no login that can't work there.
+- The browser holds one encrypted HttpOnly cookie, plus `cal_portal_hint`, which only says that this browser has been signed in. Tokens never reach page scripts or browser storage. The server has no privileged key: it calls the APIs as the visitor, and the database decides.
+- The site's own storage keys only ever hold a guest's work. A signed-in person's board, unfinished spec sheets, product and chair configurations, compare list and recently viewed products are one entry, encrypted with a key that only their live session can fetch. `gate.js` answers the page's reads and writes; `store.js` decides for whom.
+- In a browser that has been signed in, the public page's scripts are sent held back and start once identity is settled, so nothing is drawn and then removed. Guests get the page as it is, with no cookie and no wait.
+- What you make as a guest moves into your account when you sign in. Where the account already has its own version, that one stays and the guest copy is left alone.
+- Signing out deletes that person's board and work from every tab of that browser, after a warning if something is unfinished.
+
+### When private work leaves the screen
+
+| What happens | Private portal page | Public page showing someone's unfinished work |
+| --- | --- | --- |
+| Tab hidden, page left, or gone offline | At once: everything is taken out of the document | At once: covered, and not printable or focusable |
+| Five minutes without use | Same | Same |
+| Signed out, or another account, in another tab | At once, then on to sign-in or the other workspace | At once, then the page loads again from nothing |
+| Session, membership, role or assignment ended on the server | Within about 5 seconds while the page is in view, and at once when the tab is shown again | Session: same. Memberships don't affect it |
+| Back or forward button | Emptied when left, loaded again from the server | Covered until confirmed |
+
+The same person with the same access gets the page back as it was, half-typed answers included. Actions never depend on
+these checks: the server and database decide each one again, and a form left open by one account is refused under another (409).
+
+- How the 5 seconds work: the page asks `/portal/api/mark` for one hash of the person's live session, memberships, trade approval, roles and assignments. That is one small indexed query. It doesn't build the page, renew the session or count as use, and it stops when the tab is hidden or unused for five minutes. Only a changed answer triggers the full check.
+- **Print or save as PDF** confirms access first and does nothing if it has ended. The browser's own print command can't wait for an answer, so it follows the 5 seconds. A PDF or printout already made can't be taken back.
+- Known limits. A private page in view can stay for about 5 seconds after access ended on the server, or up to about 12 if the server stops answering without refusing. A public page only checks the session, every 45 to 55 seconds. A withdrawn price or a changed quote is newer data rather than lost access, so an open page shows it when it is loaded again. Under the cover of a public page the text is still in that tab's memory until identity is settled. A public page waits up to four seconds for an identity answer, then starts without the account's work; an unfinished spec started in that state is not kept. A shared link can carry a configuration in its address, and that stays in the browser's history. Work locked for someone stays in the browser, encrypted, until they sign out there. Work that revision 3 left readable is locked on the first page load that reaches the server.
+- Prices on a board come from the visitor's browser. They are labelled as unverified estimates everywhere and are never copied into a proposal or counted in the executive's proposal totals.
+
+## Sign-in on the public site
+
+The public files carry no login link, so the copy on GitHub Pages never shows one that can't work. When this server sends a
+public page it adds one entry to the shared menu: "Sign in", or "My projects" once someone is signed in.
+
+- From a product, the 3D Studio or a selection schedule, signing in returns to that exact address, model and quantity included.
+- From any other page it opens the person's own home.
+- Only addresses on this site are accepted. An address with a shared board in it isn't kept.
+
+## Home, for each role
+
+The first page after signing in answers "what should I do next?" from records that person may already read (`server/home.mjs`,
+pure functions with their own tests). Nothing is estimated. An empty account says how to start.
+
+- **Client**: a proposal to answer, a message not yet opened, a project to finish or send; the latest proposal, open quotes with the rep's name, saved configurations that open again in the configurator, recent projects. Designers and dealers also get their boards, samples, quotes and prices.
+- **Answering a proposal**: approve with an optional PO number, ask for changes, or decline. An approval is final for that revision. An expired, replaced or partly unpriced proposal can't be approved. Cal staff can't answer.
+- **Rep**: approved orders first, then the queue by waiting time, changes asked for, unread messages, follow-ups due, unsent drafts, proposals about to expire, samples and dealer quotes. A rep can hand a request to a colleague or back to the queue with a required note; access moves at once.
+- **Executive**: what is waiting too long, median time to a rep and to the first proposal with the number of records behind each, and a CSV export. Read-only.
+- **Admin**: applications, prices to check and dealers without a rep. No sales data.
+- "Unread" is set when a person opens a record, never by an open page checking its own access.
+
+## The designer's workspace
+
+Opens when an admin approves a company as Architect / Designer, and closes at once if the admin ends that access. Work is
+kept, out of reach, in case access is approved again.
+
+- **Spec boards**: rooms in order, with a reference, quantity, role (selected or alternate), a note for the client and a private note on each line. A board can start from a saved project. A stale copy never overwrites a colleague's.
+- **Library**: exact configurations. Two configurations of one product are two variants. They come from boards, projects, or an unfinished configuration on a product page, which is checked against the published models and options first.
+- **Compare**: two to four products from the public catalogue's published facts. It says which gap it is: no model chosen, a chosen model the maker hasn't published, or no published figure. Models match by the maker's exact code only. A renamed one ("TY67b8 (formerly TY678)") is found by its current code, and a code that two models share matches neither.
+- **CAD and files**: the links each manufacturer publishes, read from this site's own product pages. Of 95 products, 22 have published CAD and 7 have Revit. Files cover the product family unless their name says otherwise. Anything missing becomes a request that a rep answers, including "it doesn't exist".
+- **Samples**: requested per product, answered by a rep, with status and history on both sides.
+- **Present or print**: a branded client page with no price and no private note in it. The browser's own print dialog makes the PDF.
+- Prices attached by the browser are removed by the database before anything is stored here. Price lists are left out of the files.
+
+## The dealer's workspace
+
+Opens when an admin approves a company as Dealer, and closes at once if the admin ends that access.
+
+- **Authorized prices**: an admin assigns a rep to the dealer. The rep prepares a dated price schedule (typed, or pasted from a spreadsheet), and a different person, an admin, approves it. Only then can that one dealer see it. Approved prices are never edited: copy, change, approve again, or withdraw.
+- **Which price counts**: decided in the database for the business day in California. Project pricing for one quote comes before the company's, an exact configuration before "any configuration", and the newest schedule first. Nothing matching means "No authorized price". No price is guessed, and a price sent by a browser is ignored.
+- **Quotes**: from a saved project or from nothing, with room, quantity, selling price, a note for the customer and a private note per line. If an authorized price changes, the draft says so and can't be issued until it is saved again.
+- **Revisions**: issuing freezes the lines, authorized prices, selling prices and customer details. A database trigger refuses changes. Later price changes, withdrawals or ended access never alter them.
+- **Customer copy**: built only from `portal.customer_proposal()`, which never selects a cost, schedule, margin or private note. The preview, print and PDF are that one page, under the dealer's own brand.
+- **Working with Cal**: writing to the rep shares that quote. The rep sees products, quantities and authorized prices, and not the customer, selling prices or private notes. The rep can price just that quote.
+- No real rates are in this repository. The tests and the preview use made-up ones.
+
+## Loans, claims, orders and files
+
+- **Loans and claims** (`/portal/c/:id/service`): a client, studio or dealer asks for a demo loan or reports a problem with a product, from their saved lines or the catalogue. An unsafe product goes to the top of every rep's day. A loan can't be marked out without a return date.
+- **Approved is not ordered.** Approving a proposal records the decision and the PO number. The request then says "Approved, order not placed yet" until the rep records the manufacturer's order number and dates.
+- **Files.** Every file is made on request, checked against the same row policies as its page, and sent as a download. Cells that a spreadsheet could run as a formula are neutralized.
+
+| File | Who | Never contains |
+| --- | --- | --- |
+| Order sheet (CSV) | The rep who has the approved request | |
+| Schedule (CSV) | The studio that owns the board | Prices, private notes |
+| Cost worksheet (CSV) | The dealer that owns the quote; its name starts with `private-costs` | |
+| SIF order file | The same dealer | Any price, customer name or private note |
+
+The SIF file is held back until every line has a model number and every manufacturer a code. It carries no list price, because none here is verified. SIF differs between ordering programs: **it has not been imported into one yet**.
+
+## Not built yet
+
+- Dealers can't send a proposal from here or have it accepted online: they send the PDF. Dealers place their own orders: the SIF file is a starting point, not a submission. There is no tax or freight calculation, no volume breaks and one currency.
+- Designers can't share a presentation by link: they send the PDF. Sample shipping isn't connected to a carrier. Manufacturer links open other sites and aren't rechecked here.
+- Photos on a claim (people describe the problem in words), carrier tracking, email notifications, appointments, comparing versions.
+- Forecast, engagement and time saved: the executive page says they are not measured.
+- Checking browser prices against a price list on the server.
+- Production: needs its own Cal-only origin (not github.io, which other sites share), HTTPS, a mail provider, shared rate limits, backups and an outside security review.
+
+## Who can do what
+
+Signed-in people have `select` only, limited by row policies. Every change goes through a named function in
+`db/migrations` that checks the caller. There are no direct writes for anyone, admins included.
+
+| Who | Sees | Can do |
+| --- | --- | --- |
+| Architect / Designer (approved) | Also own spec boards, library, comparisons, sample and file requests | Everything on them; owners set the brand |
+| Client, designer, dealer | Own companies, boards, requests, sent proposals | Save boards, submit requests, answer proposals, message the rep, ask for loans, report problems; owners also invite and remove people |
+| Dealer (approved) | Also own authorized prices, quotes and margins | Quote, issue, message the rep; owners set the brand |
+| Rep | Unassigned quote, sample and file requests and their own; never a studio's boards. For assigned dealers: price schedules and shared quotes without the customer or selling prices | Take a request, write notes, proposals, updates and follow-ups, record the order after approval, answer loans and claims, hand over, close as won or lost; prepare dealer prices |
+| Executive | All requests, stages, proposals and notes | Nothing: read-only |
+| Admin | People, staff roles, trade applications, submitted dealer prices, audit history | Grant or revoke staff access (never their own), review trade applications, end trade access, assign dealer reps, approve dealer prices prepared by someone else |
+
+- Once someone has two-step sign-in, a password alone opens nothing. Staff roles only count after it, and can only be granted to someone who has already set it up.
+- Signing out, removal from a company and losing a role take effect immediately, before the token expires.
+- Staff never see a client's live board, only what was submitted.
+- "Not found" and "not yours" give the same answer.

@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7f1">
   <title>Selection schedule · Cal Ergonomics</title>
-  <link rel="stylesheet" href="../homepage.css">
+  <meta name="description" content="A selection schedule for one space, ready to fill in and print.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../homepage.css?v=hero2">
   <link rel="stylesheet" href="spaces.css?v=mobile-gallery">
   <link rel="stylesheet" href="space-room.css?v=ocean1">
   <style>
-    .spec{max-width:86rem;margin:auto;padding:0 var(--pad) 4rem}
+    body{background:#f8f7f1}
+    .spec{--ink:#19392d;--paper:#f8f7f1;--line:#ccd2c7;--sr-ink:#19392d;color:#19392d;color-scheme:light;max-width:86rem;margin:auto;padding:0 var(--pad) 4rem}
     .spec-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;margin:clamp(1.6rem,4vw,3rem) 0 1.2rem}
     .spec-top p.kicker{font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:#5b705f}
     .spec h1{font:400 clamp(2.2rem,4.4vw,3.8rem)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.04em;margin:.3rem 0 .5rem}
@@ -32,6 +35,7 @@
     .spec-group h3{font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:#5b705f;margin:0 0 .6rem}
     .spec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:.8rem}
     .spec-grid .sr-card{grid-template-columns:7rem 1fr}
+    .spec .sr-card{border-color:#ccd2c7;background:#fffffa;color:#19392d}.spec .sr-card :is(p,small,span,dt,dd,summary){color:#3f5546}.spec .sr-card :is(a,button){color:#19392d;background:#fff;border-color:#b9c4b9}
     .spec-note{margin-top:2.5rem;padding:1.2rem 1.4rem;border:1px solid #ccd2c7;border-radius:.6rem;background:#fffffa;line-height:1.5;color:#3f5546}
     .spec-project{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem 1rem;margin:0 0 1.2rem;padding:1rem 1.2rem;border:1px solid #ccd2c7;border-radius:.6rem;background:#fffffa}
     .spec-project label{display:grid;gap:.25rem;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:#5b705f}
@@ -47,10 +51,10 @@
     .pv{display:none}
     .spec-only{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;color:#3f5546}
     body[data-board-dock] .board-fab{opacity:0;pointer-events:none;transform:translateY(1rem)}
-    @media(max-width:700px){.spec{padding-bottom:5rem}.spec-schedule{display:block;overflow-x:auto}}
+    @media(max-width:1100px){.spec-schedule{display:block;overflow-x:auto}}@media(max-width:700px){.spec{padding-bottom:5rem}}
     @page{size:letter landscape;margin:12mm 12mm 14mm;@bottom-left{content:"Cal Ergonomics · (408) 253-0985 · support@omcal.com";font:8pt "Saira",sans-serif;color:#5b705f}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt "Saira",sans-serif;color:#5b705f}}
     @media print{
-      .spaces-header,.spec-pick,.sr-card-actions,.board-fab,.board-toast,.spec-zone .sr-card-photo,.skip,.spec-status,#spec-zones{display:none!important}
+      .site-head,.spec-pick,.sr-card-actions,.board-fab,.board-toast,.spec-zone .sr-card-photo,.skip,.spec-status,#spec-zones{display:none!important}
       .spec-schedule{table-layout:fixed;width:100%}.spec-schedule col.c-ref{width:6%}.spec-schedule col.c-zone{width:13%}.spec-schedule col.c-item{width:12%}.spec-schedule col.c-maker{width:11.5%}.spec-schedule col.c-opt{width:22.5%}.spec-schedule col.c-sel{width:11%}.spec-schedule col.c-qty{width:5%}.spec-schedule col.c-note{width:19%}
       .spec-schedule th{font-size:7.5pt;letter-spacing:.02em}.spec-schedule small.rel{margin-top:.6mm}.spec-schedule td small{line-height:1.25}
       .spec-schedule select.empty{visibility:hidden}
@@ -99,16 +103,27 @@
     }
   </style>
   <style id="spec-page-style"></style>
+  <link rel="stylesheet" href="../assets/shell.css?v=7b3aeed4">
 </head>
 <body>
   <a class="skip" href="#spec">Skip to the spec sheet</a>
-  <header class="spaces-header">
+  <header class="site-head">
     <a class="brand" href="../index.html">Cal <strong>Ergonomics</strong></a>
-    <nav aria-label="Main navigation">
-      <a href="index.html">Business spaces</a>
-      <a href="../catalogue/index.html">Product catalogue</a>
+    <button class="sh-btn sh-menu" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav aria-label="Main navigation" id="main-nav">
+      <span class="sh-group">Products</span>
+      <a href="../products/index.html">Product Library</a>
+      <a href="../products/sections/index.html">Product Catalog</a>
+      <a href="../catalogue/index.html#truly/tour">3D Studio</a>
+      <a href="../manufacturers/index.html">Manufacturers</a>
+      <span class="sh-group">Ideas and help</span>
+      <a href="../spaces/index.html" aria-current="true">Spaces</a>
+      <a href="../resources/index.html">Resources</a>
       <a href="../showroom/index.html">Showroom</a>
+      <a href="../about/index.html">About</a>
+      <a class="sh-btn sh-start" href="https://cal-ergonomics.com/start-a-project/">Start a Project</a>
     </nav>
+    <a class="sh-btn sh-board" href="../products/index.html#project-board" aria-label="Project board"><span><span class="sh-long">Project </span>Board</span> <b>0</b></a>
   </header>
   <main id="spec" class="spec">
     <div class="spec-top">
@@ -140,7 +155,7 @@
     <p class="spec-print-foot">Product details and photos for every option are on the online version of this schedule. Cal Ergonomics · 21730 Stevens Creek Blvd, Suite 103, Cupertino CA 95014 · <span class="nowrap">(408) 253-0985</span> · support@omcal.com</p>
   </main>
   <script src="space-data.js?v=r8"></script>
-  <script src="project-board.js?v=r27"></script>
+  <script src="project-board.js?v=r28"></script>
   <script>
   (() => {
     const spaces = window.calSpaces, products = window.calProducts;
@@ -247,5 +262,6 @@
     render();
   })();
   </script>
+  <script src="../assets/shell.js?v=a5a84d03" defer></script>
 </body>
 </html>

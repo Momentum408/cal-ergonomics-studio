@@ -49,7 +49,7 @@
     if (!space) {
       headline.innerHTML = original.headline;
       lede.textContent = original.lede;
-      intro.style.opacity = '';
+      intro.style.opacity = ''; intro.inert = false;
       return;
     }
     headline.innerHTML = space.headline;
@@ -136,7 +136,8 @@
         ctx.drawImage(source, sx, sy, w, h, 0, 0, cw, ch);
       }
     }
-    intro.style.opacity = String(clamp(1 - p * 9));
+    // shown or gone, never half-faded over a moving picture
+    intro.style.opacity = p < .06 ? '1' : '0'; intro.inert = p >= .06;
     meter.firstElementChild.style.transform = `scaleX(${p})`;
     if (beat !== lastBeat) {
       lastBeat = beat;

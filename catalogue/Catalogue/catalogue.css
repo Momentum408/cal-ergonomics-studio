@@ -428,3 +428,10 @@ dialog{width:min(1170px,95vw);padding:0;max-height:92svh;background:var(--paper)
   #furniture-detail .item-sheet{grid-template-columns:minmax(0,1.65fr) minmax(23rem,1fr)}
   #furniture-detail .item-photo img{height:min(82svh,1000px)}
 }
+
+/* configuration carried from the product page: the way back, and anything the studio can't show */
+.handoff-back{flex-basis:100%;margin:6px 0 0;font-size:13px}.handoff-back a{display:inline-block;padding:4px 0;color:var(--ink);text-underline-offset:3px}
+#handoff{flex-basis:100%;margin:6px 0 0;padding:8px 12px;border-radius:6px;background:#fbeedd;color:#4b3210;font-size:13px;line-height:1.5}#handoff[hidden]{display:none}
+#handoff p{margin:0}#handoff p+p{margin-top:8px}#handoff button,#handoff a{display:inline-block;min-height:32px;margin:4px 8px 0 0;padding:5px 12px;border:1px solid currentColor;border-radius:99px;background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+#tour-note{flex-basis:100%;margin:0 0 8px;font-size:13px;color:var(--muted)}#tour-note[hidden]{display:none}.tour-heading:has(#tour-note:not([hidden])){flex-wrap:wrap}
+@media(max-width:760px){.inspect-heading.compact .handoff-back,.inspect-heading.compact #handoff{display:none}}

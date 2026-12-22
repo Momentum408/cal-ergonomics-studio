@@ -78,9 +78,9 @@
     const copyOpacity = motionEnabled() ? ease(clamp((shotTime - titleEnd) / .5)) : 1;
     const opacity = motionEnabled() ? 1 - ease(clamp((shotTime - 6) / (20 / 24))) : 1 - ease(clamp(progress / .09));
     hero.style.setProperty('--office-copy-opacity', String(copyOpacity));
-    intro.style.opacity=opacity;shade.style.opacity=opacity*copyOpacity;
-    intro.inert=opacity<.04;intro.style.visibility=intro.inert?'hidden':'';
-    caption.hidden = opacity > .04 || titleOpening || entry.key === 'logo';
+    intro.style.opacity=opacity>.5?1:0;shade.style.opacity=opacity*copyOpacity;
+    intro.inert=opacity<=.5;intro.style.visibility=intro.inert?'hidden':'';
+    caption.hidden = opacity > .5 || titleOpening || entry.key === 'logo';
     if (beat.textContent !== entry.title) beat.textContent = entry.title;
     meter.style.transform='scaleX('+progress+')';
   }

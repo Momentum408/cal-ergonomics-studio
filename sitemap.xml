@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://momentum408.github.io/cal-ergonomics-studio/</loc></url>
-  <url><loc>https://momentum408.github.io/cal-ergonomics-studio/about/index.html</loc></url>
+  <url><loc>https://momentum408.github.io/cal-ergonomics-studio/about/</loc></url>
+  <url><loc>https://momentum408.github.io/cal-ergonomics-studio/catalogue/</loc></url>
+  <url><loc>https://momentum408.github.io/cal-ergonomics-studio/corporate/</loc></url>
   <url><loc>https://momentum408.github.io/cal-ergonomics-studio/manufacturers/</loc></url>
   <url><loc>https://momentum408.github.io/cal-ergonomics-studio/manufacturers/august-berres/</loc></url>
   <url><loc>https://momentum408.github.io/cal-ergonomics-studio/manufacturers/contour-design/</loc></url>
@@ -129,6 +131,6 @@
   <url><loc>https://momentum408.github.io/cal-ergonomics-studio/products/werksy/</loc></url>
   <url><loc>https://momentum408.github.io/cal-ergonomics-studio/products/yes/</loc></url>
   <url><loc>https://momentum408.github.io/cal-ergonomics-studio/resources/</loc></url>
-  <url><loc>https://momentum408.github.io/cal-ergonomics-studio/showroom/index.html</loc></url>
-  <url><loc>https://momentum408.github.io/cal-ergonomics-studio/spaces/index.html</loc></url>
+  <url><loc>https://momentum408.github.io/cal-ergonomics-studio/showroom/</loc></url>
+  <url><loc>https://momentum408.github.io/cal-ergonomics-studio/spaces/</loc></url>
 </urlset>

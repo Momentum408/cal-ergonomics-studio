@@ -2,3 +2,6 @@ __pycache__/
 
 # leads: real companies, contacts and drafts never go in this public repository
 leads/.data/
+# Cal portal: generated local secrets and test output never enter git
+portal/.env.local
+portal/.tmp/
