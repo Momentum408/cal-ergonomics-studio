@@ -446,6 +446,7 @@ def head(title, desc, depth, extra_css='', canonical=''):
       <a href="{up}resources/index.html"{' aria-current="page"' if title.startswith('Resources') else ''}>Resources</a>
       <a href="{up}showroom/index.html">Showroom</a>
       <a href="{up}about/index.html">About</a>
+      <a class="nav-login" href="https://cal-portal-test.onrender.com/portal/login" rel="nofollow" data-portal-link>Sign in</a>
     </nav>
   </header>
 '''

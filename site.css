@@ -65,3 +65,5 @@ header nav[data-navfx]>a,header nav[data-navfx]>button{animation:navIn .6s cubic
 
 /* Menu hover: sliding underline instead of the pill (Artur 2026-12-21) */
 @media (min-width:901px){header nav[data-navfx] .nav-pill{background:#d9e5e7;height:2px;border-radius:2px;box-shadow:none;transition:transform .42s cubic-bezier(.3,.8,.2,1),width .42s cubic-bezier(.3,.8,.2,1),opacity .25s}}
+@media (min-width:1241px) and (max-width:1520px){header nav[data-navfx] a.wide,header nav[data-navfx] button.wide{padding:.5rem .55rem}header nav[data-navfx]{gap:.2rem!important}}
+@media (min-width:901px) and (max-width:1000px){header nav[data-navfx] a.wide,header nav[data-navfx] button.wide{padding:.4rem .22rem}header nav[data-navfx]{font-size:.74rem}header nav a.project{padding-inline:.7rem}}
