@@ -110,6 +110,8 @@ const needStaff = (ctx, role) => { if (!ctx.staff.includes(role)) throw new Http
 
 // ---------- reads ----------
 const ITEMS = 'request_items(*)', PROPOSALS = 'proposals(id,revision,status,intro,valid_until,version,sent_at,proposal_items(request_item_id,unit_net,note),proposal_decisions(decision,po_number,note,decided_name,decided_at)),orders(reference,placed_on,expected_on,delivered_on,note,recorded_name,version,updated_at)', UPDATES = 'request_updates(id,author_name,from_staff,body,created_at)';
+// just enough to say how far a request is, for lists
+const STATE = 'select=*,proposals(status,proposal_decisions(decision,decided_at)),orders(delivered_on)&proposals.proposal_decisions.order=decided_at';
 const order = '&request_items.order=line_no&proposals.order=revision.desc&proposals.proposal_decisions.order=decided_at&request_updates.order=created_at';
 const one = rows => { if (!rows.length) throw new HttpError(404, 'Not found, or you do not have access.'); return rows[0]; };
 const projectOf = async (ctx, cid, pid) => one(await api.get(ctx.token, `projects?id=eq.${pid}&company_id=eq.${cid}&select=*,project_items(*)&project_items.order=line_no`));
@@ -272,7 +274,7 @@ const member = [
     return {title: company.name, body: h.company({company, projects, requests: shown, reps: names, next, cat, extra: design ? h.designPart({company, asked, boards, specs: specs.length}) : dealer ? h.dealerPart({company, quotes}) : ''})};
   }],
   [`GET ${C}/projects`, async ({ctx, m}) => {
-    const company = companyOf(ctx, m[1]), [projects, requests] = await Promise.all([api.get(ctx.token, `projects?company_id=eq.${m[1]}&select=*,project_items(qty,unit_list)&order=updated_at.desc`), api.get(ctx.token, `quote_requests?company_id=eq.${m[1]}&order=submitted_at.desc`)]);
+    const company = companyOf(ctx, m[1]), [projects, requests] = await Promise.all([api.get(ctx.token, `projects?company_id=eq.${m[1]}&select=*,project_items(qty,unit_list)&order=updated_at.desc`), api.get(ctx.token, `quote_requests?company_id=eq.${m[1]}&${STATE}&order=submitted_at.desc`)]);
     return {title: 'Projects', body: v.studio({ctx, company, projects, requests})};
   }],
   [`GET ${C}/p/(${UUID})`, ({ctx, m}) => projectPage(ctx, m)],
@@ -378,7 +380,7 @@ async function requestPage(ctx, m, error) {
   return {title: `Request ${r.number}`, body: v.request({company, r: {...r, proposals: r.proposals.filter(p => p.status !== 'draft')}, cat, error, rep: reps.find(x => x.request_id === r.id)?.rep_name})};
 }
 async function projectPage(ctx, m, error, typed) {
-  const company = companyOf(ctx, m[1]), [p, requests] = await Promise.all([projectOf(ctx, m[1], m[2]), api.get(ctx.token, `quote_requests?project_id=eq.${m[2]}&order=submitted_at.desc&limit=1`)]);
+  const company = companyOf(ctx, m[1]), [p, requests] = await Promise.all([projectOf(ctx, m[1], m[2]), api.get(ctx.token, `quote_requests?project_id=eq.${m[2]}&${STATE}&order=submitted_at.desc&limit=1`)]);
   return {title: p.name, body: v.project({company, p, request: requests[0], cat, error, typed})};
 }
 async function teamPage(ctx, id, error) { needStaff(ctx, 'rep'); const [r, colleagues] = await Promise.all([staffRequest(ctx, id), api.rpc(ctx.token, 'rep_colleagues')]); return {title: `Request ${r.number}`, body: v.staffRequest({ctx, r, cat, error, colleagues, base: '/portal/team'})}; }
