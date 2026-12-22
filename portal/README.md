@@ -30,6 +30,7 @@ node portal/test/designer.browser.mjs   # an approved design studio's whole work
 node portal/test/dealer.browser.mjs     # a dealer, a rep and an admin: prices, quotes, revisions, customer copy and its PDF
 
 node portal/test/home.browser.mjs       # every role's first page, proposal answers, hand-over, sign-in return paths
+node portal/test/tools.browser.mjs      # loans, claims, orders, downloads, and who is refused each file
 
 node portal/scripts/stack.mjs down      # stop, keep data
 node portal/scripts/stack.mjs reset     # delete this stack's data and start again
@@ -38,7 +39,7 @@ node portal/scripts/stack.mjs reset     # delete this stack's data and start aga
 To only look at the pages, no Docker, database or account is needed:
 
 ```sh
-node portal/scripts/preview.mjs           # 44 pages from made-up data; open portal/.tmp/preview/index.html
+node portal/scripts/preview.mjs           # 51 pages from made-up data; open portal/.tmp/preview/index.html
 node portal/scripts/preview.mjs --shots   # also pictures at 1280, 390 and 320 wide, a fit check and two PDFs; needs Playwright
 ```
 
@@ -113,11 +114,26 @@ Opens when an admin approves a company as Dealer, and closes at once if the admi
 - **Working with Cal**: writing to the rep shares that quote. The rep sees products, quantities and authorized prices, and not the customer, selling prices or private notes. The rep can price just that quote.
 - No real rates are in this repository. The tests and the preview use made-up ones.
 
+## Loans, claims, orders and files
+
+- **Loans and claims** (`/portal/c/:id/service`): a client, studio or dealer asks for a demo loan or reports a problem with a product, from their saved lines or the catalogue. An unsafe product goes to the top of every rep's day. A loan can't be marked out without a return date.
+- **Approved is not ordered.** Approving a proposal records the decision and the PO number. The request then says "Approved, order not placed yet" until the rep records the manufacturer's order number and dates.
+- **Files.** Every file is made on request, checked against the same row policies as its page, and sent as a download. Cells that a spreadsheet could run as a formula are neutralized.
+
+| File | Who | Never contains |
+| --- | --- | --- |
+| Order sheet (CSV) | The rep who has the approved request | |
+| Schedule (CSV) | The studio that owns the board | Prices, private notes |
+| Cost worksheet (CSV) | The dealer that owns the quote; its name starts with `private-costs` | |
+| SIF order file | The same dealer | Any price, customer name or private note |
+
+The SIF file is held back until every line has a model number and every manufacturer a code. It carries no list price, because none here is verified. SIF differs between ordering programs: **it has not been imported into one yet**.
+
 ## Not built yet
 
-- Dealers can't send a proposal from here or have it accepted online: they send the PDF. Quotes aren't turned into orders. There is no tax or freight calculation, no volume breaks and one currency.
+- Dealers can't send a proposal from here or have it accepted online: they send the PDF. Dealers place their own orders: the SIF file is a starting point, not a submission. There is no tax or freight calculation, no volume breaks and one currency.
 - Designers can't share a presentation by link: they send the PDF. Sample shipping isn't connected to a carrier. Manufacturer links open other sites and aren't rechecked here.
-- Appointments, documents, email notifications, comparing versions.
+- Photos on a claim (people describe the problem in words), carrier tracking, email notifications, appointments, comparing versions.
 - Forecast, engagement and time saved: the executive page says they are not measured.
 - Checking browser prices against a price list on the server.
 - Production: needs its own Cal-only origin (not github.io, which other sites share), HTTPS, a mail provider, shared rate limits, backups and an outside security review.
@@ -130,9 +146,9 @@ Signed-in people have `select` only, limited by row policies. Every change goes 
 | Who | Sees | Can do |
 | --- | --- | --- |
 | Architect / Designer (approved) | Also own spec boards, library, comparisons, sample and file requests | Everything on them; owners set the brand |
-| Client, designer, dealer | Own companies, boards, requests, sent proposals | Save boards, submit requests, answer proposals, message the rep; owners also invite and remove people |
+| Client, designer, dealer | Own companies, boards, requests, sent proposals | Save boards, submit requests, answer proposals, message the rep, ask for loans, report problems; owners also invite and remove people |
 | Dealer (approved) | Also own authorized prices, quotes and margins | Quote, issue, message the rep; owners set the brand |
-| Rep | Unassigned quote, sample and file requests and their own; never a studio's boards. For assigned dealers: price schedules and shared quotes without the customer or selling prices | Take a request, write notes, proposals, updates and follow-ups, hand over, close as won or lost; prepare dealer prices |
+| Rep | Unassigned quote, sample and file requests and their own; never a studio's boards. For assigned dealers: price schedules and shared quotes without the customer or selling prices | Take a request, write notes, proposals, updates and follow-ups, record the order after approval, answer loans and claims, hand over, close as won or lost; prepare dealer prices |
 | Executive | All requests, stages, proposals and notes | Nothing: read-only |
 | Admin | People, staff roles, trade applications, submitted dealer prices, audit history | Grant or revoke staff access (never their own), review trade applications, end trade access, assign dealer reps, approve dealer prices prepared by someone else |
 

@@ -13,14 +13,15 @@ import * as v from '../server/views.mjs';
 import * as d from '../server/design-views.mjs';
 import * as s from '../server/dealer-views.mjs';
 import * as h from '../server/home.mjs';
+import * as w from '../server/service-views.mjs';
 import * as x from '../test/fixtures-preview.mjs';
 
 const site = fileURLToPath(new URL('../../', import.meta.url)), out = fileURLToPath(new URL('../.tmp/preview/', import.meta.url)), cat = catalogue(site);
 rmSync(out, {recursive: true, force: true}); mkdirSync(out, {recursive: true});
 const {client, studio, dealer, who} = x, C = `/portal/c/${client.id}`, S = `/portal/c/${studio.id}`, D = `/portal/c/${dealer.id}`, names = new Map([[client.id, client.name], [studio.id, studio.name], [dealer.id, dealer.name], [x.application.company_id, 'Fjord Design (example)']]);
 const byId = new Map(x.schedules.map(p => [p.id, p])), picks = {a: 'spec:' + x.specs[0].id, b: 'spec:' + x.specs[1].id, c: 'product:werksy', d: ''}, project = [x.project], q = `${D}/quotes/${x.quote.id}`;
-const H = x.homes, blank = company => ({company, projects: [], requests: [], next: [], cat}), next = k => ({client: h.clientNext, designer: h.designNext, dealer: h.dealerNext, rep: h.repNext})[k](H[k]);
-const newStudio = h.designPart({company: studio, asked: [], boards: [], specs: 0}), newDealer = h.dealerPart({company: dealer, quotes: []}), repCounts = [[2, 'Requests without a rep', '/portal/team/requests'], [4, 'Your open requests', '/portal/team/requests'], [1, 'Samples and files open', '/portal/team/samples'], [1, 'Dealer quotes waiting', '/portal/team/dealers']];
+const H = x.homes, blank = company => ({company, projects: [], requests: [], next: [], cat}), next = k => [...k === 'client' ? h.serviceNext({base: C, rows: [x.loan, x.claim], seen: new Map(), now: x.now}) : k === 'rep' ? h.serviceNext({base: '/portal/team', rows: [x.loan, x.claim], seen: new Map(), staff: true, me: who.rep.user.id, now: x.now}) : [], ...({client: h.clientNext, designer: h.designNext, dealer: h.dealerNext, rep: h.repNext})[k](H[k])];
+const newStudio = h.designPart({company: studio, asked: [], boards: [], specs: 0}), newDealer = h.dealerPart({company: dealer, quotes: []}), repCounts = [[2, 'Requests without a rep', '/portal/team/requests'], [4, 'Your open requests', '/portal/team/requests'], [1, 'Samples and files open', '/portal/team/samples'], [2, 'Loans and claims open', '/portal/team/service'], [1, 'Dealer quotes waiting', '/portal/team/dealers']];
 const adminParts = {apps: [x.application], companies: names, schedules: [x.waiting, ...x.schedules], dealers: [dealer], accounts: new Map(), now: x.now}, roster = apps => ({ctx: who.admin, people: x.people, apps, companies: names, trade: [studio, dealer]});
 // file, heading in the index, the address the real page has, who is looking, what it shows
 const pages = [
@@ -36,6 +37,10 @@ const pages = [
   ['home-rep-new', 'Home pages', '/portal/team/new', 'rep', {title: 'Your day', body: h.team({ctx: who.rep, rows: [], next: [], counts: repCounts.map(([, l, to]) => [0, l, to])})}],
   ['client-answer', 'Client', `${C}/r/${x.request.id}/answer`, 'client', {title: 'Request 1042', body: v.request({company: client, r: x.answerable, cat, rep: 'Rae Rep'})}],
   ['client-approved', 'Client', `${C}/r/${x.request.id}/approved`, 'client', {title: 'Request 1042', body: v.request({company: client, r: x.approved, cat, rep: 'Rae Rep'})}],
+  ['client-ordered', 'Client', `${C}/r/${x.request.id}/ordered`, 'client', {title: 'Request 1042', body: v.request({company: client, r: x.ordered, cat, rep: 'Rae Rep'})}],
+  ['client-service', 'Client', C + '/service', 'client', {title: 'Loans and service', body: w.list({company: client, rows: [x.claim, x.loan, x.settled], cat})}],
+  ['client-loan-new', 'Client', C + '/service/new', 'client', {title: 'Request a demo loan', narrow: true, body: w.create({company: client, kind: 'loan', picks: x.specs, cat})}],
+  ['client-claim', 'Client', `${C}/service/${x.claim.id}`, 'client', {title: 'Service claim 9004', body: w.one({company: client, s: x.claim, cat, act: '#', back: C + '/service'})}],
   ['client-request-quote', 'Client', `${C}/p/new`, 'client', {title: x.project.name, body: v.project({company: client, p: x.project, cat})}],
   ['client-studio', 'Client', C + '/projects', 'client', {title: client.name, body: v.studio({ctx: who.client, company: client, projects: project, requests: [x.request]})}],
   ['client-project', 'Client', `${C}/p/${x.project.id}`, 'client', {title: x.project.name, body: v.project({company: client, p: x.project, request: x.request, cat})}],
@@ -50,13 +55,16 @@ const pages = [
   ['dealer-projects', 'Dealer', D + '/projects', 'dealer', {title: dealer.name, body: v.studio({ctx: who.dealer, company: dealer, projects: project, requests: []})}],
   ['dealer-quotes', 'Dealer', `${D}/quotes`, 'dealer', {title: 'Customer quotes', body: s.quotes({company: dealer, rows: x.quoteRows, projects: project})}],
   ['dealer-quote', 'Dealer', q, 'dealer', {title: x.quote.name, body: s.quote({company: dealer, q: x.quote, cat, schedules: byId, rates: x.schedules[0].price_rates, stale: 0})}],
-  ['dealer-quote-issued', 'Dealer', q + '/issued', 'dealer', {title: x.quote.name, body: s.quote({company: dealer, q: x.issued, cat, schedules: byId, rates: [], stale: 0})}],
+  ['dealer-quote-issued', 'Dealer', q + '/issued', 'dealer', {title: x.quote.name, body: s.quote({company: dealer, q: x.issued, cat, schedules: byId, rates: [], stale: 0, codes: x.codes})}],
   ['dealer-customer-draft', 'Dealer', q + '/draft', 'dealer', {title: 'Proposal 7012', from: x.brand.display_name, wide: true, body: s.customerCopy({company: dealer, brand: x.brand, p: {...x.customer, status: 'draft', issued_at: null}, cat, back: q})}],
   ['dealer-customer-copy', 'Dealer', q + '/r/2', 'dealer', {title: 'Proposal 7012', from: x.brand.display_name, wide: true, body: s.customerCopy({company: dealer, brand: x.brand, p: x.customer, cat, back: q})}],
   ['dealer-prices', 'Dealer', `${D}/prices`, 'dealer', {title: 'Authorized prices', body: s.prices({company: dealer, schedules: x.schedules, cat, quotes: new Map([[x.quote.id, 7012]])})}],
   ['dealer-prices-empty', 'Dealer', `${D}/prices/none`, 'dealer', {title: 'Authorized prices', body: s.prices({company: dealer, schedules: [], cat, quotes: new Map()})}],
   ['team-requests', 'CE Team', '/portal/team/requests', 'rep', {title: 'Requests', body: v.team({ctx: who.rep, rows: x.pipeline})}],
   ['team-request', 'CE Team', `/portal/team/r/${x.request.id}`, 'rep', {title: 'Request 1042', body: v.staffRequest({ctx: who.rep, r: x.request, cat, base: '/portal/team', colleagues: [{user_id: 'x', full_name: 'Sam Rep'}]})}],
+  ['team-order', 'CE Team', `/portal/team/r/${x.request.id}/approved`, 'rep', {title: 'Request 1042', body: v.staffRequest({ctx: who.rep, r: x.approved, cat, base: '/portal/team'})}],
+  ['team-service', 'CE Team', '/portal/team/service', 'rep', {title: 'Loans and service', body: w.queue({rows: [x.loan, x.claim, x.settled], mine: r => r.service_work.assigned_to, cat})}],
+  ['team-loan', 'CE Team', `/portal/team/service/${x.loan.id}`, 'rep', {title: 'Demo loan 9001', body: w.one({s: x.loan, cat, staff: true, mine: true, act: '#', back: '/portal/team/service'})}],
   ['team-samples', 'CE Team', '/portal/team/samples', 'rep', {title: 'Samples and files', body: d.staffQueue({rows: [x.sample], mine: () => true})}],
   ['team-dealers', 'CE Team', '/portal/team/dealers', 'rep', {title: 'Dealers', body: s.dealers({companies: [dealer], quotes: x.repQuotes, schedules: x.schedules})}],
   ['team-dealer', 'CE Team', `/portal/team/dealers/${dealer.id}`, 'rep', {title: dealer.name, body: s.dealer({company: dealer, quotes: x.repQuotes, schedules: [x.drafted, x.waiting, ...x.schedules]})}],

@@ -1,5 +1,6 @@
 // Routes for the approved designer's workspace and for the rep who answers sample and file requests.
 import {HttpError} from './backend.mjs';
+import {fileName, scheduleCsv} from './files.mjs';
 import * as v from './design-views.mjs';
 
 export function designRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, origin, seen}) {
@@ -116,6 +117,7 @@ export function designRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, 
     [`POST ${C}/boards/(${UUID})/remove`, async ({ctx, m}) => { studio(ctx, m[1]); await get.board(ctx, m[1], m[2]); await api.rpc(ctx.token, 'archive_spec_board', {p_board: m[2]}); return go(`/portal/c/${m[1]}/boards`); }],
     [`GET ${C}/boards/(${UUID})/present`, async ({ctx, m, url}) => { const company = studio(ctx, m[1]), [b, brand] = await Promise.all([get.board(ctx, m[1], m[2]), get.brand(ctx, m[1])]); return {title: b.name, from: brand?.display_name || company.name, wide: true, body: v.present({company, b, brand, cat, alternates: url.searchParams.get('alternates') !== 'no'})}; }],
 
+    [`GET ${C}/boards/(${UUID})/schedule\\.csv`, async ({ctx, m}) => { studio(ctx, m[1]); const b = await get.board(ctx, m[1], m[2]); return {file: scheduleCsv({b, cat, origin}), name: fileName('schedule', b.name, 'v' + b.version) + '.csv', type: 'text/csv; charset=utf-8'}; }],
     [`GET ${C}/library`, ({ctx, m, url}) => libraryPage(ctx, m[1], {saved: {added: 'Added to your library.', saved: 'Saved.', removed: 'Removed from your library. Boards that use it keep their copy.'}[url.searchParams.get('done')]})],
     [`POST ${C}/library`, async ({ctx, m, form}) => {
       studio(ctx, m[1]);

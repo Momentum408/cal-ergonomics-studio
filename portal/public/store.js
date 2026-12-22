@@ -92,9 +92,9 @@ if (onPublicPage) {
   const style = document.createElement('style');
   style.textContent = `html[data-cal-hidden] body,html[data-cal-hidden] body *{visibility:hidden!important}html[data-cal-hidden]{overflow:hidden}
 html[data-cal-trail] :is([data-recent],[data-compare]){visibility:hidden!important}
-.cal-curtain{border:0;padding:2rem;max-width:26rem;background:#fff;color:#19392d;font:400 1rem/1.5 Saira,system-ui,sans-serif;text-align:center;animation:cal-curtain 0s .5s both}
+.cal-curtain{border:0;padding:2rem;max-width:26rem;background:#fff;color:#12302f;font:400 1rem/1.5 Saira,system-ui,sans-serif;text-align:center;animation:cal-curtain 0s .5s both}
 .cal-curtain::backdrop{background:#f5f3ec}.cal-curtain h2{font:inherit;font-size:1.35rem;margin:0 0 .5rem}.cal-curtain p{margin:0 0 1.2rem}
-.cal-curtain button{font:inherit;min-height:44px;padding:.6rem 1.4rem;border:0;border-radius:2rem;background:#19392d;color:#fff;cursor:pointer}.cal-curtain button:focus-visible{outline:3px solid #c0532f;outline-offset:3px}
+.cal-curtain button{font:inherit;min-height:44px;padding:.6rem 1.4rem;border:0;border-radius:2rem;background:#12302f;color:#fff;cursor:pointer}.cal-curtain button:focus-visible{outline:3px solid #c0532f;outline-offset:3px}
 @keyframes cal-curtain{from{opacity:0}to{opacity:1}}@media print{.cal-curtain{display:none}}`;
   document.head.append(style);
 }

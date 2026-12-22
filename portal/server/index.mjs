@@ -12,6 +12,8 @@ import * as v from './views.mjs';
 import * as h from './home.mjs';
 import {designRoutes} from './design.mjs';
 import {adminDealers, dealerRoutes} from './dealer.mjs';
+import {fileName, orderCsv} from './files.mjs';
+import {serviceRoutes} from './service.mjs';
 
 const siteRoot = fileURLToPath(new URL('../../', import.meta.url)), assets = fileURLToPath(new URL('../public/', import.meta.url));
 const cfg = loadConfig(), api = backend(cfg), jar = sessions(cfg), cat = catalogue(siteRoot);
@@ -98,7 +100,7 @@ const companyOf = (ctx, id) => ctx.companies.find(c => c.id === id) || (() => { 
 const needStaff = (ctx, role) => { if (!ctx.staff.includes(role)) throw new HttpError(404, 'Not found, or you do not have access.'); };
 
 // ---------- reads ----------
-const ITEMS = 'request_items(*)', PROPOSALS = 'proposals(id,revision,status,intro,valid_until,version,sent_at,proposal_items(request_item_id,unit_net,note),proposal_decisions(decision,po_number,note,decided_name,decided_at))', UPDATES = 'request_updates(id,author_name,from_staff,body,created_at)';
+const ITEMS = 'request_items(*)', PROPOSALS = 'proposals(id,revision,status,intro,valid_until,version,sent_at,proposal_items(request_item_id,unit_net,note),proposal_decisions(decision,po_number,note,decided_name,decided_at)),orders(reference,placed_on,expected_on,delivered_on,note,recorded_name,version,updated_at)', UPDATES = 'request_updates(id,author_name,from_staff,body,created_at)';
 const order = '&request_items.order=line_no&proposals.order=revision.desc&proposals.proposal_decisions.order=decided_at&request_updates.order=created_at';
 const one = rows => { if (!rows.length) throw new HttpError(404, 'Not found, or you do not have access.'); return rows[0]; };
 const projectOf = async (ctx, cid, pid) => one(await api.get(ctx.token, `projects?id=eq.${pid}&company_id=eq.${cid}&select=*,project_items(*)&project_items.order=line_no`));
@@ -107,6 +109,7 @@ const staffRequest = async (ctx, id) => one(await api.get(ctx.token, `quote_requ
 // "Already looked at" is set when a person opens a record, not when an open page checks its own access.
 const seen = (ctx, record) => api.rpc(ctx.token, 'mark_seen', {p_record: record});
 const seenBy = async ctx => new Map((await api.get(ctx.token, `record_seen?user_id=eq.${ctx.user.id}&select=record_id,seen_at`)).map(s => [s.record_id, s.seen_at]));
+const SERVICE = 'service_requests?select=*,service_events(author_name,from_staff,status,body,created_at)&status=in.(requested,in_progress,out)';
 const DESIGN = 'design_requests?select=*,design_request_events(author_name,from_staff,status,body,created_at)';
 
 // ---------- signed out ----------
@@ -250,13 +253,13 @@ const member = [
 
   [`GET ${C}`, async ({ctx, m}) => {
     const company = companyOf(ctx, m[1]), mine = `company_id=eq.${m[1]}`, none = Promise.resolve([]), design = company.kind === 'design', dealer = company.kind === 'dealer';
-    const [projects, requests, looked, reps, asked, boards, specs, quotes, schedules] = await Promise.all([api.get(ctx.token, `projects?${mine}&select=*,project_items(*)&order=updated_at.desc&project_items.order=line_no`),
+    const [service, projects, requests, looked, reps, asked, boards, specs, quotes, schedules] = await Promise.all([api.get(ctx.token, `${SERVICE}&${mine}&service_events.order=created_at`), api.get(ctx.token, `projects?${mine}&select=*,project_items(*)&order=updated_at.desc&project_items.order=line_no`),
       api.get(ctx.token, `quote_requests?${mine}&select=*,${ITEMS},${PROPOSALS},${UPDATES}${order}&order=submitted_at.desc`), seenBy(ctx), api.rpc(ctx.token, 'my_reps'),
       design ? api.get(ctx.token, `${DESIGN}&${mine}&order=created_at.desc&design_request_events.order=created_at`) : none, design ? api.get(ctx.token, `spec_boards?${mine}&archived_at=is.null&select=id,name,updated_at,spec_lines(id,spec)&order=updated_at.desc`) : none, design ? api.get(ctx.token, `saved_specs?${mine}&archived_at=is.null&select=id`) : none,
       dealer ? api.get(ctx.token, `dealer_quotes?${mine}&select=*,dealer_quote_revisions(*,dealer_quote_lines(qty,unit_net,unit_sell)),dealer_quote_messages(author_name,from_staff,body,created_at)&order=updated_at.desc&dealer_quote_revisions.order=revision.desc&dealer_quote_messages.order=created_at`) : none, dealer ? api.get(ctx.token, `price_schedules?${mine}&status=eq.active&select=id,quote_id,name,effective_from,effective_to`) : none]);
     const stale = new Map(await Promise.all(quotes.filter(q => q.outcome === 'open' && q.dealer_quote_revisions[0].status === 'draft').map(async q => [q.id, await api.rpc(ctx.token, 'dealer_draft_check', {p_quote: q.id})])));
     const shown = requests.map(r => ({...r, proposals: r.proposals.filter(p => p.status !== 'draft')})), names = new Map(reps.map(r => [r.request_id, r.rep_name]));
-    const next = [...h.clientNext({company, projects, requests: shown, seen: looked, reps: names}), ...design ? h.designNext({company, asked, boards, seen: looked}) : [], ...dealer ? h.dealerNext({company, quotes, stale, schedules, seen: looked}) : []];
+    const next = [...h.clientNext({company, projects, requests: shown, seen: looked, reps: names}), ...h.serviceNext({base: `/portal/c/${company.id}`, rows: service, seen: looked}), ...design ? h.designNext({company, asked, boards, seen: looked}) : [], ...dealer ? h.dealerNext({company, quotes, stale, schedules, seen: looked}) : []];
     return {title: company.name, body: h.company({company, projects, requests: shown, reps: names, next, cat, extra: design ? h.designPart({company, asked, boards, specs: specs.length}) : dealer ? h.dealerPart({company, quotes}) : ''})};
   }],
   [`GET ${C}/projects`, async ({ctx, m}) => {
@@ -286,15 +289,15 @@ const member = [
 
   ['GET /portal/team', async ({ctx}) => {
     needStaff(ctx, 'rep');
-    const [rows, design, dealerQuotes, schedules, accounts, looked] = await Promise.all([pipeline(ctx), api.get(ctx.token, `${DESIGN},design_request_work!inner(assigned_to)&status=in.(requested,in_progress)&order=created_at.desc&design_request_events.order=created_at`), api.rpc(ctx.token, 'rep_dealer_quotes'),
+    const [service, rows, design, dealerQuotes, schedules, accounts, looked] = await Promise.all([api.get(ctx.token, `${SERVICE.replace('service_events(', 'service_work!inner(assigned_to),service_events(')}&service_events.order=created_at`), pipeline(ctx), api.get(ctx.token, `${DESIGN},design_request_work!inner(assigned_to)&status=in.(requested,in_progress)&order=created_at.desc&design_request_events.order=created_at`), api.rpc(ctx.token, 'rep_dealer_quotes'),
       api.get(ctx.token, 'price_schedules?select=id,company_id,quote_id,name,status,review_note,created_at&order=created_at.desc'), api.get(ctx.token, `dealer_accounts?rep_id=eq.${ctx.user.id}&select=companies(id,name)`), seenBy(ctx)]);
-    const me = ctx.user.id, next = h.repNext({me, rows, design, dealerQuotes, returned: h.stillReturned(schedules), seen: looked, companies: new Map(accounts.map(a => [a.companies.id, a.companies.name]))});
+    const me = ctx.user.id, next = [...h.serviceNext({base: '/portal/team', rows: service, seen: looked, staff: true, me}), ...h.repNext({me, rows, design, dealerQuotes, returned: h.stillReturned(schedules), seen: looked, companies: new Map(accounts.map(a => [a.companies.id, a.companies.name]))})];
     return {title: 'Your day', body: h.team({ctx, rows, next, counts: [[rows.filter(r => !r.opportunities.assigned_to).length, 'Requests without a rep', '/portal/team/requests'], [rows.filter(r => r.opportunities.assigned_to === me && !['won', 'lost'].includes(r.opportunities.stage)).length, 'Your open requests', '/portal/team/requests'],
-      [design.length, 'Samples and files open', '/portal/team/samples'], [dealerQuotes.filter(q => q.waiting && q.outcome === 'open').length, 'Dealer quotes waiting', '/portal/team/dealers']]})};
+      [design.length, 'Samples and files open', '/portal/team/samples'], [service.length, 'Loans and claims open', '/portal/team/service'], [dealerQuotes.filter(q => q.waiting && q.outcome === 'open').length, 'Dealer quotes waiting', '/portal/team/dealers']]})};
   }],
   ['GET /portal/team/requests', async ({ctx}) => { needStaff(ctx, 'rep'); return {title: 'Requests', body: v.team({ctx, rows: await pipeline(ctx)})}; }],
   [`GET /portal/team/r/(${UUID})`, async ({ctx, m, visit}) => { const page = await teamPage(ctx, m[1]); if (visit) await seen(ctx, m[1]); return page; }],
-  [`POST /portal/team/r/(${UUID})/(claim|update|note|proposal|send|close|follow|hand-over)`, async ({ctx, m, form}) => {
+  [`POST /portal/team/r/(${UUID})/(claim|update|note|proposal|send|close|follow|hand-over|order)`, async ({ctx, m, form}) => {
     needStaff(ctx, 'rep');
     const id = m[1], r = await staffRequest(ctx, id);
     const act = {
@@ -302,6 +305,7 @@ const member = [
       proposal: () => ['save_proposal', {p_intro: text(form, 'intro', 4000), p_valid_until: dayOf(form.valid_until), p_expected_version: form.version ? +form.version : null,
         p_lines: r.request_items.map(l => ({item: l.id, unit_net: price(form['net_' + l.id]), note: text(form, 'note_' + l.id, 2000)}))}],
       send: () => ['send_proposal', {p_proposal: uuidOf(form.proposal), p_expected_version: +form.version || 0}],
+      order: () => ['record_order', {p_reference: text(form, 'reference', 120), p_placed_on: dayOf(form.placed_on), p_expected_on: dayOf(form.expected_on), p_delivered_on: dayOf(form.delivered_on), p_note: text(form, 'note', 1000), p_expected_version: form.version ? +form.version : null}],
       follow: () => ['set_follow_up', {p_on: form.clear ? null : dayOf(form.on), p_note: text(form, 'note', 300)}],
       'hand-over': () => ['hand_over_request', {p_to: form.to === 'queue' ? null : uuidOf(form.to), p_note: text(form, 'note', 2000)}],
       close: () => ['close_opportunity', {p_won: form.won === 'yes' ? true : form.won === 'no' ? false : null, p_note: text(form, 'note', 1000)}],
@@ -312,6 +316,10 @@ const member = [
       const page = await teamPage(ctx, id, e.message).catch(() => { throw e; }); // another rep took it: it is no longer visible here
       return {...page, status: e.status};
     }
+  }],
+  [`GET /portal/team/r/(${UUID})/order\\.csv`, async ({ctx, m}) => {
+    needStaff(ctx, 'rep'); const r = await staffRequest(ctx, m[1]), p = r.proposals.find(x => x.status === 'sent'), d = h.decisionOf(r); if (r.opportunities.assigned_to !== ctx.user.id || d?.decision !== 'approved') throw new HttpError(404, 'Not found, or you do not have access.');
+    return {file: orderCsv({r, p, d, cat, delivery: v.DELIVERY[r.delivery]}), name: fileName('order', String(r.number), 'r' + p.revision) + '.csv', type: 'text/csv; charset=utf-8'};
   }],
   ['GET /portal/executive', async ({ctx}) => {
     needStaff(ctx, 'executive');
@@ -346,6 +354,7 @@ const member = [
     return {json: {project: p.id, company: p.company_id, name: p.name, version: p.version, items: boardItems(p.project_items)}};
   }],
   ['POST /portal/admin/dealer-rep', ({ctx, form}) => adminAction(ctx, 'set_dealer_rep', {p_company: uuidOf(form.company), p_user: form.user ? uuidOf(form.user) : null})],
+  ...serviceRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, seen}),
   ...dealerRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, origin: cfg.origin, seen}),
   ...designRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, origin: cfg.origin, seen}),
 ].map(([key, run]) => { const [method, path] = key.split(' '); return {method, re: new RegExp(`^${path}$`), run}; });

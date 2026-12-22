@@ -1,5 +1,6 @@
 // Routes for the approved dealer, the dealer's rep, and the admin who approves prices.
 import {HttpError} from './backend.mjs';
+import * as f from './files.mjs';
 import {adminNext} from './home.mjs';
 import * as v from './dealer-views.mjs';
 
@@ -17,13 +18,15 @@ export function dealerRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, 
   const line = l => ({id: l.product_id, cfg: l.cfg?.link ? {...l.cfg, link: origin + l.cfg.link} : l.cfg, qty: +l.qty, room: l.room || '', note: l.note || '', memo: l.memo || '', sell: l.unit_sell ?? null});
   const save = (ctx, c, q, project, doc, version, key) => api.rpc(ctx.token, 'save_dealer_quote', {p_company: c, p_quote: q, p_project: project, p_doc: doc, p_expected_version: version, p_key: key}).then(r => r[0]);
 
+  const codesOf = async (ctx, c) => (await api.get(ctx.token, `dealer_settings?company_id=eq.${c}`))[0]?.maker_codes || {};
+  const revisionOf = async (ctx, m) => { shop(ctx, m[1]); const q = await getQuote(ctx, m[1], m[2]), r = q.revisions.find(r => r.revision === +m[3]); if (!r) throw new HttpError(404, 'Not found, or you do not have access.'); return {q, r}; };
   const quotesPage = async (ctx, id, error) => { const company = shop(ctx, id), [rows, projects] = await Promise.all([api.get(ctx.token, `${QUOTE}&company_id=eq.${id}&order=updated_at.desc${order}`), projectsOf(ctx, id)]); return {title: 'Customer quotes', body: v.quotes({company, rows, projects, error})}; };
   async function quotePage(ctx, cid, id, {error, saved, typed} = {}) {
-    const company = shop(ctx, cid), [q, all, stale] = await Promise.all([getQuote(ctx, cid, id), schedulesOf(ctx, cid), api.rpc(ctx.token, 'dealer_draft_check', {p_quote: id})]);
+    const company = shop(ctx, cid), [q, all, stale, codes] = await Promise.all([getQuote(ctx, cid, id), schedulesOf(ctx, cid), api.rpc(ctx.token, 'dealer_draft_check', {p_quote: id}), codesOf(ctx, cid)]);
     const rates = [...new Map(all.filter(s => !s.quote_id || s.quote_id === id).flatMap(s => s.price_rates).filter(r => cat.has(r.product_id)).map(r => [r.product_id + '|' + (r.spec || ''), r])).values()].sort((a, b) => cat.product(a.product_id).name.localeCompare(cat.product(b.product_id).name));
     // after a mistake, what was typed is shown again, with the version it was typed on
     if (typed) { const d = q.revisions.find(r => r.status === 'draft'); if (d) { Object.assign(q, {name: typed.name, customer_name: typed.customer, customer_contact: typed.contact}); Object.assign(d, {intro: typed.intro, terms: typed.terms, valid_until: typed.valid_until, dealer_quote_lines: typed.lines}); } }
-    return {title: q.name, body: v.quote({company, q, cat, schedules: new Map(all.map(s => [s.id, s])), rates, stale, error, saved})};
+    return {title: q.name, body: v.quote({company, q, cat, schedules: new Map(all.map(s => [s.id, s])), rates, stale, error, saved, codes})};
   }
   const conflict = 'A colleague changed this quote since you opened it. Your changes were not saved. Review the latest version, then make them again.';
   async function change(ctx, m, form) {
@@ -58,7 +61,7 @@ export function dealerRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, 
     try { await api.rpc(ctx.token, fn, {p_quote: m[2], ...args}); return go(`/portal/c/${m[1]}/quotes/${m[2]}?done=${done}`); }
     catch (e) { if (!retry(e)) throw e; return {...await quotePage(ctx, m[1], m[2], {error: e.message}), status: e.status}; }
   };
-  const DONE = {saved: 'Saved with today’s authorized prices.', markup: 'Selling prices set.', issued: 'Issued. Open the customer copy to print it or save it as a PDF.', sent: 'Sent to your rep.', result: 'Result saved.'};
+  const DONE = {saved: 'Saved with today’s authorized prices.', markup: 'Selling prices set.', issued: 'Issued. Open the customer copy to print it or save it as a PDF.', sent: 'Sent to your rep.', result: 'Result saved.', codes: 'Manufacturer codes saved.'};
 
   // ---------- rep ----------
   const companyFor = async (ctx, id) => { needStaff(ctx, 'rep'); return one(await api.get(ctx.token, `dealer_accounts?company_id=eq.${id}&rep_id=eq.${ctx.user.id}&select=companies(id,name,kind)`)).companies; };
@@ -111,6 +114,18 @@ export function dealerRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, 
       catch (e) { if (!retry(e)) throw e; return {...await quotePage(ctx, m[1], m[2], {error: e.message}), status: e.status}; }
     }],
     [`GET ${C}/quotes/(${UUID})/r/(\\d{1,4})`, async ({ctx, m}) => { const company = shop(ctx, m[1]), [p, brand] = await Promise.all([api.rpc(ctx.token, 'customer_proposal', {p_quote: m[2], p_revision: +m[3]}), brandOf(ctx, m[1])]); return {title: `Proposal ${p.number}`, from: brand?.display_name || company.name, wide: true, body: v.customerCopy({company, brand, p, cat, back: `/portal/c/${m[1]}/quotes/${m[2]}`})}; }],
+    [`POST ${C}/quotes/(${UUID})/codes`, async ({ctx, m, form}) => {
+      shop(ctx, m[1]); await getQuote(ctx, m[1], m[2]); const makers = new Set(cat.list.map(p => p.maker)), codes = {};
+      for (let i = 0; i < 40 && form['maker_' + i]; i++) { const code = text(form, 'code_' + i, 10).toUpperCase(); if (code && makers.has(form['maker_' + i])) codes[form['maker_' + i]] = code; }
+      try { await api.rpc(ctx.token, 'save_maker_codes', {p_company: m[1], p_codes: codes}); return go(`/portal/c/${m[1]}/quotes/${m[2]}?done=codes`); }
+      catch (e) { if (!retry(e)) throw e; return {...await quotePage(ctx, m[1], m[2], {error: e.message}), status: e.status}; }
+    }],
+    [`GET ${C}/quotes/(${UUID})/r/(\\d{1,4})/worksheet\\.csv`, async ({ctx, m}) => { const {q, r} = await revisionOf(ctx, m); return {file: f.quoteCsv({q, r, cat}), name: f.fileName('private-costs', String(q.number), 'r' + r.revision) + '.csv', type: 'text/csv; charset=utf-8'}; }],
+    [`GET ${C}/quotes/(${UUID})/r/(\\d{1,4})/order\\.sif`, async ({ctx, m}) => {
+      const [{q, r}, codes] = await Promise.all([revisionOf(ctx, m), codesOf(ctx, m[1])]), lines = r.dealer_quote_lines, c = f.sifCheck(lines, cat, codes);
+      if (c.empty || c.uncoded.length || c.unmodelled.length) throw new HttpError(409, 'This order file is not ready. Every line needs an exact model, and every maker needs your code.');
+      const name = f.fileName('order', String(q.number), 'r' + r.revision); return {file: f.sif({name, title: `Quote ${q.number} revision ${r.revision}`, lines, cat, codes}), name: name + '.sif', type: 'text/plain; charset=us-ascii'};
+    }],
     [`GET ${C}/prices`, async ({ctx, m}) => { const company = shop(ctx, m[1]), [schedules, quotes] = await Promise.all([schedulesOf(ctx, m[1]), api.get(ctx.token, `dealer_quotes?company_id=eq.${m[1]}&select=id,number`)]); return {title: 'Authorized prices', body: v.prices({company, schedules, cat, quotes: new Map(quotes.map(q => [q.id, q.number]))})}; }],
 
     ['GET /portal/team/dealers', async ({ctx}) => { needStaff(ctx, 'rep'); const [accounts, quotes, schedules] = await Promise.all([api.get(ctx.token, `dealer_accounts?rep_id=eq.${ctx.user.id}&select=companies(id,name)`), api.rpc(ctx.token, 'rep_dealer_quotes'), api.get(ctx.token, 'price_schedules?select=id,company_id,status,effective_from,effective_to')]); return {title: 'Dealers', body: v.dealers({companies: accounts.map(a => a.companies), quotes, schedules})}; }],

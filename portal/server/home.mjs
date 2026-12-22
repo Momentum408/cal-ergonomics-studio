@@ -11,10 +11,14 @@ export const age = (at, now = Date.now()) => { const h = Math.max(0, now - Date.
 const dueIn = n => n < 0 ? `${plural(-n, 'day')} ago` : n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`;
 const last = list => list?.at(-1), current = r => r.proposals.find(p => p.status === 'sent');
 export const decisionOf = (r, p = current(r)) => p && last(p.proposal_decisions);
+export const orderOf = r => Array.isArray(r.orders) ? r.orders[0] : r.orders; // one per request
+// an approval is not an order: say which of the two there is
+export const answerOf = (r, p) => { const d = decisionOf(r, p), o = orderOf(r); return o && d?.decision === 'approved' ? o.delivered_on ? ['Delivered', 'won'] : ['Order placed', 'ready'] : d?.decision === 'approved' ? ['Approved, order not placed yet', 'wait'] : d ? DECISION[d.decision] : null; };
 export const DECISION = {approved: ['Approved', 'won'], changes: ['Changes asked', 'wait'], declined: ['Declined', '']};
 const netTotal = (r, p) => totals(r.request_items, l => p.proposal_items.find(x => x.request_item_id === l.id)?.unit_net);
 const NOW = 0, SOON = 1, LATER = 2;
 const act = (tone, title, why, href, at) => ({tone, title, why, href, at});
+const free = (...a) => ({...act(...a), free: true}); // nobody has it yet: listed apart, so a long queue never buries a rep's own work
 const rank = list => list.sort((a, b) => a.tone - b.tone || String(a.at || '').localeCompare(String(b.at || '')));
 const quoted = r => `“${r.project_name}”`;
 
@@ -36,6 +40,17 @@ export function clientNext({company, projects, requests, seen, reps = new Map(),
     else if (r && r.project_version === p.version) continue;
     else if (open) out.push(act(LATER, `Choose ${open === 1 ? 'a model' : 'models'} for “${p.name}”`, `${open} of ${plural(p.project_items.length, 'line')} ${open === 1 ? 'has' : 'have'} no model yet. You can also ask for a quote as it is.`, href, p.updated_at));
     else out.push(act(LATER, `Request a quote for “${p.name}”`, `Every line has a model. Saved ${age(p.updated_at, now)} ago.`, href, p.updated_at));
+  }
+  return out;
+}
+export function serviceNext({base, rows, seen, staff, me, now = Date.now()}) {
+  const out = [];
+  for (const s of rows.filter(s => !['done', 'declined', 'cancelled'].includes(s.status))) {
+    const m = last(s.service_events), what = `${s.kind === 'loan' ? 'loan' : 'claim'} ${s.number}`, href = `${base}/service/${s.id}`, left = s.due_on ? daysTo(s.due_on, now) : null, who = staff ? `${s.company_name}. ` : '', open = staff && s.service_work.assigned_to !== me;
+    if (open) { out.push((s.unsafe ? act : free)(s.unsafe || now - Date.parse(s.created_at) > 2 * DAY ? NOW : SOON, s.unsafe ? `Answer an unsafe product, ${what}` : `Take ${what}`, `${who}Waiting ${age(s.created_at, now)}.`, href, s.unsafe ? '' : s.created_at)); continue; }
+    if (m && m.from_staff !== !!staff && m.body && (!seen.get(s.id) || seen.get(s.id) < m.created_at)) out.push(act(SOON, `${m.author_name} wrote about ${what}`, `“${m.body.slice(0, 110)}${m.body.length > 110 ? '…' : ''}”`, href, m.created_at));
+    if (s.status === 'out' && left !== null && left <= (s.kind === 'loan' ? 5 : 0)) out.push(act(left < 0 ? NOW : SOON, s.kind === 'loan' ? staff ? `Collect ${what}` : `Return ${what}` : staff ? `Check how ${what} went` : `A visit or part is due for ${what}`, `${who}${s.kind === 'loan' ? 'Due back' : 'Scheduled'} ${dueIn(left)}, ${date(s.due_on)}.`, href, s.created_at));
+    else if (staff && s.unsafe && s.status !== 'out') out.push(act(NOW, `Settle the unsafe product, ${what}`, `${who}Reported ${age(s.created_at, now)} ago.`, href, ''));
   }
   return out;
 }
@@ -74,11 +89,13 @@ export function repNext({me, rows, design = [], dealerQuotes = [], returned = []
   const out = [], day = today(now);
   for (const r of rows) {
     const o = r.opportunities, href = `/portal/team/r/${r.id}`, name = `${r.company_name}, ${quoted(r)}`;
+    const order = orderOf(r);
+    if (o.assigned_to === me && o.stage !== 'lost' && order && !order.delivered_on && order.expected_on && order.expected_on <= day) out.push(act(SOON, `Confirm the delivery for request ${r.number}`, `Expected ${date(order.expected_on)}. ${name}.`, href, order.expected_on));
     if (['won', 'lost'].includes(o.stage)) continue;
-    if (!o.assigned_to) { out.push(act(now - Date.parse(r.submitted_at) > DAY ? NOW : SOON, `Take request ${r.number}`, `${name}. Waiting ${age(r.submitted_at, now)}${r.needed_by ? `, needed by ${date(r.needed_by)}` : ''}.`, href, r.submitted_at)); continue; }
+    if (!o.assigned_to) { out.push(free(now - Date.parse(r.submitted_at) > DAY ? NOW : SOON, `Take request ${r.number}`, `${name}. Waiting ${age(r.submitted_at, now)}${r.needed_by ? `, needed by ${date(r.needed_by)}` : ''}.`, href, r.submitted_at)); continue; }
     if (o.assigned_to !== me) continue;
     const p = current(r), draft = r.proposals.find(x => x.status === 'draft'), d = decisionOf(r), m = last(r.request_updates), left = p?.valid_until ? daysTo(p.valid_until, now) : null;
-    if (d?.decision === 'approved') out.push(act(NOW, `Place the order for request ${r.number}`, `${d.decided_name} approved revision ${p.revision}${d.po_number ? `, purchase order ${d.po_number}` : ', no PO number yet'}. ${name}.`, href, ''));
+    if (d?.decision === 'approved') { if (!orderOf(r)) out.push(act(NOW, `Place the order for request ${r.number}`, `${d.decided_name} approved revision ${p.revision}${d.po_number ? `, purchase order ${d.po_number}` : ', no PO number yet'}. ${name}.`, href, '')); }
     else if (d?.decision === 'changes' && !draft) out.push(act(NOW, `Revise the proposal for request ${r.number}`, `${d.decided_name} asked for changes: “${d.note.slice(0, 90)}${d.note.length > 90 ? '…' : ''}”`, href, d.decided_at));
     else if (d?.decision === 'declined') out.push(act(SOON, `Close request ${r.number}`, `${d.decided_name} declined revision ${p.revision}. ${name}.`, href, d.decided_at));
     else if (p && !d && left !== null && left <= 5) out.push(act(left < 0 ? NOW : SOON, `${left < 0 ? 'Renew' : 'Chase'} the proposal for request ${r.number}`, `No answer yet, valid until ${date(p.valid_until)}, ${dueIn(left)}. ${name}.`, href, p.sent_at));
@@ -90,7 +107,7 @@ export function repNext({me, rows, design = [], dealerQuotes = [], returned = []
   for (const r of design) {
     const mine = r.design_request_work.assigned_to === me, m = last(r.design_request_events), href = `/portal/team/samples/${r.id}`, what = `${r.kind === 'sample' ? 'samples' : 'file request'} ${r.number}`, left = r.needed_by ? daysTo(r.needed_by, now) : null;
     if (['done', 'declined', 'cancelled', 'sent'].includes(r.status)) continue;
-    if (!mine) out.push(act(left !== null && left <= 5 ? NOW : SOON, `Take ${what}`, `${r.company_name}. Waiting ${age(r.created_at, now)}${r.needed_by ? `, needed by ${date(r.needed_by)}` : ''}.`, href, r.created_at));
+    if (!mine) out.push(free(left !== null && left <= 5 ? NOW : SOON, `Take ${what}`, `${r.company_name}. Waiting ${age(r.created_at, now)}${r.needed_by ? `, needed by ${date(r.needed_by)}` : ''}.`, href, r.created_at));
     else if (m && !m.from_staff && (!seen.get(r.id) || seen.get(r.id) < m.created_at)) out.push(act(SOON, `Answer ${what}`, `${r.company_name}: “${m.body.slice(0, 100)}”`, href, m.created_at));
     else if (left !== null && left <= 5) out.push(act(NOW, `Finish ${what}`, `${r.company_name} needs it ${dueIn(left)}, ${date(r.needed_by)}.`, href, r.created_at));
   }
@@ -119,7 +136,7 @@ export function attention(rows, names, now = Date.now()) {
   for (const r of rows) {
     const o = r.opportunities, p = current(r), d = decisionOf(r), href = `/portal/executive/r/${r.id}`, who = o.assigned_to ? names.get(o.assigned_to) || 'A rep' : null; if (['won', 'lost'].includes(o.stage)) continue;
     if (!o.assigned_to && now - Date.parse(r.submitted_at) > DAY) out.push(act(NOW, `Request ${r.number} has no rep`, `${r.company_name}. Waiting ${age(r.submitted_at, now)}.`, href, r.submitted_at));
-    else if (d?.decision === 'approved') out.push(act(SOON, `Request ${r.number} is approved and not closed`, `${r.company_name}, with ${who || 'no rep'} since ${date(d.decided_at)}.`, href, d.decided_at));
+    else if (d?.decision === 'approved' && !orderOf(r)) out.push(act(SOON, `Request ${r.number} is approved and not ordered`, `${r.company_name}, with ${who || 'no rep'} since ${date(d.decided_at)}.`, href, d.decided_at));
     else if (p?.valid_until && !d && p.valid_until < day) out.push(act(SOON, `The proposal for request ${r.number} expired without an answer`, `${r.company_name}, with ${who || 'no rep'}.`, href, p.sent_at));
     if (o.assigned_to && o.follow_up_on && o.follow_up_on < day) out.push(act(SOON, `A follow-up on request ${r.number} is overdue`, `${who} planned it for ${date(o.follow_up_on)}.`, href, o.follow_up_on));
   }
@@ -129,12 +146,12 @@ export function attention(rows, names, now = Date.now()) {
 // ---------- drawing ----------
 const TONE = ['Now', 'Soon', 'When you can'];
 const row = a => html`<li class="t${a.tone}"><a href="${a.href}"><span class="tone">${TONE[a.tone]}</span><b>${a.title}</b><span class="why">${a.why}</span></a></li>`;
-export const nextList = (list, {title = 'Next', none, max = 5} = {}) => { const all = rank(list); return html`<section class="next" aria-labelledby="next-h"><h2 id="next-h">${title}</h2>${all.length ? html`<ol>${all.slice(0, max).map(row)}</ol>${all.length > max ? html`<details><summary>${all.length - max} more</summary><ol>${all.slice(max).map(row)}</ol></details>` : ''}` : html`<p class="calm">${none}</p>`}</section>`; };
+export const nextList = (list, {title = 'Next', none, max = 5, id = 'next-h'} = {}) => { const all = rank(list); return html`<section class="next" aria-labelledby="${id}"><h2 id="${id}">${title}</h2>${all.length ? html`<ol>${all.slice(0, max).map(row)}</ol>${all.length > max ? html`<details><summary>${all.length - max} more</summary><ol>${all.slice(max).map(row)}</ol></details>` : ''}` : html`<p class="calm">${none}</p>`}</section>`; };
 
-const proposalCard = (company, r, rep) => { const p = current(r), t = netTotal(r, p), d = decisionOf(r), base = `/portal/c/${company.id}`; return html`<section class="card latest"><div class="head"><h2>Latest proposal</h2>${d ? badge(...DECISION[d.decision]) : badge('Waiting for your answer', 'ready')}</div>
+const proposalCard = (company, r, rep) => { const p = current(r), t = netTotal(r, p), d = decisionOf(r), base = `/portal/c/${company.id}`; return html`<section class="card latest"><div class="head"><h2>Latest proposal</h2>${d ? badge(...answerOf(r)) : badge('Waiting for your answer', 'ready')}</div>
 <h3><a href="${base}/r/${r.id}">${r.project_name}</a></h3><p class="big">${t.priced ? money(t.sum) : 'Price on request'}</p><p class="muted">Revision ${p.revision}, sent ${date(p.sent_at)}${p.valid_until ? `, valid until ${date(p.valid_until)}` : ''}.${t.open ? ` ${plural(t.open, 'line')} still price on request, not in this total.` : ''}${rep ? ` Your rep is ${rep}.` : ''}</p>
-<p class="row"><a class="btn" href="${base}/r/${r.id}">${d ? 'Open the proposal' : 'Review and answer'}</a><a class="btn quiet" href="${base}/p/${r.project_id}">Open the project</a></p></section>`; };
-const requestLine = (company, r, rep) => { const d = decisionOf(r); return html`<li><a href="/portal/c/${company.id}/r/${r.id}"><b>${r.project_name}</b></a> ${d ? badge(...DECISION[d.decision]) : statusBadge(r.status)}<span class="muted">Request ${r.number}, sent ${date(r.submitted_at)}${rep ? `, with ${rep}` : ''}${r.needed_by ? `, needed by ${date(r.needed_by)}` : ''}</span></li>`; };
+<p class="row"><a class="btn ${d ? 'quiet' : 'go'}" href="${base}/r/${r.id}">${d ? 'Open the proposal' : 'Review and answer'}</a><a class="btn quiet" href="${base}/p/${r.project_id}">Open the project</a></p></section>`; };
+const requestLine = (company, r, rep) => { const d = decisionOf(r); return html`<li><a href="/portal/c/${company.id}/r/${r.id}"><b>${r.project_name}</b></a> ${d ? badge(...answerOf(r)) : statusBadge(r.status)}<span class="muted">Request ${r.number}, sent ${date(r.submitted_at)}${rep ? `, with ${rep}` : ''}${r.needed_by ? `, needed by ${date(r.needed_by)}` : ''}</span></li>`; };
 // newest first, one card per exact configuration
 export function savedConfigs(projects) {
   const seen = new Map();
@@ -145,7 +162,7 @@ const configCard = (company, i, cat) => { const p = cat.product(i.product_id), s
 <p class="line-acts">${i.cfg.link ? html`<a href="${i.cfg.link}">Open in configurator<span class="vh"> ${lineTitle(cat, i)}</span></a>` : ''}<a href="/products/${i.product_id}/index.html">Product page<span class="vh"> for ${p.name}</span></a></p></div></li>`; };
 
 export const company = ({company, projects, requests, reps = new Map(), next, cat, extra = '', now}) => { const base = `/portal/c/${company.id}`, live = requests.filter(r => r.status !== 'closed'), latest = requests.filter(current).sort((a, b) => current(b).sent_at.localeCompare(current(a).sent_at))[0], configs = savedConfigs(projects).slice(0, 6), fresh = !projects.length && !requests.length;
-  return html`<div class="head"><div><p class="eyebrow">${KIND[company.kind]}</p><h1>${company.name}</h1></div><a class="btn" href="/products/index.html">Browse and configure</a></div>${companyTabs(company, '')}
+  return html`<div class="head"><div><p class="eyebrow">${KIND[company.kind]}</p><h1>${company.name}</h1></div><a class="btn ${latest && !decisionOf(latest) ? 'quiet' : 'go'}" href="/products/index.html">Browse and configure</a></div>${companyTabs(company, '')}
 <div class="card callout" data-local-board hidden><p><b data-local-text></b> is only in this browser.</p><a class="btn" href="/portal/save">Save it to your account</a></div>
 ${fresh && !next.length ? html`<section class="card start"><h2>Start your first project</h2><ol class="steps"><li><b>Configure.</b> Pick a product, choose its options and add it to your project board. <a href="/products/index.html">Browse products</a></li><li><b>Save.</b> Open the board and choose “Save to my account”. Your colleagues can then open it too.</li><li><b>Ask once.</b> Send the project to Cal for a quote. The status and the proposal show up here.</li></ol></section>` : nextList(next, {none: live.length ? 'Nothing needs you right now. Your open requests are with Cal.' : 'Nothing needs you right now.'})}
 ${extra}${latest || live.length ? html`<div class="split even">${latest ? proposalCard(company, latest, reps.get(latest.id)) : html`<section class="card"><h2>Latest proposal</h2><p class="muted">No proposal yet. ${live.length ? 'You will see it here as soon as your rep sends one.' : ''}</p></section>`}
@@ -161,5 +178,6 @@ export const dealerPart = ({company, quotes, rep}) => { const base = `/portal/c/
 // ---------- Cal team ----------
 export const team = ({ctx, rows, next, counts}) => { const mine = rows.filter(r => r.opportunities.assigned_to === ctx.user.id && !['won', 'lost'].includes(r.opportunities.stage)); return html`<p class="eyebrow">CE Team</p><h1>Your day</h1>${staffTabs('')}
 <ul class="stats four">${counts.map(([n, label, href]) => html`<li><a href="${href}"><b>${n}</b><span>${label}</span></a></li>`)}</ul>
-${nextList(next, {max: 8, none: 'Nothing is waiting for you.'})}
-<h2>Your open requests</h2>${mine.length ? html`<div class="scroll" tabindex="0" role="region" aria-label="Your open requests"><table class="stacks"><thead><tr><th>Request</th><th>Company and project</th><th>Stage</th><th>Client’s answer</th><th>Needed by</th><th>Follow up</th></tr></thead><tbody>${mine.map(r => { const d = decisionOf(r); return html`<tr><td><a href="/portal/team/r/${r.id}">${r.number}</a></td><td><b>${r.company_name}</b><br>${r.project_name}</td><td data-l="Stage">${stageBadge(r.opportunities.stage)}</td><td data-l="Client’s answer">${d ? badge(...DECISION[d.decision]) : ''}</td><td data-l="Needed by">${date(r.needed_by)}</td><td data-l="Follow up">${date(r.opportunities.follow_up_on)}</td></tr>`; })}</tbody></table></div>` : html`<p class="muted">Take a waiting request to start.</p>`}`; };
+${nextList(next.filter(x => !x.free), {title: 'Your next steps', max: 8, none: 'Nothing of yours is waiting.'})}
+${next.some(x => x.free) ? nextList(next.filter(x => x.free), {title: 'Open to take', max: 4, id: 'free-h'}) : ''}
+<h2>Your open requests</h2>${mine.length ? html`<div class="scroll" tabindex="0" role="region" aria-label="Your open requests"><table class="stacks"><thead><tr><th>Request</th><th>Company and project</th><th>Stage</th><th>Client’s answer</th><th>Needed by</th><th>Follow up</th></tr></thead><tbody>${mine.map(r => { const d = decisionOf(r); return html`<tr><td><a href="/portal/team/r/${r.id}">${r.number}</a></td><td><b>${r.company_name}</b><br>${r.project_name}</td><td data-l="Stage">${stageBadge(r.opportunities.stage)}</td><td data-l="Client’s answer">${d ? badge(...answerOf(r)) : ''}</td><td data-l="Needed by">${date(r.needed_by)}</td><td data-l="Follow up">${date(r.opportunities.follow_up_on)}</td></tr>`; })}</tbody></table></div>` : html`<p class="muted">Take a waiting request to start.</p>`}`; };
