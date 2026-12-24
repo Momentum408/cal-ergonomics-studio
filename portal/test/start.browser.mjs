@@ -41,7 +41,7 @@ try {
   // the rep
   const rae = await enrolMfa(await createPerson({email: `rae.${run}@start.test`, password: randomBytes(12).toString('hex'), name: 'Rae Rep'})); sql(`insert into portal.staff_roles (user_id, role) values ('${rae.id}', 'rep')`);
   const rep = await device(1280, 860); await rep.goto(at('/portal/login')); await rep.fill('[name=email]', rae.email); await rep.fill('[name=password]', rae.password); await rep.click('main .btn'); await rep.waitForURL('**/portal/mfa*'); await rep.fill('[name=code]', totp(rae.secret)); await rep.click('main .btn'); await rep.waitForURL('**/portal/team');
-  await rep.goto(at('/portal/team/inbox')); const row = rep.locator('tr', {hasText: 'Healthcare for Clinic ' + run}); assert.match(await row.innerText(), /Website form[\s\S]*Nobody yet/); assert.doesNotMatch(await main(rep), new RegExp('Spam ' + run)); await fits(rep, 'inbox');
+  await rep.goto(at('/portal/team/inbox')); const row = rep.locator('tr', {hasText: 'Healthcare for Clinic ' + run}); assert.match(await row.innerText(), /Website form[\s\S]*Take it/); assert.doesNotMatch(await main(rep), new RegExp('Spam ' + run)); await fits(rep, 'inbox');
   await row.locator('a').click(); await rep.waitForSelector('text=Nobody has this yet'); const seen = await main(rep); for (const t of ['Pat Visitor, pat@clinic.test, (408) 555-0100', 'Reach them by: Phone call', 'Two floors <b>in May</b>', '6 × ']) assert.ok(seen.includes(t), t);
   await fits(rep, 'project'); await rep.click('button:text-is("Take it")'); await rep.waitForSelector('text=Log a contact'); ok('it waits in the inbox with every answer, and a rep can take it');
 

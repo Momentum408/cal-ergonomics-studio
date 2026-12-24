@@ -84,7 +84,7 @@ try {
   // ---------- save, second device ----------
   await laptop.click('[data-local-board] a'); await shot(laptop, '03-save-board');
   await laptop.dblclick('[data-save-form] .btn'); await laptop.waitForURL('**/p/*'); const project = new URL(laptop.url()).pathname;
-  assert.equal(await laptop.locator('main .line').count(), 3); assert.equal(await laptop.locator('.line-note b').count(), 1, 'the note stays text, not markup');
+  assert.equal(await laptop.locator('main .line').count(), 3); assert.equal(await laptop.locator('.line .line-note b').count(), 1, 'the note stays text, not markup');
   await shot(laptop, '04-saved-project');
   await laptop.goto(at(studio)); assert.equal(await laptop.locator('.cards > li').count(), 1, 'a double click saves one project');
   const phone = await device({width: 390, height: 844});
@@ -133,12 +133,12 @@ try {
   // ---------- rep ----------
   await repDesk.goto(at('/portal/')); await repDesk.waitForURL('**/portal/team');
   await repDesk.goto(at(`/portal/team/r/${rid}`)); await repDesk.click('text=Take this request'); await repDesk.waitForSelector('[name=intro]');
-  await repDesk.locator('.internal textarea').fill('Margin is tight on the green ones'); await repDesk.click('text=Save note'); await repDesk.waitForSelector('.internal .thread');
+  await repDesk.locator('.internal textarea').fill('Margin is tight on the green ones'); await repDesk.click('main button:has-text("Save note")'); await repDesk.waitForSelector('.internal .thread');
   await repDesk.fill('[name=intro]', 'Thanks Ana. Pricing for the two Truly builds is below.'); const nets = repDesk.locator('[name^=net_]'); await nets.nth(0).fill('905.50'); await nets.nth(1).fill('930');
-  await repDesk.locator('[name^=note_]').nth(2).fill('Waiting on the factory'); await repDesk.click('text=Save draft'); await repDesk.waitForSelector('.proposal');
+  await repDesk.locator('[name^=note_]').nth(2).fill('Waiting on the factory'); await repDesk.click('main button:has-text("Save draft")'); await repDesk.waitForSelector('.proposal');
   await laptop.goto(at(requestPath)); assert.equal(await laptop.locator('main .line').count(), 3); assert.doesNotMatch(await laptop.content(), /905\.50|Margin is tight|Proposal, revision/, 'drafts and notes stay inside');
-  await shot(repDesk, '10-rep-draft'); await repDesk.click('text=Send proposal to client'); await repDesk.waitForSelector('text=Prepare a new revision');
-  await repDesk.locator('[action$="/update"] textarea').fill('Your proposal is ready. OM5 pricing follows this week.'); await repDesk.click('text=Post update'); await repDesk.waitForSelector('.thread .mine');
+  await shot(repDesk, '10-rep-draft'); await repDesk.click('main button:has-text("Send proposal to client")'); await repDesk.waitForSelector('text=Prepare a new revision');
+  await repDesk.locator('[action$="/update"] textarea').fill('Your proposal is ready. OM5 pricing follows this week.'); await repDesk.click('main button:has-text("Post update")'); await repDesk.waitForSelector('.thread .mine');
   ok('the rep takes the request, keeps a private note, drafts, sends and updates the client');
 
   // ---------- client and executive ----------
@@ -161,8 +161,8 @@ try {
   // the rep has the form open while the client saves again: the typed price is kept, nothing is saved for the wrong quantity
   await repDesk.locator('[name^=net_]').nth(0).fill('899'); await phone.goto(at('/products/index.html')); await phone.waitForFunction(() => window.calBoard?.items.length === 3); await phone.evaluate(() => window.calBoard.open());
   await phone.locator('.board-qty input').nth(0).fill('20'); await phone.locator('.board-qty input').nth(0).press('Tab'); await phone.click('[data-portal-save]'); await phone.waitForFunction(() => /Version 4/.test(document.querySelector('[data-portal-save]').parentElement.textContent));
-  await repDesk.click('text=Save draft'); await repDesk.waitForSelector('.error'); assert.match(await repDesk.locator('.error').innerText(), /changed this request while you were pricing/); assert.equal(await repDesk.locator('[name^=net_]').nth(0).inputValue(), '899');
-  await repDesk.click('text=Save draft'); await repDesk.click('text=Send proposal to client'); await repDesk.waitForSelector('text=Prepare a new revision');
+  await repDesk.click('main button:has-text("Save draft")'); await repDesk.waitForSelector('.error'); assert.match(await repDesk.locator('.error').innerText(), /changed this request while you were pricing/); assert.equal(await repDesk.locator('[name^=net_]').nth(0).inputValue(), '899');
+  await repDesk.click('main button:has-text("Save draft")'); await repDesk.click('main button:has-text("Send proposal to client")'); await repDesk.waitForSelector('text=Prepare a new revision');
   await laptop.goto(at(requestPath)); assert.match(await laptop.locator('.proposal').first().innerText(), /\$20,770/); assert.equal(await laptop.locator('[action$="/answer"]').count() > 0, true);
   ok('a new quantity reaches the rep at once, the sent proposal keeps its price, and a new revision covers the change');
 

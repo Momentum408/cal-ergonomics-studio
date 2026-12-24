@@ -46,11 +46,12 @@ export function list({rows, cat, search, taken, now = Date.now()}) {
   const count = b => projects.filter(l => l.s.band === b).length;
   return html`<p class="eyebrow">CE Team</p><h1>Leads</h1>${staffTabs('/leads')}
 ${all.length ? html`<p class="lede">Bay Area projects that may need furniture soon, from city building permits and the news. The last new leads came in on ${date(day)}.</p>
+<p><a class="btn quiet" href="#find-lead">Find a project you know</a></p>
 ${start}
 ${advice(all, {search, taken, cat, now})}
 <ul class="stats four"><li><b>${projects.length}</b><span>Projects</span></li><li><b>${count('Strong')}</b><span>Strong matches</span></li><li><b>${projects.filter(l => isNew(l, day)).length}</b><span>New in the latest week</span></li><li><b>${projects.filter(l => firms(l, 'Architect').length).length}</b><span>Name the architect</span></li></ul>
 ${known.length ? html`<section class="card"><div class="head"><h2>Design firms on several projects</h2><a class="btn quiet small" href="${BASE}/firms">All ${firmsNow.length} design firms</a></div><p class="muted">An architect or designer often picks the furniture. Choose one to see its projects.</p><p class="firms">${known.map(f => html`<button type="button" class="btn quiet" data-find="${f.key}">${f.name} <span class="muted">${f.projects.length}</span></button>`)}</p></section>` : ''}
-<h2>Projects</h2><form class="card cols" data-leads role="search"><label class="field"><span>Search</span><input type="search" name="q" autocomplete="off" placeholder="Street, company or architect"></label>${pick('city', 'City', 'All cities', cities)}${pick('sector', 'Type', 'All types', sectors)}${pick('band', 'Strength', 'All', ['Strong', 'Fair', 'Weak'].map(b => [b, `${b} (${count(b)})`]))}</form>
+<h2 id="find-lead">Projects</h2><form class="card cols" data-leads role="search"><label class="field"><span>Search</span><input type="search" name="q" autocomplete="off" placeholder="Street, company or architect"></label>${pick('city', 'City', 'All cities', cities)}${pick('sector', 'Type', 'All types', sectors)}${pick('band', 'Strength', 'All', ['Strong', 'Fair', 'Weak'].map(b => [b, `${b} (${count(b)})`]))}</form>
 <p class="muted" role="status" data-shown>${plural(projects.length, 'project')}, best match first</p>
 ${bySector.map(([s, r]) => table(SECTOR[s], r, day, cat))}
 <p class="calm" data-none hidden>No project matches. Clear the search or choose another city.</p>
@@ -121,11 +122,13 @@ ${box('note', 'Note with your invitation', `If you are not connected yet. Up to 
 }
 
 export function lead({l, cat, people = [], deal, find, looked = new Map(), now = Date.now()}) {
+  // the lead is often named after the company moving in: that is somebody on it
+  const team = [...l.kind === 'project' && l.org && !l.team?.some(t => /tenant|owner|client/i.test(t.role) || t.firm === l.org) ? [{role: 'Tenant or owner', firm: l.org}] : [], ...l.team || []];
   const s = score(l, now), facts = [['Address', [l.address, l.city].filter(Boolean).join(', ')], ['Area', l.area], ['Type', SECTOR[l.sector]], ['Size', l.sqft && `${l.sqft.toLocaleString('en-US')} sq ft`], ['Cost of work', l.value && cost(l.value)], ['Status', l.status], [l.record ? 'Permit date' : 'Reported', date(l.signalDate)], ['Found', date(l.foundOn)]].filter(([, x]) => x);
   return html`${staffTabs('/leads')}<p class="back"><a href="${BASE}">← Leads</a></p><div class="head"><div><p class="eyebrow">${{project: 'Project', designer: 'Designer', dealer: 'Dealer'}[l.kind]}</p><h1>${nameOf(l)}</h1></div>${band(s)}</div>
 ${l.kind === 'project' ? html`<p>${deal ? html`<a class="btn quiet" href="/portal/team/pipeline/${deal.id}">In the pipeline: project ${deal.number}</a>` : html`<a class="btn go" href="/portal/team/pipeline/new?lead=${l.id}">Add to pipeline</a>`}</p>` : ''}
 <div class="split"><div><section class="card"><h2>What is happening</h2><p>${l.what}</p>${l.caution ? html`<p class="line-note"><b>Check first:</b> ${l.caution}</p>` : ''}<dl class="facts">${facts.map(([k, x]) => html`<div><dt>${k}</dt><dd>${x}</dd></div>`)}</dl></section>
-${l.kind === 'project' ? html`<section class="card"><h2>Who is on it</h2>${l.team?.length ? html`<dl class="facts">${l.team.map(t => html`<div><dt>${t.role}</dt><dd>${t.firm}</dd></div>`)}</dl>` : html`<p class="muted">No company is named yet.</p>`}</section>` : ''}
+${l.kind === 'project' ? html`<section class="card"><h2>Who is on it</h2>${team.length ? html`<dl class="facts">${team.map(t => html`<div><dt>${t.role}</dt><dd>${t.firm}</dd></div>`)}</dl>` : html`<p class="muted">No company is named yet.</p>`}</section>` : ''}
 ${contacts(l)}
 ${linkedInTools(l, people, find, looked)}
 <section class="card"><h2>Sources</h2><ul class="plain">${l.sources.map(x => html`<li><a href="${x.url}" rel="noreferrer" target="_blank">${x.title || new URL(x.url).host}</a></li>`)}</ul></section></div>

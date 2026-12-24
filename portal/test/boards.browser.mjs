@@ -32,7 +32,7 @@ try {
   await phone.goto(at('/portal/')); await phone.waitForURL('**/portal/c/*'); assert.match(await main(phone), /Clinic lobby/); ok('after signing in, the same board is saved to their dashboard');
 
   const rep = await device(1280, 860); await rep.goto(at('/portal/login')); await rep.fill('[name=email]', rae.email); await rep.fill('[name=password]', rae.password); await rep.click('main .btn'); await rep.waitForURL('**/portal/mfa*'); await rep.fill('[name=code]', totp(rae.secret)); await rep.click('main .btn'); await rep.waitForURL('**/portal/team');
-  await fits(rep, 'day'); await rep.goto(at('/portal/team/inbox')); const row = rep.locator('tr', {hasText: 'Harbor Clinic ' + run}); assert.match(await row.innerText(), /Saved project board[\s\S]*Nobody yet/); await fits(rep, 'inbox');
+  await fits(rep, 'day'); await rep.goto(at('/portal/team/inbox')); const row = rep.locator('tr', {hasText: 'Harbor Clinic ' + run}); assert.match(await row.innerText(), /Saved project board[\s\S]*Take it/); await fits(rep, 'inbox');
   await row.locator('a').click(); await rep.waitForSelector('[data-saved-board]'); const seen = await main(rep); for (const t of ['Gus Guest, ' + gus.email, 'Reach out to them.', 'Clinic lobby', 'Version 1']) assert.ok(seen.includes(t), t); await fits(rep, 'reach-out');
   await rep.click('button:text-is("Take it")'); await rep.waitForSelector('text=Log a contact'); await rep.goto(at('/portal/team')); assert.match(await main(rep), /Reach out to Gus Guest/); ok('the team is told to reach out, with the person and their board');
 

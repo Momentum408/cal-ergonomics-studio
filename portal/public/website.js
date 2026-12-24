@@ -55,3 +55,29 @@ document.querySelectorAll('[data-photo-file]').forEach(input => input.addEventLi
   } catch (e) { status.textContent = /^is not/.test(e.message) ? 'That is not a photo this browser can open.' : e.message; }
   input.value = ''; buttons.forEach(b => { b.disabled = false; });
 }));
+
+// bold and italic words on a page: the buttons write the stars, so nobody has to remember them
+document.querySelectorAll('textarea[data-stars]').forEach(t => {
+  const row = document.createElement('span'); row.className = 'star-acts';
+  for (const [label, mark] of [['Bold', '**'], ['Italic', '*']]) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn quiet small'; b.textContent = label;
+    b.addEventListener('click', () => {
+      let {selectionStart: a, selectionEnd: z, value: v} = t; while (a < z && /\s/.test(v[a])) a++; while (z > a && /\s/.test(v[z - 1])) z--;
+      if (a === z) { t.focus(); return; } const n = mark.length;
+      const on = v.slice(a - n, a) === mark && v.slice(z, z + n) === mark && (n > 1 || v[a - 2] !== '*'); // pressed again, it takes them away
+      t.value = on ? v.slice(0, a - n) + v.slice(a, z) + v.slice(z + n) : v.slice(0, a) + mark + v.slice(a, z) + mark + v.slice(z);
+      t.focus(); t.setSelectionRange(on ? a - n : a + n, on ? z - n : z + n); t.dispatchEvent(new Event('input', {bubbles: true}));
+    });
+    row.append(b);
+  }
+  t.closest('label').after(row);
+});
+
+// a product as visitors will read it, before it is saved
+for (const f of document.querySelectorAll('form[data-live-preview]')) {
+  const box = f.querySelector('[data-preview]'), img = box.querySelector('img'), show = () => {
+    for (const e of box.querySelectorAll('[data-p]')) { const v = f.elements[e.dataset.p]?.value.trim() || ''; e.textContent = v && e.dataset.p === 'need' ? `Best for: ${v}` : v; e.hidden = !v; }
+    const now = f.querySelector('.photo-field img'); img.hidden = !now; if (now && img.src !== now.src) img.src = now.src;
+  };
+  box.hidden = false; show(); f.addEventListener('input', show); new MutationObserver(show).observe(f.querySelector('.photo-field'), {subtree: true, childList: true, attributes: true, attributeFilter: ['src']});
+}
