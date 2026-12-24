@@ -59,7 +59,7 @@ try {
   ok('rooms, references, quantities, alternates, moves and private notes all save together, Enter included'); await shot(desk, '03-board');
 
   // two people edit at once
-  const other = await device(); await login(other, dee); await other.goto(boardURL); await desk.locator('[name^=qty_]').first().fill('5'); await desk.locator('.savebar button').click(); await desk.waitForFunction(() => document.querySelector('[name^=qty_]').value === '5' && location.search);
+  const other = await device(); await login(other, dee); await other.goto(boardURL); await desk.locator('[name^=qty_]').first().fill('5'); await desk.locator('.savebar button').click(); await desk.waitForFunction(() => document.querySelector('[name^=qty_]')?.value === '5' && location.search);
   await other.locator('[name^=qty_]').first().fill('9'); await other.locator('.savebar button').click(); await other.waitForSelector('.error'); assert.match(await other.innerText('.error'), /colleague changed this board/); assert.equal(await other.locator('[name^=qty_]').first().inputValue(), '5');
   await other.locator('[name^=qty_]').first().evaluate(i => { i.type = 'text'; i.value = '2.5'; }); await other.locator('[name^=note_]').first().fill('typed and kept'); await other.locator('.savebar button').click(); await other.waitForSelector('.error'); assert.match(await other.innerText('.error'), /whole numbers/); assert.equal(await other.locator('[name^=note_]').first().inputValue(), 'typed and kept');
   ok('a stale copy cannot overwrite a colleague, and a wrong quantity keeps everything else that was typed');

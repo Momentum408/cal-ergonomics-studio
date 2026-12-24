@@ -246,6 +246,10 @@ CAL_MICROSOFT_TENANT=cal
 CAL_MAIL_ALLOWED=mailbox.example
 ```
 
+## What a page says after saving
+
+`server/said.mjs` lists each form whose result is otherwise easy to miss, with one sentence for it. After a save the browser holds the name of that sentence in a cookie for a minute, and the next page shows it once. A new form needs a line there, unless its page has its own `?done=` or `?saved=` message. Amounts that can't be worked out say “Not known”, never $0.
+
 ## The website editor
 
 Migrations 0021 to 0023 and 0031. Workspace `/portal/website`, for people with a Cal staff role whom an admin made a website editor on the People page. Nobody can do that for themselves, so a company with one admin adds the first editor in the database:

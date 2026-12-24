@@ -1,4 +1,4 @@
-import {asHtml, html} from './html.mjs';
+import {asHtml, html, money} from './html.mjs';
 
 const ROLE = {rep: 'CE Team', executive: 'Executive', admin: 'Admin', editor: 'Website', developer: 'System'};
 export const KIND = {client: 'Client', design: 'Architect / Designer', dealer: 'Dealer'};
@@ -24,7 +24,7 @@ export const siteTabs = here => tabNav('Website', '/portal/website', [['', [['',
 // long single pages: straight to a part
 export const jump = list => html`<nav class="jump" aria-label="On this page"><ul>${list.map(([id, text]) => html`<li><a href="#${id}">${text}</a></li>`)}</ul></nav>`;
 export const lineTitle = (cat, l) => l.cfg?.title || cat.product(l.product_id).name;
-export const empty = (title, text, action) => html`<div class="empty"><h3>${title}</h3><p>${text}</p>${action}</div>`;
+export const empty = (title, text, action) => html`<div class="empty"><p class="empty-title">${title}</p><p>${text}</p>${action}</div>`;
 
 // Everywhere this person may work, so the current one is always named and one click from the others.
 export function workspaces(ctx) {
@@ -49,23 +49,23 @@ ${ctx ? html`<details class="who"><summary><span class="who-place">${here ? html
   ${spaces.length ? html`<h2>Work in</h2><ul>${spaces.map(w => html`<li><a href="${w.href}"${w === here ? html` aria-current="true"` : ''}><b>${w.name}</b> <span>${w.label}</span></a></li>`)}</ul>` : ''}
   <ul><li><a href="/portal/how"${path === '/portal/how' ? html` aria-current="page"` : ''}>How it works</a></li></ul>
   <h2>Website</h2><ul><li><a href="/">Website home</a></li><li><a href="/products/index.html">Product Library</a></li><li><a href="/catalogue/index.html">3D Studio</a></li></ul>
-  <ul>${here?.company ? html`<li><a href="${here.href}/people">People and company settings</a></li>` : ''}<li><a href="/portal/welcome">Add a company</a></li><li><a href="/portal/security">Password and two-step sign-in</a></li></ul>
+  <ul>${here?.company ? html`<li><a href="${here.href}/people">People and company settings</a></li>` : ''}${ctx.companies.length || !ctx.staff.length ? html`<li><a href="/portal/welcome">Add a company</a></li>` : ''}<li><a href="/portal/security">Password and two-step sign-in</a></li></ul>
   <form method="post" action="/portal/theme" data-theme-form><input type="hidden" name="theme" value="${theme === 'dark' ? 'light' : 'dark'}"><button class="btn quiet">Use ${theme === 'dark' ? 'light' : 'dark'} colors</button></form>
   <form method="post" action="/portal/logout" data-logout><button class="btn quiet">Sign out or switch account</button></form></div></details>` : ''}
-<nav aria-label="Website"><a class="to-site" href="/">Back to website</a><a class="to-products" href="/products/index.html">Browse products</a></nav></header>
+<nav aria-label="Public website"><a class="to-site" href="/">Back to website</a><a class="to-products" href="/products/index.html">Browse products</a></nav></header>
 <main id="main" class="${narrow ? 'narrow' : wide ? 'wide' : ''}">${notice ? html`<p class="notice ${notice.tone || ''}" role="status">${notice.text}</p>` : ''}${menuFirst(body)}</main></body></html>`;
 }
 
-export const lineTable = (lines, cat, {price = l => l.unit_list, priceLabel = 'Estimate', extra} = {}) => {
+export const lineTable = (lines, cat, {price = l => l.unit_list, priceLabel = 'Estimate', extra, sums} = {}) => {
   const rooms = new Map();
   for (const l of lines) { const r = cat.space(l.space) || 'No room yet'; rooms.set(r, [...(rooms.get(r) || []), l]); }
-  return html`${[...rooms].map(([room, rows]) => html`<section class="room"><h3>${room}</h3><ul class="lines">${rows.map(l => line(l, cat, price, priceLabel, extra))}</ul></section>`)}`;
+  return html`${[...rooms].map(([room, rows]) => html`<section class="room"><h3>${room}</h3><ul class="lines">${rows.map(l => line(l, cat, price, priceLabel, extra, sums))}</ul></section>`)}`;
 };
-const line = (l, cat, price, priceLabel, extra) => {
+const line = (l, cat, price, priceLabel, extra, sums) => {
   const p = cat.product(l.product_id), pic = l.cfg?.thumb || l.cfg?.img || p.img, opts = (l.cfg?.opts || []).filter(([k]) => k !== 'Model'), value = price(l);
   return html`<li class="line"><span class="qty" aria-label="Quantity ${l.qty}">${l.qty} ×</span>${pic ? html`<img src="${pic}" alt="" width="72" height="72" loading="lazy">` : html`<span></span>`}
   <div class="line-main"><p class="maker">${p.maker}${l.zone ? ` · ${l.zone}` : ''}</p><h4>${l.cfg?.title || p.name}</h4>
   ${l.cfg?.head ? html`<p>${l.cfg.head}</p>` : ''}${l.spec ? html`<p class="spec"><span class="vh">Configuration reference </span>${l.spec}</p>` : html`<p class="muted">Model not chosen yet</p>`}
   ${l.note ? html`<p class="line-note"><b>Note:</b> ${l.note}</p>` : ''}${opts.length ? html`<details><summary>${opts.length} options</summary><dl>${opts.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl></details>` : ''}${extra ? extra(l) : ''}</div>
-  <p class="price"><span>${value == null ? '' : priceLabel}</span><b>${value == null ? 'Price on request' : new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'}).format(value)}</b>${value == null ? '' : html`<span>each</span>`}</p></li>`;
+  <p class="price"><span>${value == null ? '' : priceLabel}</span><b>${value == null ? 'Price on request' : new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'}).format(value)}</b>${value == null ? '' : html`<span>each</span>`}${sums && value != null && l.qty > 1 ? html`<span>${l.qty} for <b>${money(Math.round(value * 100) * l.qty / 100)}</b></span>` : ''}</p></li>`;
 };

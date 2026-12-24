@@ -22,7 +22,7 @@ export function pipeline({requests = [], deals = [], rules, now = Date.now()}) {
     const open = i.stage in STAGES, missing = [];
     if (open) {
       if (i.value == null) missing.push('value');
-      if (!i.close) missing.push('decision date');
+      if (!i.close && i.stage !== 'approved') missing.push('decision date'); // the client has decided
       if (!i.nextOn && i.stage !== 'approved') missing.push('next step');
     }
     const late = open && !!i.nextOn && i.nextOn < day, chance = open ? i.chance ?? rules[`chance_${i.stage}`] : i.stage === 'won' ? 100 : 0;
@@ -41,11 +41,11 @@ export function pipeline({requests = [], deals = [], rules, now = Date.now()}) {
 export function forecast(items, now = Date.now()) {
   const open = items.filter(i => i.open), day = today(now), months = [];
   for (let i = 0, [y, m] = day.split('-').map(Number); i < 6; i++, m++) { if (m > 12) { m = 1; y++; } months.push(`${y}-${String(m).padStart(2, '0')}`); }
-  const put = (key, label, list) => ({key, label, n: list.length, value: sum(list, i => i.value), weighted: sum(list, i => i.weighted)}), counted = open.filter(i => i.value != null);
-  return {n: open.length, value: sum(open, i => i.value), weighted: sum(open, i => i.weighted), noValue: open.length - counted.length,
-    stages: Object.entries(STAGES).map(([k, label]) => ({...put(k, label, open.filter(i => i.stage === k)), noValue: open.filter(i => i.stage === k && i.value == null).length})),
-    months: [put('late', 'Decision date has passed', counted.filter(i => i.close && i.close < day)), ...months.map(m => put(m, new Date(m + '-15T12:00:00Z').toLocaleDateString('en-US', {month: 'long', year: 'numeric', timeZone: 'UTC'}), counted.filter(i => i.close >= day && i.close.startsWith(m)))),
-      put('later', 'Later', counted.filter(i => i.close && i.close.slice(0, 7) > months.at(-1))), put('none', 'No decision date', counted.filter(i => !i.close))].filter(m => m.n || months.slice(0, 3).includes(m.key))};
+  const put = (key, label, list) => ({key, label, n: list.length, value: sum(list, i => i.value), weighted: sum(list, i => i.weighted), noValue: list.filter(i => i.value == null).length});
+  return {n: open.length, value: sum(open, i => i.value), weighted: sum(open, i => i.weighted), noValue: open.filter(i => i.value == null).length, undated: open.filter(i => !i.close).length,
+    stages: Object.entries(STAGES).map(([k, label]) => put(k, label, open.filter(i => i.stage === k))),
+    months: [put('late', 'Decision date has passed', open.filter(i => i.close && i.close < day)), ...months.map(m => put(m, new Date(m + '-15T12:00:00Z').toLocaleDateString('en-US', {month: 'long', year: 'numeric', timeZone: 'UTC'}), open.filter(i => i.close >= day && i.close.startsWith(m)))),
+      put('later', 'Later', open.filter(i => i.close && i.close.slice(0, 7) > months.at(-1))), put('none', 'No decision date', open.filter(i => !i.close))].filter(m => m.n || months.slice(0, 3).includes(m.key))};
 }
 
 // ---------- one inbox ----------
@@ -99,7 +99,9 @@ export function commission({lines, rates, payments, cat, now = Date.now()}) {
     const due = rate?.pays_after_days != null && r.delivered ? dayAfter(r.delivered, rate.pays_after_days) : null, owed = expected == null ? null : Math.max(0, Math.round((expected - paid) * 100) / 100);
     return {...r, net: cents / 100, percent: rate ? +rate.percent : null, expected, paid, owed, over: expected != null && paid > expected + .005 ? Math.round((paid - expected) * 100) / 100 : 0, due, payments: mine, state: !rate ? 'norate' : owed === 0 ? 'paid' : due && due < day ? 'late' : paid > 0 ? 'part' : r.delivered ? 'waiting' : 'undelivered'};
   }).sort((a, b) => ['late', 'norate', 'part', 'waiting', 'undelivered', 'paid'].indexOf(a.state) - ['late', 'norate', 'part', 'waiting', 'undelivered', 'paid'].indexOf(b.state) || a.placed.localeCompare(b.placed));
-  const add = list => ({orders: list.length, net: sum(list, r => r.net), expected: sum(list, r => r.expected), paid: sum(list, r => r.paid), owed: sum(list, r => r.owed), late: sum(list.filter(r => r.state === 'late'), r => r.owed), noRate: list.filter(r => r.state === 'norate').length});
+  const add = list => ({orders: list.length, net: sum(list, r => r.net), expected: sum(list, r => r.expected), paid: sum(list, r => r.paid), owed: sum(list, r => r.owed), late: sum(list.filter(r => r.state === 'late'), r => r.owed), noRate: list.filter(r => r.state === 'norate').length,
+    // delivered and not paid, but nobody said when this maker pays, so it can't be called overdue
+    noTerms: list.filter(r => r.delivered && r.owed > 0 && !r.due).length, noRateNet: sum(list.filter(r => r.state === 'norate'), r => r.net)});
   return {rows, total: add(rows), makers: [...Map.groupBy(rows, r => r.maker)].map(([maker, list]) => ({maker, ...add(list)})).sort((a, b) => b.late - a.late || b.owed - a.owed || a.maker.localeCompare(b.maker))};
 }
 

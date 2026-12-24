@@ -121,11 +121,13 @@ ${box('note', 'Note with your invitation', `If you are not connected yet. Up to 
 }
 
 export function lead({l, cat, people = [], deal, find, looked = new Map(), now = Date.now()}) {
+  // the lead is often named after the company moving in: that is somebody on it
+  const team = [...l.kind === 'project' && l.org && !l.team?.some(t => /tenant|owner|client/i.test(t.role) || t.firm === l.org) ? [{role: 'Tenant or owner', firm: l.org}] : [], ...l.team || []];
   const s = score(l, now), facts = [['Address', [l.address, l.city].filter(Boolean).join(', ')], ['Area', l.area], ['Type', SECTOR[l.sector]], ['Size', l.sqft && `${l.sqft.toLocaleString('en-US')} sq ft`], ['Cost of work', l.value && cost(l.value)], ['Status', l.status], [l.record ? 'Permit date' : 'Reported', date(l.signalDate)], ['Found', date(l.foundOn)]].filter(([, x]) => x);
   return html`${staffTabs('/leads')}<p class="back"><a href="${BASE}">← Leads</a></p><div class="head"><div><p class="eyebrow">${{project: 'Project', designer: 'Designer', dealer: 'Dealer'}[l.kind]}</p><h1>${nameOf(l)}</h1></div>${band(s)}</div>
 ${l.kind === 'project' ? html`<p>${deal ? html`<a class="btn quiet" href="/portal/team/pipeline/${deal.id}">In the pipeline: project ${deal.number}</a>` : html`<a class="btn go" href="/portal/team/pipeline/new?lead=${l.id}">Add to pipeline</a>`}</p>` : ''}
 <div class="split"><div><section class="card"><h2>What is happening</h2><p>${l.what}</p>${l.caution ? html`<p class="line-note"><b>Check first:</b> ${l.caution}</p>` : ''}<dl class="facts">${facts.map(([k, x]) => html`<div><dt>${k}</dt><dd>${x}</dd></div>`)}</dl></section>
-${l.kind === 'project' ? html`<section class="card"><h2>Who is on it</h2>${l.team?.length ? html`<dl class="facts">${l.team.map(t => html`<div><dt>${t.role}</dt><dd>${t.firm}</dd></div>`)}</dl>` : html`<p class="muted">No company is named yet.</p>`}</section>` : ''}
+${l.kind === 'project' ? html`<section class="card"><h2>Who is on it</h2>${team.length ? html`<dl class="facts">${team.map(t => html`<div><dt>${t.role}</dt><dd>${t.firm}</dd></div>`)}</dl>` : html`<p class="muted">No company is named yet.</p>`}</section>` : ''}
 ${contacts(l)}
 ${linkedInTools(l, people, find, looked)}
 <section class="card"><h2>Sources</h2><ul class="plain">${l.sources.map(x => html`<li><a href="${x.url}" rel="noreferrer" target="_blank">${x.title || new URL(x.url).host}</a></li>`)}</ul></section></div>

@@ -150,7 +150,7 @@ details.card>form,details.card>.form{margin-top:.6rem}
 .tabs-box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.5rem}.tabs ul{display:contents}.tabs p{display:none}
 .tabs a{display:flex;align-items:center;justify-content:center;height:100%;min-height:2.75rem;padding:.35rem .5rem;border:1px solid var(--line);border-radius:9px;text-align:center;text-decoration:none;font-size:.94rem;line-height:1.2;overflow-wrap:anywhere}.tabs a:hover{background:var(--soft)}
 .tabs [aria-current],.tabs [aria-current]:hover{background:var(--fill);border-color:var(--fill);color:var(--on-fill);font-weight:600}
-@media screen and (min-width:620px){.tabs-box{display:flex;flex-wrap:wrap}.tabs a{height:auto;padding-inline:.85rem;border-color:transparent}.tabs ul+p{display:block;align-self:stretch;width:1px;margin:.45rem .15rem;padding:0;background:var(--line);overflow:hidden;text-indent:2rem}}
+@media screen and (min-width:620px){.tabs-box{display:flex;flex-wrap:wrap}.tabs a{height:auto;padding-inline:.85rem;border-color:transparent}.tabs ul+p{display:block;align-self:stretch;width:1px;margin:.45rem .15rem;padding:0;background:var(--line);overflow:hidden;text-indent:2rem;white-space:nowrap;line-height:0}}
 @media screen and (min-width:1100px){main:has(>.tabs){padding-top:1.4rem;max-width:92rem}}
 h1{font-size:clamp(2.1rem,3.6vw,2.9rem)}
 /* small buttons: ways back, extra actions, and what used to be underlined words */
@@ -233,3 +233,9 @@ h1{font:600 clamp(1.75rem,2.8vw,2.3rem)/1.1 Geist,system-ui,sans-serif;letter-sp
 @media (max-width:360px){.top{gap:.4rem;padding-inline:.8rem}.top .brand{font-size:1.08rem}.who summary,.top nav a.to-site{padding-inline:.6rem}.who-place::after{content:none}}
 .mails .row,aside .row{justify-content:flex-start;gap:.5rem}.card>.cols:has(>div>h3){align-items:start}
 @media screen and (min-width:1000px) and (max-width:1420px){.tabs-box:has(li:nth-child(5)):has(p){gap:.25rem}.tabs-box:has(p) a{padding-inline:.6rem;font-size:.9rem}}
+/* a photo that is missing keeps the page's own ground, so its words can be read in both looks */
+[data-theme=dark] main .noimg{background:var(--soft);color:var(--ink)}.empty-title{font-weight:600;font-size:1.15rem}
+.price span b{display:inline;font-size:inherit;color:var(--ink)}
+main :is(h3,.pitch,.brief,.mails,.files) a:not(.btn){display:inline-block;padding:.15rem 0}
+.facts.wide div{grid-template-columns:minmax(6.5rem,9rem) minmax(0,1fr)}
+.btn:disabled{opacity:.5;cursor:not-allowed}.stats b .muted{font-size:inherit;color:var(--muted);display:inline}section>h2+.calm{margin-top:0}

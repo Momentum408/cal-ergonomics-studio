@@ -4,7 +4,7 @@ import {badge, siteTabs} from './layout.mjs';
 import {back, err, head} from './sales-views.mjs';
 
 const P = '/portal/website/pages', hidden = (name, value) => html`<input type="hidden" name="${name}" value="${value ?? ''}">`, same = (a, b) => JSON.stringify(a) === JSON.stringify(b), count = d => Object.keys(d).length;
-const state = r => !r || !count(r.draft) && !count(r.live) ? badge('As built') : !same(r.draft, r.live) ? badge('Changes not published', 'wait') : badge(plural(count(r.live), 'change') + ' on the website', 'won');
+const state = r => !r || !count(r.draft) && !count(r.live) ? badge('Live, original version') : !same(r.draft, r.live) ? badge('Changes not published', 'wait') : badge(plural(count(r.live), 'change') + ' on the website', 'won');
 const KIND = {h1: 'Main heading', h2: 'Heading', h3: 'Heading', p: 'Text', li: 'List item', figcaption: 'Photo caption', span: 'Line under the heading'};
 
 export const list = ({pages, rows}) => html`${head('Website', 'Pages', '')}${siteTabs('/pages')}<p class="lede">Change the words and photos on the website’s own pages. Nothing shows until you publish, and every earlier version can come back.</p>
