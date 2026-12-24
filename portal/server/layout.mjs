@@ -13,8 +13,8 @@ const TABS = {client: [['', 'Home'], ['/projects', 'Projects and requests'], ['/
   dealer: [['', 'Home'], ['/projects', 'Projects'], ['/orders', 'Orders'], ['/quotes', 'Customer quotes'], ['/prices', 'Authorized prices'], ['/service', 'Loans and service']]};
 const tabNav = (label, base, list, here) => html`<nav class="tabs" aria-label="${label}"><ul>${list.map(([path, text]) => html`<li><a href="${base}${path}"${path === here ? html` aria-current="page"` : ''}>${text}</a></li>`)}</ul></nav>`;
 export const companyTabs = (company, here) => tabNav(company.name, `/portal/c/${company.id}`, TABS[company.kind], here);
-export const staffTabs = here => tabNav('CE Team', '/portal/team', [['', 'Home'], ['/inbox', 'Inbox'], ['/pipeline', 'Pipeline'], ['/checkins', 'Check-ins'], ['/leads', 'Leads'], ['/samples', 'Samples and files'], ['/dealers', 'Dealers'], ['/service', 'Loans and service']], here);
-export const execTabs = here => tabNav('Executive', '/portal/executive', [['', 'Overview'], ['/week', 'This week'], ['/forecast', 'Forecast'], ['/commission', 'Commission']], here);
+export const staffTabs = here => tabNav('CE Team', '/portal/team', [['', 'Home'], ['/inbox', 'Inbox'], ['/email', 'Email log'], ['/pipeline', 'Pipeline'], ['/checkins', 'Check-ins'], ['/leads', 'Leads'], ['/samples', 'Samples and files'], ['/dealers', 'Dealers'], ['/service', 'Loans and service']], here);
+export const execTabs = here => tabNav('Executive', '/portal/executive', [['', 'Overview'], ['/week', 'This week'], ['/forecast', 'Forecast'], ['/email', 'Email log'], ['/commission', 'Commission']], here);
 export const adminTabs = here => tabNav('Admin', '/portal/admin', [['', 'People and access'], ['/commission', 'Commission'], ['/rules', 'Sales rules'], ['/audit', 'Audit history']], here);
 // long single pages: straight to a part
 export const jump = list => html`<nav class="jump" aria-label="On this page"><ul>${list.map(([id, text]) => html`<li><a href="#${id}">${text}</a></li>`)}</ul></nav>`;

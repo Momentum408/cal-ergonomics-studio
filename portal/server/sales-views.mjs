@@ -7,16 +7,16 @@ import {adminTabs, badge, empty, execTabs, staffTabs} from './layout.mjs';
 import {ACCOUNT, ENDED, HOW, SOURCES, STAGES, checkState, dayAfter} from './sales.mjs';
 
 const at = o => html`${Object.entries(o).filter(([, v]) => v !== false && v != null).map(([k, v]) => v === true ? html` ${k}` : html` ${k}="${v}"`)}`;
-const field = (label, name, attrs = {}, hint) => html`<label class="field"><span>${label}</span><input name="${name}"${at(attrs)}>${hint ? html`<small>${hint}</small>` : ''}</label>`;
-const area = (label, name, value, attrs = {}, hint) => html`<label class="field"><span>${label}</span><textarea name="${name}"${at({rows: 3, ...attrs})}>${value}</textarea>${hint ? html`<small>${hint}</small>` : ''}</label>`;
-const pick = (label, name, value, options, {none, required, hint} = {}) => html`<label class="field"><span>${label}</span><select name="${name}"${required ? html` required` : ''}>${none != null ? html`<option value="">${none}</option>` : ''}${options.map(([v, t]) => html`<option value="${v}"${String(v) === String(value ?? '') ? html` selected` : ''}>${t}</option>`)}</select>${hint ? html`<small>${hint}</small>` : ''}</label>`;
-const err = e => e ? html`<p class="error" role="alert">${e}</p>` : '', key = v => html`<input type="hidden" name="key" value="${v || randomUUID()}">`, back = (href, text) => html`<p class="back"><a href="${href}">← ${text}</a></p>`;
-const scroll = (label, table) => html`<div class="scroll" tabindex="0" role="region" aria-label="${label}">${table}</div>`;
-const head = (eyebrow, title, action) => html`<div class="head"><div><p class="eyebrow">${eyebrow}</p><h1>${title}</h1></div><p class="row">${action}</p></div>`;
+export const field = (label, name, attrs = {}, hint) => html`<label class="field"><span>${label}</span><input name="${name}"${at(attrs)}>${hint ? html`<small>${hint}</small>` : ''}</label>`;
+export const area = (label, name, value, attrs = {}, hint) => html`<label class="field"><span>${label}</span><textarea name="${name}"${at({rows: 3, ...attrs})}>${value}</textarea>${hint ? html`<small>${hint}</small>` : ''}</label>`;
+export const pick = (label, name, value, options, {none, required, hint} = {}) => html`<label class="field"><span>${label}</span><select name="${name}"${required ? html` required` : ''}>${none != null ? html`<option value="">${none}</option>` : ''}${options.map(([v, t]) => html`<option value="${v}"${String(v) === String(value ?? '') ? html` selected` : ''}>${t}</option>`)}</select>${hint ? html`<small>${hint}</small>` : ''}</label>`;
+export const err = e => e ? html`<p class="error" role="alert">${e}</p>` : '', key = v => html`<input type="hidden" name="key" value="${v || randomUUID()}">`, back = (href, text) => html`<p class="back"><a href="${href}">← ${text}</a></p>`;
+export const scroll = (label, table) => html`<div class="scroll" tabindex="0" role="region" aria-label="${label}">${table}</div>`;
+export const head = (eyebrow, title, action) => html`<div class="head"><div><p class="eyebrow">${eyebrow}</p><h1>${title}</h1></div><p class="row">${action}</p></div>`;
 const usd = n => n == null ? html`<span class="muted">Not set</span>` : money(n);
 const TONE = {new: 'wait', talking: 'go', specified: 'go', quoted: 'ready', approved: 'won', won: 'won'};
 export const stageTag = s => badge(STAGES[s] || ENDED[s], TONE[s]);
-const stats = (list, four) => html`<ul class="stats ${four ? 'four' : ''}">${list.map(([n, label, href]) => html`<li>${href ? html`<a href="${href}"><b>${n}</b><span>${label}</span></a>` : html`<b>${n}</b><span>${label}</span>`}</li>`)}</ul>`;
+export const stats = (list, four) => html`<ul class="stats ${four ? 'four' : ''}">${list.map(([n, label, href]) => html`<li>${href ? html`<a href="${href}"><b>${n}</b><span>${label}</span></a>` : html`<b>${n}</b><span>${label}</span>`}</li>`)}</ul>`;
 const starting = rules => rules.confirmed ? '' : html`<p class="notice">The chances for each stage and the reply time are starting values, not Cal’s own. An admin sets them under Sales rules.</p>`;
 const history = log => log.length ? html`<ol class="thread">${log.map(l => html`<li class="${l.how === 'change' ? 'quiet' : ''}"><p class="muted"><b>${l.author_name}</b> · ${l.how === 'change' ? '' : HOW[l.how] + ' · '}${when(l.created_at)}</p><p class="pre">${l.body}</p></li>`)}</ol>` : html`<p class="muted">Nothing yet.</p>`;
 

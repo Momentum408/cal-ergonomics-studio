@@ -144,3 +144,4 @@ details.card>form,details.card>.form{margin-top:.6rem}
 .tabs ul{flex-wrap:wrap}
 .firm-list{display:grid;gap:1rem;margin-top:1.2rem}.firm-card>summary{display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:baseline}.firm-card>summary h2{margin:0}.firm-card>summary::before{content:'›';flex:none;width:.7rem;transition:transform .15s}.firm-card[open]>summary::before{transform:rotate(90deg)}.firm-card h3{margin-top:1.2rem}.firm-card .more{margin-top:.6rem}.firm-card .more summary{cursor:pointer;padding:.4rem 0}
 .start>.card{gap:1.1rem}.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:0 1rem}[data-start-lines]{margin:.2rem 0 0;padding-left:1.4rem;color:var(--muted);overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:.3rem;margin:0 0 .25rem}.tags:not(:has(.badge)){display:none}.notice ul{margin:.4rem 0 0;padding-left:1.2rem}

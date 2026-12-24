@@ -63,6 +63,8 @@ export function salesRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, 
     [`GET ${T}/pipeline/new`, async ({ctx, url}) => {
       needStaff(ctx, 'rep');
       const id = url.searchParams.get('lead'), [found] = new RegExp(`^${UUID}$`).test(id || '') ? await get(ctx, `leads?id=eq.${id}&select=lead`) : [], l = found?.lead;
+      const mail = url.searchParams.get('email'), [e] = new RegExp(`^${UUID}$`).test(mail || '') ? await get(ctx, `email_log?id=eq.${mail}&owner_id=eq.${ctx.user.id}`) : [];
+      if (e) return newDealPage(ctx, {source: 'email', name: e.project || e.company || e.sender, company_name: e.company, contact: e.sender, details: e.need, next_step: e.next_step, next_on: e.due_on >= today() ? e.due_on : null});
       return newDealPage(ctx, l ? {lead: id, source: 'lead', name: String(l.org || l.address || '').slice(0, 160), company_name: String(l.org || '').slice(0, 160), details: [l.what, [l.address, l.city].filter(Boolean).join(', ')].filter(Boolean).join('\n').slice(0, 4000)} : {});
     }],
     [`POST ${T}/pipeline/new`, async ({ctx, form}) => { needStaff(ctx, 'rep'); return attempt(async () => {
