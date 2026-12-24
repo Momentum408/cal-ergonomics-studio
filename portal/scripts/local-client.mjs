@@ -67,3 +67,8 @@ export async function stepUp(person, factorId, secret) {
   return {...person, token: s.access_token, refresh: s.refresh_token};
 }
 export const signIn = (email, password) => must(auth('/token?grant_type=password', {body: {email, password}}));
+
+// Puts the local product record back to what products.mjs loaded: test products go, and so do the test catalogs.
+export const resetProducts = (sql, ids) => sql(`with gone as (delete from portal.product_versions where change <> 'import' and product_id in (${ids.map(i => `'${i}'`).join(',')}) returning product_id) select count(*) from gone;
+  delete from portal.products p where p.id in (${ids.map(i => `'${i}'`).join(',')}) and not exists (select 1 from portal.product_versions v where v.product_id = p.id);
+  update portal.products p set data = v.data, status = v.status, edited = v.edited, version = v.version from portal.product_versions v where v.product_id = p.id and v.change = 'import' and p.id in (${ids.map(i => `'${i}'`).join(',')})`);
