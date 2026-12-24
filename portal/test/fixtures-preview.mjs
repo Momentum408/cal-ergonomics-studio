@@ -79,4 +79,5 @@ export const leads = [
   found(184, {kind: 'designer', org: 'Fjord Design (example)', city: 'Menlo Park', what: 'Commercial and healthcare interiors.'}),
 ];
 
+export const savedPeople = [{id: id(190), name: 'Dana Example', title: 'Interior Designer', firm: 'Example Studio', url: 'https://www.linkedin.com/in/dana-example'}];
 export const search = {ran_at: '2026-12-21T18:00:00Z', added: [id(180), id(182)], updated: 1, failed: ['San José']};

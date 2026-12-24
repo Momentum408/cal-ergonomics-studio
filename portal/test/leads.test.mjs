@@ -42,3 +42,17 @@ test('only a rep saves a search: it adds and refreshes, refuses bad links, and c
     assert.equal((await must(rest(rep.token, `leads?id=eq.${lead.id}`)))[0].lead.value, 5); assert.deepEqual(await must(rest(client.token, 'lead_searches?select=id')), []);
   } finally { sql(`delete from portal.leads where id = '${lead.id}'; delete from portal.lead_searches`); }
 });
+
+test('only a rep saves, reads and removes people on a lead, and only with a LinkedIn profile link', async () => {
+  const run = randomBytes(4).toString('hex'), id = randomUUID(), person = who => createPerson({email: `${who}.${run}@people.test`, password: randomBytes(12).toString('hex'), name: who});
+  const [client, plainRep, late] = await Promise.all(['client', 'plain', 'rep'].map(person)), rep = await enrolMfa(late), url = 'https://www.linkedin.com/in/dana-example';
+  sql(`insert into portal.staff_roles (user_id, role) values ('${plainRep.id}', 'rep'), ('${rep.id}', 'rep'); insert into portal.leads values ('${id}', '{"org": "Example"}', current_date)`);
+  const save = (p, more) => rpc(p?.token, 'save_lead_person', {p_lead: id, p_name: 'Dana Example', p_title: 'Designer', p_firm: 'Example Studio', p_url: url, ...more}), read = p => must(rest(p.token, `lead_people?lead_id=eq.${id}&select=id,title,url`));
+  try {
+    for (const p of [client, plainRep, null]) assert.ok((await save(p)).status >= 400);
+    for (const bad of [{p_url: 'https://evil.test/in/x'}, {p_url: 'javascript:alert(1)'}, {p_name: ' '}, {p_lead: randomUUID()}]) assert.ok((await save(rep, bad)).status >= 400, JSON.stringify(bad));
+    await save(rep); await save(rep, {p_title: 'Principal'}); const [one, ...none] = await read(rep); assert.deepEqual([one.title, none.length], ['Principal', 0]);
+    assert.deepEqual(await Promise.all([client, plainRep].map(read)), [[], []]); assert.ok((await rpc(client.token, 'remove_lead_person', {p_id: one.id})).status >= 400);
+    assert.equal((await rest(rep.token, `lead_people?id=eq.${one.id}`, {method: 'DELETE'})).status, 403); await rpc(rep.token, 'remove_lead_person', {p_id: one.id}); assert.deepEqual(await read(rep), []);
+  } finally { sql(`delete from portal.leads where id = '${id}'`); }
+});

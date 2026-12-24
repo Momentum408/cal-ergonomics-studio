@@ -5,7 +5,8 @@ import {fileURLToPath} from 'node:url';
 import {catalogue} from '../server/catalogue.mjs';
 import {RULES} from '../../leads/lib/score.mjs';
 import {call, email, itemsFor, reach} from '../server/outreach.mjs';
-import {lead, phone, write} from '../server/lead-views.mjs';
+import {messages, personSearch, profile, roleAt, searches} from '../server/linkedin.mjs';
+import {lead, linkedIn, phone, write} from '../server/lead-views.mjs';
 
 const cat = catalogue(fileURLToPath(new URL('../../', import.meta.url)));
 const c = o => ({role: 'Architect', firm: 'Example Studio', name: '', title: '', phone: '', email: '', url: 'https://studio.test/', confirm: false, checkedOn: '2026-12-22', ...o});
@@ -24,8 +25,8 @@ test('the email names the project, the source, three items, who is writing and h
   assert.doesNotMatch(m.body, /undefined|commission|\$\d/); assert.match(call(l, reach(l, 0), cat, 'Rae Rep').pitch, /OM5/);
 });
 test('pages escape what they show, and only open the rep’s own phone or email', () => {
-  const pages = [lead({l, cat}), phone({l, c: reach(l, 1), cat, sender: 'Rae'}), write({l, c: reach(l, 1), cat, sender: 'Rae'})].map(String);
-  for (const p of pages) assert.doesNotMatch(p, /Sam <b>|<form|undefined/);
+  const pages = [lead({l, cat}), phone({l, c: reach(l, 1), cat, sender: 'Rae'}), write({l, c: reach(l, 1), cat, sender: 'Rae'}), linkedIn({l, c: reach(l, 1), cat, sender: 'Rae'})].map(String);
+  for (const p of pages) { assert.doesNotMatch(p, /Sam <b>|undefined/); for (const [f] of p.matchAll(/<form[^>]*>/g)) assert.match(f, /leads\/[0-9a-f-]{36}\/people"/); } // the one form saves a person
   assert.match(pages[1], /href="tel:\+14085550101"/); assert.match(pages[2], /href="mailto:info@studio\.test\?subject=/);
 });
 test('rooms the project mentions come first in what to pitch, and never repeat', () => {
@@ -34,4 +35,20 @@ test('rooms the project mentions come first in what to pitch, and never repeat',
   assert.deepEqual(ids('(4) single person phone booths.'), ['sun-booth', 'om5-evolved', 'echodeco-clouds']);
   assert.deepEqual(ids('Open office, meeting rooms and break rooms.'), ['sw-conference', 'sun-signature', 'om5-evolved']);
   for (const [, id] of RULES.items_when) assert.ok(cat.has(id) && cat.details(id).page, id);
+});
+
+test('LinkedIn tools search each company by the titles for that sector, and only open LinkedIn', () => {
+  const lab = {...l, sector: 'lab', org: 'Example Widgets Inc', team: [{role: 'Architect', firm: 'EXAMPLE STUDIO ARCH'}, {role: 'Contractor', firm: 'Test Builders Inc'}, {role: 'Engineer', firm: 'Test Eng'}]}, g = searches(lab);
+  assert.deepEqual(g.map(x => [x.firm, x.role, x.titles[0].title]), [['Example Widgets Inc', 'Tenant', 'Lab Operations Manager'], ['Example Studio', 'Architect', 'Lab Planner'], ['Test Builders Inc', 'Contractor', 'Project Manager']]);
+  assert.equal(new URL(g[0].titles[0].url).searchParams.get('keywords'), '"Example Widgets" "Lab Operations Manager"'); assert.match(new URL(g[2].all).searchParams.get('keywords'), /^"Test Builders" \("Project Manager" OR "Preconstruction Manager"\)$/);
+  for (const u of [...g.map(x => x.all), personSearch(reach(l, 1))]) assert.equal(new URL(u).origin, 'https://www.linkedin.com');
+  assert.deepEqual([roleAt(lab, 'example studio'), roleAt(lab, 'Someone Else')], ['Architect', 'Other']); assert.deepEqual(searches({...l, org: '', team: []}), []);
+  for (const sector of Object.keys(RULES.sector)) assert.ok(RULES.titles[sector].buy.length && RULES.titles[sector].specify.length, sector);
+});
+test('a profile link is cleaned, and anything else is refused', () => {
+  for (const s of ['linkedin.com/in/dana-e', ' https://www.linkedin.com/in/dana-e/?trk=x ', 'http://uk.linkedin.com/in/dana-e#a']) assert.equal(profile(s), 'https://www.linkedin.com/in/dana-e');
+  for (const s of ['', 'https://evil.test/linkedin.com/in/x', 'javascript:alert(1)', 'https://www.linkedin.com/company/x', 'https://linkedin.com.evil.test/in/x']) assert.equal(profile(s), '');
+});
+test('the LinkedIn note fits a free account, and the drafts suit the person’s part in the project', () => {
+  for (const role of ['Architect', 'Tenant', 'Contractor', 'Building owner', 'Other']) for (const address of ['1 Test Way', '1'.repeat(120)]) { const m = messages({...l, address}, {name: 'Dana Example', firm: 'Example Studio', role}, cat, 'Rae Rep'); assert.ok(m.note.length <= 200, role); assert.doesNotMatch(m.note + m.message, /undefined/); assert.match(m.message, /OM5[\s\S]*Rae Rep\nCal Ergonomics$/); }
 });

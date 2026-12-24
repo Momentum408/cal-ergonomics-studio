@@ -68,7 +68,7 @@ accounts, passwords or two-step sign-in, so rep, executive and admin still need 
 To only look at the pages, no Docker, database or account is needed:
 
 ```sh
-node portal/scripts/preview.mjs           # 54 pages from made-up data; open portal/.tmp/preview/index.html
+node portal/scripts/preview.mjs           # every page from made-up data; open portal/.tmp/preview/index.html
 node portal/scripts/preview.mjs --shots   # also pictures at 1280, 390 and 320 wide, a fit check and two PDFs; needs Playwright
 node portal/scripts/preview.mjs --site --leads=leads.json   # the same as one page to publish privately, with real leads
 ```

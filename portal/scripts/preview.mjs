@@ -68,9 +68,9 @@ const pages = [
   ['team-requests', 'CE Team', '/portal/team/requests', 'rep', {title: 'Requests', body: v.team({ctx: who.rep, rows: x.pipeline})}],
   ['team-leads', 'CE Team', '/portal/team/leads', 'rep', {title: 'Leads', body: k.list({rows: leads, cat, now: leadNow, search: leadFile ? null : x.search})}],
   ['team-leads-new', 'CE Team', '/portal/team/leads/none', 'rep', {title: 'Leads', body: k.list({rows: [], cat})}],
-  ...leads.slice(0, leadFile ? undefined : 1).map(l => [`lead-${l.id}`, 'CE Team', `/portal/team/leads/${l.id}`, 'rep', {title: k.nameOf(l), body: k.lead({l, cat, now: leadNow})}]),
+  ...leads.slice(0, leadFile ? undefined : 1).map(l => [`lead-${l.id}`, 'CE Team', `/portal/team/leads/${l.id}`, 'rep', {title: k.nameOf(l), body: k.lead({l, cat, now: leadNow, people: leadFile ? [] : x.savedPeople})}]),
   ...leads.slice(0, leadFile ? undefined : 1).flatMap(l => (l.contacts || []).flatMap((_, i) => { const c = reach(l, i), at = `/portal/team/leads/${l.id}`, draft = {l, c, cat, sender: leadFile ? '[your name]' : 'Rae Rep'};
-    return [...c.phone ? [[`lead-${l.id}-call-${i}`, 'CE Team', `${at}/call?c=${i}`, 'rep', {title: 'Phone call', body: k.phone(draft)}]] : [], [`lead-${l.id}-email-${i}`, 'CE Team', `${at}/email?c=${i}`, 'rep', {title: 'Email draft', body: k.write(draft)}]]; })),
+    return [...c.phone ? [[`lead-${l.id}-call-${i}`, 'CE Team', `${at}/call?c=${i}`, 'rep', {title: 'Phone call', body: k.phone(draft)}]] : [], [`lead-${l.id}-email-${i}`, 'CE Team', `${at}/email?c=${i}`, 'rep', {title: 'Email draft', body: k.write(draft)}], ...c.name ? [[`lead-${l.id}-linkedin-${i}`, 'CE Team', `${at}/linkedin?c=${i}`, 'rep', {title: 'LinkedIn message', body: k.linkedIn(draft)}]] : []]; })),
   ['team-request', 'CE Team', `/portal/team/r/${x.request.id}`, 'rep', {title: 'Request 1042', body: v.staffRequest({ctx: who.rep, r: x.request, cat, base: '/portal/team', colleagues: [{user_id: 'x', full_name: 'Sam Rep'}]})}],
   ['team-order', 'CE Team', `/portal/team/r/${x.request.id}/approved`, 'rep', {title: 'Request 1042', body: v.staffRequest({ctx: who.rep, r: x.approved, cat, base: '/portal/team'})}],
   ['team-service', 'CE Team', '/portal/team/service', 'rep', {title: 'Loans and service', body: w.queue({rows: [x.loan, x.claim, x.settled], mine: r => r.service_work.assigned_to, cat})}],

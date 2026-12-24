@@ -32,4 +32,11 @@ export function searchNow(root = document) {
   form.addEventListener('submit', e => { if (b.disabled) return e.preventDefault(); setTimeout(() => { b.disabled = true; b.textContent = 'Searching…'; }); });
   addEventListener('pageshow', () => { b.disabled = false; b.textContent = ready; });
 }
-leadFilter(); emailDraft(); searchNow();
+// Copies a draft. If the browser refuses, the text is selected so you can copy it yourself.
+export function copyDraft(root = document) {
+  for (const box of root.querySelectorAll('[data-copybox]')) box.querySelector('[data-copy]').addEventListener('click', async () => {
+    const t = box.querySelector('textarea'), said = box.querySelector('[data-copied]');
+    try { await navigator.clipboard.writeText(t.value); said.textContent = 'Copied.'; } catch { t.select(); said.textContent = 'Selected. Press copy on your keyboard.'; }
+  });
+}
+leadFilter(); emailDraft(); searchNow(); copyDraft();

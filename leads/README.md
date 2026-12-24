@@ -26,6 +26,8 @@ where the city names them, which of Cal's lines fit, a score with its reasons, a
 - Only company names are kept from permits. The people named there are left out. Contacts are business details that a company
   publishes itself, each with a link to the page. Those from a directory are marked to confirm.
 - The dashboard drafts a phone pitch and an email for each contact. It never dials or sends: the rep does, from their own phone and email.
+- "LinkedIn tools" on a lead opens people searches by job title (`titles` in `rules.json`) and drafts a message to copy. LinkedIn does
+  not allow automated activity, so nothing here signs in, reads or sends there. A rep saves the right person by hand.
 - Scores come from `rules.json`. They are a starting guess until Cal has wins and losses to compare.
 - Offices are searched by `--days` and `--min`. Healthcare, education and labs file far fewer permits, so they always go back
   180 days from $100,000 (`OTHER` in `lib/permits.mjs`).

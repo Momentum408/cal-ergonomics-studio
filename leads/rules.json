@@ -37,6 +37,18 @@
     "hospitality": [["stw-tables", "designed tables for dining and break areas"], ["stw-exterior", "tables for terraces"], ["shadowspec-unity", "large umbrellas for patios and pools"]],
     "other": [["om5-evolved", "one adjustable task chair that people of different sizes can share"], ["sw-conference", "tables for meeting rooms"], ["lc-lighting", "glare-free light for the task"]]
   },
+  "titles": {
+    "office": {"buy": ["Workplace Director", "Facilities Manager", "Head of Real Estate", "Office Manager"], "specify": ["Interior Designer", "Workplace Strategist", "Project Architect"]},
+    "healthcare": {"buy": ["Facilities Director", "Supply Chain Manager", "Practice Manager"], "specify": ["Healthcare Interior Designer", "Interior Designer", "Healthcare Planner"]},
+    "lab": {"buy": ["Lab Operations Manager", "Facilities Manager", "EHS Manager"], "specify": ["Lab Planner", "Interior Designer", "Project Architect"]},
+    "education": {"buy": ["Facilities Director", "Purchasing Director", "Chief Business Officer"], "specify": ["Interior Designer", "Education Planner", "Project Architect"]},
+    "government": {"buy": ["Facilities Manager", "Purchasing Manager", "Capital Projects Manager"], "specify": ["Interior Designer", "Project Architect"]},
+    "hospitality": {"buy": ["General Manager", "Purchasing Manager", "Facilities Manager"], "specify": ["Hospitality Designer", "Interior Designer"]},
+    "other": {"buy": ["Facilities Manager", "Purchasing Manager", "Office Manager"], "specify": ["Interior Designer", "Project Architect"]},
+    "contractor": ["Project Manager", "Preconstruction Manager"],
+    "owner": ["Property Manager", "Asset Manager"],
+    "dealer": ["Account Manager", "Sales Representative", "Project Manager"]
+  },
   "strong": 75,
   "fair": 55
 }

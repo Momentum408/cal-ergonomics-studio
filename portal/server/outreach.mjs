@@ -1,7 +1,8 @@
 // First drafts a rep edits and sends themselves. Nothing here sends, dials or records anything.
 import {RULES} from '../../leads/lib/score.mjs';
 
-const CAL = 'Cal Ergonomics\n21730 Stevens Creek Blvd, Suite 103, Cupertino, CA 95014\n(408) 253-0985 · cal-ergonomics.com';
+export const CAL_NAME = 'Cal Ergonomics';
+const CAL = CAL_NAME + '\n21730 Stevens Creek Blvd, Suite 103, Cupertino, CA 95014\n(408) 253-0985 · cal-ergonomics.com';
 const KIND = {office: 'office', healthcare: 'healthcare', lab: 'lab', education: 'school', government: 'public building', hospitality: 'hospitality', other: ''};
 // three items: up to two for rooms the project itself mentions, the rest by type of space
 export function itemsFor(l, cat) {
@@ -21,11 +22,12 @@ const first = c => c.name ? c.name.split(' ')[0] : '';
 const project = l => `the ${[KIND[l.sector], 'project'].filter(Boolean).join(' ')} at ${[l.address, l.city].filter(Boolean).join(', ') || l.org}`;
 const list = items => items.map(p => `${p.name} from ${p.maker}`).join(', ').replace(/, ([^,]*)$/, ' and $1');
 const who = 'Cal Ergonomics, a commercial furniture rep firm in Cupertino. We represent 14 makers of seating, workstations, tables, acoustics and signs';
-function why(l, c) {
+export function why(l, c) {
   if (l.kind !== 'project') return ['I would like to introduce our lines for your Bay Area projects.', 'Could we show you the lines at your office or our showroom?'];
   const seen = l.record ? 'the public permit record' : 'the news', p = project(l);
   if (c.role === 'Architect') return [`I saw in ${seen} that ${c.firm} is on ${p}.`, 'If furniture is still open, could I send spec sheets or bring samples to your team?'];
   if (c.role === 'Contractor' || c.role === 'Engineer') return [`I saw in ${seen} that ${c.firm} is on ${p}.`, 'Do you know who is choosing the furniture, and could you point me to them?'];
+  if (c.role === 'Other') return [`I saw in ${seen} that work is planned for ${p}.`, 'Do you know who is choosing the furniture, and is it still open?'];
   if (c.role === 'Building owner') return [`I saw in ${seen} that work is planned at your building, ${p}.`, 'Is furniture part of the work, and who is choosing it?'];
   return [`I saw in ${seen} that ${c.firm} has ${p}.`, 'Who is choosing the furniture, and is it still open?'];
 }
