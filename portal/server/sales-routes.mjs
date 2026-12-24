@@ -5,7 +5,7 @@ import {today} from './home.mjs';
 import * as v from './sales-views.mjs';
 
 export const rulesOf = async (api, ctx) => (await api.get(ctx.token, 'sales_rules?select=*'))[0];
-export function salesRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, UUID, names, requests, DESIGN, SERVICE}) {
+export function salesRoutes({api, mail, cat, go, text, uuidOf, dayOf, needStaff, one, UUID, names, requests, DESIGN, SERVICE}) {
   const T = '/portal/team', bad = e => [400, 403, 409, 422].includes(e.status), file = (name, body) => ({file: body, name, type: 'text/csv; charset=utf-8'});
   const get = (ctx, path) => api.get(ctx.token, path), rules = ctx => rulesOf(api, ctx), colleagues = ctx => api.rpc(ctx.token, 'rep_colleagues');
   const num = (form, k, what) => { const t = String(form[k] ?? '').replace(/[$,\s]/g, ''); if (!t) return null; const n = Number(t); if (!Number.isFinite(n)) throw new HttpError(422, `${what} must be a number.`); return n; };
@@ -18,13 +18,13 @@ export function salesRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, 
     needStaff(ctx, readOnly ? 'executive' : 'rep');
     const [rows, log, r, own, others] = await Promise.all([get(ctx, `deals?id=eq.${id}`), get(ctx, `contact_log?deal_id=eq.${id}&select=author_name,how,body,created_at&order=created_at.desc`), rules(ctx), readOnly ? [] : myAccounts(ctx), readOnly ? [] : colleagues(ctx)]), d = one(rows);
     const [account] = d.account_id ? await get(ctx, `accounts?id=eq.${d.account_id}&select=id,name`) : [];
-    return {title: `Project ${d.number}`, body: v.dealPage({d, item: pipeline({deals: [d.stage === 'moved' ? {...d, stage: 'lost'} : d], rules: r})[0], log, rules: r, account, accounts: account && !own.some(a => a.id === account.id) ? [...own, account] : own, colleagues: others, mine: !readOnly && d.owner_id === ctx.user.id, readOnly, error, base: readOnly ? '/portal/executive' : T})};
+    return {title: `Project ${d.number}`, body: await mail.under(ctx, 'deal_id', d.id, v.dealPage({d, item: pipeline({deals: [d.stage === 'moved' ? {...d, stage: 'lost'} : d], rules: r})[0], log, rules: r, account, accounts: account && !own.some(a => a.id === account.id) ? [...own, account] : own, colleagues: others, mine: !readOnly && d.owner_id === ctx.user.id, readOnly, error, base: readOnly ? '/portal/executive' : T}))};
   }
   async function newDealPage(ctx, f, error) { needStaff(ctx, 'rep'); return {title: 'Add a project', narrow: true, body: v.newDeal({f, error, accounts: await myAccounts(ctx)})}; }
   async function accountPage(ctx, id, error) {
     needStaff(ctx, 'rep');
     const [rows, log, deals, r, others] = await Promise.all([get(ctx, `accounts?id=eq.${id}`), get(ctx, `contact_log?account_id=eq.${id}&select=author_name,how,body,created_at&order=created_at.desc`), get(ctx, `deals?account_id=eq.${id}`), rules(ctx), colleagues(ctx)]), a = one(rows);
-    return {title: a.name, body: v.accountPage({a, log, rules: r, colleagues: others, error, mine: a.owner_id === ctx.user.id, items: pipeline({deals, rules: r})})};
+    return {title: a.name, body: await mail.under(ctx, 'account_id', a.id, v.accountPage({a, log, rules: r, colleagues: others, error, mine: a.owner_id === ctx.user.id, items: pipeline({deals, rules: r})}))};
   }
   async function newAccountPage(ctx, f, error) { needStaff(ctx, 'rep'); return {title: 'Add a firm', narrow: true, body: v.newAccount({f, error, rules: await rules(ctx)})}; }
   const accountArgs = form => ({p_name: text(form, 'name', 121), p_kind: text(form, 'kind', 10), p_contact: text(form, 'contact', 120), p_email: text(form, 'email', 254), p_phone: text(form, 'phone', 40), p_city: text(form, 'city', 80), p_about: text(form, 'about', 2000), p_every: whole(form, 'every', 'The gap between check-ins'), p_next_on: dayOf(form.next_on)});
@@ -63,7 +63,8 @@ export function salesRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, 
     [`GET ${T}/pipeline/new`, async ({ctx, url}) => {
       needStaff(ctx, 'rep');
       const id = url.searchParams.get('lead'), [found] = new RegExp(`^${UUID}$`).test(id || '') ? await get(ctx, `leads?id=eq.${id}&select=lead`) : [], l = found?.lead;
-      const mail = url.searchParams.get('email'), [e] = new RegExp(`^${UUID}$`).test(mail || '') ? await get(ctx, `email_log?id=eq.${mail}&owner_id=eq.${ctx.user.id}`) : [];
+      const from = url.searchParams.get('mail'), start = new RegExp(`^${UUID}$`).test(from || '') && await mail.asDeal(ctx, from); if (start) return newDealPage(ctx, start);
+      const mailed = url.searchParams.get('email'), [e] = new RegExp(`^${UUID}$`).test(mailed || '') ? await get(ctx, `email_log?id=eq.${mailed}&owner_id=eq.${ctx.user.id}`) : [];
       if (e) return newDealPage(ctx, {source: 'email', name: e.project || e.company || e.sender, company_name: e.company, contact: e.sender, details: e.need, next_step: e.next_step, next_on: e.due_on >= today() ? e.due_on : null});
       return newDealPage(ctx, l ? {lead: id, source: 'lead', name: String(l.org || l.address || '').slice(0, 160), company_name: String(l.org || '').slice(0, 160), details: [l.what, [l.address, l.city].filter(Boolean).join(', ')].filter(Boolean).join('\n').slice(0, 4000)} : {});
     }],

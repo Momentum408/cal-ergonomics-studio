@@ -8,7 +8,7 @@ import {HttpError} from './backend.mjs';
 
 export const leadRows = async (api, ctx) => (await api.get(ctx.token, 'leads?select=lead')).map(r => r.lead);
 let running = null; // two people pressing the button share one search of the cities
-export function leadRoutes({api, cat, needStaff, one, go, UUID, limit, finder}) {
+export function leadRoutes({api, mail, cat, needStaff, one, go, UUID, limit, finder}) {
   const leadOf = async (ctx, id) => { needStaff(ctx, 'rep'); return one(await api.get(ctx.token, `leads?id=eq.${id}&select=lead`)).lead; };
   // a draft for one contact on one lead; ?c= is its place in the lead's own list
   const draft = async ({ctx, m, url}) => { const l = await leadOf(ctx, m[1]), n = url.searchParams.get('c') || '0', c = /^\d{1,3}$/.test(n) ? reach(l, +n) : null; return {l, c: one(c ? [c] : []), cat, sender: ctx.user.named ? ctx.user.name : '[your name]'}; };
@@ -32,7 +32,7 @@ export function leadRoutes({api, cat, needStaff, one, go, UUID, limit, finder}) 
       await running; return go('/portal/team/leads#summary');
     }],
     ['GET /portal/team/leads/firms', async ({ctx}) => { needStaff(ctx, 'rep'); const [rows, kept, usage] = await Promise.all([leadRows(api, ctx), api.get(ctx.token, 'people_searches?select=key,people'), api.rpc(ctx.token, 'lookup_usage')]); return {title: 'Design firms', scripts: ['leads.js'], body: v.firmList({rows, usage: finder.on ? usage : null, find: finder.on, looked: new Map(kept.map(s => [s.key, s.people.length]))})}; }],
-    [`GET /portal/team/leads/(${UUID})`, async ({ctx, m}) => { const [lead, people, [deal]] = await Promise.all([leadOf(ctx, m[1]), saved(ctx, m[1]), dealOf(ctx, m[1])]); return {title: v.nameOf(lead), scripts: ['leads.js'], body: v.lead({l: lead, cat, people, deal, find: finder.on, looked: new Map((await stored(ctx, searches(lead))).map(s => [s.key, s.people.length]))})}; }],
+    [`GET /portal/team/leads/(${UUID})`, async ({ctx, m}) => { const [lead, people, [deal]] = await Promise.all([leadOf(ctx, m[1]), saved(ctx, m[1]), dealOf(ctx, m[1])]); return {title: v.nameOf(lead), scripts: ['leads.js'], body: await mail.under(ctx, 'lead_id', lead.id, v.lead({l: lead, cat, people, deal, find: finder.on, looked: new Map((await stored(ctx, searches(lead))).map(s => [s.key, s.people.length]))}))}; }],
     [`GET /portal/team/leads/(${UUID})/call`, async r => { const d = await draft(r); one(d.c.phone ? [1] : []); return {title: 'Phone call', body: v.phone(d)}; }],
     [`GET /portal/team/leads/(${UUID})/email`, async r => ({title: 'Email draft', scripts: ['leads.js'], body: v.write(await draft(r))})],
     // ?p= is a person a rep saved, ?c= a published contact

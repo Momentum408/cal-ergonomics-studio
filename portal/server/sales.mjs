@@ -55,7 +55,7 @@ export function replyBy(at, days) {
   for (let left = days; left > 0;) { t += DAY; if (!['Sat', 'Sun'].includes(new Date(t).toLocaleDateString('en-US', {weekday: 'short', ...ZONE}))) left--; }
   return new Date(t).toISOString();
 }
-export const firstReply = r => [r.request_updates.find(u => u.from_staff)?.created_at, ...r.proposals.map(p => p.sent_at)].filter(Boolean).sort()[0] || null;
+export const firstReply = r => [r.request_updates.find(u => u.from_staff)?.created_at, ...r.proposals.map(p => p.sent_at), ...(r.emails || []).filter(e => e.sent && Date.parse(e.at) >= Date.parse(r.submitted_at)).map(e => e.at)].filter(Boolean).sort()[0] || null;
 export function inbox({requests = [], deals = [], design = [], service = [], dealerQuotes = [], companies = new Map(), rules, now = Date.now()}) {
   const out = [], add = (at, x) => { const due = replyBy(at, rules.reply_days), left = Date.parse(due) - now; out.push({at, due, state: left < 0 ? 'late' : today(Date.parse(due)) === today(now) ? 'today' : 'later', ...x}); };
   for (const r of requests) if (!['won', 'lost'].includes(r.opportunities.stage) && !firstReply(r)) add(r.submitted_at, {what: `Request ${r.number}`, title: r.project_name, from: r.company_name, how: 'Website', owner: r.opportunities.assigned_to, href: `/portal/team/r/${r.id}`});
