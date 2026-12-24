@@ -1,4 +1,4 @@
-"""Build the colour templates a visitor can pick (assets/templates-*.css, office-surface/room-templates.css).
+"""Build the website's colour templates (assets/templates-*.css, office-surface/room-templates.css).
 
 The site's stylesheets stay as they are: Deep Ocean & Coral, the original look.
 This reads them, keeps only the colour declarations, turns every colour into a
@@ -144,7 +144,7 @@ def build():
         css = note
         for name, t in TEMPLATES.items():
             v = ';'.join(f'--k-{k}:{recolour(k, t)}' for k in mine)
-            css += f'html[data-template={name}]{{--k-scheme:{t["mode"]};--k-accent:{t["accent"]};{"--k-foot:" + t["foot"] + ";" if "foot" in t else ""}--tpl-a:{t["accent"]};--tpl-b:{"#ffffff" if t["mode"] == "light" else mk(t["hue"] / 360, .3, t["sat"])};{v}}}\n'
+            css += f'html[data-template={name}]{{--k-scheme:{t["mode"]};--k-accent:{t["accent"]};{"--k-foot:" + t["foot"] + ";" if "foot" in t else ""}{v}}}\n'
         files[out] = css + 'html[data-template]{\n' + body + '\n}\n' + extra
     return files
 
