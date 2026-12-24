@@ -13,11 +13,12 @@ const SKIP = new Set(['of', 'the', 'and']);
 
 // every word of a title in any order, so "Facilities Director" also finds "director of facilities"
 const titled = t => ({bool: {must: t.toLowerCase().split(/\W+/).filter(w => w && !SKIP.has(w)).map(w => ({match: {'job_title.text': w === 'facilities' ? 'facilities facility' : w}}))}});
+// Their search wants the whole Elasticsearch request, its own "query" included, as the value of "query".
 // the exact company in California, then names that start with it, then the exact company anywhere in the country
 export function queries(firm, titles) {
   const short = known(firm).toLowerCase().trim(), full = firm.toLowerCase().trim(), names = [...new Set([short, full, short.replace(/[.,]/g, ''), full.replace(/[.,]/g, '')])].filter(Boolean);
   const exact = {terms: {job_company_name: names}}, starts = {prefix: {job_company_name: short + ' '}}, state = {term: {location_region: 'california'}}, country = {term: {location_country: 'united states'}};
-  const ask = (company, place) => ({query: {bool: {must: [company, place, country, {exists: {field: 'linkedin_url'}}, {bool: {should: titles.map(titled), minimum_should_match: 1}}]}}});
+  const ask = (company, place) => ({query: {bool: {must: [company, place, country, {exists: {field: 'linkedin_url'}}, {bool: {should: titles.map(titled)}}]}}});
   return [ask(exact, state), ...short.length > 2 ? [ask(starts, state)] : [], {query: {bool: {must: ask(exact, state).query.bool.must.filter(q => q !== state)}}}];
 }
 // text only: on the free plan a hidden value comes back as true or false
@@ -35,13 +36,13 @@ export function peopleFinder(key, now = Date.now) {
     let res, data;
     try { res = await fetch(URL_, {method: 'POST', redirect: 'error', signal: AbortSignal.timeout(12000), headers: {'x-api-key': key, 'content-type': 'application/json', accept: 'application/json'}, body: JSON.stringify(body)}); data = await res.json(); }
     catch { throw new HttpError(502, 'People Data Labs did not answer. Try again in a minute.'); }
-    if (res.status !== 200 && res.status !== 404) { console.error('People Data Labs answered', res.status); throw new HttpError(502, WHY[res.status] || 'People Data Labs could not run this search. Try again later.'); }
+    if (res.status !== 200 && res.status !== 404) { console.error('People Data Labs answered', res.status, String(data?.error?.message || '').replaceAll(key, '…').slice(0, 300)); throw new HttpError(502, WHY[res.status] || 'People Data Labs could not run this search. Try again later.'); }
     const left = res.headers.get('x-totallimit-remaining');
     return {rows: res.status === 200 && Array.isArray(data?.data) ? data.data : [], left: /^\d+$/.test(left || '') ? +left : null};
   };
   const search = async g => {
     let rows = [], left = null;
-    for (const q of queries(g.firm, g.titles.map(t => t.title))) { const r = await send({...q, size: MAX_PEOPLE, data_include: FIELDS}); left = r.left ?? left; if ((rows = r.rows).length) break; }
+    for (const q of queries(g.firm, g.titles.map(t => t.title))) { const r = await send({query: q, size: MAX_PEOPLE, data_include: FIELDS}); left = r.left ?? left; if ((rows = r.rows).length) break; }
     if (kept.size > 500) kept.clear();
     const found = {at: now(), left, people: rows.slice(0, MAX_PEOPLE).map(person).filter(p => p.name)}; kept.set(id(g), found); return found;
   };

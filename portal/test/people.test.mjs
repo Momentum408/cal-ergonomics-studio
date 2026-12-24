@@ -16,7 +16,8 @@ const answers = (t, ...list) => { const sent = []; t.mock.method(globalThis, 'fe
 
 test('only the company and job titles are sent, to one address, for a handful of people', async t => {
   const sent = answers(t, () => reply(200, {data: [row]}, {'x-totallimit-remaining': '95'})), r = await peopleFinder(KEY).find(g), text = JSON.stringify(sent[0].body);
-  assert.equal(sent.length, 1); assert.equal(sent[0].url, 'https://api.peopledatalabs.com/v5/person/search'); assert.equal(sent[0].headers['x-api-key'], KEY); assert.equal(sent[0].body.size, MAX_PEOPLE);
+  assert.equal(sent.length, 1); assert.equal(sent[0].url, 'https://api.peopledatalabs.com/v5/person/search'); assert.equal(sent[0].headers['x-api-key'], KEY); assert.equal(sent[0].body.size, MAX_PEOPLE); assert.ok(Array.isArray(sent[0].body.query.query.bool.must)); // nested, as their examples show
+ 
   assert.match(text, /"example studio"/); assert.doesNotMatch(text, /1 Test Way|San Jose|k{40}/); assert.doesNotMatch(sent[0].body.data_include, /email|phone|address/);
   assert.equal(r.left, 95); assert.deepEqual(r.people, [{name: 'Dana <b>O\'Example', title: 'Director of Interiors', firm: 'Example Studio', place: '', url: 'https://www.linkedin.com/in/dana-example', checked: '2026-10-02'}]);
 });
