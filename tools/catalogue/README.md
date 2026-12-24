@@ -7,7 +7,7 @@ Every product family on cal-ergonomics.com's manufacturer pages (85 families, 14
 - `scrape/`: the scripts that pulled `data/` and cut out the photos (rembg isnet-general-use, 0 credits).
 - `build.py`: writes `products/`, `manufacturers/` and `products/catalog-data.js`.
 
-Rebuild: `python3 tools/catalogue/build.py --media /tmp/media` (the media dir holds `out/<family>/<key>.webp` and the manifest). Without the media dir, the build keeps the images already in `products/media/`.
+Rebuild: `python3 tools/catalogue/build.py`. `data/media-manifest.jsonl` records every photo in `products/media/` (key, source URL, size, cut-out or photo), so nothing else is needed. To add photos, put `out/<family>/<key>.webp` and a `manifest-*.jsonl` in a folder, pass it with `--media`, and append the new records to the committed manifest.
 
 Sunline's site refuses automated reading, so Sunline pages use the details on Cal's own Sunline page.
 

@@ -278,6 +278,7 @@ def doc_label(label, url):
 SKIP_NAMES = {'not found', 'start a project'}
 _mp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'model-photos.json')
 MODEL_PHOTOS = json.load(open(_mp)) if os.path.exists(_mp) else {}
+PHOTO_PICKS = load(os.path.join(HERE, 'data', 'photo-picks.json'))  # photo_picks.py: hand-picked galleries
 SW_NAV = {'Panel System Worksurfaces', 'General Table Tops', 'Training Table Tops'}
 
 
@@ -333,10 +334,11 @@ def other_family(fid, cid, media):
         if u not in [y['url'] for y in downloads]:
             downloads.append({'label': doc_label(l, u), 'url': u, 'type': doc_type(l, u)})
     gallery = []
-    for i in range(8):
-        g = media.get(f'{cid}/page-{i}')
-        if g and g['url'] not in SHARED_IMGS:
-            gallery.append(g)
+    picks = PHOTO_PICKS.get(cid)
+    for name in ([p if isinstance(p, str) else p['name'] for p in picks['photos']] if picks else [f'page-{i}' for i in range(8)]):
+        g = media.get(f'{cid}/{name}')
+        if g and (picks or g['url'] not in SHARED_IMGS):
+            gallery.append(dict(g, picked=True) if picks else g)
     ptext = page.get('text') or []
     facts = page_facts(ptext, d.get('name', ''), 'mergeworks' if d.get('maker') == 'MergeWorks' else '') if ptext else {'intro': '', 'bullets': [], 'sizes': [], 'colors': []}
     return {'facts': facts,'models': models, 'downloads': downloads[:40], 'gallery': gallery, 'page_meta': clean(page.get('meta')),
@@ -522,7 +524,9 @@ def host(url):
 
 # ---------------------------------------------------------------- build
 def build(args):
-    manifest = []
+    # the committed manifest describes every photo already in products/media, so a rebuild needs no media folder;
+    # manifests in --media add new photos or replace old records
+    manifest = open(os.path.join(HERE, 'data', 'media-manifest.jsonl'), encoding='utf-8').read().splitlines()
     for f in glob.glob(os.path.join(args.media, 'manifest-*.jsonl')):
         manifest += open(f).read().splitlines()
     media = Media(os.path.join(args.media, 'out'), manifest)
@@ -546,7 +550,7 @@ def build(args):
         for u in imgs:
             seen_on[u] += 1
     global SHARED_IMGS
-    SHARED_IMGS = {u for u, n in seen_on.items() if n >= 3 or re.search(r'og-image|screenshot|logo|placeholder', u, re.I)}
+    SHARED_IMGS = {u for u, n in seen_on.items() if n >= 3 or re.search(r'og-image|screenshot|logo|placeholder|sidebar-circle', u, re.I)}
 
     fams = []
     for fid, mk, name, cat, spaces, need, choose, tradeoff in G:
@@ -604,7 +608,8 @@ def build(args):
                 hero = cands[0] if cands else None
         if not hero and fid in space_products:
             hero = None
-        ov = HERO_OVERRIDE.get(fid)
+        picks = PHOTO_PICKS.get(CRAWL.get(fid, fid))
+        ov = f'{CRAWL.get(fid, fid)}/{picks["hero"]}.webp' if picks else HERO_OVERRIDE.get(fid)
         if ov:
             pick = next((im for im in [im for m in f['models'] for im in m.get('imgs', [])] + f['gallery'] if im and im.get('src', '').endswith(ov)), None)
             hero = pick or hero
@@ -719,6 +724,21 @@ SITE = 'https://momentum408.github.io/cal-ergonomics-studio/'
 STAGING = True
 
 
+def meta_desc(f):
+    """Search and share description: the lede, then what to look at, in one or two full sentences."""
+    lede = (LEDES.get(f['id']) or first_sentence(f.get('summary') or f['choose'])).strip().rstrip('.')
+    by = f' From {f["maker"]}.' if f['maker'].lower() not in lede.lower() else ''
+    for tail in (' See models, finishes and downloads with Cal Ergonomics, your Northern California rep.',
+                 ' See models and downloads with Cal Ergonomics.', ''):
+        if len(lede) + 1 + len(by) + len(tail) <= 160:
+            return lede + '.' + by + tail
+    return lede[:157].rsplit(' ', 1)[0] + '...'
+
+
+# lead image for pages that are not a single product
+SHARE_IMG = 'assets/corporate.webp'
+
+
 def seo_pass(fams):
     by_id = {f['id']: f for f in fams}
     urls = ['', 'spaces/index.html', 'showroom/index.html', 'about/index.html']
@@ -740,11 +760,14 @@ def seo_pass(fams):
             img = ''
             if f and f.get('hero'):
                 img = SITE + 'products/' + f['hero']['src']
+            elif rel.startswith('manufacturers/') and rel.count('/') == 2:
+                lead = next((x for x in fams if x['makerSlug'] == rel.split('/')[1] and x.get('hero')), None)
+                img = SITE + 'products/' + lead['hero']['src'] if lead else ''
+            img = img or SITE + SHARE_IMG
             tags = [f'<link rel="canonical" href="{url}">', f'<meta property="og:type" content="{"product" if f else "website"}">',
                     f'<meta property="og:site_name" content="Cal Ergonomics">', f'<meta property="og:title" content="{title}">',
                     f'<meta property="og:description" content="{desc}">', f'<meta property="og:url" content="{url}">']
-            if img:
-                tags.append(f'<meta property="og:image" content="{img}">')
+            tags += [f'<meta property="og:image" content="{img}">', '<meta name="twitter:card" content="summary_large_image">']
             if STAGING:
                 tags.append('<meta name="robots" content="noindex">')
             ld = []
@@ -882,9 +905,9 @@ def pretty_doc(label):
 def docs_section(f, tail=''):
     if not f['downloads']:
         _nm = f["name"] if f["name"].startswith(f["maker"]) else f'{f["maker"]} {f["name"]}'
-        return f'''<section class="block" id="resources" aria-labelledby="res-title"><h2 id="res-title">Specifications on request</h2>
-        <div class="doc-none"><p>{'Your Cal rep sends Sunline’s current catalog, system comparison guide, finish samples and project specifications.' if f['makerSlug'] == 'sunline' else f'No public downloads for {esc(f["name"])}. Your Cal rep can get current technical information, sizes and planning files from {esc(f["maker"])}.'}</p>
-        <p class="doc-none-act"><a class="btn small ghost" href="mailto:support@omcal.com?subject={quote("Specifications request: " + _nm)}">Request specifications</a><a class="btn small ghost" href="mailto:support@omcal.com?subject={quote("CAD request: " + _nm)}&amp;body={quote("Hello Cal Ergonomics," + chr(10) + chr(10) + "Could you ask " + f["maker"] + " whether CAD or Revit files are available for " + _nm + "?" + chr(10) + "Project:" + chr(10))}">Ask about CAD files</a><a class="textlink" href="{esc(f["source"])}" rel="noopener" target="_blank">Manufacturer website ↗<span class="vh"> ({esc(host(f["source"]))})</span></a></p></div>{tail}</section>'''
+        return f'''<section class="block" id="resources" aria-labelledby="res-title"><h2 id="res-title">Specifications &amp; planning files</h2>
+        <div class="doc-none"><p>{'Your Cal rep sends Sunline’s current catalog, system comparison guide, finish samples and project specifications.' if f['makerSlug'] == 'sunline' else f'Ask your Cal rep for current technical information, sizes and planning files from {esc(f["maker"])}.'}</p>
+        <p class="doc-none-act"><a class="btn small ghost" href="mailto:support@omcal.com?subject={quote("Specifications request: " + _nm)}">Request specs</a><a class="btn small ghost" href="mailto:support@omcal.com?subject={quote("CAD request: " + _nm)}&amp;body={quote("Hello Cal Ergonomics," + chr(10) + chr(10) + "Could you ask " + f["maker"] + " whether CAD or Revit files are available for " + _nm + "?" + chr(10) + "Project:" + chr(10))}">Ask about CAD files</a><a class="textlink" href="{esc(f["source"])}" rel="noopener" target="_blank">Manufacturer website ↗<span class="vh"> ({esc(host(f["source"]))})</span></a></p></div>{tail}</section>'''
     order = ['Spec sheet', 'Price list', 'CAD', 'Planning symbols', 'Revit', 'Materials', 'Acoustic test', 'Brochure', 'Assembly', 'Certificate', 'Sustainability', 'Warranty', 'Document']
     groups = {}
     for x in f['downloads']:
@@ -977,7 +1000,7 @@ def media_list(f):
     out, seen = [], set()
 
     def add(m, label):
-        if m and m['src'] not in seen and m['url'] not in SHARED_IMGS:
+        if m and m['src'] not in seen and (m.get('picked') or m['url'] not in SHARED_IMGS):
             seen.add(m['src'])
             out.append(dict(m, label=label))
     add(f['hero'], f['name'])
@@ -1011,9 +1034,26 @@ def _hero_sizes(m):
     return f'(max-width:900px) min(92vw, {pw}px), 52vw' if pw < 340 else '(max-width:900px) 92vw, 52vw'
 
 
+# photos that carry a slogan or read badly at section size
+FIT_SKIP = set(load(os.path.join(HERE, 'data', 'fit-photos.json')).get('skip', []))
+FIT_PICK = load(os.path.join(HERE, 'data', 'fit-photos.json')).get('pick', {})
+
+
+def fit_photo(f):
+    """The photo beside "Why specify it": a different one from the page's lead photo, or none."""
+    lead = (f['hero'] or {}).get('src')
+    use = [m for m in media_list(f)[1] if m.get('w', 0) >= 800 and m['src'] != lead and m['src'] not in FIT_SKIP]
+    want = FIT_PICK.get(f['id'])
+    if want == '':
+        return None
+    return next((m for m in use if m['src'] == want), None) or (use[0] if use else None)
+
+
 def stage_html(f):
     prod, setting = media_list(f)
-    main = (prod or setting or [None])[0]
+    # open on the family's lead photo, so the page starts with the picture people clicked in the library
+    lead_setting = bool(setting) and bool(f['hero']) and setting[0]['src'] == f['hero']['src']
+    main = (setting if lead_setting else prod or setting or [None])[0]
     glb = None
     ip = os.path.join(ROOT, 'products', f['id'], '3d', 'index.json')
     if os.path.exists(ip):
@@ -1030,15 +1070,15 @@ def stage_html(f):
     thumbs_s = ''.join(thumb_btn(m, i, 'setting', alt) for i, m in enumerate(setting))
     tabs = []
     if prod:
-        tabs.append(f'<button type="button" role="tab" aria-selected="true" data-tab="product">Product views <span>{len(prod)}</span></button>')
+        tabs.append(f'<button type="button" role="tab" aria-selected="{"false" if lead_setting else "true"}" data-tab="product">Product views <span>{len(prod)}</span></button>')
     if setting:
-        tabs.append(f'<button type="button" role="tab" aria-selected="{"false" if prod else "true"}" data-tab="setting">In use <span>{len(setting)}</span></button>')
-    first_group = 'product' if prod else 'setting'
+        tabs.append(f'<button type="button" role="tab" aria-selected="{"true" if lead_setting or not prod else "false"}" data-tab="setting">In use <span>{len(setting)}</span></button>')
+    first_group = 'setting' if lead_setting or not prod else 'product'
     three = ''
     if glb:
         three = f'<button type="button" class="stage-3d" data-3d data-name="{esc(alt)}"><span aria-hidden="true">⟲</span> View in 3D</button>'
     elif f['id'] == 'truly':
-        three = '<a class="stage-3d" href="../../catalogue/index.html#truly/inspect"><span aria-hidden="true">⟲</span> Configure in 3D</a>'
+        three = '<a class="stage-3d" href="../../catalogue/index.html#truly/inspect"><span aria-hidden="true">⟲</span> View in 3D</a>'
     return f'''<div class="stage" data-stage data-group="{first_group}">
         <div class="stage-main">
           <button type="button" class="stage-view {main['kind']}" data-lightbox aria-label="Open full-screen photo viewer">
@@ -1122,9 +1162,17 @@ def link_fams(text, fams, self_id):
     return out
 
 
+NAMED_FACTS = {
+    'villa-wall': [('Configurations', '2-, 3- or 4-way layouts · 4 panel materials · 2 frame colors')],
+    'ps-branding': [('Plaque materials', 'Cast metal, etched metal, carved high-density urethane or printed acrylic')],
+}
+WIDE_FACTS = ('Best for', 'Key benefit', 'Available formats', 'Configurations', 'Plaque materials')
+
+
 def hero_shape(f):
     prod, setting = media_list(f)
-    m = (prod or setting or [None])[0]
+    lead_setting = bool(setting) and bool(f['hero']) and setting[0]['src'] == f['hero']['src']
+    m = (setting if lead_setting else prod or setting or [None])[0]
     if m and m.get('w') and m.get('h') and m['w'] / m['h'] > 1.25:
         return ' wide'
     return ''
@@ -1167,7 +1215,7 @@ def jump_nav(f, om, nm):
     if not nm and ((f.get('facts') or {}).get('colors') or (f.get('facts') or {}).get('sizes')):
         items.append(('models', 'Shapes &amp; colors' if (f.get('facts') or {}).get('colors') else 'Details'))
     have = {x['type'] for x in f['downloads']}
-    items += [('resources', f'Downloads ({len(f["downloads"])})' if f['downloads'] else 'Specifications')]
+    items += [('resources', f'Downloads ({len(f["downloads"])})' if f['downloads'] else 'Request specs')]
     items = [x for x in items if x[0] not in ('fit', 'faq')]
     links = ''.join(f'<a href="#{a}">{b}</a>' for a, b in items)
     return f'<nav class="pp-short" aria-label="Jump to">{links}</nav>'
@@ -1177,7 +1225,9 @@ def family_page(f, fams):
     depth = 2
     om = f['makerSlug'] == 'om-seating'
     title = f'{f["name"]} · {f["maker"]} · Cal Ergonomics'
-    desc = (f.get('summary') or f['choose'])[:160]
+    if len(title) > 62:
+        title = f'{f["name"]} · {f["maker"]}'
+    desc = meta_desc(f)
     stage, n_prod, n_set, glb = stage_html(f)
     faq_html, faq_ld = faq(f)
     models = f['models']
@@ -1212,14 +1262,17 @@ def family_page(f, fams):
     if not (_words(f['need']) & _words(re.sub(r'[®™]', '', f['name']))):
         facts.insert(0, ('Best for', f['need'].rstrip('.')))
     if not overlaps(benefit(f['choose']), LEDES.get(f['id']) or ''):
-        facts.insert(1, ('Key benefit', benefit(f['choose']).rstrip('.')))
-    facts_html = ''.join(f'<div{" class=" + chr(34) + "f-wide" + chr(34) if x[0] in ("Best for", "Key benefit") else ""}><dt>{esc(x[0])}</dt><dd>{f"<a href={chr(34)}{x[2]}{chr(34)}>{x[1]}</a>" if len(x) > 2 else esc(x[1])}</dd></div>' for x in facts)
+        facts.insert(1, ('Available formats' if f['makerSlug'] == 'people-signs' else 'Key benefit', benefit(f['choose']).rstrip('.')))
+    # a few families read better with a named fact than with "Key benefit"; wording from the maker's own page
+    if f['id'] in NAMED_FACTS:
+        facts = [x for x in facts if x[0] != 'Key benefit'] + NAMED_FACTS[f['id']]
+    facts_html = ''.join(f'<div{" class=" + chr(34) + "f-wide" + chr(34) if x[0] in WIDE_FACTS else ""}><dt>{esc(x[0])}</dt><dd>{f"<a href={chr(34)}{x[2]}{chr(34)}>{x[1]}</a>" if len(x) > 2 else esc(x[1])}</dd></div>' for x in facts)
     _fl = [feat_clean(x) for x in f.get('features', []) if not NAV_BULLET.match(x.strip())][:8]
     _fl = [x for x in _fl if x]
     _top = [x for x in _fl if not re.match(r'(?i)designed by', x)][:3]
     _rest = [x for x in _fl if x not in _top]
     feats = ''.join(f'<li>{esc(x)}</li>' for x in _fl)
-    _ph = next((m for m in media_list(f)[1] if m.get('w', 0) >= 800), None) if _top else None
+    _ph = fit_photo(f) if _top else None
     _phim = (f'<figure class="hl-photo">{img_tag(_ph, f"{f["maker"]} {f["name"]} in use", "hl-img", "(max-width:700px) 92vw, 34rem")}</figure>' if _ph else '')
     _hl = []
     for x in _top:
@@ -1240,16 +1293,22 @@ def family_page(f, fams):
                     out.append(f'<a class="textlink" href="{esc(d["url"])}" rel="noopener" target="_blank">{esc(nm)}<span class="vh"> ({file_fmt(d["url"])}, opens {esc(host(d["url"]))})</span></a>')
             return out
         _w = WHY[f['id']]
-        _raw = [x for x in _fl if not re.match(r'(?i)designed by', x)]
-        _ph = _ph or next((m for m in media_list(f)[1] if m.get('w', 0) >= 800), None)
+        # OM's bullets are the maker's own wording; the other lines' were scraped from page furniture, so they stay out
+        _raw = [x for x in _fl if not re.match(r'(?i)designed by', x)] if om else []
+        _srcs = list(dict.fromkeys(w['src'] for w in _w))
+        _ph = _ph or fit_photo(f)
         _phim = (f'<figure class="hl-photo">{img_tag(_ph, f"{f["maker"]} {f["name"]} in use", "hl-img", "(max-width:700px) 92vw, 34rem")}</figure>' if _ph else '')
+        _files = ' '.join(dict.fromkeys(x for w in _w for x in _why_links(w.get('links', []))))
+        _src = ('' if len(_srcs) == 1 and not _raw else
+                '<details class="fit-feats"><summary>Manufacturer notes &amp; sources</summary><ul class="feats">' + ''.join(f'<li>{esc(x)}</li>' for x in _raw) + '</ul>'
+                + '<p class="why-src">Sources: ' + '; '.join(esc(x) for x in _srcs) + '</p></details>')
         fit_html = (f'<section class="block fit{" has-photo" if _ph else ""}" id="fit" aria-labelledby="fit-title">{_phim}<div class="hl-text"><h2 id="fit-title">Why specify it</h2><ol class="feats hl why">'
-                    + ''.join(f'<li><h3>{esc(w["h"])}</h3><p>{esc(w["p"])}</p>{f'<p class="why-files"><span>Files</span> ' + ' '.join(_why_links(w.get("links", []))) + '</p>' if _why_links(w.get("links", [])) else ""}<p class="why-src">Source: {esc(w["src"])}</p></li>' for w in _w) + '</ol>'
-                    + (f'<details class="fit-feats"><summary>Manufacturer wording <span class="count">({len(_raw)})</span></summary><ul class="feats">' + ''.join(f'<li>{esc(x)}</li>' for x in _raw) + '</ul></details>' if _raw else '') + '</div></section>')
+                    + ''.join(f'<li><h3>{esc(w["h"])}</h3><p>{esc(w["p"])}</p></li>' for w in _w) + '</ol>'
+                    + (f'<p class="why-files"><span>Supporting files</span> {_files}</p>' if _files else '') + _src + '</div></section>')
     spaces = ''.join(f'<li><a href="{SPACE_LINKS[s]}">{esc(SPACE_NAMES[s])}</a></li>' for s in f['spaces'])
     truly_cta = ''
     if f['id'] == 'truly':
-        truly_cta = '''<div class="truly-cta"><a class="btn" href="../../catalogue/index.html#truly/inspect">Configure Truly in 3D</a><a class="btn ghost" href="../../catalogue/index.html#truly/tour">Open the 3D study</a></div>'''
+        truly_cta = '''<div class="truly-cta"><a class="textlink" href="../../catalogue/index.html#truly/tour">Take the 3D adjustment tour <span aria-hidden="true">→</span></a></div>'''
     # models section
     if om:
         models_html = om_models(f)
@@ -1291,7 +1350,7 @@ def family_page(f, fams):
         {model_chips(f)}
         <div class="hero-actions">{'<a class="btn" href="#builder">Configure</a>' if om else ''}<button class="btn{' ghost' if om else ''}" type="button" data-add="{esc(f["id"])}">Save to project board</button><a class="btn ghost" href="mailto:support@omcal.com?subject={esc('Quote request: ' + f['maker'] + ' ' + f['name'])}" data-quote>Request a quote</a></div>
         <div class="hero-tools{' odd' if jump_nav(f, om, nm).count('<a ') % 2 == 0 else ''}">{jump_nav(f, om, nm)}
-          <details class="more-menu"><summary><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg> Share &amp; print</summary><ul class="hero-links">
+          <details class="more-menu"><summary><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg> <span class="mm-t">Share &amp; print</span></summary><ul class="hero-links">
           <li><a class="textlink" href="mailto:support@omcal.com?subject={esc('Sample request: ' + f['maker'] + ' ' + f['name'])}">Request samples</a></li>
           <li><button class="textlink" type="button" data-compare="{esc(f['id'])}" aria-pressed="false">Compare</button></li>
           <li><button class="textlink" type="button" data-share>Share link</button></li>
@@ -1340,14 +1399,14 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=37" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=39" defer></script>\n')
 
 
 DIM_LABEL = {'com': 'Customer’s own material (COM)', 'travel range (ht.)': 'Seat-height adjustment', 'travel range': 'Seat-height adjustment'}
 
 
 # library cover photos that identify the product better than the first scraped image
-HERO_OVERRIDE = {'erfi-connect': 'erfi-elneos-connect/page-0.webp', 'erfi-six': 'erfi-elneos-six/page-2.webp', 'glass-boards': 'glass-boards/page-0.webp', 'ab-respond': 'ab-respond/page-1.webp', 'ab-juce': 'ab-juce/page-1.webp'}
+HERO_OVERRIDE = {'lc-lighting': 'lightcorp-lighting/voyage-single-arm-desk-light-0.webp', 'erfi-connect': 'erfi-elneos-connect/page-0.webp', 'erfi-six': 'erfi-elneos-six/page-2.webp', 'glass-boards': 'glass-boards/page-0.webp', 'ab-respond': 'ab-respond/page-1.webp', 'ab-juce': 'ab-juce/page-1.webp'}
 
 
 def tidy_dim(v):
@@ -1481,7 +1540,7 @@ def om_models(f):
     if first.get('fabrics'):
         fl = ''.join(f'<li>{esc(k)} <span>{v} colors</span></li>' for k, v in list(first['fabrics'].items())[:40])
         fabrics = f'''<details class="fabrics"><summary>Fabrics and materials ({len(first['fabrics'])} OM collections, grades {esc(', '.join(first.get('grades', [])))})</summary>
-        <p class="muted">OM’s standard textiles for {esc(first['code'])}. Color names and swatches are on <a href="https://www.omseating.com/fabrics-material/" rel="noopener" target="_blank">OM’s fabric library</a>; Cal sends physical samples.</p><ul class="fablist">{fl}</ul></details>'''
+        <p class="muted">OM’s standard textiles for {esc(first['code'])}. Color names and swatches are on <a href="https://www.omseating.com/fabrics/" rel="noopener" target="_blank">OM’s fabric library</a>; Cal sends physical samples.</p><ul class="fablist">{fl}</ul></details>'''
     return f'''<section class="block" id="models" aria-labelledby="models-title">
       <div class="block-head"><h2 id="models-title">Models &amp; specs <span class="count">({len(f['models'])})</span></h2>
       <div class="units" role="group" aria-label="Units"><button type="button" aria-pressed="true" data-unit="in">in</button><button type="button" aria-pressed="false" data-unit="cm">cm</button></div></div>
@@ -1679,7 +1738,7 @@ def library_page(fams):
     gjson = json.dumps([[sl, nm, cats] for sl, nm, cats in genres])
     return head('Products · Cal Ergonomics', f'Every product family Cal Ergonomics represents: {len(fams)} families and {total_models} models from 14 manufacturers, with specs, CAD and pricing sources.', 1) + f'''  <main id="main" class="lib">
     <section class="lib-head" aria-labelledby="lib-title">
-      <h1 id="lib-title">Products</h1>
+      <h1 id="lib-title">Product library</h1>
       <a class="view-link" href="sections/index.html">View catalogs <span aria-hidden="true">→</span></a>
     </section>
     <form class="filters" role="search" aria-label="Filter products" data-filters>
@@ -1700,7 +1759,7 @@ def library_page(fams):
     <div class="compare-bar" data-compare hidden><p><strong data-compare-n>0</strong> selected to compare</p><button class="btn" type="button" data-compare-open>Compare</button><button class="textlink" type="button" data-compare-clear>Clear</button></div>
     <dialog class="compare-dialog" aria-labelledby="cmp-title"><div class="dialog-title"><h2 id="cmp-title">Compare</h2><button class="close" type="button" data-compare-close>Close</button></div><div data-compare-body></div></dialog>
   </main>
-''' + foot(1, '  <script src="library.js?v=11" defer></script>\n')
+''' + foot(1, '  <script src="library.js?v=15" defer></script>\n')
 
 
 MAKER_SHORT = {
@@ -1932,13 +1991,13 @@ def makers_page(fams):
         nm_ = esc(m["name"])
         lis.append(f'<li class="mk-card" style="--mk:{c1};--mk-bg:{c2}"><a class="mk-flip" href="{mk}/index.html">'
                    f'<div class="mk-face mk-front"><div class="mk-media">{im}</div><div class="mk-text"><h2 class="line-name">{nm_}</h2><p class="mk-desc">{esc(MAKER_SHORT.get(mk, m["kind"]))}</p><p class="card-meta">{plural(len(fs), "family", "families")}</p></div></div>'
-                   f'<div class="mk-face mk-back" aria-hidden="true"><div class="mk-plate"><img class="mk-logo" src="logos/{mk}.webp?v=c1" alt="" loading="lazy" decoding="async"></div><p class="mk-open">Open the {nm_} line <span>→</span></p></div></a>'
-                   f'<button class="mk-turn" type="button" aria-hidden="true" tabindex="-1" title="Flip card">↻</button></li>')
+                   f'<div class="mk-face mk-back" aria-hidden="true"><div class="mk-plate"><img class="mk-logo" src="logos/{mk}.webp?v=c1" alt="" loading="lazy" decoding="async"></div><p class="mk-kind">{esc(m["kind"])}</p><p class="mk-open">View products <span>→</span></p></div></a>'
+                   f'<button class="mk-turn" type="button" aria-hidden="true" tabindex="-1" title="Flip card"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 4 0 0 1 14-2.6M20 12a8 4 0 0 1-14 2.6M18 5v4.5h-4.5M6 19v-4.5h4.5"/></svg><span>Flip</span></button></li>')
     return head('The lines we represent · Cal Ergonomics', 'The 14 commercial furniture manufacturers Cal Ergonomics represents in Northern California and Nevada.', 1) + f'''  <main id="main">
     <section class="firm" aria-labelledby="mk-title">
       <p class="eyebrow">14 manufacturers, one rep</p>
       <h1 id="mk-title" class="h1-serif">The lines we <em>represent.</em></h1>
-      <p class="lede">Each line covers its own products, applications and design styles. Open one to see its families and specs.</p>
+      <p class="lede">Explore each manufacturer’s product families and specifications.</p>
       <ul class="lines mk-grid">{''.join(lis)}</ul>
     </section>
   </main>

@@ -187,7 +187,7 @@ def page(slug, title, blurb, items, by, media_list, head, foot, esc, srcset, mak
         pre = f'{esc(title)}: '
         count = f'1 of {n}'
     js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    desc = (f'{title} catalog: {n} product families Cal Ergonomics represents in Northern California. {blurb}' if maker else
+    desc = (f'{title} catalog: {n} product famil{"y" if n == 1 else "ies"} from Cal Ergonomics, Northern California. {blurb}' if maker else
             f'{title} Cal Ergonomics represents: {n} product families from {len({f["maker"] for f in items})} manufacturers. {blurb}')
     return head(f'{title} catalog · Cal Ergonomics', desc, 3) + f'''  <main id="main" class="sc{" sc-m" if maker else ""}">
     <section class="sc-journey" style="--n:{n}" aria-label="{esc(title)} catalog" data-sc{" data-mode=\"maker\"" if maker else ""}>

@@ -77,6 +77,13 @@ function syncPlayback() {
   }
 }
 
+// The room photo with people, and the photo inside the lens, load only once the room is near.
+new IntersectionObserver(([entry], near) => {
+  if (!entry.isIntersecting) return;
+  near.disconnect();
+  if (video.dataset.poster) video.poster = video.dataset.poster;
+  room.dataset.near = '';
+}, {rootMargin:'1200px 0px'}).observe(room);
 new IntersectionObserver(([entry]) => {
   inView = entry.isIntersecting && entry.intersectionRatio > 0;
   syncPlayback();

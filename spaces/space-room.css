@@ -83,13 +83,13 @@
 .sr-proof a{color:#d9e5e7;font-weight:600;white-space:nowrap}
 @media(max-width:700px){
   .sr-guide{align-items:flex-start}.sr-guide p{font-size:.9rem}.sr-all{font-size:.81rem;padding:.3rem .58rem}
-  .sr-label{padding:0;width:1.6rem;height:1.6rem;border-radius:50%;place-items:center;background:#d9e5e7;color:#0a181a;border:2px solid #0a181a;box-shadow:0 2px 6px #00000044}
+  .sr-label{padding:0;width:1.9rem;height:1.9rem;border-radius:50%;place-items:center;background:#d9e5e7;color:#0a181a;border:2px solid #0a181a;box-shadow:0 2px 6px #00000044}
   .sr-label strong,.sr-label span{display:none}
-  .sr-label i{display:block;font-style:normal;font-size:.78rem;font-weight:700}
-  .sr-label::after{content:"";position:absolute;inset:-.55rem;border-radius:50%}
+  .sr-label i{display:block;font-style:normal;font-size:.9rem;font-weight:700}
+  .sr-label::after{content:"";position:absolute;inset:-.45rem;border-radius:50%}
   .sr-handle{width:2.9rem;height:2.9rem}
   .sr-label[data-lit]{background:#f08a6c;color:#d9e5e7}
-  .sr-handle{width:2.3rem;height:2.3rem}
+  .sr-handle{width:2.5rem;height:2.5rem}
   .sr-handle-tip{font-size:.66rem}
   .sr-cat-zone a i{display:grid;place-items:center;min-width:1.4rem;height:1.4rem;border-radius:50%;background:#d9e5e7;color:#0a181a;font-size:.7rem;font-weight:700}
   .sr-tool span{font-size:.84rem}
@@ -177,7 +177,7 @@
   .board-fab:not([data-filled]) b::before{content:"Board ·\00a0";font-weight:500}
 }
 
-.sr-note{margin:.5rem 0 0;font-size:.8rem;color:#b9d0d2}
+.sr-note{margin:.75rem 0 0;font-size:.875rem;line-height:1.5;color:#b9d0d2}
 .sr-label[data-lit]{border-color:#78dfcb;box-shadow:0 0 0 2px #78dfcbaa,0 3px 9px #dce8e928}
 
 /* Round 5: leaders, handle clearance, structured drawer cards, related options */
@@ -376,3 +376,6 @@ video.sr-occupied{object-fit:cover}
 .sr-facts dd{color:#24402f}
 .sr-related>p{color:#5b705f}
 .sr-related .sr-card{background:#fbfbf7}
+@media (max-width:700px){.sr-guide{gap:.75rem}.sr-guide .sr-all{min-height:44px;flex:none}}
+@media (max-width:700px){#space-room{padding-top:2rem}.sr-guide{flex-direction:column;align-items:stretch;gap:.5rem}.sr-guide .sr-all{align-self:flex-end}}
+@media (max-width:700px){.sr-guide{flex-direction:row;align-items:center;gap:.75rem;min-height:0}.sr-guide p{font-size:.875rem;line-height:1.4}.sr-guide .sr-all{align-self:auto}}

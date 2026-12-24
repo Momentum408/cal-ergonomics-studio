@@ -4,14 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8f7f1">
-  <title>Cal Ergonomics · Explore spaces</title>
-  <link rel="stylesheet" href="homepage.css?v=ocean1">
+  <title>Commercial furniture by space · Cal Ergonomics</title>
+  <meta name="description" content="Walk through an office, clinic, lab or classroom, see the furniture in it and start a project with Cal Ergonomics, Cupertino reps for 14 manufacturers.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://momentum408.github.io/cal-ergonomics-studio/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cal Ergonomics">
+  <meta property="og:title" content="Commercial furniture by space · Cal Ergonomics">
+  <meta property="og:description" content="Walk through an office, clinic, lab or classroom, see the furniture in it and start a project with Cal Ergonomics, Cupertino reps for 14 manufacturers.">
+  <meta property="og:url" content="https://momentum408.github.io/cal-ergonomics-studio/">
+  <meta property="og:image" content="https://momentum408.github.io/cal-ergonomics-studio/assets/corporate.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/saira.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="homepage.css?v=n1224e">
   <link rel="stylesheet" href="corporate/chapter.css?v=ocean2">
-  <link rel="stylesheet" href="spaces/space-room.css?v=menus1">
-  <link rel="stylesheet" href="site.css?v=nav3">
+  <link rel="stylesheet" href="spaces/space-room.css?v=n1224d">
+  <link rel="stylesheet" href="site.css?v=n1224d">
   <script src="assets/templates.js?v=2" data-sheet="home"></script>
-  <link rel="preload" as="image" media="(orientation: landscape), (min-width: 901px)" href="tech-office-film-v19/entrance.webp?v=flow4" imagesrcset="tech-office-film-v19/entrance-small.webp?v=flow4 1080w, tech-office-film-v19/entrance.webp?v=flow4 3840w" imagesizes="100vw">
-  <link rel="preload" as="image" media="(max-width: 900px) and (orientation: portrait)" href="tech-office-film-v19/mobile-entrance.webp?v=flow4">
+  <script>
+    // Fetch the first picture of the space that was asked for, not always the office's.
+    (() => {
+      const space = new URLSearchParams(location.search).get('space');
+      const phone = matchMedia('(max-width: 900px) and (orientation: portrait)').matches;
+      const link = document.createElement('link');
+      Object.assign(link, { rel: 'preload', as: 'image', fetchPriority: 'high' });
+      if (/^(healthcare|labs|education|esd|government|publicspaces)$/.test(space)) {
+        const early = /^(healthcare|labs|education)$/.test(space);
+        window.calFirstRoom = 'assets/' + space + (phone ? '-film-phone.webp?v=' + (early ? 'p1' : space === 'government' ? '1' : '2') : '-room.webp?v=' + (early ? '3' : '1'));
+        link.href = window.calFirstRoom;
+      } else if (phone) link.href = 'tech-office-film-v19/mobile-entrance.webp?v=flow4';
+      else {
+        link.imageSrcset = 'tech-office-film-v19/entrance-small.webp?v=flow4 1080w, tech-office-film-v19/entrance.webp?v=flow4 3840w';
+        link.imageSizes = '100vw';
+      }
+      document.head.append(link);
+    })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#space-picker">Choose a space</a>
@@ -31,7 +59,7 @@
     <div id="office-chapter" class="sky-journey" data-active-space="corporate"><div class="sky-sticky">
     <div class="stage-heading office-title"><h2 class="scene-title" id="chapter-title"><span>Corporate &amp; Technology</span></h2>
       <div class="space-menu">
-        <button type="button" class="space-toggle" id="space-picker" aria-expanded="false" aria-controls="space-options">Choose your space <span class="caret" aria-hidden="true"></span></button>
+        <button type="button" class="space-toggle" id="space-picker" aria-expanded="false" aria-controls="space-options"><span class="pk-long">Choose your space</span><span class="pk-short">Spaces</span> <span class="caret" aria-hidden="true"></span></button>
         <div class="space-options" id="space-options" hidden>
           <div class="choices" role="group" aria-label="Featured spaces">
             <button class="choice" data-space="corporate" aria-pressed="true" aria-controls="room-view"><img src="tech-office-film-v19/thumb.webp" alt="" width="96" height="64"><span>Corporate &amp; Technology</span></button>
@@ -45,17 +73,19 @@
           <button class="plain text-link" data-directory="spaces">View all spaces <span aria-hidden="true">↗</span></button>
         </div>
       </div>
+      <p class="who">Commercial furniture representatives · Cupertino, CA</p>
       <p id="selection-status" class="sr-only" aria-live="polite"></p>
     </div>
     <section class="hero" id="room-view" aria-labelledby="headline">
-      <picture class="hero-picture"><source id="phone-cover" media="(max-width: 900px) and (orientation: portrait)" srcset="tech-office-film-v19/mobile-entrance.webp?v=flow4"><img class="hero-image" id="hero-image" src="tech-office-film-v19/entrance.webp?v=flow4" srcset="tech-office-film-v19/entrance-small.webp?v=flow4 1080w, tech-office-film-v19/entrance.webp?v=flow4 3840w" sizes="100vw" alt="Aerial view of the timber-and-glass office among oaks, with the Cal Ergonomics truck parked on the driveway." fetchpriority="high"></picture>
+      <picture class="hero-picture"><source id="phone-cover" media="(max-width: 900px) and (orientation: portrait)" srcset="tech-office-film-v19/mobile-entrance.webp?v=flow4"><img class="hero-image" id="hero-image" loading="lazy" src="tech-office-film-v19/entrance.webp?v=flow4" srcset="tech-office-film-v19/entrance-small.webp?v=flow4 1080w, tech-office-film-v19/entrance.webp?v=flow4 3840w" sizes="100vw" alt="Aerial view of the timber-and-glass office among oaks, with the Cal Ergonomics truck parked on the driveway." fetchpriority="high"></picture>
+      <script>if (window.calFirstRoom) { document.getElementById('phone-cover').srcset = window.calFirstRoom; const h = document.getElementById('hero-image'); h.srcset = ''; h.src = window.calFirstRoom; }</script>
       <video id="sky-film" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <canvas id="sky-canvas" role="img" aria-label="Aerial view of the timber-and-glass office among oaks, with the Cal Ergonomics truck parked on the driveway." hidden></canvas>
       <div class="shade"></div>
       <div class="intro">
         <h1 id="headline">What space are<br>you <em>furnishing?</em></h1>
         <p>Cal Ergonomics connects designers, dealers and facility teams with the manufacturers who solve real space challenges, not just sell furniture.</p>
-        <div class="actions"><a id="explore" href="#office-chapter">Scroll into the office <span aria-hidden="true">↗</span></a><a class="office-surface-link" href="#tech-office">Explore the furniture <span aria-hidden="true">↓</span></a><a id="esd" href="index.html?space=esd#office-chapter" hidden>Explore ESD <span aria-hidden="true">↗</span></a></div>
+        <div class="actions"><a id="explore" href="#office-chapter">Tour the office <span aria-hidden="true">↓</span></a><a class="office-surface-link" href="#tech-office">Explore furniture <span aria-hidden="true">↓</span></a><a id="esd" href="index.html?space=esd#office-chapter" hidden>Explore ESD <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="film-actions" hidden>
         <button type="button" class="film-restart" aria-controls="sky-film" aria-label="Play from beginning" title="Play from beginning"></button>
@@ -69,12 +99,12 @@
       <h2 id="tech-office-title">View our interactive tech office.</h2>
       <office-furniture-room>
         <template shadowrootmode="open">
-          <link rel="stylesheet" href="office-surface/room.css?v=ocean1">
+          <link rel="stylesheet" href="office-surface/room.css?v=ocean2">
 <div class="guide"><p id="room-hint">Drag the handle to clear the office and name each piece. Tap a piece to compare product options and add it to your project board.</p><button type="button" id="all-labels">Show all labels</button></div>
 <div class="room" id="swipe-room">
   <img class="scene" src="office-surface/office.webp?v=acoustic" width="1600" height="900" alt="Golden-hour sunlight enters the tech office from the left, lighting lounge seating and a table on the left, central cubicles, turquoise chairs and two booths on the right, under a finished ceiling with linear lights, felt acoustic baffles, a felt cloud and acoustic wall panels." loading="lazy" decoding="async" draggable="false">
-  <video class="occupied-room" width="1600" height="900" poster="office-surface/office-occupied.webp?v=acoustic" data-src="office-surface/office-occupied.mp4?v=acoustic" muted loop playsinline preload="none" aria-hidden="true"></video>
-  <svg class="hit-map" viewBox="0 0 1100 619" preserveAspectRatio="none" role="group" aria-label="Furniture catalogue links" aria-describedby="room-hint"><defs>
+  <video class="occupied-room" width="1600" height="900" data-poster="office-surface/office-occupied.webp?v=acoustic" data-src="office-surface/office-occupied.mp4?v=acoustic" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <svg class="hit-map" viewBox="0 0 1100 619" preserveAspectRatio="none" role="group" aria-label="Furniture catalog links" aria-describedby="room-hint"><defs>
     <linearGradient id="glass-rim" x1="0" y1="0" x2=".85" y2="1">
       <stop stop-color="#f6fffb"/><stop offset=".28" stop-color="#9ef1df"/><stop offset=".5" stop-color="#fff9d8"/><stop offset=".74" stop-color="#54a99f"/><stop offset="1" stop-color="#e8fff9"/>
     </linearGradient>
@@ -88,7 +118,7 @@
   </defs><a class="furniture" data-item="cubicle" href="catalogue/index.html?category=cubicles#select-1200" aria-label="Sunline Select cubicles: open in the cubicle catalog"><title>Cubicles · Sunline Office</title><path id="outline-cubicle-1" class="shape" d="M190 197L327 196 365 201 407 200 413 173 595 186 596 155 743 178 744 237 703 244 681 339 646 344 634 366 596 374 595 335 560 326 518 324 509 354 447 357 435 342 432 293 227 294 225 338 192 344Z"/></a><a class="furniture" data-item="pod" href="catalogue/index.html?category=booths#serenity-6050" aria-label="Sunline Serenity S booth: open it in the 3D booth catalog"><title>Booths · Sunline Office</title><path id="outline-pod-1" class="shape" d="M790 121Q792 113 801 112L900 105Q911 105 917 119L917 356Q915 369 903 370L808 365 809 247 803 240 790 241Z"/><path id="outline-pod-2" class="shape" d="M919 117Q919 105 929 102L1048 92Q1058 91 1068 98L1090 112 1090 357 1062 377Q1059 381 1046 380L930 371Q920 370 920 358Z"/></a><a class="furniture" data-item="lounge" href="products/sections/lounge/index.html#ff-lounge" aria-label="Flexxform lounge seating: open in the product catalog"><title>Lounge seating · Flexxform</title><path id="outline-lounge-1" class="shape" d="M18 314L167 304 187 365 239 365Q259 368 260 391L262 441 245 458 175 504 30 503 15 499Z"/><path id="outline-lounge-2" class="shape" d="M221 301L422 296 430 348Q444 351 446 359L446 382 356 381 292 394 290 410 269 430 263 428 261 383 239 367 224 364Z"/></a><a class="furniture" data-item="table" href="products/sections/tables/index.html#si-cafe" aria-label="Simii Design tables: open in the product catalog"><title>Tables · Simii Design</title><path id="outline-table-1" class="shape" d="M291 400Q302 383 398 384Q496 380 532 398Q543 412 468 421L519 416 518 482 507 484 509 419 413 425 411 514 401 516 400 426 318 418 317 486 308 486 309 416Q291 412 291 402Z"/></a><a class="furniture" data-item="chair" href="products/sections/seating/index.html#truly" aria-label="OM Seating chairs: open in the product catalog"><title>Chairs · OM Seating</title><path id="outline-chair-1" class="shape" d="M709 246Q712 242 722 243L797 244Q810 243 809 255L795 352 809 352 812 357 805 363 804 421 792 431 772 441 745 448 737 458 736 492 771 507 827 529 838 537 841 547 833 556 824 555 817 542 750 519 740 516 740 550 745 558 744 572 738 578 729 576 722 566 723 558 729 545 726 519 685 519 677 528 670 527 668 524 643 537 642 548 634 553 625 550 623 541 631 528 672 510 717 491 719 461 710 450 668 442 652 436 635 425 631 411 633 397 647 382 645 356 634 354 631 348 636 343 665 343 671 349 665 354 662 380 678 377Z"/><path id="outline-chair-2" class="shape" d="M555 248Q555 245 563 245L588 246 587 285 581 306 571 315 566 318 564 345 581 353 583 358 577 359 560 352 555 359 549 360 551 353 526 363 521 363 521 358 551 346 552 321 542 318 535 314 538 307 546 304Z"/></a><a class="furniture" data-item="acoustic" href="products/sections/acoustics/index.html#echodeco-beam-baffles" aria-label="MergeWorks acoustic ceiling baffles, cloud and wall panels"><title>Acoustics · MergeWorks</title><path id="outline-acoustic-1" class="shape" d="M466 98L716 96 718 178 466 182Z"/><path id="outline-acoustic-2" class="shape" d="M304 40L534 34 536 104 470 118 306 120Z"/></a><path id="item-sheen" aria-hidden="true" pointer-events="none" fill="url(#glass-sweep)"/></svg>
   <div class="diagram" aria-hidden="true">
     <svg class="leaders" viewBox="0 0 1100 619" preserveAspectRatio="none" aria-hidden="true"><path d="M675 213 L742 310"/><circle cx="742" cy="310" r="4.5"/><path d="M353 501 L405 402"/><circle cx="405" cy="402" r="4.5"/><path d="M70 277 L133 367"/><circle cx="133" cy="367" r="4.5"/><path d="M337 90 L446 256"/><circle cx="446" cy="256" r="4.5"/><path d="M901 58 L997 211"/><circle cx="997" cy="211" r="4.5"/><path d="M600 22 L600 128"/><circle cx="600" cy="128" r="4.5"/></svg>
-    <a class="label chair" data-outline="outline-chair-1" style="--x:58%; --y:30%" href="catalogue/index.html#truly" tabindex="-1" aria-label="Browse OM Seating chairs in the Cal Ergonomics catalogue"><strong>OM Seating</strong><span>Chairs</span></a><a class="label table" data-outline="outline-table-1" style="--x:28%; --y:79%" href="catalogue/index.html?category=tables" tabindex="-1" aria-label="Browse Simii Design tables in the Cal Ergonomics catalogue"><strong>Simii Design</strong><span>Tables</span></a><a class="label lounge" data-outline="outline-lounge-1" style="--x:2%; --y:41%" href="catalogue/index.html?category=lounge" tabindex="-1" aria-label="Browse Flexxform lounge seating in the Cal Ergonomics catalogue"><strong>Flexxform</strong><span>Lounge seating</span></a><a class="label cubicle" data-outline="outline-cubicle-1" style="--x:26%; --y:10%" href="catalogue/index.html?category=cubicles#select-1200" tabindex="-1" aria-label="Browse Sunline Office cubicles in the Cal Ergonomics catalogue"><strong>Sunline Office</strong><span>Cubicles</span></a><a class="label pod" data-outline="outline-pod-2" style="--x:77%; --y:5%" href="catalogue/index.html?category=booths#serenity-6050" tabindex="-1" aria-label="Browse Sunline Office booths in the Cal Ergonomics catalogue"><strong>Sunline Office</strong><span>Booths</span></a><a class="label acoustic" data-outline="outline-acoustic-1" style="--x:52%; --y:1%" href="manufacturers/mergeworks/index.html" tabindex="-1" aria-label="MergeWorks acoustic ceiling baffles, cloud and wall panels"><strong>MergeWorks</strong><span>Acoustics</span></a>
+    <a class="label chair" data-outline="outline-chair-1" style="--x:58%; --y:30%" href="catalogue/index.html#truly" tabindex="-1" aria-label="Browse OM Seating chairs in the Cal Ergonomics catalog"><strong>OM Seating</strong><span>Chairs</span></a><a class="label table" data-outline="outline-table-1" style="--x:28%; --y:79%" href="catalogue/index.html?category=tables" tabindex="-1" aria-label="Browse Simii Design tables in the Cal Ergonomics catalog"><strong>Simii Design</strong><span>Tables</span></a><a class="label lounge" data-outline="outline-lounge-1" style="--x:2%; --y:41%" href="catalogue/index.html?category=lounge" tabindex="-1" aria-label="Browse Flexxform lounge seating in the Cal Ergonomics catalog"><strong>Flexxform</strong><span>Lounge seating</span></a><a class="label cubicle" data-outline="outline-cubicle-1" style="--x:26%; --y:10%" href="catalogue/index.html?category=cubicles#select-1200" tabindex="-1" aria-label="Browse Sunline Office cubicles in the Cal Ergonomics catalog"><strong>Sunline Office</strong><span>Cubicles</span></a><a class="label pod" data-outline="outline-pod-2" style="--x:77%; --y:5%" href="catalogue/index.html?category=booths#serenity-6050" tabindex="-1" aria-label="Browse Sunline Office booths in the Cal Ergonomics catalog"><strong>Sunline Office</strong><span>Booths</span></a><a class="label acoustic" data-outline="outline-acoustic-1" style="--x:52%; --y:1%" href="manufacturers/mergeworks/index.html" tabindex="-1" aria-label="MergeWorks acoustic ceiling baffles, cloud and wall panels"><strong>MergeWorks</strong><span>Acoustics</span></a>
   </div>
   <svg class="waterline" viewBox="0 0 40 600" preserveAspectRatio="none" aria-hidden="true">
   <defs><linearGradient id="water-light" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#7caaa1" stop-opacity="0"/><stop offset=".48" stop-color="#edf9fa" stop-opacity=".48"/><stop offset="1" stop-color="#c4e2dc" stop-opacity="0"/></linearGradient></defs>
@@ -98,7 +128,7 @@
 <div class="photo-glass" aria-hidden="true"><span class="lens"></span><span class="ripple"></span></div>
   <div class="handle" tabindex="0" role="slider" aria-label="Reveal the catalogue photo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent catalogue photo revealed" aria-orientation="horizontal"><svg width="30" height="20" viewBox="0 0 30 20" fill="none" aria-hidden="true"><path d="m9 5-5 5 5 5m12-10 5 5-5 5M15 3v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 </div>
-<nav class="categories" aria-label="Browse the room’s product catalogues"><a href="catalogue/index.html#truly" aria-label="Browse OM Seating chairs in the Cal Ergonomics catalogue">Chairs</a><a href="catalogue/index.html?category=tables" aria-label="Browse Simii Design tables in the Cal Ergonomics catalogue">Tables</a><a href="catalogue/index.html?category=lounge" aria-label="Browse Flexxform lounge seating in the Cal Ergonomics catalogue">Lounge seating</a><a href="catalogue/index.html?category=cubicles" aria-label="Browse Sunline Office cubicles in the Cal Ergonomics catalogue">Cubicles</a><a href="catalogue/index.html?category=booths#serenity-6050" aria-label="Browse Sunline Office booths in the Cal Ergonomics catalogue">Booths</a><a href="manufacturers/mergeworks/index.html" aria-label="MergeWorks acoustic panels, baffles and clouds">Acoustics</a></nav>
+<nav class="categories" aria-label="Browse the room’s product catalogs"><a href="catalogue/index.html#truly" aria-label="Browse OM Seating chairs in the Cal Ergonomics catalog">Chairs</a><a href="catalogue/index.html?category=tables" aria-label="Browse Simii Design tables in the Cal Ergonomics catalog">Tables</a><a href="catalogue/index.html?category=lounge" aria-label="Browse Flexxform lounge seating in the Cal Ergonomics catalog">Lounge seating</a><a href="catalogue/index.html?category=cubicles" aria-label="Browse Sunline Office cubicles in the Cal Ergonomics catalog">Cubicles</a><a href="catalogue/index.html?category=booths#serenity-6050" aria-label="Browse Sunline Office booths in the Cal Ergonomics catalog">Booths</a><a href="manufacturers/mergeworks/index.html" aria-label="Acoustics: MergeWorks panels, baffles and clouds">Acoustics</a></nav>
         </template>
       </office-furniture-room>
     </section>
@@ -115,20 +145,20 @@
       <p class="eyebrow">How we can assist</p>
       <h2 id="assist-title">Furniture decisions are easier with the right <em>rep in the room.</em></h2>
       <ul class="assist">
-        <li><strong>Identify what fits</strong>Match furniture to the space, people, and how it will be used.</li>
-        <li><strong>Explore manufacturers</strong>Navigate a broad range of commercial furniture manufacturers and product lines.</li>
-        <li><strong>Work through options</strong>Compare different approaches when there isn’t one obvious solution.</li>
-        <li><strong>Solve the details</strong>Work through specifications, applications, and project requirements.</li>
-        <li><strong>Keep things moving</strong>Coordinate with manufacturers and project teams as the project develops.</li>
+        <li><strong>Identify what fits</strong>Match furniture to the space, the people and how they work.</li>
+        <li><strong>Explore manufacturers</strong>Find the right products across 14 commercial furniture manufacturers.</li>
+        <li><strong>Work through options</strong>Compare materials, finishes, configurations and pricing.</li>
+        <li><strong>Solve the details</strong>Review specifications and check project requirements.</li>
+        <li><strong>Keep things moving</strong>Coordinate product details with manufacturers and your project team.</li>
       </ul>
-      <a class="project cta" href="about/index.html">What we do and who we are <span aria-hidden="true">→</span></a>
+      <a class="project cta" href="about/index.html">How we support your project <span aria-hidden="true">→</span></a>
     </section>
   </main>
   <footer class="site-footer">
     <div class="cols">
-      <section><h2>Cal Ergonomics</h2><p>Cal Ergonomics, based in Cupertino, is dedicated to enhancing workplace comfort and efficiency through personalized furniture solutions.</p><a class="project" href="https://cal-ergonomics.com/start-a-project/">Start a Project <span aria-hidden="true">↗</span></a></section>
+      <section><h2>Cal Ergonomics</h2><p>Cal Ergonomics represents 14 commercial furniture manufacturers. From Cupertino, we help designers, dealers and facility teams with products, pricing and project coordination.</p><a class="project" href="https://cal-ergonomics.com/start-a-project/">Start a Project <span aria-hidden="true">↗</span></a></section>
       <section><h3>Explore</h3><ul><li><a href="spaces/index.html">Business spaces</a></li><li><a href="products/sections/index.html">Product catalog</a></li><li><a href="products/index.html">Product library</a></li><li><a href="about/index.html">What we do</a></li><li><a href="about/index.html#team">Get to know us</a></li><li><a href="showroom/index.html">Our showroom</a></li></ul></section>
-      <section><h3>Forms</h3><ul><li><a href="https://cal-ergonomics.com/start-a-project/">Start a project</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSf51FFEkEV49bc701sEIJaDl9tqjLIDabGqsMS-ZxzWZsrhpw/viewform">Project form</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSemQBxgNxmTaEIuJZyzuMsQqch77U50-685TB-l4KR8tvqzXA/viewform">Warranty form</a></li><li><a href="https://cal-ergonomics.com/contact/">Contact us</a></li></ul></section>
+      <section><h3>Forms</h3><ul><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSf51FFEkEV49bc701sEIJaDl9tqjLIDabGqsMS-ZxzWZsrhpw/viewform">Project form</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSemQBxgNxmTaEIuJZyzuMsQqch77U50-685TB-l4KR8tvqzXA/viewform">Warranty form</a></li><li><a href="https://cal-ergonomics.com/contact/">Contact us</a></li></ul></section>
       <section><h3>Contact</h3><p><a href="tel:+14082530985">(408) 253-0985</a><br><a href="mailto:support@omcal.com">support@omcal.com</a></p><address>Showroom<br>21730 Stevens Creek Blvd, Suite 103<br>Cupertino, CA 95014</address><p>Monday–Friday, 9 am–5 pm</p></section>
     </div>
     <p class="legal">© Cal Ergonomics. Commercial furniture manufacturers’ representative, Cupertino, California.</p>
@@ -170,13 +200,13 @@
   <script src="tech-office-film-v19/film.js?v=flow11" defer></script>
   <script src="spaces/space-data.js?v=r9" defer></script>
   <script src="spaces/project-board.js?v=r27" defer></script>
-  <script src="homepage.js?v=c3" defer></script>
+  <script src="homepage.js?v=n1224d" defer></script>
   <script src="corporate/chapter-view.js?v=flow4" defer></script>
   <script src="skyline-scroll.js?v=flow11" defer></script>
   <script src="products/nav-fx.js?v=5" defer></script>
-  <script src="spaces/space-film.js?v=s2" defer></script>
+  <script src="spaces/space-film.js?v=s3" defer></script>
   <script src="products/catalog-data.js?v=2" defer></script>
-  <script src="spaces/space-room.js?v=c8" defer></script>
-  <script type="module" src="office-surface/room.js?v=c4"></script>
+  <script src="spaces/space-room.js?v=c13" defer></script>
+  <script type="module" src="office-surface/room.js?v=c5"></script>
 </body>
 </html>

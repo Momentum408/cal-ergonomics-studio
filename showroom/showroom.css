@@ -77,3 +77,28 @@
   .end-card .end-actions .end-primary { padding: .55rem 1.2rem; min-height: 44px; }
 }
 @media (max-width: 900px) and (orientation: portrait) { .end-card .end-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+
+/* The room first, the chair film second */
+.showroom-room { display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.showroom-room img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .75rem; }
+.showroom-room .visit { display: grid; justify-items: start; gap: 1rem; border: 0; padding: 0; }
+.showroom-room .visit h2 { font-size: clamp(2rem, 3vw, 3rem); }
+.visit-facts { display: grid; grid-template-columns: repeat(2, auto); gap: 1rem 2.5rem; }
+.showroom-title .visit-link, .showroom-room .visit .project { display: inline-flex; align-items: center; min-height: 46px; padding: .4rem 1.25rem; border: 0; border-radius: 99px; background: #f08a6c; color: #0d2022; font-weight: 600; text-decoration: none; }
+.showroom-title .visit-link:hover, .showroom-room .visit .project:hover { background: #f8a98f; }
+.showroom-title { align-items: center; }
+.chair-fine { margin: 0; font-size: .85rem; color: #c5d8da; }
+@media (max-width: 800px) {
+  .showroom-room { grid-template-columns: 1fr; }
+  .showroom-room img { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 959px) { .chair-caption { grid-template-columns: 1fr; gap: .8rem; justify-items: start; } #chair-description, .catalogue-link { grid-row: auto; grid-column: auto; justify-self: start; } .catalogue-link { min-height: 44px; display: inline-flex; align-items: center; } }
+.visit-facts { margin: 0; }
+.visit-facts dt { font-size: .8rem; font-weight: 600; color: #b8cecb; margin-bottom: .3rem; }
+.visit-facts dd { margin: 0; line-height: 1.5; }
+.showroom-title .visit-link { display: none; }
+@media (max-width: 800px) { .showroom-title .visit-link { display: inline-flex; } .showroom-room .visit .visit-book { display: none; } }
+.chair-study { margin-bottom: 0; }
+.featured { margin: 0 0 .6rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: #f18d74; }
+#showroom { padding-bottom: 0; } #showroom + .site-footer, #showroom ~ .site-footer { margin-top: clamp(3rem, 6vw, 5rem); }
+.screening { border-radius: .75rem; overflow: hidden; } @media (min-width: 960px) { .chair-study { padding-bottom: 0; } #showroom ~ .site-footer { margin-top: 4.5rem; } } @media (max-width: 900px) and (orientation: portrait) { .screening { border-radius: 0; } }
