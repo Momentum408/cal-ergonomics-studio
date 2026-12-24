@@ -1163,7 +1163,7 @@ def link_fams(text, fams, self_id):
 
 
 NAMED_FACTS = {
-    'villa-wall': [('Configurations', '2, 3 or 4-way layouts · 4 panel materials · 2 frame colors')],
+    'villa-wall': [('Configurations', '2-, 3- or 4-way layouts · 4 panel materials · 2 frame colors')],
     'ps-branding': [('Plaque materials', 'Cast metal, etched metal, carved high-density urethane or printed acrylic')],
 }
 WIDE_FACTS = ('Best for', 'Key benefit', 'Available formats', 'Configurations', 'Plaque materials')
@@ -1399,7 +1399,7 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=38" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=39" defer></script>\n')
 
 
 DIM_LABEL = {'com': 'Customer’s own material (COM)', 'travel range (ht.)': 'Seat-height adjustment', 'travel range': 'Seat-height adjustment'}

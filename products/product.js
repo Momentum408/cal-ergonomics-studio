@@ -70,7 +70,7 @@
   const caption = stage?.querySelector('[data-caption]');
   const pane = stage?.querySelector('.zoom-pane');
   const lens = stage?.querySelector('.zoom-lens');
-  let current = thumbs[0] || null, counter = null;
+  let current = thumbs.find(t => t.dataset.group === stage.dataset.group) || thumbs[0] || null, counter = null;
   const groupOf = () => stage?.dataset.group || 'product';
   const inGroup = g => thumbs.filter(t => t.dataset.group === g);
   function show(t) {
@@ -104,7 +104,28 @@
     if (!stage) return;
     stage.dataset.group = g;
     stage.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === g)));
+    if (rail) { rail.scrollLeft = 0; requestAnimationFrame(railEdge); }
     show(inGroup(g)[0]);
+  }
+  // arrows on the thumbnail rail while more photos wait off the edge
+  const rail = stage?.querySelector('.thumbs');
+  let railEdge = () => {};
+  if (rail) {
+    const arrow = (dir, label, d) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'rail-btn ' + (dir < 0 ? 'prev' : 'next'); b.setAttribute('aria-label', label); b.hidden = true;
+      b.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+      b.addEventListener('click', () => rail.scrollBy({ left: dir * rail.clientWidth * .8, behavior: reduce ? 'auto' : 'smooth' }));
+      return b;
+    };
+    const wrap = document.createElement('div'); wrap.className = 'rail';
+    rail.before(wrap);
+    const prev = arrow(-1, 'Earlier photos', 'M15 5l-7 7 7 7'), next = arrow(1, 'More photos', 'M9 5l7 7-7 7');
+    wrap.append(prev, rail, next);
+    railEdge = () => { prev.hidden = rail.scrollLeft < 8; next.hidden = rail.scrollWidth - rail.clientWidth - rail.scrollLeft < 8; };
+    rail.addEventListener('scroll', railEdge, { passive: true });
+    addEventListener('resize', railEdge);
+    requestAnimationFrame(railEdge);
   }
   if (stage) {
     if (current) { thumbs.forEach(x => x.setAttribute('aria-current', String(x === current))); countStage(); }

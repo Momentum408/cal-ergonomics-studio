@@ -55,7 +55,7 @@ G = [
   'Choose Lórien for a lightweight frame with multiple back heights and bases.',
   'For all-day use, compare Yes Series and OM5® evolved.'),
  ('truly','om-seating','Truly.®','Task seating',['corporate','government'],
-  'A task chair people can tune to themselves, in colors that carry a brand.',
+  'Individual workstations that need adjustable seating in coordinated colors.',
   'Choose Truly for its flexing polyback in six colors, four controls and three seat sizes. It is the one chair here with a full 3D customizer and study.',
   'More choices mean more decisions. If one standard spec will do, Yes or Affirm is quicker to specify.'),
  ('om5-active','om-seating','OM5 Active®','Collaborative seating',['education','corporate'],
