@@ -13,12 +13,14 @@
   const caption = hero.querySelector('.sky-caption');
   const beat = document.getElementById('sky-beat');
   const meter = hero.querySelector('.sky-meter i');
+  const endCard = officeEndCard(canvas);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   // Phones in portrait get their own 9:16 cut of the film with a shorter timeline.
   const phoneFilm = {
     fps: 24,
     duration: 1058 / 24,
     titleEnd: 0,
+    endCard: 953,
     frames: [
       { time: 0, start: 0, key: 'entrance', title: officeFilm.frames[0].title, alt: officeFilm.frames[0].alt },
       { time: 610 / 24, start: 546 / 24, key: 'chair', title: officeFilm.frames[1].title, alt: officeFilm.frames[1].alt },
@@ -69,6 +71,7 @@
     canvas.hidden=false;
     canvas.dataset.shot=entry.key;canvas.dataset.sample=String(frame);canvas.dataset.time=time.toFixed(3);
     canvas.dataset.source=source;
+    endCard(frame, f.endCard);
     paintedFrame=frame;lastSource=source;
     const description = !motionEnabled() && entry.key === 'entrance' ? f.stillEntranceAlt : entry.alt;
     if (lastDescription!==description) {
@@ -131,7 +134,7 @@
     previousTick = now;
     actions.hidden = !motionEnabled();
     if (chapter.dataset.activeSpace!=='corporate') {
-      canvas.hidden=true;caption.hidden=true;intro.inert=false;intro.style.opacity='';
+      canvas.hidden=true;endCard(0,null);caption.hidden=true;intro.inert=false;intro.style.opacity='';
       intro.style.visibility='';shade.style.opacity='';paintedFrame=-1;meter.style.transform='scaleX(0)';
       return;
     }

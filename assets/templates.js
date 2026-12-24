@@ -5,7 +5,7 @@
   // The template the whole site uses. '' is Deep Ocean & Coral, the site's own stylesheets.
   // A server that knows the chosen template puts it on this script tag as data-template, which wins over this line.
   const SITE_DEFAULT = '';
-  const V = '2';
+  const V = '3';
   // id: browser bar colour
   const TEMPLATES = { '': null, navy: '#101a30', evergreen: '#13261d', graphite: '#1c1e21', linen: '#f7f1e6', cloud: '#eff3f9' };
   const me = document.currentScript, base = new URL('.', me.src), root = document.documentElement;

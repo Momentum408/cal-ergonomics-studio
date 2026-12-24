@@ -12,6 +12,12 @@ const timeDisplay = officeHost.querySelector('#film-time');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let detachFilm;
 const { frames, duration, fps } = officeFilm;
+const endCard = officeEndCard(video);
+// The card follows the picture on screen, not the scroll position, which can be ahead of a seek.
+function paintEndCard() {
+  if (!stillMode && (video.seeking || video.readyState < 2)) return;
+  endCard((stillMode ? progress * duration : video.currentTime) * fps, officeFilm.endCard);
+}
 const ambient = journey.querySelector('.film-ambient').getContext('2d', {alpha: false});
 function paintAmbient() {
   if (!ambient || !officeFilm.portrait.matches) return;
@@ -86,7 +92,12 @@ function readScroll() {
     progress = bounds.bottom > 0 ? easeOfficeProgress(progress, target, elapsed) : target;
     if (progress !== target) schedule();
   }
+  if (playback.playing) {
+    progress = playback.fraction();
+    schedule();
+  }
   renderPosition();
+  paintEndCard();
   seekFilm();
 }
 
@@ -147,7 +158,7 @@ video.addEventListener('loadeddata', () => {
   video.classList.add('ready');
   schedule();
 });
-video.addEventListener('seeked', seekFilm);
+video.addEventListener('seeked', () => { paintEndCard(); seekFilm(); });
 window.addEventListener('scroll', schedule, { passive: true });
 window.addEventListener('resize', schedule);
 reduceMotion.addEventListener('change', setMedia);
