@@ -28,6 +28,7 @@ const inTurns = async (list, n, run) => { const out = []; for (let i = 0; i < li
 
 function google({id, secret}, base) {
   const auth = base || 'https://accounts.google.com', token = (base || 'https://oauth2.googleapis.com') + '/token', api = (base || 'https://gmail.googleapis.com') + '/gmail/v1/users/me';
+  const giveBack = refresh => ask((base || 'https://oauth2.googleapis.com') + '/revoke', form({token: refresh}));
   const one = async (t, m) => {
     const q = new URLSearchParams({format: 'metadata'}); for (const h of ['From', 'To', 'Cc', 'Subject', 'Message-ID', 'List-Unsubscribe']) q.append('metadataHeaders', h);
     const d = await ask(`${api}/messages/${m.id}?${q}`, bearer(t)), h = k => d.payload?.headers?.find(x => x.name.toLowerCase() === k)?.value || '', labels = d.labelIds || [];
@@ -37,7 +38,10 @@ function google({id, secret}, base) {
     signIn: ({state, challenge, back, hint}) => `${auth}/o/oauth2/v2/auth?` + new URLSearchParams({client_id: id, redirect_uri: back, response_type: 'code', scope: `openid email ${GOOGLE_SCOPE}`, access_type: 'offline', prompt: 'consent select_account', state, code_challenge: challenge, code_challenge_method: 'S256', ...(hint && {hd: hint})}),
     async open({code, verifier, back}) {
       const t = await ask(token, form({client_id: id, client_secret: secret, code, code_verifier: verifier, redirect_uri: back, grant_type: 'authorization_code'}));
-      if (!t.refresh_token || !String(t.scope).split(' ').includes(GOOGLE_SCOPE)) throw new MailError('declined'); // Google lets a person untick one permission
+      if (!t.refresh_token || !String(t.scope).split(' ').includes(GOOGLE_SCOPE)) { // Google lets a person untick one permission
+        if (t.refresh_token) await giveBack(t.refresh_token).catch(() => {});
+        throw new MailError('declined');
+      }
       return {refresh: t.refresh_token, address: String((await ask(`${api}/profile`, bearer(t.access_token))).emailAddress || '').toLowerCase()};
     },
     renew: async refresh => ({access: (await ask(token, form({client_id: id, client_secret: secret, refresh_token: refresh, grant_type: 'refresh_token'}))).access_token, refresh}),
@@ -54,7 +58,7 @@ function google({id, secret}, base) {
       }
       return {capped, mails: mails.map(m => ({...m, link: `https://mail.google.com/mail/?authuser=${encodeURIComponent(address)}#all/${m.thread}`}))};
     },
-    revoke: refresh => ask((base || 'https://oauth2.googleapis.com') + '/revoke', form({token: refresh})),
+    revoke: giveBack,
   };
 }
 

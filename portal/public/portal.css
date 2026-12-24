@@ -215,3 +215,4 @@ main details.card>summary{flex-wrap:nowrap}.stacks a b,td b{font-weight:600}.sta
 .look{gap:.4rem}.look label{display:grid;gap:.5rem;cursor:pointer}.look img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
 .look-name{display:flex;align-items:center;gap:.6rem;min-height:2.75rem}.look-name input{width:1.3rem;height:1.3rem;min-height:0;margin:0;accent-color:var(--ink)}.look:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .look p a{display:inline-block;padding:.5rem 0}
+.mails .row,aside .row{justify-content:flex-start;gap:.5rem}.card>.cols:has(>div>h3){align-items:start}

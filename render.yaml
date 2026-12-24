@@ -15,4 +15,10 @@ services:
       - {key: CAL_SUPABASE_PUBLISHABLE_KEY, sync: false}
       - {key: CAL_INSTANCE_ID, sync: false}
       - {key: CAL_PDL_KEY, sync: false} # optional: turns on Find people
+      - {key: CAL_MAIL_ALLOWED, sync: false} # optional, with the next five: whose mailboxes may connect
+      - {key: CAL_GOOGLE_ID, sync: false}
+      - {key: CAL_GOOGLE_SECRET, sync: false}
+      - {key: CAL_MICROSOFT_ID, sync: false}
+      - {key: CAL_MICROSOFT_SECRET, sync: false}
+      - {key: CAL_MICROSOFT_TENANT, sync: false}
       - {key: CAL_COOKIE_KEY, generateValue: true}

@@ -37,6 +37,7 @@ node portal/test/tools.browser.mjs      # loans, claims, orders, downloads, and 
 node portal/test/start.browser.mjs      # the public Start a Project form, from the button to the rep's inbox
 node portal/test/email.browser.mjs      # the email log: paste, check, save, answer, and what an executive sees
 node portal/test/sales.browser.mjs      # inbox, pipeline, check-ins, order steps, commission, the week and the forecast
+node portal/test/mailbox.browser.mjs    # connecting a mailbox at a made-up Google and Microsoft; see "Connected mailboxes"
 node portal/test/leads.browser.mjs      # the Leads section: sectors, filters, one lead, and who is refused
 node portal/test/website.browser.mjs    # the website editor: upload, review, publish, find it on every catalogue page, take it back
 node portal/test/sliders.browser.mjs    # a slider photo: build it with mouse and keyboard, publish, use it as a visitor, take it off
@@ -190,6 +191,7 @@ Migration `0015_sales.sql`, `server/sales.mjs` (arithmetic), `sales-views.mjs`, 
 
 - **Start a Project** (`/portal/start`): the public form behind the website's button, open to anyone. It asks what Cal's own form asks, can include the products on a guest's project board, and leaves the project in the Inbox without a rep (source "Website form"). Limits: 10 an hour from one address and 30 an hour in all, then it asks people to call. It sends no email to anyone. The public files still link to `cal-ergonomics.com/start-a-project/`; `server/site.mjs` points them here only when the portal serves the site, so GitHub Pages keeps the working external form.
 - **Email log** (`/portal/team/email`, executives `/portal/executive/email`): the emails a rep still has to deal with, by hand. Each has a type, a next step, a due day, a priority, how to handle it (normal, with care, private) and a status; each day can be closed with one line. A rep can paste an email and get the form filled in by word rules, which the rep checks. The pasted text is never stored. A rep sees only their own log. Executives see the team's, except private entries, which are only counted. **Nothing is connected:** no mailbox, no Duet, no Claude API, and nothing is sent. When Cal connects the Claude API, the call goes inside `suggest()` in `server/email.mjs` and returns the same fields. The "How it was answered" lines are there so a later assistant can learn how the team answers.
+- **My email** (`/portal/team/mail`, admins `/portal/admin/mail`): see "Connected mailboxes" below.
 - **Inbox** (`/portal/team/inbox`): everything that still needs a first reply, from the website and from calls, emails and visits a rep logs. Each has a rep, or says nobody yet, and a reply time in working days (Monday to Friday; holidays are not known). A private note is not a reply.
 - **Design firms** (`/portal/team/leads/firms`, `server/firms.mjs`): the architects and designers named on leads, ranked by projects from the last year, then by cost of work, with contacts, Find people and the projects. Different spellings of one firm are joined; `same_firm` in `leads/rules.json` holds the ones no rule can tell.
 - **What to pursue and consider** (`server/lead-summary.mjs`): shown after “Find new leads”. Pursue holds strong matches with nothing in the way; Consider holds leads with one open question, named first. Each has a reason, items to pitch and the quickest way in. It comes from the points in `leads/rules.json`, uses no outside service, and leaves out leads already in the pipeline.
@@ -204,6 +206,33 @@ Migration `0015_sales.sql`, `server/sales.mjs` (arithmetic), `sales-views.mjs`, 
 - **Sales rules** (`/portal/admin/rules`): reply time, check-in gap, chance by stage and weekly goals. The first values are placeholders and every page that uses them says so until an admin saves the rules.
 
 No real commission rate, sales figure or goal is in this repository.
+
+## Connected mailboxes
+
+Migration 0040, `server/mailbox*.mjs`. A rep presses "Connect my email", signs in on Google's or Microsoft's own page, and emails with clients are filed under the right request (quote and order), project, firm or lead.
+
+- **What is read:** who, when, the subject and a link, from the inbox and sent mail, 14 days back at first. The permissions are `gmail.metadata` and `Mail.ReadBasic`: with them the text and attachments can't be read, and nothing can be sent, changed or deleted.
+- **Filing by itself** only when an order number, a conversation, or a known address with one possible place leaves no doubt (`match` in `mailbox.mjs`). Anything else waits under "To file" with suggestions. Mail inside Cal and newsletters are skipped.
+- **Who sees it:** a filed email follows the rules of its record. An unfiled or private one is its owner's alone and is deleted after 30 days. Subjects about pay, commission or legal matters start as private. Admins see who is connected, never an email.
+- **What a sent email does:** it is the first reply to a request or project, and a check-in with a firm, at most one history line a day. Taking it off the record undoes that.
+- **When it reads:** every five minutes at most, while the rep uses the dashboard, with the rep's own access. There is no reading at night, because this server has no key of its own to the data. At most 300 emails a folder each time; the page says if there were more.
+- **The key** to a mailbox is sealed with `CAL_COOKIE_KEY` before it is stored. Changing that value means everyone connects again. Disconnecting deletes it, and so does losing the rep role. Google also gets it back when a rep disconnects; Microsoft has no way to do that for one app.
+- **The assistant is off** (`ASSISTANT` in `mailbox.mjs`), and nothing is behind the switch yet. It needs an approved Claude API budget, wider permissions (`gmail.readonly`, `Mail.Read`) and a new consent from each person.
+
+Set-up, by someone at Cal, in Cal's own Google Workspace (audience "Internal") or Microsoft Entra ("this organization only"). `/portal/admin/mail` lists the steps and the exact redirect address. Then in Render:
+`CAL_MAIL_ALLOWED` (addresses or domains that may connect; without it nobody can), and `CAL_GOOGLE_ID` + `CAL_GOOGLE_SECRET` or `CAL_MICROSOFT_ID` + `CAL_MICROSOFT_SECRET` + `CAL_MICROSOFT_TENANT`.
+
+To try it without any account, add these to `portal/.env.local`, restart the portal, and run the browser test, which starts `test/fake-mail.mjs` itself. No real mailbox has been connected yet.
+
+```
+CAL_MAIL_TEST=http://127.0.0.1:4815
+CAL_GOOGLE_ID=made-up
+CAL_GOOGLE_SECRET=made-up
+CAL_MICROSOFT_ID=made-up
+CAL_MICROSOFT_SECRET=made-up
+CAL_MICROSOFT_TENANT=cal
+CAL_MAIL_ALLOWED=mailbox.example
+```
 
 ## The website editor
 
