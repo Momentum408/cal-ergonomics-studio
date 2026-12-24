@@ -724,6 +724,21 @@ SITE = 'https://momentum408.github.io/cal-ergonomics-studio/'
 STAGING = True
 
 
+def meta_desc(f):
+    """Search and share description: the lede, then what to look at, in one or two full sentences."""
+    lede = (LEDES.get(f['id']) or first_sentence(f.get('summary') or f['choose'])).strip().rstrip('.')
+    by = f' From {f["maker"]}.' if f['maker'].lower() not in lede.lower() else ''
+    for tail in (' See models, finishes and downloads with Cal Ergonomics, your Northern California rep.',
+                 ' See models and downloads with Cal Ergonomics.', ''):
+        if len(lede) + 1 + len(by) + len(tail) <= 160:
+            return lede + '.' + by + tail
+    return lede[:157].rsplit(' ', 1)[0] + '...'
+
+
+# lead image for pages that are not a single product
+SHARE_IMG = 'assets/corporate.webp'
+
+
 def seo_pass(fams):
     by_id = {f['id']: f for f in fams}
     urls = ['', 'spaces/index.html', 'showroom/index.html', 'about/index.html']
@@ -745,11 +760,14 @@ def seo_pass(fams):
             img = ''
             if f and f.get('hero'):
                 img = SITE + 'products/' + f['hero']['src']
+            elif rel.startswith('manufacturers/') and rel.count('/') == 2:
+                lead = next((x for x in fams if x['makerSlug'] == rel.split('/')[1] and x.get('hero')), None)
+                img = SITE + 'products/' + lead['hero']['src'] if lead else ''
+            img = img or SITE + SHARE_IMG
             tags = [f'<link rel="canonical" href="{url}">', f'<meta property="og:type" content="{"product" if f else "website"}">',
                     f'<meta property="og:site_name" content="Cal Ergonomics">', f'<meta property="og:title" content="{title}">',
                     f'<meta property="og:description" content="{desc}">', f'<meta property="og:url" content="{url}">']
-            if img:
-                tags.append(f'<meta property="og:image" content="{img}">')
+            tags += [f'<meta property="og:image" content="{img}">', '<meta name="twitter:card" content="summary_large_image">']
             if STAGING:
                 tags.append('<meta name="robots" content="noindex">')
             ld = []
@@ -1060,7 +1078,7 @@ def stage_html(f):
     if glb:
         three = f'<button type="button" class="stage-3d" data-3d data-name="{esc(alt)}"><span aria-hidden="true">⟲</span> View in 3D</button>'
     elif f['id'] == 'truly':
-        three = '<a class="stage-3d" href="../../catalogue/index.html#truly/inspect"><span aria-hidden="true">⟲</span> Configure in 3D</a>'
+        three = '<a class="stage-3d" href="../../catalogue/index.html#truly/inspect"><span aria-hidden="true">⟲</span> Open in 3D Studio</a>'
     return f'''<div class="stage" data-stage data-group="{first_group}">
         <div class="stage-main">
           <button type="button" class="stage-view {main['kind']}" data-lightbox aria-label="Open full-screen photo viewer">
@@ -1199,7 +1217,9 @@ def family_page(f, fams):
     depth = 2
     om = f['makerSlug'] == 'om-seating'
     title = f'{f["name"]} · {f["maker"]} · Cal Ergonomics'
-    desc = (f.get('summary') or f['choose'])[:160]
+    if len(title) > 62:
+        title = f'{f["name"]} · {f["maker"]}'
+    desc = meta_desc(f)
     stage, n_prod, n_set, glb = stage_html(f)
     faq_html, faq_ld = faq(f)
     models = f['models']
@@ -1277,7 +1297,7 @@ def family_page(f, fams):
     spaces = ''.join(f'<li><a href="{SPACE_LINKS[s]}">{esc(SPACE_NAMES[s])}</a></li>' for s in f['spaces'])
     truly_cta = ''
     if f['id'] == 'truly':
-        truly_cta = '''<div class="truly-cta"><a class="btn" href="../../catalogue/index.html#truly/inspect">Configure Truly in 3D</a><a class="btn ghost" href="../../catalogue/index.html#truly/tour">Open the 3D study</a></div>'''
+        truly_cta = '''<div class="truly-cta"><a class="textlink" href="../../catalogue/index.html#truly/tour">See how Truly adjusts, in 3D</a></div>'''
     # models section
     if om:
         models_html = om_models(f)
@@ -1509,7 +1529,7 @@ def om_models(f):
     if first.get('fabrics'):
         fl = ''.join(f'<li>{esc(k)} <span>{v} colors</span></li>' for k, v in list(first['fabrics'].items())[:40])
         fabrics = f'''<details class="fabrics"><summary>Fabrics and materials ({len(first['fabrics'])} OM collections, grades {esc(', '.join(first.get('grades', [])))})</summary>
-        <p class="muted">OM’s standard textiles for {esc(first['code'])}. Color names and swatches are on <a href="https://www.omseating.com/fabrics-material/" rel="noopener" target="_blank">OM’s fabric library</a>; Cal sends physical samples.</p><ul class="fablist">{fl}</ul></details>'''
+        <p class="muted">OM’s standard textiles for {esc(first['code'])}. Color names and swatches are on <a href="https://www.omseating.com/fabrics/" rel="noopener" target="_blank">OM’s fabric library</a>; Cal sends physical samples.</p><ul class="fablist">{fl}</ul></details>'''
     return f'''<section class="block" id="models" aria-labelledby="models-title">
       <div class="block-head"><h2 id="models-title">Models &amp; specs <span class="count">({len(f['models'])})</span></h2>
       <div class="units" role="group" aria-label="Units"><button type="button" aria-pressed="true" data-unit="in">in</button><button type="button" aria-pressed="false" data-unit="cm">cm</button></div></div>
@@ -1707,7 +1727,7 @@ def library_page(fams):
     gjson = json.dumps([[sl, nm, cats] for sl, nm, cats in genres])
     return head('Products · Cal Ergonomics', f'Every product family Cal Ergonomics represents: {len(fams)} families and {total_models} models from 14 manufacturers, with specs, CAD and pricing sources.', 1) + f'''  <main id="main" class="lib">
     <section class="lib-head" aria-labelledby="lib-title">
-      <h1 id="lib-title">Products</h1>
+      <h1 id="lib-title">Product library</h1>
       <a class="view-link" href="sections/index.html">View catalogs <span aria-hidden="true">→</span></a>
     </section>
     <form class="filters" role="search" aria-label="Filter products" data-filters>

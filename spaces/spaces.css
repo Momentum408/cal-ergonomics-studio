@@ -37,3 +37,10 @@
 /* Deep Ocean grade: richer, darker space photos and films */
 #spaces img,#spaces video,#spaces canvas,#space-room img,#space-room video,#space-room canvas{filter:saturate(1.14) contrast(1.08) brightness(.86)}
 #spaces img[src*="logo"],#spaces img[src*="titles/"]{filter:none}
+/* Walking through is the main action on each card; browsing is the quieter one. */
+#spaces article>a:not(.sp-browse){display:inline-flex;align-items:center;min-height:44px;margin-right:1.5rem;color:#f08a6c;font-weight:600;text-decoration:none}
+#spaces article>a:not(.sp-browse)::after{content:"→";margin-left:.4rem;transition:transform .2s}
+#spaces article>a:not(.sp-browse):hover::after{transform:translateX(3px)}
+#spaces article>a:not(.sp-browse):hover{text-decoration:underline;text-underline-offset:.3em}
+#spaces article>.sp-browse{display:inline-flex;align-items:center;min-height:44px;font-size:.95rem;text-underline-offset:.3em}
+@media (max-width:600px){#spaces .featured-sectors img{aspect-ratio:4/3;height:auto;max-height:none}}

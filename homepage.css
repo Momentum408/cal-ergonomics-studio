@@ -195,3 +195,14 @@ header nav a.project{white-space:nowrap}
 #tech-office h2{max-width:none;padding-inline:var(--pad)}
 /* Artur: slightly narrower than the page, with a small margin and rounded corners */
 #tech-office office-furniture-room{max-width:none;margin-inline:clamp(.6rem,1.6vw,1.75rem);--room-pad:calc(var(--pad) - clamp(.6rem,1.6vw,1.75rem));--room-radius:.75rem}
+
+/* Film links sit on photography, so they carry their own ground. */
+.sky-sticky .intro .actions{gap:.5rem;flex-wrap:wrap}
+.sky-sticky .intro .actions a,.sky-caption .skip-film{display:inline-flex;align-items:center;min-height:44px;padding:.35rem 1rem;border-radius:99px;background:#0d2022;color:#f8f7f3;font-size:.9rem;font-weight:600;line-height:1.2;text-decoration:none}
+.sky-sticky .intro .actions a[hidden]{display:none}
+.sky-sticky .intro .actions .office-surface-link,.sky-sticky:is(.sky-journey:not([data-active-space="corporate"]) *) .intro .actions #explore,.sky-caption .skip-film{background:#f08a6c;color:#0d2022}
+.sky-sticky .intro .actions .office-surface-link{order:-1}
+.sky-sticky .intro .actions a:hover,.sky-caption .skip-film:hover{filter:brightness(1.08)}
+.sky-sticky .intro .actions a:focus-visible,.sky-caption .skip-film:focus-visible{outline:3px solid #f8f7f3;outline-offset:3px}
+.sky-journey:has(.sky-caption:not([hidden])) .hero::after{background:none}
+@media (max-width:620px){.space-toggle{min-height:44px;font-size:.85rem}.stage-heading.office-title{justify-content:space-between}}

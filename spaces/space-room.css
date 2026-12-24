@@ -83,13 +83,13 @@
 .sr-proof a{color:#d9e5e7;font-weight:600;white-space:nowrap}
 @media(max-width:700px){
   .sr-guide{align-items:flex-start}.sr-guide p{font-size:.9rem}.sr-all{font-size:.81rem;padding:.3rem .58rem}
-  .sr-label{padding:0;width:1.6rem;height:1.6rem;border-radius:50%;place-items:center;background:#d9e5e7;color:#0a181a;border:2px solid #0a181a;box-shadow:0 2px 6px #00000044}
+  .sr-label{padding:0;width:1.9rem;height:1.9rem;border-radius:50%;place-items:center;background:#d9e5e7;color:#0a181a;border:2px solid #0a181a;box-shadow:0 2px 6px #00000044}
   .sr-label strong,.sr-label span{display:none}
-  .sr-label i{display:block;font-style:normal;font-size:.78rem;font-weight:700}
-  .sr-label::after{content:"";position:absolute;inset:-.55rem;border-radius:50%}
+  .sr-label i{display:block;font-style:normal;font-size:.9rem;font-weight:700}
+  .sr-label::after{content:"";position:absolute;inset:-.45rem;border-radius:50%}
   .sr-handle{width:2.9rem;height:2.9rem}
   .sr-label[data-lit]{background:#f08a6c;color:#d9e5e7}
-  .sr-handle{width:2.3rem;height:2.3rem}
+  .sr-handle{width:2.5rem;height:2.5rem}
   .sr-handle-tip{font-size:.66rem}
   .sr-cat-zone a i{display:grid;place-items:center;min-width:1.4rem;height:1.4rem;border-radius:50%;background:#d9e5e7;color:#0a181a;font-size:.7rem;font-weight:700}
   .sr-tool span{font-size:.84rem}

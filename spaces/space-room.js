@@ -233,7 +233,7 @@
       const r = label.getBoundingClientRect();
       const x = box.width ? (r.left + r.width / 2 - box.left) / box.width * 100 : 0;
       label.toggleAttribute('data-shown', showingAll() || x < reveal);
-      label.toggleAttribute('data-under-handle', compact.matches && !showingAll() && Math.abs(x - reveal) * box.width / 100 < 26);
+      label.toggleAttribute('data-under-handle', compact.matches && !showingAll() && Math.abs(x - reveal) * box.width / 100 < 32);
     }
   }
 

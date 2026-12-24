@@ -7,7 +7,7 @@
   if (still || !('IntersectionObserver' in window)) return;
   root.classList.add('ab-anim');
   // Headings fade in word by word.
-  root.querySelectorAll('h2[data-reveal]').forEach(h => {
+  root.querySelectorAll('h1[data-reveal],h2[data-reveal]').forEach(h => {
     let i = 0;
     const walk = node => {
       [...node.childNodes].forEach(n => {
