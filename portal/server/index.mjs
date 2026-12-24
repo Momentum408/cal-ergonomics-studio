@@ -405,7 +405,7 @@ const member = [
   }],
   ['POST /portal/admin/dealer-rep', ({ctx, form}) => adminAction(ctx, 'set_dealer_rep', {p_company: uuidOf(form.company), p_user: form.user ? uuidOf(form.user) : null})],
   ['POST /portal/admin/editor', ({ctx, form}) => adminAction(ctx, 'set_site_editor', {p_user: uuidOf(form.user), p_on: form.on === 'yes'})],
-  ...websiteRoutes({api, go, text, uuidOf, needStaff, one, UUID, names: (...a) => names(...a), limit, record}),
+  ...websiteRoutes({api, go, text, uuidOf, needStaff, one, UUID, names: (...a) => names(...a), limit, record, siteRoot}),
   ...emailRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, UUID, names: (...a) => names(...a)}),
   ...salesRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, UUID, names: (...a) => names(...a), requests: ctx => pipeline(ctx), DESIGN, SERVICE}),
   ...leadRoutes({api, cat, needStaff, one, go, UUID, limit, finder}),

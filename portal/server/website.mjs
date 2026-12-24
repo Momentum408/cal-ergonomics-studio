@@ -2,17 +2,20 @@
 import {HttpError} from './backend.mjs';
 import {TEMPLATE, asNew, changes, clean, draft, newId, readRows, withPhotos} from './catalog-read.mjs';
 import {csv} from './files.mjs';
+import {siteData} from './catalogue.mjs';
 import {readText, readWorkbook} from './spreadsheet.mjs';
 import * as v from './website-views.mjs';
 
 const TYPES = {xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', csv: 'text/csv', pdf: 'application/pdf'}, PHOTO = /^site-photos\/[0-9a-f]{64}\.(webp|jpg|png)$/;
 const TEXTS = ['name', 'cat', 'summary', 'choose', 'need', 'source'];
 
-export function websiteRoutes({api, go, text, uuidOf, needStaff, one, UUID, names, limit, record}) {
+export function websiteRoutes({api, go, text, uuidOf, needStaff, one, UUID, names, limit, record, siteRoot}) {
   const W = '/portal/website', ID = '[a-z0-9][a-z0-9-]{1,79}', get = (ctx, path) => api.get(ctx.token, path), rpc = (ctx, fn, args) => api.rpc(ctx.token, fn, args), editor = ctx => needStaff(ctx, 'editor');
   const attempt = async (run, again) => { try { return await run(); } catch (e) { if (![400, 409, 422].includes(e.status)) throw e; return {...await again(e.message), status: e.status}; } };
   const brief = r => ({id: r.id, status: r.status, edited: r.edited, version: r.version, name: r.data.name, maker: r.data.maker, slug: r.data.makerSlug, cat: r.data.cat, img: r.data.img, data: r.data});
-  const everything = async ctx => (await get(ctx, 'products?order=id&limit=2000')).map(brief);
+  const all = ctx => get(ctx, 'products?order=id&limit=2000');
+  // a new database starts with the website's own products, loaded the first time an editor looks
+  const everything = async ctx => { let rows = await all(ctx); if (!rows.length) { await rpc(ctx, 'load_products', {p_families: siteData(siteRoot).calCatalog.families}); rows = await all(ctx); } return rows.map(brief); };
   const makersOf = rows => [...new Map(rows.map(r => [r.slug, r.maker]))].map(([slug, name]) => ({slug, name})).sort((a, b) => a.name.localeCompare(b.name)), catsOf = rows => [...new Set(rows.map(r => r.cat))].sort();
   const scripts = ['website.js'];
 

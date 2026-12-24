@@ -112,6 +112,11 @@ test('only website editors read or change the record, and only an admin names th
   assert.equal((await rpc(ada.token, 'set_site_editor', {p_user: ada.id, p_on: true})).status, 409); // nobody changes their own access
   for (const t of ['products', 'product_versions', 'catalog_items', 'site_editors']) assert.ok(denied.includes((await rest(eve.token, t, {method: 'DELETE'})).status) || +sql(`select count(*) from portal.${t}`, {tuples: true}) > 0, t);
 });
+test('an empty record can be filled once by an editor, and a full one never again', async () => {
+  const before = sql('select md5(string_agg(id || version || data::text, chr(10) order by id)) from portal.products', {tuples: true}), junk = [{...one, id: 'junk-' + run, name: 'Junk'}];
+  for (const p of [rae, ada, ana, {token: null}]) assert.ok([401, 403, 404].includes((await rpc(p.token, 'load_products', {p_families: junk})).status)); assert.equal(await must(rpc(eve.token, 'load_products', {p_families: junk})), 0);
+  assert.equal(sql('select md5(string_agg(id || version || data::text, chr(10) order by id)) from portal.products', {tuples: true}), before);
+});
 test('prices, markup, foreign links and unknown photos are refused by the database itself', async () => {
   const p = await row(one.id); for (const f of [{price: 10}, {net_price: '10'}, {name: '<b>x</b>'}, {name: 'A "x"'}, {source: 'http://x.example'}, {source: 'javascript:alert(1)'}, {cat: 'Spaceships'}, {img: 'site-photos/' + 'a'.repeat(64) + '.jpg', w: 1, h: 1, kind: 'photo'}, {img: '../../x.jpg'}, {makerSlug: 'om-seating'}, {name: ''}, {items: [{name: 'x', price: 3}]}]) assert.equal((await rpc(eve.token, 'save_product', {p_id: p.id, p_version: p.version, p_fields: f, p_status: 'live'})).status, 422, JSON.stringify(f));
   assert.equal((await row(one.id)).version, p.version);

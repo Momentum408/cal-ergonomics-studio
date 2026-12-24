@@ -203,10 +203,10 @@ No real commission rate, sales figure or goal is in this repository.
 
 ## The website editor
 
-Migration 0021. Workspace `/portal/website`, for people with a Cal staff role whom an admin made a website editor on the People page. Nobody can do that for themselves, so a company with one admin adds the first editor in the database:
+Migrations 0021 and 0022. Workspace `/portal/website`, for people with a Cal staff role whom an admin made a website editor on the People page. Nobody can do that for themselves, so a company with one admin adds the first editor in the database:
 `insert into portal.site_editors (user_id, granted_by) values ('<user>', '<user>');`
 
-1. **The record** (`portal.products`) holds the 85 families from `products/catalog-data.js`. Every change adds a row to `product_versions`, so any version can come back. Run `scripts/products.mjs` once on a new database; the editor says so while the record is empty.
+1. **The record** (`portal.products`) holds the 85 families from `products/catalog-data.js`. Every change adds a row to `product_versions`, so any version can come back. A new database is filled from those files the first time an editor opens the workspace (migration 0022), or by `scripts/products.mjs`.
 2. **Upload** one manufacturer's catalog: `.xlsx`, `.csv` or pasted rows are read by `server/catalog-read.mjs`. Price columns are left out and amounts are taken out of descriptions; the database refuses unknown keys as well. Photos are made smaller in the browser.
 3. **Review**: new, changed, unclear and, for a complete range, missing products. The same name is a match; a likeness is only ever a question. A person approves, skips or corrects each one.
 4. **Publish**: `server/site-overlay.mjs` lays the approved changes over the library, the maker's page, the scroll catalogs, the lists of catalogs, the product page and the project board as this server sends them. `server/site-record.mjs` gives the dashboard the same copy. Papers sent earlier keep the names they were sent with.
