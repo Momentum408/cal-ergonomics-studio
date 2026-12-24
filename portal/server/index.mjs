@@ -545,6 +545,8 @@ const server = createServer(async (req, res) => {
     if (cookie) headers['set-cookie'] = cookie;
     if (out instanceof Redirect) { res.writeHead(303, {...headers, ...out.headers, location: out.to}).end(); return; }
     if (out.json) { res.writeHead(out.status || 200, {...headers, 'content-type': 'application/json'}).end(JSON.stringify(out.json)); return; }
+    // an editor's look at a page before it is published: the public page itself, with the public page's rules, never kept
+    if (out.preview) { res.writeHead(200, {'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'same-origin'}).end(out.preview); return; }
     if (out.file) { res.writeHead(200, {...headers, 'content-type': out.type, 'content-disposition': `attachment; filename="${out.name}"`}).end(out.file); return; }
     res.writeHead(out.status || 200, {...headers, 'content-type': 'text/html; charset=utf-8'}).end(stamp(String(page({banner: cfg.banner, ctx: reply.ctx, path: url.pathname, view: viewOf(url, req.method), ...out})), reply.ctx));
   } catch (e) {

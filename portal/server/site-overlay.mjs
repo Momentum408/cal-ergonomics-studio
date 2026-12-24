@@ -4,6 +4,7 @@
 // catalogs, the product's own page, the project board and the dashboard.
 import {esc} from './html.mjs';
 import {ROOMS, roomPhoto} from './room-photo.mjs';
+import {pageAt, rewrite} from './site-pages.mjs';
 
 // Runs here and, sent as text after catalog-data.js, in the visitor's browser. It can use nothing from outside itself.
 export function layOver(w, changes) {
@@ -42,7 +43,7 @@ const img = (f, cls, root, more = ' loading="lazy" decoding="async"') => `<img c
 const count = f => f.models ? `${f.models} ${f.models === 1 ? 'model' : 'models'}` : '';
 const meta = f => amp(f.cat) + (count(f) ? ' · ' + count(f) : '');
 
-export function siteOverlay(data, base, changes, sliders = []) {
+export function siteOverlay(data, base, changes, sliders = [], pages = {}) {
   // data: the site's data with the changes laid over it. base: the same from the files alone.
   const now = new Map(data.calCatalog.families.map(f => [f.id, f])), old = new Map(base.calCatalog.families.map(f => [f.id, f]));
   // added here and taken off again: the address still answers, with the name and nothing else
@@ -228,12 +229,14 @@ export function siteOverlay(data, base, changes, sliders = []) {
   const spaces = html => !rooms.length ? html : html.replace(/(?=<p class="spaces-note">)/, () => `<h2 class="rp-more">More rooms</h2><div class="featured-sectors">${rooms.map(r => `<article id="room-${r.slug}"><img loading="lazy" src="../products/${esc(r.data.img)}" width="${r.data.w}" height="${r.data.h}" alt="${esc(r.data.alt)}"><h2>${esc(r.data.title)}</h2><p>${r.data.spots.length === 1 ? '1 piece' : `${r.data.spots.length} pieces`} you can open in the catalog.</p><a href="../rooms/${r.slug}/index.html">Look around the room</a></article>`).join('')}</div>`);
 
   return {
-    on: touched.size + left.size + rooms.length > 0,
+    on: touched.size + left.size + rooms.length + Object.keys(pages).length > 0,
     // the page to start from for an address that has no file of its own
     borrows(path) { const r = room.get(/^\/rooms\/([a-z0-9-]+)\/(?:index\.html)?$/.exec(path)?.[1]); if (r) return `/manufacturers/${like(r)}/index.html`; const id = /^\/products\/([a-z0-9-]+)\/(?:index\.html)?$/.exec(path)?.[1], f = now.get(id) || left.get(id); return f && !old.has(f.id) ? `/products/${likeOf(f).id}/index.html` : null; },
-    page(path, html) {
+    // draft: an editor's preview, whose own words are already in place
+    page(path, html, {draft} = {}) {
       path = path.replace(/index\.html$/, '');
       let m;
+      const own = pageAt(path); if (own && !draft) html = rewrite(own, html, pages[own.id]);
       if (path === '/spaces/') return spaces(html);
       if ((m = /^\/rooms\/([\w-]+)\/$/.exec(path))) return room.has(m[1]) ? roomPage(html, room.get(m[1])) : html;
       if (path === '/products/') return library(html);

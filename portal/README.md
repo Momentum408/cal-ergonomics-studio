@@ -40,6 +40,7 @@ node portal/test/sales.browser.mjs      # inbox, pipeline, check-ins, order step
 node portal/test/leads.browser.mjs      # the Leads section: sectors, filters, one lead, and who is refused
 node portal/test/website.browser.mjs    # the website editor: upload, review, publish, find it on every catalogue page, take it back
 node portal/test/sliders.browser.mjs    # a slider photo: build it with mouse and keyboard, publish, use it as a visitor, take it off
+node portal/test/pages.browser.mjs      # the page editor: words and a photo on About, preview, publish, back to the original
 node portal/test/colors.browser.mjs     # the website's colors: an admin chooses, every visitor sees it, catalogs stay white
 node portal/test/sign-in-switch.browser.mjs   # the authenticator switch, off and on again; run it on its own
 
@@ -205,7 +206,7 @@ No real commission rate, sales figure or goal is in this repository.
 
 ## The website editor
 
-Migrations 0021 to 0023. Workspace `/portal/website`, for people with a Cal staff role whom an admin made a website editor on the People page. Nobody can do that for themselves, so a company with one admin adds the first editor in the database:
+Migrations 0021 to 0023 and 0031. Workspace `/portal/website`, for people with a Cal staff role whom an admin made a website editor on the People page. Nobody can do that for themselves, so a company with one admin adds the first editor in the database:
 `insert into portal.site_editors (user_id, granted_by) values ('<user>', '<user>');`
 
 1. **The record** (`portal.products`) holds the 85 families from `products/catalog-data.js`. Every change adds a row to `product_versions`, so any version can come back. A new database is filled from those files the first time an editor opens the workspace (migration 0022), or by `scripts/products.mjs`.
@@ -215,6 +216,8 @@ Migrations 0021 to 0023. Workspace `/portal/website`, for people with a Cal staf
 5. **Take back** a whole catalog, or one product to an earlier version. A newer change is never overwritten: it has to be taken back first.
 
 **Slider photos** (migration 0023, `/portal/website/sliders`): a photo of a room, an outline around each piece, and the products each piece stands for, with an optional second photo of the same view. `public/sliders.js` is the builder; `server/room-photo.mjs` draws the result for the website and the preview alike. A published one has its own page at `/rooms/<name>/`, is listed under Spaces, and shows on the page of every maker and product in it. Drafts are private, every published version is kept, and a product that leaves the website leaves the photo too.
+
+**Pages** (migration 0031, `/portal/website/pages`): the words on Home, About, Showroom, Spaces and Manufacturers, and the photos on About and Spaces. `server/site-pages.mjs` finds the pieces in the page itself, so there is no second copy of the page to keep in step: headings, texts, list items and captions that hold nothing but words, bold, slanted words and line breaks. A change is stored against a fingerprint of the words it replaced. If those words are later changed in the file, the change stops applying and the editor says so. The preview is the real page with the draft in it, for editors only. Links, menus, counts, the footer, phone and address, and adding or removing a team member still need the files.
 
 Limits: the site's own files, and so the copy on GitHub Pages, don't change. A PDF is kept beside the draft and typed in by hand (`readPdf` in `catalog-read.mjs` is where an assistant would go; none is connected). The seven rooms on the homepage are still changed by hand; a new product joins a room through a slider photo. Models can be added and changed, and leave only by going back to an earlier version. Files and photos are kept in the database, up to 150 MB each, which is enough for a test and not for the launch.
 
