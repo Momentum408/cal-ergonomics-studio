@@ -185,3 +185,14 @@ html.still-mode .journey { height: auto; }
 .plan-tools span { font-size: .86rem; color: #c7d9db; line-height: 1.45; }
 .plan-tools > *:hover, .plan-tools > *:focus-visible { border-color: #c7d9db; }
 @media (max-width: 700px) { .plan-tools { grid-template-columns: 1fr; } }
+
+/* The logo that closes the office film (built in tech-office-film-v19/film.js). */
+.film-end {
+  position: absolute; inset: 0; z-index: -1; display: grid; place-items: center;
+  background: #0d2022; visibility: hidden; pointer-events: none;
+}
+.screen .film-end { z-index: 0; }
+.film-end svg { width: min(54%, 72rem); height: auto; max-height: 60%; }
+.film-end .end-ink { fill: #e2efee; }
+.film-end .end-accent { fill: #f08a6c; }
+@media (max-width: 900px) and (orientation: portrait) { .film-end svg { width: 86%; } }

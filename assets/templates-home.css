@@ -63,6 +63,9 @@ html[data-template]{
 & .plan-tools > *{color:inherit;background:var(--k-0c1d1f);border-color:var(--k-16363a)}
 & .plan-tools span{color:var(--k-c7d9db)}
 & .plan-tools > *:hover,& .plan-tools > *:focus-visible{border-color:var(--k-c7d9db)}
+& .film-end{background:var(--k-0d2022)}
+& .film-end .end-ink{fill:var(--k-e2efee)}
+& .film-end .end-accent{fill:var(--k-f08a6c)}
 & .sky-journey[data-space-film] .shade{background:linear-gradient(90deg,var(--k-040e109e) 0%,var(--k-040e104c) 30%,transparent 62%),linear-gradient(0deg,var(--k-040e106b),transparent 40%)}
 & .space-beat{border-color:var(--k-0a181a55);background:var(--k-dfe9ead9);color:var(--k-0b1c1e);box-shadow:0 8px 28px var(--k-040e103b)}
 & .space-beat-step{color:var(--k-183a3e)}

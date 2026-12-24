@@ -43,3 +43,7 @@ Artur: "connect the aerial fly in to the tech office more naturally through the 
 
 ## v8 "flow7": desktop lands on the path like phones (2026-12-22)
 Artur: "Use the same angle as mobile devices on desktop". New desktop Kling 4.5 take, 10 s: first `keys/aerial/air96.jpg`, tail `keys/aerial/t1a112.jpg` (t1a frame 112: the path facing the glass doors, past the trunks). Desktop film continues t1a from frame 112. 1237 frames; desktop beats -22 vs v7. HEVC parts office-part-q*.bin. 100 credits. Script and take in project files corporate-review/film-v8/.
+
+## Closing logo (2026-12-24)
+
+Artur: "finish the cal ergo logo after the hero, match the color theme of the website". The video files still end on a white frame, but the pages no longer show it: `officeEndCard` in `tech-office-film-v19/film.js` lays a card in the site's colours over the film from frame 1186 (phone cut 953), just before the white starts at 1210 (977). The card follows the colour templates. If the film is re-cut, update `endCard` in `film.js` and in `phoneFilm` (`skyline-scroll.js`). `assets/cal-logo.svg` is built by `tools/titles/make_logo.py` from Cal's own logo files.

@@ -2,12 +2,13 @@ const officeFilm = {
   base: new URL('.', document.currentScript.src),
   fps: 24,
   duration: 1292 / 24,
+  endCard: 1186,   // frame where the closing logo card starts to fade in, just before the film's own white one
   frames: [
     { time: 0 / 24, start: 0 / 24, key: "entrance", title: "Arrival", alt: "A drone flies in over the timber-and-glass office, past the Cal Ergonomics truck parked out front, slowly down beside a wide oak, through its leaves, along the path and through the glass doors into the sunlit atrium." },
     { time: 590 / 24, start: 419 / 24, key: "chair", title: "Truly task chair", alt: "A woman in a burgundy jacket walks around a teal OM Seating Truly task chair and sits down." },
     { time: 929 / 24, start: 846 / 24, key: "desk", title: "At the workstation", alt: "She rolls the Truly chair up to her desk and works at a monitor beside a potted plant." },
     { time: 1129 / 24, start: 989 / 24, key: "office", title: "The corporate office", alt: "The camera rises over her shoulder and glides through a bright open office with rows of white workstations, teal task chairs, people at work and tall windows onto trees." },
-    { time: 1291 / 24, start: 1229 / 24, key: "logo", title: "Cal Ergonomics", alt: "The office fades to a full white frame with a large Cal Ergonomics logo." }
+    { time: 1291 / 24, start: 1229 / 24, key: "logo", title: "Cal Ergonomics", alt: "The office fades into the site's own background colour with a large Cal Ergonomics logo." }
   ],
   sourceTime(frame) { return frame / this.fps; },
   stillEntranceAlt: 'Aerial view of the timber-and-glass office among oaks, with the Cal Ergonomics truck parked on the driveway.',
@@ -90,6 +91,26 @@ const officeFilm = {
     };
   }
 };
+
+// The closing logo is drawn over the film in the site's colours (corporate/chapter.css), so it follows
+// the colour template and stays sharp. It covers the white logo frames at the end of the video files.
+function officeEndCard(before) {
+  const logo = new URL('../assets/cal-logo.svg?v=1', officeFilm.base).href;
+  const card = document.createElement('div');
+  card.className = 'film-end';
+  card.setAttribute('aria-hidden', 'true');
+  card.innerHTML = `<svg viewBox="20 8 624 126"><use class="end-accent" href="${logo}#sun"/><use class="end-ink" href="${logo}#cal"/><use class="end-accent" href="${logo}#ergonomics"/></svg>`;
+  before.after(card);
+  const mark = card.firstElementChild;
+  const ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  // frame: the film frame on screen. start: the first frame of the fade; null hides the card.
+  return (frame, start) => {
+    const shown = start === null ? 0 : ease((frame - start) / 26);
+    card.style.opacity = shown;
+    card.style.visibility = shown ? 'visible' : 'hidden';
+    mark.style.opacity = start === null ? 0 : ease((frame - start - 22) / 24);
+  };
+}
 
 async function openOfficeStream() {
   const workers = navigator.serviceWorker;
