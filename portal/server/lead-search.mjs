@@ -16,8 +16,9 @@ export async function findLeads(known, {cities = CITIES, now = Date.now(), wait 
     if (a.status === 'fulfilled' && a.value.read) return importLeads(data, a.value.leads, now);
     console.error('Lead search', PLACES[i][0], a.reason?.message || 'answered with no permits'); failed.push(PLACES[i][0]); // an empty list means the source changed, not a quiet month
   });
-  // a company already on another lead brings its contacts along
+  // a company already on another lead brings its contacts along, also under the permit's own spelling of its name
+  const spelled = (l, role) => { const f = (l.team || []).filter(t => t.role === role).map(t => t.firm); return f.length === 1 && new Set((l.contacts || []).filter(c => c.role === role).map(c => c.firm)).size === 1 ? f : []; };
   const fresh = data.leads.filter(l => !before.has(l.id));
-  attach({leads: fresh, contacts: known.flatMap(l => (l.contacts || []).map(({role, ...c}) => ({...c, also: [], area: area(l)})))});
+  attach({leads: fresh, contacts: known.flatMap(l => (l.contacts || []).map(({role, ...c}) => ({...c, also: spelled(l, role), area: area(l)})))});
   return {changed: data.leads.filter(l => before.get(l.id) !== JSON.stringify(l)), failed};
 }

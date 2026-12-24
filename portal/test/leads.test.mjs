@@ -28,6 +28,8 @@ test('a search returns only what is new or changed, brings known contacts along,
   first[0].contacts = [{role: 'Architect', firm: 'Example Studio', name: 'Sam', title: '', phone: '', email: '', url: 'https://studio.test/', confirm: false, checkedOn: '2026-12-20'}];
   const again = await findLeads(first, {now: NOW + 864e5, cities: {sf: city(permit(1), permit(2, {value: 900000}), permit(3)), sj: async () => { throw new Error('down'); }}});
   assert.deepEqual(again.changed.map(l => [l.address, l.foundOn, l.contacts?.[0].name]), [['2 Test Way', '2026-12-23', undefined], ['3 Test Way', '2026-12-24', 'Sam']]); assert.deepEqual(again.failed, ['San José']);
+  const alias = [{...first[0], team: [{role: 'Contractor', firm: 'E X Makers Inc'}], contacts: [{...first[0].contacts[0], role: 'Contractor', firm: 'EXMakers West'}]}];
+  assert.equal((await findLeads(alias, {now: NOW, cities: {sf: city(permit(4, {team: [{role: 'Contractor', firm: 'E X Makers Inc'}]})), sj: city()}})).changed[0].contacts[0].name, 'Sam'); // the permit's spelling
   assert.deepEqual((await findLeads(first, {now: NOW, wait: 20, cities: {sf: () => new Promise(() => {}), sj: async () => ({read: 0, leads: []})}})), {changed: [], failed: ['San Francisco', 'San José']});
 });
 test('only a rep saves a search: it adds and refreshes, refuses bad links, and cannot be repeated at once', async () => {
