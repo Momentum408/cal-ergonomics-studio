@@ -43,7 +43,7 @@ await must(rpc(dee.token, 'save_board', {p_company: dee.company, p_project: null
 
 try {
   const desk = await device(), phone = await device({width: 390, height: 844}), c = `/portal/c/${dee.company}`;
-  await login(desk, dee); assert.deepEqual(await desk.locator('.tabs a').allInnerTexts(), ['Home', 'Projects', 'Spec boards', 'Library', 'Compare', 'CAD and files', 'Samples', 'Loans and service']); await shot(desk, '01-projects');
+  await login(desk, dee); assert.deepEqual(await desk.locator('.tabs a').allInnerTexts(), ['Home', 'Projects', 'Orders', 'Spec boards', 'Library', 'Compare', 'CAD and files', 'Samples', 'Loans and service']); await shot(desk, '01-projects');
   await desk.click('.tabs >> text=Spec boards'); await desk.waitForSelector('.empty'); await shot(desk, '02-boards-empty');
   await desk.fill('[name=name]', 'Bayview, level 2'); await desk.fill('[name=client]', 'Bayview Health'); await desk.selectOption('[name=project]', {label: 'Bayview clinic (4 lines)'}); await desk.click('text=Create board'); await desk.waitForSelector('.room-edit');
   const boardURL = desk.url(); assert.equal(await desk.locator('.room-edit').count(), 2); assert.deepEqual(await desk.locator('.room-head input').evaluateAll(i => i.map(x => x.value)), ['Healthcare · Reception', 'Healthcare · Nurse station']); await noPrice(desk, 'board');
@@ -102,7 +102,7 @@ try {
   await desk.pdf({path: shots + 'presentation.pdf', preferCSSPageSize: true, printBackground: true}); assert.ok(statSync(shots + 'presentation.pdf').size > 20000);
   await desk.click('text=Leave alternates out'); assert.doesNotMatch(await desk.innerText('.sheet'), /TR-UB/); ok('the client presentation is branded, price-free, adds variants across rooms and prints to PDF');
 
-  await login(phone, dee); await everyTool(phone, c, ['Home', 'Projects', 'Spec boards', 'Library', 'Compare', 'CAD and files', 'Samples', 'Loans and service']); ok('all eight designer tools are in view and open by tap and keyboard at 320, 390 and 1280');
+  await login(phone, dee); await everyTool(phone, c, ['Home', 'Projects', 'Orders', 'Spec boards', 'Library', 'Compare', 'CAD and files', 'Samples', 'Loans and service']); ok('all nine designer tools are in view and open by tap and keyboard at 320, 390 and 1280');
   for (const width of [320, 390]) { await phone.setViewportSize({width, height: 844}); for (const [name, path] of [['boards', '/boards'], ['library', '/library'], ['compare', '/compare'], ['files', '/files'], ['file', '/files/om5-active'], ['requests', '/requests'], ['new', '/requests/new'], ['brand', '/brand']]) { await phone.goto(at(c + path)); await fits(phone, name + width); }
   await phone.goto(boardURL); await fits(phone, 'board' + width); await shot(phone, `12-phone-board-${width}`); await phone.goto(boardURL.split('?')[0] + '/present'); await fits(phone, 'present' + width); await shot(phone, `13-phone-presentation-${width}`); } ok('every designer page fits a phone with full-size controls');
 

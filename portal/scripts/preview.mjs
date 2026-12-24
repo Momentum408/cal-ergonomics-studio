@@ -18,6 +18,9 @@ import * as h from '../server/home.mjs';
 import * as w from '../server/service-views.mjs';
 import * as k from '../server/lead-views.mjs';
 import {reach} from '../server/outreach.mjs';
+import * as t from '../server/sales.mjs';
+import * as u from '../server/sales-views.mjs';
+import {ordersPage} from '../server/order-views.mjs';
 import * as x from '../test/fixtures-preview.mjs';
 
 const site = fileURLToPath(new URL('../../', import.meta.url)), out = fileURLToPath(new URL('../.tmp/preview/', import.meta.url)), cat = catalogue(site);
@@ -26,8 +29,10 @@ const {client, studio, dealer, who} = x, C = `/portal/c/${client.id}`, S = `/por
 const byId = new Map(x.schedules.map(p => [p.id, p])), picks = {a: 'spec:' + x.specs[0].id, b: 'spec:' + x.specs[1].id, c: 'product:werksy', d: ''}, project = [x.project], q = `${D}/quotes/${x.quote.id}`;
 const leadFile = process.argv.find(a => a.startsWith('--leads='))?.slice(8), leads = leadFile ? JSON.parse(readFileSync(leadFile, 'utf8')).leads : x.leads, leadNow = leadFile ? Date.now() : x.now;
 const H = x.homes, blank = company => ({company, projects: [], requests: [], next: [], cat}), next = k => [...k === 'client' ? h.serviceNext({base: C, rows: [x.loan, x.claim], seen: new Map(), now: x.now}) : k === 'rep' ? h.serviceNext({base: '/portal/team', rows: [x.loan, x.claim], seen: new Map(), staff: true, me: who.rep.user.id, now: x.now}) : [], ...({client: h.clientNext, designer: h.designNext, dealer: h.dealerNext, rep: h.repNext})[k](H[k])];
-const newStudio = h.designPart({company: studio, asked: [], boards: [], specs: 0}), newDealer = h.dealerPart({company: dealer, quotes: []}), repCounts = [[2, 'Requests without a rep', '/portal/team/requests'], [4, 'Your open requests', '/portal/team/requests'], [1, 'Samples and files open', '/portal/team/samples'], [2, 'Loans and claims open', '/portal/team/service'], [1, 'Dealer quotes waiting', '/portal/team/dealers']];
+const newStudio = h.designPart({company: studio, asked: [], boards: [], specs: 0}), newDealer = h.dealerPart({company: dealer, quotes: []}), repCounts = [[3, 'Waiting for a first reply', '/portal/team/inbox'], [2, 'Without a rep', '/portal/team/inbox'], [4, 'Your open projects', '/portal/team/pipeline'], [2, 'Check-ins due', '/portal/team/checkins'], [1, 'Samples and files open', '/portal/team/samples'], [2, 'Loans and claims open', '/portal/team/service'], [1, 'Dealer quotes waiting', '/portal/team/dealers']];
 const adminParts = {apps: [x.application], companies: names, schedules: [x.waiting, ...x.schedules], dealers: [dealer], accounts: new Map(), now: x.now}, roster = apps => ({ctx: who.admin, people: x.people, apps, companies: names, trade: [studio, dealer]});
+const me = who.rep.user.id, reps = new Map([[me, 'Rae Rep']]), open = r => r.opportunities, items = t.pipeline({requests: x.pipeline.filter(open), deals: x.deals, rules: x.rules, now: x.now}), paid = t.commission({lines: x.orderLines, rates: x.rates, payments: [x.payment], cat, now: x.now});
+const week = day => t.scoreboard({requests: x.pipeline.filter(open), deals: x.deals, log: x.contacts, accounts: x.firms, rules: x.rules, names: reps, week: day, now: x.now});
 // file, heading in the index, the address the real page has, who is looking, what it shows
 const pages = [
   ['login', 'Everyone', '/portal/login', null, {title: 'Sign in', narrow: true, body: v.login({})}],
@@ -71,8 +76,24 @@ const pages = [
   ...leads.slice(0, leadFile ? undefined : 1).map(l => [`lead-${l.id}`, 'CE Team', `/portal/team/leads/${l.id}`, 'rep', {title: k.nameOf(l), body: k.lead({l, cat, now: leadNow, people: leadFile ? [] : x.savedPeople})}]),
   ...leads.slice(0, leadFile ? undefined : 1).flatMap(l => (l.contacts || []).flatMap((_, i) => { const c = reach(l, i), at = `/portal/team/leads/${l.id}`, draft = {l, c, cat, sender: leadFile ? '[your name]' : 'Rae Rep'};
     return [...c.phone ? [[`lead-${l.id}-call-${i}`, 'CE Team', `${at}/call?c=${i}`, 'rep', {title: 'Phone call', body: k.phone(draft)}]] : [], [`lead-${l.id}-email-${i}`, 'CE Team', `${at}/email?c=${i}`, 'rep', {title: 'Email draft', body: k.write(draft)}], ...c.name ? [[`lead-${l.id}-linkedin-${i}`, 'CE Team', `${at}/linkedin?c=${i}`, 'rep', {title: 'LinkedIn message', body: k.linkedIn(draft)}]] : []]; })),
-  ['team-request', 'CE Team', `/portal/team/r/${x.request.id}`, 'rep', {title: 'Request 1042', body: v.staffRequest({ctx: who.rep, r: x.request, cat, base: '/portal/team', colleagues: [{user_id: 'x', full_name: 'Sam Rep'}]})}],
-  ['team-order', 'CE Team', `/portal/team/r/${x.request.id}/approved`, 'rep', {title: 'Request 1042', body: v.staffRequest({ctx: who.rep, r: x.approved, cat, base: '/portal/team'})}],
+  ['team-request', 'CE Team', `/portal/team/r/${x.request.id}`, 'rep', {title: 'Request 1042', body: v.staffRequest({rules: x.rules, ctx: who.rep, r: x.request, cat, base: '/portal/team', colleagues: [{user_id: 'x', full_name: 'Sam Rep'}]})}],
+  ['team-order', 'CE Team', `/portal/team/r/${x.request.id}/approved`, 'rep', {title: 'Request 1042', body: v.staffRequest({rules: x.rules, ctx: who.rep, r: x.approved, cat, base: '/portal/team'})}],
+  ['team-inbox', 'CE Team', '/portal/team/inbox', 'rep', {title: 'Inbox', body: u.inboxPage({me, rules: x.rules, rows: t.inbox({requests: x.pipeline.filter(open), deals: x.deals, design: [], service: [x.claim], rules: x.rules, now: x.now})})}],
+  ['team-log', 'CE Team', '/portal/team/inbox/new', 'rep', {title: 'Log a call or email', narrow: true, body: u.logPage({})}],
+  ['team-pipeline', 'CE Team', '/portal/team/pipeline', 'rep', {title: 'Pipeline', body: u.pipelinePage({items, rules: x.rules, show: 'all', f: t.forecast(items.filter(i => i.owner), x.now)})}],
+  ['team-project-new', 'CE Team', '/portal/team/pipeline/new', 'rep', {title: 'Add a project', narrow: true, body: u.newDeal({accounts: x.firms})}],
+  ...x.deals.map((d, i) => [`team-project-${i + 1}`, 'CE Team', `/portal/team/pipeline/${d.id}`, 'rep', {title: `Project ${d.number}`, body: u.dealPage({d, item: items.find(i => i.id === d.id), log: x.contacts.filter(c => c.deal_id === d.id), accounts: x.firms, account: x.firms.find(a => a.id === d.account_id), colleagues: [], mine: d.owner_id === me, rules: x.rules, base: '/portal/team'})}]),
+  ['team-checkins', 'CE Team', '/portal/team/checkins', 'rep', {title: 'Check-ins', body: u.checkinsPage({rows: x.firms, me, week: 1, last: new Map([[x.firms[0].id, x.contacts[1].created_at]]), now: x.now})}],
+  ['team-firm-new', 'CE Team', '/portal/team/checkins/new', 'rep', {title: 'Add a firm', narrow: true, body: u.newAccount({rules: x.rules})}],
+  ...x.firms.map((a, i) => [`team-firm-${i + 1}`, 'CE Team', `/portal/team/checkins/${a.id}`, 'rep', {title: a.name, body: u.accountPage({a, log: x.contacts.filter(c => c.account_id === a.id), items: items.filter(i => i.account === a.id), mine: true, rules: x.rules, colleagues: [], now: x.now})}]),
+  ['client-orders', 'Client', C + '/orders', 'client', {title: 'Orders', body: ordersPage({company: client, rows: [x.shipped], reps: new Map([[x.request.id, 'Rae Rep']]), cat})}],
+  ['designer-orders', 'Architect or designer', S + '/orders', 'designer', {title: 'Orders', body: ordersPage({company: studio, rows: [], reps: new Map(), cat})}],
+  ['dealer-orders', 'Dealer', D + '/orders', 'dealer', {title: 'Orders', body: ordersPage({company: dealer, rows: [], reps: new Map(), cat})}],
+  ['executive-week', 'Executive', '/portal/executive/week', 'executive', {title: 'This week', body: u.weekPage({now: week('2026-12-21'), before: week('2026-12-14'), rules: x.rules, names: reps, day: h.today(x.now)})}],
+  ['executive-forecast', 'Executive', '/portal/executive/forecast', 'executive', {title: 'Forecast', body: u.forecastPage({items, f: t.forecast(items, x.now), rules: x.rules, names: reps})}],
+  ['executive-commission', 'Executive', '/portal/executive/commission', 'executive', {title: 'Commission', body: u.commissionPage({c: paid})}],
+  ['admin-commission', 'Admin', '/portal/admin/commission', 'admin', {title: 'Commission', body: u.commissionPage({c: paid, rates: x.rates, makers: ['MergeWorks', 'OM Seating'], admin: true})}],
+  ['admin-rules', 'Admin', '/portal/admin/rules', 'admin', {title: 'Sales rules', narrow: true, body: u.rulesPage({r: x.rules})}],
   ['team-service', 'CE Team', '/portal/team/service', 'rep', {title: 'Loans and service', body: w.queue({rows: [x.loan, x.claim, x.settled], mine: r => r.service_work.assigned_to, cat})}],
   ['team-loan', 'CE Team', `/portal/team/service/${x.loan.id}`, 'rep', {title: 'Demo loan 9001', body: w.one({s: x.loan, cat, staff: true, mine: true, act: '#', back: '/portal/team/service'})}],
   ['team-samples', 'CE Team', '/portal/team/samples', 'rep', {title: 'Samples and files', body: d.staffQueue({rows: [x.sample], mine: () => true})}],

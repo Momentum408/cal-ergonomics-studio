@@ -134,3 +134,11 @@ details.card>form,details.card>.form{margin-top:.6rem}
 
 .firm+.firm{border-top:1px solid var(--line);margin-top:1.2rem;padding-top:1.2rem}.people{display:grid;gap:1.1rem;margin-top:.7rem}.people li{display:flex;flex-wrap:wrap;gap:.7rem 1.4rem;justify-content:space-between;align-items:center}.people li>div:first-child{flex:1 1 14rem;min-width:0}.reach{display:flex;flex-wrap:wrap;gap:0 1.2rem;overflow-wrap:anywhere}.reach-acts{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.titles{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.6rem}
 .script{display:grid;gap:1.1rem}.script dt{font-weight:600}.script dd{margin:0;font-size:1.1rem;line-height:1.5;max-width:44rem}
+/* sales tools */
+.thread .quiet{background:none;border:1px solid var(--line)}.stats.four:has(li:nth-child(6)){grid-template-columns:repeat(4,1fr)}.stats.four:has(li:nth-child(7):last-child) li:last-child{grid-column:span 2}
+.stats b,.big{overflow-wrap:anywhere}td details summary{cursor:pointer;padding:.35rem 0}
+@media (max-width:1100px){.stats.four:has(li:nth-child(6)){grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.stats.four b{font-size:1.9rem}}
+.cols:has(small){align-items:start}.jump [aria-current]{background:var(--ink);color:var(--paper);border-color:var(--ink)}section>h2+.scroll{margin-top:.8rem}
+.card>.head h3 a{display:inline-block;padding:.45rem 0}
+.tabs ul{flex-wrap:wrap}

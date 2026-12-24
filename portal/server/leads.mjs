@@ -11,6 +11,7 @@ export function leadRoutes({api, cat, needStaff, one, go, UUID}) {
   const leadOf = async (ctx, id) => { needStaff(ctx, 'rep'); return one(await api.get(ctx.token, `leads?id=eq.${id}&select=lead`)).lead; };
   // a draft for one contact on one lead; ?c= is its place in the lead's own list
   const draft = async ({ctx, m, url}) => { const l = await leadOf(ctx, m[1]), n = url.searchParams.get('c') || '0', c = /^\d{1,3}$/.test(n) ? reach(l, +n) : null; return {l, c: one(c ? [c] : []), cat, sender: ctx.user.named ? ctx.user.name : '[your name]'}; };
+  const dealOf = async (ctx, id) => { needStaff(ctx, 'rep'); return api.get(ctx.token, `deals?lead_id=eq.${id}&stage=not.in.(lost,moved)&select=id,number`); };
   const latest = async ctx => (await api.get(ctx.token, 'lead_searches?select=ran_at,added,updated,failed&order=ran_at.desc&limit=1'))[0];
   const saved = async (ctx, id) => { needStaff(ctx, 'rep'); return api.get(ctx.token, `lead_people?lead_id=eq.${id}&select=id,name,title,firm,url&order=added_at`); };
   return [
@@ -21,7 +22,7 @@ export function leadRoutes({api, cat, needStaff, one, go, UUID}) {
       running ||= (async () => { const {changed, failed} = await findLeads(await leadRows(api, ctx)); await api.rpc(ctx.token, 'save_found_leads', {p_leads: changed, p_failed: failed}); })().finally(() => { running = null; });
       await running; return go('/portal/team/leads');
     }],
-    [`GET /portal/team/leads/(${UUID})`, async ({ctx, m}) => { const [lead, people] = await Promise.all([leadOf(ctx, m[1]), saved(ctx, m[1])]); return {title: v.nameOf(lead), body: v.lead({l: lead, cat, people})}; }],
+    [`GET /portal/team/leads/(${UUID})`, async ({ctx, m}) => { const [lead, people, [deal]] = await Promise.all([leadOf(ctx, m[1]), saved(ctx, m[1]), dealOf(ctx, m[1])]); return {title: v.nameOf(lead), body: v.lead({l: lead, cat, people, deal})}; }],
     [`GET /portal/team/leads/(${UUID})/call`, async r => { const d = await draft(r); one(d.c.phone ? [1] : []); return {title: 'Phone call', body: v.phone(d)}; }],
     [`GET /portal/team/leads/(${UUID})/email`, async r => ({title: 'Email draft', scripts: ['leads.js'], body: v.write(await draft(r))})],
     // ?p= is a person a rep saved, ?c= a published contact

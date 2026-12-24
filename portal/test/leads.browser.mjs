@@ -26,7 +26,8 @@ try {
   assert.equal(await desk.locator('button:text-is("Find new leads")').count(), 1); await desk.selectOption('[name=city]', 'Oakland'); assert.equal(await desk.locator('.leads tbody tr:visible').count(), 1);
   await desk.fill('[name=q]', 'nothing like this'); await desk.waitForSelector('[data-none]:visible'); await desk.fill('[name=q]', run);
   await desk.click('.leads tbody tr:visible a'); await desk.waitForSelector('h2:text-is("Who is on it")'); assert.equal(await desk.locator('.pitch li').count(), 3);
-  const one = `/portal/team/leads/${mine[0].id}`; await desk.goto(at(one)); await desk.click('#contacts li:nth-child(2) >> text=Email'); await desk.waitForSelector('h1:text-is("Sam Example")');
+  const one = `/portal/team/leads/${mine[0].id}`; await desk.goto(at(one)); await desk.click('text=Add to pipeline'); assert.match(await desk.inputValue('[name=name]'), new RegExp(run)); await desk.fill('[name=next_step]', 'Call the architect'); await desk.fill('[name=next_on]', '2099-01-05'); await desk.click('text=Add to the pipeline'); await desk.waitForURL(u => !u.pathname.endsWith('/new'));
+  await desk.goto(at(one)); await desk.waitForSelector('text=In the pipeline: project'); await desk.click('#contacts li:nth-child(2) >> text=Email'); await desk.waitForSelector('h1:text-is("Sam Example")');
   await desk.fill('[data-to]', 'sam@studio.test'); await desk.fill('[data-subject]', 'Chairs & desks'); const link = k => desk.getAttribute(`[data-open=${k}]`, 'href');
   assert.match(await link('mail'), /^mailto:sam@studio\.test\?subject=Chairs%20%26%20desks&body=Hello%20Sam/); assert.equal(new URL(await link('gmail')).searchParams.get('su'), 'Chairs & desks'); assert.equal(new URL(await link('outlook')).searchParams.get('to'), 'sam@studio.test');
   await desk.goto(at(one)); await desk.click('#contacts >> text=Phone'); assert.equal(await desk.getAttribute('a[href^="tel:"]', 'href'), 'tel:+14155550101');
@@ -39,4 +40,4 @@ try {
   for (const page of [boss, guest]) for (const to of ['', '/' + mine[0].id, `/${mine[0].id}/call`, `/${mine[0].id}/email`, `/${mine[0].id}/linkedin?c=1`]) assert.ok([403, 404].includes((await page.goto(at('/portal/team/leads' + to))).status()));
   assert.equal((await desk.goto(at('/portal/team/leads/' + randomUUID()))).status(), 404);
   assert.deepEqual(problems, []); console.log('✓ a rep finds, narrows and opens leads at every width; an executive and a client are refused');
-} finally { sql(`delete from portal.leads where id in (${ids})`); await browser.close(); }
+} finally { sql(`delete from portal.deals where lead_id in (${ids}); delete from portal.leads where id in (${ids})`); await browser.close(); }

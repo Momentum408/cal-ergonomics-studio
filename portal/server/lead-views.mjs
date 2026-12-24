@@ -90,9 +90,10 @@ export function linkedIn({l, c, cat, sender}) {
 ${box('note', 'Note with your invitation', `If you are not connected yet. Up to ${NOTE_MAX} characters, which is LinkedIn’s limit for a free account.`, m.note, 4, NOTE_MAX)}${box('message', 'Message once you are connected', 'Change what you like before you send it.', m.message, 14)}`;
 }
 
-export function lead({l, cat, people = [], now = Date.now()}) {
+export function lead({l, cat, people = [], deal, now = Date.now()}) {
   const s = score(l, now), facts = [['Address', [l.address, l.city].filter(Boolean).join(', ')], ['Area', l.area], ['Type', SECTOR[l.sector]], ['Size', l.sqft && `${l.sqft.toLocaleString('en-US')} sq ft`], ['Cost of work', l.value && cost(l.value)], ['Status', l.status], [l.record ? 'Permit date' : 'Reported', date(l.signalDate)], ['Found', date(l.foundOn)]].filter(([, x]) => x);
   return html`${staffTabs('/leads')}<p class="back"><a href="${BASE}">← Leads</a></p><div class="head"><div><p class="eyebrow">${{project: 'Project', designer: 'Designer', dealer: 'Dealer'}[l.kind]}</p><h1>${nameOf(l)}</h1></div>${band(s)}</div>
+${l.kind === 'project' ? html`<p>${deal ? html`<a class="btn quiet" href="/portal/team/pipeline/${deal.id}">In the pipeline: project ${deal.number}</a>` : html`<a class="btn go" href="/portal/team/pipeline/new?lead=${l.id}">Add to pipeline</a>`}</p>` : ''}
 <div class="split"><div><section class="card"><h2>What is happening</h2><p>${l.what}</p>${l.caution ? html`<p class="line-note"><b>Check first:</b> ${l.caution}</p>` : ''}<dl class="facts">${facts.map(([k, x]) => html`<div><dt>${k}</dt><dd>${x}</dd></div>`)}</dl></section>
 ${l.kind === 'project' ? html`<section class="card"><h2>Who is on it</h2>${l.team?.length ? html`<dl class="facts">${l.team.map(t => html`<div><dt>${t.role}</dt><dd>${t.firm}</dd></div>`)}</dl>` : html`<p class="muted">No company is named yet.</p>`}</section>` : ''}
 ${contacts(l)}
