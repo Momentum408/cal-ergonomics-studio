@@ -71,3 +71,19 @@ test('only a rep keeps and reads a people search, five people at most, with Link
     assert.equal((await rest(rep.token, `people_searches?key=eq.${key}`, {method: 'DELETE'})).status, 403);
   } finally { sql(`delete from portal.people_searches where key = '${key}'`); }
 });
+
+test('the weekly lookup runs once a week, one at a time, and stops at its caps', async () => {
+  const run = randomBytes(4).toString('hex'), person = who => createPerson({email: `${who}.${run}@lookup.test`, password: randomBytes(12).toString('hex'), name: who});
+  const [client, late] = await Promise.all(['client', 'rep'].map(person)), rep = await enrolMfa(late), dana = {name: 'Dana Example', url: ''}; sql(`insert into portal.staff_roles (user_id, role) values ('${rep.id}', 'rep')`);
+  const clear = `delete from portal_private.firm_lookups; delete from portal.people_credits; delete from portal.people_searches where firm = 'Lookup ${run}'; update portal_private.lookup_settings set monthly_cap = 80, weekly_cap = 20`;
+  const start = async () => must(rpc(rep.token, 'start_firm_lookup')), again = () => sql(`delete from portal_private.firm_lookups`), use = n => sql(`insert into portal.people_credits (firm, credits, automatic) values ('x', ${n}, true)`), args = {p_key: randomBytes(32).toString('hex'), p_firm: `Lookup ${run}`, p_people: [dana, dana], p_left: 9};
+  try {
+    sql(clear); for (const [fn, a] of [['start_firm_lookup'], ['finish_firm_lookup'], ['lookup_usage'], ['save_firm_people', args]]) for (const p of [client, null]) assert.ok((await rpc(p?.token, fn, a)).status >= 400, fn);
+    assert.deepEqual((await Promise.all([start(), start()])).sort(), [0, 20]); assert.equal((await must(rpc(rep.token, 'lookup_usage'))).running, true);
+    sql(`update portal_private.firm_lookups set started_at = now() - interval '11 minutes'`); assert.equal(await start(), 20); // picked up again after stopping half way
+    await rpc(rep.token, 'finish_firm_lookup'); sql(`update portal_private.firm_lookups set started_at = now() - interval '1 day'`); assert.equal(await start(), 0);
+    await rpc(rep.token, 'save_firm_people', args); await rpc(rep.token, 'save_people_search', args); const {automatic, by_hand, cap} = await must(rpc(rep.token, 'lookup_usage')); assert.deepEqual([automatic, by_hand, cap], [2, 2, 80]);
+    again(); assert.equal(await start(), 18); again(); sql(`update portal_private.lookup_settings set monthly_cap = 5`); assert.equal(await start(), 3); again(); use(3); assert.equal(await start(), 0);
+    assert.deepEqual(await must(rest(client.token, 'people_credits?select=id')), []); assert.equal((await rest(rep.token, 'people_credits?firm=eq.x', {method: 'DELETE'})).status, 403);
+  } finally { sql(clear); }
+});

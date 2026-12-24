@@ -2,6 +2,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {MAX_PEOPLE, mayRepeat, namesFor, peopleFinder, person, queries, searchKey} from '../server/people.mjs';
+import {firmLookup} from '../server/firm-lookup.mjs';
 import {findPeople, lead} from '../server/lead-views.mjs';
 import {searches} from '../server/linkedin.mjs';
 import {validateHosted} from '../server/config.mjs';
@@ -65,4 +66,18 @@ test('results are escaped, link to the profile, and can be saved once', () => {
 test('the key is optional, and an unusable one leaves the feature off', () => {
   const env = {CAL_PORTAL_ORIGIN: 'https://portal.example', CAL_SUPABASE_REF: 'a'.repeat(20), CAL_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_' + 'x'.repeat(30), CAL_COOKIE_KEY: 'c'.repeat(40), CAL_INSTANCE_ID: 'd'.repeat(40), PORT: '1'};
   for (const [given, kept] of [[undefined, ''], [` ${KEY}\n`, KEY], ['two words of a key here', ''], ['short', '']]) assert.equal(validateHosted({...env, CAL_PDL_KEY: given}).peopleKey, kept);
+});
+test('the weekly lookup takes the busiest firms nobody looked up, inside its allowance, and never fails a page', async t => {
+  t.mock.method(console, 'error', () => {});
+  const on = (n, firm) => ({...l, id: `11111111-1111-4111-8111-${String(n).padStart(12, '0')}`, signalDate: '2026-12-15', team: [{role: 'Architect', firm}]}), rows = [on(1, 'Quiet Studio'), on(2, 'Busy Studio'), on(3, 'Busy Studio'), on(4, 'Known Studio'), on(5, 'Known Studio'), on(6, 'Known Studio')];
+  const known = searchKey(searches(rows[3])[0]), ctx = {token: 't', staff: ['rep']}, make = (allowance, find) => { const calls = [], asked = []; let clock = Date.parse('2026-12-23');
+    const api = {rpc: async (_, fn, b) => { calls.push([fn, b?.p_firm]); return fn === 'start_firm_lookup' ? allowance : null; }, get: async () => [{key: known, people: []}]};
+    return {calls, asked, tick: ms => { clock += ms; }, go: firmLookup({api, rowsOf: async () => rows, pause: 0, now: () => clock, finder: {on: true, find: async (g, size) => { asked.push([g.firm, size]); return find(g, size); }}})}; };
+  const some = (g, size) => ({left: 50, people: Array(size).fill(person(row))});
+  const a = make(7, some); assert.equal(await a.go(ctx), 2); assert.deepEqual(a.asked, [['Busy Studio', 5], ['Quiet Studio', 2]]); assert.deepEqual(a.calls.map(c => c[0]), ['start_firm_lookup', 'save_firm_people', 'save_firm_people', 'finish_firm_lookup']);
+  assert.equal(a.go(ctx), null); a.tick(11 * 60000); assert.ok(a.go(ctx)); // asked at most every ten minutes
+  const b = make(5, some); await b.go(ctx); assert.deepEqual(b.asked, [['Busy Studio', 5]]);
+  const none = make(0, some); await none.go(ctx); assert.deepEqual(none.asked, []);
+  const down = make(20, () => { throw new Error('down'); }); assert.equal(await down.go(ctx), null); assert.ok(!down.calls.some(c => c[0] === 'finish_firm_lookup'));
+  const other = make(20, some); assert.equal(other.go({token: 't', staff: ['executive']}), null); assert.deepEqual(other.calls, []);
 });

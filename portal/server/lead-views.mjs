@@ -50,7 +50,7 @@ ${others.length ? html`<h2>Designers and dealers to know</h2><ul class="cards">$
 }
 
 // design firms, the busiest first: their projects, how to reach them and who works there
-export function firmList({rows, looked, find, now = Date.now()}) {
+export function firmList({rows, looked, find, usage, now = Date.now()}) {
   const all = designFirms(rows, {looked, now}), projects = rows.filter(l => l.kind === 'project'), named = projects.filter(l => firms(l, 'Architect').length), max = 6;
   const project = l => html`<li><a href="${BASE}/${l.id}">${nameOf(l)}</a> <span class="muted">${[where(l), SECTOR[l.sector], ...size(l), date(l.signalDate)].filter(Boolean).join(' · ')}</span></li>`;
   const card = (f, i) => html`<details class="card firm-card"><summary><h2>${f.projects.length ? `${i + 1}. ` : ''}${f.name}</h2><span class="muted">${[f.projects.length ? plural(f.projects.length, 'active project') : 'No project on the list yet', f.value && `${cost(f.value)} of work`, f.projects.length && `latest ${date(f.projects[0].signalDate)}`].filter(Boolean).join(' · ')}</span></summary>
@@ -59,7 +59,7 @@ ${f.contacts.length ? html`<ul class="people">${f.contacts.map(c => html`<li><di
 ${f.find && find !== undefined ? findButton({id: f.find.lead}, f.find.n, find, f.find.had) : ''}
 ${f.projects.length ? html`<h3>Projects</h3><ul class="plain brief">${f.projects.slice(0, max).map(project)}</ul>${f.projects.length > max ? html`<details class="more"><summary>${f.projects.length - max} more</summary><ul class="plain brief">${f.projects.slice(max).map(project)}</ul></details>` : ''}` : ''}</details>`;
   return html`${staffTabs('/leads')}<p class="back"><a href="${BASE}">← Leads</a></p><h1>Design firms</h1><p class="lede">The architects and designers named on your leads, busiest first. Open one for its projects and who to contact.</p>
-${all.length ? html`<p class="muted">${named.length} of ${projects.length} projects name their design firm. San José’s permits do not, so firms that work mostly there are undercounted. A project counts for a year after its permit or news.</p><div class="firm-list">${all.map(card)}</div>` : empty('No design firms yet', 'They appear here when a lead names its architect or designer.')}`;
+${all.length ? html`<p class="muted">${named.length} of ${projects.length} projects name their design firm. San José’s permits do not, so firms that work mostly there are undercounted. A project counts for a year after its permit or news.</p>${usage ? html`<section class="card"><h2>Weekly people lookup</h2><p>Each week the dashboard finds people at the busiest firms nobody has looked up yet, up to 5 a firm. Check and save the right ones yourself.</p><p class="muted">${usage.running ? 'Looking now. Open this page again in a few minutes. ' : ''}${usage.automatic} of ${usage.cap} automatic credits used this month, and ${usage.by_hand} by hand.</p></section>` : ''}<div class="firm-list">${all.map(card)}</div>` : empty('No design firms yet', 'They appear here when a lead names its architect or designer.')}`;
 }
 
 // one block per company, its office first, then its people

@@ -52,14 +52,14 @@ export function peopleFinder(key) {
     const left = res.headers.get('x-totallimit-remaining');
     return {rows: res.status === 200 && Array.isArray(data?.data) ? data.data : [], left: /^\d+$/.test(left || '') ? +left : null};
   };
-  const search = async g => {
+  const search = async (g, size) => {
     let rows = [], left = null;
-    for (const q of queries(g.firm, g.titles.map(t => t.title))) { const r = await send({query: q, size: MAX_PEOPLE, data_include: FIELDS}); left = r.left ?? left; if ((rows = r.rows).length) break; }
-    return {left, people: rows.slice(0, MAX_PEOPLE).map(person).filter(p => p.name).map(p => p.firm.length < 5 && plain(p.firm) === plain(known(g.firm)) ? {...p, firm: known(g.firm)} : p)};
+    for (const q of queries(g.firm, g.titles.map(t => t.title))) { const r = await send({query: q, size, data_include: FIELDS}); left = r.left ?? left; if ((rows = r.rows).length) break; }
+    return {left, people: rows.slice(0, size).map(person).filter(p => p.name).map(p => p.firm.length < 5 && plain(p.firm) === plain(known(g.firm)) ? {...p, firm: known(g.firm)} : p)};
   };
-  return {on: !!key, async find(g) {
+  return {on: !!key, async find(g, size = MAX_PEOPLE) {
     if (!key) throw new HttpError(422, 'Find people is not switched on yet.');
-    const k = searchKey(g); if (!asking.has(k)) asking.set(k, search(g).finally(() => asking.delete(k)));
+    const k = searchKey(g); if (!asking.has(k)) asking.set(k, search(g, size).finally(() => asking.delete(k)));
     return asking.get(k);
   }};
 }
