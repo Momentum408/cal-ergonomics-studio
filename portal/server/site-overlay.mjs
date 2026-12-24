@@ -3,6 +3,7 @@
 // One change reaches every catalogue: the product library, the maker's page, both kinds of scroll catalog, the lists of
 // catalogs, the product's own page, the project board and the dashboard.
 import {esc} from './html.mjs';
+import {ROOMS, roomPhoto} from './room-photo.mjs';
 
 // Runs here and, sent as text after catalog-data.js, in the visitor's browser. It can use nothing from outside itself.
 export function layOver(w, changes) {
@@ -41,7 +42,7 @@ const img = (f, cls, root, more = ' loading="lazy" decoding="async"') => `<img c
 const count = f => f.models ? `${f.models} ${f.models === 1 ? 'model' : 'models'}` : '';
 const meta = f => amp(f.cat) + (count(f) ? ' · ' + count(f) : '');
 
-export function siteOverlay(data, base, changes) {
+export function siteOverlay(data, base, changes, sliders = []) {
   // data: the site's data with the changes laid over it. base: the same from the files alone.
   const now = new Map(data.calCatalog.families.map(f => [f.id, f])), old = new Map(base.calCatalog.families.map(f => [f.id, f]));
   // added here and taken off again: the address still answers, with the name and nothing else
@@ -204,24 +205,49 @@ export function siteOverlay(data, base, changes) {
   // Old links and boards keep working: the page stays, says so, and offers no way to add it to a project.
   const gone = html => html.replace(/<button\b[^>]*data-(?:add|compare)="[^"]*"[^>]*>[\s\S]*?<\/button>/g, '').replace(/<a class="btn" href="#builder">[\s\S]*?<\/a>/, '').replace(/(<h1 id="pp-title">[\s\S]*?<\/h1>)/, a => `${a}<p class="lede"><strong>No longer in Cal’s catalogue.</strong> Your Cal rep can suggest what replaces it.</p>`);
 
+  // ---------- interactive photos ----------
+  // Each has its own page, shows on the page of every maker and product in it, and is listed under Spaces.
+  const rooms = sliders.map(r => ({...r, has: new Set(r.data.spots.flatMap(s => s.products).filter(id => now.has(id)))})).filter(r => r.has.size), room = new Map(rooms.map(r => [r.slug, r]));
+  const drawn = (r, root) => roomPhoto(r.data, {key: r.slug, find: id => now.get(id), photo: i => `${root}products/${i}`, image: i => `${root}products/${i}`, link: f => `${root}products/${f.id}/index.html`});
+  const roomHead = html => html.replace('</head>', () => '<link rel="stylesheet" href="/portal/assets/room-photo.css"></head>').replace(/<\/body>(?![\s\S]*<\/body>)/i, () => '<script type="module" src="/portal/assets/room-photo.js"></script></body>');
+  function withRooms(html, mine, before) {
+    const list = rooms.map(r => [r, [...r.has].filter(id => mine(now.get(id))).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]).map(([r]) => r); if (!list.length) return html;
+    const more = list.slice(1), block = `<section class="related rp-block" aria-labelledby="rp-title"><h2 id="rp-title">${esc(list[0].data.title)}</h2>${drawn(list[0], '../../')}${more.length ? `<p class="rp-more">More rooms: ${more.map(r => `<a href="../../rooms/${r.slug}/index.html">${esc(r.data.title)}</a>`).join(', ')}</p>` : ''}</section>`;
+    return roomHead(html.replace(before, m => block + m));
+  }
+  const like = r => now.get([...r.has][0]).makerSlug;
+  function roomPage(html, r) {
+    const d = r.data, title = esc(d.title), top = html.slice(0, html.indexOf('<main')), end = html.slice(html.indexOf('</main>') + 7);
+    const main = `<main id="main" class="lib"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../spaces/index.html">Spaces</a></li><li aria-current="page">${title}</li></ol><a class="crumb-back" href="../../spaces/index.html">← Spaces</a></nav>
+    <section class="lib-head" aria-labelledby="room-title"><div class="mk-id"><h1 id="room-title">${title}</h1>${ROOMS[d.room] && d.room !== 'other' ? `<p class="mk-sub">${esc(ROOMS[d.room])}</p>` : ''}<p class="lib-meta">Slide to see each piece, then open it in the catalog.</p></div></section>
+    <section class="rp-block" aria-label="${title}">${drawn(r, '../../')}</section></main>`;
+    const headPart = top.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${title} · Cal Ergonomics</title>`).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g, '').replace(/(property="og:title" content=")[^"]*/, (_, a) => `${a}${title} · Cal Ergonomics`)
+      .replace(/((?:name|property)="(?:og:)?description" content=")[^"]*/g, (_, a) => a + esc(d.alt)).replace(/((?:rel="canonical" href|property="og:url" content)="[^"]*?)\/manufacturers\/[\w-]+\//g, (_, a) => `${a}/rooms/${r.slug}/`).replace(' aria-current="true"', '');
+    return roomHead(headPart + main + end.replace(/<script>\s*\(\(\) => \{\s*const pills[\s\S]*?<\/script>/, ''));
+  }
+  const spaces = html => !rooms.length ? html : html.replace(/(?=<p class="spaces-note">)/, () => `<h2 class="rp-more">More rooms</h2><div class="featured-sectors">${rooms.map(r => `<article id="room-${r.slug}"><img loading="lazy" src="../products/${esc(r.data.img)}" width="${r.data.w}" height="${r.data.h}" alt="${esc(r.data.alt)}"><h2>${esc(r.data.title)}</h2><p>${r.data.spots.length === 1 ? '1 piece' : `${r.data.spots.length} pieces`} you can open in the catalog.</p><a href="../rooms/${r.slug}/index.html">Look around the room</a></article>`).join('')}</div>`);
+
   return {
-    on: touched.size + left.size > 0,
+    on: touched.size + left.size + rooms.length > 0,
     // the page to start from for an address that has no file of its own
-    borrows(path) { const id = /^\/products\/([a-z0-9-]+)\/(?:index\.html)?$/.exec(path)?.[1], f = now.get(id) || left.get(id); return f && !old.has(f.id) ? `/products/${likeOf(f).id}/index.html` : null; },
+    borrows(path) { const r = room.get(/^\/rooms\/([a-z0-9-]+)\/(?:index\.html)?$/.exec(path)?.[1]); if (r) return `/manufacturers/${like(r)}/index.html`; const id = /^\/products\/([a-z0-9-]+)\/(?:index\.html)?$/.exec(path)?.[1], f = now.get(id) || left.get(id); return f && !old.has(f.id) ? `/products/${likeOf(f).id}/index.html` : null; },
     page(path, html) {
       path = path.replace(/index\.html$/, '');
       let m;
+      if (path === '/spaces/') return spaces(html);
+      if ((m = /^\/rooms\/([\w-]+)\/$/.exec(path))) return room.has(m[1]) ? roomPage(html, room.get(m[1])) : html;
       if (path === '/products/') return library(html);
       if (path === '/manufacturers/') return makers(html);
       if (path === '/products/sections/') return catalogs(html);
-      if ((m = /^\/manufacturers\/([\w-]+)\/$/.exec(path))) return maker(html, m[1]);
+      if ((m = /^\/manufacturers\/([\w-]+)\/$/.exec(path))) return withRooms(maker(html, m[1]), f => f.makerSlug === m[1], /<\/main>/);
       if ((m = /^\/products\/sections\/([\w-]+)\/$/.exec(path))) return menus(scroll(html, m[1]));
       if ((m = /^\/products\/([\w-]+)\/$/.exec(path))) {
         const f = now.get(m[1]), off = left.get(m[1]);
         if (off) return gone(newProduct(html, off, likeOf(off)));
-        if (f && !old.has(f.id)) return newProduct(html, f, likeOf(f));
+        const seen = page => withRooms(page, x => x.id === m[1], /<section class="related" aria-labelledby="rel-title"|<\/main>/);
+        if (f && !old.has(f.id)) return seen(newProduct(html, f, likeOf(f)));
         html = cards(html, '../');
-        return !touched.has(m[1]) ? html : f ? product(html, f) : gone(html);
+        return !touched.has(m[1]) ? seen(html) : f ? seen(product(html, f)) : gone(html);
       }
       return html;
     },

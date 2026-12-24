@@ -12,7 +12,7 @@ async function send(path, body) {
 const base64 = blob => new Promise((yes, no) => { const r = new FileReader(); r.onload = () => yes(String(r.result).split(',')[1] || ''); r.onerror = () => no(new Error('That file could not be read.')); r.readAsDataURL(blob); });
 const open = src => new Promise((yes, no) => { const i = new Image(); i.onload = () => yes(i); i.onerror = () => no(new Error('is not a photo this browser can open')); i.src = src; });
 
-async function photo(file) {
+export async function photo(file) {
   const image = await open(`data:${file.type || 'image/jpeg'};base64,${await base64(file)}`), scale = Math.min(1, LONG / Math.max(image.naturalWidth, image.naturalHeight));
   const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(image.naturalWidth * scale)); c.height = Math.max(1, Math.round(image.naturalHeight * scale));
   const g = c.getContext('2d', {willReadFrequently: true}); g.drawImage(image, 0, 0, c.width, c.height);
