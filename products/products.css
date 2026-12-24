@@ -1359,3 +1359,12 @@ main:has(>.firm .mk-grid)>.firm{padding-top:clamp(1.25rem,4vw,4rem)}
 #about .ab-box:hover .ab-pic img[src*="design.webp"]{transform:scale(1.66)}
 .lib-grid.grouped .card.t-first::before{font-size:.82rem;letter-spacing:.02em;text-transform:none;top:-2rem;padding-top:.4rem}
 .lib-grid.grouped{row-gap:3.4rem}
+/* Round 3: no empty caption row, type rules that run the whole group, clean card tops */
+.stage-caption:empty{display:none}
+.lib-grid.grouped{overflow-x:clip;margin-inline:-5px;padding-inline:5px}
+.lib-grid.grouped .card.t-run::after{content:"";position:absolute;left:-1.1rem;right:0;top:-2rem;border-top:1px solid #f08a6c;pointer-events:none}
+.lib-grid.grouped .card.t-first::after{left:0}
+.lib-grid.grouped .card.t-first::before{border-top-color:transparent;font-size:.875rem}
+.mk-face{border-top-width:1px;overflow:hidden}
+.mk-face::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--mk,#d9e5e7)}
+@media (max-width:600px){#about .ab-pic img[src*="pricing.webp"]{object-position:50% 0}.hero-tools .btn{white-space:nowrap}}

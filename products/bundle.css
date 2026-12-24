@@ -209,9 +209,9 @@ header nav a.project{white-space:nowrap}
 .sky-journey:has(.sky-caption:not([hidden])) .hero::after{background:none}
 @media (max-width:620px){.space-toggle{min-height:44px;font-size:.85rem}.stage-heading.office-title{justify-content:space-between}}
 /* Who Cal is, in the title band and off the film */
-.office-title .who{margin:0 0 0 auto;font-size:.9rem;color:#b8cecb}
+.office-title .who{margin:0 0 0 auto;font-size:.9rem;font-weight:500;color:#dcebea}
 @media (max-width:1000px){.office-title .who{display:none}}
-@media (max-width:620px){.stage-heading.office-title{flex-wrap:wrap;row-gap:.3rem}.office-title .who{display:block;flex:1 0 100%;margin:0;font-size:.78rem}.sky-sticky .intro .actions{flex-wrap:nowrap}.sky-sticky .intro .actions a{padding-inline:.8rem;white-space:nowrap;font-size:.86rem}}
+@media (max-width:620px){.stage-heading.office-title{flex-wrap:wrap;row-gap:.3rem}.office-title .who{display:block;flex:1 0 100%;margin:0;font-size:.875rem}.sky-sticky .intro .actions{flex-wrap:nowrap}.sky-sticky .intro .actions a{padding-inline:.8rem;white-space:nowrap;font-size:.86rem}}
 
 /* spaces/spaces.css */
 .spaces-header { border-bottom: 1px solid var(--line); }
@@ -260,6 +260,7 @@ header nav a.project{white-space:nowrap}
 #spaces article>a:not(.sp-browse):hover{text-decoration:underline;text-underline-offset:.3em}
 #spaces article>.sp-browse{display:inline-flex;align-items:center;min-height:44px;font-size:.95rem;text-underline-offset:.3em}
 @media (max-width:600px){#spaces .featured-sectors img{aspect-ratio:4/3;height:auto;max-height:none}}
+#spaces article>p{text-wrap:balance}
 
 /* site.css */
 /* Firm content pulled from cal-ergonomics.com: what we do, the 14 lines, team, footer */
@@ -1694,6 +1695,15 @@ main:has(>.firm .mk-grid)>.firm{padding-top:clamp(1.25rem,4vw,4rem)}
 #about .ab-box:hover .ab-pic img[src*="design.webp"]{transform:scale(1.66)}
 .lib-grid.grouped .card.t-first::before{font-size:.82rem;letter-spacing:.02em;text-transform:none;top:-2rem;padding-top:.4rem}
 .lib-grid.grouped{row-gap:3.4rem}
+/* Round 3: no empty caption row, type rules that run the whole group, clean card tops */
+.stage-caption:empty{display:none}
+.lib-grid.grouped{overflow-x:clip;margin-inline:-5px;padding-inline:5px}
+.lib-grid.grouped .card.t-run::after{content:"";position:absolute;left:-1.1rem;right:0;top:-2rem;border-top:1px solid #f08a6c;pointer-events:none}
+.lib-grid.grouped .card.t-first::after{left:0}
+.lib-grid.grouped .card.t-first::before{border-top-color:transparent;font-size:.875rem}
+.mk-face{border-top-width:1px;overflow:hidden}
+.mk-face::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--mk,#d9e5e7)}
+@media (max-width:600px){#about .ab-pic img[src*="pricing.webp"]{object-position:50% 0}.hero-tools .btn{white-space:nowrap}}
 
 /* spaces/space-room.css: project board only */
 /* Project board */
@@ -2311,7 +2321,9 @@ html[data-theme=light]{
 }
 /* Light versions of rules added after the dark theme (library labels, floating configure preview) */
 html[data-theme=light]{
-& .lib-grid.grouped .card.t-first::before{border-top-color:#58705f;color:#44554b}
+& .lib-grid.grouped .card.t-first::before{color:#44554b}
+& .lib-grid.grouped .card.t-run::after{border-top-color:#58705f}
+& .mk-face{border-top-width:1px}
 & .bld-stage{background:radial-gradient(120% 90% at 50% 20%,#ffffff,#eef0e8);border-color:#ccd2c7}
 & .bld-view img{filter:drop-shadow(0 16px 18px #19392d33)}
 & .bld-lens{background-color:#fff;border-color:#19392d}

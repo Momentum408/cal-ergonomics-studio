@@ -207,6 +207,6 @@ header nav a.project{white-space:nowrap}
 .sky-journey:has(.sky-caption:not([hidden])) .hero::after{background:none}
 @media (max-width:620px){.space-toggle{min-height:44px;font-size:.85rem}.stage-heading.office-title{justify-content:space-between}}
 /* Who Cal is, in the title band and off the film */
-.office-title .who{margin:0 0 0 auto;font-size:.9rem;color:#b8cecb}
+.office-title .who{margin:0 0 0 auto;font-size:.9rem;font-weight:500;color:#dcebea}
 @media (max-width:1000px){.office-title .who{display:none}}
-@media (max-width:620px){.stage-heading.office-title{flex-wrap:wrap;row-gap:.3rem}.office-title .who{display:block;flex:1 0 100%;margin:0;font-size:.78rem}.sky-sticky .intro .actions{flex-wrap:nowrap}.sky-sticky .intro .actions a{padding-inline:.8rem;white-space:nowrap;font-size:.86rem}}
+@media (max-width:620px){.stage-heading.office-title{flex-wrap:wrap;row-gap:.3rem}.office-title .who{display:block;flex:1 0 100%;margin:0;font-size:.875rem}.sky-sticky .intro .actions{flex-wrap:nowrap}.sky-sticky .intro .actions a{padding-inline:.8rem;white-space:nowrap;font-size:.86rem}}

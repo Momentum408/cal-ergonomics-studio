@@ -17,6 +17,7 @@
   function regroup() {
     grid.querySelectorAll('.grp').forEach(h => h.remove());
     grid.querySelectorAll('.t-first').forEach(c => { c.classList.remove('t-first'); delete c.dataset.tlabel; });
+    grid.querySelectorAll('.t-run').forEach(c => c.classList.remove('t-run'));
     const mode = document.querySelector('[data-sort]')?.value || '';
     const searching = (new FormData(form).get('q') || '').trim();
     grid.classList.toggle('grouped', !mode && !searching);
@@ -37,7 +38,9 @@
         c.before(h); lastG = g; lastT = null; seenG.add(sl);
       }
       // type label rides on the first card of each type, so small types share a row
-      if (t !== lastT && (genres[g]?.[2].length || 0) > 1) {
+      const typed = (genres[g]?.[2].length || 0) > 1;
+      if (typed) c.classList.add('t-run');
+      if (t !== lastT && typed) {
         c.classList.add('t-first'); c.dataset.tlabel = `${t} · ${counts[t]}`;
       }
       lastT = t;

@@ -1,6 +1,8 @@
 /* Light versions of rules added after the dark theme (library labels, floating configure preview) */
 html[data-theme=light]{
-& .lib-grid.grouped .card.t-first::before{border-top-color:#58705f;color:#44554b}
+& .lib-grid.grouped .card.t-first::before{color:#44554b}
+& .lib-grid.grouped .card.t-run::after{border-top-color:#58705f}
+& .mk-face{border-top-width:1px}
 & .bld-stage{background:radial-gradient(120% 90% at 50% 20%,#ffffff,#eef0e8);border-color:#ccd2c7}
 & .bld-view img{filter:drop-shadow(0 16px 18px #19392d33)}
 & .bld-lens{background-color:#fff;border-color:#19392d}
