@@ -1,6 +1,6 @@
 import {html} from './html.mjs';
 
-const ROLE = {rep: 'CE Team', executive: 'Executive', admin: 'Admin', editor: 'Website'};
+const ROLE = {rep: 'CE Team', executive: 'Executive', admin: 'Admin', editor: 'Website', developer: 'System'};
 export const KIND = {client: 'Client', design: 'Architect / Designer', dealer: 'Dealer'};
 export const STATUS = {submitted: 'Submitted', in_review: 'With your rep', proposal_ready: 'Proposal ready', closed: 'Closed'};
 export const STAGE = {new: 'Unassigned', assigned: 'Assigned', proposal: 'Proposal sent', won: 'Won', lost: 'Lost'};
@@ -12,13 +12,14 @@ export const stageBadge = s => badge(STAGE[s], {new: 'wait', assigned: 'go', pro
 const TABS = {client: [['', [['', 'Home'], ['/projects', 'Projects and requests'], ['/orders', 'Orders'], ['/service', 'Loans and service'], ['/people', 'People']]]],
   design: [['Your work', [['', 'Home'], ['/projects', 'Projects'], ['/orders', 'Orders']]], ['Design tools', [['/boards', 'Spec boards'], ['/library', 'Library'], ['/compare', 'Compare'], ['/files', 'CAD and files']]], ['Ask Cal', [['/requests', 'Samples'], ['/service', 'Loans and service']]]],
   dealer: [['Your work', [['', 'Home'], ['/projects', 'Projects'], ['/orders', 'Orders']]], ['Selling', [['/quotes', 'Customer quotes'], ['/prices', 'Authorized prices']]], ['Ask Cal', [['/service', 'Loans and service']]]]};
-const TEAM = [['Today', [['', 'Home'], ['/inbox', 'Inbox'], ['/email', 'Email log']]], ['Selling', [['/pipeline', 'Pipeline'], ['/checkins', 'Check-ins'], ['/leads', 'Leads']]], ['Support', [['/samples', 'Samples and files'], ['/dealers', 'Dealers'], ['/service', 'Loans and service']]]];
-const EXEC = [['', [['', 'Overview'], ['/week', 'This week'], ['/forecast', 'Forecast'], ['/email', 'Email log'], ['/commission', 'Commission']]]], ADMIN = [['', [['', 'People and access'], ['/commission', 'Commission'], ['/rules', 'Sales rules'], ['/audit', 'Audit history']]]];
+const TEAM = [['Today', [['', 'Home'], ['/inbox', 'Inbox'], ['/email', 'Email log']]], ['Selling', [['/pipeline', 'Pipeline'], ['/checkins', 'Check-ins'], ['/leads', 'Leads'], ['/memory', 'Quote memory']]], ['Support', [['/samples', 'Samples and files'], ['/dealers', 'Dealers'], ['/service', 'Loans and service']]]];
+const EXEC = [['', [['', 'Overview'], ['/week', 'This week'], ['/forecast', 'Forecast'], ['/email', 'Email log'], ['/memory', 'Quote memory'], ['/commission', 'Commission']]]], ADMIN = [['', [['', 'People and access'], ['/commission', 'Commission'], ['/rules', 'Sales rules'], ['/agents', 'Agent rules'], ['/audit', 'Access log']]]];
 const tabNav = (label, base, groups, here) => html`<nav class="tabs" aria-label="${label}"><div class="tabs-box">${groups.map(([name, list]) => html`${name ? html`<p>${name}</p>` : ''}<ul>${list.map(([path, text]) => html`<li><a href="${base}${path}"${path === here ? html` aria-current="page"` : ''}>${text}</a></li>`)}</ul>`)}</div></nav>`;
 export const companyTabs = (company, here) => tabNav(company.name, `/portal/c/${company.id}`, TABS[company.kind], here);
 export const staffTabs = here => tabNav('CE Team', '/portal/team', TEAM, here);
 export const execTabs = here => tabNav('Executive', '/portal/executive', EXEC, here);
 export const adminTabs = here => tabNav('Admin', '/portal/admin', ADMIN, here);
+export const systemTabs = here => tabNav('System', '/portal/system', [['', [['', 'System health']]]], here);
 export const siteTabs = here => tabNav('Website', '/portal/website', [['', [['', 'Catalogs'], ['/products', 'Products']]]], here);
 // long single pages: straight to a part
 export const jump = list => html`<nav class="jump" aria-label="On this page"><ul>${list.map(([id, text]) => html`<li><a href="#${id}">${text}</a></li>`)}</ul></nav>`;
@@ -28,7 +29,7 @@ export const empty = (title, text, action) => html`<div class="empty"><h3>${titl
 // Everywhere this person may work, so the current one is always named and one click from the others.
 export function workspaces(ctx) {
   return [...ctx.companies.map(c => ({href: `/portal/c/${c.id}`, name: c.name, label: KIND[c.kind], company: true})),
-    ...ctx.staff.map(r => ({href: {rep: '/portal/team', executive: '/portal/executive', admin: '/portal/admin', editor: '/portal/website'}[r], name: 'Cal Ergonomics', label: ROLE[r]}))];
+    ...ctx.staff.map(r => ({href: {rep: '/portal/team', executive: '/portal/executive', admin: '/portal/admin', editor: '/portal/website', developer: '/portal/system'}[r], name: 'Cal Ergonomics', label: ROLE[r]}))];
 }
 
 // `from` names whoever a printed page is from: browsers print the title and use it as the PDF's file name

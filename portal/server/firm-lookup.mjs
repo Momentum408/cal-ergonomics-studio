@@ -6,7 +6,7 @@ import {searches} from './linkedin.mjs';
 import {MAX_PEOPLE, searchKey} from './people.mjs';
 
 export const ASK_EVERY = 10 * 60000, PAUSE = 30000, MAX_FIRMS = 12, WAITS = 3; // one firm can take four questions, and they allow ten a minute
-export function firmLookup({api, finder, rowsOf, pause = PAUSE, now = Date.now}) {
+export function firmLookup({api, finder, rowsOf, pause = PAUSE, now = Date.now, note = () => {}}) {
   let asked = -Infinity;
   const wait = ms => new Promise(done => setTimeout(done, ms));
   const run = async ctx => {
@@ -27,6 +27,6 @@ export function firmLookup({api, finder, rowsOf, pause = PAUSE, now = Date.now})
   // never waits and never fails the page; a lookup that stops half way is picked up on a later visit
   return ctx => {
     if (!finder.on || !ctx.staff.includes('rep') || now() - asked < ASK_EVERY) return null;
-    asked = now(); return run(ctx).catch(e => { console.error('firm lookup stopped:', e.message); return null; });
+    asked = now(); return run(ctx).then(n => { if (n) note('Weekly people lookup'); return n; }, e => { console.error('firm lookup stopped:', e.message); note('Weekly people lookup', 'stopped'); return null; });
   };
 }

@@ -8,7 +8,7 @@ import {HttpError} from './backend.mjs';
 
 export const leadRows = async (api, ctx) => (await api.get(ctx.token, 'leads?select=lead')).map(r => r.lead);
 let running = null; // two people pressing the button share one search of the cities
-export function leadRoutes({api, cat, needStaff, one, go, UUID, limit, finder}) {
+export function leadRoutes({api, cat, needStaff, one, go, UUID, limit, finder, note = () => {}}) {
   const leadOf = async (ctx, id) => { needStaff(ctx, 'rep'); return one(await api.get(ctx.token, `leads?id=eq.${id}&select=lead`)).lead; };
   // a draft for one contact on one lead; ?c= is its place in the lead's own list
   const draft = async ({ctx, m, url}) => { const l = await leadOf(ctx, m[1]), n = url.searchParams.get('c') || '0', c = /^\d{1,3}$/.test(n) ? reach(l, +n) : null; return {l, c: one(c ? [c] : []), cat, sender: ctx.user.named ? ctx.user.name : '[your name]'}; };
@@ -28,7 +28,7 @@ export function leadRoutes({api, cat, needStaff, one, go, UUID, limit, finder}) 
     ['POST /portal/team/leads/search', async ({ctx}) => {
       needStaff(ctx, 'rep');
       const last = await latest(ctx); if (last && Date.now() - Date.parse(last.ran_at) < 60000) return go('/portal/team/leads#summary'); // the summary already shows that search
-      running ||= (async () => { const {changed, failed} = await findLeads(await leadRows(api, ctx)); await api.rpc(ctx.token, 'save_found_leads', {p_leads: changed, p_failed: failed}); })().finally(() => { running = null; });
+      running ||= (async () => { const {changed, failed} = await findLeads(await leadRows(api, ctx)); await api.rpc(ctx.token, 'save_found_leads', {p_leads: changed, p_failed: failed}); note('Find new leads', failed.length ? `no answer from ${failed.join(' and ')}` : ''); })().catch(e => { note('Find new leads', 'stopped'); throw e; }).finally(() => { running = null; });
       await running; return go('/portal/team/leads#summary');
     }],
     ['GET /portal/team/leads/firms', async ({ctx}) => { needStaff(ctx, 'rep'); const [rows, kept, usage] = await Promise.all([leadRows(api, ctx), api.get(ctx.token, 'people_searches?select=key,people'), api.rpc(ctx.token, 'lookup_usage')]); return {title: 'Design firms', scripts: ['leads.js'], body: v.firmList({rows, usage: finder.on ? usage : null, find: finder.on, looked: new Map(kept.map(s => [s.key, s.people.length]))})}; }],

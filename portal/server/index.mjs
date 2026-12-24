@@ -1,3 +1,4 @@
+import {readdirSync} from 'node:fs';
 import {createCipheriv, createDecipheriv, createHash, createHmac, randomBytes} from 'node:crypto';
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
@@ -12,7 +13,7 @@ import * as h from './home.mjs';
 import {how} from './how.mjs';
 import {designRoutes} from './design.mjs';
 import {adminDealers, dealerRoutes} from './dealer.mjs';
-import {fileName, orderCsv} from './files.mjs';
+import {csv, fileName, orderCsv} from './files.mjs';
 import {serviceRoutes} from './service.mjs';
 import {leadRoutes, leadRows} from './leads.mjs';
 import {peopleFinder} from './people.mjs';
@@ -26,11 +27,16 @@ import {emailNext} from './email.mjs';
 import {checkState, inbox, salesNext} from './sales.mjs';
 import {readStart, startPage, startedPage} from './start.mjs';
 import {ordersPage} from './order-views.mjs';
+import {health} from './health.mjs';
+import {PAGE_SIZE, accessLog, accessRows, visited} from './access.mjs';
+import {DAYS, systemPage} from './system.mjs';
+import {agentRoutes} from './agents.mjs';
+import {memoryRoutes, pricesFor} from './memory.mjs';
 
 const siteRoot = fileURLToPath(new URL('../../', import.meta.url)), assets = fileURLToPath(new URL('../public/', import.meta.url));
-const cfg = loadConfig(), api = backend(cfg), jar = sessions(cfg), record = siteRecord({api, siteRoot}), cat = record.cat, finder = peopleFinder(cfg.peopleKey), weeklyLookup = firmLookup({api, finder, rowsOf: ctx => leadRows(api, ctx)});
+const cfg = loadConfig(), watch = health((pages, events) => api.rpc(null, 'report_system', {p_instance: cfg.instanceId, p_pages: pages, p_events: events})), api = backend(cfg, (place, what) => { if (!place.endsWith('/report_system')) watch.error(place, what); }), jar = sessions(cfg), record = siteRecord({api, siteRoot, note: watch.job}), cat = record.cat, finder = peopleFinder(cfg.peopleKey), weeklyLookup = firmLookup({api, finder, rowsOf: ctx => leadRows(api, ctx), note: watch.job});
 const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
-const ASSETS = new Set(['portal.css', 'gate.js', 'portal.js', 'store.js', 'save.js', 'signed-out.js', 'board-bridge.js', 'leads.js', 'start.js', 'website.js']);
+const ASSETS = new Set(['portal.css', 'gate.js', 'portal.js', 'store.js', 'save.js', 'signed-out.js', 'board-bridge.js', 'leads.js', 'start.js', 'website.js', 'past.js']);
 const SECURITY = {
   'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'same-origin', 'cross-origin-opener-policy': 'same-origin',
   'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
@@ -115,7 +121,7 @@ async function context(session) {
     api.get(session.at, `staff_roles?user_id=eq.${session.sub}&select=role`), api.get(session.at, `site_editors?user_id=eq.${session.sub}&select=user_id`), api.rpc(session.at, 'two_step_on')]);
   if (!live) throw new HttpError(401, 'Sign in to continue.');
   return {token: session.at, mfa: session.mfa, twoStep, user: {id: session.sub, owner: boardOwner(session.sub), email: session.email, name: profiles[0]?.full_name || session.email, named: !!profiles[0]},
-    companies: companies.map(m => ({...m.companies, role: m.role})), staff: session.aal === 'aal2' || !twoStep ? [...roles.map(r => r.role), ...(roles.length && editor.length ? ['editor'] : [])] : []}; // editing the website comes on top of a staff role
+    companies: companies.map(m => ({...m.companies, role: m.role})), staff: session.aal === 'aal2' || !twoStep ? [...roles.map(r => r.role), ...(roles.some(r => r.role !== 'developer') && editor.length ? ['editor'] : [])] : []}; // editing the website comes on top of a staff role
 }
 const companyOf = (ctx, id) => ctx.companies.find(c => c.id === id) || (() => { throw new HttpError(404, 'Not found, or you do not have access.'); })();
 const needStaff = (ctx, role) => { if (!ctx.staff.includes(role)) throw new HttpError(404, 'Not found, or you do not have access.'); };
@@ -150,6 +156,7 @@ const guest = {
     attempts.delete('login:' + email);
     await endSession(session);
     const mfa = await asksCode(s.access_token);
+    if (!mfa) opened(s.access_token, {p_page: 'sign-in', p_record: null});
     return go(mfa ? '/portal/mfa' + (next ? `?next=${encodeURIComponent(next)}` : '') : next || '/portal/', jar.set(fromAuth(s, {mfa})));
   },
   'GET /portal/signup': () => ({title: 'Create your account', narrow: true, body: v.signup({})}),
@@ -212,7 +219,7 @@ const secondStep = {
     try {
       limit('code:' + session.sub, 6, 5);
       const s = await checkCode(session, (await api.auth('/user', {token: session.at, method: 'GET'})).factors.filter(f => f.status === 'verified'), form.code);
-      attempts.delete('code:' + session.sub);
+      attempts.delete('code:' + session.sub); opened(s.access_token, {p_page: 'sign-in', p_record: null});
       return go(session.recovery ? '/portal/password' : next || '/portal/', jar.set(fromAuth(s, {mfa: true, recovery: session.recovery})));
     } catch (e) {
       if (e.status >= 500) throw e;
@@ -242,7 +249,7 @@ const boardItems = rows => rows.map(r => {
 });
 const C = `/portal/c/(${UUID})`;
 const member = [
-  ['GET /portal/', ({ctx}) => go(workspaces(ctx).find(w => ['CE Team', 'Executive', 'Admin'].includes(w.label))?.href || (ctx.companies[0] ? `/portal/c/${ctx.companies[0].id}` : '/portal/welcome'))],
+  ['GET /portal/', ({ctx}) => go(workspaces(ctx).find(w => ['CE Team', 'Executive', 'Admin', 'System'].includes(w.label))?.href || (ctx.companies[0] ? `/portal/c/${ctx.companies[0].id}` : '/portal/welcome'))],
   ['GET /portal/how', ({ctx}) => ({title: 'How it works', path: '/portal/how', body: how({ctx})})],
   ['GET /portal/security', ({ctx}) => securityPage(ctx)],
   ['POST /portal/security/enrol', async ({ctx, session}) => {
@@ -384,8 +391,15 @@ const member = [
     return {title: `Request ${r.number}`, body: v.staffRequest({ctx, r, cat, readOnly: true, base: '/portal/executive', repName: rep && (await names(ctx, [rep])).get(rep)})};
   }],
   ['GET /portal/admin', ({ctx}) => adminPage(ctx)],
-  ['GET /portal/admin/audit', async ({ctx}) => { needStaff(ctx, 'admin'); return {title: 'Audit history', body: v.audit({rows: await api.get(ctx.token, 'audit_log?order=id.desc&limit=200')})}; }],
-  ['POST /portal/admin/(grant|revoke)', ({ctx, m, form}) => adminAction(ctx, m[1] + '_staff_role', {p_user: uuidOf(form.user), p_role: ['rep', 'executive', 'admin'].includes(form.role) ? form.role : null})],
+  ['GET /portal/admin/audit', async ({ctx, url}) => { const l = await logged(ctx, url, PAGE_SIZE + 1); return {title: 'Access log', body: accessLog({...l, rows: l.rows.slice(0, PAGE_SIZE), more: l.rows.length > PAGE_SIZE})}; }],
+  ['GET /portal/admin/audit\\.csv', async ({ctx, url}) => { const l = await logged(ctx, url, 10000); return {file: csv(accessRows(l.show, l.rows, l.people)), name: `cal-access-log-${l.show}-${h.today()}.csv`, type: 'text/csv; charset=utf-8'}; }],
+  ['GET /portal/system', async ({ctx, visit}) => {
+    needStaff(ctx, 'developer'); if (visit) await watch.flush();
+    const since = new Date(Date.now() - DAYS * 864e5).toISOString().slice(0, 10), asked = performance.now(), checks = await api.rpc(ctx.token, 'system_checks'), answered = performance.now() - asked;
+    const [pages, events] = await Promise.all([api.get(ctx.token, `system_pages?day=gte.${since}&limit=5000`), api.get(ctx.token, `system_events?day=gte.${since}&limit=5000`)]);
+    return {title: 'System health', body: systemPage({pages, events, checks, answered, version: (process.env.RENDER_GIT_COMMIT || '').slice(0, 7), expected: newest, hosted: cfg.hosted})};
+  }],
+  ['POST /portal/admin/(grant|revoke)', ({ctx, m, form}) => adminAction(ctx, m[1] + '_staff_role', {p_user: uuidOf(form.user), p_role: ['rep', 'executive', 'admin', 'developer'].includes(form.role) ? form.role : null})],
   ['POST /portal/admin/trade', ({ctx, form}) => adminAction(ctx, 'review_trade_application', {p_application: uuidOf(form.application), p_approve: {approve: true, decline: false}[form.decision] ?? null, p_note: text(form, 'note', 1000)})],
   ['POST /portal/admin/trade/end', ({ctx, form}) => adminAction(ctx, 'end_trade_access', {p_company: uuidOf(form.company), p_note: text(form, 'note', 1000)})],
 
@@ -405,10 +419,12 @@ const member = [
   }],
   ['POST /portal/admin/dealer-rep', ({ctx, form}) => adminAction(ctx, 'set_dealer_rep', {p_company: uuidOf(form.company), p_user: form.user ? uuidOf(form.user) : null})],
   ['POST /portal/admin/editor', ({ctx, form}) => adminAction(ctx, 'set_site_editor', {p_user: uuidOf(form.user), p_on: form.on === 'yes'})],
+  ...agentRoutes({api, go, text, needStaff, one}),
+  ...memoryRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, UUID, limit}),
   ...websiteRoutes({api, go, text, uuidOf, needStaff, one, UUID, names: (...a) => names(...a), limit, record, siteRoot}),
   ...emailRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, UUID, names: (...a) => names(...a)}),
   ...salesRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, UUID, names: (...a) => names(...a), requests: ctx => pipeline(ctx), DESIGN, SERVICE}),
-  ...leadRoutes({api, cat, needStaff, one, go, UUID, limit, finder}),
+  ...leadRoutes({api, cat, needStaff, one, go, UUID, limit, finder, note: watch.job}),
   ...serviceRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, seen}),
   ...dealerRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, origin: cfg.origin, seen}),
   ...designRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, origin: cfg.origin, seen}),
@@ -428,7 +444,7 @@ async function projectPage(ctx, m, error, typed) {
   const company = companyOf(ctx, m[1]), [p, requests] = await Promise.all([projectOf(ctx, m[1], m[2]), api.get(ctx.token, `quote_requests?project_id=eq.${m[2]}&${STATE}&order=submitted_at.desc&limit=1`)]);
   return {title: p.name, body: v.project({company, p, request: requests[0], cat, error, typed})};
 }
-async function teamPage(ctx, id, error, typed) { needStaff(ctx, 'rep'); const [r, colleagues, rules] = await Promise.all([staffRequest(ctx, id), api.rpc(ctx.token, 'rep_colleagues'), rulesOf(api, ctx)]); return {title: `Request ${r.number}`, body: v.staffRequest({ctx, r, cat, error, typed, colleagues, rules, base: '/portal/team'})}; }
+async function teamPage(ctx, id, error, typed) { needStaff(ctx, 'rep'); const [r, colleagues, rules, prices] = await Promise.all([staffRequest(ctx, id), api.rpc(ctx.token, 'rep_colleagues'), rulesOf(api, ctx), pricesFor(api, ctx, id)]); return {title: `Request ${r.number}`, body: v.staffRequest({ctx, r, cat, error, typed, colleagues, rules, prices, base: '/portal/team'})}; }
 async function peoplePage(ctx, cid, error) {
   const company = companyOf(ctx, cid), owner = company.role === 'owner';
   const [members, invites, applications] = await Promise.all([api.get(ctx.token, `memberships?company_id=eq.${cid}&order=created_at`), owner ? api.get(ctx.token, `invites?company_id=eq.${cid}&accepted_at=is.null&revoked_at=is.null&order=created_at`) : [], api.get(ctx.token, `trade_applications?company_id=eq.${cid}&select=id,kind,status,created_at,review_note&order=created_at.desc`)]);
@@ -445,6 +461,12 @@ async function adminPage(ctx, error) {
   const [people, apps, companies, editors] = await Promise.all([api.rpc(ctx.token, 'admin_people'), api.get(ctx.token, 'trade_applications?status=eq.pending&select=id,company_id,kind,details,created_at&order=created_at'), api.get(ctx.token, 'companies?select=id,name,kind&order=name'), api.get(ctx.token, 'site_editors?select=user_id')]);
   const byId = new Map(companies.map(c => [c.id, c.name])), trade = companies.filter(c => c.kind !== 'client'), dealers = await adminDealers({api, token: ctx.token, people, trade, names: byId, apps});
   return {title: 'People and access', body: v.admin({ctx, editors: new Set(editors.map(e => e.user_id)), people, apps, companies: byId, trade, dealers: dealers.html, next: dealers.next, error})};
+}
+const newest = readdirSync(new URL('../db/migrations/', import.meta.url)).filter(f => f.endsWith('.sql')).sort().at(-1); // the last database change this code was written for
+async function logged(ctx, url, limit) {
+  needStaff(ctx, 'admin');
+  const show = url.searchParams.get('show') === 'changed' ? 'changed' : 'opened', people = await api.rpc(ctx.token, 'admin_people'), who = people.find(p => p.user_id === url.searchParams.get('who'))?.user_id || '', before = /^\d{1,15}$/.exec(url.searchParams.get('before') || '')?.[0] || '';
+  return {show, people, who, before, rows: await api.get(ctx.token, `${show === 'opened' ? 'access_log' : 'audit_log'}?order=id.desc&limit=${limit}${who ? `&actor_id=eq.${who}` : ''}${before ? `&id=lt.${before}` : ''}`)};
 }
 async function adminAction(ctx, fn, args) {
   needStaff(ctx, 'admin');
@@ -510,14 +532,18 @@ async function portal(req, url, reply) {
   if (!route) throw new HttpError(404, 'This page does not exist.');
   if (!ctx.companies.length && !ctx.staff.length && ['/portal/'].includes(url.pathname)) return go('/portal/welcome');
   if (req.method === 'GET' && /^\/portal\/team(\/|$)/.test(url.pathname)) weeklyLookup(ctx); // runs behind the page
-  return route.run({ctx, session, form, url, m: route.m, visit: true});
+  const out = await route.run({ctx, session, form, url, m: route.m, visit: true});
+  // the access log: written behind the page, and a failure there is on the System health page
+  if (req.method === 'GET' && ctx.staff.length && !(out instanceof Redirect) && /^\/portal\/(team|executive|admin|website|system)(\/|$)/.test(url.pathname)) opened(ctx.token, visited(url.pathname));
+  return out;
 }
 
+const opened = (token, what) => api.rpc(token, 'log_access', what).catch(e => { if (e.status !== 401) watch.error('access log', e); });
 // every form carries whose page it was on
 const stamp = (text, ctx) => ctx ? text.replace(/<form\b[^>]*method="post"[^>]*>/g, m => `${m}<input type="hidden" name="as" value="${ctx.user.owner}">`) : text;
 
 const server = createServer(async (req, res) => {
-  const reply = {};
+  const reply = {}, began = performance.now();
   try {
     if (req.headers.host !== cfg.host) { res.writeHead(421, {'content-type': 'text/plain'}).end(`Open ${cfg.origin}`); return; } // stops DNS rebinding and other local names
     const url = new URL(req.url, cfg.origin);
@@ -534,11 +560,12 @@ const server = createServer(async (req, res) => {
     let out;
     try { out = await portal(req, url, reply); }
     catch (e) {
-      if (!(e instanceof HttpError)) { console.error(new Date().toISOString(), req.method, url.pathname, e.stack); e = new HttpError(500, 'Something went wrong on our side. Please try again.'); }
+      if (!(e instanceof HttpError)) { console.error(new Date().toISOString(), req.method, url.pathname, e.stack); watch.error(url.pathname, e); e = new HttpError(500, 'Something went wrong on our side. Please try again.'); }
       // the session ended elsewhere (signed out, password changed, access removed)
       if (e.status === 401) { reply.cookie = jar.clear(); if (!url.pathname.startsWith('/portal/api/')) out = go('/portal/login'); }
       out ||= url.pathname.startsWith('/portal/api/') ? {status: e.status, json: {error: e.message}} : {status: e.status, view: '', title: 'Problem', narrow: true, body: v.message({title: {404: 'We could not find that', 403: 'Not allowed', 429: 'Please wait', 409: 'Something changed'}[e.status] || 'That did not work', text: e.message})};
     }
+    if (url.pathname !== '/portal/api/mark' && out.status !== 404) watch.page(url.pathname, performance.now() - began, out.status >= 500); // the open page's own check would drown the rest
     const headers = {...SECURITY}, cookie = out.cookie || reply.cookie;
     if (cookie) headers['set-cookie'] = cookie;
     if (out instanceof Redirect) { res.writeHead(303, {...headers, ...out.headers, location: out.to}).end(); return; }
@@ -546,7 +573,7 @@ const server = createServer(async (req, res) => {
     if (out.file) { res.writeHead(200, {...headers, 'content-type': out.type, 'content-disposition': `attachment; filename="${out.name}"`}).end(out.file); return; }
     res.writeHead(out.status || 200, {...headers, 'content-type': 'text/html; charset=utf-8'}).end(stamp(String(page({banner: cfg.banner, ctx: reply.ctx, path: url.pathname, view: viewOf(url, req.method), ...out})), reply.ctx));
   } catch (e) {
-    console.error(new Date().toISOString(), e.stack);
+    console.error(new Date().toISOString(), e.stack); watch.error('server', e);
     if (!res.headersSent) res.writeHead(500, {'content-type': 'text/plain'}); res.end();
   }
 });
@@ -556,5 +583,6 @@ if (await api.rpc(null, 'is_instance', {p_id: cfg.instanceId}).catch(() => null)
   console.error('Cal portal refused to start: its database is not running or belongs to another instance.' + (cfg.hosted ? '' : ' Run: node portal/scripts/stack.mjs up'));
   process.exit(1);
 }
+watch.start(); watch.every(); process.once('SIGTERM', () => watch.flush().finally(() => process.exit(0)));
 await record.refresh(); // what the editors have published, before the first visitor
 server.listen(cfg.port, cfg.listen, () => console.log(`Cal portal: ${cfg.origin}/portal/`));

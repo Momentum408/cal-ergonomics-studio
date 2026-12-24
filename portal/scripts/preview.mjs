@@ -24,6 +24,10 @@ import {suggest} from '../server/email.mjs';
 import * as t from '../server/sales.mjs';
 import * as u from '../server/sales-views.mjs';
 import {ordersPage} from '../server/order-views.mjs';
+import {accessLog} from '../server/access.mjs';
+import {agentList, agentPage} from '../server/agents.mjs';
+import * as past from '../server/memory.mjs';
+import {systemPage} from '../server/system.mjs';
 import * as x from '../test/fixtures-preview.mjs';
 
 const site = fileURLToPath(new URL('../../', import.meta.url)), out = fileURLToPath(new URL('../.tmp/preview/', import.meta.url)), cat = catalogue(site);
@@ -36,6 +40,7 @@ const newStudio = h.designPart({company: studio, asked: [], boards: [], specs: 0
 const adminParts = {apps: [x.application], companies: names, schedules: [x.waiting, ...x.schedules], dealers: [dealer], accounts: new Map(), now: x.now}, roster = apps => ({ctx: who.admin, people: x.people, apps, companies: names, trade: [studio, dealer]});
 const me = who.rep.user.id, reps = new Map([[me, 'Rae Rep']]), open = r => r.opportunities, items = t.pipeline({requests: x.pipeline.filter(open), deals: x.deals, rules: x.rules, now: x.now}), paid = t.commission({lines: x.orderLines, rates: x.rates, payments: [x.payment], cat, now: x.now});
 const week = day => t.scoreboard({requests: x.pipeline.filter(open), deals: x.deals, log: x.contacts, accounts: x.firms, rules: x.rules, names: reps, week: day, now: x.now});
+const prices = past.pricesBy({memory: x.memory, past: x.pastQuotes.filter(l => l.decision === 'keep')});
 // file, heading in the index, the address the real page has, who is looking, what it shows
 const pages = [
   ['login', 'Everyone', '/portal/login', null, {title: 'Sign in', narrow: true, body: v.login({})}],
@@ -81,7 +86,7 @@ const pages = [
   ...leadFile ? [] : [['none', null], ['found', x.foundPeople], ['nobody', {...x.foundPeople, people: []}], ['setup', null, false]].map(([name, found, on = true]) => [`team-find-people-${name}`, 'CE Team', `/portal/team/leads/${leads[0].id}/find-${name}`, 'rep', {title: 'Find people', body: k.findPeople({l: leads[0], g: searches(leads[0])[0], n: 0, on, found, again: found?.people.length === 0, left: found ? 95 : null, people: x.savedPeople})}]),
   ...leads.slice(0, leadFile ? undefined : 1).flatMap(l => (l.contacts || []).flatMap((_, i) => { const c = reach(l, i), at = `/portal/team/leads/${l.id}`, draft = {l, c, cat, sender: leadFile ? '[your name]' : 'Rae Rep'};
     return [...c.phone ? [[`lead-${l.id}-call-${i}`, 'CE Team', `${at}/call?c=${i}`, 'rep', {title: 'Phone call', body: k.phone(draft)}]] : [], [`lead-${l.id}-email-${i}`, 'CE Team', `${at}/email?c=${i}`, 'rep', {title: 'Email draft', body: k.write(draft)}], ...c.name ? [[`lead-${l.id}-linkedin-${i}`, 'CE Team', `${at}/linkedin?c=${i}`, 'rep', {title: 'LinkedIn message', body: k.linkedIn(draft)}]] : []]; })),
-  ['team-request', 'CE Team', `/portal/team/r/${x.request.id}`, 'rep', {title: 'Request 1042', body: v.staffRequest({rules: x.rules, ctx: who.rep, r: x.request, cat, base: '/portal/team', colleagues: [{user_id: 'x', full_name: 'Sam Rep'}]})}],
+  ['team-request', 'CE Team', `/portal/team/r/${x.request.id}`, 'rep', {title: 'Request 1042', body: v.staffRequest({rules: x.rules, prices: prices, ctx: who.rep, r: x.request, cat, base: '/portal/team', colleagues: [{user_id: 'x', full_name: 'Sam Rep'}]})}],
   ['team-order', 'CE Team', `/portal/team/r/${x.request.id}/approved`, 'rep', {title: 'Request 1042', body: v.staffRequest({rules: x.rules, ctx: who.rep, r: x.approved, cat, base: '/portal/team'})}],
   ['team-inbox', 'CE Team', '/portal/team/inbox', 'rep', {title: 'Inbox', body: u.inboxPage({me, rules: x.rules, rows: t.inbox({requests: x.pipeline.filter(open), deals: x.deals, design: [], service: [x.claim], rules: x.rules, now: x.now})})}],
   ['team-log', 'CE Team', '/portal/team/inbox/new', 'rep', {title: 'Log a call or email', narrow: true, body: u.logPage({})}],
@@ -116,7 +121,21 @@ const pages = [
   ['admin-new', 'Admin', '/portal/admin/new', 'admin', {title: 'People and access', body: v.admin({ctx: who.admin, people: x.people.slice(-1), apps: [], companies: names, trade: [], dealers: '', next: []})}],
   ['admin', 'Admin', '/portal/admin', 'admin', {title: 'People and access', body: v.admin({...roster([x.application]), next: h.adminNext(adminParts), dealers: s.adminDealers({dealers: [dealer], accounts: new Map(), reps: x.people.filter(p => p.roles.includes('rep')), schedules: [x.waiting, ...x.schedules], names})})}],
   ['admin-prices', 'Admin', `/portal/admin/prices/${x.waiting.id}`, 'admin', {title: x.waiting.name, body: s.schedule({company: dealer, s: x.waiting, cat, admin: true})}],
-  ['admin-audit', 'Admin', '/portal/admin/audit', 'admin', {title: 'Audit history', body: v.audit({rows: x.log})}],
+  ['admin-audit', 'Admin', '/portal/admin/audit', 'admin', {title: 'Access log', body: accessLog({show: 'opened', rows: x.opened, more: true, people: x.people, who: '', before: ''})}],
+  ['admin-audit-changes', 'Admin', '/portal/admin/audit/changes', 'admin', {title: 'Access log', body: accessLog({show: 'changed', rows: x.log, people: x.people, who: '', before: ''})}],
+  ['admin-agents', 'Admin', '/portal/admin/agents', 'admin', {title: 'Agent rules', body: agentList({rules: x.agentRules})}],
+  ['admin-agent', 'Admin', '/portal/admin/agents/email', 'admin', {title: 'Email helper', body: agentPage({id: 'email', r: x.agentRules[0], versions: x.agentVersions})}],
+  ['system', 'Developer', '/portal/system', 'developer', {title: 'System health', body: systemPage(x.system)}],
+  ['system-new', 'Developer', '/portal/system/new', 'developer', {title: 'System health', body: systemPage({...x.system, pages: [], events: []})}],
+  ['team-memory', 'CE Team', '/portal/team/memory', 'rep', {title: 'Quote memory', body: past.memoryPage({rows: x.memory, cat, me})}],
+  ['team-memory-new', 'CE Team', '/portal/team/memory/new', 'rep', {title: 'Quote memory', body: past.memoryPage({rows: [], cat, me})}],
+  ['team-memory-prices', 'CE Team', '/portal/team/memory/prices', 'rep', {title: 'Prices by product', body: past.pricesPage({prices: prices, cat, product: '', q: ''})}],
+  ['team-memory-product', 'CE Team', '/portal/team/memory/prices/om5', 'rep', {title: 'Prices by product', body: past.pricesPage({prices: prices, cat, product: 'om5-active', q: ''})}],
+  ['team-past', 'CE Team', '/portal/team/memory/past', 'rep', {title: 'Past quotes', body: past.pastPage({imports: [x.pastList], counts: new Map([[x.pastList.id, 3]])})}],
+  ['team-past-list', 'CE Team', `/portal/team/memory/past/${x.pastList.id}`, 'rep', {title: x.pastList.title, body: past.importPage({i: x.pastList, quotes: x.pastQuotes})}],
+  ['team-past-kept', 'CE Team', `/portal/team/memory/past/${x.pastList.id}/kept`, 'rep', {title: x.pastList.title, body: past.importPage({i: {...x.pastList, status: 'kept'}, quotes: x.pastQuotes.slice(0, 1)})}],
+  ['team-past-quote', 'CE Team', `/portal/team/memory/past/${x.pastList.id}/${x.pastQuotes[1].id}`, 'rep', {title: 'Quote Q-2102', body: past.quotePage({i: x.pastList, q: x.pastQuotes[1], cat})}],
+  ['executive-memory', 'Executive', '/portal/executive/memory', 'executive', {title: 'Quote memory', body: past.memoryPage({rows: x.memory, cat, exec: true})}],
 ];
 
 const root = '../../../', known = new Map(pages.map(([file, , path]) => [path, file + '.html'])), css = readFileSync(site + 'portal/public/portal.css', 'utf8');

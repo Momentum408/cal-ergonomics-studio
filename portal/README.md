@@ -38,6 +38,7 @@ node portal/test/start.browser.mjs      # the public Start a Project form, from 
 node portal/test/email.browser.mjs      # the email log: paste, check, save, answer, and what an executive sees
 node portal/test/sales.browser.mjs      # inbox, pipeline, check-ins, order steps, commission, the week and the forecast
 node portal/test/leads.browser.mjs      # the Leads section: sectors, filters, one lead, and who is refused
+node portal/test/additions.browser.mjs  # access log, system health, agent rules, quote memory, past quotes
 node portal/test/website.browser.mjs    # the website editor: upload, review, publish, find it on every catalogue page, take it back
 node portal/test/sign-in-switch.browser.mjs   # the authenticator switch, off and on again; run it on its own
 
@@ -201,6 +202,17 @@ Migration `0015_sales.sql`, `server/sales.mjs` (arithmetic), `sales-views.mjs`, 
 
 No real commission rate, sales figure or goal is in this repository.
 
+## Access log, system health, agent rules and quote memory
+
+Migrations 0024 to 0026. Nothing here uses AI, sends anything or calls an outside service.
+
+- **Access log** (`/portal/admin/audit`, admins). `portal.access_log` holds each Cal team page someone opened, once per record in ten minutes, and `portal.audit_log` holds the changes. Neither can be edited or deleted. Records are named by number. It can't see someone who works directly in the database or the hosting account.
+- **System health** (`/portal/system`, developers). The server counts pages, slow pages (over 1.5 seconds) and errors, and reports once a minute through `portal.report_system`, which needs the instance id. An error is kept as its type and the line of our own code, never its text. Kept for 60 days. The server can't report while the database is away; it keeps the numbers and sends them after.
+- **Developer role**: an admin gives it on the People page. Nobody can give themselves a role, so a sole admin adds it in the database: `insert into portal.staff_roles (user_id, role) values ('<user>', 'developer');`
+- **Agent rules** (`/portal/admin/agents`, admins). What Cal wants from each planned assistant, with every earlier version. Nothing is connected. Code added later must read `portal.agent_rules` before each run and stop when `allowed` is false. The fixed limits are in `server/agents.mjs`, not in a setting.
+- **Quote memory** (`/portal/team/memory`). When a proposal is sent, a trigger keeps its prices, the first draft and the revision before; the rep adds why. A rep sees the requests they may open, an executive sees all of it. While a rep prices a request, each line shows the last price quoted for that product.
+- **Past quotes** (`/portal/team/memory/past`). A rep brings in an Excel or CSV file or pasted rows (`server/past-read.mjs`), checks each quote and then adds the list. Cost, margin, markup and commission columns are left out before anything is saved. A product is matched only by its whole name. PDFs are not read.
+
 ## The website editor
 
 Migrations 0021 and 0022. Workspace `/portal/website`, for people with a Cal staff role whom an admin made a website editor on the People page. Nobody can do that for themselves, so a company with one admin adds the first editor in the database:
@@ -236,7 +248,8 @@ Signed-in people have `select` only, limited by row policies. Every change goes 
 | Rep | Also unassigned inquiries, projects and firms and their own; never commission | Log inquiries, keep projects and check-ins, hand them over |
 | Rep | Unassigned quote, sample and file requests and their own; never a studio's boards. For assigned dealers: price schedules and shared quotes without the customer or selling prices | Take a request, write notes, proposals, updates and follow-ups, record the order after approval, answer loans and claims, hand over, close as won or lost; prepare dealer prices |
 | Executive | All requests, projects, stages, proposals, notes, check-ins, forecast and commission | Nothing: read-only |
-| Admin | People, staff roles, trade applications, submitted dealer prices, audit history. For commission: request and order numbers, products and amounts, never the client | Set commission rates and sales rules, record commission payments, Grant or revoke staff access (never their own), review trade applications, end trade access, assign dealer reps, approve dealer prices prepared by someone else |
+| Admin | People, staff roles, trade applications, submitted dealer prices, the access log. For commission: request and order numbers, products and amounts, never the client | Set commission rates and sales rules, record commission payments, Grant or revoke staff access (never their own), review trade applications, end trade access, assign dealer reps, approve dealer prices prepared by someone else, write the agent rules |
+| Developer | System health only: error codes, slow pages, background jobs. No client, name, price or message | Nothing |
 
 - The authenticator step has one switch, `portal_private.sign_in.two_step`, on by default (migration 0012). Only the private online test may turn it off. **Turn it on before launch**; people keep their authenticators.
 - Once someone has two-step sign-in, a password alone opens nothing. Staff roles only count after it, and can only be granted to someone who has already set it up.
