@@ -1,0 +1,12 @@
+/* Hand-written finishing rules for the colour templates; tools/theme/templates.py appends them to each sheet. */
+/* Product photos and maker logos always sit on white. */
+html[data-template] #about .lines-row li,html[data-template] #about .lines-row img,html[data-template] .product-photo img{background:#fff}
+/* Links printed on the hero photo stay pale. */
+html[data-template] .sky-sticky .intro .actions{color:#fff;text-shadow:0 1px 6px #000000b3}
+/* Light templates close with a deep footer so the page still has a strong base. */
+html:is([data-template=linen],[data-template=cloud]) .site-footer{background:var(--k-foot);border-top-color:transparent;color:#fff}
+html:is([data-template=linen],[data-template=cloud]) .site-footer :is(h2,p,address,a,li){color:#fff}
+html:is([data-template=linen],[data-template=cloud]) .site-footer h3{color:#ffffffc7}
+html:is([data-template=linen],[data-template=cloud]) .site-footer .legal{color:#ffffffb8;border-top-color:#ffffff33}
+html:is([data-template=linen],[data-template=cloud]) .site-footer .project{background:#fff;color:var(--k-foot)}
+html:is([data-template=linen],[data-template=cloud]) .site-footer .tpl-foot{color:#fff}

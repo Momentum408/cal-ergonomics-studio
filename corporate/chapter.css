@@ -89,12 +89,12 @@ html.still-mode .journey { height: auto; }
 }
 
 @media (max-width: 900px) and (orientation: portrait) {
-  .chapter-header { margin-bottom: calc(-1 * var(--chapter-mast, 4rem)); background: rgb(248 247 241 / 91%); }
+  .chapter-header { margin-bottom: calc(-1 * var(--chapter-mast, 4rem)); background: color-mix(in srgb, var(--paper) 91%, transparent); }
   .stage, html.still-mode .stage { top: 0; height: 100svh; height: 100dvh; grid-template-rows: 1fr; }
   .stage > * { grid-area: 1 / 1; }
   .stage .screen { height: 100%; align-self: stretch; }
   .stage .stage-heading, .stage .controls {
-    position: relative; z-index: 1; color: #0b1c1e; background: rgb(13 24 18 / 76%);
+    position: relative; z-index: 1; color: rgb(236 242 242); background: rgb(13 24 18 / 76%);
   }
   .stage .stage-heading { align-self: start; margin-top: var(--chapter-mast, 4rem); }
   .stage .controls { align-self: end; padding-bottom: max(.5rem, env(safe-area-inset-bottom)); }

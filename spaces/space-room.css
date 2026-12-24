@@ -350,3 +350,29 @@ video.sr-occupied{object-fit:cover}
 .board-review-list em.ok{color:#2f6b45}
 .board-review-long{color:#44554b}
 .board .board-review-long{border-left:3px solid #b8860b;background:#fff8e6;color:#3d3a2c}
+/* Product menus stay white on every page and in every colour template (Artur 2026-12-24); colours from the pre-ocean stylesheet */
+.sr-drawer{color-scheme:light}
+.sr-drawer{background:#fff;color:#19392d;box-shadow:-12px 0 40px #0b181140}
+.sr-drawer::backdrop{background:#0d1a1366}
+.sr-drawer-head{background:#fff;border-bottom:1px solid #dde2d8}
+.sr-drawer-head p{color:#5b705f}
+.sr-drawer-head .sr-drawer-maker{color:#355342}
+.sr-drawer-close{border:1px solid #b9c4b9;background:#fff;color:#19392d}
+.sr-card{border:1px solid #dde2d8;background:#fff}
+.sr-card-photo{background:#eef0ea}
+.sr-card-photo[data-cutout]{background:radial-gradient(circle at 50% 60%,#fff,#eceee7)}
+.sr-card-body>p:first-child{color:#5b705f}
+.sr-card-text{color:#3f5546}
+.sr-add{background:#19392d;color:#fff}
+.sr-add[data-added]{background:#2f6b52}
+.sr-card-actions a{color:#19392d}
+.sr-drawer-more p{color:#5b705f}
+.sr-drawer-more button{border:1px solid #c5cec3;background:#fff;color:#19392d}
+.sr-drawer-note{color:#5b705f}
+.sr-drawer-foot{background:#fff;border-top:1px solid #dde2d8}
+.sr-drawer-foot a{color:#19392d}
+.sr-drawer-cta{background:#19392d;color:#fff!important}
+.sr-facts dt{color:#5b705f}
+.sr-facts dd{color:#24402f}
+.sr-related>p{color:#5b705f}
+.sr-related .sr-card{background:#fbfbf7}
