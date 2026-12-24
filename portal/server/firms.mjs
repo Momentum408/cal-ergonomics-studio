@@ -22,6 +22,7 @@ export function designFirms(rows, {looked = new Map(), now = Date.now()} = {}) {
     f.value = f.projects.reduce((n, l) => n + (l.value || 0), 0);
     const leads = [...f.projects, ...f.about ? [f.about] : []], seen = new Set();
     for (const l of leads) (l.contacts || []).forEach((c, i) => { const id = plain(`${c.name} ${c.name ? '' : c.title}`); if (firmKey(c.firm) === key && !seen.has(id)) { seen.add(id); f.contacts.push({...reach(l, i), i, lead: l.id}); } });
+    if (f.contacts[0]) f.name = f.contacts[0].firm; // their own site's spelling beats a permit's
     // where to look for people: a list already paid for first, then the plainest spelling
     f.find = leads.flatMap(l => searches(l).map((g, n) => ({lead: l.id, n, firm: g.firm, had: looked.get(searchKey(g))}))).filter(g => firmKey(g.firm) === key).sort((a, b) => (b.had ?? -1) - (a.had ?? -1) || a.firm.length - b.firm.length)[0] || null;
   }

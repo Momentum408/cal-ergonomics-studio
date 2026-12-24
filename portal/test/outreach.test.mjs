@@ -57,7 +57,7 @@ test('design firms are ranked by active projects, with one entry however a permi
   const on = (id, firm, more) => ({...l, id, contacts: [], value: 100000, team: firm ? [{role: 'Architect', firm}, {role: 'Contractor', firm: 'Test Builders'}] : [], signalDate: '2026-12-01', ...more}), now = Date.parse('2026-12-23');
   const rows = [on('a', 'Zed Studio', {value: 9e6}), on('b', 'Example Arch', {contacts: [c({firm: 'Example', title: 'Main', phone: '(408) 555-0101'})]}), on('c', 'EXAMPLE'), on('d', 'Example', {signalDate: '2025-06-01'}), on('e', ''), on('f', 'ASD'), on('g', 'ASD | Sky'), on('h', 'ASD | Sky'),
     {...on('i', ''), kind: 'designer', org: 'Fjord <b>Design'}], f = designFirms(rows, {now});
-  assert.deepEqual(f.map(x => [x.name, x.projects.length]), [['ASD | Sky', 3], ['EXAMPLE', 2], ['Zed Studio', 1], ['Fjord <b>Design', 0]]);
+  assert.deepEqual(f.map(x => [x.name, x.projects.length]), [['ASD | Sky', 3], ['Example', 2], ['Zed Studio', 1], ['Fjord <b>Design', 0]]);
   assert.deepEqual([f[1].contacts.length, f[1].contacts[0].lead, f[1].find.firm], [1, 'b', 'Example']); assert.equal(f[3].about.id, 'i');
   const page = String(firmList({rows, find: false, now})); assert.doesNotMatch(page, /Fjord <b>|undefined|Test Builders/); assert.match(page, /3 active projects/); assert.match(page, /7 of 8 projects name/); assert.match(page, /\/b\/call\?c=0/);
   assert.match(String(firmList({rows: []})), /No design firms yet/);
