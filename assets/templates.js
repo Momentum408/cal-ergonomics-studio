@@ -5,7 +5,7 @@
   // The template the whole site uses. '' is Deep Ocean & Coral, the site's own stylesheets.
   // The dashboard's server takes this script out and writes the template an admin chose into the page (portal/server/site-colors.mjs).
   const SITE_DEFAULT = '';
-  const V = '2';
+  const V = '3';
   // id: browser bar colour
   const TEMPLATES = { '': null, navy: '#101a30', evergreen: '#13261d', graphite: '#1c1e21', linen: '#f7f1e6', cloud: '#eff3f9' };
   const me = document.currentScript, base = new URL('.', me.src), root = document.documentElement;
