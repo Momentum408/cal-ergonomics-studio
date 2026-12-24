@@ -13,11 +13,14 @@ const last = list => list?.at(-1), current = r => r.proposals.find(p => p.status
 export const decisionOf = (r, p = current(r)) => p && last(p.proposal_decisions);
 export const orderOf = r => Array.isArray(r.orders) ? r.orders[0] : r.orders; // one per request
 // an approval is not an order: say which of the two there is
-export const answerOf = (r, p) => { const d = decisionOf(r, p), o = orderOf(r); return o && d?.decision === 'approved' ? o.delivered_on ? ['Delivered', 'won'] : ['Order placed', 'ready'] : d?.decision === 'approved' ? ['Approved, order not placed yet', 'wait'] : d ? DECISION[d.decision] : null; };
+// how far an order is: the furthest step the rep has recorded
+export const orderStage = o => o.delivered_on ? ['Delivered', 'won'] : o.shipped_on ? ['On its way', 'ready'] : o.confirmed_on ? ['Confirmed by the maker', 'ready'] : ['Order placed', 'ready'];
+export const isLate = (o, now = Date.now()) => !o.delivered_on && !!o.expected_on && o.expected_on < today(now);
+export const answerOf = (r, p) => { const d = decisionOf(r, p), o = orderOf(r); return o && d?.decision === 'approved' ? orderStage(o) : d?.decision === 'approved' ? ['Approved, order not placed yet', 'wait'] : d ? DECISION[d.decision] : null; };
 // the client saved a change after this proposal was sent, and nobody has approved it
 export const awaitsNew = r => r.status !== 'closed' && r.proposal_outdated && decisionOf(r)?.decision !== 'approved';
 // the one status a company sees for a request, the same on every page: once it is approved, that and the order say more than "Proposal ready"
-export const requestState = r => { const o = orderOf(r), d = r.proposals && decisionOf(r); return o ? {step: 3, badge: o.delivered_on ? ['Delivered', 'won'] : ['Order placed', 'ready']} : r.status !== 'closed' && d?.decision === 'approved' ? {step: 2, badge: answerOf(r)} : awaitsNew(r) ? {step: 1, badge: ['Changed, new proposal coming', 'wait']} : null; };
+export const requestState = r => { const o = orderOf(r), d = r.proposals && decisionOf(r); return o ? {step: 3, badge: orderStage(o)} : r.status !== 'closed' && d?.decision === 'approved' ? {step: 2, badge: answerOf(r)} : awaitsNew(r) ? {step: 1, badge: ['Changed, new proposal coming', 'wait']} : null; };
 export const requestBadge = r => { const s = requestState(r); return s ? badge(...s.badge) : statusBadge(r.status); };
 export const DECISION = {approved: ['Approved', 'won'], changes: ['Changes asked', 'wait'], declined: ['Declined', '']};
 // A request follows its project, so it can hold more than one set of lines: the newest, and the ones each proposal priced.
@@ -35,6 +38,10 @@ const quoted = r => `“${r.project_name}”`;
 // ---------- what a company should do next ----------
 export function clientNext({company, projects, requests, seen, reps = new Map(), now = Date.now()}) {
   const out = [], base = `/portal/c/${company.id}`, isNew = (id, at) => !seen.get(id) || seen.get(id) < at;
+  for (const r of requests) { // an order moves on after the request is closed as won
+    const e = last((r.order_events || []).filter(e => e.step !== 'corrected'));
+    if (e && isNew(r.id, e.created_at)) out.push(act(SOON, `${{placed: 'Order placed', confirmed: 'The maker confirmed the order', moved: 'New delivery date', shipped: 'On its way', delivered: 'Delivered'}[e.step]} for ${quoted(r)}`, e.step === 'moved' ? `Now expected ${date(e.on_date)}${e.was_date ? `, before ${date(e.was_date)}` : ''}.` : `${date(e.on_date)}.${orderOf(r)?.expected_on && e.step !== 'delivered' ? ` Expected ${date(orderOf(r).expected_on)}.` : ''}`, `${base}/r/${r.id}`, e.created_at));
+  }
   for (const r of requests.filter(r => r.status !== 'closed')) {
     const href = `${base}/r/${r.id}`, p = current(r), d = decisionOf(r), left = p?.valid_until ? daysTo(p.valid_until, now) : null, rep = reps.get(r.id) || 'your rep';
     if (p && !d && !r.proposal_outdated) {

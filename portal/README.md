@@ -33,6 +33,7 @@ node portal/test/dealer.browser.mjs     # a dealer, a rep and an admin: prices, 
 node portal/test/home.browser.mjs       # every role's first page, proposal answers, hand-over, sign-in return paths
 node portal/test/public.browser.mjs     # the public site with sign-in: guest, same product again, save, proposal, each role's home
 node portal/test/tools.browser.mjs      # loans, claims, orders, downloads, and who is refused each file
+node portal/test/sales.browser.mjs      # inbox, pipeline, check-ins, order steps, commission, the week and the forecast
 node portal/test/leads.browser.mjs      # the Leads section: search, one lead, and who is refused
 
 node portal/scripts/stack.mjs down      # stop, keep data
@@ -167,12 +168,27 @@ Opens when an admin approves a company as Dealer, and closes at once if the admi
 
 The SIF file is held back until every line has a model number and every manufacturer a code. It carries no list price, because none here is verified. SIF differs between ordering programs: **it has not been imported into one yet**.
 
+## Sales tools
+
+Migration `0015_sales.sql`, `server/sales.mjs` (arithmetic), `sales-views.mjs`, `sales-routes.mjs` and `order-views.mjs`.
+
+- **Inbox** (`/portal/team/inbox`): everything that still needs a first reply, from the website and from calls, emails and visits a rep logs. Each has a rep, or says nobody yet, and a reply time in working days (Monday to Friday; holidays are not known). A private note is not a reply.
+- **Pipeline** (`/portal/team/pipeline`): website requests and projects a rep adds, in one list with value, stage, next step and date. `/pipeline/new?lead=<id>` starts from a lead; its value stays empty, because a permit's cost is not a furniture budget. A project that turns into a website request is linked and counted once.
+- **Forecast** (`/portal/executive/forecast`, CSV): the value is the sent proposal's total, or the rep's estimate. A project without a value is listed as missing one and not counted. Weighted is value times chance.
+- **Check-ins** (`/portal/team/checkins`): designers, dealers and clients, one rep each, with who is due. Nothing is sent from here.
+- **This week** (`/portal/executive/week`): what came in, reply times, quotes, wins, check-ins and stuck work, by rep. Goals show only once an admin sets them.
+- **Commission** (`/portal/admin/commission`, read-only for executives): each manufacturer's rate times the approved net price, at the rate that counted on the order day, against recorded payments. No rate means "No rate set", never an estimate. A wrong payment is cancelled with a reason, not erased. The agreement with each manufacturer decides; this base is an assumption to check.
+- **Orders** (`/portal/c/:id/orders`): clients, designers and dealers follow ordered, confirmed, shipped and delivered, with late dates and every date change. The rep records each step by hand.
+- **Sales rules** (`/portal/admin/rules`): reply time, check-in gap, chance by stage and weekly goals. The first values are placeholders and every page that uses them says so until an admin saves the rules.
+
+No real commission rate, sales figure or goal is in this repository.
+
 ## Not built yet
 
 - Dealers can't send a proposal from here or have it accepted online: they send the PDF. Dealers place their own orders: the SIF file is a starting point, not a submission. There is no tax or freight calculation, no volume breaks and one currency.
 - Designers can't share a presentation by link: they send the PDF. Sample shipping isn't connected to a carrier. Manufacturer links open other sites and aren't rechecked here.
 - Photos on a claim (people describe the problem in words), carrier tracking, email notifications, appointments, comparing versions.
-- Forecast, engagement and time saved: the executive page says they are not measured.
+- Engagement and time saved: the executive page says they are not measured. Commission shares for each rep, and importing a manufacturer's statement.
 - Checking browser prices against a price list on the server.
 - Production: needs its own Cal-only origin (not github.io, which other sites share), HTTPS, a mail provider, shared rate limits, backups and an outside security review.
 
@@ -186,9 +202,10 @@ Signed-in people have `select` only, limited by row policies. Every change goes 
 | Architect / Designer (approved) | Also own spec boards, library, comparisons, sample and file requests | Everything on them; owners set the brand |
 | Client, designer, dealer | Own companies, boards, requests, sent proposals | Save boards, submit requests, answer proposals, message the rep, ask for loans, report problems; owners also invite and remove people |
 | Dealer (approved) | Also own authorized prices, quotes and margins | Quote, issue, message the rep; owners set the brand |
+| Rep | Also unassigned inquiries, projects and firms and their own; never commission | Log inquiries, keep projects and check-ins, hand them over |
 | Rep | Unassigned quote, sample and file requests and their own; never a studio's boards. For assigned dealers: price schedules and shared quotes without the customer or selling prices | Take a request, write notes, proposals, updates and follow-ups, record the order after approval, answer loans and claims, hand over, close as won or lost; prepare dealer prices |
-| Executive | All requests, stages, proposals and notes | Nothing: read-only |
-| Admin | People, staff roles, trade applications, submitted dealer prices, audit history | Grant or revoke staff access (never their own), review trade applications, end trade access, assign dealer reps, approve dealer prices prepared by someone else |
+| Executive | All requests, projects, stages, proposals, notes, check-ins, forecast and commission | Nothing: read-only |
+| Admin | People, staff roles, trade applications, submitted dealer prices, audit history. For commission: request and order numbers, products and amounts, never the client | Set commission rates and sales rules, record commission payments, Grant or revoke staff access (never their own), review trade applications, end trade access, assign dealer reps, approve dealer prices prepared by someone else |
 
 - Once someone has two-step sign-in, a password alone opens nothing. Staff roles only count after it, and can only be granted to someone who has already set it up.
 - Signing out, removal from a company and losing a role take effect immediately, before the token expires.
