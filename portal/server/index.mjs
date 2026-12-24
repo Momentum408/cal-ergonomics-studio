@@ -20,12 +20,13 @@ import {peopleFinder} from './people.mjs';
 import {homeLeads} from './lead-views.mjs';
 import {rulesOf, salesRoutes} from './sales-routes.mjs';
 import {checkState, inbox, salesNext} from './sales.mjs';
+import {readStart, startPage, startedPage} from './start.mjs';
 import {ordersPage} from './order-views.mjs';
 
 const siteRoot = fileURLToPath(new URL('../../', import.meta.url)), assets = fileURLToPath(new URL('../public/', import.meta.url));
 const cfg = loadConfig(), api = backend(cfg), jar = sessions(cfg), cat = catalogue(siteRoot);
 const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
-const ASSETS = new Set(['portal.css', 'gate.js', 'portal.js', 'store.js', 'save.js', 'signed-out.js', 'board-bridge.js', 'leads.js']);
+const ASSETS = new Set(['portal.css', 'gate.js', 'portal.js', 'store.js', 'save.js', 'signed-out.js', 'board-bridge.js', 'leads.js', 'start.js']);
 const SECURITY = {
   'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'same-origin', 'cross-origin-opener-policy': 'same-origin',
   'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
@@ -179,6 +180,18 @@ const guest = {
     const mfa = await asksCode(s.access_token), recovery = type === 'recovery';
     return go(mfa ? '/portal/mfa' : recovery ? '/portal/password' : '/portal/', jar.set(fromAuth(s, {mfa, recovery})));
   },
+  // the public website's "Start a Project" button
+  'GET /portal/start': () => ({title: 'Start a project', scripts: ['start.js'], body: startPage({test: cfg.hosted})}),
+  'POST /portal/start': async ({req, form}) => {
+    const {f, error, send} = readStart(form), again = (status, message) => ({status, title: 'Start a project', scripts: ['start.js'], body: startPage({f, error: message, test: cfg.hosted})});
+    if (error) return again(422, error);
+    if (form.website) return again(422, 'We could not send this. Please leave the hidden field empty, or call us.'); // only a script fills it in
+    try {
+      limit('start:' + (cfg.hosted && String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress), 10, 60);
+      return go('/portal/start/sent?n=' + Number(await api.rpc(null, 'start_project', send)));
+    } catch (e) { if (![422, 429].includes(e.status)) throw e; return again(e.status, e.message); }
+  },
+  'GET /portal/start/sent': ({url}) => ({title: 'Project sent', narrow: true, body: startedPage({number: /^\d{4,9}$/.exec(url.searchParams.get('n') || '')?.[0], test: cfg.hosted})}),
   'POST /portal/api/seal': async ({form}) => { limit('seal:' + form.owner, 30, 5); return {json: {sealed: sealHeld(form.owner, form.text)}}; },
   'POST /portal/logout': async ({session}) => { await endSession(session); return go('/portal/signed-out', jar.clear(), {'clear-site-data': '"cache"'}); },
   'GET /portal/signed-out': () => ({title: 'Signed out', narrow: true, scripts: ['signed-out.js'], body: v.signedOut()}),

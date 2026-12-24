@@ -33,6 +33,7 @@ node portal/test/dealer.browser.mjs     # a dealer, a rep and an admin: prices, 
 node portal/test/home.browser.mjs       # every role's first page, proposal answers, hand-over, sign-in return paths
 node portal/test/public.browser.mjs     # the public site with sign-in: guest, same product again, save, proposal, each role's home
 node portal/test/tools.browser.mjs      # loans, claims, orders, downloads, and who is refused each file
+node portal/test/start.browser.mjs      # the public Start a Project form, from the button to the rep's inbox
 node portal/test/sales.browser.mjs      # inbox, pipeline, check-ins, order steps, commission, the week and the forecast
 node portal/test/leads.browser.mjs      # the Leads section: sectors, filters, one lead, and who is refused
 node portal/test/sign-in-switch.browser.mjs   # the authenticator switch, off and on again; run it on its own
@@ -180,6 +181,7 @@ The SIF file is held back until every line has a model number and every manufact
 
 Migration `0015_sales.sql`, `server/sales.mjs` (arithmetic), `sales-views.mjs`, `sales-routes.mjs` and `order-views.mjs`.
 
+- **Start a Project** (`/portal/start`): the public form behind the website's button, open to anyone. It asks what Cal's own form asks, can include the products on a guest's project board, and leaves the project in the Inbox without a rep (source "Website form"). Limits: 10 an hour from one address and 30 an hour in all, then it asks people to call. It sends no email to anyone. The public files still link to `cal-ergonomics.com/start-a-project/`; `server/site.mjs` points them here only when the portal serves the site, so GitHub Pages keeps the working external form.
 - **Inbox** (`/portal/team/inbox`): everything that still needs a first reply, from the website and from calls, emails and visits a rep logs. Each has a rep, or says nobody yet, and a reply time in working days (Monday to Friday; holidays are not known). A private note is not a reply.
 - **Design firms** (`/portal/team/leads/firms`, `server/firms.mjs`): the architects and designers named on leads, ranked by projects from the last year, then by cost of work, with contacts, Find people and the projects. Different spellings of one firm are joined; `same_firm` in `leads/rules.json` holds the ones no rule can tell.
 - **Find people** (`/portal/team/leads/<id>/find`): asks People Data Labs who holds the sector's job titles at one company on the lead. It sends the company and the titles, asks for at most five people, and shows name, title, company and LinkedIn link; the rep opens the profile and saves the right one. LinkedIn itself is never read. Each person returned costs one credit; no match is free. What was found is kept in `people_searches` (migration `0016`), so opening it again is free; a list can be searched again after a month. It needs `CAL_PDL_KEY` (optional, a private server setting, never in the repository). `test/people.test.mjs` uses made-up answers only.
