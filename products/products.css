@@ -1162,12 +1162,12 @@ article > a + .sp-browse{margin-left:1.4rem}
 #about .lines-link{display:inline-flex;align-items:center;gap:.5rem;min-height:2.9rem;padding:.4rem 1.3rem;border:1px solid var(--ink);border-radius:2rem;text-decoration:none;color:var(--ink);transition:background .2s,color .2s}
 #about .lines-link:hover{background:var(--ink);color:#0d2022}
 /* Fade-ins (only when motion is allowed; about.js adds .ab-anim) */
-#about.ab-anim [data-reveal]:not(h2){opacity:0;transform:translateY(18px);transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
-#about.ab-anim [data-reveal].in:not(h2){opacity:1;transform:none}
+#about.ab-anim [data-reveal]:not(h1,h2){opacity:0;transform:translateY(18px);transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+#about.ab-anim [data-reveal].in:not(h1,h2){opacity:1;transform:none}
 #about.ab-anim .ab-box[data-reveal].in{transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),border-color .2s,box-shadow .25s}
 #about.ab-anim .ab-box[data-reveal].in:hover{transform:translateY(-2px)}
-#about.ab-anim h2 .ab-w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(4px);transition:opacity .6s ease calc(var(--i)*55ms),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--i)*55ms),filter .6s ease calc(var(--i)*55ms)}
-#about.ab-anim h2.in .ab-w{opacity:1;transform:none;filter:none}
+#about.ab-anim :is(h1,h2) .ab-w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(4px);transition:opacity .6s ease calc(var(--i)*55ms),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--i)*55ms),filter .6s ease calc(var(--i)*55ms)}
+#about.ab-anim :is(h1,h2).in .ab-w{opacity:1;transform:none;filter:none}
 #about.ab-anim .ab-box[open] ul,#about.ab-anim .ab-box[open] .ab-body{animation:abFade .45s ease both}
 @keyframes abFade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 /* Lines page: colour per manufacturer, full-colour logos, drop shadows (Artur 2026-12-21) */
@@ -1194,7 +1194,7 @@ article > a + .sp-browse{margin-left:1.4rem}
 .lib-grid .grp-t span{font-size:.8rem;color:var(--muted,#c1d5d7)}
 @media (max-width:700px){.lib-genres{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--pad,1rem));padding-inline:var(--pad,1rem)}.lib-genres::-webkit-scrollbar{display:none}.lib-genres a{flex:none}}
 /* No italics in headings (Artur 2026-12-21) */
-h1 em,h2 em,h3 em,.h1-serif em,.firm h2 em{font-style:normal!important}
+h1 em,h2 em,h3 em,.h1-serif em,.firm :is(h1,h2) em{font-style:normal!important}
 /* Lines page: bigger product pictures, stacked under the logo */
 .mk-card a{grid-template-columns:1fr!important;grid-template-rows:auto auto 1fr!important;align-items:start!important}
 .mk-card .mk-media{aspect-ratio:4/3!important;width:100%;display:grid;place-items:center;overflow:hidden}
@@ -1326,3 +1326,12 @@ div.bld-view{cursor:crosshair;padding:0}
 .bld-3d .orbit-status{position:absolute;inset:auto 0 45% 0;text-align:center;font-size:.8rem;color:#b9cfd1}
 .bld-enlarge{all:unset;position:absolute;top:.55rem;right:.55rem;z-index:3;cursor:pointer;width:2rem;height:2rem;display:grid;place-items:center;border-radius:50%;background:#081618cc;color:#e2efee}
 .is3d .bld-lens{width:8rem;height:8rem;background-size:400%}
+
+/* notices in the builder: a link's configuration, a model that isn't listed, options that don't apply */
+.bld-notice{margin:0 0 12px;padding:10px 14px;border-radius:8px;background:#fbeedd;color:#4b3210;font-size:14px;line-height:1.5}.bld-notice a{color:inherit}
+.linkish{border:0;background:none;padding:4px 0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bld-room select{max-width:100%;min-height:40px}.truly-cta [hidden],.stage-3d[hidden]{display:none}.studio-gone{margin:0;font-size:14px}.studio-gone[hidden]{display:none}
+.bld-stage>.fine{grid-column:1/-1;margin:0;padding:0 .9rem .8rem}
+@media(max-width:900px){.bld-stage.is3d:not(.big){grid-template-columns:8.5rem 1fr;padding-top:2.6rem}.bld-stage.is3d:not(.big) .bld-view{aspect-ratio:1}.bld-stage.is3d:not(.big) .bld-3d{inset:0}.bld-stage.is3d:not(.big) .orbit-bar{display:none}}
+
+@media (max-width:374px){.lib-tools{flex-wrap:wrap}.models{grid-template-columns:minmax(0,1fr)!important}.models .model{grid-template-columns:4.5rem minmax(0,1fr)}.model .model-name{padding-right:0!important}}

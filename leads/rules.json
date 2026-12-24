@@ -1,0 +1,55 @@
+{
+  "about": "Points used to rank project leads, out of 100. These are starting guesses, not measured results. Change them once Cal has real wins and losses to compare.",
+  "size_sqft": [[5000, 6, "small space"], [20000, 18, "modest space"], [150000, 30, "a size a rep firm can win and serve"], [300000, 22, "large project"], [null, 14, "very large, so furniture standards are probably already set"]],
+  "size_value": [[100000, 4, "small job"], [500000, 14, "modest job"], [5000000, 30, "a full fit-out budget"], [20000000, 22, "large job"], [null, 14, "very large job"]],
+  "size_unknown": 8,
+  "sector": {"office": [25, "office furniture is the core of the 14 lines"], "healthcare": [23, "seating, signs and tables suit clinics"], "lab": [23, "Erfi technical benches and task seating suit labs"], "education": [22, "Flexxform and SurfaceWorks suit schools"], "government": [18, "public buyers often purchase through set agreements"], "hospitality": [12, "tables and ShadowSpec shade, less seating"], "other": [6, "unclear fit"]},
+  "age_days": [[30, 25, "news from the last month"], [90, 20, "news from the last three months"], [180, 12, "three to six months old, furniture may be chosen"], [365, 5, "over six months old, probably late"], [null, 0, "over a year old"]],
+  "place": {
+    "near": [20, "close to the Cupertino showroom", ["cupertino", "san jose", "santa clara", "sunnyvale", "mountain view", "palo alto", "campbell", "los gatos", "saratoga", "milpitas", "los altos", "menlo park", "redwood city", "fremont"]],
+    "bay": [16, "in the Bay Area", ["san francisco", "south san francisco", "oakland", "berkeley", "emeryville", "san mateo", "foster city", "burlingame", "hayward", "pleasanton", "walnut creek", "concord", "san ramon", "alameda", "san rafael", "newark", "livermore", "dublin", "vallejo", "brisbane", "san carlos", "belmont"]],
+    "far": [6, "outside the Bay Area list"]
+  },
+  "caution": [-10, "there is a warning on this lead"],
+  "lines": {
+    "office": "Task and conference seating from OM Seating, workstations and privacy booths from Sunline, acoustic panels from MergeWorks.",
+    "healthcare": "Seating from OM Seating, tables and carts from SurfaceWorks, wayfinding signs from People Signs.",
+    "lab": "Height-adjustable technical benches from Erfi, task seating and stools from OM Seating.",
+    "education": "Soft seating from Flexxform, training tables and lecterns from SurfaceWorks, stacking chairs from OM Seating.",
+    "government": "Panel workstations from Sunline, seating from OM Seating, wayfinding signs from People Signs.",
+    "hospitality": "Custom tables from StudioWise, commercial umbrellas from ShadowSpec.",
+    "other": "Seating, tables, workstations, lighting and signs."
+  },
+  "items_when": [
+    ["phone booth|private call", "sun-booth", "a booth for calls and focused work"],
+    ["(con|com)ference|meeting room|board ?r?oom", "sw-conference", "tables for the meeting rooms"],
+    ["open (private )?office", "sun-signature", "workstations for the open office"],
+    ["lobby|reception|lounge|amenit", "ff-lounge", "lounge seating for the reception or shared area"],
+    ["break ?roo|kitchenette|pantry|dining", "si-cafe", "café tables for the break room"],
+    ["training|assembly", "sw-training", "flip-top tables for rooms that change use"]
+  ],
+  "items": {
+    "office": [["om5-evolved", "one adjustable task chair that people of different sizes can share"], ["sun-booth", "a booth for calls and focused work in an open office"], ["echodeco-clouds", "ceiling panels that quiet open areas"]],
+    "healthcare": [["ginny", "cleanable guest seating for waiting and exam rooms, including bariatric"], ["pt-247", "chairs for stations used around the clock"], ["ps-wayfinding", "ADA and wayfinding signs"]],
+    "lab": [["erfi-connect", "technical benches with ESD safety and power at the bench"], ["pac-lab-stools", "stools for bench and counter work"], ["om5-evolved", "task chairs for the desks next to the lab"]],
+    "education": [["ff-modular", "soft seating that changes shape with the room"], ["sw-training", "flip-top tables for rooms that reset between sessions"], ["tibidi", "stacking chairs for multipurpose rooms"]],
+    "government": [["sun-signature", "workstations that fit a budget and can be reconfigured"], ["yes", "one seating series across a whole floor"], ["ps-wayfinding", "ADA and wayfinding signs"]],
+    "hospitality": [["stw-tables", "designed tables for dining and break areas"], ["stw-exterior", "tables for terraces"], ["shadowspec-unity", "large umbrellas for patios and pools"]],
+    "other": [["om5-evolved", "one adjustable task chair that people of different sizes can share"], ["sw-conference", "tables for meeting rooms"], ["lc-lighting", "glare-free light for the task"]]
+  },
+  "same_firm": {"asd": "asd sky", "huntsman ag": "huntsman architectural group", "kamus keller turpin": "kamus keller"},
+  "titles": {
+    "office": {"buy": ["Workplace Director", "Facilities Manager", "Head of Real Estate", "Office Manager"], "specify": ["Interior Designer", "Workplace Strategist", "Project Architect"]},
+    "healthcare": {"buy": ["Facilities Director", "Supply Chain Manager", "Practice Manager"], "specify": ["Healthcare Interior Designer", "Interior Designer", "Healthcare Planner"]},
+    "lab": {"buy": ["Lab Operations Manager", "Facilities Manager", "EHS Manager"], "specify": ["Lab Planner", "Interior Designer", "Project Architect"]},
+    "education": {"buy": ["Facilities Director", "Purchasing Director", "Chief Business Officer"], "specify": ["Interior Designer", "Education Planner", "Project Architect"]},
+    "government": {"buy": ["Facilities Manager", "Purchasing Manager", "Capital Projects Manager"], "specify": ["Interior Designer", "Project Architect"]},
+    "hospitality": {"buy": ["General Manager", "Purchasing Manager", "Facilities Manager"], "specify": ["Hospitality Designer", "Interior Designer"]},
+    "other": {"buy": ["Facilities Manager", "Purchasing Manager", "Office Manager"], "specify": ["Interior Designer", "Project Architect"]},
+    "contractor": ["Project Manager", "Preconstruction Manager"],
+    "owner": ["Property Manager", "Asset Manager"],
+    "dealer": ["Account Manager", "Sales Representative", "Project Manager"]
+  },
+  "strong": 75,
+  "fair": 55
+}

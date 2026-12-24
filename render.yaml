@@ -1,0 +1,24 @@
+# The private online test of the portal, on Render's free plan. Values marked sync: false are typed in Render, never here.
+services:
+  - type: web
+    name: cal-portal-test
+    runtime: node
+    plan: free
+    region: oregon
+    autoDeployTrigger: "off"
+    buildCommand: node --version
+    startCommand: node portal/server/index.mjs
+    envVars:
+      - {key: NODE_VERSION, value: "22"}
+      - {key: CAL_PORTAL_ENV, value: hosted-test}
+      - {key: CAL_SUPABASE_REF, sync: false}
+      - {key: CAL_SUPABASE_PUBLISHABLE_KEY, sync: false}
+      - {key: CAL_INSTANCE_ID, sync: false}
+      - {key: CAL_PDL_KEY, sync: false} # optional: turns on Find people
+      - {key: CAL_MAIL_ALLOWED, sync: false} # optional, with the next five: whose mailboxes may connect
+      - {key: CAL_GOOGLE_ID, sync: false}
+      - {key: CAL_GOOGLE_SECRET, sync: false}
+      - {key: CAL_MICROSOFT_ID, sync: false}
+      - {key: CAL_MICROSOFT_SECRET, sync: false}
+      - {key: CAL_MICROSOFT_TENANT, sync: false}
+      - {key: CAL_COOKIE_KEY, generateValue: true}

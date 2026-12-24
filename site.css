@@ -1,8 +1,8 @@
 /* Firm content pulled from cal-ergonomics.com: what we do, the 14 lines, team, footer */
 .firm{max-width:100rem;margin:auto;padding:clamp(3rem,7vw,7rem) var(--pad) 0}
 .firm .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .9rem;color:#b9cfd2}
-.firm h2{font:400 clamp(2.6rem,5.2vw,5.4rem)/.98 "Instrument Serif",Georgia,serif;letter-spacing:-.04em;margin:0;text-wrap:balance}
-.firm h2 em{font-weight:400}
+.firm :is(h1,h2){font:400 clamp(2.6rem,5.2vw,5.4rem)/.98 "Instrument Serif",Georgia,serif;letter-spacing:-.04em;margin:0;text-wrap:balance}
+.firm :is(h1,h2) em{font-weight:400}
 .firm .lede{max-width:56ch;line-height:1.55;margin:1.1rem 0 0;font-size:clamp(1rem,1.15vw,1.12rem)}
 .assist{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem;list-style:none;padding:0;margin:2.4rem 0 0}
 .assist li{border-top:1px solid var(--ink);padding-top:1rem;line-height:1.5}

@@ -23,8 +23,8 @@ from light_layer import blocks, scope  # noqa: E402
 ROOT = os.path.join(HERE, '..', '..')
 # One sheet per kind of page, each built only from the stylesheets that page loads, in the same order.
 SHEETS = {
-    'assets/templates-home.css': ['homepage.css', 'corporate/chapter.css', 'spaces/space-room.css', 'site.css'],
-    'assets/templates-pages.css': ['products/bundle.css', 'showroom/showroom.css'],
+    'assets/templates-home.css': ['homepage.css', 'corporate/chapter.css', 'spaces/space-room.css', 'site.css', 'assets/shell.css'],
+    'assets/templates-pages.css': ['products/bundle.css', 'showroom/showroom.css', 'assets/shell.css'],
 }
 ROOM = 'office-surface/room.css'   # lives in a shadow root, so it gets its own file
 
