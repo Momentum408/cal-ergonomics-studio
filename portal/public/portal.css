@@ -210,3 +210,8 @@ main details.card>summary{flex-wrap:nowrap}.stacks a b,td b{font-weight:600}.sta
 .page-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 1rem;padding:1rem 0}.page-row>div{flex:1 1 16rem;min-width:0}.page-form{gap:.8rem}.page-form>details>summary{overflow-wrap:anywhere}.page-form>details>.form{padding-top:1rem}.page-row:first-child{border-top:0}.page-form textarea{field-sizing:content;min-height:2.9rem;resize:vertical}.page-form .photo-field{align-items:flex-start}.page-form .photo-field>.form{flex:1 1 15rem;min-width:0}.page-form .photo-field>img{object-fit:cover}
 .page-acts{position:sticky;bottom:0;background:var(--paper);padding:.8rem 0;z-index:2;border-top:1px solid var(--line)}
 @media (max-width:620px){.page-acts{position:static}}
+/* Website colors: one card for each template */
+.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr));gap:1rem;margin:0;padding:0;border:0;min-width:0}
+.look{gap:.4rem}.look label{display:grid;gap:.5rem;cursor:pointer}.look img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.look-name{display:flex;align-items:center;gap:.6rem;min-height:2.75rem}.look-name input{width:1.3rem;height:1.3rem;min-height:0;margin:0;accent-color:var(--ink)}.look:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.look p a{display:inline-block;padding:.5rem 0}

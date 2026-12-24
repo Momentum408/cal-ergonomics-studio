@@ -3,6 +3,7 @@
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {HttpError} from './backend.mjs';
+import {coloured} from './site-colors.mjs';
 import {PAGES, pieces, rewrite} from './site-pages.mjs';
 import * as v from './page-views.mjs';
 
@@ -37,7 +38,7 @@ export function pageRoutes({base, editor, get, rpc, go, one, attempt, changed, r
     }, error => edit(ctx, p, {error, d, form})); }],
     [`GET ${ONE}/preview`, async ({ctx, m}) => { editor(ctx); const p = pageOf(m), [html, row] = await Promise.all([source(p), rowOf(ctx, p)]);
       // the draft first, then everything else that is published, as a visitor would get it
-      return {preview: v.preview(p, record.current().page(p.path, rewrite(p, html, row.draft), {draft: true}))}; }],
+      return {preview: v.preview(p, coloured(record.current().page(p.path, rewrite(p, html, row.draft), {draft: true}), record.template()))}; }],
     [`POST ${ONE}/restore`, ({ctx, m, form}) => { editor(ctx); const p = pageOf(m); return attempt(async () => { if (!/^\d{1,6}$/.test(form.to)) throw new HttpError(404, 'Not found.'); await changed(ctx, () => rpc(ctx, 'restore_site_page', {p_id: p.id, p_version: +form.version || 0, p_to: +form.to})); return go(`${P}/${p.id}?saved=published`); }, error => edit(ctx, p, {error})); }],
   ];
 }

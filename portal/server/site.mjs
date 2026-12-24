@@ -8,6 +8,7 @@ import {createReadStream} from 'node:fs';
 import {readFile, stat} from 'node:fs/promises';
 import {extname, join, normalize} from 'node:path';
 import {hinted} from './session.mjs';
+import {coloured} from './site-colors.mjs';
 import {PHOTO} from './site-record.mjs';
 
 const TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml',
@@ -42,6 +43,7 @@ export async function serveSite(req, res, root, pathname, record) {
     const held = hinted(req), gate = `<script src="/portal/assets/gate.js"${held ? ' data-held' : ''}></script>`;
     let page = await readFile(file, 'utf8');
     if (overlay?.on) page = overlay.page(path, page);
+    page = coloured(page, record?.template(), new URLSearchParams(req.url.split('?')[1]).get('template'));
     page = page.replaceAll(START, '/portal/start');
     if (held) page = page.replace(/<script\b([^>]*)>/gi, (tag, attrs) => { const type = /\btype="([^"]*)"/i.exec(attrs)?.[1]; return !type || type === 'module' ? `<script type="text/cal-held"${type ? ` data-held-type="${type}"` : ''}${attrs.replace(/\btype="[^"]*"/i, '')}>` : tag; });
     page = /<head\b[^>]*>/i.test(page) ? page.replace(/<head\b[^>]*>/i, m => m + gate) : page.replace(/^(\s*<!doctype[^>]*>)?/i, m => m + gate);
