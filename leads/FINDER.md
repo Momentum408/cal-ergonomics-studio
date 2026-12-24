@@ -4,10 +4,12 @@ Find new projects in the Bay Area that will need commercial furniture and refres
 You find and explain. You never contact anyone: no email, call, form or message to anyone on the list, and you never press Send.
 
 1. Point `CAL_LEADS_DATA` at the folder that holds the working `leads.json`. It is never in this repository, which is public.
+   Leads added online with "Find new leads" come first: import them into this file before searching, so nothing is lost or found twice.
 2. Permits: `node leads/cli.mjs permits sf --min 250000`, then `node leads/cli.mjs permits sj`. Behind a proxy, set `NODE_USE_ENV_PROXY=1`.
    Zero permits read, or an error, means the source failed: say so, and don't report a quiet week.
-3. News: search the last 14 days for office, R&D and lab leases or subleases; headquarters moves; new clinics; school, college
-   and city building projects. Useful places: The Registry, The Real Deal, Business Times and Business Journal, city and
+3. News: search the last 14 days for office, R&D and lab leases or subleases; headquarters moves; and city building projects.
+   Search healthcare (hospital and clinic openings and expansions), education (school and college bond projects, new buildings)
+   and labs (life science leases) separately each week, because permits show few of them. Useful places: The Registry, The Real Deal, Business Times and Business Journal, city and
    district pages, company filings. Cover San Francisco, the Peninsula, the South Bay and the East Bay.
    - Keep a lead only if a page names the company (or address), the city and a date. Follow it up with one search about that
      deal. Sources often disagree, so look for a renewal, a move that is already finished, or a wrong size.

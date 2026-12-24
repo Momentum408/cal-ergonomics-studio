@@ -22,9 +22,10 @@ try {
   const [desk, boss, guest] = await Promise.all([rep, exec, client].map(open));
   await desk.goto(at('/portal/team')); await desk.click('.tabs >> text=Leads'); await desk.waitForSelector('h1:text-is("Leads")');
   await desk.fill('[name=q]', run); assert.equal(await desk.locator('.leads tbody tr:visible').count(), 2);
-  await desk.selectOption('[name=city]', 'Oakland'); assert.equal(await desk.locator('.leads tbody tr:visible').count(), 1);
+  for (const g of await desk.locator('[data-group]:visible').all()) assert.match(await g.locator('[data-count]').innerText(), new RegExp(`^${await g.locator('tbody tr:visible').count()} project`)); // each sector counts what it shows
+  assert.equal(await desk.locator('button:text-is("Find new leads")').count(), 1); await desk.selectOption('[name=city]', 'Oakland'); assert.equal(await desk.locator('.leads tbody tr:visible').count(), 1);
   await desk.fill('[name=q]', 'nothing like this'); await desk.waitForSelector('[data-none]:visible'); await desk.fill('[name=q]', run);
-  await desk.click('.leads tbody tr:visible a'); await desk.waitForSelector('h2:text-is("Who is on it")');
+  await desk.click('.leads tbody tr:visible a'); await desk.waitForSelector('h2:text-is("Who is on it")'); assert.equal(await desk.locator('.pitch li').count(), 3);
   const one = `/portal/team/leads/${mine[0].id}`; await desk.goto(at(one)); await desk.click('#contacts li:nth-child(2) >> text=Email'); await desk.waitForSelector('h1:text-is("Sam Example")');
   await desk.fill('[data-to]', 'sam@studio.test'); await desk.fill('[data-subject]', 'Chairs & desks'); const link = k => desk.getAttribute(`[data-open=${k}]`, 'href');
   assert.match(await link('mail'), /^mailto:sam@studio\.test\?subject=Chairs%20%26%20desks&body=Hello%20Sam/); assert.equal(new URL(await link('gmail')).searchParams.get('su'), 'Chairs & desks'); assert.equal(new URL(await link('outlook')).searchParams.get('to'), 'sam@studio.test');

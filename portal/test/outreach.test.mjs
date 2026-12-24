@@ -24,7 +24,14 @@ test('the email names the project, the source, three items, who is writing and h
   assert.doesNotMatch(m.body, /undefined|commission|\$\d/); assert.match(call(l, reach(l, 0), cat, 'Rae Rep').pitch, /OM5/);
 });
 test('pages escape what they show, and only open the rep’s own phone or email', () => {
-  const pages = [lead({l}), phone({l, c: reach(l, 1), cat, sender: 'Rae'}), write({l, c: reach(l, 1), cat, sender: 'Rae'})].map(String);
+  const pages = [lead({l, cat}), phone({l, c: reach(l, 1), cat, sender: 'Rae'}), write({l, c: reach(l, 1), cat, sender: 'Rae'})].map(String);
   for (const p of pages) assert.doesNotMatch(p, /Sam <b>|<form|undefined/);
   assert.match(pages[1], /href="tel:\+14085550101"/); assert.match(pages[2], /href="mailto:info@studio\.test\?subject=/);
+});
+test('rooms the project mentions come first in what to pitch, and never repeat', () => {
+  const ids = what => itemsFor({sector: 'office', what}, cat).map(i => i.id);
+  assert.deepEqual(ids('New partitions and finishes.'), ['om5-evolved', 'sun-booth', 'echodeco-clouds']);
+  assert.deepEqual(ids('(4) single person phone booths.'), ['sun-booth', 'om5-evolved', 'echodeco-clouds']);
+  assert.deepEqual(ids('Open office, meeting rooms and break rooms.'), ['sw-conference', 'sun-signature', 'om5-evolved']);
+  for (const [, id] of RULES.items_when) assert.ok(cat.has(id) && cat.details(id).page, id);
 });

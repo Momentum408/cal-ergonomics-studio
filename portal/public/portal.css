@@ -115,8 +115,9 @@ section>.cards{margin-top:.8rem}.stats.four{grid-template-columns:repeat(4,1fr)}
 .badge.bad{background:var(--bad);color:#fff}.stats.four:has(li:nth-child(5)){grid-template-columns:repeat(5,1fr)}@media (max-width:620px){.stats.four:has(li:nth-child(5)){grid-template-columns:1fr 1fr}}.fine+.fine{margin-top:0}
 .btn.go{background:var(--coral);border-color:var(--coral);color:#081618}.btn.go:hover{background:#f7a189}.variants.solo>li{border:0;padding:0}.top nav a.btn{padding:.45rem 1.1rem;min-height:2.6rem;display:inline-flex}.top nav a.btn:hover{text-decoration:none}.top :focus-visible{outline-color:var(--coral)}.top nav ul{display:flex;gap:1.4rem;align-items:center}
 details.card>form,details.card>.form{margin-top:.6rem}
-.firms{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}.firms .btn{gap:.5rem}.leads{font-size:.95rem}.leads td:nth-child(4){min-width:15rem}.leads td:nth-child(5),.leads td:last-child{white-space:nowrap}
-@media (max-width:620px){.leads td:nth-child(4){min-width:0}}
+.firms{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}.firms .btn{gap:.5rem}.leads{font-size:.95rem}.leads td:nth-child(3){min-width:14rem}.leads td:nth-child(4),.leads td:last-child{white-space:nowrap}
+@media (max-width:620px){.leads td:nth-child(3){min-width:0}}
+.picks{display:grid;gap:.35rem;min-width:9.5rem;list-style:none;padding:0;margin:0}.sector{margin-top:1.4rem}.sector>summary{cursor:pointer;padding:.5rem 0}.sector>summary h3{display:inline;font-size:1.25rem}.sector>.scroll{margin-top:.4rem}.pitch li{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:.9rem}.pitch img{width:4.5rem;height:4.5rem;object-fit:contain}
 /* help, jump links on long pages, and targets big enough for a thumb */
 .help{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .4rem}.head>.row{gap:.4rem 1rem}[id]{scroll-margin-top:1rem}
 .jump ul{display:flex;flex-wrap:wrap;gap:.45rem}.jump a{display:flex;align-items:center;min-height:2.75rem;padding:.3rem 1rem;border:1px solid var(--line);border-radius:99px;background:var(--card);text-decoration:none}.jump a:hover{background:var(--soft)}

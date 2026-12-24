@@ -20,6 +20,14 @@
     "hospitality": "Custom tables from StudioWise, commercial umbrellas from ShadowSpec.",
     "other": "Seating, tables, workstations, lighting and signs."
   },
+  "items_when": [
+    ["phone booth|private call", "sun-booth", "a booth for calls and focused work"],
+    ["(con|com)ference|meeting room|board ?r?oom", "sw-conference", "tables for the meeting rooms"],
+    ["open (private )?office", "sun-signature", "workstations for the open office"],
+    ["lobby|reception|lounge|amenit", "ff-lounge", "lounge seating for the reception or shared area"],
+    ["break ?roo|kitchenette|pantry|dining", "si-cafe", "café tables for the break room"],
+    ["training|assembly", "sw-training", "flip-top tables for rooms that change use"]
+  ],
   "items": {
     "office": [["om5-evolved", "one adjustable task chair that people of different sizes can share"], ["sun-booth", "a booth for calls and focused work in an open office"], ["echodeco-clouds", "ceiling panels that quiet open areas"]],
     "healthcare": [["ginny", "cleanable guest seating for waiting and exam rooms, including bariatric"], ["pt-247", "chairs for stations used around the clock"], ["ps-wayfinding", "ADA and wayfinding signs"]],

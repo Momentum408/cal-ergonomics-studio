@@ -4,9 +4,10 @@ import {plain} from './score.mjs';
 const HOME = /dwelling|apartment|\badu\b|residential|single.family|duplex|kitchen remodel/i;
 const FITOUT = /tenant improvement|\bt\.?i\.?\b|partition|interior|remodel|renovat|build.?out|furniture|conference room|reconfigur|new (office|clinic|school|lab)/i;
 // work on the building itself, which buys no furniture
-const TRADE = /re-?roof|sprinkler|fire alarm|solar|photovoltaic|ev charg|water heater|\bsign\b|seismic|antenna|elevator moderni|abatement|\bhvac\b|\bahu\b|air handl|fluid cooler|exterior|enclosure|\brepair\b|\bmep submittal|deferred electrical|\bmech(anical)?\b( (&|and|modif)|:)|pneumatic|fuel tank/i;
-const SPACE = /\boffices?\b|clinic|medical|dental|hospital|laborator|\blab\b|r ?& ?d|school|classroom|college|university|library|manufactur/i;
-export const sectorOf = s => /clinic|medical|dental|hospital/i.test(s) ? 'healthcare' : /laborator|\blab\b|r ?& ?d|biotech|manufactur/i.test(s) ? 'lab' : /school|classroom|college|university|library/i.test(s) ? 'education' : 'office';
+const TRADE = /re-?roof|sprinkler|fire alarm|solar|photovoltaic|ev charg|water heater|\bsign\b|seismic|antenna|elevator moderni|abatement|\bhvac\b|\bahu\b|air handl|fluid cooler|exterior|enclosure|\brepair\b|\bmep submittal|deferred electrical|\bmech(anical)?\b( (&|and|modif)|:)|pneumatic|fuel tank|tool install|chiller|transformer|freezer|\bpv\b|battery/i;
+const PLANT = /\b(tool|equipment|rack|chiller|pv) install|\bdi water\b/i; // San José titles for machines, filed as tenant improvements
+const SPACE = /\boffices?\b|clinic|medical|dental|hospital|laborator|\blab\b|r ?& ?d|school|classroom|college|university|library|manufactur|day.?care|child care|nursing/i;
+export const sectorOf = s => /clinic|medical|dental|hospital|nursing/i.test(s) ? 'healthcare' : /laborator|\blab\b|r ?& ?d|biotech|manufactur/i.test(s) ? 'lab' : /school|classroom|college|university|library|day.?care|child care/i.test(s) ? 'education' : 'office';
 // use: what the city says the space is. work: what the applicant wrote.
 export const wanted = (use, work, value, min) => value >= min && SPACE.test(use) && !HOME.test(use) && FITOUT.test(work) && !(TRADE.test(work) && !/partition|(?<!for |supporting )(tenant improvement|\bt\.?i\.?\b)/i.test(work));
 
@@ -70,7 +71,7 @@ export function addTeam(leads, contacts) {
 
 // "(STAR) EXAMPLE CO (BEPM 100%) TENANT IMPROVEMENT" names the tenant once the city's codes are removed
 export function tenantOf(s) {
-  const name = nice(nice(s).replace(/\([^)]*\)/g, ' ').replace(/\bSRP\b/g, ' ')).replace(/\s*\b(market.ready|spec suite|tenant improvement|office ti|ti|conference room|interior|remodel|renovation|new)\b.*$/i, '').replace(/[-–:,#\s]+$/, '');
+  const name = nice(nice(s).replace(/\([^)]*\)/g, ' ').replace(/\bSRP\b/g, ' ')).replace(/\s*\b(market.ready|spec suite|tenant improvement|office ti|ti|conference room|partitions?|ada upgrades?|interior|remodel|renovation|new)\b.*$/i, '').replace(/[-–:,#\s]+$/, '');
   if (!/[a-z]{2}/i.test(name) || /^(office|suite|floor|level|bldg|building|mob)\b/i.test(name)) return '';
   return name.split(' ').map(w => w.length > 3 ? title(w) : w).join(' ');
 }
@@ -80,17 +81,17 @@ const part = s => String(s ?? '').trim().split(/\s{2,}/)[0]; // San José writes
 export function fromSanJose(rows, min) {
   const out = [];
   for (const r of rows) {
-    const value = money(r.PERMITVALUATION), use = nice(r.SUBTYPEDESCRIPTION), work = nice(r.FOLDERNAME);
+    const value = money(r.PERMITVALUATION), use = nice(r.SUBTYPEDESCRIPTION), work = nice(r.FOLDERNAME).replace(/\brefile code case\s*/i, '');
     const [street, unit] = title(String(r.gx_location ?? '').replace(/,.*$/, '')).split(/ (?=\d+$)/);
     // the city files air-conditioning swaps as "Tenant Improvement" too, so its label only counts when the title is silent
     const words = TRADE.test(work) ? work : `${work} ${nice(r.WORKDESCRIPTION)}`;
-    if (!street || !/commercial/i.test(r.FOLDERDESC) || !wanted(use, words, value, min)) continue;
+    if (!street || !/commercial/i.test(r.FOLDERDESC) || PLANT.test(work) || !wanted(use, words, value, min)) continue;
     const org = tenantOf(work), sqft = money(r.SQUAREFOOTAGE);
     const owner = firm(part(r.OWNERNAME)), builder = firm(part(r.CONTRACTOR)) || firm(part(r.APPLICANT));
     out.push({org, address: [street, unit && `unit ${unit}`].filter(Boolean).join(', '), city: 'San Jose', sector: sectorOf(use), value,
       sqft: sqft >= 1000 ? sqft : null, // smaller figures are placeholders
       status: 'Permit issued', what: `${sentence(written(plainWork(work, org)))}. The city lists the space as ${use.toLowerCase()}.`, team: team([['Contractor', COMPANY.test(builder) && builder], ['Building owner', COMPANY.test(owner) && owner]]), caution: warn(org, work), signalDate: day(r.ISSUEDATE), record: true,
-      key: `permit:sj:${plain(`${street} ${unit ?? ''}`)}`, sources: [{title: `San José building permit ${nice(r.FOLDERNUMBER)}`, url: 'https://data.sanjoseca.gov/dataset/last-30-days-building-permits'}]});
+      key: `permit:sj:${plain(`${street} ${unit ?? ''}`)}`, sources: [{title: `San José building permit ${nice(r.FOLDERNUMBER)}`, url: 'https://data.sanjoseca.gov/dataset/active-building-permits'}]});
   }
   return oneEach(out);
 }
@@ -100,24 +101,34 @@ async function getJson(url) {
   if (!r.ok) throw new Error(`${new URL(url).host} answered ${r.status}`);
   return r.json();
 }
+// Clinics, schools and labs file far fewer permits than offices, so they are searched further back and at a lower cost.
+export const OTHER = {days: 180, min: 100000};
+const SF_OTHER = ['clinic', 'medical', 'hospital', 'nursing', 'school', 'library', 'day care', 'child care', 'manufactur', 'laborator'];
+const since = (now, days) => new Date(now - days * 864e5).toISOString().slice(0, 10);
+const offices = l => l.sector === 'office', others = l => l.sector !== 'office';
 export const CITIES = {
   async sf({days, min, now = Date.now()}) {
-    const since = new Date(now - days * 864e5).toISOString().slice(0, 10), size = 5000, rows = [];
+    const size = 5000, rows = async (from, use) => {
+      const all = [];
+      for (let offset = 0; ; offset += size) {
+        const page = await getJson('https://data.sf.gov/resource/i98e-djp9.json?' + new URLSearchParams({$where: `(issued_date >= '${from}' OR filed_date >= '${from}')${use}`, $order: ':id', $limit: size, $offset: offset}));
+        all.push(...page);
+        if (page.length < size) return all;
+      }
+    };
+    const [recent, rest] = await Promise.all([rows(since(now, days), ''), rows(since(now, OTHER.days), ` AND (${SF_OTHER.map(u => `proposed_use like '%${u}%'`).join(' OR ')})`)]);
+    const leads = oneEach([...fromSanFrancisco(recent, min).filter(offices), ...fromSanFrancisco(rest, OTHER.min).filter(others)]), contacts = [];
+    for (let i = 0; i < leads.length; i += 50) contacts.push(...await getJson('https://data.sf.gov/resource/3pee-9qhc.json?' + new URLSearchParams({$where: `permit_number in (${leads.slice(i, i + 50).map(l => `'${l.permit.replace(/\W/g, '')}'`).join()})`, $limit: size})));
+    return {read: recent.length + rest.length, leads: addTeam(leads, contacts)};
+  },
+  async sj({days, min, now = Date.now()}) { // every permit still open, some of them years old
+    const size = 10000, rows = [];
     for (let offset = 0; ; offset += size) {
-      const page = await getJson('https://data.sf.gov/resource/i98e-djp9.json?' + new URLSearchParams({$where: `issued_date >= '${since}' OR filed_date >= '${since}'`, $order: ':id', $limit: size, $offset: offset}));
+      const page = (await getJson('https://data.sanjoseca.gov/api/3/action/datastore_search?' + new URLSearchParams({resource_id: '761b7ae8-3be1-4ad6-923d-c7af6404a904', limit: size, offset}))).result.records;
       rows.push(...page);
       if (page.length < size) break;
     }
-    const leads = fromSanFrancisco(rows, min), contacts = [];
-    for (let i = 0; i < leads.length; i += 50) contacts.push(...await getJson('https://data.sf.gov/resource/3pee-9qhc.json?' + new URLSearchParams({$where: `permit_number in (${leads.slice(i, i + 50).map(l => `'${l.permit.replace(/\W/g, '')}'`).join()})`, $limit: size})));
-    return {read: rows.length, leads: addTeam(leads, contacts)};
-  },
-  async sj({min}) { // the city's own list already covers just the last 30 days
-    const size = 5000, rows = [];
-    for (let offset = 0; ; offset += size) {
-      const page = (await getJson('https://data.sanjoseca.gov/api/3/action/datastore_search?' + new URLSearchParams({resource_id: '045b3678-e923-4002-b696-300955bc6d06', limit: size, offset}))).result.records;
-      rows.push(...page);
-      if (page.length < size) return {read: rows.length, leads: fromSanJose(rows, min)};
-    }
+    const issued = n => rows.filter(r => day(r.ISSUEDATE) >= since(now, n));
+    return {read: rows.length, leads: oneEach([...fromSanJose(issued(days), min).filter(offices), ...fromSanJose(issued(OTHER.days), OTHER.min).filter(others)])};
   }
 };

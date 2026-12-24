@@ -1,7 +1,7 @@
 // Rows shaped like the two cities' real ones, with made-up names and addresses.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {addTeam, firm, fromSanFrancisco, fromSanJose, partOf, sqftOf, tenantOf} from '../lib/permits.mjs';
+import {addTeam, CITIES, firm, fromSanFrancisco, fromSanJose, partOf, sqftOf, tenantOf} from '../lib/permits.mjs';
 import {importLeads} from '../lib/store.mjs';
 
 const NOW = Date.parse('2026-12-22T18:00:00Z');
@@ -40,4 +40,20 @@ test('San Francisco: adds the companies on the permit, once each, without the pe
   assert.deepEqual(a.team, [{role: 'Tenant', firm: 'Example Tenant'}, {role: 'Architect', firm: 'Example Design'}, {role: 'Contractor', firm: 'Test Build Co'}]);
   assert.deepEqual([a.org, a.caution, b.org, b.caution, b.team], ['Example Tenant', '', '', 'x', []]);
   assert.deepEqual(['ACME BUILD,INC', 'Rmw Arch', 'B N  Builders', 'BAY LLC'].map(firm), ['Acme Build, Inc', 'RMW Arch', 'B N Builders', 'Bay LLC']);
+});
+
+test('Clinics, schools and labs are searched further back than offices, and machines are left out', async t => {
+  const now = NOW, sj = (n, FOLDERNAME, use, issued, cost = '150000') => ({gx_location: `${n}  TEST AV  , SAN JOSE CA 95110`, FOLDERNUMBER: `26-${n}`, FOLDERDESC: 'Commercial/Industrial', FOLDERNAME, SUBTYPEDESCRIPTION: use, WORKDESCRIPTION: 'Tenant Improvement', PERMITVALUATION: cost, ISSUEDATE: issued});
+  const sf = (n, proposed_use, description, filed_date) => ({permit_number: String(n), description, street_number: String(n), street_name: 'Test', street_suffix: 'St', proposed_use, estimated_cost: '150000', filed_date});
+  const asked = [];
+  t.mock.method(globalThis, 'fetch', async url => {
+    asked.push(decodeURIComponent(String(url).replace(/\+/g, ' ')));
+    const u = asked.at(-1);
+    return Response.json(u.includes('sanjoseca') ? {result: {records: [
+      sj(1, 'EXAMPLE PRESCHOOL TI', 'School/Daycare', '8/7/2026 12:00:00 AM'), sj(2, 'OLD OFFICE TI', 'Office', '8/7/2026 12:00:00 AM'), sj(3, 'NEW OFFICE TI', 'Office', '12/7/2026 12:00:00 AM'), sj(4, 'EXAMPLE TOOL INSTALLATION TI', 'Manufacturing', '12/7/2026 12:00:00 AM'), sj(5, 'EXAMPLE LAB TI', 'R & D Lab', '1/7/2026 12:00:00 AM')]}}
+      : u.includes('3pee') ? [] : u.includes('proposed_use') ? [sf(6, 'day care center', 'interior remodel', '2026-08-01'), sf(7, 'clinics-medic/dental', 'interior remodel', '2026-08-01')] : [sf(7, 'clinics-medic/dental', 'interior remodel', '2026-12-01'), sf(8, 'office', 'interior remodel', '2026-12-01')]);
+  });
+  assert.deepEqual((await CITIES.sj({days: 30, min: 100000, now})).leads.map(l => [l.address, l.sector]), [['3 Test Av', 'office'], ['1 Test Av', 'education']]);
+  assert.deepEqual((await CITIES.sf({days: 30, min: 100000, now})).leads.map(l => [l.address, l.sector]), [['8 Test St', 'office'], ['6 Test St', 'education'], ['7 Test St', 'healthcare']]);
+  assert.ok(asked.some(u => u.includes("filed_date >= '2026-11-22'")) && asked.some(u => u.includes("filed_date >= '2026-06-25'")));
 });

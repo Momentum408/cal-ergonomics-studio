@@ -1,8 +1,8 @@
 // The Leads section: projects that may need furniture soon, what is known about each, and where that came from.
 import {RULES, plain, score} from '../../leads/lib/score.mjs';
-import {date, html, plural} from './html.mjs';
+import {date, html, plural, when} from './html.mjs';
 import {badge, empty, staffTabs} from './layout.mjs';
-import {call, email, reach} from './outreach.mjs';
+import {call, email, itemsFor, reach} from './outreach.mjs';
 
 const BASE = '/portal/team/leads', DAY = 864e5;
 const SECTOR = {office: 'Office', healthcare: 'Healthcare', lab: 'Lab', education: 'Education', government: 'Government', hospitality: 'Hospitality', other: 'Other'};
@@ -25,22 +25,32 @@ function architects(rows) {
   return [...by.values()].filter(f => f.n > 1).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).slice(0, 8);
 }
 const pick = (name, label, all, options) => html`<label class="field"><span>${label}</span><select name="${name}"><option value="">${all}</option>${options.map(([v, t]) => html`<option value="${v}">${t}</option>`)}</select></label>`;
-const row = (l, day) => html`<tr data-text="${plain([nameOf(l), l.address, l.city, l.area, l.what, ...(l.team || []).map(t => t.firm)].join(' '))}" data-city="${l.city}" data-sector="${l.sector}" data-band="${l.s?.band}" data-new="${isNew(l, day) ? 1 : ''}">
-<td><a href="${BASE}/${l.id}"><b>${nameOf(l)}</b></a><br><span class="muted">${where(l)}</span></td><td data-l="Strength">${band(l.s)}</td><td data-l="Type">${SECTOR[l.sector]}</td><td data-l="Work">${short(l.what, 110)}</td><td data-l="Size">${size(l).map((x, i) => html`${i ? html`<br>` : ''}${x}`)}</td><td data-l="Architect">${firms(l, 'Architect').join(', ')}</td><td data-l="Contractor">${firms(l, 'Contractor').join(', ')}</td><td data-l="Dated">${date(l.signalDate)}</td></tr>`;
+const row = (l, day, items) => html`<tr data-text="${plain([nameOf(l), l.address, l.city, l.area, l.what, ...(l.team || []).map(t => t.firm), ...items.map(i => i.name)].join(' '))}" data-city="${l.city}" data-sector="${l.sector}" data-band="${l.s?.band}" data-new="${isNew(l, day) ? 1 : ''}">
+<td><a href="${BASE}/${l.id}"><b>${nameOf(l)}</b></a><br><span class="muted">${where(l)}</span></td><td data-l="Strength">${band(l.s)}</td><td data-l="Work">${short(l.what, 110)}</td><td data-l="Size">${size(l).map((x, i) => html`${i ? html`<br>` : ''}${x}`)}</td><td data-l="Architect">${firms(l, 'Architect').join(', ')}</td><td data-l="Contractor">${firms(l, 'Contractor').join(', ')}</td><td data-l="Pitch"><ul class="picks">${items.map(p => html`<li>${p.name}</li>`)}</ul></td><td data-l="Dated">${date(l.signalDate)}</td></tr>`;
+const table = (name, rows, day, cat) => html`<details class="sector" data-group open><summary><h3>${name}</h3> <span class="muted" data-count>${plural(rows.length, 'project')}</span></summary>
+<div class="scroll" tabindex="0" role="region" aria-label="${name} projects"><table class="stacks leads"><thead><tr><th>Project</th><th>Strength</th><th>Work</th><th>Size</th><th>Architect</th><th>Contractor</th><th>What to pitch</th><th>Dated</th></tr></thead><tbody>${rows.map(l => row(l, day, itemsFor(l, cat)))}</tbody></table></div></details>`;
+// what the last press of the button found, with a way to each new lead
+function found(search, all) {
+  if (!search) return '';
+  const fresh = all.filter(l => search.added.includes(l.id)); // strongest first
+  return html`<div role="status"><p><b>Last search ${when(search.ran_at)}:</b> ${search.added.length ? plural(search.added.length, 'new lead') : 'nothing new'}${search.updated ? `, ${search.updated} updated` : ''}.</p>${fresh.length ? html`<ul class="plain">${fresh.slice(0, 5).map(l => html`<li><a href="${BASE}/${l.id}"><b>${nameOf(l)}</b></a> <span class="muted">${[SECTOR[l.sector], l.city].join(' · ')}</span></li>`)}</ul>${fresh.length > 5 ? html`<p class="muted">And ${fresh.length - 5} more in the list below.</p>` : ''}` : ''}${search.failed.length ? html`<p class="line-note"><b>Not checked:</b> ${search.failed.join(' and ')} did not answer. Try again later.</p>` : ''}</div>`;
+}
 
-export function list({rows, now = Date.now()}) {
-  const all = ranked(rows, now), day = lastRun(all), projects = all.filter(l => l.kind === 'project'), others = all.filter(l => l.kind !== 'project'), known = architects(projects);
-  const cities = [...Map.groupBy(projects, l => l.city)].sort((a, b) => b[1].length - a[1].length).map(([c, r]) => [c, `${c} (${r.length})`]), sectors = [...Map.groupBy(projects, l => l.sector)].sort((a, b) => b[1].length - a[1].length).map(([s, r]) => [s, `${SECTOR[s]} (${r.length})`]);
+export function list({rows, cat, search, now = Date.now()}) {
+  const all = ranked(rows, now), day = lastRun(all), projects = all.filter(l => l.kind === 'project'), others = all.filter(l => l.kind !== 'project'), known = architects(projects), bySector = [...Map.groupBy(projects, l => l.sector)].sort((a, b) => b[1].length - a[1].length);
+  const cities = [...Map.groupBy(projects, l => l.city)].sort((a, b) => b[1].length - a[1].length).map(([c, r]) => [c, `${c} (${r.length})`]), sectors = bySector.map(([s, r]) => [s, `${SECTOR[s]} (${r.length})`]);
+  const start = html`<section class="card"><h2>Search now</h2><p>Checks San Francisco and San José building permits: offices from the last 30 days, and healthcare, education and labs from the last six months. It takes a few seconds and contacts nobody.</p><form method="post" action="${BASE}/search" data-search><button class="btn go">Find new leads</button></form>${found(search, all)}<p class="fine">A fuller search runs by itself every Monday and adds the news and new contacts.</p></section>`;
   const count = b => projects.filter(l => l.s.band === b).length;
   return html`<p class="eyebrow">CE Team</p><h1>Leads</h1>${staffTabs('/leads')}
-${all.length ? html`<p class="lede">Bay Area projects that may need furniture soon, from city building permits and the news. The search runs every week and last added leads on ${date(day)}.</p>
+${all.length ? html`<p class="lede">Bay Area projects that may need furniture soon, from city building permits and the news. The last new leads came in on ${date(day)}.</p>
+${start}
 <ul class="stats four"><li><b>${projects.length}</b><span>Projects</span></li><li><b>${count('Strong')}</b><span>Strong matches</span></li><li><b>${projects.filter(l => isNew(l, day)).length}</b><span>New in the latest week</span></li><li><b>${projects.filter(l => firms(l, 'Architect').length).length}</b><span>Name the architect</span></li></ul>
 ${known.length ? html`<section class="card"><h2>Architects on several of these projects</h2><p class="muted">An architect or designer often picks the furniture. Choose one to see its projects.</p><p class="firms">${known.map(f => html`<button type="button" class="btn quiet" data-find="${plain(f.name)}">${f.name} <span class="muted">${f.n}</span></button>`)}</p></section>` : ''}
 <h2>Projects</h2><form class="card cols" data-leads role="search"><label class="field"><span>Search</span><input type="search" name="q" autocomplete="off" placeholder="Street, company or architect"></label>${pick('city', 'City', 'All cities', cities)}${pick('sector', 'Type', 'All types', sectors)}${pick('band', 'Strength', 'All', ['Strong', 'Fair', 'Weak'].map(b => [b, `${b} (${count(b)})`]))}</form>
 <p class="muted" role="status" data-shown>${plural(projects.length, 'project')}, best match first</p>
-<div class="scroll" tabindex="0" role="region" aria-label="Projects"><table class="stacks leads"><thead><tr><th>Project</th><th>Strength</th><th>Type</th><th>Work</th><th>Size</th><th>Architect</th><th>Contractor</th><th>Dated</th></tr></thead><tbody>${projects.map(l => row(l, day))}</tbody></table></div>
+${bySector.map(([s, r]) => table(SECTOR[s], r, day, cat))}
 <p class="calm" data-none hidden>No project matches. Clear the search or choose another city.</p>
-${others.length ? html`<h2>Designers and dealers to know</h2><ul class="cards">${others.map(l => html`<li class="card"><h3><a href="${BASE}/${l.id}">${nameOf(l)}</a></h3><p class="muted">${l.kind === 'dealer' ? 'Dealer' : 'Designer'}, ${l.city}</p><p>${l.what}</p></li>`)}</ul>` : ''}` : empty('No leads yet', 'They show up here after the first weekly search.')}`;
+${others.length ? html`<h2>Designers and dealers to know</h2><ul class="cards">${others.map(l => html`<li class="card"><h3><a href="${BASE}/${l.id}">${nameOf(l)}</a></h3><p class="muted">${l.kind === 'dealer' ? 'Dealer' : 'Designer'}, ${l.city}</p><p>${l.what}</p></li>`)}</ul>` : ''}` : html`${start}${empty('No leads yet', 'Press “Find new leads”, or wait for the Monday search.')}`}`;
 }
 
 // one block per company, its office first, then its people
@@ -56,7 +66,7 @@ export function phone({l, c, cat, sender}) {
   const p = call(l, c, cat, sender);
   return html`${heading(l, c, 'Phone call')}<section class="card"><h2>${c.phone}</h2>${c.viaPhone ? html`<p class="muted">This is the main office line. Ask for ${c.name}.</p>` : ''}${c.confirm ? html`<p class="line-note"><b>Check first:</b> this number came from a directory.</p>` : ''}<a class="btn go" href="tel:+1${c.phone.replace(/\D/g, '')}">Call ${c.phone}</a></section>
 <section class="card"><h2>What to say</h2><dl class="script">${[['Open', p.opening], ['Why you are calling', p.reason], ['Suggest', p.pitch], ['Ask', p.ask], ['If you reach voicemail', p.voicemail]].map(([k, x]) => html`<div><dt>${k}</dt><dd>${x}</dd></div>`)}</dl></section>
-<section class="card"><h2>Recommended items</h2><ul class="plain">${p.items.map(i => html`<li>${i.page ? html`<a href="${i.page}"><b>${i.name}</b></a>` : html`<b>${i.name}</b>`} <span class="muted">${i.maker}</span><br>${i.why.charAt(0).toUpperCase() + i.why.slice(1)}.</li>`)}</ul><p class="fine">Picked by type of space. Change them if you know more about the project.</p></section>`;
+<section class="card"><h2>Recommended items</h2><ul class="plain">${p.items.map(i => html`<li>${i.page ? html`<a href="${i.page}"><b>${i.name}</b></a>` : html`<b>${i.name}</b>`} <span class="muted">${i.maker}</span><br>${i.why.charAt(0).toUpperCase() + i.why.slice(1)}.</li>`)}</ul><p class="fine">Picked by type of space and the rooms this project mentions. Change them if you know more about the project.</p></section>`;
 }
 export function write({l, c, cat, sender}) {
   const m = email(l, c, cat, sender), body = m.body.replace(/\n/g, '\r\n'), to = encodeURIComponent(m.to).replace('%40', '@');
@@ -66,14 +76,14 @@ export function write({l, c, cat, sender}) {
 <div class="reach-acts"><a class="btn go" data-open="mail" href="mailto:${to}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(body)}">Open in my email</a><a class="btn quiet" data-open="gmail" rel="noreferrer" target="_blank" href="${compose('https://mail.google.com/mail/?view=cm&fs=1', [['to', m.to], ['su', m.subject], ['body', body]])}">Gmail</a><a class="btn quiet" data-open="outlook" rel="noreferrer" target="_blank" href="${compose('https://outlook.office.com/mail/deeplink/compose', [['to', m.to], ['subject', m.subject], ['body', body]])}">Outlook</a></div></section>`;
 }
 
-export function lead({l, now = Date.now()}) {
+export function lead({l, cat, now = Date.now()}) {
   const s = score(l, now), facts = [['Address', [l.address, l.city].filter(Boolean).join(', ')], ['Area', l.area], ['Type', SECTOR[l.sector]], ['Size', l.sqft && `${l.sqft.toLocaleString('en-US')} sq ft`], ['Cost of work', l.value && cost(l.value)], ['Status', l.status], [l.record ? 'Permit date' : 'Reported', date(l.signalDate)], ['Found', date(l.foundOn)]].filter(([, x]) => x);
   return html`${staffTabs('/leads')}<p class="back"><a href="${BASE}">← Leads</a></p><div class="head"><div><p class="eyebrow">${{project: 'Project', designer: 'Designer', dealer: 'Dealer'}[l.kind]}</p><h1>${nameOf(l)}</h1></div>${band(s)}</div>
 <div class="split"><div><section class="card"><h2>What is happening</h2><p>${l.what}</p>${l.caution ? html`<p class="line-note"><b>Check first:</b> ${l.caution}</p>` : ''}<dl class="facts">${facts.map(([k, x]) => html`<div><dt>${k}</dt><dd>${x}</dd></div>`)}</dl></section>
 ${l.kind === 'project' ? html`<section class="card"><h2>Who is on it</h2>${l.team?.length ? html`<dl class="facts">${l.team.map(t => html`<div><dt>${t.role}</dt><dd>${t.firm}</dd></div>`)}</dl>` : html`<p class="muted">No company is named yet.</p>`}</section>` : ''}
 ${contacts(l)}
 <section class="card"><h2>Sources</h2><ul class="plain">${l.sources.map(x => html`<li><a href="${x.url}" rel="noreferrer" target="_blank">${x.title || new URL(x.url).host}</a></li>`)}</ul></section></div>
-<aside>${l.kind === 'project' ? html`<section class="card"><h2>Lines that could fit</h2><p>${RULES.lines[l.sector]}</p></section>` : ''}${s ? html`<section class="card"><h2>Why it scores ${s.total}</h2><dl class="facts">${s.parts.map(p => html`<div><dt>${p.name} ${p.points > 0 ? '+' : ''}${p.points}</dt><dd>${p.why.charAt(0).toUpperCase() + p.why.slice(1)}</dd></div>`)}</dl><p class="fine">Out of 100. The points are a starting guess until there are wins and losses to compare.</p></section>` : ''}</aside></div>`;
+<aside>${l.kind === 'project' ? html`<section class="card"><h2>What to pitch</h2><ul class="plain pitch">${itemsFor(l, cat).map(i => html`<li>${i.img ? html`<img src="${i.img}" alt="" width="72" height="72" loading="lazy">` : html`<span></span>`}<div>${i.page ? html`<a href="${i.page}"><b>${i.name}</b></a>` : html`<b>${i.name}</b>`}<br><span class="muted">${i.maker}</span><br>${i.why.charAt(0).toUpperCase() + i.why.slice(1)}.</div></li>`)}</ul><p class="fine">Phone and Email use these items. Also worth a look: ${RULES.lines[l.sector].charAt(0).toLowerCase() + RULES.lines[l.sector].slice(1)}</p></section>` : ''}${s ? html`<section class="card"><h2>Why it scores ${s.total}</h2><dl class="facts">${s.parts.map(p => html`<div><dt>${p.name} ${p.points > 0 ? '+' : ''}${p.points}</dt><dd>${p.why.charAt(0).toUpperCase() + p.why.slice(1)}</dd></div>`)}</dl><p class="fine">Out of 100. The points are a starting guess until there are wins and losses to compare.</p></section>` : ''}</aside></div>`;
 }
 
 // the best of the latest week, on the rep's first page

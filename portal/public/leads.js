@@ -6,6 +6,7 @@ export function leadFilter(root = document) {
   const apply = () => {
     const q = words(form.q.value).split(' '), is = (r, k) => !form[k].value || r.dataset[k] === form[k].value; let n = 0;
     for (const r of rows) { const on = q.every(w => r.dataset.text.includes(w)) && is(r, 'city') && is(r, 'sector') && is(r, 'band'); r.hidden = !on; n += on; }
+    for (const g of root.querySelectorAll('[data-group]')) { const on = g.querySelectorAll('tbody tr:not([hidden])').length, c = g.querySelector('[data-count]'); g.hidden = !on; c.textContent = `${on} project${on === 1 ? '' : 's'}`; if (on && n < rows.length) g.open = true; }
     shown.textContent = n === rows.length ? start : `${n} of ${rows.length} projects`; none.hidden = n > 0;
   };
   form.addEventListener('input', apply); form.addEventListener('submit', e => e.preventDefault());
@@ -24,4 +25,11 @@ export function emailDraft(root = document) {
   };
   box.addEventListener('input', apply); apply();
 }
-leadFilter(); emailDraft();
+// The search takes a few seconds: say so, and don't start it twice.
+export function searchNow(root = document) {
+  const form = root.querySelector('form[data-search]'); if (!form) return;
+  const b = form.querySelector('button'), ready = b.textContent;
+  form.addEventListener('submit', e => { if (b.disabled) return e.preventDefault(); setTimeout(() => { b.disabled = true; b.textContent = 'Searching…'; }); });
+  addEventListener('pageshow', () => { b.disabled = false; b.textContent = ready; });
+}
+leadFilter(); emailDraft(); searchNow();

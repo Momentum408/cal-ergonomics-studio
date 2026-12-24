@@ -78,3 +78,5 @@ export const leads = [
   found(183, {org: 'Bayview Dental (example)', city: 'San Jose', sector: 'healthcare', what: 'New clinic.', value: 250000, signalDate: '2026-08-02', foundOn: '2026-12-14'}),
   found(184, {kind: 'designer', org: 'Fjord Design (example)', city: 'Menlo Park', what: 'Commercial and healthcare interiors.'}),
 ];
+
+export const search = {ran_at: '2026-12-21T18:00:00Z', added: [id(180), id(182)], updated: 1, failed: ['San José']};

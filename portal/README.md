@@ -33,7 +33,7 @@ node portal/test/dealer.browser.mjs     # a dealer, a rep and an admin: prices, 
 node portal/test/home.browser.mjs       # every role's first page, proposal answers, hand-over, sign-in return paths
 node portal/test/public.browser.mjs     # the public site with sign-in: guest, same product again, save, proposal, each role's home
 node portal/test/tools.browser.mjs      # loans, claims, orders, downloads, and who is refused each file
-node portal/test/leads.browser.mjs      # the Leads section: search, one lead, and who is refused
+node portal/test/leads.browser.mjs      # the Leads section: sectors, filters, one lead, and who is refused
 node portal/test/sign-in-switch.browser.mjs   # the authenticator switch, off and on again; run it on its own
 
 node portal/scripts/stack.mjs down      # stop, keep data

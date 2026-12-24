@@ -3,7 +3,12 @@ import {RULES} from '../../leads/lib/score.mjs';
 
 const CAL = 'Cal Ergonomics\n21730 Stevens Creek Blvd, Suite 103, Cupertino, CA 95014\n(408) 253-0985 · cal-ergonomics.com';
 const KIND = {office: 'office', healthcare: 'healthcare', lab: 'lab', education: 'school', government: 'public building', hospitality: 'hospitality', other: ''};
-export const itemsFor = (l, cat) => RULES.items[l.sector].map(([id, why]) => { const p = cat.product(id); return {id, why, name: p.name, maker: p.maker, page: cat.details(id).page}; });
+// three items: up to two for rooms the project itself mentions, the rest by type of space
+export function itemsFor(l, cat) {
+  const named = RULES.items_when.filter(([words]) => new RegExp(words, 'i').test(l.what || '')).slice(0, 2).map(([, ...i]) => i);
+  const picks = [...named, ...RULES.items[l.sector].filter(([id]) => !named.some(([n]) => n === id))].slice(0, 3);
+  return picks.map(([id, why]) => { const p = cat.product(id); return {id, why, name: p.name, maker: p.maker, img: p.img, page: cat.details(id).page}; });
+}
 
 // A person without a published line or inbox is reached through their company's own.
 export function reach(l, i) {

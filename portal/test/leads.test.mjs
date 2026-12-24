@@ -2,8 +2,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomBytes, randomUUID} from 'node:crypto';
-import {createPerson, enrolMfa, must, rest} from '../scripts/local-client.mjs';
+import {createPerson, enrolMfa, must, rest, rpc} from '../scripts/local-client.mjs';
 import {sql} from '../scripts/stack-lib.mjs';
+import {findLeads} from '../server/lead-search.mjs';
 
 test('only a rep reads leads, and no one can change them from outside', async () => {
   const run = randomBytes(4).toString('hex'), id = randomUUID(), person = who => createPerson({email: `${who}.${run}@leads.test`, password: randomBytes(12).toString('hex'), name: who});
@@ -14,4 +15,30 @@ test('only a rep reads leads, and no one can change them from outside', async ()
     assert.deepEqual(await Promise.all([client, plainRep, exec, rep].map(read)), [0, 0, 0, 1]);
     for (const [method, body] of [['DELETE'], ['PATCH', {found_on: '2020-01-01'}], ['POST', {id: randomUUID(), lead: {}, found_on: '2020-01-01'}]]) assert.equal((await rest(rep.token, method === 'POST' ? 'leads' : `leads?id=eq.${id}`, {method, body})).status, 403, method);
   } finally { sql(`delete from portal.leads where id = '${id}'`); }
+});
+
+const NOW = Date.parse('2026-12-23T20:00:00Z');
+const permit = (n, more) => ({kind: 'project', address: `${n} Test Way`, city: 'San Francisco', sector: 'office', what: 'Office work.', signalDate: '2026-12-20', record: true, key: `permit:test:${n}`, sources: [{url: 'https://city.test/a'}], team: [{role: 'Architect', firm: 'Example Studio'}], ...more});
+const city = (...leads) => async () => ({read: 10, leads});
+test('a search returns only what is new or changed, brings known contacts along, and names a city that fails', async () => {
+  const cities = {sf: city(permit(1), permit(2)), sj: city()}, first = (await findLeads([], {cities, now: NOW})).changed;
+  assert.equal(first.length, 2);
+  first[0].contacts = [{role: 'Architect', firm: 'Example Studio', name: 'Sam', title: '', phone: '', email: '', url: 'https://studio.test/', confirm: false, checkedOn: '2026-12-20'}];
+  const again = await findLeads(first, {now: NOW + 864e5, cities: {sf: city(permit(1), permit(2, {value: 900000}), permit(3)), sj: async () => { throw new Error('down'); }}});
+  assert.deepEqual(again.changed.map(l => [l.address, l.foundOn, l.contacts?.[0].name]), [['2 Test Way', '2026-12-23', undefined], ['3 Test Way', '2026-12-24', 'Sam']]); assert.deepEqual(again.failed, ['San José']);
+  assert.deepEqual((await findLeads(first, {now: NOW, wait: 20, cities: {sf: () => new Promise(() => {}), sj: async () => ({read: 0, leads: []})}})), {changed: [], failed: ['San Francisco', 'San José']});
+});
+test('only a rep saves a search: it adds and refreshes, refuses bad links, and cannot be repeated at once', async () => {
+  const run = randomBytes(4).toString('hex'), person = who => createPerson({email: `${who}.${run}@search.test`, password: randomBytes(12).toString('hex'), name: who});
+  const [client, plainRep, late] = await Promise.all(['client', 'plain', 'rep'].map(person)), rep = await enrolMfa(late);
+  sql(`insert into portal.staff_roles (user_id, role) values ('${plainRep.id}', 'rep'), ('${rep.id}', 'rep'); delete from portal.lead_searches`);
+  const [lead] = (await findLeads([], {now: NOW, cities: {sf: city(permit(run)), sj: city()}})).changed, save = (p, leads, failed = []) => rpc(p?.token, 'save_found_leads', {p_leads: leads, p_failed: failed});
+  try {
+    for (const p of [client, plainRep, null]) assert.ok((await save(p, [lead])).status >= 400);
+    for (const bad of [{...lead, sources: []}, {...lead, sources: [{url: 'javascript:alert(1)'}]}, {...lead, contacts: [{url: 'http://x.test'}]}, {...lead, id: 'x'}, 'text']) assert.equal((await save(rep, [bad])).status, 422);
+    assert.ok((await save(rep, [lead], ['San José'])).status < 300); assert.equal((await save(rep, [lead])).status, 409);
+    sql(`update portal.lead_searches set ran_at = now() - interval '5 minutes'`); assert.ok((await save(rep, [{...lead, value: 5}])).status < 300);
+    assert.deepEqual((await must(rest(rep.token, 'lead_searches?select=added,updated,failed&order=ran_at'))), [{added: [lead.id], updated: 0, failed: ['San José']}, {added: [], updated: 1, failed: []}]);
+    assert.equal((await must(rest(rep.token, `leads?id=eq.${lead.id}`)))[0].lead.value, 5); assert.deepEqual(await must(rest(client.token, 'lead_searches?select=id')), []);
+  } finally { sql(`delete from portal.leads where id = '${lead.id}'; delete from portal.lead_searches`); }
 });
