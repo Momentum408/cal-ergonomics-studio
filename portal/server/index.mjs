@@ -20,11 +20,9 @@ import {peopleFinder} from './people.mjs';
 import {firmLookup} from './firm-lookup.mjs';
 import {homeLeads} from './lead-views.mjs';
 import {rulesOf, salesRoutes} from './sales-routes.mjs';
-import {emailRoutes} from './email-routes.mjs';
 import {websiteRoutes} from './website.mjs';
 import {colorRoutes} from './site-colors.mjs';
 import {siteRecord} from './site-record.mjs';
-import {emailNext} from './email.mjs';
 import {checkState, inbox, salesNext} from './sales.mjs';
 import {readStart, startPage, startedPage} from './start.mjs';
 import {ordersPage} from './order-views.mjs';
@@ -349,9 +347,9 @@ const member = [
 
   ['GET /portal/team', async ({ctx}) => {
     needStaff(ctx, 'rep');
-    const [service, rows, design, dealerQuotes, schedules, accounts, looked, leads, deals, firms, rules, emails] = await Promise.all([api.get(ctx.token, `${SERVICE.replace('service_events(', 'service_work!inner(assigned_to),service_events(')}&service_events.order=created_at`), pipeline(ctx), api.get(ctx.token, `${DESIGN},design_request_work!inner(assigned_to)&status=in.(requested,in_progress)&order=created_at.desc&design_request_events.order=created_at`), api.rpc(ctx.token, 'rep_dealer_quotes'),
-      api.get(ctx.token, 'price_schedules?select=id,company_id,quote_id,name,status,review_note,created_at&order=created_at.desc'), api.get(ctx.token, `dealer_accounts?rep_id=eq.${ctx.user.id}&select=companies(id,name)`), seenBy(ctx), leadRows(api, ctx), api.get(ctx.token, 'deals?stage=in.(new,talking,specified,quoted)'), api.get(ctx.token, `accounts?owner_id=eq.${ctx.user.id}&archived_at=is.null`), rulesOf(api, ctx), api.get(ctx.token, `email_log?owner_id=eq.${ctx.user.id}&status=neq.done`)]);
-    const me = ctx.user.id, waiting = inbox({requests: rows, deals, design, service, dealerQuotes, rules}), next = [...emailNext(emails), ...salesNext({me, deals, accounts: firms, rules}), ...h.serviceNext({base: '/portal/team', rows: service, seen: looked, staff: true, me}), ...h.repNext({me, rows, productName: id => cat.product(id).name, design, dealerQuotes, returned: h.stillReturned(schedules), seen: looked, companies: new Map(accounts.map(a => [a.companies.id, a.companies.name]))})];
+    const [service, rows, design, dealerQuotes, schedules, accounts, looked, leads, deals, firms, rules] = await Promise.all([api.get(ctx.token, `${SERVICE.replace('service_events(', 'service_work!inner(assigned_to),service_events(')}&service_events.order=created_at`), pipeline(ctx), api.get(ctx.token, `${DESIGN},design_request_work!inner(assigned_to)&status=in.(requested,in_progress)&order=created_at.desc&design_request_events.order=created_at`), api.rpc(ctx.token, 'rep_dealer_quotes'),
+      api.get(ctx.token, 'price_schedules?select=id,company_id,quote_id,name,status,review_note,created_at&order=created_at.desc'), api.get(ctx.token, `dealer_accounts?rep_id=eq.${ctx.user.id}&select=companies(id,name)`), seenBy(ctx), leadRows(api, ctx), api.get(ctx.token, 'deals?stage=in.(new,talking,specified,quoted)'), api.get(ctx.token, `accounts?owner_id=eq.${ctx.user.id}&archived_at=is.null`), rulesOf(api, ctx)]);
+    const me = ctx.user.id, waiting = inbox({requests: rows, deals, design, service, dealerQuotes, rules}), next = [...salesNext({me, deals, accounts: firms, rules}), ...h.serviceNext({base: '/portal/team', rows: service, seen: looked, staff: true, me}), ...h.repNext({me, rows, productName: id => cat.product(id).name, design, dealerQuotes, returned: h.stillReturned(schedules), seen: looked, companies: new Map(accounts.map(a => [a.companies.id, a.companies.name]))})];
     return {title: 'Your day', body: h.team({ctx, rows, next, leads: homeLeads(leads), counts: [[waiting.length, 'Waiting for a first reply', '/portal/team/inbox'], [rows.filter(r => !r.opportunities.assigned_to).length + deals.filter(d => !d.owner_id).length, 'Without a rep', '/portal/team/inbox'], [rows.filter(r => r.opportunities.assigned_to === me && !['won', 'lost'].includes(r.opportunities.stage)).length + deals.filter(d => d.owner_id === me).length, 'Your open projects', '/portal/team/pipeline'], [firms.filter(a => ['late', 'today'].includes(checkState(a))).length, 'Check-ins due', '/portal/team/checkins'],
       [design.length, 'Samples and files open', '/portal/team/samples'], [service.length, 'Loans and claims open', '/portal/team/service'], [dealerQuotes.filter(q => q.waiting && q.outcome === 'open').length, 'Dealer quotes waiting', '/portal/team/dealers']]})};
   }],
@@ -428,7 +426,6 @@ const member = [
   ...memoryRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, UUID, limit}),
   ...colorRoutes({api, go, needStaff, one, record}),
   ...websiteRoutes({api, go, text, uuidOf, needStaff, one, UUID, names: (...a) => names(...a), limit, record, siteRoot}),
-  ...emailRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, UUID, names: (...a) => names(...a)}),
   ...salesRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, UUID, names: (...a) => names(...a), requests: ctx => pipeline(ctx), DESIGN, SERVICE}),
   ...leadRoutes({api, cat, needStaff, one, go, UUID, limit, finder, note: watch.job}),
   ...serviceRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, seen}),
@@ -572,7 +569,7 @@ const server = createServer(async (req, res) => {
       out ||= url.pathname.startsWith('/portal/api/') ? {status: e.status, json: {error: e.message}} : {status: e.status, view: '', title: 'Problem', narrow: true, body: v.message({title: {404: 'We could not find that', 403: 'Not allowed', 429: 'Please wait', 409: 'Something changed'}[e.status] || 'That did not work', text: e.message})};
     }
     if (url.pathname !== '/portal/api/mark' && out.status !== 404) watch.page(url.pathname, performance.now() - began, out.status >= 500); // the open page's own check would drown the rest
-    const headers = {...SECURITY}, cookie = [out.cookie || reply.cookie, url.pathname === '/portal/theme' && reply.cookie].filter(Boolean);
+    const headers = {...SECURITY}, cookie = [out.cookie || reply.cookie, url.pathname === '/portal/theme' && reply.cookie].flat().filter(Boolean);
     if (cookie.length) headers['set-cookie'] = [...new Set(cookie)];
     if (out instanceof Redirect) { res.writeHead(303, {...headers, ...out.headers, location: out.to}).end(); return; }
     if (out.json) { res.writeHead(out.status || 200, {...headers, 'content-type': 'application/json'}).end(JSON.stringify(out.json)); return; }

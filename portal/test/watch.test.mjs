@@ -35,7 +35,7 @@ before(async () => {
 });
 test('an admin makes someone a developer, who sees system health and nothing else', async () => {
   await must(rpc(ada.token, 'grant_staff_role', {p_user: dev.id, p_role: 'developer'})); const c = await must(rpc(dev.token, 'system_checks')); assert.ok(c.size > 0 && c.latest); assert.equal(typeof c.two_step, 'boolean');
-  for (const t of ['quote_requests', 'deals', 'leads', 'email_log', 'audit_log', 'access_log', 'companies', 'agent_rules', 'quote_memory', 'past_quotes', 'commission_rates', 'products']) assert.deepEqual(await must(rest(dev.token, t)), [], t);
+  for (const t of ['quote_requests', 'deals', 'leads', 'audit_log', 'access_log', 'companies', 'agent_rules', 'quote_memory', 'past_quotes', 'commission_rates', 'products']) assert.deepEqual(await must(rest(dev.token, t)), [], t);
   for (const p of [rae, eli, ada, ana]) { refused(await rpc(p.token, 'system_checks')); for (const t of ['system_pages', 'system_events']) assert.deepEqual(await must(rest(p.token, t)), []); }
 });
 test('only the server itself can report, and its report adds up', async () => {

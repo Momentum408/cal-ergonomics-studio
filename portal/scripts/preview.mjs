@@ -19,8 +19,6 @@ import * as w from '../server/service-views.mjs';
 import * as k from '../server/lead-views.mjs';
 import {reach} from '../server/outreach.mjs';
 import {searches} from '../server/linkedin.mjs';
-import * as m from '../server/email-views.mjs';
-import {suggest} from '../server/email.mjs';
 import * as t from '../server/sales.mjs';
 import * as u from '../server/sales-views.mjs';
 import {ordersPage} from '../server/order-views.mjs';
@@ -90,11 +88,6 @@ const pages = [
   ['team-order', 'CE Team', `/portal/team/r/${x.request.id}/approved`, 'rep', {title: 'Request 1042', body: v.staffRequest({rules: x.rules, ctx: who.rep, r: x.approved, cat, base: '/portal/team'})}],
   ['team-inbox', 'CE Team', '/portal/team/inbox', 'rep', {title: 'Inbox', body: u.inboxPage({me, rules: x.rules, rows: t.inbox({requests: x.pipeline.filter(open), deals: x.deals, design: [], service: [x.claim], rules: x.rules, now: x.now})})}],
   ['team-log', 'CE Team', '/portal/team/inbox/new', 'rep', {title: 'Log a call or email', narrow: true, body: u.logPage({})}],
-  ['team-email', 'CE Team', '/portal/team/email', 'rep', {title: 'Email log', body: m.emailPage({rows: x.emails, days: x.emailDays, show: 'todo', now: x.now})}],
-  ['team-email-new', 'CE Team', '/portal/team/email/new', 'rep', {title: 'Log an email', narrow: true, body: m.newEmail({makers: ['OM Seating', 'Sunline'], day: h.today(x.now)})}],
-  ['team-email-read', 'CE Team', '/portal/team/email/read', 'rep', {title: 'Log an email', narrow: true, body: m.newEmail({makers: ['OM Seating', 'Sunline'], day: h.today(x.now), ...suggest(x.pastedEmail, {makers: ['OM Seating', 'Sunline'], day: h.today(x.now)})})}],
-  ...x.emails.slice(0, 3).map((r, i) => [`team-email-${i + 1}`, 'CE Team', `/portal/team/email/${r.id}`, 'rep', {title: r.sender, body: m.oneEmail({r, makers: ['OM Seating', 'Sunline'], now: x.now})}]),
-  ['executive-email', 'Executive', '/portal/executive/email', 'executive', {title: 'Email log', body: m.teamEmail({team: [{owner_id: me, open: 2, waiting: 1, late: 1, high: 2, private: 1, added: 2, finished: 1}], rows: x.emails.filter(e => e.handling !== 'private'), days: x.emailDays, names: new Map([[me, 'Rae Rep']]), now: x.now})}],
   ['team-pipeline', 'CE Team', '/portal/team/pipeline', 'rep', {title: 'Pipeline', body: u.pipelinePage({items, rules: x.rules, show: 'all', f: t.forecast(items.filter(i => i.owner), x.now)})}],
   ['team-project-new', 'CE Team', '/portal/team/pipeline/new', 'rep', {title: 'Add a project', narrow: true, body: u.newDeal({accounts: x.firms})}],
   ...x.deals.map((d, i) => [`team-project-${i + 1}`, 'CE Team', `/portal/team/pipeline/${d.id}`, 'rep', {title: `Project ${d.number}`, body: u.dealPage({d, item: items.find(i => i.id === d.id), log: x.contacts.filter(c => c.deal_id === d.id), accounts: x.firms, account: x.firms.find(a => a.id === d.account_id), colleagues: [], mine: d.owner_id === me, rules: x.rules, base: '/portal/team'})}]),

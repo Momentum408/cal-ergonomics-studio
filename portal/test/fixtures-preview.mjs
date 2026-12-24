@@ -95,14 +95,6 @@ export const orderLines = [['om5-active', 24, 212.4], ['werksy', 6, 431]].map(([
 export const payment = {id: id(195), request_id: request.id, maker: 'OM Seating', amount: '100', paid_on: '2026-12-15', statement: 'Example 12', note: '', recorded_name: 'Ada Admin', voided_at: null};
 export const shipped = {...ordered, orders: {...ordered.orders, confirmed_on: '2026-12-21', shipped_on: null, tracking: ''}, order_events: [{step: 'placed', on_date: '2026-12-21', author_name: 'Rae Rep', created_at: at(21, 16)}, {step: 'confirmed', on_date: '2026-12-21', author_name: 'Rae Rep', created_at: at(21, 17)}]};
 
-// the email log: made-up emails
-const mail = (n, sender, kind, need, more) => ({id: id(n), owner_id: me, received_on: '2026-12-21', sender, company: '', project: '', maker: '', kind, need, next_step: '', due_on: null, priority: 'normal', handling: 'normal', status: 'open', answer: '', version: 1, created_at: at(21, 16), updated_at: at(21, 16), done_at: null, ...more});
-export const emails = [mail(200, 'Dana Cole', 'quote', 'A quote for 30 task stools in a wipeable fabric.', {company: 'Bayline Dealers (example)', project: 'Harbor Clinic', maker: 'OM Seating', next_step: 'Prepare the quote', due_on: '2026-12-18', priority: 'high'}),
-  mail(201, 'Chris Dunn', 'service', 'Two height-adjustable desks stopped going up. They are unhappy about the wait.', {company: 'Peakview (example)', next_step: 'Ask for the order number and photos', priority: 'high', handling: 'care'}),
-  mail(202, 'Marta Quinn', 'product', 'Has the cut sheets. Will tell us which size.', {company: 'Ridge Architects (example)', next_step: 'Ask again on Monday', status: 'waiting', due_on: '2026-12-28'}),
-  mail(203, 'Pat Maker', 'other', 'Asks whether the clinic project is still live.', {next_step: 'Answer', handling: 'private'}), mail(204, 'Lee Ortiz', 'leadtime', 'Lead time for the ergonomic arms.', {status: 'done', answer: 'Six weeks, confirmed by the maker.', done_at: at(21, 17)})];
-export const emailDays = [{owner_id: me, day: '2026-12-21', reviewed: 12, summary: 'Quotes and one service problem.', attention: 'Peakview desks need a visit.', updated_at: at(21, 18)}, {owner_id: me, day: '2026-12-18', reviewed: 9, summary: 'Mostly sample requests.', attention: '', updated_at: at(18)}];
-export const pastedEmail = 'From: Dana Cole <dana@bayline.example>\nSubject: Harbor Clinic, 24 task stools\n\nHi Rae,\n\nThe client wants Truly in a wipeable fabric. Can you get me a quote by Wednesday noon?';
 
 // access log, system health, agent rules, quote memory and past quotes
 const seen = (n, actor, page, label = '') => ({id: 900 - n, at: at(21, 17 - n), actor_id: actor.user.id, actor_name: actor.user.name, page, label}), {rep, executive, admin} = who; // the people above
