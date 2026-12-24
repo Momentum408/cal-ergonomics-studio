@@ -11,15 +11,23 @@ const FIELDS = 'full_name,job_title,job_company_name,linkedin_url,location_name,
 const cased = s => typeof s === 'string' ? s.toLowerCase().replace(/(^|[\s\-(/.&])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()).replace(/\b([od]['’])(\p{L})/giu, (_, a, b) => a.toUpperCase() + b.toUpperCase()).replace(/\b(Of|And|The|For)\b/g, (w, _, at) => at ? w.toLowerCase() : w).trim() : '';
 const SKIP = new Set(['of', 'the', 'and']);
 
-// every word of a title in any order, so "Facilities Director" also finds "director of facilities"
-const titled = t => ({bool: {must: t.toLowerCase().split(/\W+/).filter(w => w && !SKIP.has(w)).map(w => ({match: {'job_title.text': w === 'facilities' ? 'facilities facility' : w}}))}});
+// every word of a title in any order, so "Facilities Director" also finds "director of facilities". "Office" is too common a
+// word for that: an office manager is asked for as a phrase.
+const titled = t => /^office /i.test(t) ? {match_phrase: {'job_title.text': t.toLowerCase()}} : {bool: {must: t.toLowerCase().split(/\W+/).filter(w => w && !SKIP.has(w)).map(w => ({match: {'job_title.text': w === 'facilities' ? 'facilities facility' : w}}))}};
+const OTHER_JOBS = {match: {'job_title.text': 'counsel legal attorney digital software'}};
+// Ways a company can be written there. A permit's "Example Semi-Conductor Corp" is "example semiconductor"; "E X Builders" is "exbuilders".
+export function namesFor(firm) {
+  const short = known(firm).toLowerCase().trim(), full = firm.toLowerCase().trim(), all = [short, full].flatMap(n => [n, n.replace(/[.,]/g, ''), n.replace(/-/g, '')]);
+  const base = short.replace(/\s+(architects?|architecture|r&d|bank)$/, '');
+  return {short, exact: [...new Set([...all, /^(\w )+/.test(short) ? short.replace(/ /g, '') : ''])].filter(Boolean), base: base !== short && base.length > 2 ? base : ''};
+}
 // Their search wants the whole Elasticsearch request, its own "query" included, as the value of "query".
-// the exact company in California, then names that start with it, then the exact company anywhere in the country
+// The exact company in California, then names that start with it, then its shorter name, then the exact company anywhere in
+// the country. The first that finds someone ends the search.
 export function queries(firm, titles) {
-  const short = known(firm).toLowerCase().trim(), full = firm.toLowerCase().trim(), names = [...new Set([short, full, short.replace(/[.,]/g, ''), full.replace(/[.,]/g, '')])].filter(Boolean);
-  const exact = {terms: {job_company_name: names}}, starts = {prefix: {job_company_name: short + ' '}}, state = {term: {location_region: 'california'}}, country = {term: {location_country: 'united states'}};
-  const ask = (company, place) => ({query: {bool: {must: [company, place, country, {exists: {field: 'linkedin_url'}}, {bool: {should: titles.map(titled)}}]}}});
-  return [ask(exact, state), ...short.length > 2 ? [ask(starts, state)] : [], {query: {bool: {must: ask(exact, state).query.bool.must.filter(q => q !== state)}}}];
+  const {short, exact, base} = namesFor(firm), named = names => ({terms: {job_company_name: names}}), california = {term: {location_region: 'california'}};
+  const ask = (...where) => ({query: {bool: {must: [...where, {term: {location_country: 'united states'}}, {exists: {field: 'linkedin_url'}}, {bool: {should: titles.map(titled)}}], must_not: [OTHER_JOBS]}}});
+  return [ask(named(exact), california), ...short.length > 2 ? [ask({prefix: {job_company_name: short + ' '}}, california)] : [], ...base ? [ask(named([base]), california)] : [], ask(named([...exact, base].filter(Boolean)))];
 }
 // text only: on the free plan a hidden value comes back as true or false
 export const person = p => ({name: cased(p.full_name), title: cased(p.job_title), firm: cased(p.job_company_name), place: cased(p.location_name).replace(/, United States$/, ''), url: profile(p.linkedin_url), checked: /^\d{4}-\d\d/.test(p.job_last_verified) ? p.job_last_verified.slice(0, 10) : ''});
@@ -44,7 +52,7 @@ export function peopleFinder(key, now = Date.now) {
     let rows = [], left = null;
     for (const q of queries(g.firm, g.titles.map(t => t.title))) { const r = await send({query: q, size: MAX_PEOPLE, data_include: FIELDS}); left = r.left ?? left; if ((rows = r.rows).length) break; }
     if (kept.size > 500) kept.clear();
-    const found = {at: now(), left, people: rows.slice(0, MAX_PEOPLE).map(person).filter(p => p.name)}; kept.set(id(g), found); return found;
+    const found = {at: now(), left, people: rows.slice(0, MAX_PEOPLE).map(person).filter(p => p.name).map(p => plain(p.firm) === plain(known(g.firm)) ? {...p, firm: known(g.firm)} : p)}; kept.set(id(g), found); return found;
   };
   return {on: !!key, recall, async find(g) {
     if (!key) throw new HttpError(422, 'Find people is not switched on yet.');

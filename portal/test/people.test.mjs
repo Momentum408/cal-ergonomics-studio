@@ -1,7 +1,7 @@
 // "Find people": what is sent, what comes back, what it costs, and what happens when it goes wrong. No real database is called.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {MAX_PEOPLE, peopleFinder, person, queries} from '../server/people.mjs';
+import {MAX_PEOPLE, namesFor, peopleFinder, person, queries} from '../server/people.mjs';
 import {findPeople, lead} from '../server/lead-views.mjs';
 import {searches} from '../server/linkedin.mjs';
 import {validateHosted} from '../server/config.mjs';
@@ -40,6 +40,12 @@ test('titles match in any order, and every search asks for a LinkedIn link', () 
   const q = queries('Example Inc', ['Facilities Director', 'Head of Real Estate']);
   for (const x of q) assert.match(JSON.stringify(x), /"exists":\{"field":"linkedin_url"\}/);
   assert.deepEqual(q[0].query.bool.must.at(-1).bool.should[0].bool.must.map(m => m.match['job_title.text']), ['facilities facility', 'director']); assert.doesNotMatch(JSON.stringify(q), /"of"/);
+  assert.match(JSON.stringify(queries('Example', ['Office Manager'])[0]), /"match_phrase":\{"job_title.text":"office manager"\}/);
+});
+test('a company is asked for the ways it may be written', () => {
+  assert.ok(namesFor('Example Semi-Conductor Corp').exact.includes('example semiconductor')); assert.ok(namesFor('E X Builders Inc').exact.includes('exbuilders'));
+  assert.deepEqual(['Example Architects', 'Example Bank', 'Example R&D', 'Example Builders'].map(f => namesFor(f).base), ['example', 'example', 'example', '']);
+  assert.equal(queries('Example Architects', ['Interior Designer']).length, 4);
 });
 test('without a key the button explains the set-up and nothing is asked', async t => {
   const sent = answers(t, () => reply(200, {})), f = peopleFinder(''); assert.equal(f.on, false); await assert.rejects(f.find(g), /not switched on/); assert.equal(sent.length, 0);
