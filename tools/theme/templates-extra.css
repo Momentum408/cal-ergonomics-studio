@@ -9,4 +9,3 @@ html:is([data-template=linen],[data-template=cloud]) .site-footer :is(h2,p,addre
 html:is([data-template=linen],[data-template=cloud]) .site-footer h3{color:#ffffffc7}
 html:is([data-template=linen],[data-template=cloud]) .site-footer .legal{color:#ffffffb8;border-top-color:#ffffff33}
 html:is([data-template=linen],[data-template=cloud]) .site-footer .project{background:#fff;color:var(--k-foot)}
-html:is([data-template=linen],[data-template=cloud]) .site-footer .tpl-foot{color:#fff}
