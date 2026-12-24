@@ -145,7 +145,7 @@ const DESIGN = 'design_requests?select=*,design_request_events(author_name,from_
 
 // ---------- signed out ----------
 const guest = {
-  'GET /portal/login': ({url}) => ({title: 'Sign in', narrow: true, body: v.login({closed: cfg.hosted, next: safeNext(url.searchParams.get('next'))})}),
+  'GET /portal/login': ({url, session}) => ({title: 'Sign in', narrow: true, body: v.login({open: !!session, closed: cfg.hosted, next: safeNext(url.searchParams.get('next'))})}),
   'POST /portal/login': async ({form, session}) => {
     const email = text(form, 'email', 254).toLowerCase(), next = safeNext(form.next);
     let s;
@@ -397,7 +397,7 @@ const member = [
   ['GET /portal/admin/audit', async ({ctx, url}) => { const l = await logged(ctx, url, PAGE_SIZE + 1); return {title: 'Access log', body: accessLog({...l, rows: l.rows.slice(0, PAGE_SIZE), more: l.rows.length > PAGE_SIZE})}; }],
   ['GET /portal/admin/audit\\.csv', async ({ctx, url}) => { const l = await logged(ctx, url, 10000); return {file: csv(accessRows(l.show, l.rows, l.people)), name: `cal-access-log-${l.show}-${h.today()}.csv`, type: 'text/csv; charset=utf-8'}; }],
   ['GET /portal/system', async ({ctx, visit}) => {
-    needStaff(ctx, 'developer'); if (visit) await watch.flush();
+    needStaff(ctx, 'developer'); if (visit) { await watch.flush(); await watch.flush(); } // the second one sends what came in while an earlier one was on its way
     const since = new Date(Date.now() - DAYS * 864e5).toISOString().slice(0, 10), asked = performance.now(), checks = await api.rpc(ctx.token, 'system_checks'), answered = performance.now() - asked;
     const [pages, events] = await Promise.all([api.get(ctx.token, `system_pages?day=gte.${since}&limit=5000`), api.get(ctx.token, `system_events?day=gte.${since}&limit=5000`)]);
     return {title: 'System health', body: systemPage({pages, events, checks, answered, version: (process.env.RENDER_GIT_COMMIT || '').slice(0, 7), expected: newest, hosted: cfg.hosted})};
@@ -573,6 +573,8 @@ const server = createServer(async (req, res) => {
     if (cookie.length) headers['set-cookie'] = [...new Set(cookie)];
     if (out instanceof Redirect) { res.writeHead(303, {...headers, ...out.headers, location: out.to}).end(); return; }
     if (out.json) { res.writeHead(out.status || 200, {...headers, 'content-type': 'application/json'}).end(JSON.stringify(out.json)); return; }
+    // an editor's look at a page before it is published: the public page itself, with the public page's rules, never kept
+    if (out.preview) { res.writeHead(200, {'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'same-origin'}).end(out.preview); return; }
     if (out.file) { res.writeHead(200, {...headers, 'content-type': out.type, 'content-disposition': `attachment; filename="${out.name}"`}).end(out.file); return; }
     res.writeHead(out.status || 200, {...headers, 'content-type': 'text/html; charset=utf-8'}).end(stamp(String(page({theme: url.pathname.startsWith('/portal/start') ? 'light' : themeOf(req), banner: cfg.banner, ctx: reply.ctx, path: url.pathname, view: viewOf(url, req.method), ...out})), reply.ctx));
   } catch (e) {

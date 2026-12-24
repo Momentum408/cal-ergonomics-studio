@@ -15,7 +15,7 @@ const backLink = (href, text) => html`<p class="back"><a href="${href}">← ${te
 const list = totalsOf => html`<p class="sum"><b>${plural(totalsOf.lines, 'line')} · ${plural(totalsOf.units, 'unit')}</b>${totalsOf.priced ? html`<span>${money(totalsOf.sum)} estimate, not verified</span>` : ''}${totalsOf.open ? html`<span>${plural(totalsOf.open, 'line')} price on request</span>` : ''}</p>`;
 
 // ---------- account ----------
-export const login = ({error, email, next, closed}) => html`<h1>Sign in</h1><p class="lede">${next && !next.startsWith('/portal/') ? 'You’ll go back to the page you were on.' : 'One login for your projects, proposals and team.'}</p>${err(error)}
+export const login = ({error, email, next, closed, open}) => html`<h1>Sign in</h1>${open ? html`<p class="notice">You are already signed in. <a href="/portal/">Open your dashboard</a>, or sign in below to change to another account.</p>` : ''}<p class="lede">${next && !next.startsWith('/portal/') ? 'You’ll go back to the page you were on.' : 'One login for your projects, proposals and team.'}</p>${err(error)}
 <form method="post" action="/portal/login" class="card form">${hiddenNext(next)}
 ${field('Email', 'email', at({type: 'email', autocomplete: 'username', required: true, value: email, maxlength: 254}))}
 ${field('Password', 'password', at({type: 'password', autocomplete: 'current-password', required: true, maxlength: 72}))}

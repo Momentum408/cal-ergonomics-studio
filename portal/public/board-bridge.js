@@ -10,7 +10,7 @@ const paintAll = () => {
   const signedIn = state.status === 'account';
   // from a product or the 3D Studio, signing in comes back to the same configuration
   const work = /^\/(products\/(?!sections\/)[\w-]+|catalogue)\/|^\/spaces\/spec\.html/.test(location.pathname) && !new URLSearchParams(location.search).has('board');
-  door.href = signedIn ? '/portal/' : '/portal/login' + (work ? '?next=' + encodeURIComponent(location.pathname + location.search + location.hash) : ''); door.textContent = signedIn ? 'My projects' : 'Sign in';
+  door.href = signedIn ? '/portal/' : '/portal/login' + (work ? '?next=' + encodeURIComponent(location.pathname + location.search + location.hash) : ''); door.textContent = signedIn ? 'Dashboard' : 'Sign in';
   for (const a of also) { a.href = door.href; a.textContent = signedIn ? 'Open your dashboard' : 'Sign in to your dashboard'; }
   paint();
 };

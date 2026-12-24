@@ -108,9 +108,9 @@ const scenarios = {
   async 'slow scripts: the next person sees nothing of hers at any moment while the page is still starting'() {
     const {context, page} = await openAndEdit(); await page.goto('about:blank'); await login(page, ben); await page.goto('about:blank'); forget(page);
     let release; const wait = new Promise(done => { release = done; }); await context.route('**/spaces/project-board.js*', async r => { await wait; await r.continue(); });
-    await page.goto(at(PUBLIC), {waitUntil: 'commit'}); await page.waitForFunction(() => document.querySelector('[data-portal-link]')?.textContent === 'My projects');
+    await page.goto(at(PUBLIC), {waitUntil: 'commit'}); await page.waitForFunction(() => document.querySelector('[data-portal-link]')?.textContent === 'Dashboard');
     assert.equal(await page.evaluate(() => window.calBoard === undefined), true, 'identity is settled before the board exists'); await page.waitForTimeout(1500); assert.deepEqual(seen.get(context), []);
-    release(); await settled(page, 'My projects'); await page.waitForTimeout(300); await nothingOfAna(page); assert.equal((await board(page)).items.length, 0);
+    release(); await settled(page, 'Dashboard'); await page.waitForTimeout(300); await nothingOfAna(page); assert.equal((await board(page)).items.length, 0);
   },
   async 'leaving while work is still being locked: nothing is lost and nothing is left readable'() {
     const {context, page} = await profile(); await page.goto(at(SHEET)); await sheet(page).pressSequentially('Lobby');
@@ -125,7 +125,7 @@ const scenarios = {
     await login(page, ben); await page.waitForFunction(() => localStorage.getItem('cal-portal-for')); await page.waitForTimeout(800); assert.match(await page.evaluate(() => Object.entries(localStorage).join()), /Lobby/);
   },
   async 'an older locked copy exists, the page draws before identity is known, and the update fails: the new work stays'() {
-    const {context, page} = await profile(); await login(page, ben); await page.goto(at(PUBLIC)); await settled(page, 'My projects'); await page.evaluate(() => window.calBoard.add('om5-active', '', ''));
+    const {context, page} = await profile(); await login(page, ben); await page.goto(at(PUBLIC)); await settled(page, 'Dashboard'); await page.evaluate(() => window.calBoard.add('om5-active', '', ''));
     await page.waitForFunction(() => Object.keys(localStorage).some(k => k.startsWith('cal-portal-private:'))); await page.waitForTimeout(300); const older = await page.evaluate(() => localStorage['cal-portal-private:' + localStorage['cal-portal-for']]); assert.ok(older);
     await context.clearCookies(); await page.goto(at(SHEET)); await settled(page, 'Sign in'); await sheet(page).pressSequentially('Lobby'); await page.waitForFunction(() => /Lobby/.test(localStorage['cal-spec-healthcare']));
     await context.addInitScript(() => { const real = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (String(k).startsWith('cal-portal-private:')) throw new DOMException('full', 'QuotaExceededError'); return real.call(this, k, v); }; });
@@ -139,7 +139,7 @@ const scenarios = {
   },
   async 'account change: the other person never sees it, in new or open tabs, and their work stays apart'() {
     const {context, page} = await openAndEdit(); const tab = await context.newPage(); await login(tab, ben); await tab.waitForTimeout(300);
-    await page.waitForFunction(() => window.calBoard?.items.length === 0); forget(tab); await tab.goto(at(PUBLIC)); await settled(tab, 'My projects'); await nothingOfAna(tab);
+    await page.waitForFunction(() => window.calBoard?.items.length === 0); forget(tab); await tab.goto(at(PUBLIC)); await settled(tab, 'Dashboard'); await nothingOfAna(tab);
     await tab.evaluate(() => window.calBoard.add('om5-active', '', '')); await page.waitForFunction(() => window.calBoard?.items[0]?.id === 'om5-active');
     await tab.goto(at('/portal/')); await tab.waitForSelector('[data-local-board]:not([hidden])'); await tab.click('.who summary'); await tab.click('[data-logout] button'); await tab.click('[data-logout] button'); await tab.waitForURL('**/signed-out');
     await login(tab, ana); await tab.goto(at(PUBLIC)); await anaSees(tab); assert.equal((await board(tab)).items.length, 1, "none of Ben's lines");
@@ -150,7 +150,7 @@ const scenarios = {
     for (let i = 0; i < 3; i++) { await page.goBack().catch(() => {}); await page.waitForTimeout(400); assert.ok(!(await page.evaluate(() => document.body.innerText + [...document.querySelectorAll('input')].map(x => x.value).join())).toLowerCase().includes(SECRET), page.url()); }
   },
   async 'a spec sheet typed while signed in is not shown to the next visitor, and returns to its owner'() {
-    const {context, page} = await openAndEdit(); await page.goto(at('/spaces/spec.html?space=healthcare')); await settled(page, 'My projects').catch(() => {});
+    const {context, page} = await openAndEdit(); await page.goto(at('/spaces/spec.html?space=healthcare')); await settled(page, 'Dashboard').catch(() => {});
     await page.waitForFunction(() => localStorage.getItem('cal-portal-for')); const field = page.locator('#spec-project input').first(); await field.fill('Orchid clinic'); await page.waitForTimeout(200); // the encrypted copy is written just after typing
     await context.clearCookies(); await page.reload(); await page.waitForFunction(() => !localStorage.getItem('cal-portal-for')); await page.waitForTimeout(500); assert.equal(await page.locator('#spec-project input').first().inputValue(), '');
     await login(page, ana); await page.goto(at('/spaces/spec.html?space=healthcare')); await page.waitForFunction(() => document.querySelector('#spec-project input').value === 'Orchid clinic');

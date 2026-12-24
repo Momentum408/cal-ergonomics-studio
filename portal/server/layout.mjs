@@ -20,7 +20,7 @@ export const staffTabs = here => tabNav('CE Team', '/portal/team', TEAM, here);
 export const execTabs = here => tabNav('Executive', '/portal/executive', EXEC, here);
 export const adminTabs = here => tabNav('Admin', '/portal/admin', ADMIN, here);
 export const systemTabs = here => tabNav('System', '/portal/system', [['', [['', 'System health']]]], here);
-export const siteTabs = here => tabNav('Website', '/portal/website', [['', [['', 'Catalogs'], ['/products', 'Products'], ['/sliders', 'Slider photos']]]], here);
+export const siteTabs = here => tabNav('Website', '/portal/website', [['', [['', 'Catalogs'], ['/products', 'Products'], ['/sliders', 'Slider photos'], ['/pages', 'Pages']]]], here);
 // long single pages: straight to a part
 export const jump = list => html`<nav class="jump" aria-label="On this page"><ul>${list.map(([id, text]) => html`<li><a href="#${id}">${text}</a></li>`)}</ul></nav>`;
 export const lineTitle = (cat, l) => l.cfg?.title || cat.product(l.product_id).name;
@@ -48,11 +48,11 @@ ${ctx ? html`<details class="who"><summary><span class="who-place">${here ? html
   <div class="who-menu"><p>Signed in as <b>${ctx.user.name}</b><br>${ctx.user.email}</p>
   ${spaces.length ? html`<h2>Work in</h2><ul>${spaces.map(w => html`<li><a href="${w.href}"${w === here ? html` aria-current="true"` : ''}><b>${w.name}</b> <span>${w.label}</span></a></li>`)}</ul>` : ''}
   <ul><li><a href="/portal/how"${path === '/portal/how' ? html` aria-current="page"` : ''}>How it works</a></li></ul>
-  <h2>Products</h2><ul><li><a href="/products/index.html">Product Library</a></li><li><a href="/catalogue/index.html">3D Studio</a></li></ul>
+  <h2>Website</h2><ul><li><a href="/">Website home</a></li><li><a href="/products/index.html">Product Library</a></li><li><a href="/catalogue/index.html">3D Studio</a></li></ul>
   <ul>${here?.company ? html`<li><a href="${here.href}/people">People and company settings</a></li>` : ''}<li><a href="/portal/welcome">Add a company</a></li><li><a href="/portal/security">Password and two-step sign-in</a></li></ul>
   <form method="post" action="/portal/theme" data-theme-form><input type="hidden" name="theme" value="${theme === 'dark' ? 'light' : 'dark'}"><button class="btn quiet">Use ${theme === 'dark' ? 'light' : 'dark'} colors</button></form>
   <form method="post" action="/portal/logout" data-logout><button class="btn quiet">Sign out or switch account</button></form></div></details>` : ''}
-<nav aria-label="Public site"><a href="/products/index.html">Browse products</a></nav></header>
+<nav aria-label="Website"><a class="to-site" href="/">Back to website</a><a class="to-products" href="/products/index.html">Browse products</a></nav></header>
 <main id="main" class="${narrow ? 'narrow' : wide ? 'wide' : ''}">${notice ? html`<p class="notice ${notice.tone || ''}" role="status">${notice.text}</p>` : ''}${menuFirst(body)}</main></body></html>`;
 }
 

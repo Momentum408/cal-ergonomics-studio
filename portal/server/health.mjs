@@ -3,7 +3,7 @@
 // page it was, or the text of an error, because a database error can quote the data it was about.
 export const SLOW = 1500, EVERY = 60000;
 const ID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
-export const placeOf = path => String(path).split('?')[0].replace(ID, 'ID').replace(/\b[0-9a-f]{32,}\b/gi, 'ID').replace(/[^\w./:-]/g, '').slice(0, 160) || '/';
+export const placeOf = path => String(path).split('?')[0].replace(ID, 'ID').replace(/\b[0-9a-f]{32,}\b/gi, 'ID').replace(/[^\w./: -]/g, '').slice(0, 160) || '/';
 // where in our own code it broke: a file and a line, not the message
 export const codeOf = e => { const at = /\/((?:portal|leads)\/[\w./-]+\.mjs):(\d+)/.exec(e?.stack || ''); return `${String(e?.code || e?.name || 'Error').replace(/[^\w -]/g, '').slice(0, 40)}${at ? ` at ${at[1]}:${at[2]}` : ''}`.slice(0, 160); };
 

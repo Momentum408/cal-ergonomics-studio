@@ -35,7 +35,7 @@ try {
   const after = await looks(guest, THEMED); for (const p of THEMED) { assert.equal(after[p].template, 'cloud', p); assert.notDeepEqual([after[p].ground, after[p].body], [before[p].ground, before[p].body], p); }
   await guest.goto(at('/')); await guest.waitForTimeout(1500); await guest.screenshot({path: `${shots}visitor.png`}); ok('every visitor sees the chosen colors on every themed page');
   assert.deepEqual(await looks(guest, WHITE), white); ok('catalogs, products, makers, resources and the selection schedule are exactly as they were');
-  await ada.goto(at('/portal/admin/audit')); assert.match(await ada.locator('main').innerText(), /site\.colors_changed[\s\S]*to: cloud/);
+  await ada.goto(at('/portal/admin/audit?show=changed')); assert.match(await ada.locator('main').innerText(), /Changed the website’s colors[\s\S]*to cloud/);
   await ada.goto(at(C)); await ada.locator('.look', {hasText: 'Deep Ocean'}).locator('label').click(); await Promise.all([ada.waitForURL('**' + C + '?saved'), ada.click('text=Use these colors')]); assert.deepEqual(await looks(guest, THEMED), before); ok('going back restores the original');
   assert.deepEqual(problems, []); ok('no page errors, blocked scripts or missing files');
 } finally { sql(`update portal.site_look set template = 'ocean', by_name = '', updated_at = null`); await browser.close(); }

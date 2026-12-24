@@ -8,17 +8,14 @@ export const PHOTO = /^\/products\/site-photos\/([0-9a-f]{64}\.(webp|jpg|png))$/
 
 export function siteRecord({api, siteRoot, now = Date.now, note = () => {}}) {
   const base = siteData(siteRoot);
-  let state = build([]), text = '[[],[]]', asked = 0, busy = null;
-  let look = 'ocean';
+  let state = build([]), text = '[[],[],{}]', look = 'ocean', asked = 0, busy = null;
   const photos = new Map();
-  function build(changes, rooms = []) { const data = structuredClone(base); layOver(data, changes); return {cat: catalogue(siteRoot, changes), overlay: siteOverlay(data, base, changes, rooms)}; }
-  // a database that has not had migration 0023 yet has no interactive photos
-  const rooms = () => api.rpc(null, 'site_sliders').catch(e => { if (e.status === 404) return []; throw e; });
-  // the colour template (migration 0030); without that migration the site keeps its original colours
-  const template = () => api.rpc(null, 'site_template').catch(e => { if (e.status === 404) return 'ocean'; throw e; });
+  function build(changes, rooms = [], pages = {}) { const data = structuredClone(base); layOver(data, changes); return {cat: catalogue(siteRoot, changes), overlay: siteOverlay(data, base, changes, rooms, pages)}; }
+  // a database that has not had migrations 0023, 0030 and 0031 yet has no interactive photos, its original colours and no changed pages
+  const later = (fn, none) => api.rpc(null, fn).then(x => x || none, e => { if (e.status === 404) return none; throw e; });
   function refresh() {
     asked = now();
-    return busy ||= Promise.all([api.rpc(null, 'site_changes'), rooms(), template()]).then(([changes, sliders, colors]) => { look = colors || 'ocean'; const t = JSON.stringify([changes || [], sliders || []]); if (t !== text) { state = build(changes || [], sliders || []); text = t; photos.clear(); note('Website products'); } })
+    return busy ||= Promise.all([api.rpc(null, 'site_changes'), later('site_sliders', []), later('site_page_changes', {}), later('site_template', 'ocean')]).then(([changes, sliders, pages, colors]) => { look = colors; const t = JSON.stringify([changes || [], sliders, pages]); if (t !== text) { state = build(changes || [], sliders, pages); text = t; photos.clear(); note('Website products'); } })
       .catch(e => { console.error(new Date().toISOString(), 'The product record could not be read:', e.message); note('Website products', 'could not be read'); }).finally(() => { busy = null; });
   }
   return {
