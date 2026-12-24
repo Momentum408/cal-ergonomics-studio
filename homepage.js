@@ -54,9 +54,11 @@ function choose(slug) {
   // Spaces with a Kling film open on its first frame (assets/<slug>-room.webp).
   const filmed=slug!=='corporate';
   const base=slug==='corporate'?'tech-office-film-v19/entrance':'assets/'+slug+(filmed?'-room':'');
-  hero.srcset = base+'-small.webp '+(slug==='corporate'?'1080w':'800w')+', '+base+'.webp '+(slug==='corporate'?'3840w':'1920w');
-  document.querySelector('#phone-cover').srcset = base + (slug === 'corporate' ? '-small.webp' : '.webp');
-  hero.src = base+'.webp';
+  // Same address as spaces/space-data.js uses for the room, so the picture is fetched once.
+  const full=base+'.webp'+(filmed?(/^(healthcare|labs|education)$/.test(slug)?'?v=3':'?v=1'):'');
+  hero.srcset = filmed?'':base+'-small.webp 1080w, '+full+' 3840w';
+  document.querySelector('#phone-cover').srcset = filmed?'assets/'+slug+'-film-phone.webp?v='+(/^(healthcare|labs|education)$/.test(slug)?'p1':slug==='government'?'1':'2'):base+'-small.webp';
+  hero.src = full;
   exploreLink.href = room.url;
   const chapter=document.querySelector('#office-chapter');
   if(chapter.dataset.activeSpace!==slug){

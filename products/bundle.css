@@ -101,7 +101,7 @@ main:has(#office-chapter:not([data-active-space="corporate"])) #tech-office,
     object-fit: cover;
     background: #e4edee;
   }
-  .sky-journey[data-active-space="corporate"] .intro > :is(h1, p) { display: none; }
+  .sky-journey[data-active-space="corporate"] .intro > p { display: none; }
   .sky-journey[data-active-space="corporate"] .sky-caption p { font: 600 1rem/1.2 "Saira", sans-serif; }
   .sky-journey[data-active-space="corporate"] .office-title { padding-block: .6rem; }
 }

@@ -15,13 +15,31 @@
   <meta property="og:url" content="https://momentum408.github.io/cal-ergonomics-studio/">
   <meta property="og:image" content="https://momentum408.github.io/cal-ergonomics-studio/assets/corporate.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="homepage.css?v=pills1">
+  <link rel="preload" href="assets/saira.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="homepage.css?v=pills2">
   <link rel="stylesheet" href="corporate/chapter.css?v=ocean2">
   <link rel="stylesheet" href="spaces/space-room.css?v=marks1">
   <link rel="stylesheet" href="site.css?v=nav3">
   <script src="assets/templates.js?v=2" data-sheet="home"></script>
-  <link rel="preload" as="image" media="(orientation: landscape), (min-width: 901px)" href="tech-office-film-v19/entrance.webp?v=flow4" imagesrcset="tech-office-film-v19/entrance-small.webp?v=flow4 1080w, tech-office-film-v19/entrance.webp?v=flow4 3840w" imagesizes="100vw">
-  <link rel="preload" as="image" media="(max-width: 900px) and (orientation: portrait)" href="tech-office-film-v19/mobile-entrance.webp?v=flow4">
+  <script>
+    // Fetch the first picture of the space that was asked for, not always the office's.
+    (() => {
+      const space = new URLSearchParams(location.search).get('space');
+      const phone = matchMedia('(max-width: 900px) and (orientation: portrait)').matches;
+      const link = document.createElement('link');
+      Object.assign(link, { rel: 'preload', as: 'image', fetchPriority: 'high' });
+      if (/^(healthcare|labs|education|esd|government|publicspaces)$/.test(space)) {
+        const early = /^(healthcare|labs|education)$/.test(space);
+        window.calFirstRoom = 'assets/' + space + (phone ? '-film-phone.webp?v=' + (early ? 'p1' : space === 'government' ? '1' : '2') : '-room.webp?v=' + (early ? '3' : '1'));
+        link.href = window.calFirstRoom;
+      } else if (phone) link.href = 'tech-office-film-v19/mobile-entrance.webp?v=flow4';
+      else {
+        link.imageSrcset = 'tech-office-film-v19/entrance-small.webp?v=flow4 1080w, tech-office-film-v19/entrance.webp?v=flow4 3840w';
+        link.imageSizes = '100vw';
+      }
+      document.head.append(link);
+    })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#space-picker">Choose a space</a>
@@ -58,7 +76,8 @@
       <p id="selection-status" class="sr-only" aria-live="polite"></p>
     </div>
     <section class="hero" id="room-view" aria-labelledby="headline">
-      <picture class="hero-picture"><source id="phone-cover" media="(max-width: 900px) and (orientation: portrait)" srcset="tech-office-film-v19/mobile-entrance.webp?v=flow4"><img class="hero-image" id="hero-image" src="tech-office-film-v19/entrance.webp?v=flow4" srcset="tech-office-film-v19/entrance-small.webp?v=flow4 1080w, tech-office-film-v19/entrance.webp?v=flow4 3840w" sizes="100vw" alt="Aerial view of the timber-and-glass office among oaks, with the Cal Ergonomics truck parked on the driveway." fetchpriority="high"></picture>
+      <picture class="hero-picture"><source id="phone-cover" media="(max-width: 900px) and (orientation: portrait)" srcset="tech-office-film-v19/mobile-entrance.webp?v=flow4"><img class="hero-image" id="hero-image" loading="lazy" src="tech-office-film-v19/entrance.webp?v=flow4" srcset="tech-office-film-v19/entrance-small.webp?v=flow4 1080w, tech-office-film-v19/entrance.webp?v=flow4 3840w" sizes="100vw" alt="Aerial view of the timber-and-glass office among oaks, with the Cal Ergonomics truck parked on the driveway." fetchpriority="high"></picture>
+      <script>if (window.calFirstRoom) { document.getElementById('phone-cover').srcset = window.calFirstRoom; const h = document.getElementById('hero-image'); h.srcset = ''; h.src = window.calFirstRoom; }</script>
       <video id="sky-film" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <canvas id="sky-canvas" role="img" aria-label="Aerial view of the timber-and-glass office among oaks, with the Cal Ergonomics truck parked on the driveway." hidden></canvas>
       <div class="shade"></div>
@@ -79,11 +98,11 @@
       <h2 id="tech-office-title">View our interactive tech office.</h2>
       <office-furniture-room>
         <template shadowrootmode="open">
-          <link rel="stylesheet" href="office-surface/room.css?v=ocean1">
+          <link rel="stylesheet" href="office-surface/room.css?v=ocean2">
 <div class="guide"><p id="room-hint">Drag the handle to clear the office and name each piece. Tap a piece to compare product options and add it to your project board.</p><button type="button" id="all-labels">Show all labels</button></div>
 <div class="room" id="swipe-room">
   <img class="scene" src="office-surface/office.webp?v=acoustic" width="1600" height="900" alt="Golden-hour sunlight enters the tech office from the left, lighting lounge seating and a table on the left, central cubicles, turquoise chairs and two booths on the right, under a finished ceiling with linear lights, felt acoustic baffles, a felt cloud and acoustic wall panels." loading="lazy" decoding="async" draggable="false">
-  <video class="occupied-room" width="1600" height="900" poster="office-surface/office-occupied.webp?v=acoustic" data-src="office-surface/office-occupied.mp4?v=acoustic" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <video class="occupied-room" width="1600" height="900" data-poster="office-surface/office-occupied.webp?v=acoustic" data-src="office-surface/office-occupied.mp4?v=acoustic" muted loop playsinline preload="none" aria-hidden="true"></video>
   <svg class="hit-map" viewBox="0 0 1100 619" preserveAspectRatio="none" role="group" aria-label="Furniture catalog links" aria-describedby="room-hint"><defs>
     <linearGradient id="glass-rim" x1="0" y1="0" x2=".85" y2="1">
       <stop stop-color="#f6fffb"/><stop offset=".28" stop-color="#9ef1df"/><stop offset=".5" stop-color="#fff9d8"/><stop offset=".74" stop-color="#54a99f"/><stop offset="1" stop-color="#e8fff9"/>
@@ -180,13 +199,13 @@
   <script src="tech-office-film-v19/film.js?v=flow11" defer></script>
   <script src="spaces/space-data.js?v=r9" defer></script>
   <script src="spaces/project-board.js?v=r27" defer></script>
-  <script src="homepage.js?v=c3" defer></script>
+  <script src="homepage.js?v=first2" defer></script>
   <script src="corporate/chapter-view.js?v=flow4" defer></script>
   <script src="skyline-scroll.js?v=flow11" defer></script>
   <script src="products/nav-fx.js?v=5" defer></script>
   <script src="spaces/space-film.js?v=s2" defer></script>
   <script src="products/catalog-data.js?v=2" defer></script>
   <script src="spaces/space-room.js?v=c9" defer></script>
-  <script type="module" src="office-surface/room.js?v=c4"></script>
+  <script type="module" src="office-surface/room.js?v=c5"></script>
 </body>
 </html>
