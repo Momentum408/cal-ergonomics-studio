@@ -22,6 +22,7 @@ import {homeLeads} from './lead-views.mjs';
 import {rulesOf, salesRoutes} from './sales-routes.mjs';
 import {emailRoutes} from './email-routes.mjs';
 import {websiteRoutes} from './website.mjs';
+import {colorRoutes} from './site-colors.mjs';
 import {siteRecord} from './site-record.mjs';
 import {emailNext} from './email.mjs';
 import {checkState, inbox, salesNext} from './sales.mjs';
@@ -36,7 +37,7 @@ import {memoryRoutes, pricesFor} from './memory.mjs';
 const siteRoot = fileURLToPath(new URL('../../', import.meta.url)), assets = fileURLToPath(new URL('../public/', import.meta.url));
 const cfg = loadConfig(), watch = health((pages, events) => api.rpc(null, 'report_system', {p_instance: cfg.instanceId, p_pages: pages, p_events: events})), api = backend(cfg, (place, what) => { if (!place.endsWith('/report_system')) watch.error(place, what); }), jar = sessions(cfg), record = siteRecord({api, siteRoot, note: watch.job}), cat = record.cat, finder = peopleFinder(cfg.peopleKey), weeklyLookup = firmLookup({api, finder, rowsOf: ctx => leadRows(api, ctx), note: watch.job});
 const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
-const ASSETS = new Set(['portal.css', 'gate.js', 'portal.js', 'store.js', 'save.js', 'signed-out.js', 'board-bridge.js', 'leads.js', 'start.js', 'website.js', 'past.js']);
+const ASSETS = new Set(['portal.css', 'gate.js', 'portal.js', 'store.js', 'save.js', 'signed-out.js', 'board-bridge.js', 'leads.js', 'start.js', 'website.js', 'past.js', 'sliders.js', 'room-photo.js', 'room-photo.css']);
 const SECURITY = {
   'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'same-origin', 'cross-origin-opener-policy': 'same-origin',
   'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
@@ -425,6 +426,7 @@ const member = [
   ['POST /portal/admin/editor', ({ctx, form}) => adminAction(ctx, 'set_site_editor', {p_user: uuidOf(form.user), p_on: form.on === 'yes'})],
   ...agentRoutes({api, go, text, needStaff, one}),
   ...memoryRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, UUID, limit}),
+  ...colorRoutes({api, go, needStaff, one, record}),
   ...websiteRoutes({api, go, text, uuidOf, needStaff, one, UUID, names: (...a) => names(...a), limit, record, siteRoot}),
   ...emailRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, UUID, names: (...a) => names(...a)}),
   ...salesRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, UUID, names: (...a) => names(...a), requests: ctx => pipeline(ctx), DESIGN, SERVICE}),
@@ -466,7 +468,7 @@ async function adminPage(ctx, error) {
   const byId = new Map(companies.map(c => [c.id, c.name])), trade = companies.filter(c => c.kind !== 'client'), dealers = await adminDealers({api, token: ctx.token, people, trade, names: byId, apps});
   return {title: 'People and access', body: v.admin({ctx, editors: new Set(editors.map(e => e.user_id)), people, apps, companies: byId, trade, dealers: dealers.html, next: dealers.next, error})};
 }
-const newest = readdirSync(new URL('../db/migrations/', import.meta.url)).filter(f => f.endsWith('.sql')).sort().at(-1); // the last database change this code was written for
+const newest = readdirSync(new URL('../db/migrations/', import.meta.url)).filter(f => f.endsWith('.sql')).sort(); // the database changes this code was written for
 async function logged(ctx, url, limit) {
   needStaff(ctx, 'admin');
   const show = url.searchParams.get('show') === 'changed' ? 'changed' : 'opened', people = await api.rpc(ctx.token, 'admin_people'), who = people.find(p => p.user_id === url.searchParams.get('who'))?.user_id || '', before = /^\d{1,15}$/.exec(url.searchParams.get('before') || '')?.[0] || '';

@@ -208,3 +208,16 @@ h1{font:600 clamp(1.75rem,2.8vw,2.3rem)/1.1 Geist,system-ui,sans-serif;letter-sp
 /* dark: a product photo keeps its white ground */
 [data-theme=dark] .line img{background:#fff;border-radius:9px;mix-blend-mode:normal}
 @media print{.sheet-cover h1{font-size:34pt}}
+
+/* building a slider photo: the photo, an outline around each piece, and its corners */
+.spot-stage{position:relative;border-radius:9px;touch-action:pan-y;user-select:none;-webkit-user-select:none}.spot-stage>img{display:block;width:100%;height:auto;border-radius:9px}.spot-stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.spot-stage polygon{fill:#fff0;stroke:#fff;stroke-width:2;filter:drop-shadow(0 0 1.5px #000);cursor:pointer;pointer-events:all}.spot-stage polygon[data-on]{fill:#f08a6c40;stroke:var(--coral);stroke-width:3;cursor:move;touch-action:none}
+.spot-dot,.spot-mid{position:absolute;width:1.4rem;height:1.4rem;margin:-.7rem 0 0 -.7rem;padding:0;border-radius:50%;border:2px solid var(--ink);background:var(--card);cursor:grab;touch-action:none}.spot-dot::before,.spot-mid::before{content:"";position:absolute;inset:-.55rem;border-radius:50%}.spot-dot{z-index:2}.spot-dot:is(:focus-visible,[data-on]){background:var(--coral)}
+.spot-mid{width:.9rem;height:.9rem;margin:-.45rem 0 0 -.45rem;border-width:1.5px;opacity:.85;z-index:1}.spot-mid::before{inset:-.45rem}
+.spot-list{display:grid;gap:.8rem}.spot-piece{display:grid;gap:.8rem;border:1px solid var(--line);border-radius:9px;padding:1rem;min-width:0}.spot-piece[data-on]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.spot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem}.spot-top>*{min-width:0;overflow-wrap:anywhere}
+.spot-chips{display:grid;gap:.3rem}.spot-chips:empty{display:none}.spot-chips li{display:flex;justify-content:space-between;align-items:center;gap:.8rem;border-bottom:1px solid var(--line)}.spot-chips span{overflow-wrap:anywhere;min-width:0}.spot-preview{margin-top:1rem}
+/* Website colors: one card for each template */
+.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr));gap:1rem;margin:0;padding:0;border:0;min-width:0}
+.look{gap:.4rem}.look label{display:grid;gap:.5rem;cursor:pointer}.look img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.look-name{display:flex;align-items:center;gap:.6rem;min-height:2.75rem}.look-name input{width:1.3rem;height:1.3rem;min-height:0;margin:0;accent-color:var(--ink)}.look:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.look p a{display:inline-block;padding:.5rem 0}

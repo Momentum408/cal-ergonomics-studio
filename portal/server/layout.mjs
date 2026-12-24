@@ -13,14 +13,14 @@ const TABS = {client: [['', [['', 'Home'], ['/projects', 'Projects and requests'
   design: [['Your work', [['', 'Home'], ['/projects', 'Projects'], ['/orders', 'Orders']]], ['Design tools', [['/boards', 'Spec boards'], ['/library', 'Library'], ['/compare', 'Compare'], ['/files', 'CAD and files']]], ['Ask Cal', [['/requests', 'Samples'], ['/service', 'Loans and service']]]],
   dealer: [['Your work', [['', 'Home'], ['/projects', 'Projects'], ['/orders', 'Orders']]], ['Selling', [['/quotes', 'Customer quotes'], ['/prices', 'Authorized prices']]], ['Ask Cal', [['/service', 'Loans and service']]]]};
 const TEAM = [['Today', [['', 'Home'], ['/inbox', 'Inbox'], ['/email', 'Email log']]], ['Selling', [['/pipeline', 'Pipeline'], ['/checkins', 'Check-ins'], ['/leads', 'Leads'], ['/memory', 'Quote memory']]], ['Support', [['/samples', 'Samples and files'], ['/dealers', 'Dealers'], ['/service', 'Loans and service']]]];
-const EXEC = [['', [['', 'Overview'], ['/week', 'This week'], ['/forecast', 'Forecast'], ['/email', 'Email log'], ['/memory', 'Quote memory'], ['/commission', 'Commission']]]], ADMIN = [['', [['', 'People and access'], ['/commission', 'Commission'], ['/rules', 'Sales rules'], ['/agents', 'Agent rules'], ['/audit', 'Access log']]]];
+const EXEC = [['', [['', 'Overview'], ['/week', 'This week'], ['/forecast', 'Forecast'], ['/email', 'Email log'], ['/memory', 'Quote memory'], ['/commission', 'Commission']]]], ADMIN = [['', [['', 'People and access'], ['/commission', 'Commission'], ['/rules', 'Sales rules'], ['/agents', 'Agent rules'], ['/colors', 'Website colors'], ['/audit', 'Access log']]]];
 const tabNav = (label, base, groups, here) => html`<nav class="tabs" aria-label="${label}"><div class="tabs-box">${groups.map(([name, list]) => html`${name ? html`<p>${name}</p>` : ''}<ul>${list.map(([path, text]) => html`<li><a href="${base}${path}"${path === here ? html` aria-current="page"` : ''}>${text}</a></li>`)}</ul>`)}</div></nav>`;
 export const companyTabs = (company, here) => tabNav(company.name, `/portal/c/${company.id}`, TABS[company.kind], here);
 export const staffTabs = here => tabNav('CE Team', '/portal/team', TEAM, here);
 export const execTabs = here => tabNav('Executive', '/portal/executive', EXEC, here);
 export const adminTabs = here => tabNav('Admin', '/portal/admin', ADMIN, here);
 export const systemTabs = here => tabNav('System', '/portal/system', [['', [['', 'System health']]]], here);
-export const siteTabs = here => tabNav('Website', '/portal/website', [['', [['', 'Catalogs'], ['/products', 'Products']]]], here);
+export const siteTabs = here => tabNav('Website', '/portal/website', [['', [['', 'Catalogs'], ['/products', 'Products'], ['/sliders', 'Slider photos']]]], here);
 // long single pages: straight to a part
 export const jump = list => html`<nav class="jump" aria-label="On this page"><ul>${list.map(([id, text]) => html`<li><a href="#${id}">${text}</a></li>`)}</ul></nav>`;
 export const lineTitle = (cat, l) => l.cfg?.title || cat.product(l.product_id).name;

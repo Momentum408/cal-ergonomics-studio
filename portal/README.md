@@ -40,6 +40,8 @@ node portal/test/sales.browser.mjs      # inbox, pipeline, check-ins, order step
 node portal/test/leads.browser.mjs      # the Leads section: sectors, filters, one lead, and who is refused
 node portal/test/additions.browser.mjs  # access log, system health, agent rules, quote memory, past quotes
 node portal/test/website.browser.mjs    # the website editor: upload, review, publish, find it on every catalogue page, take it back
+node portal/test/sliders.browser.mjs    # a slider photo: build it with mouse and keyboard, publish, use it as a visitor, take it off
+node portal/test/colors.browser.mjs     # the website's colors: an admin chooses, every visitor sees it, catalogs stay white
 node portal/test/sign-in-switch.browser.mjs   # the authenticator switch, off and on again; run it on its own
 
 node portal/scripts/stack.mjs down      # stop, keep data
@@ -215,7 +217,7 @@ Migrations 0024 to 0026. Nothing here uses AI, sends anything or calls an outsid
 
 ## The website editor
 
-Migrations 0021 and 0022. Workspace `/portal/website`, for people with a Cal staff role whom an admin made a website editor on the People page. Nobody can do that for themselves, so a company with one admin adds the first editor in the database:
+Migrations 0021 to 0023. Workspace `/portal/website`, for people with a Cal staff role whom an admin made a website editor on the People page. Nobody can do that for themselves, so a company with one admin adds the first editor in the database:
 `insert into portal.site_editors (user_id, granted_by) values ('<user>', '<user>');`
 
 1. **The record** (`portal.products`) holds the 85 families from `products/catalog-data.js`. Every change adds a row to `product_versions`, so any version can come back. A new database is filled from those files the first time an editor opens the workspace (migration 0022), or by `scripts/products.mjs`.
@@ -224,7 +226,16 @@ Migrations 0021 and 0022. Workspace `/portal/website`, for people with a Cal sta
 4. **Publish**: `server/site-overlay.mjs` lays the approved changes over the library, the maker's page, the scroll catalogs, the lists of catalogs, the product page and the project board as this server sends them. `server/site-record.mjs` gives the dashboard the same copy. Papers sent earlier keep the names they were sent with.
 5. **Take back** a whole catalog, or one product to an earlier version. A newer change is never overwritten: it has to be taken back first.
 
-Limits: the site's own files, and so the copy on GitHub Pages, don't change. A PDF is kept beside the draft and typed in by hand (`readPdf` in `catalog-read.mjs` is where an assistant would go; none is connected). New products are not placed in the room sliders. Models can be added and changed, and leave only by going back to an earlier version. Files and photos are kept in the database, up to 150 MB each, which is enough for a test and not for the launch.
+**Slider photos** (migration 0023, `/portal/website/sliders`): a photo of a room, an outline around each piece, and the products each piece stands for, with an optional second photo of the same view. `public/sliders.js` is the builder; `server/room-photo.mjs` draws the result for the website and the preview alike. A published one has its own page at `/rooms/<name>/`, is listed under Spaces, and shows on the page of every maker and product in it. Drafts are private, every published version is kept, and a product that leaves the website leaves the photo too.
+
+Limits: the site's own files, and so the copy on GitHub Pages, don't change. A PDF is kept beside the draft and typed in by hand (`readPdf` in `catalog-read.mjs` is where an assistant would go; none is connected). The seven rooms on the homepage are still changed by hand; a new product joins a room through a slider photo. Models can be added and changed, and leave only by going back to an earlier version. Files and photos are kept in the database, up to 150 MB each, which is enough for a test and not for the launch.
+
+## Website colors
+
+Migration 0030. `/portal/admin/colors`, admins only. One choice sets the colour template of the whole public site as this server sends it, and is written to the audit history. `server/site-colors.mjs` writes it into each page that loads `assets/templates.js`; product, catalogue, maker and library pages don't, so they stay white. `/?template=navy` previews a template without choosing it.
+
+- The colours come from the site's own stylesheets. After editing one, run `python3 tools/theme/templates.py` (`--check` says whether that is needed).
+- The copy on GitHub Pages doesn't change. Its colours are `SITE_DEFAULT` in `assets/templates.js`.
 
 ## Not built yet
 
@@ -248,7 +259,7 @@ Signed-in people have `select` only, limited by row policies. Every change goes 
 | Rep | Also unassigned inquiries, projects and firms and their own; never commission | Log inquiries, keep projects and check-ins, hand them over |
 | Rep | Unassigned quote, sample and file requests and their own; never a studio's boards. For assigned dealers: price schedules and shared quotes without the customer or selling prices | Take a request, write notes, proposals, updates and follow-ups, record the order after approval, answer loans and claims, hand over, close as won or lost; prepare dealer prices |
 | Executive | All requests, projects, stages, proposals, notes, check-ins, forecast and commission | Nothing: read-only |
-| Admin | People, staff roles, trade applications, submitted dealer prices, the access log. For commission: request and order numbers, products and amounts, never the client | Set commission rates and sales rules, record commission payments, Grant or revoke staff access (never their own), review trade applications, end trade access, assign dealer reps, approve dealer prices prepared by someone else, write the agent rules |
+| Admin | People, staff roles, trade applications, submitted dealer prices, the access log. For commission: request and order numbers, products and amounts, never the client | Choose the website’s colors, set commission rates and sales rules, record commission payments, Grant or revoke staff access (never their own), review trade applications, end trade access, assign dealer reps, approve dealer prices prepared by someone else, write the agent rules |
 | Developer | System health only: error codes, slow pages, background jobs. No client, name, price or message | Nothing |
 
 - The authenticator step has one switch, `portal_private.sign_in.two_step`, on by default (migration 0012). Only the private online test may turn it off. **Turn it on before launch**; people keep their authenticators.

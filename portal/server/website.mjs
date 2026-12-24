@@ -4,6 +4,7 @@ import {TEMPLATE, asNew, changes, clean, draft, newId, readRows, withPhotos} fro
 import {csv} from './files.mjs';
 import {siteData} from './catalogue.mjs';
 import {readText, readWorkbook} from './spreadsheet.mjs';
+import {sliderRoutes} from './sliders.mjs';
 import * as v from './website-views.mjs';
 
 const TYPES = {xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', csv: 'text/csv', pdf: 'application/pdf'}, PHOTO = /^site-photos\/[0-9a-f]{64}\.(webp|jpg|png)$/;
@@ -78,6 +79,7 @@ export function websiteRoutes({api, go, text, uuidOf, needStaff, one, UUID, name
   const changed = async (ctx, run) => { const out = await run(); await record.refresh(); return out; };
 
   return [
+    ...sliderRoutes({base: W, editor, get, rpc, go, uuidOf, one, UUID, everything, attempt, changed}),
     [`GET ${W}`, ({ctx}) => { editor(ctx); return home(ctx); }],
     [`GET ${W}/upload`, ({ctx}) => { editor(ctx); return uploadPage(ctx); }],
     [`GET ${W}/template\\.csv`, ({ctx}) => { editor(ctx); return {file: csv([TEMPLATE, ['Example desk', 'Tables', 'Example desk 48', 'EX-48', 'One sentence about this model.', '48 W × 24 D in', 'https://', 'example-desk-48.jpg', '12']]), name: 'catalog-template.csv', type: 'text/csv; charset=utf-8'}; }],
