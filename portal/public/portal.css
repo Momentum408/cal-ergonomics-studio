@@ -142,3 +142,4 @@ details.card>form,details.card>.form{margin-top:.6rem}
 .cols:has(small){align-items:start}.jump [aria-current]{background:var(--ink);color:var(--paper);border-color:var(--ink)}section>h2+.scroll{margin-top:.8rem}
 .card>.head h3 a{display:inline-block;padding:.45rem 0}
 .tabs ul{flex-wrap:wrap}
+.firm-list{display:grid;gap:1rem;margin-top:1.2rem}.firm-card>summary{display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:baseline}.firm-card>summary h2{margin:0}.firm-card>summary::before{content:'›';flex:none;width:.7rem;transition:transform .15s}.firm-card[open]>summary::before{transform:rotate(90deg)}.firm-card h3{margin-top:1.2rem}.firm-card .more{margin-top:.6rem}.firm-card .more summary{cursor:pointer;padding:.4rem 0}

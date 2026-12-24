@@ -6,7 +6,8 @@ import {catalogue} from '../server/catalogue.mjs';
 import {RULES} from '../../leads/lib/score.mjs';
 import {call, email, itemsFor, reach} from '../server/outreach.mjs';
 import {messages, personSearch, profile, roleAt, searches} from '../server/linkedin.mjs';
-import {lead, linkedIn, phone, write} from '../server/lead-views.mjs';
+import {designFirms} from '../server/firms.mjs';
+import {firmList, lead, linkedIn, phone, write} from '../server/lead-views.mjs';
 
 const cat = catalogue(fileURLToPath(new URL('../../', import.meta.url)));
 const c = o => ({role: 'Architect', firm: 'Example Studio', name: '', title: '', phone: '', email: '', url: 'https://studio.test/', confirm: false, checkedOn: '2026-12-22', ...o});
@@ -51,4 +52,13 @@ test('a profile link is cleaned, and anything else is refused', () => {
 });
 test('the LinkedIn note fits a free account, and the drafts suit the person’s part in the project', () => {
   for (const role of ['Architect', 'Tenant', 'Contractor', 'Building owner', 'Other']) for (const address of ['1 Test Way', '1'.repeat(120)]) { const m = messages({...l, address}, {name: 'Dana Example', firm: 'Example Studio', role}, cat, 'Rae Rep'); assert.ok(m.note.length <= 200, role); assert.doesNotMatch(m.note + m.message, /undefined/); assert.match(m.message, /OM5[\s\S]*Rae Rep\nCal Ergonomics$/); }
+});
+test('design firms are ranked by active projects, with one entry however a permit spells them', () => {
+  const on = (id, firm, more) => ({...l, id, contacts: [], value: 100000, team: firm ? [{role: 'Architect', firm}, {role: 'Contractor', firm: 'Test Builders'}] : [], signalDate: '2026-12-01', ...more}), now = Date.parse('2026-12-23');
+  const rows = [on('a', 'Zed Studio', {value: 9e6}), on('b', 'Example Arch', {contacts: [c({firm: 'Example', title: 'Main', phone: '(408) 555-0101'})]}), on('c', 'EXAMPLE'), on('d', 'Example', {signalDate: '2025-06-01'}), on('e', ''), on('f', 'ASD'), on('g', 'ASD | Sky'), on('h', 'ASD | Sky'),
+    {...on('i', ''), kind: 'designer', org: 'Fjord <b>Design'}], f = designFirms(rows, {now});
+  assert.deepEqual(f.map(x => [x.name, x.projects.length]), [['ASD | Sky', 3], ['EXAMPLE', 2], ['Zed Studio', 1], ['Fjord <b>Design', 0]]);
+  assert.deepEqual([f[1].contacts.length, f[1].contacts[0].lead, f[1].find.firm], [1, 'b', 'Example']); assert.equal(f[3].about.id, 'i');
+  const page = String(firmList({rows, find: false, now})); assert.doesNotMatch(page, /Fjord <b>|undefined|Test Builders/); assert.match(page, /3 active projects/); assert.match(page, /7 of 8 projects name/); assert.match(page, /\/b\/call\?c=0/);
+  assert.match(String(firmList({rows: []})), /No design firms yet/);
 });

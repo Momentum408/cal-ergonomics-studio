@@ -37,6 +37,7 @@
     "hospitality": [["stw-tables", "designed tables for dining and break areas"], ["stw-exterior", "tables for terraces"], ["shadowspec-unity", "large umbrellas for patios and pools"]],
     "other": [["om5-evolved", "one adjustable task chair that people of different sizes can share"], ["sw-conference", "tables for meeting rooms"], ["lc-lighting", "glare-free light for the task"]]
   },
+  "same_firm": {"asd": "asd sky"},
   "titles": {
     "office": {"buy": ["Workplace Director", "Facilities Manager", "Head of Real Estate", "Office Manager"], "specify": ["Interior Designer", "Workplace Strategist", "Project Architect"]},
     "healthcare": {"buy": ["Facilities Director", "Supply Chain Manager", "Practice Manager"], "specify": ["Healthcare Interior Designer", "Interior Designer", "Healthcare Planner"]},
