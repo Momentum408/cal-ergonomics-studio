@@ -50,8 +50,8 @@ document.querySelectorAll('[data-photo-file]').forEach(input => input.addEventLi
   if (!file) return;
   status.textContent = 'Preparing the photo'; buttons.forEach(b => { b.disabled = true; });
   try {
-    const p = await photo(file); for (const k of ['img', 'w', 'h', 'kind']) box.querySelector(`[name=${k}]`).value = p[k];
-    const i = document.createElement('img'); i.src = '/portal/website/photo/' + p.img.slice(12); i.alt = ''; i.width = i.height = 120; box.firstElementChild.replaceWith(i); status.textContent = 'Ready. Approve or save to use it.';
+    const p = await photo(file); for (const k of ['img', 'w', 'h', 'kind']) { const input = box.querySelector(`[name="${box.dataset.prefix || ''}${k}"]`); if (input) input.value = p[k]; }
+    const i = document.createElement('img'); i.src = '/portal/website/photo/' + p.img.slice(12); i.alt = ''; i.width = i.height = 120; box.firstElementChild.replaceWith(i); status.textContent = 'Ready. It is used once you save or approve.';
   } catch (e) { status.textContent = /^is not/.test(e.message) ? 'That is not a photo this browser can open.' : e.message; }
   input.value = ''; buttons.forEach(b => { b.disabled = false; });
 }));
