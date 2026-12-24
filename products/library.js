@@ -17,7 +17,7 @@
   function regroup() {
     grid.querySelectorAll('.grp').forEach(h => h.remove());
     grid.querySelectorAll('.t-first').forEach(c => { c.classList.remove('t-first'); delete c.dataset.tlabel; });
-    grid.querySelectorAll('.t-run').forEach(c => c.classList.remove('t-run'));
+    grid.querySelectorAll('.t-run, .r-head').forEach(c => c.classList.remove('t-run', 'r-head'));
     const mode = document.querySelector('[data-sort]')?.value || '';
     const searching = (new FormData(form).get('q') || '').trim();
     grid.classList.toggle('grouped', !mode && !searching);
@@ -38,15 +38,32 @@
         c.before(h); lastG = g; lastT = null; seenG.add(sl);
       }
       // type label rides on the first card of each type, so small types share a row
-      const typed = (genres[g]?.[2].length || 0) > 1;
-      if (typed) c.classList.add('t-run');
-      if (t !== lastT && typed) {
+      if (t !== lastT && (genres[g]?.[2].length || 0) > 1) {
         c.classList.add('t-first'); c.dataset.tlabel = `${t} · ${counts[t]}`;
       }
       lastT = t;
     });
     chips.forEach(a => a.hidden = !seenG.has(a.dataset.gchip));
+    headRows();
   }
+  // Only rows that start a type get heading space, and a type's rule runs on only beside its own heading.
+  function headRows() {
+    const shown = [...grid.querySelectorAll('.card')].filter(c => !c.hidden);
+    shown.forEach(c => c.classList.remove('r-head', 't-run'));
+    if (!grid.classList.contains('grouped')) return;
+    const rows = new Map();
+    shown.forEach(c => { const y = c.offsetTop; rows.set(y, [...(rows.get(y) || []), c]); });
+    rows.forEach(row => {
+      if (!row.some(c => c.classList.contains('t-first'))) return;
+      let named = false;
+      row.forEach(c => { c.classList.add('r-head'); named = named || c.classList.contains('t-first'); if (named) c.classList.add('t-run'); });
+    });
+  }
+  let cols = 0;
+  addEventListener('resize', () => {
+    const n = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+    if (n !== cols) { cols = n; headRows(); }
+  });
   const count = document.querySelector('[data-count]');
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const hay = Object.fromEntries(data.families.map(f => [f.id, norm([f.name, f.maker, f.cat, f.need, f.choose, f.summary, f.modelNames.join(' '), f.spaces.join(' ')].join(' '))]));

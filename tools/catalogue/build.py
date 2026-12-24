@@ -905,7 +905,7 @@ def pretty_doc(label):
 def docs_section(f, tail=''):
     if not f['downloads']:
         _nm = f["name"] if f["name"].startswith(f["maker"]) else f'{f["maker"]} {f["name"]}'
-        return f'''<section class="block" id="resources" aria-labelledby="res-title"><h2 id="res-title">Specifications on request</h2>
+        return f'''<section class="block" id="resources" aria-labelledby="res-title"><h2 id="res-title">Specifications &amp; planning files</h2>
         <div class="doc-none"><p>{'Your Cal rep sends Sunline’s current catalog, system comparison guide, finish samples and project specifications.' if f['makerSlug'] == 'sunline' else f'Ask your Cal rep for current technical information, sizes and planning files from {esc(f["maker"])}.'}</p>
         <p class="doc-none-act"><a class="btn small ghost" href="mailto:support@omcal.com?subject={quote("Specifications request: " + _nm)}">Request specifications</a><a class="btn small ghost" href="mailto:support@omcal.com?subject={quote("CAD request: " + _nm)}&amp;body={quote("Hello Cal Ergonomics," + chr(10) + chr(10) + "Could you ask " + f["maker"] + " whether CAD or Revit files are available for " + _nm + "?" + chr(10) + "Project:" + chr(10))}">Ask about CAD files</a><a class="textlink" href="{esc(f["source"])}" rel="noopener" target="_blank">Manufacturer website ↗<span class="vh"> ({esc(host(f["source"]))})</span></a></p></div>{tail}</section>'''
     order = ['Spec sheet', 'Price list', 'CAD', 'Planning symbols', 'Revit', 'Materials', 'Acoustic test', 'Brochure', 'Assembly', 'Certificate', 'Sustainability', 'Warranty', 'Document']
@@ -1078,7 +1078,7 @@ def stage_html(f):
     if glb:
         three = f'<button type="button" class="stage-3d" data-3d data-name="{esc(alt)}"><span aria-hidden="true">⟲</span> View in 3D</button>'
     elif f['id'] == 'truly':
-        three = '<a class="stage-3d" href="../../catalogue/index.html#truly/inspect"><span aria-hidden="true">⟲</span> Open in 3D Studio</a>'
+        three = '<a class="stage-3d" href="../../catalogue/index.html#truly/inspect"><span aria-hidden="true">⟲</span> Configure in 3D</a>'
     return f'''<div class="stage" data-stage data-group="{first_group}">
         <div class="stage-main">
           <button type="button" class="stage-view {main['kind']}" data-lightbox aria-label="Open full-screen photo viewer">
@@ -1164,7 +1164,8 @@ def link_fams(text, fams, self_id):
 
 def hero_shape(f):
     prod, setting = media_list(f)
-    m = (prod or setting or [None])[0]
+    lead_setting = bool(setting) and bool(f['hero']) and setting[0]['src'] == f['hero']['src']
+    m = (setting if lead_setting else prod or setting or [None])[0]
     if m and m.get('w') and m.get('h') and m['w'] / m['h'] > 1.25:
         return ' wide'
     return ''
@@ -1297,7 +1298,7 @@ def family_page(f, fams):
     spaces = ''.join(f'<li><a href="{SPACE_LINKS[s]}">{esc(SPACE_NAMES[s])}</a></li>' for s in f['spaces'])
     truly_cta = ''
     if f['id'] == 'truly':
-        truly_cta = '''<div class="truly-cta"><a class="textlink" href="../../catalogue/index.html#truly/tour">Explore chair adjustments in 3D <span aria-hidden="true">→</span></a></div>'''
+        truly_cta = '''<div class="truly-cta"><a class="textlink" href="../../catalogue/index.html#truly/tour">Take the 3D adjustment tour <span aria-hidden="true">→</span></a></div>'''
     # models section
     if om:
         models_html = om_models(f)
@@ -1748,7 +1749,7 @@ def library_page(fams):
     <div class="compare-bar" data-compare hidden><p><strong data-compare-n>0</strong> selected to compare</p><button class="btn" type="button" data-compare-open>Compare</button><button class="textlink" type="button" data-compare-clear>Clear</button></div>
     <dialog class="compare-dialog" aria-labelledby="cmp-title"><div class="dialog-title"><h2 id="cmp-title">Compare</h2><button class="close" type="button" data-compare-close>Close</button></div><div data-compare-body></div></dialog>
   </main>
-''' + foot(1, '  <script src="library.js?v=12" defer></script>\n')
+''' + foot(1, '  <script src="library.js?v=13" defer></script>\n')
 
 
 MAKER_SHORT = {

@@ -43,7 +43,7 @@
       </div>
       <div class="sr-handle" tabindex="0" role="slider" aria-label="Reveal the product labels" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg width="30" height="20" viewBox="0 0 30 20" fill="none" aria-hidden="true"><path d="M10 4 4 10l6 6M20 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-handle-tip" aria-hidden="true">Drag</span></div>
     </div>
-    <p class="sr-note">Illustrated room showing typical applications. Exact models, finishes and ratings are confirmed with your Cal Ergonomics rep.</p>
+    <p class="sr-note">Illustrative room. Confirm models, finishes and ratings with your Cal Ergonomics rep.</p>
     <div class="sr-tools">
       <a class="sr-tool" data-tool="spec" href="#"><b>Selection schedule</b><span>Review furniture options by zone and manufacturer. Print or save a preliminary schedule.</span><em>View selection schedule →</em></a>
       <button type="button" class="sr-tool" data-tool="board"><b>Project board</b><span>Shortlist products, add quantities and notes, and share your selection with your rep.</span><em>Open project board →</em></button>
@@ -106,7 +106,7 @@
     host.hidden = !space;
     if (!space) return;
     const W = space.width, H = space.height;
-    host.querySelector('#space-room-title').textContent = `Explore the furniture in this ${space.short}.`;
+    host.querySelector('#space-room-title').textContent = `Explore the ${space.short} furniture.`;
     hint();
     const photo = host.querySelector('.sr-photo');
     photo.src = asset(space.image); photo.width = W; photo.height = H; photo.alt = space.alt;

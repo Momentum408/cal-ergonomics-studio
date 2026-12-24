@@ -1368,3 +1368,14 @@ main:has(>.firm .mk-grid)>.firm{padding-top:clamp(1.25rem,4vw,4rem)}
 .mk-face{border-top-width:1px;overflow:hidden}
 .mk-face::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--mk,#d9e5e7)}
 @media (max-width:600px){#about .ab-pic img[src*="pricing.webp"]{object-position:50% 0}.hero-tools .btn{white-space:nowrap}}
+.lib-grid.grouped{row-gap:1.5rem}
+.lib-grid.grouped .card.r-head{margin-top:2rem}
+.doc-none{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem 2rem;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:1.1rem 0 0}
+.doc-none p{margin:0;max-width:44rem}
+@media (max-width:900px){.doc-none{grid-template-columns:1fr}}
+@media (max-width:700px){.pp-hero .hero-tools{gap:.5rem}.pp-hero .hero-tools .more-menu{margin-bottom:-.4rem}}
+@media (hover:none){.mk-turn{background:none!important;border:0!important;box-shadow:none!important}.mk-turn::before{content:"";position:absolute;inset:5px;z-index:-1;border-radius:50%;background:#fff;border:1px solid color-mix(in srgb,var(--mk,#19392d) 30%,transparent)}}
+@media (max-width:600px){.mk-card a.mk-flip{min-height:13rem}}
+.truly-cta .textlink{gap:.4rem}
+.pp .sources-fold>summary{padding-inline:1rem}
+@media (max-width:700px){.pp-hero .facts{margin-top:.5rem}}
