@@ -30,7 +30,7 @@ import {ordersPage} from './order-views.mjs';
 const siteRoot = fileURLToPath(new URL('../../', import.meta.url)), assets = fileURLToPath(new URL('../public/', import.meta.url));
 const cfg = loadConfig(), api = backend(cfg), jar = sessions(cfg), record = siteRecord({api, siteRoot}), cat = record.cat, finder = peopleFinder(cfg.peopleKey), weeklyLookup = firmLookup({api, finder, rowsOf: ctx => leadRows(api, ctx)});
 const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
-const ASSETS = new Set(['portal.css', 'gate.js', 'portal.js', 'store.js', 'save.js', 'signed-out.js', 'board-bridge.js', 'leads.js', 'start.js', 'website.js']);
+const ASSETS = new Set(['portal.css', 'gate.js', 'portal.js', 'store.js', 'save.js', 'signed-out.js', 'board-bridge.js', 'leads.js', 'start.js', 'website.js', 'sliders.js', 'room-photo.js', 'room-photo.css']);
 const SECURITY = {
   'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'same-origin', 'cross-origin-opener-policy': 'same-origin',
   'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
