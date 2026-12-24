@@ -73,7 +73,7 @@ const pages = [
   ['dealer-prices-empty', 'Dealer', `${D}/prices/none`, 'dealer', {title: 'Authorized prices', body: s.prices({company: dealer, schedules: [], cat, quotes: new Map()})}],
   ['team-requests', 'CE Team', '/portal/team/requests', 'rep', {title: 'Requests', body: v.team({ctx: who.rep, rows: x.pipeline})}],
   ['team-leads', 'CE Team', '/portal/team/leads', 'rep', {title: 'Leads', body: k.list({rows: leads, cat, now: leadNow, search: leadFile ? null : x.search})}],
-  ['team-design-firms', 'CE Team', '/portal/team/leads/firms', 'rep', {title: 'Design firms', body: k.firmList({rows: leads, now: leadNow})}],
+  ['team-design-firms', 'CE Team', '/portal/team/leads/firms', 'rep', {title: 'Design firms', body: k.firmList({rows: leads, now: leadNow, usage: leadFile ? null : {automatic: 15, cap: 80, by_hand: 6, running: false}})}],
   ['team-leads-new', 'CE Team', '/portal/team/leads/none', 'rep', {title: 'Leads', body: k.list({rows: [], cat})}],
   ...leads.slice(0, leadFile ? undefined : 1).map(l => [`lead-${l.id}`, 'CE Team', `/portal/team/leads/${l.id}`, 'rep', {title: k.nameOf(l), body: k.lead({l, cat, now: leadNow, people: leadFile ? [] : x.savedPeople, find: leadFile ? undefined : true})}]),
   ...leadFile ? [] : [['none', null], ['found', x.foundPeople], ['nobody', {...x.foundPeople, people: []}], ['setup', null, false]].map(([name, found, on = true]) => [`team-find-people-${name}`, 'CE Team', `/portal/team/leads/${leads[0].id}/find-${name}`, 'rep', {title: 'Find people', body: k.findPeople({l: leads[0], g: searches(leads[0])[0], n: 0, on, found, again: found?.people.length === 0, left: found ? 95 : null, people: x.savedPeople})}]),

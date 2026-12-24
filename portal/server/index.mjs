@@ -17,6 +17,7 @@ import {fileName, orderCsv} from './files.mjs';
 import {serviceRoutes} from './service.mjs';
 import {leadRoutes, leadRows} from './leads.mjs';
 import {peopleFinder} from './people.mjs';
+import {firmLookup} from './firm-lookup.mjs';
 import {homeLeads} from './lead-views.mjs';
 import {rulesOf, salesRoutes} from './sales-routes.mjs';
 import {checkState, inbox, salesNext} from './sales.mjs';
@@ -24,7 +25,7 @@ import {readStart, startPage, startedPage} from './start.mjs';
 import {ordersPage} from './order-views.mjs';
 
 const siteRoot = fileURLToPath(new URL('../../', import.meta.url)), assets = fileURLToPath(new URL('../public/', import.meta.url));
-const cfg = loadConfig(), api = backend(cfg), jar = sessions(cfg), cat = catalogue(siteRoot);
+const cfg = loadConfig(), api = backend(cfg), jar = sessions(cfg), cat = catalogue(siteRoot), finder = peopleFinder(cfg.peopleKey), weeklyLookup = firmLookup({api, finder, rowsOf: ctx => leadRows(api, ctx)});
 const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
 const ASSETS = new Set(['portal.css', 'gate.js', 'portal.js', 'store.js', 'save.js', 'signed-out.js', 'board-bridge.js', 'leads.js', 'start.js']);
 const SECURITY = {
@@ -401,7 +402,7 @@ const member = [
   }],
   ['POST /portal/admin/dealer-rep', ({ctx, form}) => adminAction(ctx, 'set_dealer_rep', {p_company: uuidOf(form.company), p_user: form.user ? uuidOf(form.user) : null})],
   ...salesRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, UUID, names: (...a) => names(...a), requests: ctx => pipeline(ctx), DESIGN, SERVICE}),
-  ...leadRoutes({api, cat, needStaff, one, go, UUID, limit, finder: peopleFinder(cfg.peopleKey)}),
+  ...leadRoutes({api, cat, needStaff, one, go, UUID, limit, finder}),
   ...serviceRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, seen}),
   ...dealerRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, origin: cfg.origin, seen}),
   ...designRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, origin: cfg.origin, seen}),
@@ -501,6 +502,7 @@ async function portal(req, url, reply) {
   reply.ctx = ctx;
   if (!route) throw new HttpError(404, 'This page does not exist.');
   if (!ctx.companies.length && !ctx.staff.length && ['/portal/'].includes(url.pathname)) return go('/portal/welcome');
+  if (req.method === 'GET' && /^\/portal\/team(\/|$)/.test(url.pathname)) weeklyLookup(ctx); // runs behind the page
   return route.run({ctx, session, form, url, m: route.m, visit: true});
 }
 
