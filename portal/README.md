@@ -41,6 +41,7 @@ node portal/test/leads.browser.mjs      # the Leads section: sectors, filters, o
 node portal/test/website.browser.mjs    # the website editor: upload, review, publish, find it on every catalogue page, take it back
 node portal/test/sliders.browser.mjs    # a slider photo: build it with mouse and keyboard, publish, use it as a visitor, take it off
 node portal/test/pages.browser.mjs      # the page editor: words and a photo on About, preview, publish, back to the original
+node portal/test/loop.browser.mjs       # website and sales: a wanted product leaves the website, and the rep is told
 node portal/test/colors.browser.mjs     # the website's colors: an admin chooses, every visitor sees it, catalogs stay white
 node portal/test/sign-in-switch.browser.mjs   # the authenticator switch, off and on again; run it on its own
 
@@ -220,6 +221,14 @@ Migrations 0021 to 0023 and 0031. Workspace `/portal/website`, for people with a
 **Pages** (migration 0031, `/portal/website/pages`): the words on Home, About, Showroom, Spaces and Manufacturers, and the photos on About and Spaces. `server/site-pages.mjs` finds the pieces in the page itself, so there is no second copy of the page to keep in step: headings, texts, list items and captions that hold nothing but words, bold, slanted words and line breaks. A change is stored against a fingerprint of the words it replaced. If those words are later changed in the file, the change stops applying and the editor says so. The preview is the real page with the draft in it, for editors only. Links, menus, counts, the footer, phone and address, and adding or removing a team member still need the files.
 
 Limits: the site's own files, and so the copy on GitHub Pages, don't change. A PDF is kept beside the draft and typed in by hand (`readPdf` in `catalog-read.mjs` is where an assistant would go; none is connected). The seven rooms on the homepage are still changed by hand; a new product joins a room through a slider photo. Models can be added and changed, and leave only by going back to an earlier version. Files and photos are kept in the database, up to 150 MB each, which is enough for a test and not for the launch.
+
+## Website and sales, both ways
+
+Migration 0032, `server/loop.mjs`. Reps have **Product changes** (`/portal/team/products`): what differs on the website from 60 days ago, with their own open requests and the leads it would be pitched to. A product that left the website while a client waits is also a next step on Home. Website editors have **Suggestions** (`/portal/website/ideas`): what clients asked for in 12 months, what of that no room or slider photo shows, and which kinds of space the leads need.
+
+- Only requests a client sent are counted. Saved boards are the client’s own and are left out. Editors see counts, never a client or lead name.
+- Nothing is sent to anyone, and nothing on the website changes by itself.
+- Not here: searches without a result and page views. The website records neither, and collecting them needs Cal’s decision on consent first.
 
 ## Website colors
 
