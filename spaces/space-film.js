@@ -60,7 +60,7 @@
     photo.src = new URL(still, base).href;
     photo.onload = schedule;
     const file = phone() && space.film.phoneVideo ? space.film.phoneVideo : space.film.video;
-    if (file) {
+    if (file && !reduced.matches) {
       const src = new URL(file, base).href;
       if (video.src !== src) { frameReady = false; video.src = src; }
       video.onseeked = schedule;

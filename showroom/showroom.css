@@ -93,3 +93,9 @@
   .showroom-room img { aspect-ratio: 16 / 10; }
 }
 @media (max-width: 959px) { .chair-caption { grid-template-columns: 1fr; gap: .8rem; justify-items: start; } #chair-description, .catalogue-link { grid-row: auto; grid-column: auto; justify-self: start; } .catalogue-link { min-height: 44px; display: inline-flex; align-items: center; } }
+.visit-facts { margin: 0; }
+.visit-facts dt { font-size: .8rem; font-weight: 600; color: #b8cecb; margin-bottom: .3rem; }
+.visit-facts dd { margin: 0; line-height: 1.5; }
+.showroom-title .visit-link { display: none; }
+@media (max-width: 800px) { .showroom-title .visit-link { display: inline-flex; } .showroom-room .visit .visit-book { display: none; } }
+.chair-study { margin-bottom: 0; }

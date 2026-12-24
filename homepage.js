@@ -2,7 +2,7 @@ const rooms = {
   "corporate": {
     "name": "Corporate & Technology",
     "url": "#office-chapter",
-    "text": "Scroll into the office",
+    "text": "Take the tour",
     "alt": "Aerial view of the timber-and-glass office among oaks, with the Cal Ergonomics truck parked on the driveway."
   },
   "healthcare": {
