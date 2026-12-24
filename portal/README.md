@@ -224,9 +224,10 @@ Limits: the site's own files, and so the copy on GitHub Pages, don't change. A P
 
 ## Website and sales, both ways
 
-Migration 0032, `server/loop.mjs`. Reps have **Product changes** (`/portal/team/products`): what differs on the website from 60 days ago, with their own open requests and the leads it would be pitched to. A product that left the website while a client waits is also a next step on Home. Website editors have **Suggestions** (`/portal/website/ideas`): what clients asked for in 12 months, what of that no room or slider photo shows, and which kinds of space the leads need.
+Migrations 0032 and 0033, `server/loop.mjs`. Reps have **Product changes** (`/portal/team/products`): what differs on the website from 60 days ago, with their own open requests and the leads it would be pitched to. A product that left the website while a client waits is also a next step on Home. Website editors have **Suggestions** (`/portal/website/ideas`): what clients asked for in 12 months, what of that no room or slider photo shows, and which kinds of space the leads need.
 
 - Only requests a client sent are counted. Saved boards are the client’s own and are left out. Editors see counts, never a client or lead name.
+- The homepage rooms offer ten products under older ids. Six count with the product they belong to (`calSectionOf`); the other four have no page and are listed on their own.
 - Nothing is sent to anyone, and nothing on the website changes by itself.
 - Not here: searches without a result and page views. The website records neither, and collecting them needs Cal’s decision on consent first.
 

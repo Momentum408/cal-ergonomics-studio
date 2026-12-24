@@ -1,4 +1,4 @@
-// The way back between the website and sales (migration 0032): what a product change means for a rep's open work, and
+// The way back between the website and sales (migrations 0032 and 0033): what a product change means for a rep's open work, and
 // what clients ask for that the website could show better. Counted from records; nothing is guessed and nobody is contacted.
 import {html, plural, when} from './html.mjs';
 import {RULES} from '../../leads/lib/score.mjs';
@@ -11,12 +11,14 @@ import {head, scroll} from './sales-views.mjs';
 
 const LABEL = {name: 'name', cat: 'type', summary: 'description', choose: 'why to choose it', need: 'best for', source: 'manufacturer’s page', img: 'photo', items: 'models'};
 export const ROOM = {office: 'corporate', healthcare: 'healthcare', lab: 'labs', education: 'education', government: 'government', hospitality: 'publicspaces'};
+// the homepage rooms offer a few products under an older id: {older id: product id}
+export const olderIds = site => { const ids = new Set(site.calCatalog.families.map(f => f.id)); return Object.fromEntries(Object.keys(site.calProducts).filter(id => !ids.has(id) && ids.has(site.calSectionOf[id]?.[1])).map(id => [id, site.calSectionOf[id][1]])); };
 const openMine = (rows, me) => rows.filter(r => r.opportunities.assigned_to === me && !['won', 'lost'].includes(r.opportunities.stage));
 
 // each change with the rep's own open requests that hold the product, and the leads it would be pitched to
-export function affected({news, rows, leads, me, cat}) {
+export function affected({news, rows, leads, me, cat, same = {}}) {
   const mine = openMine(rows, me), pitches = leads.filter(l => l.kind === 'project').map(l => [l, new Set(itemsFor(l, cat).map(i => i.id))]);
-  return news.map(n => ({...n, kind: n.status === 'retired' ? 'gone' : !n.was_status ? 'new' : n.was_status === 'retired' ? 'back' : 'changed', requests: mine.filter(r => r.request_items.some(i => i.product_id === n.id)), leads: pitches.filter(([, ids]) => ids.has(n.id)).map(([l]) => l)}))
+  return news.map(n => ({...n, kind: n.status === 'retired' ? 'gone' : !n.was_status ? 'new' : n.was_status === 'retired' ? 'back' : 'changed', requests: mine.filter(r => r.request_items.some(i => (same[i.product_id] || i.product_id) === n.id)), leads: pitches.filter(([, ids]) => ids.has(n.id)).map(([l]) => l)}))
     .sort((a, b) => (b.kind === 'gone' && b.requests.length > 0) - (a.kind === 'gone' && a.requests.length > 0) || b.requests.length - a.requests.length);
 }
 // "Your next steps": a product that left the website while a client is still waiting for a price or an answer
@@ -28,16 +30,17 @@ export function goneNext({rows, me, cat}) {
 }
 // everything a page names: which products a homepage room or a published slider photo already shows
 export function shown(site, sliders) {
-  const ids = new Set(site.calCatalog.families.map(f => f.id)), out = new Set(sliders.flatMap(s => s.data.spots.flatMap(x => x.products)));
-  const walk = x => { if (typeof x === 'string') { if (ids.has(x)) out.add(x); } else if (x && typeof x === 'object') Object.values(x).forEach(walk); };
+  const ids = new Set(site.calCatalog.families.map(f => f.id)), same = olderIds(site), out = new Set(sliders.flatMap(s => s.data.spots.flatMap(x => x.products)));
+  const walk = x => { if (typeof x === 'string') { const id = same[x] || x; if (ids.has(id)) out.add(id); } else if (x && typeof x === 'object') Object.values(x).forEach(walk); };
   for (const s of Object.values(site.calSpaces)) walk([s.hotspots, s.groups, s.extraGroups]);
   return out;
 }
-export function ideas({demand, products, sliders, inRoom}) {
+export function ideas({demand, products, sliders, inRoom, cat}) {
   const find = new Map(products.map(p => [p.id, p])), asked = demand.products.filter(d => find.has(d.id)).map(d => ({...d, p: find.get(d.id)})), live = asked.filter(d => d.p.status === 'live');
   const pitched = [...new Set([...Object.values(RULES.items).flat().map(([id]) => id), ...RULES.items_when.map(([, id]) => id)])];
   const rooms = Object.entries(ROOM).map(([sector, room]) => ({room, name: ROOMS[room], leads: demand.leads[sector] || 0, photos: sliders.filter(s => s.data.room === room).length})).filter(r => r.leads).sort((a, b) => a.photos - b.photos || b.leads - a.leads);
-  return {top: live.slice(0, 10), unseen: live.filter(d => !inRoom.has(d.id)).slice(0, 10), bare: live.filter(d => !d.p.data.img).slice(0, 10), gone: asked.filter(d => d.p.status === 'retired' && d.open), pitchedGone: pitched.map(id => find.get(id)).filter(p => p?.status === 'retired'), rooms};
+  const other = demand.products.filter(d => !find.has(d.id)).map(d => ({...d, name: cat.product(d.id).name, maker: cat.product(d.id).maker}));
+  return {other, top: live.slice(0, 10), unseen: live.filter(d => !inRoom.has(d.id)).slice(0, 10), bare: live.filter(d => !d.p.data.img).slice(0, 10), gone: asked.filter(d => d.p.status === 'retired' && d.open), pitchedGone: pitched.map(id => find.get(id)).filter(p => p?.status === 'retired'), rooms};
 }
 
 // ---------- pages ----------
@@ -57,12 +60,14 @@ ${i.gone.length ? part('Still wanted, but off the website', 'A client is waiting
 ${part('Most asked for', 'Won requests count first. Good candidates for a photo on a page.', i.top, 'No request has come in yet.')}
 ${part('Asked for, but in no room', 'These appear in no homepage room and no slider photo.', i.unseen, i.top.length ? 'Everything clients asked for is already in a room.' : 'No request has come in yet.', d => html`<a class="btn quiet small" href="${W}/sliders/new?maker=${d.p.data.makerSlug}">Make a slider photo</a>`)}
 ${i.bare.length ? part('Asked for, but without a photo', 'Ask the manufacturer for one.', i.bare, '') : ''}
+${i.other.length ? html`<section class="card"><h2>Asked for, but without a page of its own</h2><p class="muted">Clients can add these from a homepage room. Give one its own page by adding it to that manufacturer’s next catalog.</p><ul class="plain">${i.other.map(d => html`<li><b>${d.name}</b> <span class="muted">${d.maker} · ${says(d)}</span></li>`)}</ul></section>` : ''}
 ${i.pitchedGone.length ? html`<section class="card"><h2>On the pitch list, but off the website</h2><p class="muted">Leads are no longer shown these. The list of items to pitch needs a replacement: ask whoever runs the portal.</p><ul class="plain">${i.pitchedGone.map(p => html`<li><a href="${W}/products/${p.id}">${p.data.name}</a> <span class="muted">${p.data.maker}</span></li>`)}</ul></section>` : ''}
 <section class="card"><h2>Rooms to show next</h2><p class="muted">Open leads by kind of space, with the fewest slider photos first.</p>${i.rooms.length ? html`<ul class="plain">${i.rooms.map(r => html`<li class="page-row"><div><b>${r.name}</b><br><span class="muted">${plural(r.leads, 'lead')}, ${r.photos ? plural(r.photos, 'slider photo') : 'no slider photo yet'}</span></div><a class="btn quiet small" href="${W}/sliders/new">Make a slider photo</a></li>`)}</ul>` : html`<p class="calm">No leads have been loaded.</p>`}</section>`;
 
 export function loopRoutes({api, cat, needStaff, pipeline, site}) {
+  const same = olderIds(site);
   return [
-    ['GET /portal/team/products', async ({ctx}) => { needStaff(ctx, 'rep'); const [news, rows, leads] = await Promise.all([api.rpc(ctx.token, 'product_news'), pipeline(ctx), leadRows(api, ctx)]); return {title: 'Product changes', body: newsPage({list: affected({news, rows, leads, me: ctx.user.id, cat})})}; }],
-    [`GET ${W}/ideas`, async ({ctx}) => { needStaff(ctx, 'editor'); const [demand, products, sliders] = await Promise.all([api.rpc(ctx.token, 'product_demand'), api.get(ctx.token, 'products?order=id&limit=2000'), api.rpc(ctx.token, 'site_sliders')]); return {title: 'Suggestions', body: ideasPage({i: ideas({demand, products, sliders, inRoom: shown(site, sliders)})})}; }],
+    ['GET /portal/team/products', async ({ctx}) => { needStaff(ctx, 'rep'); const [news, rows, leads] = await Promise.all([api.rpc(ctx.token, 'product_news'), pipeline(ctx), leadRows(api, ctx)]); return {title: 'Product changes', body: newsPage({list: affected({news, rows, leads, me: ctx.user.id, cat, same})})}; }],
+    [`GET ${W}/ideas`, async ({ctx}) => { needStaff(ctx, 'editor'); const [demand, products, sliders] = await Promise.all([api.rpc(ctx.token, 'product_demand', {p_same: same}), api.get(ctx.token, 'products?order=id&limit=2000'), api.rpc(ctx.token, 'site_sliders')]); return {title: 'Suggestions', body: ideasPage({i: ideas({demand, products, sliders, cat, inRoom: shown(site, sliders)})})}; }],
   ];
 }
