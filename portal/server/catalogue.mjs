@@ -1,15 +1,29 @@
-// Product names and pictures come from the public site's own data files, read once at start.
+// Product names and pictures come from the public site's own data files, with whatever the website editors have published
+// laid over them (server/site-record.mjs builds this again after every change).
 import {existsSync, readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {layOver} from './site-overlay.mjs';
 
-export function catalogue(siteRoot) {
+// what the public pages' own scripts find in the browser
+export function siteData(siteRoot) {
   const w = {location: {origin: 'http://site'}, document: {currentScript: {src: 'http://site/spaces/space-data.js'}, addEventListener() {}}};
   w.window = w;
   const context = vm.createContext(w);
   for (const f of ['spaces/space-data.js', 'products/catalog-data.js']) vm.runInContext(readFileSync(siteRoot + f, 'utf8'), context, {timeout: 2000});
-  const products = JSON.parse(JSON.stringify(w.calProducts)), spaces = JSON.parse(JSON.stringify(w.calSpaces));
-  const families = new Map(JSON.parse(JSON.stringify(w.calCatalog.families)).map(f => [f.id, f])), checked = w.calCatalog.sourced;
-  return {
+  return JSON.parse(JSON.stringify({calProducts: w.calProducts, calSpaces: w.calSpaces, calCatalog: w.calCatalog, calSectionOf: w.calSectionOf}));
+}
+
+export function catalogue(siteRoot, changes = []) {
+  const w = siteData(siteRoot); layOver(w, changes);
+  const products = w.calProducts, spaces = w.calSpaces, families = new Map(w.calCatalog.families.map(f => [f.id, f])), checked = w.calCatalog.sourced;
+  const was = new Map(changes.map(c => [c.id, c.was || []])), retired = new Set(changes.filter(c => c.status === 'retired').map(c => c.id));
+  const self = {
+    // the same catalogue with the names and photos it had on an earlier day, for papers that were sent then
+    on(day) {
+      const then = id => day ? was.get(id)?.find(o => Date.parse(o.until) > Date.parse(day)) : null;
+      return {...self, product(id) { const p = self.product(id), o = then(id); return o ? {...p, name: o.name, img: o.img ? '/products/' + o.img : p.img} : p; }};
+    },
+    offered: id => Object.hasOwn(products, id) && !retired.has(id),
     has: id => Object.hasOwn(products, id),
     // a product that later leaves the catalogue still shows its reference
     product(id) {
@@ -17,7 +31,7 @@ export function catalogue(siteRoot) {
       const img = p.img ? new URL(p.img, 'http://site/spaces/').pathname : null;
       return {name: p.name, maker: p.maker, kind: p.kind, img};
     },
-    list: Object.entries(products).map(([id, p]) => ({id, name: p.name, maker: p.maker, kind: p.kind})).sort((a, b) => a.maker.localeCompare(b.maker) || a.name.localeCompare(b.name)),
+    list: Object.entries(products).filter(([id]) => !retired.has(id)).map(([id, p]) => ({id, name: p.name, maker: p.maker, kind: p.kind})).sort((a, b) => a.maker.localeCompare(b.maker) || a.name.localeCompare(b.name)),
     checked, // when the public catalogue's facts and links were last collected
     // What the public product page says and links to. Price lists are left out: this feeds price-free design pages.
     details: remember(id => {
@@ -41,6 +55,7 @@ export function catalogue(siteRoot) {
     },
     space: id => Object.hasOwn(spaces, id) ? spaces[id].name : '',
   };
+  return self;
 }
 
 // a renamed model is published as "TY67b8 (formerly TY678)", and its current code is the part before the bracket

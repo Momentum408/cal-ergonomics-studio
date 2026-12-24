@@ -8,7 +8,7 @@ const KIND = {office: 'office', healthcare: 'healthcare', lab: 'lab', education:
 export function itemsFor(l, cat) {
   const named = RULES.items_when.filter(([words]) => new RegExp(words, 'i').test(l.what || '')).slice(0, 2).map(([, ...i]) => i);
   const picks = [...named, ...RULES.items[l.sector].filter(([id]) => !named.some(([n]) => n === id))].slice(0, 3);
-  return picks.map(([id, why]) => { const p = cat.product(id); return {id, why, name: p.name, maker: p.maker, img: p.img, page: cat.details(id).page}; });
+  return picks.filter(([id]) => cat.offered(id)).map(([id, why]) => { const p = cat.product(id); return {id, why, name: p.name, maker: p.maker, img: p.img, page: cat.details(id).page}; });
 }
 
 // A person without a published line or inbox is reached through their company's own.
