@@ -72,3 +72,9 @@ test('“How it works” tells each account only about its own part', () => {
   const both = of({companies: co('design').companies, staff: ['rep']}); assert.match(both, /Cal Ergonomics · CE Team/); assert.match(both, /One · Architect/);
   assert.match(of({companies: [], staff: []}), /Add a company/);
 });
+
+test('unsafe products nobody has answered stay on top, and more than two take one line', () => {
+  const claim = n => ({id: 'c' + n, number: n, kind: 'claim', status: 'requested', unsafe: true, due_on: null, created_at: '2026-12-20T18:00:00Z', company_name: 'C', service_events: [], service_work: {assigned_to: null}});
+  const list = n => h.serviceNext({base: '/portal/team', rows: Array.from({length: n}, (_, i) => claim(i + 1)), seen: new Map(), staff: true, me: 'me', now: Date.parse('2026-12-22T18:00:00Z')});
+  assert.equal(list(2).length, 2); assert.deepEqual(list(9).map(x => [x.title, x.tone, !!x.free]), [['Answer 9 unsafe products', 0, false]]);
+});

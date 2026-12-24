@@ -61,14 +61,16 @@ export function clientNext({company, projects, requests, seen, reps = new Map(),
   return out;
 }
 export function serviceNext({base, rows, seen, staff, me, now = Date.now()}) {
-  const out = [];
+  const out = [], unsafe = []; // an unsafe product nobody has answered goes on every rep's own list
   for (const s of rows.filter(s => !['done', 'declined', 'cancelled'].includes(s.status))) {
     const m = last(s.service_events), what = `${s.kind === 'loan' ? 'loan' : 'claim'} ${s.number}`, href = `${base}/service/${s.id}`, left = s.due_on ? daysTo(s.due_on, now) : null, who = staff ? `${s.company_name}. ` : '', open = staff && s.service_work.assigned_to !== me;
-    if (open) { out.push((s.unsafe ? act : free)(s.unsafe || now - Date.parse(s.created_at) > 2 * DAY ? NOW : SOON, s.unsafe ? `Answer an unsafe product, ${what}` : `Take ${what}`, `${who}Waiting ${age(s.created_at, now)}.`, href, s.unsafe ? '' : s.created_at)); continue; }
+    if (open) { (s.unsafe ? unsafe : out).push((s.unsafe ? act : free)(s.unsafe || now - Date.parse(s.created_at) > 2 * DAY ? NOW : SOON, s.unsafe ? `Answer an unsafe product, ${what}` : `Take ${what}`, `${who}Waiting ${age(s.created_at, now)}.`, href, s.unsafe ? '' : s.created_at)); continue; }
     if (m && m.from_staff !== !!staff && m.body && (!seen.get(s.id) || seen.get(s.id) < m.created_at)) out.push(act(SOON, `${m.author_name} wrote about ${what}`, `“${m.body.slice(0, 110)}${m.body.length > 110 ? '…' : ''}”`, href, m.created_at));
     if (s.status === 'out' && left !== null && left <= (s.kind === 'loan' ? 5 : 0)) out.push(act(left < 0 ? NOW : SOON, s.kind === 'loan' ? staff ? `Collect ${what}` : `Return ${what}` : staff ? `Check how ${what} went` : `A visit or part is due for ${what}`, `${who}${s.kind === 'loan' ? 'Due back' : 'Scheduled'} ${dueIn(left)}, ${date(s.due_on)}.`, href, s.created_at));
     else if (staff && s.unsafe && s.status !== 'out') out.push(act(NOW, `Settle the unsafe product, ${what}`, `${who}Reported ${age(s.created_at, now)} ago.`, href, ''));
   }
+  // more than two become one line, so they stay on top without hiding the rep's other work
+  if (unsafe.length > 2) out.push(act(NOW, `Answer ${unsafe.length} unsafe products`, 'Nobody has taken these claims yet.', `${base}/service`, '')); else out.push(...unsafe);
   return out;
 }
 export function designNext({company, asked, boards, seen, now = Date.now()}) {
