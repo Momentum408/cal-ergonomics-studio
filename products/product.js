@@ -70,7 +70,7 @@
   const caption = stage?.querySelector('[data-caption]');
   const pane = stage?.querySelector('.zoom-pane');
   const lens = stage?.querySelector('.zoom-lens');
-  let current = thumbs[0] || null;
+  let current = thumbs[0] || null, counter = null;
   const groupOf = () => stage?.dataset.group || 'product';
   const inGroup = g => thumbs.filter(t => t.dataset.group === g);
   function show(t) {
@@ -89,7 +89,16 @@
     mainImg.alt = t.dataset.label;
     mainBtn.className = 'stage-view ' + t.dataset.kind;
     if (caption) caption.textContent = t.dataset.label;
+    countStage();
     thumbs.forEach(x => x.setAttribute('aria-current', String(x === t)));
+  }
+  // "2 / 7" on the photo, so people on phones know there is more to see
+  function countStage() {
+    const g = inGroup(groupOf());
+    if (!mainBtn || g.length < 2) { counter?.remove(); return; }
+    if (!counter) { counter = document.createElement('span'); counter.className = 'stage-count'; counter.setAttribute('aria-hidden', 'true'); }
+    if (!counter.isConnected) mainBtn.after(counter);
+    counter.textContent = `${Math.max(0, g.indexOf(current)) + 1} / ${g.length}`;
   }
   function setGroup(g) {
     if (!stage) return;
@@ -98,7 +107,7 @@
     show(inGroup(g)[0]);
   }
   if (stage) {
-    if (current) thumbs.forEach(x => x.setAttribute('aria-current', String(x === current)));
+    if (current) { thumbs.forEach(x => x.setAttribute('aria-current', String(x === current))); countStage(); }
     stage.addEventListener('click', e => {
       const t = e.target.closest('.thumb');
       if (t) show(t);

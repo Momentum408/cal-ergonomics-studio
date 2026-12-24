@@ -59,6 +59,12 @@
       row.forEach(c => { c.classList.add('r-head'); named = named || c.classList.contains('t-first'); if (named) c.classList.add('t-run'); });
     });
   }
+  // fade the edge of the type chips while more of them wait to the right
+  const chipRow = document.querySelector('[data-genres]');
+  const chipEdge = () => chipRow?.classList.toggle('more', chipRow.scrollWidth - chipRow.clientWidth - chipRow.scrollLeft > 8);
+  chipRow?.addEventListener('scroll', chipEdge, { passive: true });
+  addEventListener('resize', chipEdge);
+  requestAnimationFrame(chipEdge);
   let cols = 0;
   addEventListener('resize', () => {
     const n = getComputedStyle(grid).gridTemplateColumns.split(' ').length;

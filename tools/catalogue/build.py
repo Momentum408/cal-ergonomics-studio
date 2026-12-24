@@ -907,7 +907,7 @@ def docs_section(f, tail=''):
         _nm = f["name"] if f["name"].startswith(f["maker"]) else f'{f["maker"]} {f["name"]}'
         return f'''<section class="block" id="resources" aria-labelledby="res-title"><h2 id="res-title">Specifications &amp; planning files</h2>
         <div class="doc-none"><p>{'Your Cal rep sends Sunline’s current catalog, system comparison guide, finish samples and project specifications.' if f['makerSlug'] == 'sunline' else f'Ask your Cal rep for current technical information, sizes and planning files from {esc(f["maker"])}.'}</p>
-        <p class="doc-none-act"><a class="btn small ghost" href="mailto:support@omcal.com?subject={quote("Specifications request: " + _nm)}">Request specifications</a><a class="btn small ghost" href="mailto:support@omcal.com?subject={quote("CAD request: " + _nm)}&amp;body={quote("Hello Cal Ergonomics," + chr(10) + chr(10) + "Could you ask " + f["maker"] + " whether CAD or Revit files are available for " + _nm + "?" + chr(10) + "Project:" + chr(10))}">Ask about CAD files</a><a class="textlink" href="{esc(f["source"])}" rel="noopener" target="_blank">Manufacturer website ↗<span class="vh"> ({esc(host(f["source"]))})</span></a></p></div>{tail}</section>'''
+        <p class="doc-none-act"><a class="btn small ghost" href="mailto:support@omcal.com?subject={quote("Specifications request: " + _nm)}">Request specs</a><a class="btn small ghost" href="mailto:support@omcal.com?subject={quote("CAD request: " + _nm)}&amp;body={quote("Hello Cal Ergonomics," + chr(10) + chr(10) + "Could you ask " + f["maker"] + " whether CAD or Revit files are available for " + _nm + "?" + chr(10) + "Project:" + chr(10))}">Ask about CAD files</a><a class="textlink" href="{esc(f["source"])}" rel="noopener" target="_blank">Manufacturer website ↗<span class="vh"> ({esc(host(f["source"]))})</span></a></p></div>{tail}</section>'''
     order = ['Spec sheet', 'Price list', 'CAD', 'Planning symbols', 'Revit', 'Materials', 'Acoustic test', 'Brochure', 'Assembly', 'Certificate', 'Sustainability', 'Warranty', 'Document']
     groups = {}
     for x in f['downloads']:
@@ -1078,7 +1078,7 @@ def stage_html(f):
     if glb:
         three = f'<button type="button" class="stage-3d" data-3d data-name="{esc(alt)}"><span aria-hidden="true">⟲</span> View in 3D</button>'
     elif f['id'] == 'truly':
-        three = '<a class="stage-3d" href="../../catalogue/index.html#truly/inspect"><span aria-hidden="true">⟲</span> Configure in 3D</a>'
+        three = '<a class="stage-3d" href="../../catalogue/index.html#truly/inspect"><span aria-hidden="true">⟲</span> View in 3D</a>'
     return f'''<div class="stage" data-stage data-group="{first_group}">
         <div class="stage-main">
           <button type="button" class="stage-view {main['kind']}" data-lightbox aria-label="Open full-screen photo viewer">
@@ -1160,6 +1160,13 @@ def link_fams(text, fams, self_id):
         if nm in out and 'href' not in out.split(nm)[0][-40:]:
             out = out.replace(nm, f'<a href="../{x["id"]}/index.html">{tm(x["name"])}</a>', 1)
     return out
+
+
+NAMED_FACTS = {
+    'villa-wall': [('Configurations', '2, 3 or 4-way layouts · 4 panel materials · 2 frame colors')],
+    'ps-branding': [('Plaque materials', 'Cast metal, etched metal, carved high-density urethane or printed acrylic')],
+}
+WIDE_FACTS = ('Best for', 'Key benefit', 'Available formats', 'Configurations', 'Plaque materials')
 
 
 def hero_shape(f):
@@ -1256,7 +1263,10 @@ def family_page(f, fams):
         facts.insert(0, ('Best for', f['need'].rstrip('.')))
     if not overlaps(benefit(f['choose']), LEDES.get(f['id']) or ''):
         facts.insert(1, ('Available formats' if f['makerSlug'] == 'people-signs' else 'Key benefit', benefit(f['choose']).rstrip('.')))
-    facts_html = ''.join(f'<div{" class=" + chr(34) + "f-wide" + chr(34) if x[0] in ("Best for", "Key benefit", "Available formats") else ""}><dt>{esc(x[0])}</dt><dd>{f"<a href={chr(34)}{x[2]}{chr(34)}>{x[1]}</a>" if len(x) > 2 else esc(x[1])}</dd></div>' for x in facts)
+    # a few families read better with a named fact than with "Key benefit"; wording from the maker's own page
+    if f['id'] in NAMED_FACTS:
+        facts = [x for x in facts if x[0] != 'Key benefit'] + NAMED_FACTS[f['id']]
+    facts_html = ''.join(f'<div{" class=" + chr(34) + "f-wide" + chr(34) if x[0] in WIDE_FACTS else ""}><dt>{esc(x[0])}</dt><dd>{f"<a href={chr(34)}{x[2]}{chr(34)}>{x[1]}</a>" if len(x) > 2 else esc(x[1])}</dd></div>' for x in facts)
     _fl = [feat_clean(x) for x in f.get('features', []) if not NAV_BULLET.match(x.strip())][:8]
     _fl = [x for x in _fl if x]
     _top = [x for x in _fl if not re.match(r'(?i)designed by', x)][:3]
@@ -1340,7 +1350,7 @@ def family_page(f, fams):
         {model_chips(f)}
         <div class="hero-actions">{'<a class="btn" href="#builder">Configure</a>' if om else ''}<button class="btn{' ghost' if om else ''}" type="button" data-add="{esc(f["id"])}">Save to project board</button><a class="btn ghost" href="mailto:support@omcal.com?subject={esc('Quote request: ' + f['maker'] + ' ' + f['name'])}" data-quote>Request a quote</a></div>
         <div class="hero-tools{' odd' if jump_nav(f, om, nm).count('<a ') % 2 == 0 else ''}">{jump_nav(f, om, nm)}
-          <details class="more-menu"><summary><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg> Share &amp; print</summary><ul class="hero-links">
+          <details class="more-menu"><summary><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg> <span class="mm-t">Share &amp; print</span></summary><ul class="hero-links">
           <li><a class="textlink" href="mailto:support@omcal.com?subject={esc('Sample request: ' + f['maker'] + ' ' + f['name'])}">Request samples</a></li>
           <li><button class="textlink" type="button" data-compare="{esc(f['id'])}" aria-pressed="false">Compare</button></li>
           <li><button class="textlink" type="button" data-share>Share link</button></li>
@@ -1389,7 +1399,7 @@ def family_page(f, fams):
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{faq_ld}</script>
   {jsdata}
-''' + foot(depth, '  <script src="../product.js?v=37" defer></script>\n')
+''' + foot(depth, '  <script src="../product.js?v=38" defer></script>\n')
 
 
 DIM_LABEL = {'com': 'Customer’s own material (COM)', 'travel range (ht.)': 'Seat-height adjustment', 'travel range': 'Seat-height adjustment'}
@@ -1749,7 +1759,7 @@ def library_page(fams):
     <div class="compare-bar" data-compare hidden><p><strong data-compare-n>0</strong> selected to compare</p><button class="btn" type="button" data-compare-open>Compare</button><button class="textlink" type="button" data-compare-clear>Clear</button></div>
     <dialog class="compare-dialog" aria-labelledby="cmp-title"><div class="dialog-title"><h2 id="cmp-title">Compare</h2><button class="close" type="button" data-compare-close>Close</button></div><div data-compare-body></div></dialog>
   </main>
-''' + foot(1, '  <script src="library.js?v=13" defer></script>\n')
+''' + foot(1, '  <script src="library.js?v=15" defer></script>\n')
 
 
 MAKER_SHORT = {
@@ -1981,8 +1991,8 @@ def makers_page(fams):
         nm_ = esc(m["name"])
         lis.append(f'<li class="mk-card" style="--mk:{c1};--mk-bg:{c2}"><a class="mk-flip" href="{mk}/index.html">'
                    f'<div class="mk-face mk-front"><div class="mk-media">{im}</div><div class="mk-text"><h2 class="line-name">{nm_}</h2><p class="mk-desc">{esc(MAKER_SHORT.get(mk, m["kind"]))}</p><p class="card-meta">{plural(len(fs), "family", "families")}</p></div></div>'
-                   f'<div class="mk-face mk-back" aria-hidden="true"><div class="mk-plate"><img class="mk-logo" src="logos/{mk}.webp?v=c1" alt="" loading="lazy" decoding="async"></div><p class="mk-open">View products <span>→</span></p></div></a>'
-                   f'<button class="mk-turn" type="button" aria-hidden="true" tabindex="-1" title="Flip card"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M9 6H4v12h5M15 6l5-2v16l-5-2"/></svg></button></li>')
+                   f'<div class="mk-face mk-back" aria-hidden="true"><div class="mk-plate"><img class="mk-logo" src="logos/{mk}.webp?v=c1" alt="" loading="lazy" decoding="async"></div><p class="mk-kind">{esc(m["kind"])}</p><p class="mk-open">View products <span>→</span></p></div></a>'
+                   f'<button class="mk-turn" type="button" aria-hidden="true" tabindex="-1" title="Flip card"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 4 0 0 1 14-2.6M20 12a8 4 0 0 1-14 2.6M18 5v4.5h-4.5M6 19v-4.5h4.5"/></svg><span>Flip</span></button></li>')
     return head('The lines we represent · Cal Ergonomics', 'The 14 commercial furniture manufacturers Cal Ergonomics represents in Northern California and Nevada.', 1) + f'''  <main id="main">
     <section class="firm" aria-labelledby="mk-title">
       <p class="eyebrow">14 manufacturers, one rep</p>

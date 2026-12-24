@@ -4,6 +4,7 @@ html[data-theme=light]{
 & .lib-grid.grouped .card.t-run::after{border-top-color:#58705f}
 & .mk-face{border-top-width:1px}
 & .doc-none{border:0;border-top:1px solid var(--line);background:none}
+& .stage-tools .stage-3d{background:#faf9f5;color:var(--ink)}
 & .bld-stage{background:radial-gradient(120% 90% at 50% 20%,#ffffff,#eef0e8);border-color:#ccd2c7}
 & .bld-view img{filter:drop-shadow(0 16px 18px #19392d33)}
 & .bld-lens{background-color:#fff;border-color:#19392d}

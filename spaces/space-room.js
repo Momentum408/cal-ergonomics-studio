@@ -96,7 +96,7 @@
     host.querySelector('#sr-hint').textContent = showingAll()
       ? (compact.matches ? 'Tap a number to compare products.' : 'Select a labelled piece to compare products and save options to your project board.')
       : compact.matches
-      ? (space?.occupied ? 'Drag right to reveal products. Tap a number for details.' : 'Tap a number for details, or swipe the photo to reveal them.')
+      ? (space?.occupied ? 'Drag to reveal. Tap a number for details.' : 'Tap a number for details, or swipe the photo to reveal them.')
       : `${coarse.matches ? 'Swipe' : 'Drag the handle'} to ${space?.occupied ? 'clear the room and ' : ''}reveal product labels. Select any piece to compare options and save it to your project board.`;
   }
 

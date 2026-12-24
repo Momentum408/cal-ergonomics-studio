@@ -101,3 +101,4 @@
 .chair-study { margin-bottom: 0; }
 .featured { margin: 0 0 .6rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: #f18d74; }
 #showroom { padding-bottom: 0; } #showroom + .site-footer, #showroom ~ .site-footer { margin-top: clamp(3rem, 6vw, 5rem); }
+.screening { border-radius: .75rem; overflow: hidden; } @media (min-width: 960px) { .chair-study { padding-bottom: 0; } #showroom ~ .site-footer { margin-top: 4.5rem; } } @media (max-width: 900px) and (orientation: portrait) { .screening { border-radius: 0; } }

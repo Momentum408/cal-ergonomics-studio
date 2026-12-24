@@ -377,3 +377,5 @@ video.sr-occupied{object-fit:cover}
 .sr-related>p{color:#5b705f}
 .sr-related .sr-card{background:#fbfbf7}
 @media (max-width:700px){.sr-guide{gap:.75rem}.sr-guide .sr-all{min-height:44px;flex:none}}
+@media (max-width:700px){#space-room{padding-top:2rem}.sr-guide{flex-direction:column;align-items:stretch;gap:.5rem}.sr-guide .sr-all{align-self:flex-end}}
+@media (max-width:700px){.sr-guide{flex-direction:row;align-items:center;gap:.75rem;min-height:0}.sr-guide p{font-size:.875rem;line-height:1.4}.sr-guide .sr-all{align-self:auto}}
