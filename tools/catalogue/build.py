@@ -522,7 +522,9 @@ def host(url):
 
 # ---------------------------------------------------------------- build
 def build(args):
-    manifest = []
+    # the committed manifest describes every photo already in products/media, so a rebuild needs no media folder;
+    # manifests in --media add new photos or replace old records
+    manifest = open(os.path.join(HERE, 'data', 'media-manifest.jsonl'), encoding='utf-8').read().splitlines()
     for f in glob.glob(os.path.join(args.media, 'manifest-*.jsonl')):
         manifest += open(f).read().splitlines()
     media = Media(os.path.join(args.media, 'out'), manifest)
