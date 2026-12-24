@@ -1,12 +1,13 @@
 // "Find people": asks People Data Labs, a business contact database, who holds a job title at one company. Only the company
 // and the titles are sent, and only name, title, company, place and LinkedIn link are asked for. LinkedIn itself is never read.
 // Each person returned costs one credit and a search with no match is free (docs.peopledatalabs.com, December 2026).
+import {createHash} from 'node:crypto';
 import {plain} from '../../leads/lib/score.mjs';
 import {known, profile} from './linkedin.mjs';
 import {HttpError} from './backend.mjs';
 
 export const MAX_PEOPLE = 5; // so one press costs at most five credits
-const URL_ = 'https://api.peopledatalabs.com/v5/person/search', KEEP = 7 * 864e5;
+const URL_ = 'https://api.peopledatalabs.com/v5/person/search';
 const FIELDS = 'full_name,job_title,job_company_name,linkedin_url,location_name,job_last_verified';
 const cased = s => typeof s === 'string' ? s.toLowerCase().replace(/(^|[\s\-(/.&])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()).replace(/\b([od]['’])(\p{L})/giu, (_, a, b) => a.toUpperCase() + b.toUpperCase()).replace(/\b(Of|And|The|For)\b/g, (w, _, at) => at ? w.toLowerCase() : w).trim() : '';
 const SKIP = new Set(['of', 'the', 'and']);
@@ -36,10 +37,13 @@ const WHY = {
   401: 'People Data Labs did not accept the key. Check CAL_PDL_KEY in Render.', 403: 'People Data Labs did not accept the key. Check CAL_PDL_KEY in Render.',
   402: 'This month’s People Data Labs credits are used up. The LinkedIn searches on the lead still work.', 429: 'People Data Labs is busy. Wait a minute and try again.',
 };
-// Answers are remembered for a week while the server runs, so pressing twice does not cost twice.
-export function peopleFinder(key, now = Date.now) {
-  const kept = new Map(), asking = new Map(), id = g => plain(known(g.firm)) + '|' + g.titles.map(t => t.title).join('|');
-  const recall = g => { const k = kept.get(id(g)); return k && now() - k.at < KEEP ? k : null; };
+const AGAIN = 30 * 864e5;
+// what one search is filed under: the company however the lead writes it, and the titles
+export const searchKey = g => createHash('sha256').update(plain(known(g.firm)) + '|' + g.titles.map(t => t.title).join('|')).digest('hex');
+// a search that found nobody was free, so it can be repeated; one that found people is only worth repeating after a month
+export const mayRepeat = (found, now = Date.now()) => !found.people.length || now - Date.parse(found.ran_at) > AGAIN;
+export function peopleFinder(key) {
+  const asking = new Map(); // two presses at once share one search
   const send = async body => {
     let res, data;
     try { res = await fetch(URL_, {method: 'POST', redirect: 'error', signal: AbortSignal.timeout(12000), headers: {'x-api-key': key, 'content-type': 'application/json', accept: 'application/json'}, body: JSON.stringify(body)}); data = await res.json(); }
@@ -51,13 +55,11 @@ export function peopleFinder(key, now = Date.now) {
   const search = async g => {
     let rows = [], left = null;
     for (const q of queries(g.firm, g.titles.map(t => t.title))) { const r = await send({query: q, size: MAX_PEOPLE, data_include: FIELDS}); left = r.left ?? left; if ((rows = r.rows).length) break; }
-    if (kept.size > 500) kept.clear();
-    const found = {at: now(), left, people: rows.slice(0, MAX_PEOPLE).map(person).filter(p => p.name).map(p => p.firm.length < 5 && plain(p.firm) === plain(known(g.firm)) ? {...p, firm: known(g.firm)} : p)}; kept.set(id(g), found); return found;
+    return {left, people: rows.slice(0, MAX_PEOPLE).map(person).filter(p => p.name).map(p => p.firm.length < 5 && plain(p.firm) === plain(known(g.firm)) ? {...p, firm: known(g.firm)} : p)};
   };
-  return {on: !!key, recall, async find(g) {
+  return {on: !!key, async find(g) {
     if (!key) throw new HttpError(422, 'Find people is not switched on yet.');
-    const k = id(g); if (recall(g)) return recall(g);
-    if (!asking.has(k)) asking.set(k, search(g).finally(() => asking.delete(k)));
+    const k = searchKey(g); if (!asking.has(k)) asking.set(k, search(g).finally(() => asking.delete(k)));
     return asking.get(k);
   }};
 }

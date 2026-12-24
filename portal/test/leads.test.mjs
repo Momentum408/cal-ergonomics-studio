@@ -56,3 +56,18 @@ test('only a rep saves, reads and removes people on a lead, and only with a Link
     assert.equal((await rest(rep.token, `lead_people?id=eq.${one.id}`, {method: 'DELETE'})).status, 403); await rpc(rep.token, 'remove_lead_person', {p_id: one.id}); assert.deepEqual(await read(rep), []);
   } finally { sql(`delete from portal.leads where id = '${id}'`); }
 });
+
+test('only a rep keeps and reads a people search, five people at most, with LinkedIn links or none', async () => {
+  const run = randomBytes(4).toString('hex'), key = randomBytes(32).toString('hex'), person = who => createPerson({email: `${who}.${run}@finds.test`, password: randomBytes(12).toString('hex'), name: who});
+  const [client, plainRep, late] = await Promise.all(['client', 'plain', 'rep'].map(person)), rep = await enrolMfa(late), dana = {name: 'Dana Example', title: 'Designer', firm: 'Example Studio', place: '', url: 'https://www.linkedin.com/in/dana-example', checked: ''};
+  sql(`insert into portal.staff_roles (user_id, role) values ('${plainRep.id}', 'rep'), ('${rep.id}', 'rep')`);
+  const save = (p, people, more) => rpc(p?.token, 'save_people_search', {p_key: key, p_firm: 'Example Studio', p_people: people, p_left: 90, ...more}), read = p => must(rest(p.token, `people_searches?key=eq.${key}&select=people,credits_left`));
+  try {
+    for (const p of [client, plainRep, null]) assert.ok((await save(p, [dana])).status >= 400);
+    for (const bad of ['text', {}, null, ['x'], [{...dana, url: 'javascript:alert(1)'}], [{...dana, url: null}], [{...dana, name: ''}], Array(6).fill(dana)]) assert.equal((await save(rep, bad)).status, 422, JSON.stringify(bad));
+    assert.ok((await save(rep, [dana], {p_key: 'x'})).status >= 400);
+    for (const people of [[], [dana, {...dana, url: ''}]]) assert.ok((await save(rep, people, {p_left: null})).status < 300); // searching again replaces the list
+    const [kept] = await read(rep); assert.deepEqual([kept.people.length, kept.credits_left], [2, null]); assert.deepEqual(await Promise.all([client, plainRep].map(read)), [[], []]);
+    assert.equal((await rest(rep.token, `people_searches?key=eq.${key}`, {method: 'DELETE'})).status, 403);
+  } finally { sql(`delete from portal.people_searches where key = '${key}'`); }
+});

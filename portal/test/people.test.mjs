@@ -1,7 +1,7 @@
 // "Find people": what is sent, what comes back, what it costs, and what happens when it goes wrong. No real database is called.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {MAX_PEOPLE, namesFor, peopleFinder, person, queries} from '../server/people.mjs';
+import {MAX_PEOPLE, mayRepeat, namesFor, peopleFinder, person, queries, searchKey} from '../server/people.mjs';
 import {findPeople, lead} from '../server/lead-views.mjs';
 import {searches} from '../server/linkedin.mjs';
 import {validateHosted} from '../server/config.mjs';
@@ -21,14 +21,15 @@ test('only the company and job titles are sent, to one address, for a handful of
   assert.match(text, /"example studio"/); assert.doesNotMatch(text, /1 Test Way|San Jose|k{40}/); assert.doesNotMatch(sent[0].body.data_include, /email|phone|address/);
   assert.equal(r.left, 95); assert.deepEqual(r.people, [{name: 'Dana <b>O\'Example', title: 'Director of Interiors', firm: 'Example Studio', place: '', url: 'https://www.linkedin.com/in/dana-example', checked: '2026-10-02'}]);
 });
-test('no match looks wider, then stops; pressing again asks nothing', async t => {
-  const sent = answers(t, () => reply(404, {error: {}})), f = peopleFinder(KEY); assert.deepEqual((await f.find(g)).people, []);
+test('no match looks wider, then stops', async t => {
+  const sent = answers(t, () => reply(404, {error: {}})), r = await peopleFinder(KEY).find(g); assert.deepEqual(r.people, []);
   assert.equal(sent.length, 3); assert.match(JSON.stringify(sent[1].body), /"prefix":\{"job_company_name":"example studio "/); assert.doesNotMatch(JSON.stringify(sent[2].body), /california/); assert.match(JSON.stringify(sent[2].body), /united states/);
-  await f.find(g); assert.equal(sent.length, 3);
 });
-test('two presses at once share one search, and it is asked again after a week', async t => {
-  const sent = answers(t, () => reply(200, {data: [row]})); let now = 0; const f = peopleFinder(KEY, () => now);
-  await Promise.all([f.find(g), f.find(g)]); assert.equal(sent.length, 1); now = 8 * 864e5; assert.equal(f.recall(g), null); await f.find(g); assert.equal(sent.length, 2);
+test('two presses at once share one search; a kept list is repeated only after a month, or when it was empty', async t => {
+  const sent = answers(t, () => reply(200, {data: [row]})), f = peopleFinder(KEY), day = n => new Date(Date.now() - n * 864e5).toISOString();
+  await Promise.all([f.find(g), f.find(g)]); assert.equal(sent.length, 1);
+  assert.deepEqual([[[1], 1], [[1], 31], [[], 0]].map(([people, n]) => mayRepeat({people, ran_at: day(n)})), [false, true, true]);
+  assert.equal(searchKey(g), searchKey({...g, firm: 'Example Studio, Inc'})); assert.notEqual(searchKey(g), searchKey({...g, titles: []})); assert.match(searchKey(g), /^[0-9a-f]{64}$/);
 });
 test('a bad key, used-up credits and an outage say so, and are not remembered', async t => {
   t.mock.method(console, 'error', () => {});
@@ -52,8 +53,12 @@ test('without a key the button explains the set-up and nothing is asked', async 
   const page = String(findPeople({l, g, n: 0, on: false, found: null, people: []})); assert.match(page, /CAL_PDL_KEY/); assert.doesNotMatch(page, /<form/);
   assert.match(String(lead({l, find: false, cat})), /\/find\?c=0/);
 });
+test('a lead shows what was already found instead of paying again', () => {
+  const page = n => String(lead({l, cat, find: true, looked: new Map([[searchKey(g), n]])})); assert.match(page(3), /See 3 people found/); assert.doesNotMatch(page(3), /data-search/); assert.match(page(0), /Nobody found last time/);
+  assert.match(String(lead({l, cat, find: true})), /data-search/);
+});
 test('results are escaped, link to the profile, and can be saved once', () => {
-  const p = person(row), found = {at: 0, left: 95, people: [p, person({...row, full_name: 'no link', linkedin_url: true})]}, at = {l, g, n: 0, on: true, found};
+  const p = person(row), found = {ran_at: '2026-12-21T18:00:00Z', people: [p, person({...row, full_name: 'no link', linkedin_url: true})]}, at = {l, g, n: 0, on: true, found, left: 95};
   const page = String(findPeople({...at, people: []})); assert.doesNotMatch(page, /Dana <b>|undefined/); assert.match(page, /href="https:\/\/www\.linkedin\.com\/in\/dana-example"/); assert.equal(page.match(/<form/g).length, 1); assert.match(page, /Find on LinkedIn/); assert.match(page, /Credits left: 95/);
   assert.doesNotMatch(String(findPeople({...at, people: [{url: p.url}]})), /<form/);
 });

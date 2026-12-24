@@ -3,6 +3,7 @@ import * as v from './lead-views.mjs';
 import {findLeads} from './lead-search.mjs';
 import {reach} from './outreach.mjs';
 import {profile, roleAt, searches} from './linkedin.mjs';
+import {mayRepeat, searchKey} from './people.mjs';
 import {HttpError} from './backend.mjs';
 
 export const leadRows = async (api, ctx) => (await api.get(ctx.token, 'leads?select=lead')).map(r => r.lead);
@@ -16,7 +17,12 @@ export function leadRoutes({api, cat, needStaff, one, go, UUID, limit, finder}) 
   const saved = async (ctx, id) => { needStaff(ctx, 'rep'); return api.get(ctx.token, `lead_people?lead_id=eq.${id}&select=id,name,title,firm,url&order=added_at`); };
   // ?c= is the company's place in the lead's LinkedIn tools
   const firmOf = async (ctx, id, n) => { const l = await leadOf(ctx, id), g = /^\d{1,2}$/.test(n || '') ? searches(l)[+n] : null; return {l, g: one(g ? [g] : []), n: +n}; };
-  const findPage = async (ctx, id, n, problem) => { const [at, people] = await Promise.all([firmOf(ctx, id, n), saved(ctx, id)]); return {title: 'Find people', scripts: ['leads.js'], body: v.findPeople({...at, on: finder.on, found: finder.recall(at.g), people, problem})}; };
+  const stored = async (ctx, groups) => { needStaff(ctx, 'rep'); return groups.length ? api.get(ctx.token, `people_searches?key=in.(${groups.map(searchKey).join()})&select=key,people,ran_at`) : []; };
+  const credits = async ctx => { needStaff(ctx, 'rep'); return (await api.get(ctx.token, 'people_searches?credits_left=not.is.null&select=credits_left&order=ran_at.desc&limit=1'))[0]?.credits_left ?? null; };
+  const findPage = async (ctx, id, n, {problem, fresh} = {}) => {
+    const at = await firmOf(ctx, id, n), [people, [kept], left] = await Promise.all([saved(ctx, id), stored(ctx, [at.g]), credits(ctx)]), found = fresh || kept;
+    return {title: 'Find people', scripts: ['leads.js'], body: v.findPeople({...at, on: finder.on, found, again: !!found && mayRepeat(found), left: fresh?.left ?? left, people, problem})};
+  };
   return [
     ['GET /portal/team/leads', async ({ctx}) => { needStaff(ctx, 'rep'); const [rows, search] = await Promise.all([leadRows(api, ctx), latest(ctx)]); return {title: 'Leads', scripts: ['leads.js'], body: v.list({rows, cat, search})}; }],
     ['POST /portal/team/leads/search', async ({ctx}) => {
@@ -25,7 +31,7 @@ export function leadRoutes({api, cat, needStaff, one, go, UUID, limit, finder}) 
       running ||= (async () => { const {changed, failed} = await findLeads(await leadRows(api, ctx)); await api.rpc(ctx.token, 'save_found_leads', {p_leads: changed, p_failed: failed}); })().finally(() => { running = null; });
       await running; return go('/portal/team/leads');
     }],
-    [`GET /portal/team/leads/(${UUID})`, async ({ctx, m}) => { const [lead, people, [deal]] = await Promise.all([leadOf(ctx, m[1]), saved(ctx, m[1]), dealOf(ctx, m[1])]); return {title: v.nameOf(lead), scripts: ['leads.js'], body: v.lead({l: lead, cat, people, deal, find: finder.on})}; }],
+    [`GET /portal/team/leads/(${UUID})`, async ({ctx, m}) => { const [lead, people, [deal]] = await Promise.all([leadOf(ctx, m[1]), saved(ctx, m[1]), dealOf(ctx, m[1])]); return {title: v.nameOf(lead), scripts: ['leads.js'], body: v.lead({l: lead, cat, people, deal, find: finder.on, looked: new Map((await stored(ctx, searches(lead))).map(s => [s.key, s.people.length]))})}; }],
     [`GET /portal/team/leads/(${UUID})/call`, async r => { const d = await draft(r); one(d.c.phone ? [1] : []); return {title: 'Phone call', body: v.phone(d)}; }],
     [`GET /portal/team/leads/(${UUID})/email`, async r => ({title: 'Email draft', scripts: ['leads.js'], body: v.write(await draft(r))})],
     // ?p= is a person a rep saved, ?c= a published contact
@@ -36,7 +42,15 @@ export function leadRoutes({api, cat, needStaff, one, go, UUID, limit, finder}) 
     // opening or refreshing the page never spends a credit; only the button does
     [`GET /portal/team/leads/(${UUID})/find`, ({ctx, m, url}) => findPage(ctx, m[1], url.searchParams.get('c'))],
     [`POST /portal/team/leads/(${UUID})/find`, async ({ctx, m, form}) => {
-      const {g, n} = await firmOf(ctx, m[1], form.c); if (finder.on && !finder.recall(g)) { limit('people:' + ctx.user.id, 20, 60); try { await finder.find(g); } catch (e) { if (e.status !== 502) throw e; return {...await findPage(ctx, m[1], form.c, e.message), status: 502}; } }
+      const {g, n} = await firmOf(ctx, m[1], form.c); if (!finder.on) return go(`/portal/team/leads/${m[1]}/find?c=${n}`);
+      const [kept] = await stored(ctx, [g]);
+      if (!kept || form.again && mayRepeat(kept)) {
+        limit('people:' + ctx.user.id, 20, 60); let found;
+        try { found = await finder.find(g); } catch (e) { if (e.status !== 502) throw e; return {...await findPage(ctx, m[1], form.c, {problem: e.message}), status: 502}; }
+        // the credits are spent: if saving fails, still show what they bought
+        try { await api.rpc(ctx.token, 'save_people_search', {p_key: searchKey(g), p_firm: g.firm, p_people: found.people, p_left: found.left}); }
+        catch (e) { console.error('people search not saved', e.message); return findPage(ctx, m[1], form.c, {problem: 'This list could not be kept. Save the people you want now.', fresh: {...found, ran_at: new Date().toISOString()}}); }
+      }
       return go(`/portal/team/leads/${m[1]}/find?c=${n}`);
     }],
     [`POST /portal/team/leads/(${UUID})/people`, async ({ctx, m, form}) => {
