@@ -35,6 +35,7 @@ try {
   await desk.waitForSelector('#linkedin .people >> text=Dana Example'); assert.equal(await desk.getAttribute('#linkedin .people a', 'href'), 'https://www.linkedin.com/in/dana-example'); await desk.click('#linkedin >> text=Message'); await desk.waitForSelector('h1:text-is("Dana Example")');
   assert.match(await desk.locator('textarea').first().inputValue(), /^Hello Dana, .*Cal Ergonomics/); assert.equal(await desk.getAttribute('a.btn.go', 'href'), 'https://www.linkedin.com/in/dana-example'); await desk.click('[data-copy] >> nth=0'); await desk.waitForFunction(() => /Copied|Selected/.test(document.querySelector('[data-copied]').textContent));
   await desk.goto(at(one)); await desk.click('#linkedin >> text="Find people" >> nth=0'); await desk.waitForSelector('text=/Not switched on yet|Look for people here/'); // the local stack has no contact database key
+  assert.equal((await desk.goto(at(one + '/find'))).status(), 200); // how an open page is re-checked
   for (const c of ['9', 'x']) assert.equal((await desk.goto(at(`${one}/find?c=${c}`))).status(), 404);
   for (const c of ['9', 'x', '-1']) assert.equal((await desk.goto(at(`${one}/call?c=${c}`))).status(), 404);
   for (const to of ['/portal/team', '/portal/team/leads', one, one + '/call?c=1', one + '/email?c=1', one + '/linkedin?c=1', one + '/find?c=0']) { await desk.goto(at(to)); for (const width of [320, 390, 1280]) { await desk.setViewportSize({width, height: 800}); assert.ok(await desk.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, `${to} at ${width}`); } }

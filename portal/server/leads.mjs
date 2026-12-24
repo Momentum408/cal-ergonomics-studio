@@ -15,8 +15,8 @@ export function leadRoutes({api, cat, needStaff, one, go, UUID, limit, finder}) 
   const dealOf = async (ctx, id) => { needStaff(ctx, 'rep'); return api.get(ctx.token, `deals?lead_id=eq.${id}&stage=not.in.(lost,moved)&select=id,number`); };
   const latest = async ctx => (await api.get(ctx.token, 'lead_searches?select=ran_at,added,updated,failed&order=ran_at.desc&limit=1'))[0];
   const saved = async (ctx, id) => { needStaff(ctx, 'rep'); return api.get(ctx.token, `lead_people?lead_id=eq.${id}&select=id,name,title,firm,url&order=added_at`); };
-  // ?c= is the company's place in the lead's LinkedIn tools
-  const firmOf = async (ctx, id, n) => { const l = await leadOf(ctx, id), g = /^\d{1,2}$/.test(n || '') ? searches(l)[+n] : null; return {l, g: one(g ? [g] : []), n: +n}; };
+  // ?c= is the company's place in the lead's LinkedIn tools; without it, the first: a page that answers a press is re-checked by its path alone
+  const firmOf = async (ctx, id, c) => { const n = c || '0', l = await leadOf(ctx, id), g = /^\d{1,2}$/.test(n) ? searches(l)[+n] : null; return {l, g: one(g ? [g] : []), n: +n}; };
   const stored = async (ctx, groups) => { needStaff(ctx, 'rep'); return groups.length ? api.get(ctx.token, `people_searches?key=in.(${groups.map(searchKey).join()})&select=key,people,ran_at`) : []; };
   const credits = async ctx => { needStaff(ctx, 'rep'); return (await api.get(ctx.token, 'people_searches?credits_left=not.is.null&select=credits_left&order=ran_at.desc&limit=1'))[0]?.credits_left ?? null; };
   const findPage = async (ctx, id, n, {problem, fresh} = {}) => {
