@@ -4,6 +4,7 @@ import {date, html, plural, when} from './html.mjs';
 import {badge, empty, staffTabs} from './layout.mjs';
 import {NOTE_MAX, messages, personSearch, searches} from './linkedin.mjs';
 import {designFirms} from './firms.mjs';
+import {summary} from './lead-summary.mjs';
 import {searchKey} from './people.mjs';
 import {call, email, itemsFor, reach} from './outreach.mjs';
 
@@ -25,21 +26,28 @@ const row = (l, day, items) => html`<tr data-text="${plain([nameOf(l), l.address
 <td><a href="${BASE}/${l.id}"><b>${nameOf(l)}</b></a><br><span class="muted">${where(l)}</span></td><td data-l="Strength">${band(l.s)}</td><td data-l="Work">${short(l.what, 110)}</td><td data-l="Size">${size(l).map((x, i) => html`${i ? html`<br>` : ''}${x}`)}</td><td data-l="Architect">${firms(l, 'Architect').join(', ')}</td><td data-l="Contractor">${firms(l, 'Contractor').join(', ')}</td><td data-l="Pitch"><ul class="picks">${items.map(p => html`<li>${p.name}</li>`)}</ul></td><td data-l="Dated">${date(l.signalDate)}</td></tr>`;
 const table = (name, rows, day, cat) => html`<details class="sector" data-group open><summary><h3>${name}</h3> <span class="muted" data-count>${plural(rows.length, 'project')}</span></summary>
 <div class="scroll" tabindex="0" role="region" aria-label="${name} projects"><table class="stacks leads"><thead><tr><th>Project</th><th>Strength</th><th>Work</th><th>Size</th><th>Architect</th><th>Contractor</th><th>What to pitch</th><th>Dated</th></tr></thead><tbody>${rows.map(l => row(l, day, itemsFor(l, cat)))}</tbody></table></div></details>`;
-// what the last press of the button found, with a way to each new lead
-function found(search, all) {
-  if (!search) return '';
-  const fresh = all.filter(l => search.added.includes(l.id)); // strongest first
-  return html`<div role="status"><p><b>Last search ${when(search.ran_at)}:</b> ${search.added.length ? plural(search.added.length, 'new lead') : 'nothing new'}${search.updated ? `, ${search.updated} updated` : ''}.</p>${fresh.length ? html`<ul class="plain">${fresh.slice(0, 5).map(l => html`<li><a href="${BASE}/${l.id}"><b>${nameOf(l)}</b></a> <span class="muted">${[SECTOR[l.sector], l.city].join(' · ')}</span></li>`)}</ul>${fresh.length > 5 ? html`<p class="muted">And ${fresh.length - 5} more in the list below.</p>` : ''}` : ''}${search.failed.length ? html`<p class="line-note"><b>Not checked:</b> ${search.failed.join(' and ')} did not answer. Try again later.</p>` : ''}</div>`;
+// what the last press of the button found, then where to start
+const ran = search => search ? html`<div role="status"><p><b>Last search ${when(search.ran_at)}:</b> ${search.added.length ? plural(search.added.length, 'new lead') : 'nothing new'}${search.updated ? `, ${search.updated} updated` : ''}.</p>${search.failed.length ? html`<p class="line-note"><b>Not checked:</b> ${search.failed.join(' and ')} did not answer. Try again later.</p>` : ''}</div>` : '';
+function advice(all, {search, taken, cat, now}) {
+  const s = summary(all, {now, added: search?.added, taken}); if (!s.pursue.length && !s.consider.length) return '';
+  const item = (x, text) => html`<li><p class="advice-head"><a href="${BASE}/${x.l.id}"><b>${nameOf(x.l)}</b></a>${x.fresh ? badge('New', 'wait') : ''}</p><p class="muted">${[SECTOR[x.l.sector], x.l.org && x.l.address, x.l.city, ...size(x.l)].filter(Boolean).join(' · ')}</p><p>${text}</p><p class="muted">Pitch: ${itemsFor(x.l, cat).slice(0, 2).map(i => i.name).join(' and ')}</p>${x.way ? html`<a class="btn quiet" href="${x.way.href}">${x.way.text}</a>` : ''}</li>`;
+  const part = (title, note, items, more, none) => html`<div><h3>${title}</h3><p class="muted">${note}</p>${items.length ? html`<ul class="advice">${items}</ul>${more ? html`<p class="fine">${more} more in the list below.</p>` : ''}` : html`<p class="calm">${none}</p>`}</div>`;
+  const say = w => `${w[0].toUpperCase()}${w.slice(1)}.`;
+  return html`<section class="card" id="summary"><h2>What to pursue and consider</h2>${ran(search)}<div class="advice-cols">
+${part('Pursue now', 'Strong matches with nothing in the way.', s.pursue.map(x => item(x, say(x.why.join(', ')))), s.more.pursue, 'Nothing is ready right now. Start with the ones to consider.')}
+${part('Consider', 'Worth a look once one question is answered.', s.consider.map(x => item(x, html`<b>Check:</b> ${x.doubts[0]}`)), s.more.consider, 'Nothing is waiting on an answer.')}</div>
+<p class="fine">Based on size, type of space, timing and place. Leads already in your pipeline are left out.</p></section>`;
 }
 
-export function list({rows, cat, search, now = Date.now()}) {
+export function list({rows, cat, search, taken, now = Date.now()}) {
   const all = ranked(rows, now), day = lastRun(all), projects = all.filter(l => l.kind === 'project'), others = all.filter(l => l.kind !== 'project'), firmsNow = designFirms(all, {now}), known = firmsNow.filter(f => f.projects.length > 1).slice(0, 8), bySector = [...Map.groupBy(projects, l => l.sector)].sort((a, b) => b[1].length - a[1].length);
   const cities = [...Map.groupBy(projects, l => l.city)].sort((a, b) => b[1].length - a[1].length).map(([c, r]) => [c, `${c} (${r.length})`]), sectors = bySector.map(([s, r]) => [s, `${SECTOR[s]} (${r.length})`]);
-  const start = html`<section class="card"><h2>Search now</h2><p>Checks San Francisco and San José building permits: offices from the last 30 days, and healthcare, education and labs from the last six months. It takes a few seconds and contacts nobody.</p><form method="post" action="${BASE}/search" data-search><button class="btn go">Find new leads</button></form>${found(search, all)}<p class="fine">A fuller search runs by itself every Monday and adds the news and new contacts.</p></section>`;
+  const start = html`<section class="card"><h2>Search now</h2><p>Checks San Francisco and San José building permits: offices from the last 30 days, and healthcare, education and labs from the last six months. It takes a few seconds and contacts nobody.</p><form method="post" action="${BASE}/search" data-search><button class="btn go">Find new leads</button></form>${all.length ? '' : ran(search)}<p class="fine">A fuller search runs by itself every Monday and adds the news and new contacts.</p></section>`;
   const count = b => projects.filter(l => l.s.band === b).length;
   return html`<p class="eyebrow">CE Team</p><h1>Leads</h1>${staffTabs('/leads')}
 ${all.length ? html`<p class="lede">Bay Area projects that may need furniture soon, from city building permits and the news. The last new leads came in on ${date(day)}.</p>
 ${start}
+${advice(all, {search, taken, cat, now})}
 <ul class="stats four"><li><b>${projects.length}</b><span>Projects</span></li><li><b>${count('Strong')}</b><span>Strong matches</span></li><li><b>${projects.filter(l => isNew(l, day)).length}</b><span>New in the latest week</span></li><li><b>${projects.filter(l => firms(l, 'Architect').length).length}</b><span>Name the architect</span></li></ul>
 ${known.length ? html`<section class="card"><div class="head"><h2>Design firms on several projects</h2><a href="${BASE}/firms">All ${firmsNow.length} design firms</a></div><p class="muted">An architect or designer often picks the furniture. Choose one to see its projects.</p><p class="firms">${known.map(f => html`<button type="button" class="btn quiet" data-find="${f.key}">${f.name} <span class="muted">${f.projects.length}</span></button>`)}</p></section>` : ''}
 <h2>Projects</h2><form class="card cols" data-leads role="search"><label class="field"><span>Search</span><input type="search" name="q" autocomplete="off" placeholder="Street, company or architect"></label>${pick('city', 'City', 'All cities', cities)}${pick('sector', 'Type', 'All types', sectors)}${pick('band', 'Strength', 'All', ['Strong', 'Fair', 'Weak'].map(b => [b, `${b} (${count(b)})`]))}</form>

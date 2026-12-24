@@ -24,12 +24,12 @@ export function leadRoutes({api, cat, needStaff, one, go, UUID, limit, finder}) 
     return {title: 'Find people', scripts: ['leads.js'], body: v.findPeople({...at, on: finder.on, found, again: !!found && mayRepeat(found), left: fresh?.left ?? left, people, problem})};
   };
   return [
-    ['GET /portal/team/leads', async ({ctx}) => { needStaff(ctx, 'rep'); const [rows, search] = await Promise.all([leadRows(api, ctx), latest(ctx)]); return {title: 'Leads', scripts: ['leads.js'], body: v.list({rows, cat, search})}; }],
+    ['GET /portal/team/leads', async ({ctx}) => { needStaff(ctx, 'rep'); const [rows, search, deals] = await Promise.all([leadRows(api, ctx), latest(ctx), api.get(ctx.token, 'deals?lead_id=not.is.null&select=lead_id')]); return {title: 'Leads', scripts: ['leads.js'], body: v.list({rows, cat, search, taken: new Set(deals.map(d => d.lead_id))})}; }],
     ['POST /portal/team/leads/search', async ({ctx}) => {
       needStaff(ctx, 'rep');
-      const last = await latest(ctx); if (last && Date.now() - Date.parse(last.ran_at) < 60000) return go('/portal/team/leads'); // the list already shows that search
+      const last = await latest(ctx); if (last && Date.now() - Date.parse(last.ran_at) < 60000) return go('/portal/team/leads#summary'); // the summary already shows that search
       running ||= (async () => { const {changed, failed} = await findLeads(await leadRows(api, ctx)); await api.rpc(ctx.token, 'save_found_leads', {p_leads: changed, p_failed: failed}); })().finally(() => { running = null; });
-      await running; return go('/portal/team/leads');
+      await running; return go('/portal/team/leads#summary');
     }],
     ['GET /portal/team/leads/firms', async ({ctx}) => { needStaff(ctx, 'rep'); const [rows, kept, usage] = await Promise.all([leadRows(api, ctx), api.get(ctx.token, 'people_searches?select=key,people'), api.rpc(ctx.token, 'lookup_usage')]); return {title: 'Design firms', scripts: ['leads.js'], body: v.firmList({rows, usage: finder.on ? usage : null, find: finder.on, looked: new Map(kept.map(s => [s.key, s.people.length]))})}; }],
     [`GET /portal/team/leads/(${UUID})`, async ({ctx, m}) => { const [lead, people, [deal]] = await Promise.all([leadOf(ctx, m[1]), saved(ctx, m[1]), dealOf(ctx, m[1])]); return {title: v.nameOf(lead), scripts: ['leads.js'], body: v.lead({l: lead, cat, people, deal, find: finder.on, looked: new Map((await stored(ctx, searches(lead))).map(s => [s.key, s.people.length]))})}; }],

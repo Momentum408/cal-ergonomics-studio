@@ -48,7 +48,7 @@ export function peopleFinder(key) {
     let res, data;
     try { res = await fetch(URL_, {method: 'POST', redirect: 'error', signal: AbortSignal.timeout(12000), headers: {'x-api-key': key, 'content-type': 'application/json', accept: 'application/json'}, body: JSON.stringify(body)}); data = await res.json(); }
     catch { throw new HttpError(502, 'People Data Labs did not answer. Try again in a minute.'); }
-    if (res.status !== 200 && res.status !== 404) { console.error('People Data Labs answered', res.status, String(data?.error?.message || '').replaceAll(key, '…').slice(0, 300)); throw new HttpError(502, WHY[res.status] || 'People Data Labs could not run this search. Try again later.'); }
+    if (res.status !== 200 && res.status !== 404) { console.error('People Data Labs answered', res.status, String(data?.error?.message || '').replaceAll(key, '…').slice(0, 300)); throw Object.assign(new HttpError(502, WHY[res.status] || 'People Data Labs could not run this search. Try again later.'), {busy: res.status === 429}); }
     const left = res.headers.get('x-totallimit-remaining');
     return {rows: res.status === 200 && Array.isArray(data?.data) ? data.data : [], left: /^\d+$/.test(left || '') ? +left : null};
   };

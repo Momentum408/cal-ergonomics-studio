@@ -79,5 +79,7 @@ test('the weekly lookup takes the busiest firms nobody looked up, inside its all
   const b = make(5, some); await b.go(ctx); assert.deepEqual(b.asked, [['Busy Studio', 5]]);
   const none = make(0, some); await none.go(ctx); assert.deepEqual(none.asked, []);
   const down = make(20, () => { throw new Error('down'); }); assert.equal(await down.go(ctx), null); assert.ok(!down.calls.some(c => c[0] === 'finish_firm_lookup'));
+  let no = 1; const busy = make(5, (g, size) => { if (no-- > 0) throw Object.assign(new Error('busy'), {busy: true}); return some(g, size); }); assert.equal(await busy.go(ctx), 1); assert.equal(busy.asked.length, 2); // over the limit: waits and asks again
+  const stuck = make(5, () => { throw Object.assign(new Error('busy'), {busy: true}); }); assert.equal(await stuck.go(ctx), null); assert.equal(stuck.asked.length, 4);
   const other = make(20, some); assert.equal(other.go({token: 't', staff: ['executive']}), null); assert.deepEqual(other.calls, []);
 });
