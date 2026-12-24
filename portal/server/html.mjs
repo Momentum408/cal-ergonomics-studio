@@ -1,5 +1,6 @@
 // Every ${value} in html`` is escaped unless it is itself html``.
 class Html { constructor(s) { this.s = s; } toString() { return this.s; } }
+export const asHtml = s => new Html(s); // only for text that already came out of html``
 export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
 const out = v => v instanceof Html ? v.s : Array.isArray(v) ? v.map(out).join('') : v === false || v == null ? '' : esc(v);
 export const html = (parts, ...values) => new Html(parts.reduce((s, p, i) => s + p + (i < values.length ? out(values[i]) : ''), ''));

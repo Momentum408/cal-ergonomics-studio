@@ -118,3 +118,13 @@ if (logo) logo.addEventListener('change', () => {
   if (file.size > 200 * 1024) { error.textContent = 'That file is larger than 200 KB. Choose a smaller one.'; error.hidden = false; logo.value = ''; return; }
   const reader = new FileReader(); reader.onload = () => { $('[data-logo]').value = reader.result; }; reader.readAsDataURL(file);
 });
+
+// Light or dark at once, so nothing half-typed is lost. Without this file the button loads the page again.
+document.addEventListener('submit', e => {
+  const form = e.target.closest?.('[data-theme-form]'); if (!form) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const field = form.elements.theme, now = field.value, other = now === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = now; $('meta[name=theme-color]').content = now === 'dark' ? '#0a1213' : '#0f2225';
+  document.cookie = `cal_portal_theme=${now}; path=/portal; max-age=31536000; samesite=lax${location.protocol === 'https:' ? '; secure' : ''}`;
+  field.value = other; form.querySelector('button').textContent = `Use ${other} colors`;
+}, true);

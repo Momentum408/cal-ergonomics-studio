@@ -1,4 +1,4 @@
-import {html} from './html.mjs';
+import {asHtml, html} from './html.mjs';
 
 const ROLE = {rep: 'CE Team', executive: 'Executive', admin: 'Admin', editor: 'Website', developer: 'System'};
 export const KIND = {client: 'Client', design: 'Architect / Designer', dealer: 'Dealer'};
@@ -8,7 +8,7 @@ export const badge = (text, tone = '') => html`<span class="badge ${tone}">${tex
 export const statusBadge = s => badge(STATUS[s], {submitted: 'wait', in_review: 'go', proposal_ready: 'ready', closed: ''}[s]);
 export const stageBadge = s => badge(STAGE[s], {new: 'wait', assigned: 'go', proposal: 'ready', won: 'won', lost: ''}[s]);
 // Every workspace has the same first tool, Home, and names the one that is open. Tools are grouped by what they are for:
-// a boxed menu beside the page on a wide screen, a grid of buttons above it on a small one.
+// one row across the top on a wide screen, a grid of buttons on a small one.
 const TABS = {client: [['', [['', 'Home'], ['/projects', 'Projects and requests'], ['/orders', 'Orders'], ['/service', 'Loans and service'], ['/people', 'People']]]],
   design: [['Your work', [['', 'Home'], ['/projects', 'Projects'], ['/orders', 'Orders']]], ['Design tools', [['/boards', 'Spec boards'], ['/library', 'Library'], ['/compare', 'Compare'], ['/files', 'CAD and files']]], ['Ask Cal', [['/requests', 'Samples'], ['/service', 'Loans and service']]]],
   dealer: [['Your work', [['', 'Home'], ['/projects', 'Projects'], ['/orders', 'Orders']]], ['Selling', [['/quotes', 'Customer quotes'], ['/prices', 'Authorized prices']]], ['Ask Cal', [['/service', 'Loans and service']]]]};
@@ -33,11 +33,13 @@ export function workspaces(ctx) {
 }
 
 // `from` names whoever a printed page is from: browsers print the title and use it as the PDF's file name
-export function page({title, from = 'Cal Ergonomics', ctx, path = '', view = path, body, narrow, wide, notice, scripts = [], banner = 'Local test build. Synthetic people and companies only.'}) {
+// every view writes its menu where it is read in the code; the page puts it first, above the title
+const menuFirst = body => { const s = String(body), a = s.indexOf('<nav class="tabs"'), b = s.indexOf('</nav>', a) + 6; return a < 0 ? body : html(['', ''], [asHtml(s.slice(a, b)), asHtml(s.slice(0, a)), asHtml(s.slice(b))]); };
+export function page({theme = 'dark', title, from = 'Cal Ergonomics', ctx, path = '', view = path, body, narrow, wide, notice, scripts = [], banner = 'Local test build. Synthetic people and companies only.'}) {
   const spaces = ctx ? workspaces(ctx) : [], here = spaces.find(w => path === w.href || path.startsWith(w.href + '/'));
   return html`<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} · ${from}</title><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0f2225">
+<html lang="en" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title} · ${from}</title><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="${theme === 'dark' ? '#0a1213' : '#0f2225'}">
 <link rel="stylesheet" href="/portal/assets/portal.css"><script src="/portal/assets/gate.js"></script><script type="module" src="/portal/assets/portal.js"></script>${scripts.map(s => html`<script type="module" src="/portal/assets/${s}"></script>`)}</head>
 <body${ctx ? html` data-owner="${ctx.user.owner}" data-page="${view}"` : ''}><a class="skip" href="#main">Skip to content</a>
 <div class="testbar" role="region" aria-label="Test build">${banner}</div>
@@ -48,9 +50,10 @@ ${ctx ? html`<details class="who"><summary><span class="who-place">${here ? html
   <ul><li><a href="/portal/how"${path === '/portal/how' ? html` aria-current="page"` : ''}>How it works</a></li></ul>
   <h2>Products</h2><ul><li><a href="/products/index.html">Product Library</a></li><li><a href="/catalogue/index.html">3D Studio</a></li></ul>
   <ul>${here?.company ? html`<li><a href="${here.href}/people">People and company settings</a></li>` : ''}<li><a href="/portal/welcome">Add a company</a></li><li><a href="/portal/security">Password and two-step sign-in</a></li></ul>
+  <form method="post" action="/portal/theme" data-theme-form><input type="hidden" name="theme" value="${theme === 'dark' ? 'light' : 'dark'}"><button class="btn quiet">Use ${theme === 'dark' ? 'light' : 'dark'} colors</button></form>
   <form method="post" action="/portal/logout" data-logout><button class="btn quiet">Sign out or switch account</button></form></div></details>` : ''}
 <nav aria-label="Public site"><a href="/products/index.html">Browse products</a></nav></header>
-<main id="main" class="${narrow ? 'narrow' : wide ? 'wide' : ''}">${notice ? html`<p class="notice ${notice.tone || ''}" role="status">${notice.text}</p>` : ''}${body}</main></body></html>`;
+<main id="main" class="${narrow ? 'narrow' : wide ? 'wide' : ''}">${notice ? html`<p class="notice ${notice.tone || ''}" role="status">${notice.text}</p>` : ''}${menuFirst(body)}</main></body></html>`;
 }
 
 export const lineTable = (lines, cat, {price = l => l.unit_list, priceLabel = 'Estimate', extra} = {}) => {

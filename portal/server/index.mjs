@@ -42,6 +42,9 @@ const SECURITY = {
   'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
 };
 
+// dark is the dashboard's own look; light is kept for a year in the browser that chose it
+const themeOf = req => /(?:^|;\s*)cal_portal_theme=light/.test(req.headers.cookie || '') ? 'light' : 'dark';
+const themeCookie = theme => `cal_portal_theme=${theme === 'light' ? 'light' : 'dark'}; Path=/portal; Max-Age=31536000; SameSite=Lax${cfg.hosted ? '; Secure' : ''}`;
 // ---------- small tools ----------
 class Redirect { constructor(to, cookie, headers) { this.to = to; this.cookie = cookie; this.headers = headers; } }
 const go = (to, cookie, headers) => new Redirect(to, cookie, headers);
@@ -204,6 +207,7 @@ const guest = {
   },
   'GET /portal/start/sent': ({url}) => ({title: 'Project sent', narrow: true, body: startedPage({number: /^\d{4,9}$/.exec(url.searchParams.get('n') || '')?.[0], test: cfg.hosted})}),
   'POST /portal/api/seal': async ({form}) => { limit('seal:' + form.owner, 30, 5); return {json: {sealed: sealHeld(form.owner, form.text)}}; },
+  'POST /portal/theme': ({form, req}) => { const from = URL.canParse(req.headers.referer || '') ? new URL(req.headers.referer) : null; return go(from && safeNext(from.pathname) || '/portal/', themeCookie(form.theme)); },
   'POST /portal/logout': async ({session}) => { await endSession(session); return go('/portal/signed-out', jar.clear(), {'clear-site-data': '"cache"'}); },
   'GET /portal/signed-out': () => ({title: 'Signed out', narrow: true, scripts: ['signed-out.js'], body: v.signedOut()}),
 };
@@ -566,12 +570,12 @@ const server = createServer(async (req, res) => {
       out ||= url.pathname.startsWith('/portal/api/') ? {status: e.status, json: {error: e.message}} : {status: e.status, view: '', title: 'Problem', narrow: true, body: v.message({title: {404: 'We could not find that', 403: 'Not allowed', 429: 'Please wait', 409: 'Something changed'}[e.status] || 'That did not work', text: e.message})};
     }
     if (url.pathname !== '/portal/api/mark' && out.status !== 404) watch.page(url.pathname, performance.now() - began, out.status >= 500); // the open page's own check would drown the rest
-    const headers = {...SECURITY}, cookie = out.cookie || reply.cookie;
-    if (cookie) headers['set-cookie'] = cookie;
+    const headers = {...SECURITY}, cookie = [out.cookie || reply.cookie, url.pathname === '/portal/theme' && reply.cookie].filter(Boolean);
+    if (cookie.length) headers['set-cookie'] = [...new Set(cookie)];
     if (out instanceof Redirect) { res.writeHead(303, {...headers, ...out.headers, location: out.to}).end(); return; }
     if (out.json) { res.writeHead(out.status || 200, {...headers, 'content-type': 'application/json'}).end(JSON.stringify(out.json)); return; }
     if (out.file) { res.writeHead(200, {...headers, 'content-type': out.type, 'content-disposition': `attachment; filename="${out.name}"`}).end(out.file); return; }
-    res.writeHead(out.status || 200, {...headers, 'content-type': 'text/html; charset=utf-8'}).end(stamp(String(page({banner: cfg.banner, ctx: reply.ctx, path: url.pathname, view: viewOf(url, req.method), ...out})), reply.ctx));
+    res.writeHead(out.status || 200, {...headers, 'content-type': 'text/html; charset=utf-8'}).end(stamp(String(page({theme: url.pathname.startsWith('/portal/start') ? 'light' : themeOf(req), banner: cfg.banner, ctx: reply.ctx, path: url.pathname, view: viewOf(url, req.method), ...out})), reply.ctx));
   } catch (e) {
     console.error(new Date().toISOString(), e.stack); watch.error('server', e);
     if (!res.headersSent) res.writeHead(500, {'content-type': 'text/plain'}); res.end();
