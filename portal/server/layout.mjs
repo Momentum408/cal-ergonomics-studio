@@ -12,14 +12,14 @@ export const stageBadge = s => badge(STAGE[s], {new: 'wait', assigned: 'go', pro
 const TABS = {client: [['', [['', 'Home'], ['/projects', 'Projects and requests'], ['/orders', 'Orders'], ['/service', 'Loans and service'], ['/people', 'People']]]],
   design: [['Your work', [['', 'Home'], ['/projects', 'Projects'], ['/orders', 'Orders']]], ['Design tools', [['/boards', 'Spec boards'], ['/library', 'Library'], ['/compare', 'Compare'], ['/files', 'CAD and files']]], ['Ask Cal', [['/requests', 'Samples'], ['/service', 'Loans and service']]]],
   dealer: [['Your work', [['', 'Home'], ['/projects', 'Projects'], ['/orders', 'Orders']]], ['Selling', [['/quotes', 'Customer quotes'], ['/prices', 'Authorized prices']]], ['Ask Cal', [['/service', 'Loans and service']]]]};
-const TEAM = [['Today', [['', 'Home'], ['/inbox', 'Inbox'], ['/mail', 'My email'], ['/email', 'Email log']]], ['Selling', [['/pipeline', 'Pipeline'], ['/checkins', 'Check-ins'], ['/leads', 'Leads']]], ['Support', [['/samples', 'Samples and files'], ['/dealers', 'Dealers'], ['/service', 'Loans and service']]]];
+const TEAM = [['Today', [['', 'Home'], ['/inbox', 'Inbox'], ['/mail', 'My email'], ['/email', 'Email log']]], ['Selling', [['/pipeline', 'Pipeline'], ['/checkins', 'Check-ins'], ['/leads', 'Leads'], ['/products', 'Product changes']]], ['Support', [['/samples', 'Samples and files'], ['/dealers', 'Dealers'], ['/service', 'Loans and service']]]];
 const EXEC = [['', [['', 'Overview'], ['/week', 'This week'], ['/forecast', 'Forecast'], ['/email', 'Email log'], ['/commission', 'Commission']]]], ADMIN = [['', [['', 'People and access'], ['/commission', 'Commission'], ['/rules', 'Sales rules'], ['/mail', 'Staff email'], ['/colors', 'Website colors'], ['/audit', 'Audit history']]]];
 const tabNav = (label, base, groups, here) => html`<nav class="tabs" aria-label="${label}"><div class="tabs-box">${groups.map(([name, list]) => html`${name ? html`<p>${name}</p>` : ''}<ul>${list.map(([path, text]) => html`<li><a href="${base}${path}"${path === here ? html` aria-current="page"` : ''}>${text}</a></li>`)}</ul>`)}</div></nav>`;
 export const companyTabs = (company, here) => tabNav(company.name, `/portal/c/${company.id}`, TABS[company.kind], here);
 export const staffTabs = here => tabNav('CE Team', '/portal/team', TEAM, here);
 export const execTabs = here => tabNav('Executive', '/portal/executive', EXEC, here);
 export const adminTabs = here => tabNav('Admin', '/portal/admin', ADMIN, here);
-export const siteTabs = here => tabNav('Website', '/portal/website', [['', [['', 'Catalogs'], ['/products', 'Products'], ['/sliders', 'Slider photos'], ['/pages', 'Pages']]]], here);
+export const siteTabs = here => tabNav('Website', '/portal/website', [['', [['', 'Catalogs'], ['/products', 'Products'], ['/sliders', 'Slider photos'], ['/pages', 'Pages'], ['/ideas', 'Suggestions']]]], here);
 // long single pages: straight to a part
 export const jump = list => html`<nav class="jump" aria-label="On this page"><ul>${list.map(([id, text]) => html`<li><a href="#${id}">${text}</a></li>`)}</ul></nav>`;
 export const lineTitle = (cat, l) => l.cfg?.title || cat.product(l.product_id).name;
