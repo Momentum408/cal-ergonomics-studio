@@ -1016,6 +1016,21 @@ def _hero_sizes(m):
     return f'(max-width:900px) min(92vw, {pw}px), 52vw' if pw < 340 else '(max-width:900px) 92vw, 52vw'
 
 
+# photos that carry a slogan or read badly at section size
+FIT_SKIP = set(load(os.path.join(HERE, 'data', 'fit-photos.json')).get('skip', []))
+FIT_PICK = load(os.path.join(HERE, 'data', 'fit-photos.json')).get('pick', {})
+
+
+def fit_photo(f):
+    """The photo beside "Why specify it": a different one from the page's lead photo, or none."""
+    lead = (f['hero'] or {}).get('src')
+    use = [m for m in media_list(f)[1] if m.get('w', 0) >= 800 and m['src'] != lead and m['src'] not in FIT_SKIP]
+    want = FIT_PICK.get(f['id'])
+    if want == '':
+        return None
+    return next((m for m in use if m['src'] == want), None) or (use[0] if use else None)
+
+
 def stage_html(f):
     prod, setting = media_list(f)
     # open on the family's lead photo, so the page starts with the picture people clicked in the library
@@ -1226,7 +1241,7 @@ def family_page(f, fams):
     _top = [x for x in _fl if not re.match(r'(?i)designed by', x)][:3]
     _rest = [x for x in _fl if x not in _top]
     feats = ''.join(f'<li>{esc(x)}</li>' for x in _fl)
-    _ph = next((m for m in media_list(f)[1] if m.get('w', 0) >= 800), None) if _top else None
+    _ph = fit_photo(f) if _top else None
     _phim = (f'<figure class="hl-photo">{img_tag(_ph, f"{f["maker"]} {f["name"]} in use", "hl-img", "(max-width:700px) 92vw, 34rem")}</figure>' if _ph else '')
     _hl = []
     for x in _top:
@@ -1250,7 +1265,7 @@ def family_page(f, fams):
         # OM's bullets are the maker's own wording; the other lines' were scraped from page furniture, so they stay out
         _raw = [x for x in _fl if not re.match(r'(?i)designed by', x)] if om else []
         _srcs = list(dict.fromkeys(w['src'] for w in _w))
-        _ph = _ph or next((m for m in media_list(f)[1] if m.get('w', 0) >= 800), None)
+        _ph = _ph or fit_photo(f)
         _phim = (f'<figure class="hl-photo">{img_tag(_ph, f"{f["maker"]} {f["name"]} in use", "hl-img", "(max-width:700px) 92vw, 34rem")}</figure>' if _ph else '')
         _files = ' '.join(dict.fromkeys(x for w in _w for x in _why_links(w.get('links', []))))
         _src = (f'<p class="why-src">Source: {esc(_srcs[0])}, checked {SOURCED_LABEL}</p>' if len(_srcs) == 1 and not _raw else
