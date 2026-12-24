@@ -15,9 +15,10 @@ let step = 0; const ok = m => console.log(`✓ ${String(++step).padStart(2)} ${m
 // every tool of the workspace is on screen at each width, says where you are, and opens by tap and by keyboard
 async function everyTool(page, home, labels) {
   for (const width of [320, 390, 1280]) { await page.setViewportSize({width, height: 800}); await page.goto(at(home));
-    for (const [i, label] of labels.entries()) { const tab = page.locator('.tabs a').nth(i); assert.equal(await tab.innerText(), label);
+    for (const [i, label] of labels.entries()) { const tab = page.locator('.tabs a').nth(i), more = page.locator('[data-tabs-more]'); assert.equal((await tab.textContent()).trim(), label);
+      if (!await tab.isVisible()) { const m = await more.boundingBox(); assert.ok(width < 760 && m.x + m.width <= width && m.height >= 44, `the button for the rest is in view at ${width}`); if (width === 390) await more.click(); else { await more.focus(); await page.keyboard.press('Enter'); assert.ok(await page.evaluate(() => document.activeElement.matches('.tabs li.extra a')), 'the keyboard goes on from the first link it shows'); } }
       const b = await tab.boundingBox(); assert.ok(b.x >= 0 && b.x + b.width <= width, `${label} is in view at ${width}`); if (width < 760) assert.ok(b.height >= 44, `${label} is big enough to tap`);
-      if (width === 390) await tab.click(); else { await page.locator('.who summary').focus(); for (let n = 0; n < 24 && !await tab.evaluate(e => e === document.activeElement); n++) await page.keyboard.press('Tab'); await page.keyboard.press('Enter'); }
+      if (width === 390) await tab.click(); else { if (!await page.locator('.tabs.open').count()) await page.locator('.who summary').focus(); for (let n = 0; n < 24 && !await tab.evaluate(e => e === document.activeElement); n++) await page.keyboard.press('Tab'); await page.keyboard.press('Enter'); }
       await page.waitForFunction(l => document.readyState !== 'loading' && document.querySelector('.tabs [aria-current]')?.textContent === l, label); await fits(page, `${label} at ${width}`); } }
 }
 const make = async (who, name, company) => { const p = await createPerson({email: `${who}.${run}@${who}.test`, password: randomBytes(12).toString('hex'), name}); if (company) p.company = await must(rpc(p.token, 'create_company', {p_name: company})); return p; };
@@ -41,9 +42,11 @@ const items = [{id: 'truly', space: 'healthcare', zone: 'Reception', qty: 4, not
   {id: 'truly', space: 'healthcare', zone: 'Nurse station', qty: 2, note: '', cfg: truly('TR-MB', 'Mesh back', 'Myth Charcoal')}, {id: 'glass-boards', space: 'healthcare', zone: 'Nurse station', qty: 1, note: ''}];
 await must(rpc(dee.token, 'save_board', {p_company: dee.company, p_project: null, p_name: 'Bayview clinic', p_items: items, p_expected_version: null, p_save_key: randomUUID()}));
 
+// room and notes are folded away on every line
+const notes = page => page.locator('details.line-more').evaluateAll(all => all.forEach(d => { d.open = true; }));
 try {
   const desk = await device(), phone = await device({width: 390, height: 844}), c = `/portal/c/${dee.company}`;
-  await login(desk, dee); assert.deepEqual(await desk.locator('.tabs a').allInnerTexts(), ['Home', 'Projects', 'Orders', 'Spec boards', 'Library', 'Compare', 'CAD and files', 'Samples', 'Loans and service']); await shot(desk, '01-projects');
+  await login(desk, dee); assert.deepEqual(await desk.locator('.tabs a').allInnerTexts(), ['Home', 'Projects', 'Orders', 'Spec boards', 'Library', 'Compare', 'CAD and files', 'Samples and requests', 'Loans and service']); await shot(desk, '01-projects');
   await desk.click('.tabs >> text=Spec boards'); await desk.waitForSelector('.empty'); await shot(desk, '02-boards-empty');
   await desk.fill('[name=name]', 'Bayview, level 2'); await desk.fill('[name=client]', 'Bayview Health'); await desk.selectOption('[name=project]', {label: 'Bayview clinic (4 lines)'}); await desk.click('text=Create board'); await desk.waitForSelector('.room-edit');
   const boardURL = desk.url(); assert.equal(await desk.locator('.room-edit').count(), 2); assert.deepEqual(await desk.locator('.room-head input').evaluateAll(i => i.map(x => x.value)), ['Healthcare · Reception', 'Healthcare · Nurse station']); await noPrice(desk, 'board');
@@ -51,17 +54,17 @@ try {
 
   await desk.locator('.room-head input').first().fill('Reception'); await desk.locator('.room-head input').nth(1).fill('Nurse station');
   const refs = desk.locator('[name^=ref_]'); for (const [i, v] of ['CH-1', 'CH-2', 'CH-1', 'GB-1'].entries()) await refs.nth(i).fill(v);
-  await desk.locator('[name^=memo_]').first().fill('Client dislikes teal'); await desk.locator('[name^=choice_]').nth(1).selectOption('alternate');
+  await notes(desk); await desk.locator('[name^=memo_]').first().fill('Client dislikes teal'); await desk.locator('[name^=choice_]').nth(1).selectOption('alternate');
   await desk.selectOption('[name=add]', 'product:om5-active'); await desk.selectOption('[name=add_in]', {label: 'Healthcare · Reception'}); await desk.fill('[name=add_qty]', '12'); await desk.click('text=Add product'); await desk.waitForURL('**saved=1*');
   assert.equal(await desk.locator('.room-edit').first().locator('.spec-lines li').count(), 2, 'adding keeps what was typed'); assert.equal(await refs.first().inputValue(), 'CH-1'); assert.equal(await desk.locator('.alternate').count(), 1);
   await desk.fill('[name=new_room]', 'Break room'); await desk.click('text=Add room'); await desk.waitForFunction(() => document.querySelectorAll('.room-edit').length === 3);
-  await desk.locator('[name^=in_]').nth(1).selectOption({label: 'Break room'}); await desk.locator('[name^=note_]').first().fill('Arms fold back'); await desk.keyboard.press('Enter'); await desk.waitForFunction(() => document.querySelectorAll('.room-edit')[2]?.querySelectorAll('.spec-lines li').length === 1);
+  await desk.locator('[name^=in_]').nth(1).selectOption({label: 'Break room'}); await notes(desk); await desk.locator('[name^=note_]').first().fill('Arms fold back'); await desk.keyboard.press('Enter'); await desk.waitForFunction(() => document.querySelectorAll('.room-edit')[2]?.querySelectorAll('.spec-lines li').length === 1);
   ok('rooms, references, quantities, alternates, moves and private notes all save together, Enter included'); await shot(desk, '03-board');
 
   // two people edit at once
   const other = await device(); await login(other, dee); await other.goto(boardURL); await desk.locator('[name^=qty_]').first().fill('5'); await desk.locator('.savebar button').click(); await desk.waitForFunction(() => document.querySelector('[name^=qty_]')?.value === '5' && location.search);
   await other.locator('[name^=qty_]').first().fill('9'); await other.locator('.savebar button').click(); await other.waitForSelector('.error'); assert.match(await other.innerText('.error'), /colleague changed this board/); assert.equal(await other.locator('[name^=qty_]').first().inputValue(), '5');
-  await other.locator('[name^=qty_]').first().evaluate(i => { i.type = 'text'; i.value = '2.5'; }); await other.locator('[name^=note_]').first().fill('typed and kept'); await other.locator('.savebar button').click(); await other.waitForSelector('.error'); assert.match(await other.innerText('.error'), /whole numbers/); assert.equal(await other.locator('[name^=note_]').first().inputValue(), 'typed and kept');
+  await other.locator('[name^=qty_]').first().evaluate(i => { i.type = 'text'; i.value = '2.5'; }); await notes(other); await other.locator('[name^=note_]').first().fill('typed and kept'); await other.locator('.savebar button').click(); await other.waitForSelector('.error'); assert.match(await other.innerText('.error'), /whole numbers/); assert.equal(await other.locator('[name^=note_]').first().inputValue(), 'typed and kept');
   ok('a stale copy cannot overwrite a colleague, and a wrong quantity keeps everything else that was typed');
 
   await desk.locator('.spec-lines li').first().getByText('Save to library').click(); await desk.waitForURL('**saved=library*'); await desk.goto(at(c + '/library')); await desk.check('text=Truly TR-UB'); await desk.click('text=Add selected'); await desk.waitForURL('**done=added');
@@ -102,7 +105,7 @@ try {
   await desk.pdf({path: shots + 'presentation.pdf', preferCSSPageSize: true, printBackground: true}); assert.ok(statSync(shots + 'presentation.pdf').size > 20000);
   await desk.click('text=Leave alternates out'); assert.doesNotMatch(await desk.innerText('.sheet'), /TR-UB/); ok('the client presentation is branded, price-free, adds variants across rooms and prints to PDF');
 
-  await login(phone, dee); await everyTool(phone, c, ['Home', 'Projects', 'Orders', 'Spec boards', 'Library', 'Compare', 'CAD and files', 'Samples', 'Loans and service']); ok('all nine designer tools are in view and open by tap and keyboard at 320, 390 and 1280');
+  await login(phone, dee); await everyTool(phone, c, ['Home', 'Projects', 'Orders', 'Spec boards', 'Library', 'Compare', 'CAD and files', 'Samples and requests', 'Loans and service']); ok('all nine designer tools are in view and open by tap and keyboard at 320, 390 and 1280');
   for (const width of [320, 390]) { await phone.setViewportSize({width, height: 844}); for (const [name, path] of [['boards', '/boards'], ['library', '/library'], ['compare', '/compare'], ['files', '/files'], ['file', '/files/om5-active'], ['requests', '/requests'], ['new', '/requests/new'], ['brand', '/brand']]) { await phone.goto(at(c + path)); await fits(phone, name + width); }
   await phone.goto(boardURL); await fits(phone, 'board' + width); await shot(phone, `12-phone-board-${width}`); await phone.goto(boardURL.split('?')[0] + '/present'); await fits(phone, 'present' + width); await shot(phone, `13-phone-presentation-${width}`); } ok('every designer page fits a phone with full-size controls');
 

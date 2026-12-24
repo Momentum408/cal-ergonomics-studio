@@ -46,11 +46,12 @@ export function list({rows, cat, search, taken, now = Date.now()}) {
   const count = b => projects.filter(l => l.s.band === b).length;
   return html`<p class="eyebrow">CE Team</p><h1>Leads</h1>${staffTabs('/leads')}
 ${all.length ? html`<p class="lede">Bay Area projects that may need furniture soon, from city building permits and the news. The last new leads came in on ${date(day)}.</p>
+<p><a class="btn quiet" href="#find-lead">Find a project you know</a></p>
 ${start}
 ${advice(all, {search, taken, cat, now})}
 <ul class="stats four"><li><b>${projects.length}</b><span>Projects</span></li><li><b>${count('Strong')}</b><span>Strong matches</span></li><li><b>${projects.filter(l => isNew(l, day)).length}</b><span>New in the latest week</span></li><li><b>${projects.filter(l => firms(l, 'Architect').length).length}</b><span>Name the architect</span></li></ul>
 ${known.length ? html`<section class="card"><div class="head"><h2>Design firms on several projects</h2><a class="btn quiet small" href="${BASE}/firms">All ${firmsNow.length} design firms</a></div><p class="muted">An architect or designer often picks the furniture. Choose one to see its projects.</p><p class="firms">${known.map(f => html`<button type="button" class="btn quiet" data-find="${f.key}">${f.name} <span class="muted">${f.projects.length}</span></button>`)}</p></section>` : ''}
-<h2>Projects</h2><form class="card cols" data-leads role="search"><label class="field"><span>Search</span><input type="search" name="q" autocomplete="off" placeholder="Street, company or architect"></label>${pick('city', 'City', 'All cities', cities)}${pick('sector', 'Type', 'All types', sectors)}${pick('band', 'Strength', 'All', ['Strong', 'Fair', 'Weak'].map(b => [b, `${b} (${count(b)})`]))}</form>
+<h2 id="find-lead">Projects</h2><form class="card cols" data-leads role="search"><label class="field"><span>Search</span><input type="search" name="q" autocomplete="off" placeholder="Street, company or architect"></label>${pick('city', 'City', 'All cities', cities)}${pick('sector', 'Type', 'All types', sectors)}${pick('band', 'Strength', 'All', ['Strong', 'Fair', 'Weak'].map(b => [b, `${b} (${count(b)})`]))}</form>
 <p class="muted" role="status" data-shown>${plural(projects.length, 'project')}, best match first</p>
 ${bySector.map(([s, r]) => table(SECTOR[s], r, day, cat))}
 <p class="calm" data-none hidden>No project matches. Clear the search or choose another city.</p>

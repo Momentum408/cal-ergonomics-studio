@@ -26,7 +26,7 @@ import {siteRecord} from './site-record.mjs';
 import {mailbox} from './mailbox-routes.mjs';
 import {siteData} from './catalogue.mjs';
 import {goneNext, loopRoutes} from './loop.mjs';
-import {checkState, inbox, salesNext} from './sales.mjs';
+import {checkState, commission, inbox, salesNext} from './sales.mjs';
 import {readStart, startPage, startedPage} from './start.mjs';
 import {ordersPage} from './order-views.mjs';
 import {health} from './health.mjs';
@@ -319,7 +319,7 @@ const member = [
     const company = companyOf(ctx, m[1]), mine = `company_id=eq.${m[1]}`, none = Promise.resolve([]), design = company.kind === 'design', dealer = company.kind === 'dealer';
     const [service, projects, requests, looked, reps, asked, boards, specs, quotes, schedules] = await Promise.all([api.get(ctx.token, `${SERVICE}&${mine}&service_events.order=created_at`), api.get(ctx.token, `projects?${mine}&select=*,project_items(*)&order=updated_at.desc&project_items.order=line_no`),
       api.get(ctx.token, `quote_requests?${mine}&select=*,${ITEMS},${PROPOSALS},${UPDATES}${order}&order=submitted_at.desc`), seenBy(ctx), api.rpc(ctx.token, 'my_reps'),
-      design ? api.get(ctx.token, `${DESIGN}&${mine}&order=created_at.desc&design_request_events.order=created_at`) : none, design ? api.get(ctx.token, `spec_boards?${mine}&archived_at=is.null&select=id,name,updated_at,spec_lines(id,spec)&order=updated_at.desc`) : none, design ? api.get(ctx.token, `saved_specs?${mine}&archived_at=is.null&select=id`) : none,
+      design ? api.get(ctx.token, `${DESIGN},design_request_items(label,what)&${mine}&order=created_at.desc&design_request_events.order=created_at`) : none, design ? api.get(ctx.token, `spec_boards?${mine}&archived_at=is.null&select=id,name,updated_at,spec_lines(id,spec)&order=updated_at.desc`) : none, design ? api.get(ctx.token, `saved_specs?${mine}&archived_at=is.null&select=id`) : none,
       dealer ? api.get(ctx.token, `dealer_quotes?${mine}&select=*,dealer_quote_revisions(*,dealer_quote_lines(qty,unit_net,unit_sell)),dealer_quote_messages(author_name,from_staff,body,created_at)&order=updated_at.desc&dealer_quote_revisions.order=revision.desc&dealer_quote_messages.order=created_at`) : none, dealer ? api.get(ctx.token, `price_schedules?${mine}&status=eq.active&select=id,quote_id,name,effective_from,effective_to`) : none]);
     const stale = new Map(await Promise.all(quotes.filter(q => q.outcome === 'open' && q.dealer_quote_revisions[0].status === 'draft').map(async q => [q.id, await api.rpc(ctx.token, 'dealer_draft_check', {p_quote: q.id})])));
     const shown = requests.map(r => ({...r, proposals: r.proposals.filter(p => p.status !== 'draft')})), names = new Map(reps.map(r => [r.request_id, r.rep_name]));
@@ -327,8 +327,8 @@ const member = [
     return {title: company.name, body: h.company({company, projects, requests: shown, reps: names, next, cat, extra: design ? h.designPart({company, asked, boards, specs: specs.length}) : dealer ? h.dealerPart({company, quotes}) : ''})};
   }],
   [`GET ${C}/projects`, async ({ctx, m}) => {
-    const company = companyOf(ctx, m[1]), [projects, requests] = await Promise.all([api.get(ctx.token, `projects?company_id=eq.${m[1]}&select=*,project_items(qty,unit_list)&order=updated_at.desc`), api.get(ctx.token, `quote_requests?company_id=eq.${m[1]}&${STATE}&order=submitted_at.desc`)]);
-    return {title: 'Projects', body: v.studio({ctx, company, projects, requests})};
+    const company = companyOf(ctx, m[1]), [projects, requests] = await Promise.all([api.get(ctx.token, `projects?company_id=eq.${m[1]}&select=*,project_items(qty,unit_list)&order=updated_at.desc`), api.get(ctx.token, `quote_requests?company_id=eq.${m[1]}&select=*,request_items(id,qty,revision),proposals(id,revision,status,valid_until,proposal_items(request_item_id,unit_net),proposal_decisions(decision,decided_at)),orders(delivered_on,confirmed_on,shipped_on)&proposals.proposal_decisions.order=decided_at&order=submitted_at.desc`)]);
+    return {title: 'Projects', body: v.studio({ctx, company, projects, requests: requests.map(r => ({...r, proposals: r.proposals.filter(p => p.status !== 'draft')}))})};
   }],
   [`GET ${C}/p/(${UUID})`, ({ctx, m}) => projectPage(ctx, m)],
   [`POST ${C}/p/(${UUID})/submit`, async ({ctx, m, form}) => {
@@ -361,7 +361,7 @@ const member = [
       api.get(ctx.token, 'price_schedules?select=id,company_id,quote_id,name,status,review_note,created_at&order=created_at.desc'), api.get(ctx.token, `dealer_accounts?rep_id=eq.${ctx.user.id}&select=companies(id,name)`), seenBy(ctx), leadRows(api, ctx), api.get(ctx.token, 'deals?stage=in.(new,talking,specified,quoted)'), api.get(ctx.token, `accounts?owner_id=eq.${ctx.user.id}&archived_at=is.null`), rulesOf(api, ctx)]);
     const me = ctx.user.id, waiting = inbox({requests: rows, deals, design, service, dealerQuotes, rules}), late = waiting.filter(x => x.state === 'late').length, next = [...await mail.next(ctx), ...goneNext({rows, me, cat}), ...salesNext({me, deals, accounts: firms, rules}), ...h.serviceNext({base: '/portal/team', rows: service, seen: looked, staff: true, me}), ...h.repNext({me, rows, productName: id => cat.product(id).name, design, dealerQuotes, returned: h.stillReturned(schedules), seen: looked, companies: new Map(accounts.map(a => [a.companies.id, a.companies.name]))})];
     const lateAt = new Set(waiting.filter(x => x.state === 'late').map(x => x.href)); // the inbox and this page call the same reply late
-    for (const x of next) if (lateAt.has(x.href) && x.tone) Object.assign(x, {tone: 0, why: `The first reply is late. ${x.why}`});
+    for (const x of next) if (lateAt.has(x.href)) Object.assign(x, {tone: 0, late: true, why: /\blate\b/.test(x.why) ? x.why : `The first reply is late. ${x.why}`, ...(/^Prepare a proposal/.test(x.title) && {title: x.title.replace('Prepare a proposal for', 'Send a first reply for'), do: 'Reply', href: `${x.href}#client`})});
     return {title: 'Your day', body: h.team({ctx, rows, next, leads: homeLeads(leads), counts: [[waiting.length, `Waiting for a first reply${late ? `, ${late} late` : ''}`, '/portal/team/inbox'], [waiting.filter(x => !x.owner).length, 'Without a rep', '/portal/team/inbox'], [rows.filter(r => r.opportunities.assigned_to === me && !['won', 'lost'].includes(r.opportunities.stage)).length + deals.filter(d => d.owner_id === me).length, 'Your open projects', '/portal/team/pipeline'], [firms.filter(a => ['late', 'today'].includes(checkState(a))).length, 'Check-ins due', '/portal/team/checkins'],
       [design.length, 'Samples and files open', '/portal/team/samples'], [service.length, 'Loans and claims open', '/portal/team/service'], [dealerQuotes.filter(q => q.waiting && q.outcome === 'open').length, 'Dealer quotes waiting', '/portal/team/dealers']]})};
   }],
@@ -473,10 +473,12 @@ async function peopleAction(ctx, cid, fn, args) {
   try { await api.rpc(ctx.token, fn, args); return go(`/portal/c/${cid}/people`); }
   catch (e) { if (![400, 409, 422].includes(e.status)) throw e; return {...await peoplePage(ctx, cid, e.message), status: e.status}; }
 }
+// manufacturers with recorded orders and no commission rate for them
+async function noRates(ctx) { const [lines, rates] = await Promise.all([api.rpc(ctx.token, 'commission_orders'), api.get(ctx.token, 'commission_rates?select=maker,percent,effective_from,pays_after_days')]); return commission({lines, rates, payments: [], cat}).makers.filter(m => m.noRate); }
 async function adminPage(ctx, error) {
   needStaff(ctx, 'admin');
-  const [people, apps, companies, editors] = await Promise.all([api.rpc(ctx.token, 'admin_people'), api.get(ctx.token, 'trade_applications?status=eq.pending&select=id,company_id,kind,details,created_at&order=created_at'), api.get(ctx.token, 'companies?select=id,name,kind&order=name'), api.get(ctx.token, 'site_editors?select=user_id')]);
-  const byId = new Map(companies.map(c => [c.id, c.name])), trade = companies.filter(c => c.kind !== 'client'), dealers = await adminDealers({api, token: ctx.token, people, trade, names: byId, apps});
+  const [people, apps, companies, editors] = await Promise.all([api.rpc(ctx.token, 'admin_people'), api.get(ctx.token, 'trade_applications?status=eq.pending&select=id,company_id,kind,details,created_at&order=created_at'), api.get(ctx.token, 'companies?select=id,name,kind,created_at&order=name'), api.get(ctx.token, 'site_editors?select=user_id')]);
+  const byId = new Map(companies.map(c => [c.id, c.name])), trade = companies.filter(c => c.kind !== 'client'), unrated = await noRates(ctx), dealers = await adminDealers({api, token: ctx.token, people, trade, names: byId, apps, unrated});
   return {title: 'People and access', body: v.admin({ctx, editors: new Set(editors.map(e => e.user_id)), people, apps, companies: byId, trade, dealers: dealers.html, next: dealers.next, error})};
 }
 const newest = readdirSync(new URL('../db/migrations/', import.meta.url)).filter(f => f.endsWith('.sql')).sort(); // the database changes this code was written for

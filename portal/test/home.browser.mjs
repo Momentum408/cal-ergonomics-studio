@@ -49,7 +49,7 @@ try {
   await desk.goto(at(A)); assert.match(await desk.locator('.next').innerText(), /Nothing needs you right now/); assert.match(await desk.locator('main').innerText(), /Open requests[\s\S]*Submitted/);
   await login(rep, rae, R); assert.equal(path(rep), R, 'two-step sign-in returns to the request'); assert.match(await rep.locator('main').innerText(), /Delivered and installed/);
   await rep.goto(at('/portal/')); await rep.waitForURL('**/portal/team'); assert.ok(await rep.locator(`.next a[href="${R}"]`).count() || await rep.locator('.next details').count()); await rep.goto(at(R)); await rep.click('text=Take this request'); await rep.waitForSelector('[name=intro]');
-  await rep.locator('[action$="/update"] textarea').fill('I have this. Pricing tomorrow.'); await rep.click('text=Post update'); await rep.waitForSelector('.thread .mine');
+  await rep.locator('[action$="/update"] textarea').fill('I have this. Pricing tomorrow.'); await rep.click('main button:has-text("Post update")'); await rep.waitForSelector('.thread .mine');
   await desk.goto(at(A)); assert.deepEqual(await next(desk), [`Rae Rep wrote about “${name}”`]); await desk.click('.next a'); await desk.waitForURL('**/r/*'); assert.match(await desk.locator('aside').innerText(), /Your rep is Rae Rep/); await desk.goto(at(A)); assert.match(await desk.locator('.next').innerText(), /Nothing needs you/); ok('a message from the rep shows once, until it is opened');
 
   // ---------- hand over ----------
@@ -61,10 +61,10 @@ try {
   await login(rep2, rio); await rep2.goto(at(R)); assert.match(await rep2.locator('.internal').innerText(), /Handed over\. Wants grey fabric/); await desk.goto(at(A)); assert.match(await desk.locator('main').innerText(), /with Rio Rep/); ok('handing over moves the request, closes the first rep’s open page, and the client sees the new name');
 
   // ---------- proposal, changes, approval ----------
-  await rep2.locator('[name^=net_]').fill('850'); await rep2.fill('[name=valid_until]', by); await rep2.click('text=Save draft'); await rep2.waitForSelector('.proposal'); await rep2.goto(at('/portal/team')); assert.ok((await next(rep2)).some(t => /^Send the draft/.test(t)));
-  await rep2.goto(at(R)); await rep2.click('text=Send proposal to client'); await rep2.waitForSelector('text=Prepare a new revision');
+  await rep2.locator('[name^=net_]').fill('850'); await rep2.fill('[name=valid_until]', by); await rep2.click('main button:has-text("Save draft")'); await rep2.waitForSelector('.proposal'); await rep2.goto(at('/portal/team')); assert.ok((await next(rep2)).some(t => /^Send the draft/.test(t)));
+  await rep2.goto(at(R)); await rep2.click('main button:has-text("Send proposal to client")'); await rep2.waitForSelector('text=Prepare a new revision');
   await desk.goto(at(A)); assert.deepEqual(await next(desk), [`Answer the proposal for “${name}”`]); assert.match(await desk.locator('.latest').innerText(), /\$3,400/); await shot(desk, '04-client-proposal'); await fits(desk, 'client home'); await desk.click('text=Review and answer');
-  await desk.click('text=Ask for changes or decline'); await desk.fill('.answer [name=note]', 'Two fewer, please'); await desk.click('button:text-is("Ask for changes")'); await desk.waitForSelector('.notice.changes');
+  await desk.click('.other-answers summary:text-is("Ask for changes")'); await desk.locator('.answer [name=note]:visible').fill('Two fewer, please'); await desk.click('button:text-is("Send the changes")'); await desk.waitForSelector('.notice.changes');
   await rep2.goto(at('/portal/team')); assert.ok((await next(rep2)).some(t => /^Revise the proposal/.test(t))); await desk.fill('[name=po]', 'PO-77'); await desk.click('text=Approve this proposal'); await desk.waitForSelector('.notice.approved'); assert.equal(await desk.locator('.answer').count(), 0); await shot(desk, '05-client-approved');
   await rep2.goto(at('/portal/team')); assert.match(await rep2.locator('.next').first().innerText(), /Place the order[\s\S]*PO-77/); await fits(rep2, 'rep home'); ok('the client asks for changes, then approves with a PO number, and the rep is told to order');
 

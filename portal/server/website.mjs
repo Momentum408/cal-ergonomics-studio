@@ -83,7 +83,7 @@ export function websiteRoutes({api, go, text, uuidOf, needStaff, one, UUID, name
     ...sliderRoutes({base: W, editor, get, rpc, go, uuidOf, one, UUID, everything, attempt, changed}),
     ...pageRoutes({base: W, editor, get, rpc, go, one, attempt, changed, record, siteRoot}),
     [`GET ${W}`, ({ctx}) => { editor(ctx); return home(ctx); }],
-    [`GET ${W}/upload`, ({ctx}) => { editor(ctx); return uploadPage(ctx); }],
+    [`GET ${W}/upload`, ({ctx, url}) => { editor(ctx); return uploadPage(ctx, {f: {maker: url.searchParams.get('maker')}}); }],
     [`GET ${W}/template\\.csv`, ({ctx}) => { editor(ctx); return {file: csv([TEMPLATE, ['Example desk', 'Tables', 'Example desk 48', 'EX-48', 'One sentence about this model.', '48 W × 24 D in', 'https://', 'example-desk-48.jpg', '12']]), name: 'catalog-template.csv', type: 'text/csv; charset=utf-8'}; }],
     // the page's script sends JSON and gets an address back; a pasted form works without it
     [`POST ${W}/upload`, async ({ctx, form}) => { editor(ctx); limit('site-upload:' + ctx.user.id, 40, 10);

@@ -22,6 +22,11 @@ export function salesRoutes({api, mail, cat, go, text, uuidOf, dayOf, needStaff,
     const [account] = d.account_id ? await get(ctx, `accounts?id=eq.${d.account_id}&select=id,name`) : [];
     return {title: `Project ${d.number}`, body: await mail.under(ctx, 'deal_id', d.id, v.dealPage({d, board, cat, item: pipeline({deals: [d.stage === 'moved' ? {...d, stage: 'lost'} : d], rules: r})[0], log, rules: r, account, accounts: account && !own.some(a => a.id === account.id) ? [...own, account] : own, colleagues: others, mine: !readOnly && d.owner_id === ctx.user.id, readOnly, error, base: readOnly ? '/portal/executive' : T}))};
   }
+  async function pipelineList(ctx, show, error) {
+    needStaff(ctx, 'rep');
+    const [rows, deals, r] = await Promise.all([requests(ctx), get(ctx, 'deals?select=*'), rules(ctx)]), items = pipeline({requests: rows, deals, rules: r});
+    return {title: 'Pipeline', body: v.pipelinePage({items, rules: r, error, show: ['fix', 'done'].includes(show) ? show : 'all', f: forecast(items.filter(i => i.owner))})};
+  }
   async function newDealPage(ctx, f, error) { needStaff(ctx, 'rep'); return {title: 'Add a project', narrow: true, body: v.newDeal({f, error, accounts: await myAccounts(ctx)})}; }
   async function accountPage(ctx, id, error) {
     needStaff(ctx, 'rep');
@@ -57,11 +62,7 @@ export function salesRoutes({api, mail, cat, go, text, uuidOf, dayOf, needStaff,
       const mine = form.mine !== 'no', id = await api.rpc(ctx.token, 'add_deal', {p_name: text(form, 'name', 160), p_company_name: text(form, 'company_name', 160), p_contact: text(form, 'contact', 300), p_source: text(form, 'source', 20), p_details: text(form, 'details', 4000), p_value: null, p_close: null, p_next_step: '', p_next_on: null, p_account: null, p_lead: null, p_mine: mine, p_key: uuidOf(form.key)});
       return go(mine ? `${T}/pipeline/${id}` : `${T}/inbox`);
     }, async error => ({title: 'Log a call or email', narrow: true, body: v.logPage({f: form, error})})); }],
-    [`GET ${T}/pipeline`, async ({ctx, url}) => {
-      needStaff(ctx, 'rep');
-      const [rows, deals, r] = await Promise.all([requests(ctx), get(ctx, 'deals?select=*'), rules(ctx)]), items = pipeline({requests: rows, deals, rules: r}), show = url.searchParams.get('show');
-      return {title: 'Pipeline', body: v.pipelinePage({items, rules: r, show: ['fix', 'done'].includes(show) ? show : 'all', f: forecast(items.filter(i => i.owner))})};
-    }],
+    [`GET ${T}/pipeline`, ({ctx, url}) => pipelineList(ctx, url.searchParams.get('show'))],
     [`GET ${T}/pipeline/new`, async ({ctx, url}) => {
       needStaff(ctx, 'rep');
       const id = url.searchParams.get('lead'), [found] = new RegExp(`^${UUID}$`).test(id || '') ? await get(ctx, `leads?id=eq.${id}&select=lead`) : [], l = found?.lead;
@@ -83,6 +84,23 @@ export function salesRoutes({api, mail, cat, go, text, uuidOf, dayOf, needStaff,
         }[m[2]]();
         await api.rpc(ctx.token, fn, {p_deal: id, ...args}); return go(m[2] === 'give' ? `${T}/pipeline` : `${T}/pipeline/${id}`);
       }, error => dealPage(ctx, id, {error}));
+    }],
+    // what a project lacks, from the list: only what was filled in changes
+    [`POST ${T}/pipeline/fill/(request|deal)/(${UUID})`, async ({ctx, m, form}) => {
+      needStaff(ctx, 'rep');
+      return attempt(async () => {
+        const value = num(form, 'value', 'The value'), close = dayOf(form.close), step = text(form, 'next_step', 300), on = dayOf(form.next_on), id = m[2];
+        if (value == null && !close && !on) throw new HttpError(422, 'Fill in at least one of them. A next step needs its date.');
+        if (m[1] === 'deal') {
+          const d = one(await get(ctx, `deals?id=eq.${id}`));
+          await api.rpc(ctx.token, 'save_deal', {p_deal: id, p_name: d.name, p_company_name: d.company_name, p_contact: d.contact, p_stage: d.stage, p_value: value ?? d.value, p_close: close || d.expected_close, p_chance: d.chance, p_next_step: on ? step : d.next_step, p_next_on: on || d.next_on, p_account: d.account_id, p_note: '', p_expected_version: d.version});
+        } else {
+          const o = one(await get(ctx, `opportunities?request_id=eq.${id}`));
+          if (value != null || close) await api.rpc(ctx.token, 'set_forecast', {p_request: id, p_value: value ?? o.value_estimate, p_close: close || o.expected_close, p_chance: o.chance});
+          if (on) await api.rpc(ctx.token, 'set_follow_up', {p_request: id, p_on: on, p_note: step});
+        }
+        return go(`${T}/pipeline?show=fix`);
+      }, error => pipelineList(ctx, 'fix', error));
     }],
     [`GET ${T}/checkins`, async ({ctx}) => {
       needStaff(ctx, 'rep');
@@ -111,7 +129,7 @@ export function salesRoutes({api, mail, cat, go, text, uuidOf, dayOf, needStaff,
     ['GET /portal/executive/forecast', async ({ctx}) => { const s = await sales(ctx), items = pipeline(s); return {title: 'Forecast', body: v.forecastPage({items, f: forecast(items), rules: s.rules, names: s.names})}; }],
     ['GET /portal/executive/forecast.csv', async ({ctx}) => { const s = await sales(ctx); return file(`cal-forecast-${today()}.csv`, v.forecastCsv(pipeline(s), s.names)); }],
     [`GET /portal/executive/pipeline/(${UUID})`, ({ctx, m}) => dealPage(ctx, m[1], {readOnly: true})],
-    ...['executive', 'admin'].flatMap(role => [[`GET /portal/${role}/commission`, ({ctx}) => commissionPage(ctx, role)], [`GET /portal/${role}/commission.csv`, async ({ctx}) => file(`cal-commission-${today()}.csv`, v.commissionCsv((await commissions(ctx, role)).c))]]),
+    ...['executive', 'admin'].flatMap(role => [[`GET /portal/${role}/commission`, ({ctx, url}) => commissionPage(ctx, role, {f: {order: url.searchParams.get('order')}})], [`GET /portal/${role}/commission.csv`, async ({ctx}) => file(`cal-commission-${today()}.csv`, v.commissionCsv((await commissions(ctx, role)).c))]]),
     ['POST /portal/admin/commission/rate', ({ctx, form}) => adminForm(ctx, form, 'save_commission_rate', () => { if (!makers.includes(form.maker)) throw new HttpError(422, 'Choose a manufacturer.'); return {p_maker: form.maker, p_from: dayOf(form.from), p_percent: num(form, 'percent', 'The rate'), p_pays_after: whole(form, 'pays_after', 'The number of days')}; }, '#rates')],
     ['POST /portal/admin/commission/pay', ({ctx, form}) => adminForm(ctx, form, 'record_commission', async () => {
       const row = (await commissions(ctx, 'admin')).c.rows.find(r => r.key === form.order); if (!row) throw new HttpError(422, 'Choose an order and a manufacturer.');

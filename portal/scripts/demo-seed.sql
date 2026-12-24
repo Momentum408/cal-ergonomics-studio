@@ -93,6 +93,7 @@ begin
   update portal.quote_requests set submitted_at = pg_temp.ago(p_submitted), updated_at = latest where id = p_request;
   update portal.opportunities set created_at = pg_temp.ago(p_submitted), assigned_at = pg_temp.ago(p_taken), first_claimed_at = pg_temp.ago(p_taken), closed_at = pg_temp.ago(p_closed), updated_at = latest where request_id = p_request;
   update portal.proposals set created_at = pg_temp.ago(p_sent + 0.1), updated_at = pg_temp.ago(p_sent), sent_at = pg_temp.ago(p_sent) where request_id = p_request and p_sent is not null;
+  update portal.quote_memory set sent_at = pg_temp.ago(p_sent) where request_id = p_request and p_sent is not null;
   update portal.proposal_decisions set decided_at = pg_temp.ago(p_answered) where request_id = p_request and p_answered is not null;
 end $$;
 -- A message on a request, written as whoever is signed in, some days ago.
@@ -210,7 +211,7 @@ begin
   perform portal.save_spec_board(studio, null, null, jsonb_build_object('name', 'Harbor lobby concept', 'client', 'Harbor Lofts (demo)', 'intro', '', 'rooms', jsonb_build_array(
     jsonb_build_object('name', 'Lobby', 'lines', jsonb_build_array(pg_temp.line('guest', 8, '', '', '{"ref": "CH-1"}'), pg_temp.line('stool', 4, '', '', '{"ref": "ST-1"}'))))), null, gen_random_uuid());
   update portal.spec_boards set created_at = pg_temp.ago(6), updated_at = pg_temp.ago(2) where company_id = studio and id <> b;
-  perform portal.save_comparison(studio, 'Waiting room chairs', 'Which one wipes down fastest?', jsonb_build_array(pg_temp.line('nesting', 1, ''), pg_temp.line('sled', 1, ''), pg_temp.line('guest', 1, '')));
+  perform portal.save_comparison(studio, 'Waiting room chairs', 'Nesting for the waiting room, sled for the lab.', jsonb_build_array(pg_temp.line('nesting', 1, ''), pg_temp.line('sled', 1, ''), pg_temp.line('guest', 1, '')));
   s := portal.ask_cal(studio, 'sample', b, E'Alder Studio (demo)\n12 Sample St, Suite 3', pg_temp.day(12), 'For the client meeting.', jsonb_build_array(pg_temp.line('nesting', 1, '', '', '{"what": "Black and grey shell chips"}')), gen_random_uuid());
   perform pg_temp.entry_dated(s, 4);
   perform pg_temp.be('rep'); perform portal.answer_design_request(s, 'sent', 'Two chips are on the way by ground. They should arrive this week.', 1); perform pg_temp.entry_dated(s, 1);

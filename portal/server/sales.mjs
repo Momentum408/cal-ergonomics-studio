@@ -1,6 +1,6 @@
 // The sales tools' arithmetic: one pipeline, one inbox, check-ins, the week and commission. Pure functions with their own
 // tests. A number is only counted when a rep entered it or a proposal carries it; anything else is shown as missing.
-import {decisionOf, linesOf, orderOf, today} from './home.mjs';
+import {awaitsNew, decisionOf, linesOf, orderOf, today} from './home.mjs';
 import {totals} from './html.mjs';
 
 const DAY = 864e5, ZONE = {timeZone: 'America/Los_Angeles'};
@@ -33,16 +33,17 @@ export function pipeline({requests = [], deals = [], rules, now = Date.now()}) {
     // a proposal's own total says what it is worth, unless some of its lines still have no price
     const proposed = t?.priced && !(t.open && o.value_estimate != null) ? t.sum : null, value = proposed ?? (o.value_estimate == null ? null : +o.value_estimate);
     return finish({id: r.id, kind: 'request', number: r.number, name: r.project_name, company: r.company_name, owner: o.assigned_to, stage: done ? o.stage : d?.decision === 'approved' ? 'approved' : {new: 'new', assigned: 'talking', proposal: 'quoted'}[o.stage],
-      value, valueFrom: value == null ? '' : proposed != null ? t.open ? `Proposed, ${t.open} without a price` : 'Proposed' : 'Rep’s estimate', chance: o.chance, ownChance: o.chance != null, close: o.expected_close, nextStep: o.follow_up_note || (o.follow_up_on ? 'Follow up' : d?.decision === 'approved' ? order ? order.delivered_on ? 'Close it as won' : 'Follow the delivery' : 'Place the order' : ''), nextOn: o.follow_up_on,
-      created: r.submitted_at, closedAt: done ? o.closed_at : null});
+      value, valueFrom: value == null ? '' : proposed != null ? t.open ? `Proposed, ${t.open} without a price` : 'Proposed' : 'Rep’s estimate', chance: o.chance, ownChance: o.chance != null, close: o.expected_close, nextStep: o.follow_up_note || (o.follow_up_on ? 'Follow up' : d?.decision === 'changes' || awaitsNew(r) ? 'Revise the proposal' : !p && !done ? 'Prepare a proposal' : d?.decision === 'approved' ? order ? order.delivered_on ? 'Close it as won' : 'Follow the delivery' : 'Place the order' : ''), nextOn: o.follow_up_on,
+      ordered: !!order && !done, created: r.submitted_at, closedAt: done ? o.closed_at : null});
   }), ...deals.filter(d => d.stage !== 'moved').map(d => finish({id: d.id, kind: 'deal', number: d.number, name: d.name, company: d.company_name, owner: d.owner_id, stage: d.stage, value: d.value == null ? null : +d.value, valueFrom: d.value == null ? '' : 'Rep’s estimate', chance: d.chance, ownChance: d.chance != null, close: d.expected_close, nextStep: d.next_step, nextOn: d.next_on, created: d.created_at, closedAt: ['won', 'lost'].includes(d.stage) ? d.stage_at : null, account: d.account_id}))]
     .sort((a, b) => String(a.nextOn || '9').localeCompare(String(b.nextOn || '9')) || (b.value || 0) - (a.value || 0));
 }
 export function forecast(items, now = Date.now()) {
-  const open = items.filter(i => i.open), day = today(now), months = [];
+  // an ordered project is sold, not a guess: it is counted on its own, never in the estimate
+  const live = items.filter(i => i.open), done = live.filter(i => i.ordered), open = live.filter(i => !i.ordered), day = today(now), months = [];
   for (let i = 0, [y, m] = day.split('-').map(Number); i < 6; i++, m++) { if (m > 12) { m = 1; y++; } months.push(`${y}-${String(m).padStart(2, '0')}`); }
   const put = (key, label, list) => ({key, label, n: list.length, value: sum(list, i => i.value), weighted: sum(list, i => i.weighted), noValue: list.filter(i => i.value == null).length});
-  return {n: open.length, value: sum(open, i => i.value), weighted: sum(open, i => i.weighted), noValue: open.filter(i => i.value == null).length, undated: open.filter(i => !i.close).length,
+  return {n: open.length, value: sum(open, i => i.value), weighted: sum(open, i => i.weighted), noValue: open.filter(i => i.value == null).length, undated: open.filter(i => !i.close).length, ordered: {n: done.length, value: sum(done, i => i.value)},
     stages: Object.entries(STAGES).map(([k, label]) => put(k, label, open.filter(i => i.stage === k))),
     months: [put('late', 'Decision date has passed', open.filter(i => i.close && i.close < day)), ...months.map(m => put(m, new Date(m + '-15T12:00:00Z').toLocaleDateString('en-US', {month: 'long', year: 'numeric', timeZone: 'UTC'}), open.filter(i => i.close >= day && i.close.startsWith(m)))),
       put('later', 'Later', open.filter(i => i.close && i.close.slice(0, 7) > months.at(-1))), put('none', 'No decision date', open.filter(i => !i.close))].filter(m => m.n || months.slice(0, 3).includes(m.key))};
@@ -58,8 +59,8 @@ export function replyBy(at, days) {
 export const firstReply = r => [r.request_updates.find(u => u.from_staff)?.created_at, ...r.proposals.map(p => p.sent_at), ...(r.emails || []).filter(e => e.sent && Date.parse(e.at) >= Date.parse(r.submitted_at)).map(e => e.at)].filter(Boolean).sort()[0] || null;
 export function inbox({requests = [], deals = [], design = [], service = [], dealerQuotes = [], companies = new Map(), rules, now = Date.now()}) {
   const out = [], add = (at, x) => { const due = replyBy(at, rules.reply_days), left = Date.parse(due) - now; out.push({at, due, state: left < 0 ? 'late' : today(Date.parse(due)) === today(now) ? 'today' : 'later', ...x}); };
-  for (const r of requests) if (!['won', 'lost'].includes(r.opportunities.stage) && !firstReply(r)) add(r.submitted_at, {what: `Request ${r.number}`, title: r.project_name, from: r.company_name, how: 'Website', owner: r.opportunities.assigned_to, href: `/portal/team/r/${r.id}`});
-  for (const d of deals) if (['new', 'talking', 'specified', 'quoted'].includes(d.stage) && !d.replied_at) add(d.created_at, {what: `${d.source === 'board' ? 'Saved board' : 'Inquiry'} ${d.number}`, title: d.name, from: d.company_name || d.contact, how: SOURCES[d.source], owner: d.owner_id, href: `/portal/team/pipeline/${d.id}`});
+  for (const r of requests) if (!['won', 'lost'].includes(r.opportunities.stage) && !firstReply(r)) add(r.submitted_at, {what: `Request ${r.number}`, title: r.project_name, from: r.company_name, how: 'Website', owner: r.opportunities.assigned_to, href: `/portal/team/r/${r.id}`, take: `/portal/team/r/${r.id}/claim`});
+  for (const d of deals) if (['new', 'talking', 'specified', 'quoted'].includes(d.stage) && !d.replied_at) add(d.created_at, {what: `${d.source === 'board' ? 'Saved board' : 'Inquiry'} ${d.number}`, title: d.name, from: d.company_name || d.contact, how: SOURCES[d.source], owner: d.owner_id, href: `/portal/team/pipeline/${d.id}`, take: `/portal/team/pipeline/${d.id}/take`});
   for (const r of design) if (['requested', 'in_progress'].includes(r.status) && !r.design_request_events.some(e => e.from_staff)) add(r.created_at, {what: `${r.kind === 'sample' ? 'Samples' : 'File request'} ${r.number}`, title: r.project_label || (r.kind === 'sample' ? 'Samples' : 'A CAD or Revit file'), from: r.company_name, how: 'Website', owner: r.design_request_work.assigned_to, href: `/portal/team/samples/${r.id}`});
   for (const s of service) if (['requested', 'in_progress'].includes(s.status) && !s.service_events.some(e => e.from_staff)) add(s.created_at, {what: `${s.kind === 'loan' ? 'Demo loan' : 'Service claim'} ${s.number}`, title: s.label || s.product_name || '', from: s.company_name, how: 'Website', owner: s.service_work.assigned_to, unsafe: s.unsafe, href: `/portal/team/service/${s.id}`});
   for (const q of dealerQuotes) if (q.waiting && q.outcome === 'open' && q.shared_at) add(q.shared_at, {what: `Dealer quote ${q.number}`, title: 'Prices or an answer for a dealer', from: companies.get(q.company_id) || 'Dealer', how: 'Website', owner: 'me', href: `/portal/team/dealer-quotes/${q.id}`});
@@ -79,7 +80,7 @@ export function scoreboard({requests, deals, log, accounts, rules, names, week, 
     const judged = came.filter(c => c.reply || Date.parse(c.due) < now), won = I.filter(i => i.stage === 'won' && within(i.closedAt)), quotes = R.flatMap(r => r.proposals.filter(p => within(p.sent_at)));
     return {came: came.length, added: D.filter(d => within(d.created_at) && ['lead', 'account'].includes(d.source)).length, quotes: quotes.length + D.filter(d => within(d.quoted_at)).length, onTime: judged.filter(c => c.reply && c.reply <= c.due).length, judged: judged.length,
       checkins: L.filter(l => l.account_id).length, contacts: L.filter(l => l.deal_id).length, won: won.length, wonValue: sum(won, i => i.value), wonNoValue: won.filter(i => i.value == null).length, lost: I.filter(i => i.stage === 'lost' && within(i.closedAt)).length,
-      open: open.length, value: sum(open, i => i.value), weighted: sum(open, i => i.weighted), stuck: open.filter(i => i.missing.length || i.late).length, late: accounts.filter(a => mine(a.owner_id) && !a.archived_at && checkState(a, now) === 'late').length};
+      open: open.length, value: sum(open.filter(i => !i.ordered), i => i.value), weighted: sum(open.filter(i => !i.ordered), i => i.weighted), stuck: open.filter(i => i.missing.length || i.late).length, late: accounts.filter(a => mine(a.owner_id) && !a.archived_at && checkState(a, now) === 'late').length};
   };
   return {week, end, all: measure(() => true), reps: [...ids].map(id => ({id, name: names.get(id), ...measure(o => o === id)})).sort((a, b) => a.name.localeCompare(b.name)), stuck: items.filter(i => i.open && (i.missing.length || i.late))};
 }

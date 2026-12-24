@@ -18,7 +18,7 @@ const deal = (id, o = {}) => ({id, number: 1, name: id, owner_id: 'me', stage: '
 test('commission without a rate is not known, never $0, and names the maker', () => {
   const page = (rates, isAdmin = true) => text(commissionPage({admin: isAdmin, c: commission({cat, now: NOW, payments: [], rates, lines: [sold('a')]})}));
   const none = page([]); assert.match(none, /A has no rate\. 1 order with \$200 in net sales is not in the amounts below/); assert.match(none, /Not known Expected/); assert.match(none, /Not known Still owed/); assert.match(none, /Not known Overdue/); assert.doesNotMatch(none, /\$0 (Expected|Still owed|Overdue)/);
-  assert.match(page([], false), /An admin sets the rate/);
+  assert.match(page([], false), /Only an admin can set it/);
   const terms = page([{maker: 'A', effective_from: '2026-01-01', percent: '5', pays_after_days: null}]); assert.match(terms, /\$10 Expected/); assert.match(terms, /Not known Overdue/); assert.match(terms, /1 delivered order can’t be checked for overdue payment/);
   const late = page([{maker: 'A', effective_from: '2026-01-01', percent: '5', pays_after_days: 10}]); assert.match(late, /\$10 Overdue/); assert.doesNotMatch(late, /Not known|has no rate/);
 });
@@ -55,4 +55,8 @@ test('a word after saving: only from the list, only a name in the browser', () =
   const says = path => saidText(saidFor(path)); assert.match(says(`/portal/team/r/${ID}/note`), /Only the Cal team/); assert.match(says(`/portal/admin/prices/${ID}/withdraw`), /Withdrawn/); assert.match(says(`/portal/c/${ID}/people/invite`), /No email is sent/);
   for (const path of ['/portal/theme', '/portal/logout', `/portal/team/leads/${ID}/find`, `/portal/c/${ID}/quotes/${ID}/issue`, `/portal/team/r/${ID}/note/x`]) assert.equal(saidFor(path), '');
   const cookie = c => saidIn({headers: {cookie: c}}); assert.equal(cookie('a=1; cal_portal_said=noted; b=2'), 'noted'); assert.equal(saidText(cookie('cal_portal_said=<b>x</b>')), ''); assert.equal(saidText(cookie('cal_portal_said=made-up')), ''); assert.equal(saidText(cookie('')), '');
+});
+test('what is already ordered stays out of the estimate and is shown on its own', () => {
+  const items = [{open: true, value: 100, weighted: 50, stage: 'quoted'}, {open: true, value: 40, weighted: 36, stage: 'approved', ordered: true}], f = forecast(items, NOW);
+  assert.deepEqual([f.n, f.value, f.weighted, f.ordered.n, f.ordered.value], [1, 100, 50, 1, 40]); assert.equal(f.stages.reduce((n, s) => n + s.weighted, 0), f.weighted);
 });

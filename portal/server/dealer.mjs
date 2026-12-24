@@ -20,7 +20,9 @@ export function dealerRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, 
 
   const codesOf = async (ctx, c) => (await api.get(ctx.token, `dealer_settings?company_id=eq.${c}`))[0]?.maker_codes || {};
   const revisionOf = async (ctx, m) => { shop(ctx, m[1]); const q = await getQuote(ctx, m[1], m[2]), r = q.revisions.find(r => r.revision === +m[3]); if (!r) throw new HttpError(404, 'Not found, or you do not have access.'); return {q, r}; };
-  const quotesPage = async (ctx, id, error) => { const company = shop(ctx, id), [rows, projects] = await Promise.all([api.get(ctx.token, `${QUOTE}&company_id=eq.${id}&order=updated_at.desc${order}`), projectsOf(ctx, id)]); return {title: 'Customer quotes', body: v.quotes({company, rows, projects, error})}; };
+  const quotesPage = async (ctx, id, error) => { const company = shop(ctx, id), [rows, projects] = await Promise.all([api.get(ctx.token, `${QUOTE}&company_id=eq.${id}&order=updated_at.desc${order}`), projectsOf(ctx, id)]);
+    const drafts = rows.filter(q => q.outcome === 'open' && q.dealer_quote_revisions[0]?.status === 'draft'), stale = new Map(await Promise.all(drafts.map(async q => [q.id, await api.rpc(ctx.token, 'dealer_draft_check', {p_quote: q.id})])));
+    return {title: 'Customer quotes', body: v.quotes({company, rows, projects, stale, error})}; };
   async function quotePage(ctx, cid, id, {error, saved, typed} = {}) {
     const company = shop(ctx, cid), [q, all, stale, codes] = await Promise.all([getQuote(ctx, cid, id), schedulesOf(ctx, cid), api.rpc(ctx.token, 'dealer_draft_check', {p_quote: id}), codesOf(ctx, cid)]);
     const rates = [...new Map(all.filter(s => !s.quote_id || s.quote_id === id).flatMap(s => s.price_rates).filter(r => cat.has(r.product_id)).map(r => [r.product_id + '|' + (r.spec || ''), r])).values()].sort((a, b) => cat.product(a.product_id).name.localeCompare(cat.product(b.product_id).name));
@@ -39,6 +41,7 @@ export function dealerRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, 
       if (!doc.name) throw new HttpError(422, 'Name the quote.');
       lines = lines.map(l => ({...l, qty: count(l.qty), unit_sell: amount(l.unit_sell)}));
       const i = lines.findIndex(l => l.id === target);
+      if (what === 'until' && day(target)) doc.valid_until = target;
       if (what === 'drop' && i >= 0) lines.splice(i, 1);
       if (what === 'up' && i > 0) lines.splice(i - 1, 2, lines[i], lines[i - 1]);
       if (what === 'add') {
@@ -151,8 +154,8 @@ export function dealerRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, 
   ];
 }
 // the dealer part of the admin's first page
-export async function adminDealers({api, token, people, trade, names, apps}) {
+export async function adminDealers({api, token, people, trade, names, apps, unrated = []}) {
   const [accounts, schedules] = await Promise.all([api.get(token, 'dealer_accounts'), api.get(token, 'price_schedules?status=neq.draft&select=id,company_id,quote_id,name,effective_from,effective_to,status,price_rates(id)&order=created_at.desc&limit=100')]);
   const dealers = trade.filter(c => c.kind === 'dealer'), byDealer = new Map(accounts.map(a => [a.company_id, a.rep_id]));
-  return {next: adminNext({apps, companies: names, schedules, dealers, accounts: byDealer}), html: v.adminDealers({dealers, accounts: byDealer, reps: people.filter(p => p.roles.includes('rep')), schedules: schedules.sort((a, b) => (b.status === 'submitted') - (a.status === 'submitted')), names})};
+  return {next: adminNext({apps, companies: names, schedules, dealers, accounts: byDealer, unrated}), html: v.adminDealers({dealers, accounts: byDealer, reps: people.filter(p => p.roles.includes('rep')), schedules: schedules.sort((a, b) => (b.status === 'submitted') - (a.status === 'submitted')), names})};
 }

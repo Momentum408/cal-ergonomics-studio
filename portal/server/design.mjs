@@ -11,7 +11,7 @@ export function designRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, 
   const get = {
     specs: (ctx, c) => api.get(ctx.token, `saved_specs?company_id=eq.${c}&archived_at=is.null&order=product_id,created_at`),
     projects: (ctx, c) => api.get(ctx.token, `projects?company_id=eq.${c}&select=id,name,project_items(id,product_id,space,zone,qty,note,spec,cfg)&order=updated_at.desc&project_items.order=line_no`),
-    boards: (ctx, c) => api.get(ctx.token, `spec_boards?company_id=eq.${c}&archived_at=is.null&select=*,spec_rooms(id),spec_lines(id,product_id,spec,cfg)&order=updated_at.desc`),
+    boards: (ctx, c) => api.get(ctx.token, `spec_boards?company_id=eq.${c}&archived_at=is.null&select=*,spec_rooms(id,name,position),spec_lines(id,product_id,spec,cfg)&order=updated_at.desc&spec_rooms.order=position`),
     async board(ctx, c, id) {
       const b = one(await api.get(ctx.token, `spec_boards?id=eq.${id}&company_id=eq.${c}&archived_at=is.null&select=*,spec_rooms(*,spec_lines(*))&spec_rooms.order=position&spec_rooms.spec_lines.order=position`));
       return {...b, rooms: b.spec_rooms.map(r => ({id: r.id, name: r.name, lines: r.spec_lines}))};
@@ -32,7 +32,7 @@ export function designRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, 
 
   const boardsPage = async (ctx, id, error) => { const company = studio(ctx, id), [boards, projects] = await Promise.all([get.boards(ctx, id), get.projects(ctx, id)]); return {title: 'Spec boards', body: v.boards({company, boards, projects, cat, error})}; };
   const boardPage = async (ctx, id, bid, {error, saved, typed} = {}) => { const company = studio(ctx, id), [b, specs] = await Promise.all([get.board(ctx, id, bid), get.specs(ctx, id)]); return {title: b.name, body: v.board({company, b: typed ? {...typed, version: b.version, updated_at: b.updated_at} : b, specs, cat, error, saved})}; };
-  const libraryPage = async (ctx, id, {error, saved} = {}) => { const company = studio(ctx, id), [specs, projects] = await Promise.all([get.specs(ctx, id), get.projects(ctx, id)]); return {title: 'Library', body: v.library({company, specs, projects, cat, error, saved})}; };
+  const libraryPage = async (ctx, id, {error, saved} = {}) => { const company = studio(ctx, id), [specs, projects, boards] = await Promise.all([get.specs(ctx, id), get.projects(ctx, id), get.boards(ctx, id)]); return {title: 'Library', body: v.library({company, specs, projects, boards, cat, error, saved})}; };
   const saveBoard = (ctx, company, board, project, doc, version, key) => api.rpc(ctx.token, 'save_spec_board', {p_company: company, p_board: board, p_project: project, p_doc: doc, p_expected_version: version, p_key: key}).then(r => r[0]);
 
   // Every button on the board saves what was typed, then does its one thing.
@@ -59,6 +59,7 @@ export function designRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, 
       else if (what === 'add-room') { const name = text(form, 'new_room', 121); if (!name) throw new HttpError(422, 'Name the new room.'); b.rooms.push({name, lines: []}); at = b.rooms.length - 1; }
       else if (what === 'drop-room') { const i = b.rooms.findIndex(r => r.id === target); if (i >= 0 && !b.rooms[i].lines.length && b.rooms.length > 1) b.rooms.splice(i, 1); }
       else if (['up', 'copy', 'drop'].includes(what)) { const [r, i, l] = find(); at = b.rooms.indexOf(r); if (what === 'drop') r.lines.splice(i, 1); else if (what === 'copy') r.lines.splice(i + 1, 0, {...l}); else if (i) r.lines.splice(i - 1, 2, l, r.lines[i - 1]); }
+      else if (what === 'model') { const [r, , l] = find(), s = (await get.specs(ctx, cid)).find(x => x.id === form['model_' + l.id] && x.product_id === l.product_id); if (!s) throw new HttpError(422, 'Choose a configuration of this product from your library.'); Object.assign(l, {cfg: s.cfg, spec: s.spec}); at = b.rooms.indexOf(r); }
       else if (what === 'keep') { const [, , l] = find(); await api.rpc(ctx.token, 'save_specs', {p_company: cid, p_items: [line(l)]}); saved = 'library'; }
       await saveBoard(ctx, cid, bid, null, {name: b.name, client: b.client_name, intro: b.intro, rooms: b.rooms.map(r => ({name: r.name, lines: r.lines.map(line)}))}, before.version, null);
     } catch (e) {
@@ -115,6 +116,15 @@ export function designRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, 
     [`GET ${C}/boards/(${UUID})`, ({ctx, m, url}) => boardPage(ctx, m[1], m[2], {saved: url.searchParams.get('saved')})],
     [`POST ${C}/boards/(${UUID})`, ({ctx, m, form}) => change(ctx, m, form)],
     [`POST ${C}/boards/(${UUID})/remove`, async ({ctx, m}) => { studio(ctx, m[1]); await get.board(ctx, m[1], m[2]); await api.rpc(ctx.token, 'archive_spec_board', {p_board: m[2]}); return go(`/portal/c/${m[1]}/boards`); }],
+    // a project from the board, so nothing is typed twice: only what is selected, with its room and reference
+    [`POST ${C}/boards/(${UUID})/project`, async ({ctx, m, form}) => {
+      studio(ctx, m[1]); const b = await get.board(ctx, m[1], m[2]);
+      try {
+        const items = b.rooms.flatMap(r => r.lines.filter(l => l.choice === 'selected').map(l => ({id: l.product_id, qty: +l.qty, space: '', zone: r.name, note: [l.ref && `Reference ${l.ref}`, l.note].filter(Boolean).join('. ').slice(0, 2000), cfg: absolute(l.cfg)})));
+        const r = await api.rpc(ctx.token, 'save_board', {p_company: m[1], p_project: null, p_name: b.name, p_items: items, p_expected_version: null, p_save_key: uuidOf(form.key)});
+        return go(`/portal/c/${m[1]}/p/${(Array.isArray(r) ? r[0] : r).project_id}`);
+      } catch (e) { if (!retry(e)) throw e; return {...await boardPage(ctx, m[1], m[2], {error: e.message}), status: e.status}; }
+    }],
     [`GET ${C}/boards/(${UUID})/present`, async ({ctx, m, url}) => { const company = studio(ctx, m[1]), [b, brand] = await Promise.all([get.board(ctx, m[1], m[2]), get.brand(ctx, m[1])]); return {title: b.name, from: brand?.display_name || company.name, wide: true, body: v.present({company, b, brand, cat, alternates: url.searchParams.get('alternates') !== 'no'})}; }],
 
     [`GET ${C}/boards/(${UUID})/schedule\\.csv`, async ({ctx, m}) => { studio(ctx, m[1]); const b = await get.board(ctx, m[1], m[2]); return {file: scheduleCsv({b, cat, origin}), name: fileName('schedule', b.name, 'v' + b.version) + '.csv', type: 'text/csv; charset=utf-8'}; }],
@@ -130,6 +140,16 @@ export function designRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, 
       studio(ctx, m[1]);
       try { await api.rpc(ctx.token, 'update_spec', {p_spec: m[2], p_label: text(form, 'label', 161), p_note: text(form, 'note', 2000), p_archive: form.do === 'remove'}); return go(`/portal/c/${m[1]}/library?done=${form.do === 'remove' ? 'removed' : 'saved'}`); }
       catch (e) { if (!retry(e)) throw e; return {...await libraryPage(ctx, m[1], {error: e.message}), status: e.status}; }
+    }],
+    [`POST ${C}/library/(${UUID})/board`, async ({ctx, m, form}) => {
+      studio(ctx, m[1]);
+      try {
+        const [bid, rid] = String(form.room || '').split(':'), s = one((await get.specs(ctx, m[1])).filter(x => x.id === m[2])), b = await get.board(ctx, m[1], uuidOf(bid)), r = one(b.rooms.filter(x => x.id === rid)), qty = Number(form.qty);
+        if (!Number.isInteger(qty) || qty < 1 || qty > 99999) throw new HttpError(422, 'Quantities must be whole numbers from 1 to 99,999.');
+        r.lines.push({product_id: s.product_id, cfg: s.cfg, qty});
+        await saveBoard(ctx, m[1], bid, null, {name: b.name, client: b.client_name, intro: b.intro, rooms: b.rooms.map(x => ({name: x.name, lines: x.lines.map(line)}))}, b.version, null);
+        return go(`/portal/c/${m[1]}/boards/${bid}?saved=1#room-${(await get.board(ctx, m[1], bid)).rooms[b.rooms.indexOf(r)]?.id}`);
+      } catch (e) { if (!retry(e)) throw e; return {...await libraryPage(ctx, m[1], {error: e.message}), status: e.status}; }
     }],
     // A configuration left on a product page: checked against the published models and options before it is kept.
     [`POST /portal/api/specs`, async ({ctx, form}) => {
@@ -149,7 +169,7 @@ export function designRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, 
       try { const specs = await get.specs(ctx, m[1]), entries = Object.values(picks).filter(Boolean).map(p => pick(p, specs)); const id = await api.rpc(ctx.token, 'save_comparison', {p_company: m[1], p_name: text(form, 'name', 121), p_note: text(form, 'note', 2000), p_entries: entries.map(e => ({id: e.product, label: e.label, cfg: absolute(e.cfg)}))}); return go(`/portal/c/${m[1]}/compare/${id}`); }
       catch (e) { if (!retry(e)) throw e; return {...await comparePage(ctx, m[1], picks, e.message), status: e.status}; }
     }],
-    [`GET ${C}/compare/(${UUID})`, async ({ctx, m}) => { const company = studio(ctx, m[1]), c = one(await api.get(ctx.token, `comparisons?id=eq.${m[2]}&company_id=eq.${m[1]}`)); return {title: c.name, body: v.compare({company, cat, specs: [], picks: {}, entries: c.entries, saved: [], comparison: c})}; }],
+    [`GET ${C}/compare/(${UUID})`, async ({ctx, m}) => { const company = studio(ctx, m[1]), c = one(await api.get(ctx.token, `comparisons?id=eq.${m[2]}&company_id=eq.${m[1]}`)); return {title: c.name, body: v.compare({company, cat, specs: await get.specs(ctx, m[1]), picks: {}, entries: c.entries, saved: [], comparison: c})}; }],
     [`POST ${C}/compare/(${UUID})/remove`, async ({ctx, m}) => { studio(ctx, m[1]); one(await api.get(ctx.token, `comparisons?id=eq.${m[2]}&company_id=eq.${m[1]}&select=id`)); await api.rpc(ctx.token, 'delete_comparison', {p_comparison: m[2]}); return go(`/portal/c/${m[1]}/compare`); }],
 
     [`GET ${C}/files`, async ({ctx, m, url}) => {

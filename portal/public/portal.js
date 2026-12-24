@@ -128,3 +128,29 @@ document.addEventListener('submit', e => {
   document.cookie = `cal_portal_theme=${now}; path=/portal; max-age=31536000; samesite=lax${location.protocol === 'https:' ? '; secure' : ''}`;
   field.value = other; form.querySelector('button').textContent = `Use ${other} colors`;
 }, true);
+
+// the rest of a long menu, on a phone
+for (const b of document.querySelectorAll('[data-tabs-more]')) { const text = b.textContent; b.addEventListener('click', e => { const on = b.closest('.tabs').classList.toggle('open'); b.setAttribute('aria-expanded', on); b.textContent = on ? 'Fewer' : text;
+  // the links it shows come before the button, so a keyboard user is taken back to the first of them
+  if (on && !e.detail) b.closest('.tabs').querySelector('li.extra a')?.focus(); }); }
+
+// a search box that narrows the list already on the page; every word has to be somewhere in a row
+for (const box of document.querySelectorAll('[data-narrow]')) {
+  const rows = [...document.querySelectorAll(box.dataset.narrow)], input = box.querySelector('input'), says = box.querySelector('small');
+  if (rows.length < 6) continue;
+  box.hidden = false; const said = rows.map(r => [...r.childNodes].map(n => n.textContent).join(' ').toLowerCase());
+  const run = () => { const words = input.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0; rows.forEach((r, i) => { r.hidden = !words.every(w => said[i].includes(w)); if (!r.hidden) n++; }); says.textContent = words.length ? `${n} of ${rows.length} shown` : ''; };
+  input.addEventListener('input', run); input.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); }); if (input.value) run();
+}
+
+// a button that writes a first message for someone, who can still change it before sending
+for (const b of document.querySelectorAll('[data-fill]')) b.addEventListener('click', () => { const t = document.querySelector(`#${b.dataset.fill} textarea`); if (!t) return; if (!t.value.trim()) t.value = b.dataset.text; t.focus(); t.scrollIntoView({block: 'center'}); });
+
+for (const b of document.querySelectorAll('[data-copy-text]')) b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copyText); b.textContent = 'Copied. Paste it in an email'; } catch { b.textContent = b.dataset.copyText; } });
+
+// a proposal adds itself up while the rep types; the saved draft is still what counts
+for (const f of document.querySelectorAll('form[data-sums]')) {
+  const usd = n => new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'}).format(n / 100), rows = [...f.querySelectorAll('[data-sum]')], all = f.querySelector('[data-sum-all]');
+  const run = () => { let sum = 0, n = 0; for (const r of rows) { const v = f.elements[r.dataset.sum].value, c = v === '' ? null : Math.round(v * 100) * r.dataset.qty; r.textContent = c == null ? '' : `${r.dataset.qty} for ${usd(c)}`; if (c != null) { sum += c; n++; } } all.hidden = !rows.length; all.children[0].textContent = `Products subtotal, ${n} of ${rows.length} lines priced`; all.children[1].textContent = usd(sum); };
+  f.addEventListener('input', run); run();
+}
