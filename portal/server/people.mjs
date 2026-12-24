@@ -52,7 +52,7 @@ export function peopleFinder(key, now = Date.now) {
     let rows = [], left = null;
     for (const q of queries(g.firm, g.titles.map(t => t.title))) { const r = await send({query: q, size: MAX_PEOPLE, data_include: FIELDS}); left = r.left ?? left; if ((rows = r.rows).length) break; }
     if (kept.size > 500) kept.clear();
-    const found = {at: now(), left, people: rows.slice(0, MAX_PEOPLE).map(person).filter(p => p.name).map(p => plain(p.firm) === plain(known(g.firm)) ? {...p, firm: known(g.firm)} : p)}; kept.set(id(g), found); return found;
+    const found = {at: now(), left, people: rows.slice(0, MAX_PEOPLE).map(person).filter(p => p.name).map(p => p.firm.length < 5 && plain(p.firm) === plain(known(g.firm)) ? {...p, firm: known(g.firm)} : p)}; kept.set(id(g), found); return found;
   };
   return {on: !!key, recall, async find(g) {
     if (!key) throw new HttpError(422, 'Find people is not switched on yet.');
