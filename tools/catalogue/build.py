@@ -278,6 +278,7 @@ def doc_label(label, url):
 SKIP_NAMES = {'not found', 'start a project'}
 _mp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'model-photos.json')
 MODEL_PHOTOS = json.load(open(_mp)) if os.path.exists(_mp) else {}
+PHOTO_PICKS = load(os.path.join(HERE, 'data', 'photo-picks.json'))  # photo_picks.py: hand-picked galleries
 SW_NAV = {'Panel System Worksurfaces', 'General Table Tops', 'Training Table Tops'}
 
 
@@ -333,10 +334,11 @@ def other_family(fid, cid, media):
         if u not in [y['url'] for y in downloads]:
             downloads.append({'label': doc_label(l, u), 'url': u, 'type': doc_type(l, u)})
     gallery = []
-    for i in range(8):
-        g = media.get(f'{cid}/page-{i}')
-        if g and g['url'] not in SHARED_IMGS:
-            gallery.append(g)
+    picks = PHOTO_PICKS.get(cid)
+    for name in ([p if isinstance(p, str) else p['name'] for p in picks['photos']] if picks else [f'page-{i}' for i in range(8)]):
+        g = media.get(f'{cid}/{name}')
+        if g and (picks or g['url'] not in SHARED_IMGS):
+            gallery.append(dict(g, picked=True) if picks else g)
     ptext = page.get('text') or []
     facts = page_facts(ptext, d.get('name', ''), 'mergeworks' if d.get('maker') == 'MergeWorks' else '') if ptext else {'intro': '', 'bullets': [], 'sizes': [], 'colors': []}
     return {'facts': facts,'models': models, 'downloads': downloads[:40], 'gallery': gallery, 'page_meta': clean(page.get('meta')),
@@ -548,7 +550,7 @@ def build(args):
         for u in imgs:
             seen_on[u] += 1
     global SHARED_IMGS
-    SHARED_IMGS = {u for u, n in seen_on.items() if n >= 3 or re.search(r'og-image|screenshot|logo|placeholder', u, re.I)}
+    SHARED_IMGS = {u for u, n in seen_on.items() if n >= 3 or re.search(r'og-image|screenshot|logo|placeholder|sidebar-circle', u, re.I)}
 
     fams = []
     for fid, mk, name, cat, spaces, need, choose, tradeoff in G:
@@ -606,7 +608,8 @@ def build(args):
                 hero = cands[0] if cands else None
         if not hero and fid in space_products:
             hero = None
-        ov = HERO_OVERRIDE.get(fid)
+        picks = PHOTO_PICKS.get(CRAWL.get(fid, fid))
+        ov = f'{CRAWL.get(fid, fid)}/{picks["hero"]}.webp' if picks else HERO_OVERRIDE.get(fid)
         if ov:
             pick = next((im for im in [im for m in f['models'] for im in m.get('imgs', [])] + f['gallery'] if im and im.get('src', '').endswith(ov)), None)
             hero = pick or hero
@@ -979,7 +982,7 @@ def media_list(f):
     out, seen = [], set()
 
     def add(m, label):
-        if m and m['src'] not in seen and m['url'] not in SHARED_IMGS:
+        if m and m['src'] not in seen and (m.get('picked') or m['url'] not in SHARED_IMGS):
             seen.add(m['src'])
             out.append(dict(m, label=label))
     add(f['hero'], f['name'])
@@ -1015,7 +1018,9 @@ def _hero_sizes(m):
 
 def stage_html(f):
     prod, setting = media_list(f)
-    main = (prod or setting or [None])[0]
+    # open on the family's lead photo, so the page starts with the picture people clicked in the library
+    lead_setting = bool(setting) and bool(f['hero']) and setting[0]['src'] == f['hero']['src']
+    main = (setting if lead_setting else prod or setting or [None])[0]
     glb = None
     ip = os.path.join(ROOT, 'products', f['id'], '3d', 'index.json')
     if os.path.exists(ip):
@@ -1032,10 +1037,10 @@ def stage_html(f):
     thumbs_s = ''.join(thumb_btn(m, i, 'setting', alt) for i, m in enumerate(setting))
     tabs = []
     if prod:
-        tabs.append(f'<button type="button" role="tab" aria-selected="true" data-tab="product">Product views <span>{len(prod)}</span></button>')
+        tabs.append(f'<button type="button" role="tab" aria-selected="{"false" if lead_setting else "true"}" data-tab="product">Product views <span>{len(prod)}</span></button>')
     if setting:
-        tabs.append(f'<button type="button" role="tab" aria-selected="{"false" if prod else "true"}" data-tab="setting">In use <span>{len(setting)}</span></button>')
-    first_group = 'product' if prod else 'setting'
+        tabs.append(f'<button type="button" role="tab" aria-selected="{"true" if lead_setting or not prod else "false"}" data-tab="setting">In use <span>{len(setting)}</span></button>')
+    first_group = 'setting' if lead_setting or not prod else 'product'
     three = ''
     if glb:
         three = f'<button type="button" class="stage-3d" data-3d data-name="{esc(alt)}"><span aria-hidden="true">⟲</span> View in 3D</button>'
@@ -1242,12 +1247,18 @@ def family_page(f, fams):
                     out.append(f'<a class="textlink" href="{esc(d["url"])}" rel="noopener" target="_blank">{esc(nm)}<span class="vh"> ({file_fmt(d["url"])}, opens {esc(host(d["url"]))})</span></a>')
             return out
         _w = WHY[f['id']]
-        _raw = [x for x in _fl if not re.match(r'(?i)designed by', x)]
+        # OM's bullets are the maker's own wording; the other lines' were scraped from page furniture, so they stay out
+        _raw = [x for x in _fl if not re.match(r'(?i)designed by', x)] if om else []
+        _srcs = list(dict.fromkeys(w['src'] for w in _w))
         _ph = _ph or next((m for m in media_list(f)[1] if m.get('w', 0) >= 800), None)
         _phim = (f'<figure class="hl-photo">{img_tag(_ph, f"{f["maker"]} {f["name"]} in use", "hl-img", "(max-width:700px) 92vw, 34rem")}</figure>' if _ph else '')
+        _files = ' '.join(dict.fromkeys(x for w in _w for x in _why_links(w.get('links', []))))
+        _src = (f'<p class="why-src">Source: {esc(_srcs[0])}, checked {SOURCED_LABEL}</p>' if len(_srcs) == 1 and not _raw else
+                '<details class="fit-feats"><summary>Manufacturer notes &amp; sources</summary><ul class="feats">' + ''.join(f'<li>{esc(x)}</li>' for x in _raw) + '</ul>'
+                + '<p class="why-src">Sources: ' + '; '.join(esc(x) for x in _srcs) + '</p></details>')
         fit_html = (f'<section class="block fit{" has-photo" if _ph else ""}" id="fit" aria-labelledby="fit-title">{_phim}<div class="hl-text"><h2 id="fit-title">Why specify it</h2><ol class="feats hl why">'
-                    + ''.join(f'<li><h3>{esc(w["h"])}</h3><p>{esc(w["p"])}</p>{f'<p class="why-files"><span>Files</span> ' + ' '.join(_why_links(w.get("links", []))) + '</p>' if _why_links(w.get("links", [])) else ""}<p class="why-src">Source: {esc(w["src"])}</p></li>' for w in _w) + '</ol>'
-                    + (f'<details class="fit-feats"><summary>Manufacturer wording <span class="count">({len(_raw)})</span></summary><ul class="feats">' + ''.join(f'<li>{esc(x)}</li>' for x in _raw) + '</ul></details>' if _raw else '') + '</div></section>')
+                    + ''.join(f'<li><h3>{esc(w["h"])}</h3><p>{esc(w["p"])}</p></li>' for w in _w) + '</ol>'
+                    + (f'<p class="why-files"><span>Supporting files</span> {_files}</p>' if _files else '') + _src + '</div></section>')
     spaces = ''.join(f'<li><a href="{SPACE_LINKS[s]}">{esc(SPACE_NAMES[s])}</a></li>' for s in f['spaces'])
     truly_cta = ''
     if f['id'] == 'truly':
@@ -1349,7 +1360,7 @@ DIM_LABEL = {'com': 'Customer’s own material (COM)', 'travel range (ht.)': 'Se
 
 
 # library cover photos that identify the product better than the first scraped image
-HERO_OVERRIDE = {'erfi-connect': 'erfi-elneos-connect/page-0.webp', 'erfi-six': 'erfi-elneos-six/page-2.webp', 'glass-boards': 'glass-boards/page-0.webp', 'ab-respond': 'ab-respond/page-1.webp', 'ab-juce': 'ab-juce/page-1.webp'}
+HERO_OVERRIDE = {'lc-lighting': 'lightcorp-lighting/voyage-single-arm-desk-light-0.webp', 'erfi-connect': 'erfi-elneos-connect/page-0.webp', 'erfi-six': 'erfi-elneos-six/page-2.webp', 'glass-boards': 'glass-boards/page-0.webp', 'ab-respond': 'ab-respond/page-1.webp', 'ab-juce': 'ab-juce/page-1.webp'}
 
 
 def tidy_dim(v):

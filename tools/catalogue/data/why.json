@@ -1,5 +1,5 @@
 {
- "_note": "Structured 'Why specify it' reasons per family. Only facts stated by the manufacturer (source given per item); links pick the family's own files by type.",
+ "_note": "Structured 'Why specify it' reasons per family. Only facts stated by the manufacturer or on Cal's own page (source given per item). Links pick the family's own files by type.",
  "om5-evolved": [
   {
    "h": "Shared workstations",
@@ -153,6 +153,1377 @@
    "h": "Clean wall mounting",
    "p": "A frameless board mounted on stainless steel standoffs, which come with it.",
    "src": "MergeWorks Dry Erase Boards page, Wall Mounted Glass Magnetic Whiteboard",
+   "links": []
+  }
+ ],
+ "echodeco-wall-panels": [
+  {
+   "h": "Quiets a hard room",
+   "p": "EchoScape panels are rated NRC 0.85 at 3/8 inch and 0.9 at 3/4 inch.",
+   "src": "MergeWorks EchoDeco Wall Panels page",
+   "links": [
+    "Acoustic test"
+   ]
+  },
+  {
+   "h": "Over 30 designs",
+   "p": "Panels come in one to three layers and hang on the wall or from the ceiling.",
+   "src": "MergeWorks EchoDeco Wall Panels page",
+   "links": []
+  },
+  {
+   "h": "Material you can specify",
+   "p": "EchoScape is VOC free, AZO dye free and 100% recyclable, and is made in the USA.",
+   "src": "MergeWorks EchoDeco Wall Panels page",
+   "links": []
+  }
+ ],
+ "echolayer-wall-panels": [
+  {
+   "h": "Depth, not just color",
+   "p": "Five designs build a relief from five or six layers of EchoScape.",
+   "src": "MergeWorks EchoLayer Wall Panels page",
+   "links": [
+    "Acoustic test"
+   ]
+  },
+  {
+   "h": "Rated acoustic material",
+   "p": "The 3/8 inch EchoScape layers are rated NRC 0.85.",
+   "src": "MergeWorks EchoLayer Wall Panels page",
+   "links": []
+  },
+  {
+   "h": "39 colors",
+   "p": "Layers use the standard EchoScape color range.",
+   "src": "MergeWorks EchoLayer Wall Panels page",
+   "links": []
+  }
+ ],
+ "echodeco-beam-baffles": [
+  {
+   "h": "Uses the ceiling",
+   "p": "Baffles absorb sound overhead and leave the floor and walls free.",
+   "src": "MergeWorks EchoDeco Beam Baffles page",
+   "links": [
+    "Acoustic test"
+   ]
+  },
+  {
+   "h": "Hang singly or on rails",
+   "p": "Five baffle designs can be suspended one by one or grouped on a rail system.",
+   "src": "MergeWorks EchoDeco Beam Baffles page",
+   "links": []
+  },
+  {
+   "h": "Felt or woodgrain look",
+   "p": "Choose from the EchoScape colors or five woodgrains.",
+   "src": "MergeWorks EchoDeco Beam Baffles page",
+   "links": []
+  }
+ ],
+ "echodeco-mosaic-tiles": [
+  {
+   "h": "Goes up without construction",
+   "p": "Tiles mount with a removable adhesive.",
+   "src": "MergeWorks EchoDeco Mosaic Tiles page",
+   "links": [
+    "Acoustic test"
+   ]
+  },
+  {
+   "h": "Build your own pattern",
+   "p": "Four tile designs mix across the EchoScape color range.",
+   "src": "MergeWorks EchoDeco Mosaic Tiles page",
+   "links": []
+  },
+  {
+   "h": "Rated acoustic material",
+   "p": "EchoScape is VOC free and 100% recyclable, with published NRC ratings.",
+   "src": "MergeWorks EchoDeco Mosaic Tiles page",
+   "links": []
+  }
+ ],
+ "enclave-desk-dividers": [
+  {
+   "h": "Fits the desks you have",
+   "p": "Three permanent and 17 removable mounts cover different desk edges and layouts.",
+   "src": "MergeWorks Enclave Desk Dividers page",
+   "links": []
+  },
+  {
+   "h": "Four panel materials",
+   "p": "Pick the panel by look and by how much light it should let through.",
+   "src": "MergeWorks Enclave Desk Dividers page",
+   "links": []
+  },
+  {
+   "h": "46 fabrics",
+   "p": "Fabric panels can match the seating and systems around them.",
+   "src": "MergeWorks Enclave Desk Dividers page",
+   "links": []
+  }
+ ],
+ "echowrap-desk-dividers": [
+  {
+   "h": "Two or three sides",
+   "p": "The L-Panel surrounds two sides of the desk and the U-Panel surrounds three.",
+   "src": "MergeWorks EchoWrap Midtown page",
+   "links": []
+  },
+  {
+   "h": "Above and below the desk",
+   "p": "The panel runs past the worksurface, so it screens sound and also acts as a modesty panel.",
+   "src": "MergeWorks EchoWrap Midtown page",
+   "links": []
+  },
+  {
+   "h": "Permanent or removable",
+   "p": "Both mounting options are offered, in eight colors.",
+   "src": "MergeWorks EchoWrap Midtown page",
+   "links": []
+  }
+ ],
+ "switchit-desk-dividers": [
+  {
+   "h": "Private or open in one move",
+   "p": "Set the tall side above the desk for focus, or flip the panel to open the desk up.",
+   "src": "MergeWorks SwitchIT Desk Dividers page",
+   "links": []
+  },
+  {
+   "h": "Magnetic mounts",
+   "p": "One half stays under the worksurface and the other is on the divider, so it lifts off and snaps back.",
+   "src": "MergeWorks SwitchIT Desk Dividers page",
+   "links": []
+  },
+  {
+   "h": "Room for cables",
+   "p": "Mount it flush, or leave a gap of up to 1 inch for wires.",
+   "src": "MergeWorks SwitchIT Desk Dividers page",
+   "links": []
+  }
+ ],
+ "cubicle-extenders": [
+  {
+   "h": "Keeps your cubicles",
+   "p": "Stackers add height to existing workstation panels, including glass, instead of replacing the system.",
+   "src": "MergeWorks Stackers page",
+   "links": []
+  },
+  {
+   "h": "Four mount styles",
+   "p": "Standard, flush, glass and invisible mounts suit different panel tops.",
+   "src": "MergeWorks Stackers page",
+   "links": []
+  },
+  {
+   "h": "Sized to the panel",
+   "p": "Widths run from 24 to 72 inches.",
+   "src": "MergeWorks Stackers page",
+   "links": []
+  }
+ ],
+ "villa-wall": [
+  {
+   "h": "A room without a build-out",
+   "p": "Hinged panels form two, three or four-way layouts with no permanent construction.",
+   "src": "MergeWorks Villa Wall page",
+   "links": []
+  },
+  {
+   "h": "Arrives assembled",
+   "p": "Each panel ships fully assembled in a light aluminum frame.",
+   "src": "MergeWorks Villa Wall page",
+   "links": []
+  },
+  {
+   "h": "Four panel materials",
+   "p": "Pick from four materials and two frame colors. Made in the USA.",
+   "src": "MergeWorks Villa Wall page",
+   "links": []
+  }
+ ],
+ "fold-n-roll-villa-wall": [
+  {
+   "h": "Rolls into place",
+   "p": "Three hinged panels stand on locking casters.",
+   "src": "MergeWorks Fold-N-Roll Villa Wall page",
+   "links": []
+  },
+  {
+   "h": "Several layouts",
+   "p": "Hinges turn up to 180 degrees, so the wall can stand straight, angled or folded.",
+   "src": "MergeWorks Fold-N-Roll Villa Wall page",
+   "links": []
+  },
+  {
+   "h": "Three widths",
+   "p": "Choose 72, 96 or 120 inches wide.",
+   "src": "MergeWorks Fold-N-Roll Villa Wall page",
+   "links": []
+  }
+ ],
+ "urban-wall": [
+  {
+   "h": "Mix panel materials",
+   "p": "Combine whiteboard, tackable fabric, laminate, EchoScape and acrylic in one wall.",
+   "src": "MergeWorks Urban Wall page",
+   "links": []
+  },
+  {
+   "h": "Fixed or mobile",
+   "p": "Add hinges, a wall mount, fixed feet or casters.",
+   "src": "MergeWorks Urban Wall page",
+   "links": []
+  },
+  {
+   "h": "Meeting space without construction",
+   "p": "Panels connect in two, three or four-way layouts and ship assembled.",
+   "src": "MergeWorks Urban Wall page",
+   "links": []
+  }
+ ],
+ "notch-wall": [
+  {
+   "h": "Divides a shared table",
+   "p": "It splits long worksurfaces 28 to 31 inches high into separate places.",
+   "src": "MergeWorks Notch Wall page",
+   "links": []
+  },
+  {
+   "h": "Two depths",
+   "p": "Made for 24 and 30 inch deep tables.",
+   "src": "MergeWorks Notch Wall page",
+   "links": []
+  },
+  {
+   "h": "Arrives assembled",
+   "p": "No assembly is needed on site.",
+   "src": "MergeWorks Notch Wall page",
+   "links": []
+  }
+ ],
+ "trubrite-whiteboards": [
+  {
+   "h": "Wipes clean",
+   "p": "The writing surface is non-ghosting.",
+   "src": "MergeWorks Dry Erase Boards page",
+   "links": []
+  },
+  {
+   "h": "Rolls and nests",
+   "p": "Mobile boards nest together when the room needs to clear.",
+   "src": "MergeWorks Dry Erase Boards page",
+   "links": []
+  },
+  {
+   "h": "Two families",
+   "p": "Charter and Annex cover different room sizes and uses.",
+   "src": "MergeWorks Dry Erase Boards page",
+   "links": []
+  }
+ ],
+ "fabric-tackboards": [
+  {
+   "h": "32 standard fabrics",
+   "p": "Or send your own fabric.",
+   "src": "MergeWorks Fabric Tackboards page",
+   "links": []
+  },
+  {
+   "h": "Radius or square corners",
+   "p": "Match the detail of the desks and panels nearby.",
+   "src": "MergeWorks Fabric Tackboards page",
+   "links": []
+  }
+ ],
+ "mergeworks-custom": [
+  {
+   "h": "3 to 4 week lead time",
+   "p": "MergeWorks engineers and builds custom work in San Antonio, Texas.",
+   "src": "MergeWorks Custom Solutions page",
+   "links": []
+  },
+  {
+   "h": "Your brand in the acoustics",
+   "p": "EchoScape panels can carry a logo, a pattern or original art.",
+   "src": "MergeWorks Custom Solutions page",
+   "links": []
+  },
+  {
+   "h": "Works with what you own",
+   "p": "Custom pieces are designed to join existing or new furniture.",
+   "src": "MergeWorks Custom Solutions page",
+   "links": []
+  }
+ ],
+ "erfi-connect": [
+  {
+   "h": "Cables stay inside",
+   "p": "Profiles carry power and data from the floor up through the leg and frame.",
+   "src": "erfi elneos connect page",
+   "links": [
+    "Brochure"
+   ]
+  },
+  {
+   "h": "Adjusts to the person",
+   "p": "A hydraulic lift sets the table height, and a bridge can span between tables.",
+   "src": "erfi elneos connect page",
+   "links": []
+  },
+  {
+   "h": "Status at a glance",
+   "p": "The cockpit light bar has a built-in indicator light, and an RGB LED work light swivels over the bench.",
+   "src": "erfi elneos connect page",
+   "links": []
+  }
+ ],
+ "erfi-six": [
+  {
+   "h": "Hands stay on the work",
+   "p": "Devices respond to voice, 3D gestures and an 8 inch multi-touch display.",
+   "src": "erfi elneos six page",
+   "links": [
+    "Brochure"
+   ]
+  },
+  {
+   "h": "Four views at once",
+   "p": "The screen splits in four for different device displays.",
+   "src": "erfi elneos six page",
+   "links": []
+  },
+  {
+   "h": "Shows when power is live",
+   "p": "Illuminated ring sockets signal when voltage is present.",
+   "src": "erfi elneos six page",
+   "links": []
+  }
+ ],
+ "erfi-test": [
+  {
+   "h": "Safety and function in one system",
+   "p": "Covers high voltage, insulation, protective earth and leakage tests plus electrical function tests.",
+   "src": "erfi Test and analysis systems page",
+   "links": [
+    "Brochure"
+   ]
+  },
+  {
+   "h": "Automated runs",
+   "p": "CANclass testers wire the device and run the programmed test plan automatically.",
+   "src": "erfi Test and analysis systems page",
+   "links": []
+  },
+  {
+   "h": "Joins the production line",
+   "p": "Systems integrate into lines and into SAP.",
+   "src": "erfi Test and analysis systems page",
+   "links": []
+  }
+ ],
+ "erfi-abz": [
+  {
+   "h": "Built for training rooms",
+   "p": "erfi developed the series for vocational schools, universities and technical training centers.",
+   "src": "erfi ABZ system page",
+   "links": [
+    "Brochure"
+   ]
+  },
+  {
+   "h": "Height adjusts without steps",
+   "p": "Energy cockpits move freely along the rear aluminum profile.",
+   "src": "erfi ABZ system page",
+   "links": []
+  },
+  {
+   "h": "Takes standard devices",
+   "p": "19 inch racks come in 3U and 6U heights, with matching A4 units for binders.",
+   "src": "erfi ABZ system page",
+   "links": []
+  }
+ ],
+ "erfi-didactic": [
+  {
+   "h": "More than 55 years in training",
+   "p": "erfi supplies teaching equipment for the electrical trades.",
+   "src": "erfi Didactic program page",
+   "links": [
+    "Brochure"
+   ]
+  },
+  {
+   "h": "Covers automation",
+   "p": "The Intelligent Automation Unit teaches wiring, sensors, actuators and networking.",
+   "src": "erfi Didactic program page",
+   "links": []
+  },
+  {
+   "h": "Planned with you",
+   "p": "erfi handles planning, production, installation and training.",
+   "src": "erfi Didactic program page",
+   "links": []
+  }
+ ],
+ "erfi-orgatower": [
+  {
+   "h": "Secure at the desk",
+   "p": "Cabinet fronts and drawers lock, and drawers can open with a touch.",
+   "src": "erfi elneos Orgatower page",
+   "links": [
+    "Brochure"
+   ]
+  },
+  {
+   "h": "More than storage",
+   "p": "Magnetic fronts work as pinboards and acoustic fronts absorb sound.",
+   "src": "erfi elneos Orgatower page",
+   "links": []
+  },
+  {
+   "h": "Arranged your way",
+   "p": "The interior is freely configurable and power can run through the internal profile.",
+   "src": "erfi elneos Orgatower page",
+   "links": []
+  }
+ ],
+ "ab-c-power": [
+  {
+   "h": "Swaps in seconds",
+   "p": "The pack docks into the worksurface and lifts out for a charged one, with no tools.",
+   "src": "August Berres C-Power page",
+   "links": [
+    "Brochure"
+   ]
+  },
+  {
+   "h": "Sized for a workday",
+   "p": "It holds 240 Wh and delivers about 200 Wh of usable energy.",
+   "src": "August Berres C-Power page",
+   "links": []
+  },
+  {
+   "h": "No floor cores",
+   "p": "Desks away from walls and columns get power without cutting the slab.",
+   "src": "August Berres C-Power page",
+   "links": []
+  }
+ ],
+ "ab-respond": [
+  {
+   "h": "Power without a permit",
+   "p": "Battery desks go in without electrical contractors, permits or inspections.",
+   "src": "August Berres Respond! page",
+   "links": [
+    "Brochure"
+   ]
+  },
+  {
+   "h": "Move the layout any time",
+   "p": "No cords tie a desk to an outlet or a floor box.",
+   "src": "August Berres Respond! page",
+   "links": []
+  },
+  {
+   "h": "Good for older buildings",
+   "p": "August Berres recommends it for retrofits as well as new space.",
+   "src": "August Berres Respond! page",
+   "links": []
+  }
+ ],
+ "ab-campfire": [
+  {
+   "h": "One battery, up to four people",
+   "p": "Three and four person tables run on a single C-Power pack.",
+   "src": "August Berres CampFire page",
+   "links": [
+    "Brochure"
+   ]
+  },
+  {
+   "h": "Cables included",
+   "p": "The four-person table has four magnetic, self-coiling USB-C cables. The three-person table has two.",
+   "src": "August Berres CampFire page",
+   "links": []
+  },
+  {
+   "h": "Folds and rolls",
+   "p": "The folding base has large casters and fits through doorways.",
+   "src": "August Berres CampFire page",
+   "links": []
+  }
+ ],
+ "ab-juce": [
+  {
+   "h": "Charge where it suits",
+   "p": "A three-position tabletop charger serves meeting rooms and private offices.",
+   "src": "August Berres Juce page",
+   "links": [
+    "Brochure"
+   ]
+  },
+  {
+   "h": "Fixed charging too",
+   "p": "A compact wall charger plugs into a standard outlet, and a 24-place wall system serves larger floors.",
+   "src": "August Berres Juce page",
+   "links": []
+  },
+  {
+   "h": "Ready for DC buildings",
+   "p": "The 24-place system can run on fault-managed power.",
+   "src": "August Berres Juce page",
+   "links": []
+  }
+ ],
+ "ps-wayfinding": [
+  {
+   "h": "Four sign types, one system",
+   "p": "Identification, directional, regulatory and informational signs are planned together.",
+   "src": "People Signs Wayfinding page",
+   "links": []
+  },
+  {
+   "h": "California restroom signs",
+   "p": "People Signs makes the Title 24 dual signs: one on the door and one on the wall.",
+   "src": "People Signs Wayfinding page",
+   "links": []
+  }
+ ],
+ "ps-branding": [
+  {
+   "h": "Plaques at several budgets",
+   "p": "Cast metal, etched metal, carved high-density urethane or printed acrylic.",
+   "src": "People Signs Branding page",
+   "links": []
+  },
+  {
+   "h": "Five metals",
+   "p": "Bronze, brass, copper, stainless steel and aluminum.",
+   "src": "People Signs Branding page",
+   "links": []
+  },
+  {
+   "h": "Logos for the lobby",
+   "p": "Dimensional logos come with a choice of materials, finishes and mounting.",
+   "src": "People Signs Branding page",
+   "links": []
+  }
+ ],
+ "ps-experiential": [
+  {
+   "h": "Letters cut to your logo",
+   "p": "Each piece is cut from metal, acrylic or metal laminate and mounted on the wall.",
+   "src": "People Signs Experiential Design page",
+   "links": []
+  },
+  {
+   "h": "LED back-lighting",
+   "p": "Offered on individual letters, reverse-cut panels and edge-lit glass.",
+   "src": "People Signs Experiential Design page",
+   "links": []
+  },
+  {
+   "h": "Whole-wall graphics",
+   "p": "Printed wraps, custom wallpaper and cut vinyl cover a wall floor to ceiling.",
+   "src": "People Signs Experiential Design page",
+   "links": []
+  }
+ ],
+ "ps-recognition": [
+  {
+   "h": "Easy to update",
+   "p": "A snap frame system holds each entry.",
+   "src": "People Signs Recognition page",
+   "links": []
+  },
+  {
+   "h": "Two photo sizes",
+   "p": "Acrylic plates hold 8 by 10 or 12 by 16 inch photos.",
+   "src": "People Signs Recognition page",
+   "links": []
+  },
+  {
+   "h": "Finish to match",
+   "p": "Mounting pucks come in finishes including satin aluminum.",
+   "src": "People Signs Recognition page",
+   "links": []
+  }
+ ],
+ "stw-conference": [
+  {
+   "h": "Shaped to the room",
+   "p": "Boat, rectangular and custom tops, in large and modular lengths.",
+   "src": "Cal Ergonomics StudioWise page",
+   "links": [
+    "Brochure",
+    "Spec sheet"
+   ]
+  },
+  {
+   "h": "Wires out of sight",
+   "p": "Wire management is concealed.",
+   "src": "Cal Ergonomics StudioWise page",
+   "links": []
+  },
+  {
+   "h": "43 finishes to sample",
+   "p": "The library covers quartz, butcher block, metal and exterior finishes.",
+   "src": "Cal Ergonomics StudioWise page",
+   "links": []
+  }
+ ],
+ "stw-tables": [
+  {
+   "h": "Three heights",
+   "p": "Dining, counter and bar.",
+   "src": "Cal Ergonomics StudioWise page",
+   "links": [
+    "Brochure",
+    "Spec sheet"
+   ]
+  },
+  {
+   "h": "Bases for heavy use",
+   "p": "Column and trestle bases.",
+   "src": "Cal Ergonomics StudioWise page",
+   "links": []
+  },
+  {
+   "h": "Tops that stay presentable",
+   "p": "Surfaces resist scratches and stains.",
+   "src": "Cal Ergonomics StudioWise page",
+   "links": []
+  }
+ ],
+ "stw-team": [
+  {
+   "h": "Power at the table",
+   "p": "Power and data troughs are built in.",
+   "src": "Cal Ergonomics StudioWise page",
+   "links": [
+    "Brochure",
+    "Spec sheet"
+   ]
+  },
+  {
+   "h": "Sit or stand",
+   "p": "Seated and standing heights.",
+   "src": "Cal Ergonomics StudioWise page",
+   "links": []
+  },
+  {
+   "h": "Rearranges easily",
+   "p": "Modular layouts, with mobile versions on casters.",
+   "src": "Cal Ergonomics StudioWise page",
+   "links": []
+  }
+ ],
+ "stw-exterior": [
+  {
+   "h": "Real wood outdoors",
+   "p": "Slat tops use dense, naturally oily hardwood with a hand-rubbed oil finish.",
+   "src": "StudioWise exterior surface page",
+   "links": [
+    "Brochure"
+   ]
+  },
+  {
+   "h": "Color outdoors",
+   "p": "Powder coated slats add bold color, indoors or out.",
+   "src": "StudioWise exterior surface page",
+   "links": []
+  },
+  {
+   "h": "Made for weather",
+   "p": "Coatings are UV-stable and rust-inhibited, and tops can take an umbrella hole.",
+   "src": "StudioWise exterior surface page",
+   "links": []
+  }
+ ],
+ "stw-surfaces": [
+  {
+   "h": "Samples are free",
+   "p": "StudioWise ships finish samples free of charge, usually within a few days.",
+   "src": "StudioWise finish samples page",
+   "links": []
+  },
+  {
+   "h": "Many materials",
+   "p": "Quartz, butcher block, metal and exterior finishes, 43 in all.",
+   "src": "StudioWise finish samples page",
+   "links": []
+  }
+ ],
+ "stw-desks": [
+  {
+   "h": "Solid materials",
+   "p": "Desks come in solid timber or custom stone.",
+   "src": "Cal Ergonomics StudioWise page",
+   "links": []
+  },
+  {
+   "h": "Wires routed inside",
+   "p": "Integrated wire routing keeps the top clear.",
+   "src": "Cal Ergonomics StudioWise page",
+   "links": []
+  },
+  {
+   "h": "Sized to the office",
+   "p": "Desks are tailored to the room, with modesty panels.",
+   "src": "Cal Ergonomics StudioWise page",
+   "links": []
+  }
+ ],
+ "sun-signature": [
+  {
+   "h": "Installs without tools",
+   "p": "Panels slide and lock together by hand, and come apart the same way.",
+   "src": "Cal Ergonomics Sunline page",
+   "links": []
+  },
+  {
+   "h": "Four wall heights",
+   "p": "41, 53, 65 and 82.5 inches.",
+   "src": "Cal Ergonomics Sunline page",
+   "links": []
+  },
+  {
+   "h": "Covered for life",
+   "p": "Sunline covers its panel systems for life, parts and labor.",
+   "src": "Cal Ergonomics Sunline page",
+   "links": []
+  }
+ ],
+ "sunline-select": [
+  {
+   "h": "Built for tighter budgets",
+   "p": "The same tool-free system as Signature, with fewer heights.",
+   "src": "Cal Ergonomics Sunline page",
+   "links": []
+  },
+  {
+   "h": "Height can change later",
+   "p": "Sunline Stack converts a 65 inch wall to 53 inches.",
+   "src": "Cal Ergonomics Sunline page",
+   "links": []
+  },
+  {
+   "h": "Covered for life",
+   "p": "Sunline covers its panel systems for life, parts and labor.",
+   "src": "Cal Ergonomics Sunline page",
+   "links": []
+  }
+ ],
+ "sun-glass": [
+  {
+   "h": "No construction permit",
+   "p": "The walls install as furniture.",
+   "src": "Cal Ergonomics Sunline page",
+   "links": []
+  },
+  {
+   "h": "Daylight stays",
+   "p": "Glass carries natural light across the floor.",
+   "src": "Cal Ergonomics Sunline page",
+   "links": []
+  },
+  {
+   "h": "Two looks",
+   "p": "Frameless and framed versions sit at different price points and pair with Signature and Select.",
+   "src": "Cal Ergonomics Sunline page",
+   "links": []
+  }
+ ],
+ "sun-booth": [
+  {
+   "h": "A quiet room anywhere",
+   "p": "Booths separate sound without building a room.",
+   "src": "Cal Ergonomics Sunline page",
+   "links": []
+  },
+  {
+   "h": "Ready to use",
+   "p": "Power outlets and adjustable lighting are built in.",
+   "src": "Cal Ergonomics Sunline page",
+   "links": []
+  },
+  {
+   "h": "Lactation station",
+   "p": "A dedicated version adds a fridge, white noise and ambient light.",
+   "src": "Cal Ergonomics Sunline page",
+   "links": []
+  }
+ ],
+ "sun-seating": [
+  {
+   "h": "One order for the floor",
+   "p": "Chairs can be specified with the panel system.",
+   "src": "Cal Ergonomics Sunline page",
+   "links": []
+  },
+  {
+   "h": "Covers each room",
+   "p": "Task, guest, conference, nesting and stacking chairs.",
+   "src": "Cal Ergonomics Sunline page",
+   "links": []
+  },
+  {
+   "h": "Two task chairs to compare",
+   "p": "Elevate is the flagship. Ergo Plus has a mesh back and neck support.",
+   "src": "Cal Ergonomics Sunline page",
+   "links": []
+  }
+ ],
+ "sunline-accessories": [
+  {
+   "h": "Stand at any workstation",
+   "p": "The sit-stand base converts a fixed station.",
+   "src": "Cal Ergonomics Sunline page",
+   "links": []
+  },
+  {
+   "h": "Close the opening",
+   "p": "Frosted and swinging doors fit high walls.",
+   "src": "Cal Ergonomics Sunline page",
+   "links": []
+  },
+  {
+   "h": "Storage that matches",
+   "p": "Box and lateral files, storage towers, wardrobes and shelves.",
+   "src": "Cal Ergonomics Sunline page",
+   "links": []
+  }
+ ],
+ "sw-training": [
+  {
+   "h": "Resets quickly",
+   "p": "Flip-top models nest together. Dax stores with 4 inches between tables.",
+   "src": "SurfaceWorks training table pages",
+   "links": []
+  },
+  {
+   "h": "Shapes for group work",
+   "p": "Rectangle, half-squircle and chevron tops run up to 84 inches wide on Miles.",
+   "src": "SurfaceWorks training table pages",
+   "links": []
+  },
+  {
+   "h": "Goes from 25 to 51 inches",
+   "p": "Stretch-Out adjusts electrically, remembers four heights and lifts 360 lb.",
+   "src": "SurfaceWorks training table pages",
+   "links": []
+  }
+ ],
+ "sw-height-adjustable": [
+  {
+   "h": "Electric or manual",
+   "p": "Stretch-Out lifts electrically. Wing-It moves by pneumatic lever from 27 to 41 inches.",
+   "src": "SurfaceWorks height-adjustable table pages",
+   "links": []
+  },
+  {
+   "h": "Classroom range",
+   "p": "Sampson tables adjust from 16 to 32 inches.",
+   "src": "SurfaceWorks height-adjustable table pages",
+   "links": []
+  },
+  {
+   "h": "Teaching on the move",
+   "p": "The Teacher’s Pet lectern rolls and adjusts from 27 to 44 inches.",
+   "src": "SurfaceWorks height-adjustable table pages",
+   "links": []
+  }
+ ],
+ "sw-conference": [
+  {
+   "h": "Small rooms to boardrooms",
+   "p": "Miles and Journey reach 240 inches, and round tops go to 60 inches.",
+   "src": "SurfaceWorks conference table pages",
+   "links": []
+  },
+  {
+   "h": "Power without visible cords",
+   "p": "Panel bases route power, data and AV inside.",
+   "src": "SurfaceWorks conference table pages",
+   "links": []
+  },
+  {
+   "h": "Seated or standing",
+   "p": "Journey comes at 29 and 42 inches.",
+   "src": "SurfaceWorks conference table pages",
+   "links": []
+  }
+ ],
+ "sw-media": [
+  {
+   "h": "Screen, power and storage together",
+   "p": "Miles builds display mounting, power and storage into one table.",
+   "src": "SurfaceWorks media table pages",
+   "links": []
+  },
+  {
+   "h": "Seated or standing",
+   "p": "Tables come at 29 and 42 inches.",
+   "src": "SurfaceWorks media table pages",
+   "links": []
+  },
+  {
+   "h": "Fits the room",
+   "p": "Rapport offers five top shapes from 60 to 96 inches wide, with an optional power and data trough.",
+   "src": "SurfaceWorks media table pages",
+   "links": []
+  }
+ ],
+ "sw-cafe": [
+  {
+   "h": "Seated, standing or adjustable",
+   "p": "Newton comes at 29 or 42 inches, or adjusts from 27 to 44.",
+   "src": "SurfaceWorks café table pages",
+   "links": []
+  },
+  {
+   "h": "Power through the base",
+   "p": "Optional outlets on Newton route through the column.",
+   "src": "SurfaceWorks café table pages",
+   "links": []
+  },
+  {
+   "h": "Room for a plant",
+   "p": "Plantable tables take an optional drop-in planter.",
+   "src": "SurfaceWorks café table pages",
+   "links": []
+  }
+ ],
+ "sw-storage": [
+  {
+   "h": "Lockers with soft-close doors",
+   "p": "Newton Lockers hold ten compartments, with pulls or combination locks.",
+   "src": "SurfaceWorks storage and casegoods pages",
+   "links": []
+  },
+  {
+   "h": "Credenzas to 96 inches",
+   "p": "Miles casegoods add shelves, drawers and technology storage.",
+   "src": "SurfaceWorks storage and casegoods pages",
+   "links": []
+  },
+  {
+   "h": "A cart for the screen",
+   "p": "The Dewey Tech Cart powers displays up to 42 inches.",
+   "src": "SurfaceWorks storage and casegoods pages",
+   "links": []
+  }
+ ],
+ "si-equals": [
+  {
+   "h": "One tool to assemble",
+   "p": "The frame-based design goes together quickly at any size.",
+   "src": "Simii Equals page",
+   "links": [
+    "Spec sheet"
+   ]
+  },
+  {
+   "h": "Add what you need",
+   "p": "Power, bag hooks, cargo nets and wire managers attach to the frame.",
+   "src": "Simii Equals page",
+   "links": []
+  },
+  {
+   "h": "One family",
+   "p": "Coffee, round, square and rectangular tables share the look.",
+   "src": "Simii Equals page",
+   "links": []
+  }
+ ],
+ "si-benching": [
+  {
+   "h": "Two to ten people",
+   "p": "Linear benching comes in packs from two to ten desks.",
+   "src": "Simii Equals benching page",
+   "links": [
+    "Spec sheet"
+   ]
+  },
+  {
+   "h": "A cluster option",
+   "p": "Circlet turns each person toward a cockpit-style worksurface with clear sight lines.",
+   "src": "Simii Equals benching page",
+   "links": []
+  }
+ ],
+ "si-training": [
+  {
+   "h": "Flips with one lever",
+   "p": "Wake tables fold and nest from a single lever.",
+   "src": "Simii Park and Wake page",
+   "links": [
+    "Spec sheet"
+   ]
+  },
+  {
+   "h": "Easy to carry",
+   "p": "Park tables are light and have a built-in handle.",
+   "src": "Simii Park and Wake page",
+   "links": []
+  },
+  {
+   "h": "Sit or stand",
+   "p": "The adjustable Park has a 10 inch range.",
+   "src": "Simii Park and Wake page",
+   "links": []
+  }
+ ],
+ "si-meeting": [
+  {
+   "h": "A top that looks lighter",
+   "p": "Newhouse pairs a knife edge with FENIX laminate.",
+   "src": "Simii Newhouse page",
+   "links": [
+    "Spec sheet"
+   ]
+  },
+  {
+   "h": "Distinctive legs",
+   "p": "The patented elliptical leg is angled for stability.",
+   "src": "Simii Newhouse page",
+   "links": []
+  }
+ ],
+ "si-cafe": [
+  {
+   "h": "Teak or oak tops",
+   "p": "The wood is sustainably harvested and finished by hand.",
+   "src": "Simii Basalto page",
+   "links": [
+    "Spec sheet"
+   ]
+  },
+  {
+   "h": "Concrete that resists cracks",
+   "p": "The base is fiber-reinforced concrete, which keeps it light.",
+   "src": "Simii Basalto page",
+   "links": []
+  }
+ ],
+ "ff-modular": [
+  {
+   "h": "Changes with the room",
+   "p": "Korvela mixes curves and straight runs. Ace 2.0 seats people on both sides.",
+   "src": "Flexxform modular collection pages",
+   "links": [
+    "Price list"
+   ]
+  },
+  {
+   "h": "Frame built for public use",
+   "p": "Enduraframe is a certified hardwood frame with 3/4 inch plywood parts.",
+   "src": "Flexxform modular collection pages",
+   "links": []
+  },
+  {
+   "h": "Foam to California standard",
+   "p": "Foam meets TB117-2013, and seams are double stitched.",
+   "src": "Flexxform modular collection pages",
+   "links": []
+  }
+ ],
+ "ff-lounge": [
+  {
+   "h": "Frame built for public use",
+   "p": "Enduraframe is a certified hardwood frame with 3/4 inch plywood parts.",
+   "src": "Flexxform lounge collection pages",
+   "links": [
+    "Price list"
+   ]
+  },
+  {
+   "h": "Pieces lock together",
+   "p": "On Box, the steel legs act as the connectors.",
+   "src": "Flexxform lounge collection pages",
+   "links": []
+  },
+  {
+   "h": "Foam to California standard",
+   "p": "Foam meets TB117-2013, and seams are double stitched.",
+   "src": "Flexxform lounge collection pages",
+   "links": []
+  }
+ ],
+ "ff-benches": [
+  {
+   "h": "Frame built for public use",
+   "p": "Enduraframe is a certified hardwood frame with 3/4 inch plywood parts.",
+   "src": "Flexxform bench collection pages",
+   "links": [
+    "Price list"
+   ]
+  },
+  {
+   "h": "Two sizes",
+   "p": "The Ace bench comes in junior and full size.",
+   "src": "Flexxform bench collection pages",
+   "links": []
+  },
+  {
+   "h": "Foam to California standard",
+   "p": "Foam meets TB117-2013, and seams are double stitched.",
+   "src": "Flexxform bench collection pages",
+   "links": []
+  }
+ ],
+ "ff-ottomans": [
+  {
+   "h": "Links by magnet",
+   "p": "Lodestone’s four shapes join and separate by hand.",
+   "src": "Flexxform ottoman collection pages",
+   "links": [
+    "Price list"
+   ]
+  },
+  {
+   "h": "Frame built for public use",
+   "p": "Enduraframe is a certified hardwood frame with 3/4 inch plywood parts.",
+   "src": "Flexxform ottoman collection pages",
+   "links": []
+  },
+  {
+   "h": "Shapes with character",
+   "p": "Koa pieces are shaped like pebbles, for loose groupings.",
+   "src": "Flexxform ottoman collection pages",
+   "links": []
+  }
+ ],
+ "ff-tables": [
+  {
+   "h": "Matches the seating",
+   "p": "Inkster and Tay have upholstered bases.",
+   "src": "Flexxform table collection pages",
+   "links": [
+    "Price list"
+   ]
+  },
+  {
+   "h": "Tops for daily use",
+   "p": "Tay and Ace use laminate tops.",
+   "src": "Flexxform table collection pages",
+   "links": []
+  }
+ ],
+ "ff-customs": [
+  {
+   "h": "Start from a sketch",
+   "p": "Flexxform develops new pieces from a drawing, a photo or a floor plan.",
+   "src": "Flexxform Customs page",
+   "links": []
+  },
+  {
+   "h": "Or change a standard piece",
+   "p": "Existing collections can be modified to fit the space.",
+   "src": "Flexxform Customs page",
+   "links": []
+  },
+  {
+   "h": "Add your logo",
+   "p": "Custom embroidery and contrast stitching go on standard seating.",
+   "src": "Flexxform Customs page",
+   "links": []
+  }
+ ],
+ "ls-arms": [
+  {
+   "h": "Fits most screens",
+   "p": "Holds 14 to 32 inch monitors on a quick-release VESA mount.",
+   "src": "Lone Star Ergo monitor arms page",
+   "links": []
+  },
+  {
+   "h": "Wide reach",
+   "p": "Height runs from 9 to 44 inches and the arm rotates 360 degrees.",
+   "src": "Lone Star Ergo monitor arms page",
+   "links": []
+  },
+  {
+   "h": "Clamps to the desk",
+   "p": "The arm is aluminum, in silver or graphite.",
+   "src": "Lone Star Ergo monitor arms page",
+   "links": []
+  }
+ ],
+ "ls-cables": [
+  {
+   "h": "Four channels",
+   "p": "SpineW separates power from data cables beneath a height-adjustable table.",
+   "src": "Lone Star Ergo cable management page",
+   "links": []
+  },
+  {
+   "h": "Easy to reach",
+   "p": "Trough W opens at the front and rear and goes up with three screws.",
+   "src": "Lone Star Ergo cable management page",
+   "links": []
+  },
+  {
+   "h": "15-year warranty",
+   "p": "Stated for the Trough W wire trough.",
+   "src": "Lone Star Ergo cable management page",
+   "links": []
+  }
+ ],
+ "ls-power": [
+  {
+   "h": "Outlets and USB together",
+   "p": "DT Power has 120 V outlets with one USB-A and one USB-C port.",
+   "src": "Lone Star Ergo desktop power page",
+   "links": []
+  },
+  {
+   "h": "Three colors",
+   "p": "Black, silver and white.",
+   "src": "Lone Star Ergo desktop power page",
+   "links": []
+  }
+ ],
+ "ls-bases": [
+  {
+   "h": "Two lines",
+   "p": "Choose from the Alamo and Pronto series.",
+   "src": "Cal Ergonomics Lone Star Ergo page",
+   "links": []
+  },
+  {
+   "h": "Remembers your height",
+   "p": "Memory presets return the desk to a saved position.",
+   "src": "Cal Ergonomics Lone Star Ergo page",
+   "links": []
+  },
+  {
+   "h": "Stops on contact",
+   "p": "Collision detection is part of the listed features.",
+   "src": "Cal Ergonomics Lone Star Ergo page",
+   "links": []
+  }
+ ],
+ "lc-lighting": [
+  {
+   "h": "Dims at the desk",
+   "p": "Mack has a five-step dimming pad and Piper has three light levels.",
+   "src": "LightCorp product pages",
+   "links": []
+  },
+  {
+   "h": "Under-shelf light without tools",
+   "p": "Clique links up to four segments and holds with magnets.",
+   "src": "LightCorp product pages",
+   "links": []
+  },
+  {
+   "h": "Saves energy when you leave",
+   "p": "Piper can switch itself off after 50 minutes.",
+   "src": "LightCorp product pages",
+   "links": []
+  }
+ ],
+ "lc-power": [
+  {
+   "h": "One cord to the wall",
+   "p": "Angus runs up to eight AC outlets and two DC jacks from one cord.",
+   "src": "LightCorp product pages",
+   "links": []
+  },
+  {
+   "h": "Made for moving desks",
+   "p": "Angus is designed for height-adjustable and mobile furniture.",
+   "src": "LightCorp product pages",
+   "links": []
+  },
+  {
+   "h": "Mount it where it works",
+   "p": "Arc and Nik units clamp on, sit in the surface or mount below it.",
+   "src": "LightCorp product pages",
+   "links": []
+  }
+ ],
+ "lc-accessories": [
+  {
+   "h": "Adjusts as you go",
+   "p": "Abel’s hooks slide along the rail, and extra hooks come in pairs.",
+   "src": "LightCorp Most Modest pages",
+   "links": []
+  },
+  {
+   "h": "No tools",
+   "p": "The Bea planter ships flat and locks together by hand.",
+   "src": "LightCorp Most Modest pages",
+   "links": []
+  },
+  {
+   "h": "Pieces that pair",
+   "p": "The Carmen hook and Walter shelf make a small landing zone by the door.",
+   "src": "LightCorp Most Modest pages",
+   "links": []
+  }
+ ],
+ "shadowspec-unity": [
+  {
+   "h": "Up to four canopies",
+   "p": "One mast carries one to four canopies. Single and double versions go up to 13 feet.",
+   "src": "ShadowSpec Unity page",
+   "links": []
+  },
+  {
+   "h": "Made for the coast",
+   "p": "Built by hand in aluminum and 316 stainless steel.",
+   "src": "ShadowSpec Unity page",
+   "links": []
+  },
+  {
+   "h": "Backed for years",
+   "p": "6-year frame and 10-year fabric warranty.",
+   "src": "ShadowSpec Unity page",
+   "links": []
+  }
+ ],
+ "shadowspec-serenity": [
+  {
+   "h": "Turns with the sun",
+   "p": "The canopy rotates 360 degrees, and Shadowlock secures it.",
+   "src": "ShadowSpec Serenity page",
+   "links": []
+  },
+  {
+   "h": "Made for the coast",
+   "p": "Built by hand in New Zealand from marine-grade aluminum and 316 stainless steel.",
+   "src": "ShadowSpec Serenity page",
+   "links": []
+  },
+  {
+   "h": "Backed for years",
+   "p": "6-year frame and 10-year fabric warranty.",
+   "src": "ShadowSpec Serenity page",
+   "links": []
+  }
+ ],
+ "contour-rollermouse": [
+  {
+   "h": "Pointing stays centered",
+   "p": "The roller bar sits in front of the keyboard, so there is no reach to the side.",
+   "src": "Contour Design product pages",
+   "links": []
+  },
+  {
+   "h": "Fits your keyboard",
+   "p": "Pro3 is built for full-size keyboards.",
+   "src": "Contour Design product pages",
+   "links": []
+  },
+  {
+   "h": "Wired or wireless",
+   "p": "RollerMouse Red has a memory foam wrist rest and a recycled aluminum body.",
+   "src": "Contour Design product pages",
    "links": []
   }
  ]
