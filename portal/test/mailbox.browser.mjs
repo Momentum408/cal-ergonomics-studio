@@ -1,5 +1,5 @@
 // Connecting a mailbox in the browser, against a made-up Google and Microsoft: node portal/test/mailbox.browser.mjs
-// Needs Playwright and the running portal, with the CAL_MAIL_ lines from the README in portal/.env.local. Pictures go to portal/.tmp/shots/mailbox.
+// Needs Playwright and the running portal, with the CAL_MAIL_ lines from the README in portal/.env.local. Pictures, light and dark, go to portal/.tmp/shots/mailbox.
 import assert from 'node:assert/strict';
 import {mkdirSync} from 'node:fs';
 import {randomBytes, randomUUID} from 'node:crypto';
@@ -14,7 +14,7 @@ const shots = fileURLToPath(new URL('../.tmp/shots/mailbox/', import.meta.url));
 const run = randomBytes(3).toString('hex'), at = p => cfg.origin + p, problems = [], ok = m => console.log('✓ ' + m), M = '/portal/team/mail', ago = m => new Date(Date.now() - m * 60000).toISOString(), box = `rae.${run}@mailbox.example`;
 const fake = fakeMail(), browser = await chromium.launch(); await fake.listen(4815);
 const main = page => page.locator('main').innerText(), saved = (page, act) => Promise.all([page.waitForNavigation(), act()]);
-const fits = async (page, name) => { for (const width of [320, 390, 1280]) { await page.setViewportSize({width, height: 844}); assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name} at ${width}`); await page.screenshot({path: `${shots}${name}-${width}.png`, fullPage: true}); } };
+const fits = async (page, name) => { for (const width of [320, 390, 1280]) { await page.setViewportSize({width, height: 844}); assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name} at ${width}`); for (const look of ['light', 'dark']) { await page.evaluate(t => { document.documentElement.dataset.theme = t; }, look); await page.screenshot({path: `${shots}${name}-${width}-${look}.png`, fullPage: true}); } } };
 const until = async (page, path, want) => { for (let i = 0; i < 20; i++) { await page.goto(at(path)); if (want.test(await main(page))) return; await page.waitForTimeout(250); } assert.fail(`${want} did not appear on ${path}`); };
 async function enter(who, role) {
   const p = await enrolMfa(await createPerson({email: `${who}.${run}@mailbox.test`, password: randomBytes(12).toString('hex'), name: `${who} ${run}`})); sql(`insert into portal.staff_roles (user_id, role) values ('${p.id}', '${role}')`);
