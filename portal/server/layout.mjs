@@ -7,15 +7,18 @@ export const STAGE = {new: 'Unassigned', assigned: 'Assigned', proposal: 'Propos
 export const badge = (text, tone = '') => html`<span class="badge ${tone}">${text}</span>`;
 export const statusBadge = s => badge(STATUS[s], {submitted: 'wait', in_review: 'go', proposal_ready: 'ready', closed: ''}[s]);
 export const stageBadge = s => badge(STAGE[s], {new: 'wait', assigned: 'go', proposal: 'ready', won: 'won', lost: ''}[s]);
-// every workspace has the same first tab, Home, and names the tool that is open
-const TABS = {client: [['', 'Home'], ['/projects', 'Projects and requests'], ['/orders', 'Orders'], ['/service', 'Loans and service'], ['/people', 'People']],
-  design: [['', 'Home'], ['/projects', 'Projects'], ['/orders', 'Orders'], ['/boards', 'Spec boards'], ['/library', 'Library'], ['/compare', 'Compare'], ['/files', 'CAD and files'], ['/requests', 'Samples'], ['/service', 'Loans and service']],
-  dealer: [['', 'Home'], ['/projects', 'Projects'], ['/orders', 'Orders'], ['/quotes', 'Customer quotes'], ['/prices', 'Authorized prices'], ['/service', 'Loans and service']]};
-const tabNav = (label, base, list, here) => html`<nav class="tabs" aria-label="${label}"><ul>${list.map(([path, text]) => html`<li><a href="${base}${path}"${path === here ? html` aria-current="page"` : ''}>${text}</a></li>`)}</ul></nav>`;
+// Every workspace has the same first tool, Home, and names the one that is open. Tools are grouped by what they are for:
+// a boxed menu beside the page on a wide screen, a grid of buttons above it on a small one.
+const TABS = {client: [['', [['', 'Home'], ['/projects', 'Projects and requests'], ['/orders', 'Orders'], ['/service', 'Loans and service'], ['/people', 'People']]]],
+  design: [['Your work', [['', 'Home'], ['/projects', 'Projects'], ['/orders', 'Orders']]], ['Design tools', [['/boards', 'Spec boards'], ['/library', 'Library'], ['/compare', 'Compare'], ['/files', 'CAD and files']]], ['Ask Cal', [['/requests', 'Samples'], ['/service', 'Loans and service']]]],
+  dealer: [['Your work', [['', 'Home'], ['/projects', 'Projects'], ['/orders', 'Orders']]], ['Selling', [['/quotes', 'Customer quotes'], ['/prices', 'Authorized prices']]], ['Ask Cal', [['/service', 'Loans and service']]]]};
+const TEAM = [['Today', [['', 'Home'], ['/inbox', 'Inbox'], ['/email', 'Email log']]], ['Selling', [['/pipeline', 'Pipeline'], ['/checkins', 'Check-ins'], ['/leads', 'Leads']]], ['Support', [['/samples', 'Samples and files'], ['/dealers', 'Dealers'], ['/service', 'Loans and service']]]];
+const EXEC = [['', [['', 'Overview'], ['/week', 'This week'], ['/forecast', 'Forecast'], ['/email', 'Email log'], ['/commission', 'Commission']]]], ADMIN = [['', [['', 'People and access'], ['/commission', 'Commission'], ['/rules', 'Sales rules'], ['/audit', 'Audit history']]]];
+const tabNav = (label, base, groups, here) => html`<nav class="tabs" aria-label="${label}"><div class="tabs-box">${groups.map(([name, list]) => html`${name ? html`<p>${name}</p>` : ''}<ul>${list.map(([path, text]) => html`<li><a href="${base}${path}"${path === here ? html` aria-current="page"` : ''}>${text}</a></li>`)}</ul>`)}</div></nav>`;
 export const companyTabs = (company, here) => tabNav(company.name, `/portal/c/${company.id}`, TABS[company.kind], here);
-export const staffTabs = here => tabNav('CE Team', '/portal/team', [['', 'Home'], ['/inbox', 'Inbox'], ['/email', 'Email log'], ['/pipeline', 'Pipeline'], ['/checkins', 'Check-ins'], ['/leads', 'Leads'], ['/samples', 'Samples and files'], ['/dealers', 'Dealers'], ['/service', 'Loans and service']], here);
-export const execTabs = here => tabNav('Executive', '/portal/executive', [['', 'Overview'], ['/week', 'This week'], ['/forecast', 'Forecast'], ['/email', 'Email log'], ['/commission', 'Commission']], here);
-export const adminTabs = here => tabNav('Admin', '/portal/admin', [['', 'People and access'], ['/commission', 'Commission'], ['/rules', 'Sales rules'], ['/audit', 'Audit history']], here);
+export const staffTabs = here => tabNav('CE Team', '/portal/team', TEAM, here);
+export const execTabs = here => tabNav('Executive', '/portal/executive', EXEC, here);
+export const adminTabs = here => tabNav('Admin', '/portal/admin', ADMIN, here);
 // long single pages: straight to a part
 export const jump = list => html`<nav class="jump" aria-label="On this page"><ul>${list.map(([id, text]) => html`<li><a href="#${id}">${text}</a></li>`)}</ul></nav>`;
 export const lineTitle = (cat, l) => l.cfg?.title || cat.product(l.product_id).name;

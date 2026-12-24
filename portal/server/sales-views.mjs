@@ -17,7 +17,7 @@ const usd = n => n == null ? html`<span class="muted">Not set</span>` : money(n)
 const TONE = {new: 'wait', talking: 'go', specified: 'go', quoted: 'ready', approved: 'won', won: 'won'};
 export const stageTag = s => badge(STAGES[s] || ENDED[s], TONE[s]);
 export const stats = (list, four) => html`<ul class="stats ${four ? 'four' : ''}">${list.map(([n, label, href]) => html`<li>${href ? html`<a href="${href}"><b>${n}</b><span>${label}</span></a>` : html`<b>${n}</b><span>${label}</span>`}</li>`)}</ul>`;
-const starting = rules => rules.confirmed ? '' : html`<p class="notice">The chances for each stage and the reply time are starting values, not Cal’s own. An admin sets them under Sales rules.</p>`;
+const starting = rules => rules.confirmed ? '' : html`<p class="fine">The chances for each stage and the reply time are starting values, not Cal’s own. An admin sets them under Sales rules.</p>`;
 const history = log => log.length ? html`<ol class="thread">${log.map(l => html`<li class="${l.how === 'change' ? 'quiet' : ''}"><p class="muted"><b>${l.author_name}</b> · ${l.how === 'change' ? '' : HOW[l.how] + ' · '}${when(l.created_at)}</p><p class="pre">${l.body}</p></li>`)}</ol>` : html`<p class="muted">Nothing yet.</p>`;
 
 // ---------- inbox ----------
@@ -29,7 +29,7 @@ export const inboxPage = ({rows, me, rules}) => { const mine = rows.filter(r => 
 ${stats([[rows.length, 'Waiting for a reply'], [late, 'Late'], [rows.filter(r => r.state === 'today').length, 'Due today'], [free.length, 'Without a rep']], true)}
 <h2>Without a rep (${free.length})</h2>${free.length ? inboxTable(free, me, 'Without a rep') : html`<p class="calm">Everything has a rep.</p>`}
 <h2>Yours to answer (${mine.length})</h2>${mine.length ? inboxTable(mine, me, 'Yours to answer') : html`<p class="calm">You have answered everything you took.</p>`}
-<p><a href="/portal/team/requests">All website requests</a></p>`; };
+<p><a class="btn quiet small" href="/portal/team/requests">All website requests</a></p>`; };
 export const logPage = ({f = {}, error}) => html`${staffTabs('/inbox')}${back('/portal/team/inbox', 'Inbox')}<h1>Log a call or email</h1><p class="lede">So it gets a rep and a reply like any website request.</p>${err(error)}
 <form method="post" action="/portal/team/inbox/new" class="card form" data-once>${key(f.key)}<div class="cols">${pick('How it came in', 'source', f.source || 'phone', ['phone', 'email', 'walkin', 'referral', 'other'].map(s => [s, SOURCES[s]]))}${field('Company', 'company_name', {maxlength: 160, value: f.company_name})}</div>
 ${field('What it is about', 'name', {required: true, maxlength: 160, value: f.name, placeholder: '20 task chairs for a new office'})}${field('Who to call back, and how', 'contact', {maxlength: 300, value: f.contact, placeholder: 'Name, phone or email'})}${area('What they need', 'details', f.details, {required: true, maxlength: 4000})}
