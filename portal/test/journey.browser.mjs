@@ -66,8 +66,8 @@ try {
 
   // ---------- account ----------
   const ana = {email: `ana.${run}@northlight.test`, password: pw()};
-  await laptop.click('[data-portal-save]'); await laptop.waitForURL('**/portal/login*');
-  await laptop.click('main a[href="/portal/signup"]'); await shot(laptop, '02-sign-up');
+  assert.equal(await laptop.textContent('[data-portal-save]'), 'Create an account to save'); assert.match(await laptop.textContent('.board-head p'), /Not saved yet/);
+  await laptop.click('[data-portal-save]'); await laptop.waitForURL('**/portal/signup?next=/portal/save'); await shot(laptop, '02-sign-up');
   await laptop.fill('[name=email]', ana.email); await laptop.fill('[name=password]', ana.password); await laptop.click('main .btn');
   assert.equal(await h1(laptop), 'Check your email');
   const early = await device(); await early.goto(at('/portal/login')); await early.fill('[name=email]', ana.email); await early.fill('[name=password]', ana.password); await early.click('main .btn');
@@ -75,7 +75,8 @@ try {
   const mail = await mailLink(ana.email); await laptop.goto(mail.link); await laptop.goto(mail.link); await laptop.click('main .btn');
   await laptop.waitForURL('**/portal/welcome');
   await laptop.fill('[name=name]', 'Ana North'); await laptop.fill('[name=company]', 'Northlight Clinic'); await laptop.click('main .form .btn');
-  await laptop.waitForURL('**/portal/c/*'); const studio = new URL(laptop.url()).pathname;
+  await laptop.waitForURL('**/portal/save'); await laptop.waitForSelector('[data-save-form]:not([hidden])'); assert.match(await laptop.locator('main').innerText(), /team can see it[\s\S]*may reach out/);
+  await laptop.goto(at('/portal/')); await laptop.waitForURL('**/portal/c/*'); const studio = new URL(laptop.url()).pathname;
   await laptop.locator('[data-local-board]').waitFor(); assert.match(await laptop.locator('main').innerText(), /Start your first project/, 'nothing is saved without asking');
   await early.goto(mail.link); await early.click('main .btn'); assert.match(await early.locator('.error').innerText(), /expired or was already used/);
   ok('sign-up needs the emailed link; opening it does not spend it, using it does');
@@ -91,7 +92,7 @@ try {
   await phone.click('[data-open-project]'); await phone.waitForURL('**/products/index.html*');
   await phone.waitForFunction(() => window.calBoard?.items.length === 3); // the board appears once the account is confirmed
   assert.deepEqual(await board(phone), guestBoard);
-  await phone.waitForSelector('dialog.board[open]'); await phone.waitForFunction(() => /Saved to your account/.test(document.querySelector('.board-head p').textContent)); await shot(phone, '06-phone-board', false);
+  await phone.waitForSelector('dialog.board[open]'); await phone.waitForFunction(() => /Saved to your dashboard/.test(document.querySelector('.board-head p').textContent)); await shot(phone, '06-phone-board', false);
   ok('the board saves on request and opens on a second device exactly as it was');
 
   await phone.locator('.board-qty input').nth(1).fill('3'); await phone.locator('.board-qty input').nth(1).press('Tab'); await phone.click('[data-portal-save]');
@@ -152,7 +153,7 @@ try {
   // ---------- a change saved after the request ----------
   await phone.goto(at('/products/index.html')); await phone.waitForFunction(() => window.calBoard?.items.length === 3); await phone.evaluate(() => window.calBoard.open());
   await phone.locator('.board-qty input').nth(0).fill('18'); await phone.locator('.board-qty input').nth(0).press('Tab'); await phone.click('[data-portal-save]');
-  await phone.waitForFunction(() => /Version 3 is in your account\. Request \d+ is updated for your rep\./.test(document.querySelector('[data-portal-save]').parentElement.textContent)); await shot(phone, '14b-phone-board-saved', false);
+  await phone.waitForFunction(() => /Version 3 is in your dashboard\. Request \d+ is updated for your rep\./.test(document.querySelector('[data-portal-save]').parentElement.textContent)); await shot(phone, '14b-phone-board-saved', false);
   await repDesk.goto(at('/portal/team')); assert.match(await repDesk.locator('main').innerText(), /Send a new proposal for request \d+[\s\S]*12 to 18/); await shot(repDesk, '14c-rep-day');
   await repDesk.goto(at(`/portal/team/r/${rid}`)); assert.match(await repDesk.locator('#changes').innerText(), /12 to 18[\s\S]*/); assert.equal(await repDesk.locator('[name^=net_]').nth(0).inputValue(), '905.5', 'the price carries over'); assert.match(await repDesk.locator('.proposal').innerText(), /\$13,656/, 'the sent proposal is as it was sent'); await shot(repDesk, '14d-rep-change');
   await phone.goto(at(requestPath)); assert.match(await phone.locator('#changes').innerText(), /12 to 18/); assert.equal(await phone.locator('[value=approved]').count(), 0, 'no approving the old quantity'); await shot(phone, '14e-phone-change');

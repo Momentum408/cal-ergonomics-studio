@@ -47,6 +47,9 @@ const SECURITY = {
 // dark is the dashboard's own look; light is kept for a year in the browser that chose it
 const themeOf = req => /(?:^|;\s*)cal_portal_theme=light/.test(req.headers.cookie || '') ? 'light' : 'dark';
 const themeCookie = theme => `cal_portal_theme=${theme === 'light' ? 'light' : 'dark'}; Path=/portal; Max-Age=31536000; SameSite=Lax${cfg.hosted ? '; Secure' : ''}`;
+// Someone who creates an account to save a board confirms their email first; this brings them back to it, for a day.
+const boardWaits = req => /(?:^|;\s*)cal_portal_board=1/.test(req.headers.cookie || '');
+const boardCookie = on => `cal_portal_board=${on ? 1 : ''}; Path=/portal; Max-Age=${on ? 86400 : 0}; HttpOnly; SameSite=Lax${cfg.hosted ? '; Secure' : ''}`;
 // ---------- small tools ----------
 class Redirect { constructor(to, cookie, headers) { this.to = to; this.cookie = cookie; this.headers = headers; } }
 const go = (to, cookie, headers) => new Redirect(to, cookie, headers);
@@ -165,11 +168,11 @@ const guest = {
     if (!mfa) opened(s.access_token, {p_page: 'sign-in', p_record: null});
     return go(mfa ? '/portal/mfa' + (next ? `?next=${encodeURIComponent(next)}` : '') : next || '/portal/', jar.set(fromAuth(s, {mfa})));
   },
-  'GET /portal/signup': () => ({title: 'Create your account', narrow: true, body: v.signup({})}),
-  'POST /portal/signup': async ({form}) => {
+  'GET /portal/signup': ({url}) => { const saving = url.searchParams.get('next') === '/portal/save'; return {title: 'Create your account', narrow: true, cookie: saving ? boardCookie(true) : undefined, body: v.signup({saving})}; },
+  'POST /portal/signup': async ({req, form}) => {
     const email = text(form, 'email', 254).toLowerCase(), password = String(form.password || '');
     limit('mail:' + email, 5, 15);
-    const again = error => ({status: 422, title: 'Create your account', narrow: true, body: v.signup({error, email})});
+    const again = error => ({status: 422, title: 'Create your account', narrow: true, body: v.signup({error, email, saving: boardWaits(req)})});
     if (password.length < 12) return again('Use at least 12 characters for your password.');
     if (Buffer.byteLength(password) > 72) return again('That password is too long. Use up to 72 characters.');
     // the answer is the same whether or not the address already has an account
@@ -217,6 +220,7 @@ const guest = {
 
 // The online test sends no mail and takes no sign-ups: people come in by a one-time link (scripts/hosted.mjs).
 if (cfg.hosted) for (const page of ['signup', 'recover']) for (const method of ['GET', 'POST']) delete guest[`${method} /portal/${page}`];
+if (cfg.hosted) guest['GET /portal/signup'] = ({url}) => go('/portal/login' + (url.searchParams.get('next') === '/portal/save' ? '?next=/portal/save' : ''));
 
 // ---------- signed in, second step still open ----------
 const secondStep = {
@@ -296,18 +300,19 @@ const member = [
     return go('/portal/security', jar.set({...rest, recovery: false}));
   }],
   ['GET /portal/welcome', ({ctx}) => welcomePage(ctx)],
-  ['POST /portal/welcome', async ({ctx, form}) => {
+  ['POST /portal/welcome', async ({ctx, form, req}) => {
     const name = text(form, 'name', 120), company = text(form, 'company', 120);
     if (!name) return {...await welcomePage(ctx, {error: 'Enter your name.'}), status: 422};
     await api.rpc(ctx.token, 'complete_profile', {p_full_name: name});
     if (!company) return go('/portal/');
-    return go('/portal/c/' + await api.rpc(ctx.token, 'create_company', {p_name: company}));
+    const made = await api.rpc(ctx.token, 'create_company', {p_name: company});
+    return go(boardWaits(req) ? '/portal/save' : '/portal/c/' + made);
   }],
   ['POST /portal/invites/accept', async ({ctx, form}) => {
     if (!ctx.user.named) await api.rpc(ctx.token, 'complete_profile', {p_full_name: ctx.user.email.split('@')[0]});
     return go('/portal/c/' + await api.rpc(ctx.token, 'accept_invite', {p_invite: uuidOf(form.invite)}));
   }],
-  ['GET /portal/save', ({ctx}) => ctx.companies.length ? {title: 'Save your board', narrow: true, scripts: ['save.js'], body: v.save({ctx})} : go('/portal/welcome')],
+  ['GET /portal/save', ({ctx}) => ctx.companies.length ? {title: 'Save your board', narrow: true, scripts: ['save.js'], cookie: boardCookie(false), body: v.save({ctx})} : go('/portal/welcome')],
 
   [`GET ${C}`, async ({ctx, m}) => {
     const company = companyOf(ctx, m[1]), mine = `company_id=eq.${m[1]}`, none = Promise.resolve([]), design = company.kind === 'design', dealer = company.kind === 'dealer';
@@ -541,7 +546,8 @@ async function portal(req, url, reply) {
   if (!route) throw new HttpError(404, 'This page does not exist.');
   if (!ctx.companies.length && !ctx.staff.length && ['/portal/'].includes(url.pathname)) return go('/portal/welcome');
   if (req.method === 'GET' && /^\/portal\/team(\/|$)/.test(url.pathname)) { weeklyLookup(ctx); mail.behind(ctx); } // both run behind the page
-  const out = await route.run({ctx, session, form, url, m: route.m, visit: true});
+  if (key === 'GET /portal/' && boardWaits(req) && ctx.companies.length && !ctx.staff.length) return go('/portal/save');
+  const out = await route.run({ctx, session, form, url, req, m: route.m, visit: true});
   // the access log: written behind the page, and a failure there is on the System health page
   if (req.method === 'GET' && ctx.staff.length && !(out instanceof Redirect) && /^\/portal\/(team|executive|admin|website|system)(\/|$)/.test(url.pathname)) opened(ctx.token, visited(url.pathname));
   return out;
@@ -575,7 +581,7 @@ const server = createServer(async (req, res) => {
       out ||= url.pathname.startsWith('/portal/api/') ? {status: e.status, json: {error: e.message}} : {status: e.status, view: '', title: 'Problem', narrow: true, body: v.message({title: {404: 'We could not find that', 403: 'Not allowed', 429: 'Please wait', 409: 'Something changed'}[e.status] || 'That did not work', text: e.message})};
     }
     if (url.pathname !== '/portal/api/mark' && out.status !== 404) watch.page(url.pathname, performance.now() - began, out.status >= 500); // the open page's own check would drown the rest
-    const headers = {...SECURITY}, cookie = [out.cookie || reply.cookie, url.pathname === '/portal/theme' && reply.cookie].flat().filter(Boolean);
+    const headers = {...SECURITY}, cookie = [out.cookie || reply.cookie, ['/portal/theme', '/portal/save'].includes(url.pathname) && reply.cookie].flat().filter(Boolean);
     if (cookie.length) headers['set-cookie'] = [...new Set(cookie)];
     if (out instanceof Redirect) { res.writeHead(303, {...headers, ...out.headers, location: out.to}).end(); return; }
     if (out.json) { res.writeHead(out.status || 200, {...headers, 'content-type': 'application/json'}).end(JSON.stringify(out.json)); return; }

@@ -15,17 +15,17 @@ const backLink = (href, text) => html`<p class="back"><a href="${href}">← ${te
 const list = totalsOf => html`<p class="sum"><b>${plural(totalsOf.lines, 'line')} · ${plural(totalsOf.units, 'unit')}</b>${totalsOf.priced ? html`<span>${money(totalsOf.sum)} estimate, not verified</span>` : ''}${totalsOf.open ? html`<span>${plural(totalsOf.open, 'line')} price on request</span>` : ''}</p>`;
 
 // ---------- account ----------
-export const login = ({error, email, next, closed, open}) => html`<h1>Sign in</h1>${open ? html`<p class="notice">You are already signed in. <a href="/portal/">Open your dashboard</a>, or sign in below to change to another account.</p>` : ''}<p class="lede">${next && !next.startsWith('/portal/') ? 'You’ll go back to the page you were on.' : 'One login for your projects, proposals and team.'}</p>${err(error)}
+export const login = ({error, email, next, closed, open}) => html`<h1>Sign in</h1>${open ? html`<p class="notice">You are already signed in. <a href="/portal/">Open your dashboard</a>, or sign in below to change to another account.</p>` : ''}<p class="lede">${next === '/portal/save' ? 'Then you can save your project board to your dashboard.' : next && !next.startsWith('/portal/') ? 'You’ll go back to the page you were on.' : 'One login for your projects, proposals and team.'}</p>${err(error)}
 <form method="post" action="/portal/login" class="card form">${hiddenNext(next)}
 ${field('Email', 'email', at({type: 'email', autocomplete: 'username', required: true, value: email, maxlength: 254}))}
 ${field('Password', 'password', at({type: 'password', autocomplete: 'current-password', required: true, maxlength: 72}))}
 <button class="btn">Sign in</button>${closed ? '' : html`<p><a href="/portal/recover">Forgot your password?</a></p>`}</form>
-${closed ? html`<p>This is a private test. Accounts are by invitation.</p>` : html`<p>New here? <a href="/portal/signup">Create an account</a>. You can browse and configure without one.</p>`}`;
-export const signup = ({error, email}) => html`<h1>Create your account</h1><p class="lede">Save boards, open them on any device and follow your quotes.</p>${err(error)}
+${closed ? html`<p>This is a private test. Accounts are by invitation.</p>` : html`<p>New here? <a href="/portal/signup${next === '/portal/save' ? '?next=/portal/save' : ''}">Create an account</a>. You can browse and configure without one.</p>`}`;
+export const signup = ({error, email, saving}) => html`<h1>Create your account</h1><p class="lede">${saving ? 'Your project board will be waiting. After you confirm your email and sign in, you save it to your dashboard.' : 'Save boards, open them on any device and follow your quotes.'}</p>${err(error)}
 <form method="post" action="/portal/signup" class="card form">
 ${field('Work email', 'email', at({type: 'email', autocomplete: 'username', required: true, value: email, maxlength: 254}))}
 ${field('Password', 'password', at({type: 'password', autocomplete: 'new-password', required: true, minlength: 12, maxlength: 72}), 'At least 12 characters. A few unrelated words work well.')}
-<button class="btn">Create account</button></form><p>Already have an account? <a href="/portal/login">Sign in</a></p>`;
+<button class="btn">Create account</button></form><p>Already have an account? <a href="/portal/login${saving ? '?next=/portal/save' : ''}">Sign in</a></p>`;
 export const recover = ({error}) => html`<h1>Reset your password</h1><p class="lede">Enter your email and we will send a link that works once.</p>${err(error)}
 <form method="post" action="/portal/recover" class="card form">${field('Email', 'email', at({type: 'email', autocomplete: 'username', required: true, maxlength: 254}))}<button class="btn">Send reset link</button></form>`;
 export const checkMail = ({kind}) => html`<h1>Check your email</h1><p class="lede">${kind === 'recovery' ? 'If that address has an account, a reset link is on its way.' : 'If that address can be registered, a confirmation link is on its way. Already have an account? Sign in or reset your password.'}</p>
@@ -56,17 +56,17 @@ export const signedOut = () => html`<h1>You are signed out</h1><p class="lede" d
 <p class="row"><a class="btn" href="/portal/login">Sign in with another account</a><a class="btn quiet" href="/products/index.html">Keep browsing</a></p>`;
 
 // ---------- client, designer and dealer ----------
-export const save = ({ctx}) => html`<h1>Save your board</h1><p class="lede">Copies the project board in this browser to your account. Nothing is sent to Cal Ergonomics yet.</p>
+export const save = ({ctx}) => html`<h1>Save your board</h1><p class="lede">Keeps the project board from this browser in your dashboard, so you can open it on any device.</p>
 <div data-save-page><p class="error" role="alert" hidden data-save-error></p><p data-save-empty hidden>The board in this browser is empty. <a href="/products/index.html">Browse products</a> to start one.</p>
 <form class="card form" data-save-form hidden><label class="field"><span>Project name</span><input name="name" required maxlength="120"></label>
 <label class="field"><span>Company</span><select name="company">${ctx.companies.map(c => html`<option value="${c.id}">${c.name}</option>`)}</select><small>Everyone in this company will be able to open it.</small></label>
-<ul class="mini" data-save-lines></ul><button class="btn">Save to my account</button></form></div><noscript><p class="error">Turn on JavaScript to read the board stored in this browser.</p></noscript>`;
+<ul class="mini" data-save-lines></ul>${ctx.companies.some(c => c.kind === 'client') ? html`<p class="fine">When you save a new board, the Cal Ergonomics team can see it with your name and email, and a person may reach out to help. It is not a quote request.</p>` : ''}<button class="btn">Save to my dashboard</button></form></div><noscript><p class="error">Turn on JavaScript to read the board stored in this browser.</p></noscript>`;
 
 export const studio = ({ctx, company, projects, requests}) => html`<div class="head"><div><p class="eyebrow">${company.name} · ${KIND[company.kind]}</p><h1>Projects${company.kind === 'client' ? ' and requests' : ''}</h1></div><a class="btn go" href="/products/index.html">Browse and configure</a></div>${companyTabs(company, '/projects')}
-<div class="card callout" data-local-board hidden><p><b data-local-text></b> is only in this browser.</p><a class="btn" href="/portal/save">Save it to your account</a></div>
+<div class="card callout" data-local-board hidden><p><b data-local-text></b> is only in this browser.</p><a class="btn" href="/portal/save">Save it to your dashboard</a></div>
 
 <h2>Projects</h2>${projects.length ? html`<ul class="cards">${projects.map(p => { const t = totals(p.project_items, l => l.unit_list), q = requests.find(r => r.project_id === p.id); return html`<li class="card"><h3><a href="/portal/c/${company.id}/p/${p.id}">${p.name}</a></h3>${list(t)}<p class="muted">Version ${p.version} · saved ${when(p.updated_at)}</p>${q ? html`<p>${requestBadge(q)} <a href="/portal/c/${company.id}/r/${q.id}">Request ${q.number}</a></p>` : html`<p>${badge('Not submitted')}</p>`}</li>`; })}</ul>`
-  : empty('No saved projects yet', 'Configure products on the site, add them to your project board, then choose Save to my account.', html`<a class="btn" href="/products/index.html">Browse products</a>`)}
+  : empty('No saved projects yet', 'Configure products on the site, add them to your project board, then choose Save to my dashboard.', html`<a class="btn" href="/products/index.html">Browse products</a>`)}
 <h2>Quote requests</h2>${requests.length ? html`<div class="scroll"><table class="stacks"><thead><tr><th>Request</th><th>Project</th><th>Status</th><th>Submitted</th><th>By</th></tr></thead><tbody>${requests.map(r => html`<tr><td><a href="/portal/c/${company.id}/r/${r.id}">${r.number}</a></td><td data-l="Project">${r.project_name}</td><td data-l="Status">${requestBadge(r)}</td><td data-l="Submitted">${date(r.submitted_at)}</td><td data-l="By">${r.requester_name}</td></tr>`)}</tbody></table></div>` : html`<p class="muted">Requests you submit appear here with their status.</p>`}`;
 
 export const DELIVERY = {dock: 'To the loading dock', inside: 'Inside the building', installed: 'Delivered and installed'};

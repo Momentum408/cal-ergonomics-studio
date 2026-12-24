@@ -1,5 +1,5 @@
 // Serves the public site as it is, plus two script tags: one that keeps account work apart from guest work, and one
-// that adds "Save to my account" to the project board. In a browser that has been signed in, the page's own scripts are
+// that adds "Save to my dashboard" to the project board. In a browser that has been signed in, the page's own scripts are
 // sent held back, so nothing is drawn before we know for whom.
 // Links to Cal's current "start a project" page open the portal's own form instead (server/start.mjs).
 // What the website editors have published is laid over the catalogue pages on the way out (server/site-overlay.mjs).

@@ -17,8 +17,10 @@ export function salesRoutes({api, mail, cat, go, text, uuidOf, dayOf, needStaff,
   async function dealPage(ctx, id, {error, readOnly} = {}) {
     needStaff(ctx, readOnly ? 'executive' : 'rep');
     const [rows, log, r, own, others] = await Promise.all([get(ctx, `deals?id=eq.${id}`), get(ctx, `contact_log?deal_id=eq.${id}&select=author_name,how,body,created_at&order=created_at.desc`), rules(ctx), readOnly ? [] : myAccounts(ctx), readOnly ? [] : colleagues(ctx)]), d = one(rows);
+    if (d.source === 'board' && d.stage === 'moved' && d.project_id) d.request_id = (await get(ctx, `quote_requests?project_id=eq.${d.project_id}&select=id&order=submitted_at&limit=1`))[0]?.id || null;
+    const board = d.source === 'board' && d.project_id ? await api.rpc(ctx.token, 'saved_board', {p_deal: id}) : null;
     const [account] = d.account_id ? await get(ctx, `accounts?id=eq.${d.account_id}&select=id,name`) : [];
-    return {title: `Project ${d.number}`, body: await mail.under(ctx, 'deal_id', d.id, v.dealPage({d, item: pipeline({deals: [d.stage === 'moved' ? {...d, stage: 'lost'} : d], rules: r})[0], log, rules: r, account, accounts: account && !own.some(a => a.id === account.id) ? [...own, account] : own, colleagues: others, mine: !readOnly && d.owner_id === ctx.user.id, readOnly, error, base: readOnly ? '/portal/executive' : T}))};
+    return {title: `Project ${d.number}`, body: await mail.under(ctx, 'deal_id', d.id, v.dealPage({d, board, cat, item: pipeline({deals: [d.stage === 'moved' ? {...d, stage: 'lost'} : d], rules: r})[0], log, rules: r, account, accounts: account && !own.some(a => a.id === account.id) ? [...own, account] : own, colleagues: others, mine: !readOnly && d.owner_id === ctx.user.id, readOnly, error, base: readOnly ? '/portal/executive' : T}))};
   }
   async function newDealPage(ctx, f, error) { needStaff(ctx, 'rep'); return {title: 'Add a project', narrow: true, body: v.newDeal({f, error, accounts: await myAccounts(ctx)})}; }
   async function accountPage(ctx, id, error) {

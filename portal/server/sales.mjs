@@ -6,7 +6,7 @@ import {totals} from './html.mjs';
 const DAY = 864e5, ZONE = {timeZone: 'America/Los_Angeles'};
 export const STAGES = {new: 'New', talking: 'Talking', specified: 'Specified', quoted: 'Quoted', approved: 'Approved'};
 export const ENDED = {won: 'Won', lost: 'Lost', moved: 'Moved to a request'};
-export const SOURCES = {phone: 'Phone', email: 'Email', walkin: 'Showroom visit', referral: 'Referral', lead: 'Lead', account: 'Designer or dealer', website: 'Website form', other: 'Other'};
+export const SOURCES = {phone: 'Phone', email: 'Email', walkin: 'Showroom visit', referral: 'Referral', lead: 'Lead', account: 'Designer or dealer', website: 'Website form', board: 'Saved project board', other: 'Other'};
 export const HOW = {call: 'Call', email: 'Email', visit: 'Visit', meeting: 'Meeting', note: 'Note to myself'};
 export const ACCOUNT = {design: 'Architect / Designer', dealer: 'Dealer', client: 'Client'};
 const current = r => r.proposals.find(p => p.status === 'sent');
@@ -59,7 +59,7 @@ export const firstReply = r => [r.request_updates.find(u => u.from_staff)?.creat
 export function inbox({requests = [], deals = [], design = [], service = [], dealerQuotes = [], companies = new Map(), rules, now = Date.now()}) {
   const out = [], add = (at, x) => { const due = replyBy(at, rules.reply_days), left = Date.parse(due) - now; out.push({at, due, state: left < 0 ? 'late' : today(Date.parse(due)) === today(now) ? 'today' : 'later', ...x}); };
   for (const r of requests) if (!['won', 'lost'].includes(r.opportunities.stage) && !firstReply(r)) add(r.submitted_at, {what: `Request ${r.number}`, title: r.project_name, from: r.company_name, how: 'Website', owner: r.opportunities.assigned_to, href: `/portal/team/r/${r.id}`});
-  for (const d of deals) if (['new', 'talking', 'specified', 'quoted'].includes(d.stage) && !d.replied_at) add(d.created_at, {what: `Inquiry ${d.number}`, title: d.name, from: d.company_name || d.contact, how: SOURCES[d.source], owner: d.owner_id, href: `/portal/team/pipeline/${d.id}`});
+  for (const d of deals) if (['new', 'talking', 'specified', 'quoted'].includes(d.stage) && !d.replied_at) add(d.created_at, {what: `${d.source === 'board' ? 'Saved board' : 'Inquiry'} ${d.number}`, title: d.name, from: d.company_name || d.contact, how: SOURCES[d.source], owner: d.owner_id, href: `/portal/team/pipeline/${d.id}`});
   for (const r of design) if (['requested', 'in_progress'].includes(r.status) && !r.design_request_events.some(e => e.from_staff)) add(r.created_at, {what: `${r.kind === 'sample' ? 'Samples' : 'File request'} ${r.number}`, title: r.project_label || (r.kind === 'sample' ? 'Samples' : 'A CAD or Revit file'), from: r.company_name, how: 'Website', owner: r.design_request_work.assigned_to, href: `/portal/team/samples/${r.id}`});
   for (const s of service) if (['requested', 'in_progress'].includes(s.status) && !s.service_events.some(e => e.from_staff)) add(s.created_at, {what: `${s.kind === 'loan' ? 'Demo loan' : 'Service claim'} ${s.number}`, title: s.label || s.product_name || '', from: s.company_name, how: 'Website', owner: s.service_work.assigned_to, unsafe: s.unsafe, href: `/portal/team/service/${s.id}`});
   for (const q of dealerQuotes) if (q.waiting && q.outcome === 'open' && q.shared_at) add(q.shared_at, {what: `Dealer quote ${q.number}`, title: 'Prices or an answer for a dealer', from: companies.get(q.company_id) || 'Dealer', how: 'Website', owner: 'me', href: `/portal/team/dealer-quotes/${q.id}`});
@@ -109,7 +109,9 @@ export function salesNext({me, deals, accounts, rules, now = Date.now()}) {
   const out = [], day = today(now), add = (tone, title, why, href, at, free) => out.push({tone, title, why, href, at, ...(free && {free})}), short = s => s.length > 110 ? s.slice(0, 110) + '…' : s, bare = [], due = accounts.filter(a => a.owner_id === me && !a.archived_at && (!a.next_on || a.next_on <= day));
   for (const d of deals.filter(d => d.stage in STAGES)) {
     const href = `/portal/team/pipeline/${d.id}`, late = !d.replied_at && Date.parse(replyBy(d.created_at, rules.reply_days)) < now, who = d.company_name || d.contact;
-    if (!d.owner_id) add(late ? 0 : 1, `Take inquiry ${d.number}`, `${short(d.name)}${who ? `, ${short(who)}` : ''}. ${SOURCES[d.source]}.`, href, d.created_at, true);
+    // a saved board has asked nothing yet, so it is a person to reach out to
+    if (d.source === 'board' && !d.replied_at && (!d.owner_id || d.owner_id === me)) add(late ? 0 : 1, `Reach out to ${short(d.contact.split(', ')[0] || who)}`, `${d.company_name ? `${short(d.company_name)}. ` : ''}Saved the board “${short(d.name)}” and hasn’t asked for a quote.${late ? ' This is late.' : ''}`, href, d.created_at, !d.owner_id);
+    else if (!d.owner_id) add(late ? 0 : 1, `Take inquiry ${d.number}`, `${short(d.name)}${who ? `, ${short(who)}` : ''}. ${SOURCES[d.source]}.`, href, d.created_at, true);
     else if (d.owner_id !== me) continue;
     else if (!d.replied_at) add(late ? 0 : 1, `Answer inquiry ${d.number}`, `${short(d.name)}${who ? `, ${short(who)}` : ''}. ${late ? 'The reply is late.' : 'Log the call or email once you have replied.'}`, href, d.created_at);
     else if (d.next_on && d.next_on <= day) add(d.next_on < day ? 0 : 1, short(d.next_step), `Next step for “${short(d.name)}”, ${d.next_on < day ? 'planned earlier and now late' : 'planned for today'}.`, href, d.next_on);
