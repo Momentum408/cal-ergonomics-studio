@@ -190,3 +190,10 @@ main details.card>summary{flex-wrap:nowrap}.stacks a b,td b{font-weight:600}.sta
 @media (max-width:360px){.tabs-box{grid-template-columns:1fr 1fr}main details.card>summary{flex-wrap:wrap}}
 .scroll>table:not(.stacks,.sheet *) :is(th,td):first-child{padding-left:1rem}.scroll>table:not(.stacks,.sheet *) :is(th,td):last-child{padding-right:1rem}
 @media print{.scroll{border:0}}
+
+/* the website editor's lists: a tick, a picture, what changes, and where it stands */
+.review{display:grid;grid-template-columns:1.6rem 4.5rem minmax(0,1fr) auto;gap:.3rem 1rem;align-items:center}.plain li.review{padding:.8rem 0}.review h3{font-size:1.1rem;overflow-wrap:anywhere}.review img,.review .noimg{width:4.5rem;height:4.5rem;object-fit:contain;background:#fff;border-radius:8px}
+.tick{display:grid;place-items:center;min-height:2.75rem;min-width:0;cursor:pointer}.tick input{width:1.3rem;height:1.3rem;min-height:0;accent-color:var(--ink)}.review .end{justify-self:end}
+.bullets{list-style:disc;padding-left:1.2rem;display:grid;gap:.4rem}.photo-field{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}.photo-field>img,.photo-field>.noimg{width:7.5rem;height:7.5rem;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:9px}.photo-field .field{flex:1 1 14rem}
+.model-row{border-top:1px solid var(--line)}.model-row>summary{cursor:pointer;padding:.7rem 0;overflow-wrap:anywhere}.model-row>.form{padding-bottom:1rem}
+@media (max-width:620px){.review{grid-template-columns:1.6rem 3.6rem minmax(0,1fr)}.review img,.review .noimg{width:3.6rem;height:3.6rem;min-width:0;min-height:0}.review .end{grid-column:3;justify-self:start}}

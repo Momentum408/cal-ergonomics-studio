@@ -1,6 +1,6 @@
 import {html} from './html.mjs';
 
-const ROLE = {rep: 'CE Team', executive: 'Executive', admin: 'Admin'};
+const ROLE = {rep: 'CE Team', executive: 'Executive', admin: 'Admin', editor: 'Website'};
 export const KIND = {client: 'Client', design: 'Architect / Designer', dealer: 'Dealer'};
 export const STATUS = {submitted: 'Submitted', in_review: 'With your rep', proposal_ready: 'Proposal ready', closed: 'Closed'};
 export const STAGE = {new: 'Unassigned', assigned: 'Assigned', proposal: 'Proposal sent', won: 'Won', lost: 'Lost'};
@@ -19,6 +19,7 @@ export const companyTabs = (company, here) => tabNav(company.name, `/portal/c/${
 export const staffTabs = here => tabNav('CE Team', '/portal/team', TEAM, here);
 export const execTabs = here => tabNav('Executive', '/portal/executive', EXEC, here);
 export const adminTabs = here => tabNav('Admin', '/portal/admin', ADMIN, here);
+export const siteTabs = here => tabNav('Website', '/portal/website', [['', [['', 'Catalogs'], ['/products', 'Products']]]], here);
 // long single pages: straight to a part
 export const jump = list => html`<nav class="jump" aria-label="On this page"><ul>${list.map(([id, text]) => html`<li><a href="#${id}">${text}</a></li>`)}</ul></nav>`;
 export const lineTitle = (cat, l) => l.cfg?.title || cat.product(l.product_id).name;
@@ -27,7 +28,7 @@ export const empty = (title, text, action) => html`<div class="empty"><h3>${titl
 // Everywhere this person may work, so the current one is always named and one click from the others.
 export function workspaces(ctx) {
   return [...ctx.companies.map(c => ({href: `/portal/c/${c.id}`, name: c.name, label: KIND[c.kind], company: true})),
-    ...ctx.staff.map(r => ({href: {rep: '/portal/team', executive: '/portal/executive', admin: '/portal/admin'}[r], name: 'Cal Ergonomics', label: ROLE[r]}))];
+    ...ctx.staff.map(r => ({href: {rep: '/portal/team', executive: '/portal/executive', admin: '/portal/admin', editor: '/portal/website'}[r], name: 'Cal Ergonomics', label: ROLE[r]}))];
 }
 
 // `from` names whoever a printed page is from: browsers print the title and use it as the PDF's file name

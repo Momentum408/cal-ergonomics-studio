@@ -4,7 +4,6 @@ import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {loadConfig} from './config.mjs';
 import {HttpError, backend} from './backend.mjs';
-import {catalogue} from './catalogue.mjs';
 import {claims, hinted, sessions} from './session.mjs';
 import {page, workspaces} from './layout.mjs';
 import {serveSite, typeOf} from './site.mjs';
@@ -21,15 +20,17 @@ import {firmLookup} from './firm-lookup.mjs';
 import {homeLeads} from './lead-views.mjs';
 import {rulesOf, salesRoutes} from './sales-routes.mjs';
 import {emailRoutes} from './email-routes.mjs';
+import {websiteRoutes} from './website.mjs';
+import {siteRecord} from './site-record.mjs';
 import {emailNext} from './email.mjs';
 import {checkState, inbox, salesNext} from './sales.mjs';
 import {readStart, startPage, startedPage} from './start.mjs';
 import {ordersPage} from './order-views.mjs';
 
 const siteRoot = fileURLToPath(new URL('../../', import.meta.url)), assets = fileURLToPath(new URL('../public/', import.meta.url));
-const cfg = loadConfig(), api = backend(cfg), jar = sessions(cfg), cat = catalogue(siteRoot), finder = peopleFinder(cfg.peopleKey), weeklyLookup = firmLookup({api, finder, rowsOf: ctx => leadRows(api, ctx)});
+const cfg = loadConfig(), api = backend(cfg), jar = sessions(cfg), record = siteRecord({api, siteRoot}), cat = record.cat, finder = peopleFinder(cfg.peopleKey), weeklyLookup = firmLookup({api, finder, rowsOf: ctx => leadRows(api, ctx)});
 const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
-const ASSETS = new Set(['portal.css', 'gate.js', 'portal.js', 'store.js', 'save.js', 'signed-out.js', 'board-bridge.js', 'leads.js', 'start.js']);
+const ASSETS = new Set(['portal.css', 'gate.js', 'portal.js', 'store.js', 'save.js', 'signed-out.js', 'board-bridge.js', 'leads.js', 'start.js', 'website.js']);
 const SECURITY = {
   'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'same-origin', 'cross-origin-opener-policy': 'same-origin',
   'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
@@ -59,8 +60,8 @@ function limit(key, max, minutes) {
   if (list.length >= max) throw new HttpError(429, `Too many attempts. Wait ${minutes} minutes and try again.`);
   attempts.set(key, [...list, now]);
 }
-async function readBody(req) {
-  const type = (req.headers['content-type'] || '').split(';')[0], max = type === 'application/json' ? 4e6 : 5e5, chunks = [];
+async function readBody(req, most = 4e6) {
+  const type = (req.headers['content-type'] || '').split(';')[0], max = type === 'application/json' ? most : 5e5, chunks = [];
   let size = 0;
   for await (const c of req) { if ((size += c.length) > max) throw new HttpError(413, 'That is too large to save.'); chunks.push(c); }
   const raw = Buffer.concat(chunks).toString('utf8');
@@ -110,11 +111,11 @@ async function current(req, reply) {
   return {...s, sub: c.sub, email: c.email, aal: c.aal};
 }
 async function context(session) {
-  const [live, profiles, companies, roles, twoStep] = await Promise.all([api.rpc(session.at, 'session_live'), api.get(session.at, `profiles?id=eq.${session.sub}`), api.get(session.at, `memberships?user_id=eq.${session.sub}&select=role,companies(id,name,kind)&order=created_at`),
-    api.get(session.at, `staff_roles?user_id=eq.${session.sub}&select=role`), api.rpc(session.at, 'two_step_on')]);
+  const [live, profiles, companies, roles, editor, twoStep] = await Promise.all([api.rpc(session.at, 'session_live'), api.get(session.at, `profiles?id=eq.${session.sub}`), api.get(session.at, `memberships?user_id=eq.${session.sub}&select=role,companies(id,name,kind)&order=created_at`),
+    api.get(session.at, `staff_roles?user_id=eq.${session.sub}&select=role`), api.get(session.at, `site_editors?user_id=eq.${session.sub}&select=user_id`), api.rpc(session.at, 'two_step_on')]);
   if (!live) throw new HttpError(401, 'Sign in to continue.');
   return {token: session.at, mfa: session.mfa, twoStep, user: {id: session.sub, owner: boardOwner(session.sub), email: session.email, name: profiles[0]?.full_name || session.email, named: !!profiles[0]},
-    companies: companies.map(m => ({...m.companies, role: m.role})), staff: session.aal === 'aal2' || !twoStep ? roles.map(r => r.role) : []};
+    companies: companies.map(m => ({...m.companies, role: m.role})), staff: session.aal === 'aal2' || !twoStep ? [...roles.map(r => r.role), ...(roles.length && editor.length ? ['editor'] : [])] : []}; // editing the website comes on top of a staff role
 }
 const companyOf = (ctx, id) => ctx.companies.find(c => c.id === id) || (() => { throw new HttpError(404, 'Not found, or you do not have access.'); })();
 const needStaff = (ctx, role) => { if (!ctx.staff.includes(role)) throw new HttpError(404, 'Not found, or you do not have access.'); };
@@ -367,7 +368,7 @@ const member = [
   }],
   [`GET /portal/team/r/(${UUID})/order\\.csv`, async ({ctx, m}) => {
     needStaff(ctx, 'rep'); const r = await staffRequest(ctx, m[1]), p = r.proposals.find(x => x.status === 'sent'), d = h.decisionOf(r); if (r.opportunities.assigned_to !== ctx.user.id || d?.decision !== 'approved') throw new HttpError(404, 'Not found, or you do not have access.');
-    return {file: orderCsv({r, p, d, cat, delivery: v.DELIVERY[r.delivery]}), name: fileName('order', String(r.number), 'r' + p.revision) + '.csv', type: 'text/csv; charset=utf-8'};
+    return {file: orderCsv({r, p, d, cat: cat.on(p.sent_at), delivery: v.DELIVERY[r.delivery]}), name: fileName('order', String(r.number), 'r' + p.revision) + '.csv', type: 'text/csv; charset=utf-8'};
   }],
   ['GET /portal/executive', async ({ctx}) => {
     needStaff(ctx, 'executive');
@@ -403,6 +404,8 @@ const member = [
     return {json: {project: p.id, company: p.company_id, name: p.name, version: p.version, items: boardItems(p.project_items)}};
   }],
   ['POST /portal/admin/dealer-rep', ({ctx, form}) => adminAction(ctx, 'set_dealer_rep', {p_company: uuidOf(form.company), p_user: form.user ? uuidOf(form.user) : null})],
+  ['POST /portal/admin/editor', ({ctx, form}) => adminAction(ctx, 'set_site_editor', {p_user: uuidOf(form.user), p_on: form.on === 'yes'})],
+  ...websiteRoutes({api, go, text, uuidOf, needStaff, one, UUID, names: (...a) => names(...a), limit, record, siteRoot}),
   ...emailRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, UUID, names: (...a) => names(...a)}),
   ...salesRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, UUID, names: (...a) => names(...a), requests: ctx => pipeline(ctx), DESIGN, SERVICE}),
   ...leadRoutes({api, cat, needStaff, one, go, UUID, limit, finder}),
@@ -439,9 +442,9 @@ async function peopleAction(ctx, cid, fn, args) {
 }
 async function adminPage(ctx, error) {
   needStaff(ctx, 'admin');
-  const [people, apps, companies] = await Promise.all([api.rpc(ctx.token, 'admin_people'), api.get(ctx.token, 'trade_applications?status=eq.pending&select=id,company_id,kind,details,created_at&order=created_at'), api.get(ctx.token, 'companies?select=id,name,kind&order=name')]);
+  const [people, apps, companies, editors] = await Promise.all([api.rpc(ctx.token, 'admin_people'), api.get(ctx.token, 'trade_applications?status=eq.pending&select=id,company_id,kind,details,created_at&order=created_at'), api.get(ctx.token, 'companies?select=id,name,kind&order=name'), api.get(ctx.token, 'site_editors?select=user_id')]);
   const byId = new Map(companies.map(c => [c.id, c.name])), trade = companies.filter(c => c.kind !== 'client'), dealers = await adminDealers({api, token: ctx.token, people, trade, names: byId, apps});
-  return {title: 'People and access', body: v.admin({ctx, people, apps, companies: byId, trade, dealers: dealers.html, next: dealers.next, error})};
+  return {title: 'People and access', body: v.admin({ctx, editors: new Set(editors.map(e => e.user_id)), people, apps, companies: byId, trade, dealers: dealers.html, next: dealers.next, error})};
 }
 async function adminAction(ctx, fn, args) {
   needStaff(ctx, 'admin');
@@ -491,7 +494,8 @@ async function portal(req, url, reply) {
     }
     catch (e) { if (e.status !== 401) throw e; reply.cookie = jar.clear(); return {json: {signedIn: false}}; }
   }
-  const form = req.method === 'POST' ? await readBody(req) : null;
+  // a catalog file is bigger than any other form, and only someone signed in may send one
+  const form = req.method === 'POST' ? await readBody(req, session && url.pathname === '/portal/api/website/upload' ? 1.5e7 : undefined) : null;
   if (guest[key]) return guest[key]({req, url, form, session});
   if (!session) { if (isApi) throw new HttpError(401, 'Sign in to continue.'); const next = safeNext(url.pathname); return go('/portal/login' + (req.method === 'GET' && next && next !== '/portal/' ? `?next=${encodeURIComponent(next)}` : '')); }
   const waiting = session.mfa && session.aal !== 'aal2';
@@ -519,7 +523,7 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url, cfg.origin);
     if (url.pathname === '/portal') { res.writeHead(302, {location: '/portal/'}).end(); return; }
     if (!url.pathname.startsWith('/portal/')) {
-      if (!['GET', 'HEAD'].includes(req.method) || !await serveSite(req, res, siteRoot, url.pathname)) res.writeHead(404, {'content-type': 'text/plain'}).end('Not found');
+      if (!['GET', 'HEAD'].includes(req.method) || !await serveSite(req, res, siteRoot, url.pathname, record)) res.writeHead(404, {'content-type': 'text/plain'}).end('Not found');
       return;
     }
     const asset = url.pathname.match(/^\/portal\/assets\/([\w.-]+)$/)?.[1];
@@ -552,4 +556,5 @@ if (await api.rpc(null, 'is_instance', {p_id: cfg.instanceId}).catch(() => null)
   console.error('Cal portal refused to start: its database is not running or belongs to another instance.' + (cfg.hosted ? '' : ' Run: node portal/scripts/stack.mjs up'));
   process.exit(1);
 }
+await record.refresh(); // what the editors have published, before the first visitor
 server.listen(cfg.port, cfg.listen, () => console.log(`Cal portal: ${cfg.origin}/portal/`));

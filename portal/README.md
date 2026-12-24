@@ -21,6 +21,7 @@ Needs Docker and Node 22 or later. There are no npm dependencies.
 node portal/scripts/stack.mjs up        # Postgres, Supabase Auth, data API, test inbox, migrations
 node portal/scripts/stack.mjs seed      # five synthetic people; sign-in details in portal/.tmp/people.json
 node portal/scripts/leads.mjs file.json # the Leads section, from the weekly search (see leads/README.md)
+node portal/scripts/products.mjs        # the website's own products into the shared record; --check compares, --sql prints it
 node portal/server/index.mjs            # http://cal-portal.localhost:4810/portal/ and the public site beside it
 
 node --test portal/test/*.test.mjs      # config, Docker guard (stubbed), and attacks on the data API with real tokens
@@ -37,6 +38,7 @@ node portal/test/start.browser.mjs      # the public Start a Project form, from 
 node portal/test/email.browser.mjs      # the email log: paste, check, save, answer, and what an executive sees
 node portal/test/sales.browser.mjs      # inbox, pipeline, check-ins, order steps, commission, the week and the forecast
 node portal/test/leads.browser.mjs      # the Leads section: sectors, filters, one lead, and who is refused
+node portal/test/website.browser.mjs    # the website editor: upload, review, publish, find it on every catalogue page, take it back
 node portal/test/sign-in-switch.browser.mjs   # the authenticator switch, off and on again; run it on its own
 
 node portal/scripts/stack.mjs down      # stop, keep data
@@ -198,6 +200,19 @@ Migration `0015_sales.sql`, `server/sales.mjs` (arithmetic), `sales-views.mjs`, 
 - **Sales rules** (`/portal/admin/rules`): reply time, check-in gap, chance by stage and weekly goals. The first values are placeholders and every page that uses them says so until an admin saves the rules.
 
 No real commission rate, sales figure or goal is in this repository.
+
+## The website editor
+
+Migrations 0021 and 0022. Workspace `/portal/website`, for people with a Cal staff role whom an admin made a website editor on the People page. Nobody can do that for themselves, so a company with one admin adds the first editor in the database:
+`insert into portal.site_editors (user_id, granted_by) values ('<user>', '<user>');`
+
+1. **The record** (`portal.products`) holds the 85 families from `products/catalog-data.js`. Every change adds a row to `product_versions`, so any version can come back. A new database is filled from those files the first time an editor opens the workspace (migration 0022), or by `scripts/products.mjs`.
+2. **Upload** one manufacturer's catalog: `.xlsx`, `.csv` or pasted rows are read by `server/catalog-read.mjs`. Price columns are left out and amounts are taken out of descriptions; the database refuses unknown keys as well. Photos are made smaller in the browser.
+3. **Review**: new, changed, unclear and, for a complete range, missing products. The same name is a match; a likeness is only ever a question. A person approves, skips or corrects each one.
+4. **Publish**: `server/site-overlay.mjs` lays the approved changes over the library, the maker's page, the scroll catalogs, the lists of catalogs, the product page and the project board as this server sends them. `server/site-record.mjs` gives the dashboard the same copy. Papers sent earlier keep the names they were sent with.
+5. **Take back** a whole catalog, or one product to an earlier version. A newer change is never overwritten: it has to be taken back first.
+
+Limits: the site's own files, and so the copy on GitHub Pages, don't change. A PDF is kept beside the draft and typed in by hand (`readPdf` in `catalog-read.mjs` is where an assistant would go; none is connected). New products are not placed in the room sliders. Models can be added and changed, and leave only by going back to an earlier version. Files and photos are kept in the database, up to 150 MB each, which is enough for a test and not for the launch.
 
 ## Not built yet
 
