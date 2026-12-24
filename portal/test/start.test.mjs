@@ -1,13 +1,15 @@
 // The public "Start a Project" form: what it accepts, and what someone without an account can and can't do with it.
 import assert from 'node:assert/strict';
 import {randomBytes, randomUUID} from 'node:crypto';
-import test from 'node:test';
+import {after, test} from 'node:test';
 import {createPerson, enrolMfa, must, rest, rpc} from '../scripts/local-client.mjs';
 import {sql} from '../scripts/stack-lib.mjs';
 import {readStart} from '../server/start.mjs';
 
 const run = randomBytes(3).toString('hex'), good = {space: 'Healthcare', goal0: '1', name: 'Pat Visitor', email: 'pat@clinic.test', key: randomUUID()};
 const send = over => ({p_name: 'Healthcare for ' + run, p_company_name: '', p_contact: 'Pat, pat@clinic.test', p_details: 'Space: Healthcare', p_key: randomUUID(), ...over});
+// a project nobody takes would stay in every other suite's lists
+after(() => sql(`delete from portal.deals where name = 'Healthcare for ${run}'`));
 
 test('the form says what is missing and keeps what was typed', () => {
   for (const [bad, says] of [[{space: 'Moon base'}, /kind of space/], [{goal0: ''}, /goal/], [{name: ' '}, /name/], [{email: 'pat'}, /email/], [{email: 'a@b.test, c@d.test'}, /email/], [{phone: 'call me'}, /phone/], [{reach: 'Phone call'}, /phone number/]]) {

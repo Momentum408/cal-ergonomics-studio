@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import {randomBytes, randomUUID} from 'node:crypto';
 import {createPerson, enrolMfa, must, rest, rpc} from '../scripts/local-client.mjs';
 import {sql} from '../scripts/stack-lib.mjs';
+import {score} from '../../leads/lib/score.mjs';
+import {summary} from '../server/lead-summary.mjs';
 import {findLeads} from '../server/lead-search.mjs';
 
 test('only a rep reads leads, and no one can change them from outside', async () => {
@@ -26,6 +28,8 @@ test('a search returns only what is new or changed, brings known contacts along,
   first[0].contacts = [{role: 'Architect', firm: 'Example Studio', name: 'Sam', title: '', phone: '', email: '', url: 'https://studio.test/', confirm: false, checkedOn: '2026-12-20'}];
   const again = await findLeads(first, {now: NOW + 864e5, cities: {sf: city(permit(1), permit(2, {value: 900000}), permit(3)), sj: async () => { throw new Error('down'); }}});
   assert.deepEqual(again.changed.map(l => [l.address, l.foundOn, l.contacts?.[0].name]), [['2 Test Way', '2026-12-23', undefined], ['3 Test Way', '2026-12-24', 'Sam']]); assert.deepEqual(again.failed, ['San José']);
+  const alias = [{...first[0], team: [{role: 'Contractor', firm: 'E X Makers Inc'}], contacts: [{...first[0].contacts[0], role: 'Contractor', firm: 'EXMakers West'}]}];
+  assert.equal((await findLeads(alias, {now: NOW, cities: {sf: city(permit(4, {team: [{role: 'Contractor', firm: 'E X Makers Inc'}]})), sj: city()}})).changed[0].contacts[0].name, 'Sam'); // the permit's spelling
   assert.deepEqual((await findLeads(first, {now: NOW, wait: 20, cities: {sf: () => new Promise(() => {}), sj: async () => ({read: 0, leads: []})}})), {changed: [], failed: ['San Francisco', 'San José']});
 });
 test('only a rep saves a search: it adds and refreshes, refuses bad links, and cannot be repeated at once', async () => {
@@ -86,4 +90,14 @@ test('the weekly lookup runs once a week, one at a time, and stops at its caps',
     again(); assert.equal(await start(), 18); again(); sql(`update portal_private.lookup_settings set monthly_cap = 5`); assert.equal(await start(), 3); again(); use(3); assert.equal(await start(), 0);
     assert.deepEqual(await must(rest(client.token, 'people_credits?select=id')), []); assert.equal((await rest(rep.token, 'people_credits?firm=eq.x', {method: 'DELETE'})).status, 403);
   } finally { sql(clear); }
+});
+
+test('the summary puts strong, open leads under pursue and names what holds the others back', () => {
+  const now = Date.parse('2026-12-23'), one = more => { const l = {id: more.id, kind: 'project', org: 'Example Co', address: '1 Example St', city: 'San Jose', sector: 'office', what: '', team: [], contacts: [], sqft: 40000, value: null, signalDate: '2026-12-15', foundOn: '2026-12-01', ...more}; return {...l, s: score(l, now)}; };
+  const phone = {firm: 'Example Co', role: 'Tenant', name: '', phone: '408 555 0100', url: 'https://example.com', checkedOn: '2026-12-20'};
+  const rows = [one({id: 'known', contacts: [phone]}), one({id: 'new', foundOn: '2026-12-22'}), one({id: 'taken'}), one({id: 'warned', caution: 'Ask first.'}), one({id: 'nobody', org: ''}), one({id: 'late', signalDate: '2026-08-01'}), one({id: 'weak', sector: 'other', sqft: 100, city: 'Reno'}), {id: 'studio', kind: 'designer', s: null}];
+  const s = summary(rows, {now, taken: new Set(['taken'])}), ids = k => s[k].map(x => x.l.id);
+  assert.deepEqual(ids('pursue'), ['new', 'known']); assert.equal(s.pursue[1].way.text, 'Call Example Co'); assert.match(s.pursue[0].way.href, /new\/find\?c=0$/);
+  assert.deepEqual(ids('consider'), ['warned', 'nobody', 'late']); assert.equal(s.consider[0].doubts[0], 'Ask first.'); assert.match(s.consider[1].doubts[0], /nobody to call/); assert.equal(s.consider[1].way, null); assert.match(s.consider[2].doubts[0], /^Three to six months/);
+  const many = summary(['a', 'b', 'c', 'd', 'e', 'f'].map((id, i) => one({id, sector: i === 5 ? 'lab' : 'office'})), {now}); assert.deepEqual(many.pursue.map(x => x.l.id), ['a', 'b', 'c', 'f', 'd']); assert.equal(many.more.pursue, 1);
 });

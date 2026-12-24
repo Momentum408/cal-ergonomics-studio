@@ -1,5 +1,5 @@
 // The sales tools: their arithmetic, and who may read or change what in the database.
-import {test, before} from 'node:test';
+import {after, before, test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomBytes, randomUUID} from 'node:crypto';
 import {createPerson, enrolMfa, must, rest, rpc} from '../scripts/local-client.mjs';
@@ -63,6 +63,8 @@ async function ordered() {
 }
 const order = (id, v, o = {}) => rpc(rae.token, 'record_order', {p_request: id, p_reference: 'OM-1', p_placed_on: day(-9), p_expected_on: day(5), p_delivered_on: null, p_note: '', p_expected_version: v, ...o});
 
+// what nobody took would stay in every other suite's lists
+after(() => sql(`delete from portal.deals where owner_id is null and name in ('Lobby', 'Open one')`));
 before(async () => {
   [ana, eve, rae, rio, eli, ada] = await Promise.all(['ana', 'eve', 'rae', 'rio', 'eli', 'ada'].map(person)); [rae, rio, eli, ada] = await Promise.all([rae, rio, eli, ada].map(enrolMfa));
   company = await must(rpc(ana.token, 'create_company', {p_name: 'Client'})); await must(rpc(eve.token, 'create_company', {p_name: 'Other'}));
