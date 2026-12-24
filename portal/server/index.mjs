@@ -21,6 +21,7 @@ import {homeLeads} from './lead-views.mjs';
 import {rulesOf, salesRoutes} from './sales-routes.mjs';
 import {emailRoutes} from './email-routes.mjs';
 import {websiteRoutes} from './website.mjs';
+import {colorRoutes} from './site-colors.mjs';
 import {siteRecord} from './site-record.mjs';
 import {emailNext} from './email.mjs';
 import {checkState, inbox, salesNext} from './sales.mjs';
@@ -405,6 +406,7 @@ const member = [
   }],
   ['POST /portal/admin/dealer-rep', ({ctx, form}) => adminAction(ctx, 'set_dealer_rep', {p_company: uuidOf(form.company), p_user: form.user ? uuidOf(form.user) : null})],
   ['POST /portal/admin/editor', ({ctx, form}) => adminAction(ctx, 'set_site_editor', {p_user: uuidOf(form.user), p_on: form.on === 'yes'})],
+  ...colorRoutes({api, go, needStaff, one, record}),
   ...websiteRoutes({api, go, text, uuidOf, needStaff, one, UUID, names: (...a) => names(...a), limit, record, siteRoot}),
   ...emailRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, UUID, names: (...a) => names(...a)}),
   ...salesRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, UUID, names: (...a) => names(...a), requests: ctx => pipeline(ctx), DESIGN, SERVICE}),

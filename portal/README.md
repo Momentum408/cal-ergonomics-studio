@@ -40,6 +40,7 @@ node portal/test/sales.browser.mjs      # inbox, pipeline, check-ins, order step
 node portal/test/leads.browser.mjs      # the Leads section: sectors, filters, one lead, and who is refused
 node portal/test/website.browser.mjs    # the website editor: upload, review, publish, find it on every catalogue page, take it back
 node portal/test/sliders.browser.mjs    # a slider photo: build it with mouse and keyboard, publish, use it as a visitor, take it off
+node portal/test/colors.browser.mjs     # the website's colors: an admin chooses, every visitor sees it, catalogs stay white
 node portal/test/sign-in-switch.browser.mjs   # the authenticator switch, off and on again; run it on its own
 
 node portal/scripts/stack.mjs down      # stop, keep data
@@ -217,6 +218,13 @@ Migrations 0021 to 0023. Workspace `/portal/website`, for people with a Cal staf
 
 Limits: the site's own files, and so the copy on GitHub Pages, don't change. A PDF is kept beside the draft and typed in by hand (`readPdf` in `catalog-read.mjs` is where an assistant would go; none is connected). The seven rooms on the homepage are still changed by hand; a new product joins a room through a slider photo. Models can be added and changed, and leave only by going back to an earlier version. Files and photos are kept in the database, up to 150 MB each, which is enough for a test and not for the launch.
 
+## Website colors
+
+Migration 0030. `/portal/admin/colors`, admins only. One choice sets the colour template of the whole public site as this server sends it, and is written to the audit history. `server/site-colors.mjs` writes it into each page that loads `assets/templates.js`; product, catalogue, maker and library pages don't, so they stay white. `/?template=navy` previews a template without choosing it.
+
+- The colours come from the site's own stylesheets. After editing one, run `python3 tools/theme/templates.py` (`--check` says whether that is needed).
+- The copy on GitHub Pages doesn't change. Its colours are `SITE_DEFAULT` in `assets/templates.js`.
+
 ## Not built yet
 
 - Dealers can't send a proposal from here or have it accepted online: they send the PDF. Dealers place their own orders: the SIF file is a starting point, not a submission. There is no tax or freight calculation, no volume breaks and one currency.
@@ -239,7 +247,7 @@ Signed-in people have `select` only, limited by row policies. Every change goes 
 | Rep | Also unassigned inquiries, projects and firms and their own; never commission | Log inquiries, keep projects and check-ins, hand them over |
 | Rep | Unassigned quote, sample and file requests and their own; never a studio's boards. For assigned dealers: price schedules and shared quotes without the customer or selling prices | Take a request, write notes, proposals, updates and follow-ups, record the order after approval, answer loans and claims, hand over, close as won or lost; prepare dealer prices |
 | Executive | All requests, projects, stages, proposals, notes, check-ins, forecast and commission | Nothing: read-only |
-| Admin | People, staff roles, trade applications, submitted dealer prices, audit history. For commission: request and order numbers, products and amounts, never the client | Set commission rates and sales rules, record commission payments, Grant or revoke staff access (never their own), review trade applications, end trade access, assign dealer reps, approve dealer prices prepared by someone else |
+| Admin | People, staff roles, trade applications, submitted dealer prices, audit history. For commission: request and order numbers, products and amounts, never the client | Choose the website's colors, set commission rates and sales rules, record commission payments, Grant or revoke staff access (never their own), review trade applications, end trade access, assign dealer reps, approve dealer prices prepared by someone else |
 
 - The authenticator step has one switch, `portal_private.sign_in.two_step`, on by default (migration 0012). Only the private online test may turn it off. **Turn it on before launch**; people keep their authenticators.
 - Once someone has two-step sign-in, a password alone opens nothing. Staff roles only count after it, and can only be granted to someone who has already set it up.
