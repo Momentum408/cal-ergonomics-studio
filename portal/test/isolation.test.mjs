@@ -34,7 +34,7 @@ test('the catalogue of permissions: no direct writes, row security on every tabl
   assert.equal(sql(`select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'portal' and c.relkind in ('r','p') and not c.relrowsecurity`, {tuples: true}), '0');
   assert.equal(sql(`select count(*) from information_schema.table_privileges where table_schema in ('portal','portal_private') and grantee in ('anon','authenticated','PUBLIC') and privilege_type <> 'SELECT'`, {tuples: true}), '0');
   assert.equal(sql(`select count(*) from information_schema.table_privileges where table_schema in ('portal','portal_private') and grantee in ('anon','PUBLIC')`, {tuples: true}), '0');
-  assert.equal(sql(`select string_agg(p.proname, ',') from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname in ('portal','portal_private') and has_function_privilege('anon', p.oid, 'execute')`, {tuples: true}), 'is_instance');
+  assert.equal(sql(`select string_agg(p.proname, ',' order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname in ('portal','portal_private') and has_function_privilege('anon', p.oid, 'execute')`, {tuples: true}), 'is_instance,start_project'); // the start-up check, and the public project form, which only adds
   assert.equal(sql(`select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname in ('portal','portal_private') and p.prosecdef and not coalesce(p.proconfig::text like '%search_path=%', false)`, {tuples: true}), '0');
 });
 

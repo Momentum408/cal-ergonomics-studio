@@ -33,6 +33,7 @@ node portal/test/dealer.browser.mjs     # a dealer, a rep and an admin: prices, 
 node portal/test/home.browser.mjs       # every role's first page, proposal answers, hand-over, sign-in return paths
 node portal/test/public.browser.mjs     # the public site with sign-in: guest, same product again, save, proposal, each role's home
 node portal/test/tools.browser.mjs      # loans, claims, orders, downloads, and who is refused each file
+node portal/test/start.browser.mjs      # the public Start a Project form, from the button to the rep's inbox
 node portal/test/sales.browser.mjs      # inbox, pipeline, check-ins, order steps, commission, the week and the forecast
 node portal/test/leads.browser.mjs      # the Leads section: sectors, filters, one lead, and who is refused
 node portal/test/sign-in-switch.browser.mjs   # the authenticator switch, off and on again; run it on its own
@@ -180,6 +181,7 @@ The SIF file is held back until every line has a model number and every manufact
 
 Migration `0015_sales.sql`, `server/sales.mjs` (arithmetic), `sales-views.mjs`, `sales-routes.mjs` and `order-views.mjs`.
 
+- **Start a Project** (`/portal/start`): the public form behind the website's button, open to anyone. It asks what Cal's own form asks, can include the products on a guest's project board, and leaves the project in the Inbox without a rep (source "Website form"). Limits: 10 an hour from one address and 30 an hour in all, then it asks people to call. It sends no email to anyone. The public files still link to `cal-ergonomics.com/start-a-project/`; `server/site.mjs` points them here only when the portal serves the site, so GitHub Pages keeps the working external form.
 - **Inbox** (`/portal/team/inbox`): everything that still needs a first reply, from the website and from calls, emails and visits a rep logs. Each has a rep, or says nobody yet, and a reply time in working days (Monday to Friday; holidays are not known). A private note is not a reply.
 - **Design firms** (`/portal/team/leads/firms`, `server/firms.mjs`): the architects and designers named on leads, ranked by projects from the last year, then by cost of work, with contacts, Find people and the projects. Different spellings of one firm are joined; `same_firm` in `leads/rules.json` holds the ones no rule can tell.
 - **What to pursue and consider** (`server/lead-summary.mjs`): shown after “Find new leads”. Pursue holds strong matches with nothing in the way; Consider holds leads with one open question, named first. Each has a reason, items to pitch and the quickest way in. It comes from the points in `leads/rules.json`, uses no outside service, and leaves out leads already in the pipeline.

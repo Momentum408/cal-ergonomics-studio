@@ -6,7 +6,7 @@ import {totals} from './html.mjs';
 const DAY = 864e5, ZONE = {timeZone: 'America/Los_Angeles'};
 export const STAGES = {new: 'New', talking: 'Talking', specified: 'Specified', quoted: 'Quoted', approved: 'Approved'};
 export const ENDED = {won: 'Won', lost: 'Lost', moved: 'Moved to a request'};
-export const SOURCES = {phone: 'Phone', email: 'Email', walkin: 'Showroom visit', referral: 'Referral', lead: 'Lead', account: 'Designer or dealer', other: 'Other'};
+export const SOURCES = {phone: 'Phone', email: 'Email', walkin: 'Showroom visit', referral: 'Referral', lead: 'Lead', account: 'Designer or dealer', website: 'Website form', other: 'Other'};
 export const HOW = {call: 'Call', email: 'Email', visit: 'Visit', meeting: 'Meeting', note: 'Note to myself'};
 export const ACCOUNT = {design: 'Architect / Designer', dealer: 'Dealer', client: 'Client'};
 const current = r => r.proposals.find(p => p.status === 'sent');
