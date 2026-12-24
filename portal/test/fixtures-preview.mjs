@@ -80,6 +80,7 @@ export const leads = [
 ];
 
 export const savedPeople = [{id: id(190), name: 'Dana Example', title: 'Interior Designer', firm: 'Example Studio', url: 'https://www.linkedin.com/in/dana-example'}];
+export const foundPeople = {at: 0, left: 95, people: [{name: 'Dana Example', title: 'Interior Designer', url: 'https://www.linkedin.com/in/dana-example', checked: '2026-10-02'}, {name: 'Lee Sample', title: 'Senior Workplace Strategist', url: 'https://www.linkedin.com/in/lee-sample', checked: ''}, {name: 'Robin Placeholder-Longername', title: 'Project Architect', url: '', checked: ''}].map(p => ({firm: 'Example Studio', place: 'San Francisco, California', ...p}))};
 export const search = {ran_at: '2026-12-21T18:00:00Z', added: [id(180), id(182)], updated: 1, failed: ['San José']};
 // the sales tools: made-up projects, firms, rates and payments
 export const rules = {reply_days: 1, checkin_days: 30, chance_new: 10, chance_talking: 25, chance_specified: 40, chance_quoted: 50, chance_approved: 90, week_quotes: null, week_checkins: null, confirmed: false, version: 1};

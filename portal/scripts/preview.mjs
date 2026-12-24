@@ -18,6 +18,7 @@ import * as h from '../server/home.mjs';
 import * as w from '../server/service-views.mjs';
 import * as k from '../server/lead-views.mjs';
 import {reach} from '../server/outreach.mjs';
+import {searches} from '../server/linkedin.mjs';
 import * as t from '../server/sales.mjs';
 import * as u from '../server/sales-views.mjs';
 import {ordersPage} from '../server/order-views.mjs';
@@ -73,7 +74,8 @@ const pages = [
   ['team-requests', 'CE Team', '/portal/team/requests', 'rep', {title: 'Requests', body: v.team({ctx: who.rep, rows: x.pipeline})}],
   ['team-leads', 'CE Team', '/portal/team/leads', 'rep', {title: 'Leads', body: k.list({rows: leads, cat, now: leadNow, search: leadFile ? null : x.search})}],
   ['team-leads-new', 'CE Team', '/portal/team/leads/none', 'rep', {title: 'Leads', body: k.list({rows: [], cat})}],
-  ...leads.slice(0, leadFile ? undefined : 1).map(l => [`lead-${l.id}`, 'CE Team', `/portal/team/leads/${l.id}`, 'rep', {title: k.nameOf(l), body: k.lead({l, cat, now: leadNow, people: leadFile ? [] : x.savedPeople})}]),
+  ...leads.slice(0, leadFile ? undefined : 1).map(l => [`lead-${l.id}`, 'CE Team', `/portal/team/leads/${l.id}`, 'rep', {title: k.nameOf(l), body: k.lead({l, cat, now: leadNow, people: leadFile ? [] : x.savedPeople, find: leadFile ? undefined : true})}]),
+  ...leadFile ? [] : [['none', null], ['found', x.foundPeople], ['nobody', {...x.foundPeople, people: []}], ['setup', null, false]].map(([name, found, on = true]) => [`team-find-people-${name}`, 'CE Team', `/portal/team/leads/${leads[0].id}/find-${name}`, 'rep', {title: 'Find people', body: k.findPeople({l: leads[0], g: searches(leads[0])[0], n: 0, on, found, people: x.savedPeople})}]),
   ...leads.slice(0, leadFile ? undefined : 1).flatMap(l => (l.contacts || []).flatMap((_, i) => { const c = reach(l, i), at = `/portal/team/leads/${l.id}`, draft = {l, c, cat, sender: leadFile ? '[your name]' : 'Rae Rep'};
     return [...c.phone ? [[`lead-${l.id}-call-${i}`, 'CE Team', `${at}/call?c=${i}`, 'rep', {title: 'Phone call', body: k.phone(draft)}]] : [], [`lead-${l.id}-email-${i}`, 'CE Team', `${at}/email?c=${i}`, 'rep', {title: 'Email draft', body: k.write(draft)}], ...c.name ? [[`lead-${l.id}-linkedin-${i}`, 'CE Team', `${at}/linkedin?c=${i}`, 'rep', {title: 'LinkedIn message', body: k.linkedIn(draft)}]] : []]; })),
   ['team-request', 'CE Team', `/portal/team/r/${x.request.id}`, 'rep', {title: 'Request 1042', body: v.staffRequest({rules: x.rules, ctx: who.rep, r: x.request, cat, base: '/portal/team', colleagues: [{user_id: 'x', full_name: 'Sam Rep'}]})}],

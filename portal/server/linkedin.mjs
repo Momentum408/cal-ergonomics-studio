@@ -6,7 +6,7 @@ import {CAL_NAME, itemsFor, why} from './outreach.mjs';
 export const NOTE_MAX = 200; // a free account's limit for the note on an invitation (linkedin.com/help/linkedin/answer/46662)
 const quoted = s => `"${s.replace(/["“”]/g, '')}"`;
 // "RMW Arch" and "Example Widgets Inc" are how a permit writes them; people write "RMW" and "Example Widgets"
-const known = f => f.replace(/(,?\s+(inc|llc|llp|lp|corp|corporation|co|company|arch)\.?)+$/i, '').replace(/\s*\([^)]*\)$/, '');
+export const known = f => f.replace(/(,?\s+(inc|llc|llp|lp|corp|corporation|co|company|arch)\.?)+$/i, '').replace(/\s*\([^)]*\)$/, '');
 const search = words => 'https://www.linkedin.com/search/results/people/?' + new URLSearchParams({keywords: words});
 export const personSearch = c => search(`${quoted(c.name)} ${quoted(known(c.firm))}`);
 

@@ -16,6 +16,7 @@ import {adminDealers, dealerRoutes} from './dealer.mjs';
 import {fileName, orderCsv} from './files.mjs';
 import {serviceRoutes} from './service.mjs';
 import {leadRoutes, leadRows} from './leads.mjs';
+import {peopleFinder} from './people.mjs';
 import {homeLeads} from './lead-views.mjs';
 import {rulesOf, salesRoutes} from './sales-routes.mjs';
 import {checkState, inbox, salesNext} from './sales.mjs';
@@ -387,7 +388,7 @@ const member = [
   }],
   ['POST /portal/admin/dealer-rep', ({ctx, form}) => adminAction(ctx, 'set_dealer_rep', {p_company: uuidOf(form.company), p_user: form.user ? uuidOf(form.user) : null})],
   ...salesRoutes({api, cat, go, text, uuidOf, dayOf, needStaff, one, UUID, names: (...a) => names(...a), requests: ctx => pipeline(ctx), DESIGN, SERVICE}),
-  ...leadRoutes({api, cat, needStaff, one, go, UUID}),
+  ...leadRoutes({api, cat, needStaff, one, go, UUID, limit, finder: peopleFinder(cfg.peopleKey)}),
   ...serviceRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, seen}),
   ...dealerRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, origin: cfg.origin, seen}),
   ...designRoutes({api, cat, go, text, uuidOf, companyOf, needStaff, one, UUID, origin: cfg.origin, seen}),

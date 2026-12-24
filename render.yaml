@@ -14,4 +14,5 @@ services:
       - {key: CAL_SUPABASE_REF, sync: false}
       - {key: CAL_SUPABASE_PUBLISHABLE_KEY, sync: false}
       - {key: CAL_INSTANCE_ID, sync: false}
+      - {key: CAL_PDL_KEY, sync: false} # optional: turns on Find people
       - {key: CAL_COOKIE_KEY, generateValue: true}

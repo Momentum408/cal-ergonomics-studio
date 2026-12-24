@@ -14,6 +14,9 @@ export const EXPECTED = Object.freeze({
 });
 const SECRETS = ['CAL_DB_PASSWORD', 'CAL_JWT_SECRET', 'CAL_COOKIE_KEY', 'CAL_INSTANCE_ID'];
 
+// Optional: without a usable key, "Find people" stays off and everything else works. It never reaches a page or a log.
+const peopleKey = env => /^[\x21-\x7e]{16,200}$/.test((env.CAL_PDL_KEY || '').trim()) ? env.CAL_PDL_KEY.trim() : '';
+
 export function parseEnv(text) {
   const out = {};
   for (const line of text.split('\n')) {
@@ -34,7 +37,7 @@ export function validate(env) {
   return Object.freeze({
     origin: env.CAL_PORTAL_ORIGIN, host: new URL(env.CAL_PORTAL_ORIGIN).host, port: 4810, listen: '127.0.0.1',
     hosted: false, issuer: 'Cal Ergonomics (local)', banner: 'Local test build. Synthetic people and companies only.',
-    restURL: env.CAL_REST_URL, authURL: env.CAL_AUTH_URL, inboxURL: env.CAL_INBOX_URL,
+    peopleKey: peopleKey(env), restURL: env.CAL_REST_URL, authURL: env.CAL_AUTH_URL, inboxURL: env.CAL_INBOX_URL,
     cookieKey: env.CAL_COOKIE_KEY, instanceId: env.CAL_INSTANCE_ID,
   });
 }
@@ -57,7 +60,7 @@ export function validateHosted(env) {
   return Object.freeze({
     origin: origin.origin, host: origin.host, port, listen: '0.0.0.0',
     hosted: true, issuer: 'Cal Ergonomics (test)', banner: 'Private test. Leads are real; everything else is made up.',
-    restURL: api + '/rest/v1', authURL: api + '/auth/v1', apiKey: env.CAL_SUPABASE_PUBLISHABLE_KEY,
+    peopleKey: peopleKey(env), restURL: api + '/rest/v1', authURL: api + '/auth/v1', apiKey: env.CAL_SUPABASE_PUBLISHABLE_KEY,
     cookieKey: env.CAL_COOKIE_KEY, instanceId: env.CAL_INSTANCE_ID,
   });
 }

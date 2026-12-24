@@ -27,9 +27,11 @@ export function emailDraft(root = document) {
 }
 // The search takes a few seconds: say so, and don't start it twice.
 export function searchNow(root = document) {
-  const form = root.querySelector('form[data-search]'); if (!form) return;
+  for (const form of root.querySelectorAll('form[data-search]')) busy(form);
+}
+function busy(form) {
   const b = form.querySelector('button'), ready = b.textContent;
-  form.addEventListener('submit', e => { if (b.disabled) return e.preventDefault(); setTimeout(() => { b.disabled = true; b.textContent = 'Searching…'; }); });
+  form.addEventListener('submit', e => { if (b.disabled) return e.preventDefault(); setTimeout(() => { b.disabled = true; b.textContent = form.dataset.busy || 'Searching…'; }); });
   addEventListener('pageshow', () => { b.disabled = false; b.textContent = ready; });
 }
 // Copies a draft. If the browser refuses, the text is selected so you can copy it yourself.

@@ -1,0 +1,56 @@
+// "Find people": what is sent, what comes back, what it costs, and what happens when it goes wrong. No real database is called.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {MAX_PEOPLE, peopleFinder, person, queries} from '../server/people.mjs';
+import {findPeople, lead} from '../server/lead-views.mjs';
+import {searches} from '../server/linkedin.mjs';
+import {validateHosted} from '../server/config.mjs';
+import {catalogue} from '../server/catalogue.mjs';
+import {fileURLToPath} from 'node:url';
+
+const cat = catalogue(fileURLToPath(new URL('../../', import.meta.url)));
+const KEY = 'k'.repeat(40), l = {id: '11111111-1111-4111-8111-111111111111', kind: 'project', org: '', address: '1 Test Way', city: 'San Jose', sector: 'office', what: 'Work.', team: [{role: 'Architect', firm: 'EXAMPLE STUDIO ARCH'}], record: true, signalDate: '2026-12-15', foundOn: '2026-12-22', sources: []};
+const g = searches(l)[0], row = {full_name: 'dana <b>o\'example', job_title: 'director of interiors', job_company_name: 'example studio', linkedin_url: 'linkedin.com/in/dana-example', location_name: true, job_last_verified: '2026-10-02'};
+const reply = (status, body, headers) => new Response(JSON.stringify(body), {status, headers});
+const answers = (t, ...list) => { const sent = []; t.mock.method(globalThis, 'fetch', async (url, o) => { sent.push({url, headers: o.headers, body: JSON.parse(o.body)}); const next = list[Math.min(sent.length, list.length) - 1]; if (next instanceof Error) throw next; return next(); }); return sent; };
+
+test('only the company and job titles are sent, to one address, for a handful of people', async t => {
+  const sent = answers(t, () => reply(200, {data: [row]}, {'x-totallimit-remaining': '95'})), r = await peopleFinder(KEY).find(g), text = JSON.stringify(sent[0].body);
+  assert.equal(sent.length, 1); assert.equal(sent[0].url, 'https://api.peopledatalabs.com/v5/person/search'); assert.equal(sent[0].headers['x-api-key'], KEY); assert.equal(sent[0].body.size, MAX_PEOPLE);
+  assert.match(text, /"example studio"/); assert.doesNotMatch(text, /1 Test Way|San Jose|k{40}/); assert.doesNotMatch(sent[0].body.data_include, /email|phone|address/);
+  assert.equal(r.left, 95); assert.deepEqual(r.people, [{name: 'Dana <b>O\'Example', title: 'Director of Interiors', firm: 'Example Studio', place: '', url: 'https://www.linkedin.com/in/dana-example', checked: '2026-10-02'}]);
+});
+test('no match looks wider, then stops; pressing again asks nothing', async t => {
+  const sent = answers(t, () => reply(404, {error: {}})), f = peopleFinder(KEY); assert.deepEqual((await f.find(g)).people, []);
+  assert.equal(sent.length, 3); assert.match(JSON.stringify(sent[1].body), /"prefix":\{"job_company_name":"example studio "/); assert.doesNotMatch(JSON.stringify(sent[2].body), /california/); assert.match(JSON.stringify(sent[2].body), /united states/);
+  await f.find(g); assert.equal(sent.length, 3);
+});
+test('two presses at once share one search, and it is asked again after a week', async t => {
+  const sent = answers(t, () => reply(200, {data: [row]})); let now = 0; const f = peopleFinder(KEY, () => now);
+  await Promise.all([f.find(g), f.find(g)]); assert.equal(sent.length, 1); now = 8 * 864e5; assert.equal(f.recall(g), null); await f.find(g); assert.equal(sent.length, 2);
+});
+test('a bad key, used-up credits and an outage say so, and are not remembered', async t => {
+  t.mock.method(console, 'error', () => {});
+  answers(t, () => reply(401, {}), () => reply(402, {}), () => reply(429, {}), new Error('down'), () => new Response('<html>'), () => reply(200, {data: [row]})); const f = peopleFinder(KEY);
+  for (const why of [/CAL_PDL_KEY/, /used up/, /Wait a minute/, /did not answer/, /did not answer/]) await assert.rejects(f.find(g), e => e.status === 502 && why.test(e.message) && !e.message.includes(KEY));
+  assert.equal((await f.find(g)).people.length, 1);
+});
+test('titles match in any order, and every search asks for a LinkedIn link', () => {
+  const q = queries('Example Inc', ['Facilities Director', 'Head of Real Estate']);
+  for (const x of q) assert.match(JSON.stringify(x), /"exists":\{"field":"linkedin_url"\}/);
+  assert.deepEqual(q[0].query.bool.must.at(-1).bool.should[0].bool.must.map(m => m.match['job_title.text']), ['facilities facility', 'director']); assert.doesNotMatch(JSON.stringify(q), /"of"/);
+});
+test('without a key the button explains the set-up and nothing is asked', async t => {
+  const sent = answers(t, () => reply(200, {})), f = peopleFinder(''); assert.equal(f.on, false); await assert.rejects(f.find(g), /not switched on/); assert.equal(sent.length, 0);
+  const page = String(findPeople({l, g, n: 0, on: false, found: null, people: []})); assert.match(page, /CAL_PDL_KEY/); assert.doesNotMatch(page, /<form/);
+  assert.match(String(lead({l, find: false, cat})), /\/find\?c=0/);
+});
+test('results are escaped, link to the profile, and can be saved once', () => {
+  const p = person(row), found = {at: 0, left: 95, people: [p, person({...row, full_name: 'no link', linkedin_url: true})]}, at = {l, g, n: 0, on: true, found};
+  const page = String(findPeople({...at, people: []})); assert.doesNotMatch(page, /Dana <b>|undefined/); assert.match(page, /href="https:\/\/www\.linkedin\.com\/in\/dana-example"/); assert.equal(page.match(/<form/g).length, 1); assert.match(page, /Find on LinkedIn/); assert.match(page, /Credits left: 95/);
+  assert.doesNotMatch(String(findPeople({...at, people: [{url: p.url}]})), /<form/);
+});
+test('the key is optional, and an unusable one leaves the feature off', () => {
+  const env = {CAL_PORTAL_ORIGIN: 'https://portal.example', CAL_SUPABASE_REF: 'a'.repeat(20), CAL_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_' + 'x'.repeat(30), CAL_COOKIE_KEY: 'c'.repeat(40), CAL_INSTANCE_ID: 'd'.repeat(40), PORT: '1'};
+  for (const [given, kept] of [[undefined, ''], [` ${KEY}\n`, KEY], ['two words of a key here', ''], ['short', '']]) assert.equal(validateHosted({...env, CAL_PDL_KEY: given}).peopleKey, kept);
+});
