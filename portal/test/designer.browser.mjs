@@ -17,7 +17,7 @@ async function everyTool(page, home, labels) {
   for (const width of [320, 390, 1280]) { await page.setViewportSize({width, height: 800}); await page.goto(at(home));
     for (const [i, label] of labels.entries()) { const tab = page.locator('.tabs a').nth(i); assert.equal(await tab.innerText(), label);
       const b = await tab.boundingBox(); assert.ok(b.x >= 0 && b.x + b.width <= width, `${label} is in view at ${width}`); if (width < 760) assert.ok(b.height >= 44, `${label} is big enough to tap`);
-      if (width === 390) await tab.click(); else { await page.locator('.who summary').focus(); for (let n = 0; n < 12 && !await tab.evaluate(e => e === document.activeElement); n++) await page.keyboard.press('Tab'); await page.keyboard.press('Enter'); }
+      if (width === 390) await tab.click(); else { await page.locator('.who summary').focus(); for (let n = 0; n < 24 && !await tab.evaluate(e => e === document.activeElement); n++) await page.keyboard.press('Tab'); await page.keyboard.press('Enter'); }
       await page.waitForFunction(l => document.readyState !== 'loading' && document.querySelector('.tabs [aria-current]')?.textContent === l, label); await fits(page, `${label} at ${width}`); } }
 }
 const make = async (who, name, company) => { const p = await createPerson({email: `${who}.${run}@${who}.test`, password: randomBytes(12).toString('hex'), name}); if (company) p.company = await must(rpc(p.token, 'create_company', {p_name: company})); return p; };

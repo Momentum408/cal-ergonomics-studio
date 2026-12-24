@@ -231,3 +231,5 @@ h1{font:600 clamp(1.75rem,2.8vw,2.3rem)/1.1 Geist,system-ui,sans-serif;letter-sp
 @media (max-width:1000px){.to-products{display:none!important}.top{gap:.8rem}.who{min-width:0}.who summary{max-width:100%}}
 @media (max-width:620px){.top{gap:.5rem}.top .brand{font-size:1.22rem}.who summary{padding:.55rem .8rem;display:flex;align-items:center}.who-place b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.who-place::before{content:"Menu"}.top nav{order:3;margin-left:0}.top nav a.to-site{min-height:2.75rem;padding:.35rem .75rem;font-size:0;gap:0}.to-site::after{content:"Website";content:"Website" / "";font-size:.94rem;margin-left:.35rem}.top:not(:has(.who)) nav{margin-left:auto}}
 @media (max-width:360px){.top{gap:.4rem;padding-inline:.8rem}.top .brand{font-size:1.08rem}.who summary,.top nav a.to-site{padding-inline:.6rem}.who-place::after{content:none}}
+.mails .row,aside .row{justify-content:flex-start;gap:.5rem}.card>.cols:has(>div>h3){align-items:start}
+@media screen and (min-width:1000px) and (max-width:1420px){.tabs-box:has(li:nth-child(5)):has(p){gap:.25rem}.tabs-box:has(p) a{padding-inline:.6rem;font-size:.9rem}}

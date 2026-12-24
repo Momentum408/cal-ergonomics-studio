@@ -36,6 +36,7 @@ node portal/test/public.browser.mjs     # the public site with sign-in: guest, s
 node portal/test/tools.browser.mjs      # loans, claims, orders, downloads, and who is refused each file
 node portal/test/start.browser.mjs      # the public Start a Project form, from the button to the rep's inbox
 node portal/test/sales.browser.mjs      # inbox, pipeline, check-ins, order steps, commission, the week and the forecast
+node portal/test/mailbox.browser.mjs    # connecting a mailbox at a made-up Google and Microsoft; see "Connected mailboxes"
 node portal/test/leads.browser.mjs      # the Leads section: sectors, filters, one lead, and who is refused
 node portal/test/additions.browser.mjs  # access log, system health, agent rules, quote memory, past quotes
 node portal/test/website.browser.mjs    # the website editor: upload, review, publish, find it on every catalogue page, take it back
@@ -192,6 +193,7 @@ Migration `0015_sales.sql`, `server/sales.mjs` (arithmetic), `sales-views.mjs`, 
 - **Email log**: removed on request. Migration 0027 closes it; what was written stays in the database (`email_log`, `email_days`).
 - **Inbox** (`/portal/team/inbox`): everything that still needs a first reply, from the website and from calls, emails and visits a rep logs. Each has a rep, or says nobody yet, and a reply time in working days (Monday to Friday; holidays are not known). A private note is not a reply.
 - **Design firms** (`/portal/team/leads/firms`, `server/firms.mjs`): the architects and designers named on leads, ranked by projects from the last year, then by cost of work, with contacts, Find people and the projects. Different spellings of one firm are joined; `same_firm` in `leads/rules.json` holds the ones no rule can tell.
+- **My email** (`/portal/team/mail`, admins `/portal/admin/mail`): see "Connected mailboxes" below.
 - **What to pursue and consider** (`server/lead-summary.mjs`): shown after “Find new leads”. Pursue holds strong matches with nothing in the way; Consider holds leads with one open question, named first. Each has a reason, items to pitch and the quickest way in. It comes from the points in `leads/rules.json`, uses no outside service, and leaves out leads already in the pipeline.
 - **Weekly people lookup** (`server/firm-lookup.mjs`, migration `0017`): the first rep to open the dashboard after Monday 6 AM starts it with their own access; it runs behind the page, asks about the busiest design firms nobody has looked up, and stops at 20 credits a week and 80 a calendar month. To change the cap: `update portal_private.lookup_settings set monthly_cap = 80, weekly_cap = 20;`. Every credit, automatic or by hand, is in `portal.people_credits`.
 - **Find people** (`/portal/team/leads/<id>/find`): asks People Data Labs who holds the sector's job titles at one company on the lead. It sends the company and the titles, asks for at most five people, and shows name, title, company and LinkedIn link; the rep opens the profile and saves the right one. LinkedIn itself is never read. Each person returned costs one credit; no match is free. What was found is kept in `people_searches` (migration `0016`), so opening it again is free; a list can be searched again after a month. It needs `CAL_PDL_KEY` (optional, a private server setting, never in the repository). `test/people.test.mjs` uses made-up answers only.
@@ -215,6 +217,33 @@ Migrations 0024 to 0026. Nothing here uses AI, sends anything or calls an outsid
 - **Agent rules** (`/portal/admin/agents`, admins). What Cal wants from each planned assistant, with every earlier version. Nothing is connected. Code added later must read `portal.agent_rules` before each run and stop when `allowed` is false. The fixed limits are in `server/agents.mjs`, not in a setting.
 - **Quote memory** (`/portal/team/memory`). When a proposal is sent, a trigger keeps its prices, the first draft and the revision before; the rep adds why. A rep sees the requests they may open, an executive sees all of it. While a rep prices a request, each line shows the last price quoted for that product.
 - **Past quotes** (`/portal/team/memory/past`). A rep brings in an Excel or CSV file or pasted rows (`server/past-read.mjs`), checks each quote and then adds the list. Cost, margin, markup and commission columns are left out before anything is saved. A product is matched only by its whole name. PDFs are not read.
+
+## Connected mailboxes
+
+Migration 0040, `server/mailbox*.mjs`. A rep presses "Connect my email", signs in on Google's or Microsoft's own page, and emails with clients are filed under the right request (quote and order), project, firm or lead.
+
+- **What is read:** who, when, the subject and a link, from the inbox and sent mail, 14 days back at first. The permissions are `gmail.metadata` and `Mail.ReadBasic`: with them the text and attachments can't be read, and nothing can be sent, changed or deleted.
+- **Filing by itself** only when an order number, a conversation, or a known address with one possible place leaves no doubt (`match` in `mailbox.mjs`). Anything else waits under "To file" with suggestions. Mail inside Cal and newsletters are skipped.
+- **Who sees it:** a filed email follows the rules of its record. An unfiled or private one is its owner's alone and is deleted after 30 days. Subjects about pay, commission or legal matters start as private. Admins see who is connected, never an email.
+- **What a sent email does:** it is the first reply to a request or project, and a check-in with a firm, at most one history line a day. Taking it off the record undoes that.
+- **When it reads:** every five minutes at most, while the rep uses the dashboard, with the rep's own access. There is no reading at night, because this server has no key of its own to the data. At most 300 emails a folder each time; the page says if there were more.
+- **The key** to a mailbox is sealed with `CAL_COOKIE_KEY` before it is stored. Changing that value means everyone connects again. Disconnecting deletes it, and so does losing the rep role. Google also gets it back when a rep disconnects; Microsoft has no way to do that for one app.
+- **The assistant is off** (`ASSISTANT` in `mailbox.mjs`), and nothing is behind the switch yet. It needs an approved Claude API budget, wider permissions (`gmail.readonly`, `Mail.Read`) and a new consent from each person.
+
+Set-up, by someone at Cal, in Cal's own Google Workspace (audience "Internal") or Microsoft Entra ("this organization only"). `/portal/admin/mail` lists the steps and the exact redirect address. Then in Render:
+`CAL_MAIL_ALLOWED` (addresses or domains that may connect; without it nobody can), and `CAL_GOOGLE_ID` + `CAL_GOOGLE_SECRET` or `CAL_MICROSOFT_ID` + `CAL_MICROSOFT_SECRET` + `CAL_MICROSOFT_TENANT`.
+
+To try it without any account, add these to `portal/.env.local`, restart the portal, and run the browser test, which starts `test/fake-mail.mjs` itself. No real mailbox has been connected yet.
+
+```
+CAL_MAIL_TEST=http://127.0.0.1:4815
+CAL_GOOGLE_ID=made-up
+CAL_GOOGLE_SECRET=made-up
+CAL_MICROSOFT_ID=made-up
+CAL_MICROSOFT_SECRET=made-up
+CAL_MICROSOFT_TENANT=cal
+CAL_MAIL_ALLOWED=mailbox.example
+```
 
 ## The website editor
 

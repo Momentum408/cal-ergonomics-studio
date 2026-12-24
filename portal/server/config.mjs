@@ -17,6 +17,15 @@ const SECRETS = ['CAL_DB_PASSWORD', 'CAL_JWT_SECRET', 'CAL_COOKIE_KEY', 'CAL_INS
 // Optional: without a usable key, "Find people" stays off and everything else works. It never reaches a page or a log.
 const peopleKey = env => /^[\x21-\x7e]{16,200}$/.test((env.CAL_PDL_KEY || '').trim()) ? env.CAL_PDL_KEY.trim() : '';
 
+// Optional: the mailbox connections. Each needs its own app registration, made in Cal's own Google or Microsoft account.
+// CAL_MAIL_ALLOWED lists whose mailboxes may connect, as domains or whole addresses; without it nobody's can.
+const mail = (env, test = '') => {
+  const v = k => { const x = (env[k] || '').trim(); return /^[\x21-\x7e]{1,300}$/.test(x) ? x : ''; }, allowed = v('CAL_MAIL_ALLOWED').toLowerCase().split(',').filter(a => /^([^@\s]+@)?[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(a));
+  const tenant = /^([\w-]+(\.[\w-]+)*)$/.test(v('CAL_MICROSOFT_TENANT')) ? v('CAL_MICROSOFT_TENANT') : '';
+  return Object.freeze({allowed, test, google: v('CAL_GOOGLE_ID') && v('CAL_GOOGLE_SECRET') ? {id: v('CAL_GOOGLE_ID'), secret: v('CAL_GOOGLE_SECRET')} : null,
+    microsoft: v('CAL_MICROSOFT_ID') && v('CAL_MICROSOFT_SECRET') && tenant ? {id: v('CAL_MICROSOFT_ID'), secret: v('CAL_MICROSOFT_SECRET'), tenant} : null});
+};
+
 export function parseEnv(text) {
   const out = {};
   for (const line of text.split('\n')) {
@@ -34,10 +43,12 @@ export function validate(env) {
     if (!/^[A-Za-z0-9_-]{32,}$/.test(env[key] || '')) throw new Error(`Cal portal refused to start: ${key} is missing or too short. Run: node portal/scripts/stack.mjs up`);
   }
   if (new Set(SECRETS.map(k => env[k])).size !== SECRETS.length) throw new Error('Cal portal refused to start: every secret must be different.');
+  // the made-up mail service of the tests (test/fake-mail.mjs); only here, and only on this machine
+  if (env.CAL_MAIL_TEST && !/^http:\/\/127\.0\.0\.1:\d{4,5}$/.test(env.CAL_MAIL_TEST)) throw new Error('Cal portal refused to start: CAL_MAIL_TEST must be an address on this machine.');
   return Object.freeze({
     origin: env.CAL_PORTAL_ORIGIN, host: new URL(env.CAL_PORTAL_ORIGIN).host, port: 4810, listen: '127.0.0.1',
     hosted: false, issuer: 'Cal Ergonomics (local)', banner: 'Local test build. Synthetic people and companies only.',
-    peopleKey: peopleKey(env), restURL: env.CAL_REST_URL, authURL: env.CAL_AUTH_URL, inboxURL: env.CAL_INBOX_URL,
+    peopleKey: peopleKey(env), mail: mail(env, env.CAL_MAIL_TEST), restURL: env.CAL_REST_URL, authURL: env.CAL_AUTH_URL, inboxURL: env.CAL_INBOX_URL,
     cookieKey: env.CAL_COOKIE_KEY, instanceId: env.CAL_INSTANCE_ID,
   });
 }
@@ -60,7 +71,7 @@ export function validateHosted(env) {
   return Object.freeze({
     origin: origin.origin, host: origin.host, port, listen: '0.0.0.0',
     hosted: true, issuer: 'Cal Ergonomics (test)', banner: 'Private test. Leads are real; everything else is made up.',
-    peopleKey: peopleKey(env), restURL: api + '/rest/v1', authURL: api + '/auth/v1', apiKey: env.CAL_SUPABASE_PUBLISHABLE_KEY,
+    peopleKey: peopleKey(env), mail: mail(env), restURL: api + '/rest/v1', authURL: api + '/auth/v1', apiKey: env.CAL_SUPABASE_PUBLISHABLE_KEY,
     cookieKey: env.CAL_COOKIE_KEY, instanceId: env.CAL_INSTANCE_ID,
   });
 }
